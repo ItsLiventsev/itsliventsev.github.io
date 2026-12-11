@@ -682,7 +682,10 @@ tbody tr:last-child td { border-bottom: 0; }
   .ui-navlink { font-size: var(--u-fs-sm); padding-inline: 8px; }
 }
 @media (max-width: 1180px) {
+  /* Hidden tail items stay reachable: reveal the full drawer as soon as the
+     inline nav gives up Archive and Help, not only at phone width. */
   .ui-navlink:nth-last-child(-n+2) { display: none; }
+  .ui-menu-open { display: inline-flex; }
 }
 @media (max-width: 1080px) {
   .ui-shell[data-toc="true"] { grid-template-columns: minmax(0, 1fr); }
@@ -692,7 +695,6 @@ tbody tr:last-child td { border-bottom: 0; }
 @media (max-width: 820px) {
   .ui-masthead-inner { gap: var(--u-s3); min-height: 56px; }
   .ui-nav { display: none; }
-  .ui-menu-open { display: inline-flex; }
   .ui-brand-role { display: none; }
   .ui-shell { padding-block-end: var(--u-s10); }
   .ui-footer {

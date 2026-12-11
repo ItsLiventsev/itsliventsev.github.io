@@ -34,6 +34,13 @@ function input(w, value) {
   assert.equal(doc.querySelectorAll('.ui-search-result').length, 1);
   assert.equal(doc.querySelectorAll('.ui-search-result a, a.ui-search-result').length <= 1, true);
   assert(/сети/i.test(doc.querySelector('.ui-search-results').textContent));
+  input(w, 'тренажёры');
+  const trainerResult = [...doc.querySelectorAll('.ui-search-result')]
+    .find(link => link.href === 'https://itsliventsev.github.io/netsys_trainer/');
+  assert(trainerResult, 'обычный поиск должен находить внешний сетевой тренажёр');
+  assert.equal(trainerResult.target, '_blank');
+  assert(trainerResult.rel.includes('noopener'));
+  assert(trainerResult.querySelector('.sr-only')?.textContent.includes('новой вкладке'));
   input(w, '> go-projects');
   assert.equal(doc.querySelectorAll('[data-cmd="go-projects"]').length, 1);
   input(w, '> nonsense тему');
@@ -56,6 +63,13 @@ function input(w, value) {
   assert.match(doc.querySelector('.ui-search-results').textContent, /Индекс недоступен/);
   input(w, '> toggle-theme');
   assert.equal(doc.querySelectorAll('[data-cmd="toggle-theme"]').length, 1);
+  const opened = [];
+  w.open = (...args) => opened.push(args);
+  input(w, '> go-drive');
+  assert.equal(doc.querySelectorAll('[data-cmd="go-drive"]').length, 1, 'поиск команд должен находить сетевой диск');
+  doc.querySelector('[data-cmd="go-drive"]').click();
+  assert.deepEqual(opened[0], ['https://itsliventsev.github.io/netsys_drive/', '_blank', 'noopener'],
+    'команда открывает внешний учебный ресурс безопасно в новой вкладке');
   dom.window.close();
   console.log('Search: open, results, commands, retry, index fallback and typo tolerance OK');
 })().catch(error => { console.error(error, error.stack); process.exitCode = 1; });
