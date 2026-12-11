@@ -20,6 +20,17 @@ function fileOf(url) {
   return rel;
 }
 
+const humanMap = read('sitemap.html');
+const mapNav = (humanMap.match(/<nav class="map-grid"[\s\S]*?<\/nav>/) || [''])[0];
+const mapLinks = [...mapNav.matchAll(/<a\b/g)];
+assert.equal(mapLinks.length, 22, 'человеческая карта должна показывать 22 точки входа, получено ' + mapLinks.length);
+for (const project of ['netsys_trainer', 'netsys_drive']) {
+  assert(mapNav.includes('https://itsliventsev.github.io/' + project + '/'), 'в карте нет ' + project);
+}
+assert(humanMap.includes('<span>22 ссылки</span>'), 'счётчик карты не совпадает с её содержимым');
+assert(!/runbo<|балл к четве|прогресс, т<|взаимные п<|OCR, базы,</.test(mapNav),
+  'в карте сайта остался оборванный текст');
+
 const sitemap = read('sitemap.xml');
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
 assert(locs.length > 100, 'карта сайта подозрительно мала: ' + locs.length);

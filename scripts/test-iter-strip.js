@@ -1,5 +1,5 @@
 'use strict';
-// Живая лента итераций на главной: node scripts/test-iter-strip.js
+// Демонстрационная лента итераций на главной: node scripts/test-iter-strip.js
 // Проверяет assets/iter-strip.js в настоящем DOM (jsdom): шаги сменяются,
 // время и счётчики растут, пауза останавливает движение, при
 // prefers-reduced-motion блок остаётся статичным.
@@ -51,7 +51,7 @@ function build({ reduce = false } = {}) {
   assert(!live.track.querySelector('[data-iter-copy]'), 'вторая копия списка нужна только CSS-анимации');
   const startChecks = Number(live.checks.textContent);
   const startStep = live.step.textContent;
-  assert.equal(live.status.textContent, 'работа идёт', 'статус должен сообщать, что работа идёт');
+  assert.equal(live.status.textContent, 'демо идёт', 'статус должен сообщать, что работа идёт');
   assert.equal(live.clock.textContent, '00:00', 'секундомер стартует с нуля');
 
   const firstWork = live.work()[0];
@@ -73,7 +73,7 @@ function build({ reduce = false } = {}) {
   live.toggle.click();
   assert.equal(live.toggle.getAttribute('aria-pressed'), 'true', 'пауза должна выставлять aria-pressed="true"');
   assert.equal(live.toggle.textContent, 'продолжить', 'подпись кнопки меняется на «продолжить»');
-  assert.equal(live.status.textContent, 'на паузе', 'статус должен сообщать о паузе');
+  assert.equal(live.status.textContent, 'демо на паузе', 'статус должен сообщать о паузе');
   assert(live.strip.classList.contains('is-paused'), 'класс is-paused останавливает анимации');
   const frozenStep = live.work()[0];
   const frozenChecks = live.checks.textContent;
@@ -86,7 +86,7 @@ function build({ reduce = false } = {}) {
   /* ——— продолжение: работа возвращается ——— */
   live.toggle.click();
   assert.equal(live.toggle.getAttribute('aria-pressed'), 'false', 'продолжение снимает aria-pressed');
-  assert.equal(live.status.textContent, 'работа идёт', 'статус возвращается к работе');
+  assert.equal(live.status.textContent, 'демо идёт', 'статус возвращается к работе');
   await sleep(1600);
   assert.equal(Number(live.checks.textContent), Number(frozenChecks) + 1, 'после продолжения шаги снова идут');
   live.dom.window.close();
@@ -99,7 +99,7 @@ function build({ reduce = false } = {}) {
   assert.equal(still.toggle.getAttribute('aria-pressed'), 'false', 'кнопка паузы не переключается сама');
   still.dom.window.close();
 
-  console.log('Iter strip: live steps, clock, counters, pause and reduced-motion OK');
+  console.log('Iter strip: demo steps, clock, counters, pause and reduced-motion OK');
 })().catch(error => {
   // Открытые окна jsdom держат таймеры движка — выходим явно, иначе шаг зависнет.
   console.error('Iter strip: ' + (error && error.message));
