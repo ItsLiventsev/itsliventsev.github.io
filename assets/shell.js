@@ -86,6 +86,10 @@
     { label: 'ОфисПолис', href: '/stands/office/index.html', tone: 'office' },
     { label: 'ДатаПолис', href: '/stands/ops/index.html', tone: 'ops' }
   ];
+  const networkResources = [
+    { label: 'Тренажёры · 4 практикума', href: 'https://itsliventsev.github.io/netsys_trainer/' },
+    { label: 'Сетевой диск · 24 инструкции', href: 'https://itsliventsev.github.io/netsys_drive/' }
+  ];
   const isCurrent = test => { try { return test(path); } catch (error) { return false; } };
 
   /* ——— legacy chrome removal ——— */
@@ -278,12 +282,13 @@
     ...(standLinks.length ? [['Раздел стендов', standLinks]] : []),
     ['Разделы', navItems.map(item => [item.label, item.href, isCurrent(item.test)])],
     ['Практика', universes.map(item => [item.label, item.href, path.startsWith(item.href.replace(/\/index\.html$/, ''))])],
+    ['Сетевые ресурсы', networkResources.map(item => [item.label, item.href, false, true])],
     ['Ещё', [['Карта сайта', '/sitemap.html', path === '/sitemap.html'], ['RSS-лента', '/feed.xml', false], ['Панель преподавателя', '/admin.html', path === '/admin.html']]]
   ];
   drawer.innerHTML = '<div class="ui-drawer-head"><span class="ui-brand-word">itsliventsev<span class="ui-brand-dot">.</span></span>'
     + '<button class="ui-iconbtn" type="button" data-ui-drawer-close aria-label="Закрыть меню">' + svg('close') + '</button></div>'
     + drawerGroups.map(([caption, links]) => '<div class="ui-drawer-group"><p class="ui-drawer-caption">' + caption + '</p>'
-      + links.map(([label, href, current]) => '<a class="ui-drawer-link" href="' + href + '"' + (current ? ' aria-current="page"' : '') + '>' + label + '<span>↗</span></a>').join('')
+      + links.map(([label, href, current, external]) => '<a class="ui-drawer-link" href="' + href + '"' + (current ? ' aria-current="page"' : '') + (external ? ' target="_blank" rel="noopener"' : '') + '>' + label + '<span aria-hidden="true">' + (external ? '↗' : '→') + '</span>' + (external ? '<span class="sr-only"> (откроется в новой вкладке)</span>' : '') + '</a>').join('')
       + '</div>').join('');
   const overlay = doc.createElement('div');
   overlay.className = 'ui-overlay';
@@ -372,6 +377,9 @@
   let index = null, loadingIndex = false, active = -1;
 
   const commands = [
+    { id: 'go-practice', label: 'Открыть практику', desc: 'три пространства · задания и автопроверка', icon: 'network', run: () => { location.href = '/stands/index.html'; } },
+    { id: 'go-trainer', label: 'Открыть сетевые тренажёры', desc: '4 практикума · отдельный сайт', icon: 'network', run: () => { window.open(networkResources[0].href, '_blank', 'noopener'); } },
+    { id: 'go-drive', label: 'Открыть сетевой диск', desc: '24 инструкции · отдельный сайт', icon: 'archive', run: () => { window.open(networkResources[1].href, '_blank', 'noopener'); } },
     { id: 'go-projects', label: 'Перейти в «Проекты»', desc: '/projects.html', icon: 'projects', run: () => { location.href = '/projects.html'; } },
     { id: 'go-articles', label: 'Перейти в «Статьи»', desc: '/articles.html', icon: 'document', run: () => { location.href = '/articles.html'; } },
     { id: 'go-notes', label: 'Перейти в «Заметки»', desc: '/blog.html', icon: 'notes', run: () => { location.href = '/blog.html'; } },
@@ -388,6 +396,17 @@
       return url.origin === location.origin ? url.pathname + url.search + url.hash : null;
     } catch (error) { return null; }
   };
+  const externalResource = value => networkResources.find(item => item.href === value) || null;
+  const networkSearchItems = networkResources.map((item, index) => ({
+    title: item.label,
+    url: item.href,
+    category: 'Сетевые ресурсы',
+    description: index === 0
+      ? 'Пошаговая практика: T568B, розетка, квест-смена и коммутационная панель.'
+      : 'Инструкции по развёртыванию стенда: виртуальная сеть, DNS, DHCP, базы данных и мониторинг.',
+    content: 'учебная сеть кабель лабораторная практика инструкции файловый диск',
+    tags: 'сеть практика обучение инструкции'
+  }));
   const normalize = value => String(value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ё/g, 'е').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 
   /* Поиск прощает опечатки: «во lan» находит VLAN, «комутатор» — коммутатор.
@@ -445,12 +464,32 @@
     });
     hint.textContent = (active + 1) + ' из ' + items.length;
   }
+  function appendSearchResult(item) {
+    const local = localUrl(item.url);
+    const external = externalResource(item.url);
+    if (!local && !external) return;
+    const link = doc.createElement('a');
+    link.className = 'ui-search-result';
+    link.href = local || external.href;
+    link.setAttribute('role', 'option');
+    if (external) {
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.addEventListener('click', () => { if (dialog.open) dialog.close(); });
+    }
+    link.innerHTML = svg(external ? 'network' : 'arrow-right')
+      + '<span><strong>' + esc(item.title) + '</strong><small>' + esc(item.category || '')
+      + (item.description ? ' · ' + esc(item.description) : '') + '</small>'
+      + (external ? '<span class="sr-only"> (откроется в новой вкладке)</span>' : '')
+      + '</span><span class="ui-search-result-meta" aria-hidden="true">' + (external ? '↗' : '↵') + '</span>';
+    results.append(link);
+  }
   function renderCommands(query) {
     const terms = normalize(query.replace(/^>/, '')).split(' ').filter(Boolean);
     const found = commands.filter(command => terms.every(term => normalize(command.id + ' ' + command.label + ' ' + command.desc).includes(term)));
     results.replaceChildren();
     if (!found.length) {
-      results.innerHTML = '<div class="ui-empty">Команда не найдена. Попробуйте go-projects, toggle-theme или copy-link.</div>';
+      results.innerHTML = '<div class="ui-empty">Команда не найдена. Попробуйте go-practice, go-trainer, go-drive или toggle-theme.</div>';
       hint.textContent = '0 команд';
       active = -1;
       return;
@@ -476,7 +515,8 @@
     if (query.trim().startsWith('>')) { renderCommands(query); return; }
     if (!index) return;
     const terms = normalize(query).split(' ').filter(Boolean);
-    const scored = index.map(item => {
+    const searchable = index.concat(networkSearchItems);
+    const scored = searchable.map(item => {
       const title = normalize(item.title), category = normalize(item.category), content = normalize(item.content + ' ' + item.description);
       let score = 0;
       terms.forEach(term => {
@@ -495,7 +535,7 @@
       const fixed = vocabulary ? suggestTerms(terms) : terms;
       const changed = fixed.some((term, i) => term !== terms[i]);
       if (changed) {
-        const retry = index.map(item => {
+        const retry = searchable.map(item => {
           const title = normalize(item.title), category = normalize(item.category), content = normalize(item.content + ' ' + item.description);
           let score = 0;
           fixed.forEach(term => {
@@ -512,14 +552,7 @@
           note.className = 'ui-search-group-caption';
           note.textContent = 'Возможно, вы имели в виду: ' + fixed.join(' ');
           results.append(note);
-          retry.forEach(({ item }) => {
-            const link = doc.createElement('a');
-            link.className = 'ui-search-result';
-            link.href = localUrl(item.url);
-            link.setAttribute('role', 'option');
-            link.innerHTML = svg('arrow-right') + '<span><strong>' + esc(item.title) + '</strong><small>' + esc(item.category || '') + (item.description ? ' · ' + esc(item.description) : '') + '</small></span><span class="ui-search-result-meta">↵</span>';
-            results.append(link);
-          });
+          retry.forEach(({ item }) => appendSearchResult(item));
           hint.textContent = 'Похоже на «' + fixed.join(' ') + '»';
           setActive(0);
           return;
@@ -530,14 +563,7 @@
       active = -1;
       return;
     }
-    scored.forEach(({ item }) => {
-      const link = doc.createElement('a');
-      link.className = 'ui-search-result';
-      link.href = localUrl(item.url);
-      link.setAttribute('role', 'option');
-      link.innerHTML = svg('arrow-right') + '<span><strong>' + esc(item.title) + '</strong><small>' + esc(item.category || '') + (item.description ? ' · ' + esc(item.description) : '') + '</small></span><span class="ui-search-result-meta">↵</span>';
-      results.append(link);
-    });
+    scored.forEach(({ item }) => appendSearchResult(item));
     hint.textContent = scored.length + ' результатов';
     setActive(0);
   }
@@ -555,7 +581,7 @@
       .then(data => {
         const items = Array.isArray(data) ? data : (data && Array.isArray(data.items) ? data.items : []);
         index = items.filter(item => item && typeof item.title === 'string' && localUrl(item.url));
-        vocabulary = vocabularyOf(index);
+        vocabulary = vocabularyOf(index.concat(networkSearchItems));
         loadingIndex = false;
         renderSearch(input.value);
       })

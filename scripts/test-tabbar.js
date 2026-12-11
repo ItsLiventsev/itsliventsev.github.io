@@ -43,8 +43,31 @@ assert(subbarLinks.length >= 5, 'в подбаре мало ссылок раз�
 const standGroup = group(stand, 'Раздел стендов');
 assert(standGroup, 'в меню стенда нет группы «Раздел стендов»');
 assert.deepEqual(hrefs(standGroup), hrefs(subbar), 'меню должно повторять ссылки подбара один в один');
-assert(group(stand, 'Разделы') && group(stand, 'Практика') && group(stand, 'Ещё'),
+assert(group(stand, 'Разделы') && group(stand, 'Практика') && group(stand, 'Сетевые ресурсы') && group(stand, 'Ещё'),
   'общие группы меню должны остаться рядом');
+assert(hrefs(group(stand, 'Разделы')).includes('/archive.html')
+  && hrefs(group(stand, 'Разделы')).includes('/faq.html'),
+  'разделы, скрытые на узкой desktop-шапке, остаются доступны из меню');
+const responsiveShell = fs.readFileSync(path.join(ROOT, 'assets/base.css'), 'utf8');
+const compactNav = responsiveShell.slice(responsiveShell.indexOf('@media (max-width: 1180px)'), responsiveShell.indexOf('@media (max-width: 1080px)'));
+assert(compactNav.includes('.ui-navlink:nth-last-child(-n+2) { display: none; }')
+  && compactNav.includes('.ui-menu-open { display: inline-flex; }'),
+  'кнопка полного меню должна появляться одновременно со скрытием последних пунктов навигации');
+const resourceGroup = group(stand, 'Сетевые ресурсы');
+assert.deepEqual(hrefs(resourceGroup), [
+  'https://itsliventsev.github.io/netsys_trainer/',
+  'https://itsliventsev.github.io/netsys_drive/'
+], 'общая оболочка должна открывать оба внешних учебных ресурса');
+for (const link of resourceGroup.querySelectorAll('a')) {
+  assert.equal(link.target, '_blank', 'внешний ресурс открывается отдельно');
+  assert(link.rel.includes('noopener'), 'внешняя вкладка защищена noopener');
+  assert(link.querySelector('span[aria-hidden="true"]')?.textContent === '↗',
+    'внешний ресурс визуально отмечен стрелкой наружу');
+  assert(link.querySelector('.sr-only')?.textContent.includes('новой вкладке'),
+    'внешнее открытие должно быть объявлено скринридеру');
+}
+assert(stand.querySelector('.ui-drawer-link[href="/stands/index.html"] span[aria-hidden="true"]')?.textContent === '→',
+  'внутренняя навигация должна показывать внутреннюю стрелку, не внешний ↗');
 assert(!subbar.querySelector('.st-nav-admin'), 'служебную ссылку «преподавателю» в меню не тащим');
 
 /* 2. Остальные страницы: тот же таббар, без группы стендов */
