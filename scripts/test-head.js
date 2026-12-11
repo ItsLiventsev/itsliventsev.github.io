@@ -17,7 +17,7 @@ function pages(dir = '.', acc = []) {
     if (dir === '.' && SKIP_DIRS.has(item.name)) continue;
     const relative = dir === '.' ? item.name : dir + '/' + item.name;
     if (item.isDirectory()) pages(relative, acc);
-    else if (item.name.endsWith('.html')) acc.push(relative);
+    else if (item.name.endsWith('.html') && !/^yandex_[a-f0-9]+\.html$/.test(relative)) acc.push(relative);
   }
   return acc;
 }

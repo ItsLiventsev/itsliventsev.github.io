@@ -34,11 +34,17 @@ THIN_WORDS = 350
 
 def pages():
     acc = []
+    verification_files = {
+        'yandex_74e6f2b7e422703c.html',
+        'yandex_be1b9be51092fcd8.html',
+    }
     for base, dirs, files in os.walk(ROOT):
         dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
         for name in files:
-            if name.endswith('.html'):
-                acc.append(os.path.relpath(os.path.join(base, name), ROOT).replace(os.sep, '/'))
+            rel = os.path.relpath(os.path.join(base, name), ROOT).replace(os.sep, '/')
+            # Ownership tokens are intentionally plain-text files, not indexable pages.
+            if name.endswith('.html') and rel not in verification_files:
+                acc.append(rel)
     return sorted(acc)
 
 

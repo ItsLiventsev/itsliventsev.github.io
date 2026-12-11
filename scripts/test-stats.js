@@ -43,7 +43,11 @@ const routesLink = index.match(/Все маршруты · (\d+)/);
 assert(routesLink, 'ссылка «Все маршруты» должна показывать число');
 assert.equal(Number(routesLink[1]), numbers.routes, 'ссылка «Все маршруты» расходится со счётом страниц стендов');
 
-/* 3. Каталог проектов: та же пара чисел */
+/* 3. Хаб пространств и каталог проектов: одно число работ на всех входах */
+const standsHub = read('stands/index.html');
+assert(standsHub.includes('<span>' + numbers.works + ' практические работы</span>'),
+  'хаб учебных пространств расходится с общим числом заданий');
+
 const projects = read('projects.html');
 const catalog = projects.match(/(\d+) пространства<\/span>[\s\S]{0,120}?(\d+) работы?<\/span>/);
 assert(catalog, 'в каталоге проектов должна быть пара «пространства · работы»');

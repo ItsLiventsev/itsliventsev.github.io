@@ -22,7 +22,13 @@ function walk(dir, pattern) {
   return output;
 }
 const html = walk('.', /\.html$/);
-const contentPages = html.filter(file => file !== 'assets/offline.html');
+/* Yandex ownership challenges are plain-text tokens served at the site root,
+   not web pages. Keep them in the repository, but outside page contracts. */
+const verificationFiles = new Set([
+  'yandex_74e6f2b7e422703c.html',
+  'yandex_be1b9be51092fcd8.html'
+]);
+const contentPages = html.filter(file => file !== 'assets/offline.html' && !verificationFiles.has(file));
 const stands = html.filter(file => file.startsWith('stands/'));
 
 /* 74 базовых маршрута + страницы базы знаний (заметки, указатель рубрик, сами
@@ -417,8 +423,10 @@ for (const file of ['projects/esports.html', 'projects/navigation.html']) {
   ok((strip.match(/data-state="work"/g) || []).length === 2, 'лента: в каждой копии ровно один текущий шаг');
   ok((strip.match(/class="iter-bar"/g) || []).length === 2, 'лента: у текущего шага должна быть полоска прогресса');
   ok((strip.match(/<time class="iter-time">/g) || []).length === 18, 'лента: у каждой строки своё время');
-  ok(strip.includes('121 страница') && strip.includes('122 записи') && strip.includes('45 связей'),
-    'лента: числа должны совпадать с картой сайта и индексом');
+  ok(strip.includes('170 страниц') && strip.includes('151 запись') && strip.includes('45 связей'),
+    'демо-лента: показатели должны совпадать с текущими страницами, индексом и графом');
+  ok(strip.includes('не live-статус CI') && strip.includes('Демонстрационная лента'),
+    'демо-лента должна явно отличаться от реального статуса CI');
   ok(!/76 страниц|72 страниц|74 термина/.test(strip), 'лента: в текстах остались устаревшие числа');
   ok(strip.includes('<p class="sr-only">'), 'лента: нужен sr-only пересказ для скринридеров');
   /* Версия статики — хэш в адресе, поэтому ссылку сверяем без привязки к конкретному токену. */

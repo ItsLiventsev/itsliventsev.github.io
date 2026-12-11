@@ -67,7 +67,11 @@ for root, dirs, files in os.walk(ROOT):
     dirs[:] = [d for d in dirs if not d.startswith('.') and d not in ('node_modules',)]
     for fn in files:
         if fn.endswith('.html'):
-            pages.append(os.path.relpath(os.path.join(root, fn), ROOT))
+            relative = os.path.relpath(os.path.join(root, fn), ROOT)
+            # Yandex ownership tokens are served verbatim, not page documents.
+            if relative in {'yandex_74e6f2b7e422703c.html', 'yandex_be1b9be51092fcd8.html'}:
+                continue
+            pages.append(relative)
 
 for p in sorted(pages):
     parser = P(p)
