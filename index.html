@@ -14,10 +14,10 @@
 <!-- CRITICAL:START -->
 <style id="critical-home">
 /* ==========================================================================
-   itsliventsev · design tokens v13 «Витрина» · 2026
-   Светлая серая canvas + белые карточки + чёрные пилюли. Golos Text ведёт
-   интерфейс и заголовки, Literata остаётся голосом длинного текста,
-   JetBrains Mono — коды и метаданные. Каждое значение живёт здесь:
+   itsliventsev · design tokens v14 «Сигнал» · 2026
+   Тёплая бумага с точечной фактурой, белые карточки, глиняный сигнал.
+   Golos Display ведёт заголовки, Literata — голос курсива и длинного текста,
+   JetBrains Mono — метки и машинные чипы. Каждое значение живёт здесь:
    в компонентах нет литералов.
    ========================================================================== */
 
@@ -162,17 +162,21 @@
   --u-fs-2xl: 2rem;      /* 32 */
   --u-fs-3xl: 2.5rem;    /* 40 */
   --u-fs-4xl: 3.25rem;   /* 52 */
-  --u-fs-page-title: clamp(var(--u-fs-2xl), 5vw, var(--u-fs-4xl)); /* обложка раздела */
+  --u-fs-page-title: clamp(2.25rem, 5.2vw, 3.5rem);  /* обложка раздела */
   --u-fs-card-title: clamp(1.75rem, 4vw, var(--u-fs-3xl));         /* заголовок внутри карточки */
+  --u-fs-hero: clamp(2.35rem, 5.8vw, 4.4rem);        /* плакатный h1 первого экрана */
+  --u-fs-display: clamp(2rem, 4.4vw, 3.1rem);        /* крупные числа и акценты */
 
   --u-lh-tight: 1.04;
   --u-lh-snug: 1.14;
   --u-lh-ui: 1.5;
   --u-lh-read: 1.68;
+  --u-lh-hero: 0.98;
 
   --u-ls-display: -0.032em;
   --u-ls-ui: -0.008em;
   --u-ls-mono: 0.08em;
+  --u-ls-hero: -0.045em;
 
   /* ——— Space: 4 → 96, single rhythm ——— */
   --u-s1: 4px;
@@ -197,10 +201,11 @@
   --u-card-pad: clamp(20px, 2.6vw, 32px);
   --u-card-gap: 12px;
 
-  /* ——— Elevation: cards lift by a hair, never a hard drop shadow ——— */
+  /* ——— Elevation: cards lift by a hair; key tiles add a tactile hard offset ——— */
   --u-shadow-1: 0 1px 2px rgba(20, 19, 14, 0.06);
   --u-shadow-2: 0 2px 6px rgba(20, 19, 14, 0.05), 0 18px 40px -28px rgba(20, 19, 14, 0.4);
   --u-shadow-3: 0 30px 70px -30px rgba(20, 19, 14, 0.45);
+  --u-shadow-hard: 4px 4px 0 var(--u-ink);
 
   /* ——— Layout ——— */
   --u-max: 1280px;
@@ -212,9 +217,13 @@
 
   /* ——— Motion: short, physical, optional ——— */
   --u-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --u-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --u-ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
   --u-dur-1: 120ms;
   --u-dur-2: 200ms;
   --u-dur-3: 320ms;
+  --u-dur-4: 520ms;
+  --u-dur-5: 700ms;
 
   /* ——— Focus ring, contrast-safe on paper and ink ——— */
   --u-focus: 0 0 0 2px var(--u-paper), 0 0 0 4px var(--u-accent);
@@ -286,24 +295,36 @@ body { --u-area: var(--u-accent); --u-area-soft: var(--u-accent-soft); }
   margin-block-start: var(--u-s5);
   padding: var(--u-card-pad);
   border-radius: var(--u-r-xl);
-  background: var(--u-surface);
-  box-shadow: var(--u-shadow-2);
+  background:
+    radial-gradient(120% 120% at 100% 0%, var(--u-accent-soft) 0%, transparent 52%),
+    var(--u-surface);
+  box-shadow: var(--u-shadow-2), inset 0 0 0 1px var(--u-line);
 }
 
 .home-hero h1 {
   margin: 0 0 var(--u-s5);
-  max-width: 22ch;
-  font-size: clamp(1.9rem, 3.5vw, 3.05rem);
-  line-height: 1.03;
+  max-width: 18ch;
+  font-size: var(--u-fs-hero);
+  line-height: var(--u-lh-hero);
   font-weight: 700;
-  letter-spacing: -0.04em;
+  letter-spacing: var(--u-ls-hero);
   text-wrap: balance;
 }
 
 .home-hero h1 em {
-  font-style: normal;
+  display: inline-block;
+  font-family: var(--u-font-serif);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   color: var(--u-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.1em;
+  text-decoration-color: color-mix(in srgb, var(--u-accent) 55%, transparent);
 }
+
+.home-hero .home-eyebrow { margin-block-end: var(--u-s4); }
 
 .home-lede {
   max-width: 54ch;
@@ -317,6 +338,50 @@ body { --u-area: var(--u-accent); --u-area-soft: var(--u-accent-soft); }
 
 .home-actions .ui-btn { min-height: 46px; padding-inline: var(--u-s6); }
 
+@media (prefers-reduced-motion: no-preference) {
+.home-hero h1 { animation: u-hero-rise 520ms var(--u-ease-out) both; }
+ }
+
+@media (prefers-reduced-motion: no-preference) {
+.home-hero .home-eyebrow { animation: u-hero-rise 520ms var(--u-ease-out) 60ms both; }
+ }
+
+@media (prefers-reduced-motion: no-preference) {
+.home-lede { animation: u-hero-rise 520ms var(--u-ease-out) 120ms both; }
+ }
+
+@media (prefers-reduced-motion: no-preference) {
+.home-actions { animation: u-hero-rise 520ms var(--u-ease-out) 180ms both; }
+ }
+
+@media (prefers-reduced-motion: no-preference) {
+.home-stats li { animation: u-hero-rise 520ms var(--u-ease-out) both; }
+ }
+
+@media (prefers-reduced-motion: no-preference) {
+.home-stats li:nth-child(1) { animation-delay: 60ms; }
+ }
+
+@media (prefers-reduced-motion: no-preference) {
+.home-stats li:nth-child(2) { animation-delay: 120ms; }
+ }
+
+@media (prefers-reduced-motion: no-preference) {
+.home-stats li:nth-child(3) { animation-delay: 180ms; }
+ }
+
+@media (prefers-reduced-motion: no-preference) {
+.home-stats li:nth-child(4) { animation-delay: 240ms; }
+ }
+
+@media (prefers-reduced-motion: no-preference) {
+.home-stats li:nth-child(5) { animation-delay: 300ms; }
+ }
+
+@media (prefers-reduced-motion: no-preference) {
+.home-hero h1 em { animation: u-hero-pop 520ms var(--u-ease-spring) 260ms both; }
+ }
+
 @media (max-width: 1080px) {
 .home-hero { grid-template-columns: minmax(0, 1fr); padding: var(--u-s6); }
  }
@@ -326,7 +391,7 @@ body { --u-area: var(--u-accent); --u-area-soft: var(--u-accent-soft); }
  }
 
 @media (max-width: 760px) {
-.home-hero h1 { font-size: clamp(1.85rem, 8.4vw, 2.6rem); }
+.home-hero h1 { font-size: clamp(1.95rem, 9vw, 2.6rem); }
  }
 
 @media (max-width: 760px) {
@@ -427,13 +492,13 @@ body { --u-area: var(--u-accent); --u-area-soft: var(--u-accent-soft); }
 .home-stats { padding-block-start: var(--u-s4); }
 </style>
 <!-- CRITICAL:END -->
-<link rel="stylesheet" href="/assets/tokens.css?v=d777ff20" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="/assets/tokens.css?v=d777ff20"></noscript>
-<link rel="stylesheet" href="/assets/base.css?v=ac185707">
-<link rel="stylesheet" href="/assets/pages.css?v=689c0476" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="/assets/pages.css?v=689c0476"></noscript>
-<link rel="stylesheet" href="/assets/home.css?v=e96f75fb" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="/assets/home.css?v=e96f75fb"></noscript>
+<link rel="stylesheet" href="/assets/tokens.css?v=58b97b57" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/assets/tokens.css?v=58b97b57"></noscript>
+<link rel="stylesheet" href="/assets/base.css?v=5aa04c93">
+<link rel="stylesheet" href="/assets/pages.css?v=16f84f32" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/assets/pages.css?v=16f84f32"></noscript>
+<link rel="stylesheet" href="/assets/home.css?v=77c14365" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/assets/home.css?v=77c14365"></noscript>
 <link rel="preconnect" href="https://api.github.com">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/">
@@ -465,8 +530,9 @@ body { --u-area: var(--u-accent); --u-area-soft: var(--u-accent-soft); }
 
   <section class="home-hero" id="about" aria-labelledby="home-title">
     <div class="home-hero-main">
-      <h1 id="home-title">Учу сети и системы <em>на практике</em>, а не на слайдах</h1>
-      <p class="home-lede">Готовлю сетевых и системных администраторов: студент собирает инфраструктуру руками — от первой команды в консоли до проекта локальной сети. Искусственный интеллект изучаю постепенно и применяю там, где он действительно экономит время.</p>
+      <p class="ui-eyebrow home-eyebrow"><span class="ui-emoji" aria-hidden="true">🛠️</span> практика, а не теория</p>
+      <h1 id="home-title">Учу сети и системы <em>руками</em>, не слайдами</h1>
+      <p class="home-lede">Студент собирает инфраструктуру сам: от первой команды в консоли до проекта локальной сети. ИИ — на черновиках и автопроверке, не на объяснениях.</p>
       <div class="home-actions">
         <a class="ui-btn ui-btn--primary" href="#practice" data-continue>Открыть практику</a>
         <a class="ui-btn" href="#experience">Опыт и квалификация</a>
@@ -484,12 +550,12 @@ body { --u-area: var(--u-accent); --u-area-soft: var(--u-accent-soft); }
   <section class="ui-section" id="checks" aria-labelledby="checks-title">
     <div class="ui-section-head">
       <div>
-        <p class="ui-eyebrow">как проверяется сайт</p>
+        <p class="ui-eyebrow"><span class="ui-emoji" aria-hidden="true">✅</span> как проверяется сайт</p>
         <h2 id="checks-title">Проверки вместо демо-статуса</h2>
-        <p>Каждый пуш запускает <code>verify</code> в GitHub Actions: статику и контраст, поиск и каталог, стенды и браузерные сценарии. Живые запуски и история — в <a class="ui-inline-link" href="https://github.com/ItsLiventsev/itsliventsev.github.io/actions" target="_blank" rel="noopener">Actions GitHub <span aria-hidden="true">↗</span></a>.</p>
+        <p>Каждый пуш гоняет <code>verify</code> в GitHub Actions: статику и контраст, поиск и каталог, стенды и браузерные сценарии. Если что-то сломалось — это видно до публикации. Живые запуски и история — в <a class="ui-inline-link" href="https://github.com/ItsLiventsev/itsliventsev.github.io/actions" target="_blank" rel="noopener">Actions GitHub <span aria-hidden="true">↗</span></a>.</p>
       </div>
     </div>
-    <dl class="def-list">
+    <dl class="def-list checks-grid">
       <div class="def-row">
         <dt>разметка и ссылки</dt>
         <dd><strong>Один заголовок и ноль битых ссылок</strong><p>У каждой страницы ровно один <code>h1</code>, нет дублей <code>id</code> и битых внутренних ссылок; поисковый индекс собирается из разметки.</p></dd>
@@ -513,7 +579,7 @@ body { --u-area: var(--u-accent); --u-area-soft: var(--u-accent-soft); }
     <a class="home-path" href="#practice">
       <span class="home-path-icon" aria-hidden="true"><svg class="ui-icon" viewBox="0 0 24 24"><use href="/assets/icons.svg#network"></use></svg></span>
       <span class="home-path-num">01</span>
-      <span><strong>Практика</strong><small>Три пространства с заданиями и проверкой</small></span>
+      <span><strong>Практика</strong><small>Три пространства: теория, задача, автопроверка</small></span>
       <span class="home-path-arrow" aria-hidden="true">→</span>
     </a>
     <a class="home-path" href="#materials">
@@ -539,7 +605,7 @@ body { --u-area: var(--u-accent); --u-area-soft: var(--u-accent-soft); }
   <section class="ui-section" id="practice" aria-labelledby="practice-title">
     <div class="ui-section-head">
       <div>
-        <p class="ui-eyebrow">практика</p>
+        <p class="ui-eyebrow"><span class="ui-emoji" aria-hidden="true">🧭</span> практика</p>
         <h2 id="practice-title">Три пространства</h2>
         <p>42 работы в трёх пространствах: короткая теория, задача руками, автопроверка. Начинать можно с любого — прогресс не запирается.</p>
       </div>
@@ -576,7 +642,7 @@ body { --u-area: var(--u-accent); --u-area-soft: var(--u-accent-soft); }
   <section class="ui-section" id="materials" aria-labelledby="materials-title">
     <div class="ui-section-head">
       <div>
-        <p class="ui-eyebrow">материалы</p>
+        <p class="ui-eyebrow"><span class="ui-emoji" aria-hidden="true">🗂️</span> материалы</p>
         <h2 id="materials-title">Проекты и публикации</h2>
       </div>
       <a class="ui-inline-link" href="sitemap.html">Все разделы <span aria-hidden="true">→</span></a>
@@ -609,7 +675,7 @@ body { --u-area: var(--u-accent); --u-area-soft: var(--u-accent-soft); }
       </article>
       <article class="bento-panel bento-panel--narrow" data-reading-shelf aria-labelledby="reading-title">
         <div class="bento-head">
-          <h2 id="reading-title">Библиотека</h2>
+          <h2 id="reading-title"><span class="ui-emoji" aria-hidden="true">📚</span> Библиотека</h2>
           <span class="ui-kicker">последнее</span>
         </div>
         <div class="feed-filters" data-reading-filters role="group" aria-label="Тип публикации">
@@ -629,7 +695,7 @@ body { --u-area: var(--u-accent); --u-area-soft: var(--u-accent-soft); }
   <section class="ui-section" id="resources" aria-labelledby="resources-title">
     <div class="ui-section-head">
       <div>
-        <p class="ui-eyebrow">для студентов</p>
+        <p class="ui-eyebrow"><span class="ui-emoji" aria-hidden="true">⚡</span> для студентов</p>
         <h2 id="resources-title">Материалы, которые открываются сразу</h2>
       </div>
       <span class="ui-kicker">на сайте и во внешних базах</span>
@@ -650,8 +716,8 @@ body { --u-area: var(--u-accent); --u-area-soft: var(--u-accent-soft); }
   <section class="ui-section journal" id="activity" data-activity aria-labelledby="activity-title">
     <div class="ui-section-head">
       <div>
-        <p class="ui-eyebrow">открытый журнал</p>
-        <h2 id="activity-title">Сайт собирается итерациями</h2>
+        <p class="ui-eyebrow"><span class="ui-emoji" aria-hidden="true">🔁</span> открытый журнал</p>
+        <h2 id="activity-title">Каждая правка видна в журнале</h2>
         <p>Материалы и интерфейс правятся по кругу: заметить → собрать → проверить → уточнить. Ниже — реальная история основной ветки из GitHub, без выдуманных цифр.</p>
       </div>
       <a class="ui-inline-link" href="https://github.com/ItsLiventsev/itsliventsev.github.io/commits/main" target="_blank" rel="noopener">Вся история <span aria-hidden="true">↗</span></a>
@@ -699,7 +765,7 @@ body { --u-area: var(--u-accent); --u-area-soft: var(--u-accent-soft); }
   <section class="ui-section" id="experience" aria-labelledby="experience-title">
     <div class="ui-section-head">
       <div>
-        <p class="ui-eyebrow">профиль</p>
+        <p class="ui-eyebrow"><span class="ui-emoji" aria-hidden="true">🎓</span> профиль</p>
         <h2 id="experience-title">Опыт, достижения, квалификация</h2>
       </div>
       <a class="ui-inline-link" href="mailto:livencev01@ya.ru">Написать <span aria-hidden="true">→</span></a>
@@ -752,7 +818,7 @@ body { --u-area: var(--u-accent); --u-area-soft: var(--u-accent-soft); }
   <section class="ui-section" id="contact" aria-labelledby="contact-title">
     <div class="ui-section-head">
       <div>
-        <p class="ui-eyebrow">на связи</p>
+        <p class="ui-eyebrow"><span class="ui-emoji" aria-hidden="true">✉️</span> на связи</p>
         <h2 id="contact-title">Контакты</h2>
       </div>
       <span class="ui-kicker">отвечаю в рабочие дни</span>

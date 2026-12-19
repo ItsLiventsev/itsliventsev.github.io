@@ -61,10 +61,55 @@
 
 .home-path-icon svg { width: 21px; height: 21px; }
 
-.home-path-num { display: none; }
+.home-path-num {
+  display: block;
+  color: var(--u-faint);
+  font-family: var(--u-font-mono);
+  font-size: var(--u-fs-2xs);
+  letter-spacing: var(--u-ls-mono);
+}
 
-/* Spaces: rows inside a single card, badge carries the code */
-.space-list { display: grid; gap: 8px; }
+/* Spaces: bento-сетка с асимметрией 7 / 5 / 12 колонок на десктопе */
+.space-list { display: grid; gap: var(--u-card-gap); grid-template-columns: minmax(0, 1fr); }
+
+@media (min-width: 1081px) {
+  .space-list { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .space-list > :nth-child(1) { grid-column: span 7; }
+  .space-list > :nth-child(2) { grid-column: span 5; }
+  .space-list > :nth-child(3) { grid-column: span 12; }
+}
+
+/* Проверки: четыре bento-плитки вместо строк таблицы.
+   Селекторы идут от .checks-grid и не называют общих классов строк —
+   иначе семейный слой пришлось бы подключать чужим страницам. */
+.checks-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--u-card-gap);
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.checks-grid > * {
+  display: block;
+  padding: var(--u-s5);
+  border-bottom: 0;
+  border-radius: var(--u-r-lg);
+  background: var(--u-surface);
+  box-shadow: var(--u-shadow-1);
+}
+
+.checks-grid > :first-child,
+.checks-grid > :last-child { padding: var(--u-s5); }
+
+.checks-grid dt { margin-block-end: var(--u-s2); font-family: var(--u-font-mono); font-size: var(--u-fs-2xs); font-weight: 500; letter-spacing: var(--u-ls-mono); }
+.checks-grid dd strong { font-size: var(--u-fs-md); }
+
+@media (max-width: 760px) {
+  .checks-grid { grid-template-columns: minmax(0, 1fr); }
+}
 
 .space-num {
   display: inline-flex;

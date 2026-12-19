@@ -21,10 +21,10 @@
 <!-- CRITICAL:START -->
 <style id="critical-knowledge">
 /* ==========================================================================
-   itsliventsev · design tokens v13 «Витрина» · 2026
-   Светлая серая canvas + белые карточки + чёрные пилюли. Golos Text ведёт
-   интерфейс и заголовки, Literata остаётся голосом длинного текста,
-   JetBrains Mono — коды и метаданные. Каждое значение живёт здесь:
+   itsliventsev · design tokens v14 «Сигнал» · 2026
+   Тёплая бумага с точечной фактурой, белые карточки, глиняный сигнал.
+   Golos Display ведёт заголовки, Literata — голос курсива и длинного текста,
+   JetBrains Mono — метки и машинные чипы. Каждое значение живёт здесь:
    в компонентах нет литералов.
    ========================================================================== */
 
@@ -169,17 +169,21 @@
   --u-fs-2xl: 2rem;      /* 32 */
   --u-fs-3xl: 2.5rem;    /* 40 */
   --u-fs-4xl: 3.25rem;   /* 52 */
-  --u-fs-page-title: clamp(var(--u-fs-2xl), 5vw, var(--u-fs-4xl)); /* обложка раздела */
+  --u-fs-page-title: clamp(2.25rem, 5.2vw, 3.5rem);  /* обложка раздела */
   --u-fs-card-title: clamp(1.75rem, 4vw, var(--u-fs-3xl));         /* заголовок внутри карточки */
+  --u-fs-hero: clamp(2.35rem, 5.8vw, 4.4rem);        /* плакатный h1 первого экрана */
+  --u-fs-display: clamp(2rem, 4.4vw, 3.1rem);        /* крупные числа и акценты */
 
   --u-lh-tight: 1.04;
   --u-lh-snug: 1.14;
   --u-lh-ui: 1.5;
   --u-lh-read: 1.68;
+  --u-lh-hero: 0.98;
 
   --u-ls-display: -0.032em;
   --u-ls-ui: -0.008em;
   --u-ls-mono: 0.08em;
+  --u-ls-hero: -0.045em;
 
   /* ——— Space: 4 → 96, single rhythm ——— */
   --u-s1: 4px;
@@ -204,10 +208,11 @@
   --u-card-pad: clamp(20px, 2.6vw, 32px);
   --u-card-gap: 12px;
 
-  /* ——— Elevation: cards lift by a hair, never a hard drop shadow ——— */
+  /* ——— Elevation: cards lift by a hair; key tiles add a tactile hard offset ——— */
   --u-shadow-1: 0 1px 2px rgba(20, 19, 14, 0.06);
   --u-shadow-2: 0 2px 6px rgba(20, 19, 14, 0.05), 0 18px 40px -28px rgba(20, 19, 14, 0.4);
   --u-shadow-3: 0 30px 70px -30px rgba(20, 19, 14, 0.45);
+  --u-shadow-hard: 4px 4px 0 var(--u-ink);
 
   /* ——— Layout ——— */
   --u-max: 1280px;
@@ -219,9 +224,13 @@
 
   /* ——— Motion: short, physical, optional ——— */
   --u-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --u-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --u-ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
   --u-dur-1: 120ms;
   --u-dur-2: 200ms;
   --u-dur-3: 320ms;
+  --u-dur-4: 520ms;
+  --u-dur-5: 700ms;
 
   /* ——— Focus ring, contrast-safe on paper and ink ——— */
   --u-focus: 0 0 0 2px var(--u-paper), 0 0 0 4px var(--u-accent);
@@ -511,11 +520,11 @@ body { --u-area: var(--u-accent); --u-area-soft: var(--u-accent-soft); }
 }
 </style>
 <!-- CRITICAL:END -->
-<link rel="stylesheet" href="/assets/tokens.css?v=d777ff20" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="/assets/tokens.css?v=d777ff20"></noscript>
-<link rel="stylesheet" href="/assets/base.css?v=ac185707">
-<link rel="stylesheet" href="/assets/pages.css?v=689c0476" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="/assets/pages.css?v=689c0476"></noscript>
+<link rel="stylesheet" href="/assets/tokens.css?v=58b97b57" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/assets/tokens.css?v=58b97b57"></noscript>
+<link rel="stylesheet" href="/assets/base.css?v=5aa04c93">
+<link rel="stylesheet" href="/assets/pages.css?v=16f84f32" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/assets/pages.css?v=16f84f32"></noscript>
 <link rel="stylesheet" href="/assets/knowledge.css?v=3a3949dd" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="/assets/knowledge.css?v=3a3949dd"></noscript>
   <!-- SEO:AUTO:START -->

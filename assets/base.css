@@ -15,7 +15,10 @@ html {
 body {
   margin: 0;
   min-height: 100dvh;
-  background: var(--u-paper);
+  background-color: var(--u-paper);
+  /* Точная бумажная фактура: редкая сетка точек, нарисованная токенами темы. */
+  background-image: radial-gradient(color-mix(in srgb, var(--u-ink) 8%, transparent) 0.75px, transparent 0.75px);
+  background-size: 22px 22px;
   color: var(--u-ink);
   font-family: var(--u-font-ui);
   font-size: var(--u-fs-base);
@@ -466,18 +469,33 @@ svg.ui-icon,
   align-items: center;
   gap: var(--u-s2);
   margin: 0 0 var(--u-s3);
-  font-family: var(--u-font-ui);
-  font-size: var(--u-fs-sm);
-  font-weight: 600;
-  letter-spacing: 0;
+  padding: 3px 10px 3px 9px;
+  border-radius: var(--u-r-pill);
+  background: var(--u-surface);
+  box-shadow: inset 0 0 0 1px var(--u-line);
+  font-family: var(--u-font-mono);
+  font-size: var(--u-fs-2xs);
+  font-weight: 500;
+  letter-spacing: 0.02em;
   color: var(--u-muted);
 }
 .ui-eyebrow::before {
   content: "";
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 2px;
   background: var(--u-accent);
+}
+/* Эмодзи-акцент: только декоративный знак в тексте (aria-hidden), не иконка. */
+.ui-emoji {
+  display: inline-block;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 1.02em;
+  line-height: 1;
+  letter-spacing: 0;
+  vertical-align: -0.06em;
 }
 .ui-tag {
   display: inline-flex;
@@ -560,9 +578,9 @@ svg.ui-icon,
 .ui-section-head h2 {
   margin: 0;
   font-family: var(--u-font-display);
-  font-size: var(--u-fs-2xl);
-  font-weight: 400;
-  line-height: 1.12;
+  font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.06;
   letter-spacing: var(--u-ls-display);
 }
 .ui-section-head p { margin: var(--u-s2) 0 0; max-width: 56ch; color: var(--u-muted); }
@@ -790,6 +808,23 @@ dialog.ui-search::backdrop { background: color-mix(in srgb, var(--u-ink) 42%, tr
 .ui-reveal.is-revealed { transform: none; }
 @media (prefers-reduced-motion: reduce) {
   .ui-reveal { transform: none; transition: none; }
+}
+
+/* ——— Переход между страницами: прогрессивное улучшение 2026 ———
+   Браузеры без поддержки просто переходят мгновенно; движение отключается
+   при prefers-reduced-motion. */
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation-duration: 220ms; animation-timing-function: var(--u-ease); }
+  .ui-emoji { transition: transform var(--u-dur-2) var(--u-ease-spring); }
+  h2:hover .ui-emoji,
+  .ui-eyebrow:hover .ui-emoji,
+  .home-path:hover .ui-emoji { transform: rotate(-8deg) scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) { animation: none; }
 }
 
 /* ==========================================================================

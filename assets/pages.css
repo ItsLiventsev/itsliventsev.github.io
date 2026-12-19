@@ -1,15 +1,9 @@
 /* ==========================================================================
-   itsliventsev · pages.css — v13 «Витрина»
-   Светлый canvas, белые карточки, крупные числа, пилюли. Заголовки — Golos
-   Text, длинный текст — Literata. Композиции собираются из карточек, а не
-   из линеек: линейка остаётся только внутри карточки.
-   ========================================================================== */
-
-/* ==========================================================================
-   itsliventsev · pages.css — v13 «Витрина»
-   Светлый canvas, белые карточки, крупные числа, пилюли. Заголовки — Golos
-   Text, длинный текст — Literata. Композиции собираются из карточек, а не
-   из линеек: линейка остаётся только внутри карточки.
+   itsliventsev · pages.css — v14 «Сигнал»
+   Editorial-минимализм с кинетикой на токенах: тёплая бумага, белые карточки,
+   глиняный сигнал, плакатный h1 с серифным курсивом Literata, моно-чипы и
+   асимметричные плитки. Композиции собираются из карточек, а не из линеек:
+   линейка остаётся только внутри карточки.
    ========================================================================== */
 
 /* ==========================================================================
@@ -22,24 +16,36 @@
   margin-block-start: var(--u-s5);
   padding: var(--u-card-pad);
   border-radius: var(--u-r-xl);
-  background: var(--u-surface);
-  box-shadow: var(--u-shadow-2);
+  background:
+    radial-gradient(120% 120% at 100% 0%, var(--u-accent-soft) 0%, transparent 52%),
+    var(--u-surface);
+  box-shadow: var(--u-shadow-2), inset 0 0 0 1px var(--u-line);
 }
 
 .home-hero h1 {
   margin: 0 0 var(--u-s5);
-  max-width: 22ch;
-  font-size: clamp(1.9rem, 3.5vw, 3.05rem);
-  line-height: 1.03;
+  max-width: 18ch;
+  font-size: var(--u-fs-hero);
+  line-height: var(--u-lh-hero);
   font-weight: 700;
-  letter-spacing: -0.04em;
+  letter-spacing: var(--u-ls-hero);
   text-wrap: balance;
 }
 
 .home-hero h1 em {
-  font-style: normal;
+  display: inline-block;
+  font-family: var(--u-font-serif);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   color: var(--u-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.1em;
+  text-decoration-color: color-mix(in srgb, var(--u-accent) 55%, transparent);
 }
+
+.home-hero .home-eyebrow { margin-block-end: var(--u-s4); }
 
 .home-lede {
   max-width: 54ch;
@@ -53,10 +59,36 @@
 
 .home-actions .ui-btn { min-height: 46px; padding-inline: var(--u-s6); }
 
-/* “Where to start”: four shortcut tiles, one row on desktop */
+/* Появление первого экрана: только transform, без прозрачности — контраст
+   и замеры axe не зависят от кадров анимации. */
+@keyframes u-hero-rise {
+  from { transform: translateY(18px); }
+  to { transform: none; }
+}
+
+@keyframes u-hero-pop {
+  from { transform: scale(0.94); }
+  to { transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-hero h1 { animation: u-hero-rise 520ms var(--u-ease-out) both; }
+  .home-hero .home-eyebrow { animation: u-hero-rise 520ms var(--u-ease-out) 60ms both; }
+  .home-lede { animation: u-hero-rise 520ms var(--u-ease-out) 120ms both; }
+  .home-actions { animation: u-hero-rise 520ms var(--u-ease-out) 180ms both; }
+  .home-stats li { animation: u-hero-rise 520ms var(--u-ease-out) both; }
+  .home-stats li:nth-child(1) { animation-delay: 60ms; }
+  .home-stats li:nth-child(2) { animation-delay: 120ms; }
+  .home-stats li:nth-child(3) { animation-delay: 180ms; }
+  .home-stats li:nth-child(4) { animation-delay: 240ms; }
+  .home-stats li:nth-child(5) { animation-delay: 300ms; }
+  .home-hero h1 em { animation: u-hero-pop 520ms var(--u-ease-spring) 260ms both; }
+}
+
+/* “Where to start”: четыре плитки с асимметричной шириной — 1.35fr · 1fr · 1fr · 1.15fr */
 .home-paths {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.15fr);
   gap: var(--u-card-gap);
   margin-block-start: var(--u-card-gap);
 }
@@ -75,7 +107,7 @@
   transition: box-shadow var(--u-dur-2) var(--u-ease), background var(--u-dur-2) var(--u-ease);
 }
 
-.home-path:hover { box-shadow: var(--u-shadow-2); }
+.home-path:hover { box-shadow: var(--u-shadow-2), var(--u-shadow-hard); }
 
 .home-path strong { display: block; font-family: var(--u-font-ui); font-size: var(--u-fs-md); font-weight: 600; letter-spacing: -0.01em; }
 
@@ -99,7 +131,7 @@
   transition: box-shadow var(--u-dur-2) var(--u-ease);
 }
 
-.space:hover { box-shadow: var(--u-shadow-2); }
+.space:hover { box-shadow: var(--u-shadow-2), var(--u-shadow-hard); }
 
 .space[data-tone="net"] { --space-tone: var(--u-net); --space-soft: var(--u-net-soft); }
 
@@ -727,7 +759,7 @@
 
 @media (max-width: 760px) {
   .home-hero { padding: var(--u-s5); border-radius: var(--u-r-lg); }
-  .home-hero h1 { font-size: clamp(1.85rem, 8.4vw, 2.6rem); }
+  .home-hero h1 { font-size: clamp(1.95rem, 9vw, 2.6rem); }
   .home-lede { font-size: 1.0625rem; }
   .home-paths, .resource-list, .contact-list { grid-template-columns: minmax(0, 1fr); }
   .space { grid-template-columns: minmax(0, 1fr); gap: var(--u-s3); padding: var(--u-s5); }

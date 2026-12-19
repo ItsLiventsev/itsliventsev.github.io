@@ -82,3 +82,48 @@ Python 3.15.3. Проверки выполнялись на рабочей ко�
   отдельная итерация.
 - `assets/offline.html` не имеет `meta description` (служебная страница, в поисковый индекс не входит).
 - `html { overflow-x: clip }` не используется: он прячет ошибки адаптива, а не решает их.
+
+---
+
+## 6. Редизайн v14 «Сигнал» (2026-12-20)
+
+Глубокая переработка дизайна по референсам 2026 года: editorial-минимализм с кинетикой на токенах.
+Палитра сознательно сохранена (тёплая бумага `#efeee9`, белые карточки, глиняный акцент `#a8391d`,
+тёмная пара прежняя) — `test-palette`, `test-head` и RGB-ожидания журнала в `browser-smoke` не
+менялись. Команда: советник (концепция), тренд-скаут (`docs/research-2026-trends.md`), аудитор
+контрактов (`docs/redesign-constraints.md`), дизайн-бук (`docs/design-book-2026.md`), редактор
+(тексты), лидер (внедрение и проверки).
+
+**Что изменилось**
+
+1. **Токены v14 «Сигнал»** (`assets/tokens.css`): добавлены `--u-fs-hero`, `--u-fs-display`,
+   `--u-lh-hero`, `--u-ls-hero`, `--u-shadow-hard`, `--u-dur-4`, `--u-dur-5`, `--u-ease-out`,
+   `--u-ease-spring`; шкала `--u-dur-1…3` (120/200/320 ms) и все цвета — без изменений; усилена
+   обложка раздела `--u-fs-page-title`.
+2. **Базовый слой** (`assets/base.css`): точечная бумажная фактура фона на `color-mix` токенов,
+   кикеры `.ui-eyebrow` стали моно-чипами, добавлен `.ui-emoji` (декоративный эмодзи-акцент),
+   заголовки разделов крупнее и плотнее, `@view-transition` как прогрессивное улучшение и
+   наклон эмодзи при hover — всё под `prefers-reduced-motion`.
+3. **Главная** (`index.html`, `assets/pages.css`, `assets/home.css`): плакатный `h1` с курсивом
+   Literata и тёплым ореолом героя, каскадное появление первого экрана (transform-only, стаггер
+   60 ms), асимметричные bento-плитки «Трёх пространств» (7/5/12), «Проверок» (`.checks-grid`, 2×2)
+   и «С чего начать» (1.35fr · 1fr · 1fr · 1.15fr), жёсткая тень ключевых плиток на hover.
+4. **Тексты**: новый голос «инженер объясняет коллеге» — `h1` «Учу сети и системы руками, не
+   слайдами», короткий лид, обновлённые подписи; числа и регекс `test-stats` сохранены.
+5. **Эмодзи**: девять декоративных акцентов в кикерах/заголовках внутри
+   `<span class="ui-emoji" aria-hidden="true">`; навигация, кнопки и метаданные — без эмодзи.
+6. **Документация**: `DESIGN_SYSTEM.md` → v14, `docs/motion.md`, `docs/design-system.md`,
+   `AGENTS.md` §3; новые `docs/design-book-2026.md`, `docs/research-2026-trends.md`,
+   `docs/redesign-constraints.md`; кэш service worker поднят в `sw.js`.
+
+**Проверки (локально, Windows)**
+
+- `regression-static.js` — **4802 passed, 0 failed**; `test-design-doc.js` — 100 классов;
+  `test-palette.js`, `test-css-layers.js` (144 селектора, 0 конфликтов), `test-css-split.js`
+  (81/92), `test-head.js`, `test-stats.js`, `runtime-smoke.js`, `test-service-worker.js` — OK.
+- `build-all.js` → `build-critical-css --check`, `test-critical-knowledge` (43 страницы),
+  `build-related --check`, `build-related-css --check`, `build-knowledge --check`,
+  `build-seo --check`, `test-sitemap`, `test-seo`, `build-asset-tokens --check` (1278 ссылок),
+  `build-materials --check`, `build-lab-static --check`, `build-stand-catalog --check`,
+  `audit-html.py` (171 страница, 0 ошибок), `build-search-index.py --check` (151 запись) — OK.
+- Браузерные проверки (axe в двух темах, smoke 360/390, browser-critical, LCP) — в CI `site-checks`.
