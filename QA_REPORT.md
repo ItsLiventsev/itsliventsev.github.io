@@ -127,4 +127,9 @@ Python 3.15.3. Проверки выполнялись на рабочей ко�
   `build-seo --check`, `test-sitemap`, `test-seo`, `build-asset-tokens --check` (1278 ссылок),
   `build-materials --check`, `build-lab-static --check`, `build-stand-catalog --check`,
   `audit-html.py` (171 страница, 0 ошибок), `build-search-index.py --check` (151 запись) — OK.
-- Браузерные проверки (axe в двух темах, smoke 360/390, browser-critical, LCP) — в CI `site-checks`.
+- Браузерные проверки (axe в двух темах, smoke 360/390, browser-critical, LCP) — CI `site-checks`
+  **#181** на `b9ead2e`: **success**, все шаги `verify` пройдены
+  (<https://github.com/ItsLiventsev/itsliventsev.github.io/actions/runs/50543156301>). Первый прогон
+  #180 на `6ed6ca6` упал на `browser-smoke`: Chromium писал в консоль отмену `@view-transition` —
+  правило убрано. LCP-наблюдения (не блокируют): главная 1124 → 1196 мс (1440) и 1124 → 1184 мс
+  (390), в пределах шума.
