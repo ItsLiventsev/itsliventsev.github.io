@@ -238,6 +238,9 @@ const noOverflow = page => page.evaluate(() => document.documentElement.scrollWi
     const livePage = await liveContext.newPage(), liveErrors = [];
     livePage.on('pageerror', error => liveErrors.push(error.message));
     await livePage.goto(base + '/', { waitUntil: 'load' });
+    /* Отложенные стили подключаются после load, а у чипа 120-мс transition
+       фона: без паузы успевает сняться стартовое значение кнопки. */
+    await livePage.waitForTimeout(500);
     /* Журнал изменений — инверсная панель: тёмная в светлой теме,
        светлая в тёмной, активный чип глиняный. */
     const journal = await livePage.evaluate(() => {
