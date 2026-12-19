@@ -284,6 +284,12 @@
 
 .iter-strip-lede { margin: 0 0 var(--u-s3); color: var(--u-inverse-muted); font-size: var(--u-fs-sm); line-height: 1.45; }
 
+/* Ссылка внутри инверсной консоли не наследует глобальный акцент: на тёмной
+   подложке он даёт 2.89:1 в светлой теме и 1.83:1 в тёмной. Инверсный акцент
+   держит 9.08:1 и 5.73:1, hover — 17.34:1 и 16.59:1. */
+.iter-strip-lede a { color: var(--u-inverse-accent); }
+.iter-strip-lede a:hover { color: var(--u-inverse-ink); }
+
 .iter-strip-controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--u-s2) var(--u-s4); }
 
 .iter-strip-link {
