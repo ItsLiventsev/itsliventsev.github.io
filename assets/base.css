@@ -810,21 +810,14 @@ dialog.ui-search::backdrop { background: color-mix(in srgb, var(--u-ink) 42%, tr
   .ui-reveal { transform: none; transition: none; }
 }
 
-/* ——— Переход между страницами: прогрессивное улучшение 2026 ———
-   Браузеры без поддержки просто переходят мгновенно; движение отключается
-   при prefers-reduced-motion. */
-@view-transition { navigation: auto; }
+/* ——— Эмодзи-акценты: лёгкий наклон по hover, только transform ———
+   View transitions сознательно не включены: Chromium пишет их отмену
+   в консоль при отключённом opt-in, а browser-smoke требует пустую консоль. */
 @media (prefers-reduced-motion: no-preference) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) { animation-duration: 220ms; animation-timing-function: var(--u-ease); }
   .ui-emoji { transition: transform var(--u-dur-2) var(--u-ease-spring); }
   h2:hover .ui-emoji,
   .ui-eyebrow:hover .ui-emoji,
   .home-path:hover .ui-emoji { transform: rotate(-8deg) scale(1.12); }
-}
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) { animation: none; }
 }
 
 /* ==========================================================================
