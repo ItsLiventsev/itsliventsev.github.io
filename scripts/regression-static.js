@@ -5,11 +5,12 @@
 const fs = require('fs');
 const path = require('path');
 const { LAYERS } = require('./lib/css-layers');
+const { readRepo } = require('./lib/read-text');
 const ROOT = path.resolve(__dirname, '..');
 let pass = 0, fail = 0;
 const failures = [];
 function ok(value, message) { if (value) pass++; else { fail++; failures.push(message); } }
-function read(file) { return fs.readFileSync(path.join(ROOT, file), 'utf8'); }
+function read(file) { return readRepo(file); }
 function exists(file) { return fs.existsSync(path.join(ROOT, file)); }
 function walk(dir, pattern) {
   const output = [];

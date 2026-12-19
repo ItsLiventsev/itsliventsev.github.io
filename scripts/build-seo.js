@@ -13,6 +13,7 @@
 
 const fs = require('fs');
 const path = require('path');
+const { readRepo } = require('./lib/read-text');
 
 const ROOT = process.cwd();
 const SITE_URL = (process.env.SITE_URL || 'https://itsliventsev.github.io').replace(/\/$/, '');
@@ -29,7 +30,7 @@ function isNoindex(html) {
   return /<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html);
 }
 
-const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
+const read = (p) => readRepo(p);
 /* --check ничего не пишет: собирает результат в память и сравнивает с диском.
    Иначе sitemap.xml и feed.xml тихо отстают от контента — их никто не проверял. */
 const CHECK = process.argv.includes('--check');
@@ -70,7 +71,7 @@ function loadPostDates() {
     const fp = path.join(ROOT, idx);
     if (!fs.existsSync(fp)) continue;
     const dir = idx.split('/')[0];
-    for (const post of JSON.parse(fs.readFileSync(fp, 'utf8'))) {
+    for (const post of JSON.parse(readRepo(idx))) {
       if (post.status === 'draft' || !post.date) continue;
       map.set(dir + '/' + post.file, { date: String(post.date), tags: post.tags || [], type: post.type || '' });
     }
@@ -298,7 +299,7 @@ for (const idx of ['blog/posts.json', 'articles/posts.json']) {
   const fp = path.join(ROOT, idx);
   if (!fs.existsSync(fp)) continue;
   const dir = idx.split('/')[0];
-  for (const p of JSON.parse(fs.readFileSync(fp, 'utf8'))) {
+  for (const p of JSON.parse(readRepo(idx))) {
     if (p.status === 'draft') continue;
     /* <category> — это рубрика заметки или тип статьи, а не имя папки:
        читатель ленты фильтрует по смыслу. Для заметок рубрика лежит в
@@ -337,7 +338,7 @@ write('feed.xml', rss);
 if (CHECK) {
   const stale = pending.filter(([file, body]) => {
     const full = path.join(ROOT, file);
-    return !fs.existsSync(full) || fs.readFileSync(full, 'utf8') !== body;
+    return !fs.existsSync(full) || readRepo(file) !== body;
   }).map(([file]) => file);
   if (stale.length) {
     console.error('build-seo --check: отстали от контента (' + stale.length + '): ' + stale.slice(0, 10).join(', '));

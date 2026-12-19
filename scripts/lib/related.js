@@ -10,8 +10,8 @@
  * Пока рендер один, обе стороны всегда совпадают, и `--check` не «мигает».
  */
 'use strict';
-const fs = require('fs');
 const path = require('path');
+const { readRepo } = require('./read-text');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const CONFIG = 'assets/data/topics.json';
@@ -34,7 +34,7 @@ let cache = null;
 
 function load() {
   if (cache) return cache;
-  const config = JSON.parse(fs.readFileSync(path.join(ROOT, CONFIG), 'utf8'));
+  const config = JSON.parse(readRepo(CONFIG));
   const byNote = new Map();
   const byPractice = new Map();
   for (const pair of config.pairs || []) {
@@ -50,7 +50,7 @@ function load() {
 const titles = new Map();
 function h1Of(file) {
   if (titles.has(file)) return titles.get(file);
-  const source = fs.readFileSync(path.join(ROOT, file), 'utf8');
+  const source = readRepo(file);
   const match = /<h1[^>]*>([\s\S]*?)<\/h1>/.exec(source);
   const title = match ? match[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() : '';
   titles.set(file, title);

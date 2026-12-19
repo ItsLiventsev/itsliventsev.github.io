@@ -4,8 +4,9 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { parse } = require('./lib/css-split');
+const { readRepo } = require('./lib/read-text');
 const root = path.resolve(__dirname, '..');
-const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
+const read = (file) => readRepo(file);
 const start = '<!-- CRITICAL:START -->';
 const end = '<!-- CRITICAL:END -->';
 
@@ -21,7 +22,7 @@ const css = read('assets/tokens.css') + '\n' + heroRules('assets/pages.css') + '
 if (/<\/style/i.test(css)) throw new Error('небезопасный текст внутри критического CSS');
 const block = start + '\n<style id="critical-home">\n' + css.trimEnd() + '\n</style>\n' + end;
 const file = path.join(root, 'index.html');
-const html = fs.readFileSync(file, 'utf8');
+const html = readRepo('index.html');
 const from = html.indexOf(start), to = html.indexOf(end);
 if ((from < 0) !== (to < 0) || (from >= 0 && (to < from || html.indexOf(start, from + 1) !== -1 || html.indexOf(end, to + 1) !== -1))) throw new Error('повреждены маркеры критического CSS');
 let next;

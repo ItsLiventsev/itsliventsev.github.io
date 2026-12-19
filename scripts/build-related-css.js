@@ -3,15 +3,16 @@
 // node scripts/build-related-css.js [--check]
 const fs = require('node:fs');
 const path = require('node:path');
+const { readRepo } = require('./lib/read-text');
 const root = path.resolve(__dirname, '..');
-const source = fs.readFileSync(path.join(root, 'assets/related.css'), 'utf8').trim();
+const source = readRepo('assets/related.css').trim();
 const START = '/* RELATED CSS:START — generated from assets/related.css */';
 const END = '/* RELATED CSS:END */';
 const check = process.argv.includes('--check');
 let changed = 0;
 for (const file of ['assets/knowledge.css', 'assets/course.css']) {
   const full = path.join(root, file);
-  const text = fs.readFileSync(full, 'utf8');
+  const text = readRepo(file);
   const start = text.indexOf(START), end = text.indexOf(END);
   if ((start < 0) !== (end < 0) || (start >= 0 && (end < start || text.indexOf(START, start + 1) >= 0 || text.indexOf(END, end + 1) >= 0))) {
     throw new Error(file + ': повреждены маркеры RELATED CSS');

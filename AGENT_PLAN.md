@@ -672,7 +672,17 @@ Revert и запись причины в `AGENTS.md`/`AGENT_PLAN.md`.
   151 запись,   `seo-audit.py --quiet` — exit 0. После пуша `site-checks` #171 прошёл статический блок и
   `browser-reading`; в `browser-a11y` остались только два `yandex_*.html` без `<title>` и `lang`.
   `scripts/browser-a11y.js` теперь пропускает `yandex_*.html` — это токены подтверждения, а не страницы.
-- Python 3.15 установлен в системе; локальные проверки на Windows по-прежнему требуют LF-копии
-  для `regression-static.js`/`build-related*` (Фаза 1 — общий read-хелпер и `.gitattributes`).
+- **Фаза 1 (2026-12-19):** добавлен `.gitattributes` (`* text=auto eol=lf`), в `.gitignore`
+  внесён `.gigatool/`; создан общий `scripts/lib/read-text.js` с LF-нормализацией и подключён
+  в `regression-static.js`, `build-related.js`, `build-related-css.js`, `build-critical-css.js`,
+  `build-seo.js`, `build-lab-static.js`, `build-stand-catalog.js`, `test-critical-knowledge.js`
+  и их lib-модули. На рабочей копии Windows **без LF-копии** проходят: `regression-static`
+  (4825/0), `build-related --check`, `build-related-css --check`, `build-critical-css --check`,
+  `build-seo --check`, `test-critical-knowledge`, `build-asset-tokens --check`, `build-knowledge
+  --check`, `build-materials --check`, `build-lab-static --check`, `build-stand-catalog --check`,
+  `test-service-worker`, `test-palette`, `test-head`, `test-css-split`, `test-css-layers`,
+  `test-design-doc`, `test-stats`, `runtime-smoke`; Python `audit-html.py` — 0 ошибок,
+  `build-search-index.py --check` — 151 запись. Результат CI — после пуша.
+- Python 3.15 установлен в системе.
 
 ---

@@ -17,7 +17,8 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
-const { ROOT, catalog } = require('./lib/stand-catalog');
+const { ROOT, readRepo } = require('./lib/read-text');
+const { catalog } = require('./lib/stand-catalog');
 
 const CHECK = process.argv.includes('--check');
 const START = '<!-- STAND:CATALOG:START -->';
@@ -54,8 +55,7 @@ function render(universe) {
 
 const pending = [];
 for (const universe of catalog()) {
-  const file = path.join(ROOT, universe.catalog);
-  let html = fs.readFileSync(file, 'utf8');
+  let html = readRepo(universe.catalog);
   html = html.replace(new RegExp('[ \\t]*' + START + '[\\s\\S]*?' + END + '\\n?', 'g'), '');
 
   /* Список ставим в конец <main>: он дополняет интерактив, а не спорит с ним
@@ -65,11 +65,11 @@ for (const universe of catalog()) {
   if (at === -1) throw new Error(universe.catalog + ': нет </main>');
   html = html.slice(0, at) + START + render(universe) + '\n' + END + '\n  ' + html.slice(at);
   pending.push([universe.catalog, html]);
-  if (!CHECK) fs.writeFileSync(file, html);
+  if (!CHECK) fs.writeFileSync(path.join(ROOT, universe.catalog), html);
 }
 
 if (CHECK) {
-  const stale = pending.filter(([rel, body]) => fs.readFileSync(path.join(ROOT, rel), 'utf8') !== body)
+  const stale = pending.filter(([rel, body]) => readRepo(rel) !== body)
     .map(([rel]) => rel);
   if (stale.length) {
     console.error('build-stand-catalog --check: список отстал от движка: ' + stale.join(', '));

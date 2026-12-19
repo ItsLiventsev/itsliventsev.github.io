@@ -23,6 +23,7 @@
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
+const { readRepo } = require('./lib/read-text');
 
 const ROOT = path.resolve(__dirname, '..');
 const CHECK = process.argv.includes('--check');
@@ -222,8 +223,7 @@ let touched = 0;
 let words = 0;
 
 for (const rel of pages()) {
-  const file = path.join(ROOT, rel);
-  let html = fs.readFileSync(file, 'utf8');
+  let html = readRepo(rel);
   const kit = KITS.find((item) => html.includes('id="' + item.data + '"'));
   if (!kit) continue;
 
@@ -257,7 +257,7 @@ for (const rel of pages()) {
 }
 
 if (CHECK) {
-  const stale = pending.filter(([rel, body]) => fs.readFileSync(path.join(ROOT, rel), 'utf8') !== body)
+  const stale = pending.filter(([rel, body]) => readRepo(rel) !== body)
     .map(([rel]) => rel);
   if (stale.length) {
     console.error('build-lab-static --check: статика отстала от JSON (' + stale.length + '): ' +

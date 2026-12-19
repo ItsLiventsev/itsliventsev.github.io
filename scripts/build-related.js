@@ -15,10 +15,11 @@
 const fs = require('fs');
 const path = require('path');
 const related = require('./lib/related');
+const { readRepo } = require('./lib/read-text');
 
 const ROOT = related.ROOT;
 const CHECK = process.argv.includes('--check');
-const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8');
+const read = file => readRepo(file);
 const exists = file => fs.existsSync(path.join(ROOT, file));
 const noteFile = slug => 'blog/' + slug + '.html';
 

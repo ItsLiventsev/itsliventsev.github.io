@@ -9,8 +9,8 @@
    что каждая работа достижима по ссылке.
    ========================================================================== */
 'use strict';
-const fs = require('node:fs');
 const path = require('node:path');
+const { readRepo } = require('./read-text');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 
@@ -50,7 +50,7 @@ const UNIVERSES = [
    поэтому список достаётся разбором литерала: строки `{ id: '…', … }`
    до закрывающей `];`. Формат одинаковый во всех трёх файлах. */
 function readQuests(engineFile) {
-  const source = fs.readFileSync(path.join(ROOT, 'assets', engineFile), 'utf8');
+  const source = readRepo('assets/' + engineFile);
   const start = source.indexOf('var QUESTS = [');
   if (start === -1) throw new Error(engineFile + ': не найден QUESTS');
   const end = source.indexOf('\n  ];', start);
@@ -74,7 +74,7 @@ function readQuests(engineFile) {
 /* Названия спринтов: `var SPRINTS = { 1: { title: '…' }, … }`. Нужны, чтобы
    статический список группировался по смыслу, а не по номеру. */
 function readSprints(engineFile, variable = 'SPRINTS') {
-  const source = fs.readFileSync(path.join(ROOT, 'assets', engineFile), 'utf8');
+  const source = readRepo('assets/' + engineFile);
   const start = source.indexOf('var ' + variable + ' = {');
   if (start === -1) return {};
   const block = source.slice(start, source.indexOf('\n  };', start));

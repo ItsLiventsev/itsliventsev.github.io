@@ -1,11 +1,9 @@
 'use strict';
 /* Критические стили шаблона заметки берём из актуальных слоёв, не из копии.
    Базовый слой остаётся синхронным для оболочки. */
-const fs = require('node:fs');
-const path = require('node:path');
 const { parse } = require('./css-split');
-const root = path.resolve(__dirname, '..', '..');
-const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+const { readRepo } = require('./read-text');
+const read = file => readRepo(file);
 
 function criticalCss() {
   const units = parse(read('assets/knowledge.css')).units;
