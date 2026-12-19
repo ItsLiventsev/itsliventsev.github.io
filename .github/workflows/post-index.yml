@@ -62,6 +62,11 @@ jobs:
       - name: Build SEO artifacts (sitemap, RSS, meta blocks)
         run: node scripts/build-seo.js
 
+      # Генераторы выше пишут ссылки на CSS/JS без ?v=; без штампа версий
+      # автокоммит ломает `build-asset-tokens --check` в site-checks.
+      - name: Stamp static asset versions
+        run: node scripts/build-asset-tokens.js --write
+
       # OG-карточки 1200×630: SVG и PNG собираются одним шаблоном, поэтому
       # картинки в соцсетях не отстают от заголовков и чисел на страницах.
       # Зависимости живут вне репозитория (.ogbuild/ в .gitignore).

@@ -24,7 +24,11 @@ function version(reference) {
   if (hashes.has(file)) return hashes.get(file);
   const full = path.join(ROOT, file);
   if (!fs.existsSync(full)) throw new Error('нет файла статики: ' + file);
-  const hash = crypto.createHash('sha1').update(fs.readFileSync(full)).digest('hex').slice(0, 8);
+  /* Хэш не зависит от перевода строк: на Windows git выкладывает файлы в CRLF,
+     а в CI они в LF. Хэшируем LF-вариант, иначе версии в разметке расходятся
+     между машинами и `--check` падает на ровном месте. */
+  const source = fs.readFileSync(full, 'utf8').replace(/\r\n/g, '\n');
+  const hash = crypto.createHash('sha1').update(Buffer.from(source, 'utf8')).digest('hex').slice(0, 8);
   hashes.set(file, hash);
   return hash;
 }

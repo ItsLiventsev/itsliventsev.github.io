@@ -224,7 +224,7 @@ function stripAutoAndSocial(html) {
   return out;
 }
 
-const pages = walk('.').map((p) => p.replace(/^\.\//, ''));
+const pages = walk('.').map((p) => p.replace(/^\.\//, '').replace(/\\/g, '/'));
 const sitemapEntries = [];
 
 for (const rel of pages) {

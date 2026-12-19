@@ -656,4 +656,21 @@ Revert и запись причины в `AGENTS.md`/`AGENT_PLAN.md`.
   без переименования URL и пространств.
 - `.gigatool/` в рабочей папке не коммитить.
 
+### 10. Ход выполнения · 2026-12-19
+
+- **Фаза 0** (коммит `d3141ce`): ссылка `.iter-strip-lede a` получила инверсный акцент; контраст
+  проверен во встроенном браузере — 9.08:1 (светлая) и 5.73:1 (тёмная), hover 17.34:1 и 16.59:1;
+  версия `home.css` обновлена, `CACHE` в `sw.js` — v54.
+- **Блокер CI:** `post-index` #228 (коммит `4234971`) переписал 31 страницу `blog/materials/*.html`
+  без `?v=`; `site-checks` #170 упал на `build-asset-tokens --check` (154 ссылки), не дойдя
+  до `browser-reading`. Причина — в `post-index.yml` не было штампа версий после генераторов.
+- **Фаза 0.1:** в `post-index.yml` добавлен шаг `node scripts/build-asset-tokens.js --write`;
+  `scripts/lib/asset-version.js` считает хэш по LF-нормализованному содержимому (Windows и Linux
+  дают одинаковые `?v=`); `scripts/build-seo.js` нормализует разделители путей; перештампованы
+  31 страница материалов. Проверки на LF-копии, эквивалентной Linux CI: весь статический блок
+  `site-checks` зелёный, `python scripts/audit-html.py` — 0 ошибок, `build-search-index.py --check` —
+  151 запись, `seo-audit.py --quiet` — exit 0. Результат CI — после пуша.
+- Python 3.15 установлен в системе; локальные проверки на Windows по-прежнему требуют LF-копии
+  для `regression-static.js`/`build-related*` (Фаза 1 — общий read-хелпер и `.gitattributes`).
+
 ---
