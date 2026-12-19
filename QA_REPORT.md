@@ -11,11 +11,11 @@
 |---|---|
 | Структура HTML (`scripts/audit-html.py`) | **171 страница** (173 HTML-файла минус 2 `yandex_*.html`): 0 ошибок структуры, 0 дублей `id` внутри страницы, 0 битых ссылок, у каждой ровно один `h1` |
 | Состав сайта | 153 контентные страницы, 17 редиректов-заглушек, 2 служебных `yandex_*.html`, `assets/offline.html`; `sitemap.xml` — 152 URL; поисковый индекс — 151 запись |
-| Статическая регрессия (`scripts/regression-static.js`) | **4825 passed, 0 failed** |
+| Статическая регрессия (`scripts/regression-static.js`) | **4787 passed, 0 failed** |
 | Мост «теория ↔ практика» | `build-related --check`: 62 страницы, 45 связей; `build-related-css --check` — OK |
 | База знаний и материалы | 43 заметки, 6 страниц рубрик, 30 тем материалов; `build-knowledge --check`, `build-materials --check`, `test-critical-knowledge` (43 страницы), `build-lab-static --check` (39 работ), `build-stand-catalog --check` (3 каталога) — OK |
-| SEO и целостность данных | `build-seo --check` (152 страницы + sitemap/feed), `test-seo` (295 блоков JSON-LD), `test-sitemap`, `test-head` (153 страницы), `build-asset-tokens --check` (1279 ссылок) — OK |
-| Доступность | CI `browser-a11y`: axe (WCAG 2.0/2.1/2.2 A/AA) на контентных страницах в светлой и тёмной темах — 0 блокирующих; `test-palette` — все пары ≥ 4.5:1; контраст ссылки `.iter-strip-lede a` проверен в браузере: 9.08:1 (светлая тема) и 5.73:1 (тёмная) |
+| SEO и целостность данных | `build-seo --check` (151 страница + sitemap/feed), `test-seo` (297 блоков JSON-LD), `test-sitemap`, `test-head` (153 страницы), `build-asset-tokens --check` (1279 ссылок) — OK |
+| Доступность | CI `browser-a11y`: axe (WCAG 2.0/2.1/2.2 A/AA) на контентных страницах в светлой и тёмной темах — 0 блокирующих; `test-palette` — все пары ≥ 4.5:1 |
 | Сервис-воркер и офлайн | `test-service-worker` — OK; CSS/JS версионируются хэшем содержимого (`scripts/lib/asset-version.js`), номер кэша живёт только в `sw.js` |
 | Инлайновые стили / `!important` в разметке | 0 / 0 |
 
@@ -51,7 +51,7 @@ Python 3.15.3. Проверки выполнялись на рабочей ко�
   артефакт в коммит не входил).
 
 В CI дополнительно проходят jsdom-тесты (`test-activity`, `test-search`, `test-reading`, `test-catalog`,
-`test-materials-unified`, `test-glossary`, `test-theme`, `test-iter-strip`, `test-tabbar`,
+`test-materials-unified`, `test-glossary`, `test-theme`, `test-tabbar`,
 `browser-offline`) и браузерные проверки Chromium + axe.
 
 ---

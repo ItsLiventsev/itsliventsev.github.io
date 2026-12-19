@@ -430,10 +430,10 @@ body { --u-area: var(--u-accent); --u-area-soft: var(--u-accent-soft); }
 <link rel="stylesheet" href="/assets/tokens.css?v=d777ff20" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="/assets/tokens.css?v=d777ff20"></noscript>
 <link rel="stylesheet" href="/assets/base.css?v=ac185707">
-<link rel="stylesheet" href="/assets/pages.css?v=35c5eaee" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="/assets/pages.css?v=35c5eaee"></noscript>
-<link rel="stylesheet" href="/assets/home.css?v=27a9fa69" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="/assets/home.css?v=27a9fa69"></noscript>
+<link rel="stylesheet" href="/assets/pages.css?v=689c0476" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/assets/pages.css?v=689c0476"></noscript>
+<link rel="stylesheet" href="/assets/home.css?v=e96f75fb" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/assets/home.css?v=e96f75fb"></noscript>
 <link rel="preconnect" href="https://api.github.com">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/">
@@ -481,44 +481,32 @@ body { --u-area: var(--u-accent); --u-area-soft: var(--u-accent-soft); }
     </ul>
   </section>
 
-  <section class="iter-strip" aria-labelledby="iter-title" data-iter-strip>
-    <div class="iter-strip-status" aria-hidden="true">
-      <span class="iter-pulse"></span>
-      <span class="iter-strip-state" data-iter-status>демо идёт</span>
-      <time class="iter-strip-clock" data-iter-clock>00:00</time>
-      <span class="iter-strip-meter"><span class="iter-step"><b data-iter-step>01</b> итерация</span><span class="iter-checks"><b data-iter-checks>7</b> проверок</span><span class="iter-errors"><b>0</b> ошибок</span></span>
-    </div>
-    <div class="iter-strip-head">
-      <p class="ui-eyebrow" id="iter-title">как устроена сборка сайта</p>
-      <p class="iter-strip-lede">Демонстрация последовательности проверок — не live-статус CI. Реальные изменения и их статус смотрите в <a href="https://github.com/ItsLiventsev/itsliventsev.github.io/commits/main/" target="_blank" rel="noopener">истории GitHub</a>.</p>
-      <div class="iter-strip-controls">
-        <a class="iter-strip-link" href="#activity">журнал изменений <span aria-hidden="true">→</span></a>
-        <button class="iter-strip-toggle" type="button" aria-pressed="false" data-iter-toggle>пауза</button>
+  <section class="ui-section" id="checks" aria-labelledby="checks-title">
+    <div class="ui-section-head">
+      <div>
+        <p class="ui-eyebrow">как проверяется сайт</p>
+        <h2 id="checks-title">Проверки вместо демо-статуса</h2>
+        <p>Каждый пуш запускает <code>verify</code> в GitHub Actions: статику и контраст, поиск и каталог, стенды и браузерные сценарии. Живые запуски и история — в <a class="ui-inline-link" href="https://github.com/ItsLiventsev/itsliventsev.github.io/actions" target="_blank" rel="noopener">Actions GitHub <span aria-hidden="true">↗</span></a>.</p>
       </div>
     </div>
-    <div class="iter-strip-window">
-      <ol class="iter-strip-track" aria-hidden="true" data-iter-track>
-        <li class="iter-line" data-state="done"><span class="iter-mark" aria-hidden="true">✓</span><span class="iter-src">разметка</span><span class="iter-text">171 страница: разметка и ссылки проверены</span><time class="iter-time">1,2 с</time></li>
-        <li class="iter-line" data-state="done"><span class="iter-mark" aria-hidden="true">✓</span><span class="iter-src">ссылки</span><span class="iter-text">внутренние ссылки: битых нет</span><time class="iter-time">0,4 с</time></li>
-        <li class="iter-line" data-state="done"><span class="iter-mark" aria-hidden="true">✓</span><span class="iter-src">контраст</span><span class="iter-text">светлая и тёмная темы держат 4.5:1</span><time class="iter-time">0,8 с</time></li>
-        <li class="iter-line" data-state="done"><span class="iter-mark" aria-hidden="true">✓</span><span class="iter-src">поиск</span><span class="iter-text">поисковый индекс содержит 151 запись</span><time class="iter-time">0,6 с</time></li>
-        <li class="iter-line" data-state="done"><span class="iter-mark" aria-hidden="true">✓</span><span class="iter-src">стенды</span><span class="iter-text">52 маршрута, 42 работы в трёх пространствах</span><time class="iter-time">0,5 с</time></li>
-        <li class="iter-line" data-state="done"><span class="iter-mark" aria-hidden="true">✓</span><span class="iter-src">стили</span><span class="iter-text">course.css: один селектор — одно правило</span><time class="iter-time">0,3 с</time></li>
-        <li class="iter-line" data-state="done"><span class="iter-mark" aria-hidden="true">✓</span><span class="iter-src">чистка</span><span class="iter-text">мёртвые правила удалены, а не спрятаны</span><time class="iter-time">0,7 с</time></li>
-        <li class="iter-line" data-state="work"><span class="iter-mark" aria-hidden="true">→</span><span class="iter-src">ревью</span><span class="iter-text">правка ушла в ветку, CI собирает проверки</span><time class="iter-time"></time><span class="iter-bar" aria-hidden="true"></span></li>
-        <li class="iter-line" data-state="queue"><span class="iter-mark" aria-hidden="true">·</span><span class="iter-src">очередь</span><span class="iter-text">в очереди — таббар в стендах</span><time class="iter-time"></time></li>
-        <li class="iter-line" data-state="done" data-iter-copy="1"><span class="iter-mark" aria-hidden="true">✓</span><span class="iter-src">разметка</span><span class="iter-text">171 страница: разметка и ссылки проверены</span><time class="iter-time">1,2 с</time></li>
-        <li class="iter-line" data-state="done" data-iter-copy="1"><span class="iter-mark" aria-hidden="true">✓</span><span class="iter-src">ссылки</span><span class="iter-text">внутренние ссылки: битых нет</span><time class="iter-time">0,4 с</time></li>
-        <li class="iter-line" data-state="done" data-iter-copy="1"><span class="iter-mark" aria-hidden="true">✓</span><span class="iter-src">контраст</span><span class="iter-text">светлая и тёмная темы держат 4.5:1</span><time class="iter-time">0,8 с</time></li>
-        <li class="iter-line" data-state="done" data-iter-copy="1"><span class="iter-mark" aria-hidden="true">✓</span><span class="iter-src">поиск</span><span class="iter-text">поисковый индекс содержит 151 запись</span><time class="iter-time">0,6 с</time></li>
-        <li class="iter-line" data-state="done" data-iter-copy="1"><span class="iter-mark" aria-hidden="true">✓</span><span class="iter-src">стенды</span><span class="iter-text">52 маршрута, 42 работы в трёх пространствах</span><time class="iter-time">0,5 с</time></li>
-        <li class="iter-line" data-state="done" data-iter-copy="1"><span class="iter-mark" aria-hidden="true">✓</span><span class="iter-src">стили</span><span class="iter-text">course.css: один селектор — одно правило</span><time class="iter-time">0,3 с</time></li>
-        <li class="iter-line" data-state="done" data-iter-copy="1"><span class="iter-mark" aria-hidden="true">✓</span><span class="iter-src">чистка</span><span class="iter-text">мёртвые правила удалены, а не спрятаны</span><time class="iter-time">0,7 с</time></li>
-        <li class="iter-line" data-state="work" data-iter-copy="1"><span class="iter-mark" aria-hidden="true">→</span><span class="iter-src">ревью</span><span class="iter-text">правка ушла в ветку, CI собирает проверки</span><time class="iter-time"></time><span class="iter-bar" aria-hidden="true"></span></li>
-        <li class="iter-line" data-state="queue" data-iter-copy="1"><span class="iter-mark" aria-hidden="true">·</span><span class="iter-src">очередь</span><span class="iter-text">в очереди — таббар в стендах</span><time class="iter-time"></time></li>
-      </ol>
-    </div>
-    <p class="sr-only">Демонстрационная лента иллюстрирует возможный порядок проверок сайта; строки, тайминги и счётчики не являются данными текущего CI-запуска. Кнопкой можно остановить и продолжить анимацию. Реальные изменения доступны в истории GitHub.</p>
+    <dl class="def-list">
+      <div class="def-row">
+        <dt>разметка и ссылки</dt>
+        <dd><strong>Один заголовок и ноль битых ссылок</strong><p>У каждой страницы ровно один <code>h1</code>, нет дублей <code>id</code> и битых внутренних ссылок; поисковый индекс собирается из разметки.</p></dd>
+      </div>
+      <div class="def-row">
+        <dt>контраст и доступность</dt>
+        <dd><strong>Две темы и WCAG</strong><p>Светлая и тёмная темы держат контраст 4.5:1; axe проходит по контентным страницам в обеих темах, включая мобильную ширину.</p></dd>
+      </div>
+      <div class="def-row">
+        <dt>стенды и навигация</dt>
+        <dd><strong>Работы, маршруты и таббар</strong><p>Работы, маршруты и три пространства сходятся в каталогах; таббар, меню и поиск проверяются в jsdom и Chromium.</p></dd>
+      </div>
+      <div class="def-row">
+        <dt>SEO и офлайн</dt>
+        <dd><strong>Sitemap, JSON-LD и service worker</strong><p>Карта сайта и структурированные данные валидны, а service worker отдаёт офлайн-оболочку без сети.</p></dd>
+      </div>
+    </dl>
   </section>
 
   <nav class="home-paths" aria-label="С чего начать">
@@ -790,7 +778,6 @@ body { --u-area: var(--u-accent); --u-area-soft: var(--u-accent-soft); }
 </main>
 <script src="/assets/feed.js?v=e1d13c87" defer></script>
 <script src="/assets/home-reading.js?v=41671811" defer></script>
-<script src="/assets/shell.js?v=62616e25" defer></script>
-<script src="/assets/iter-strip.js?v=5c6d788a" defer></script>
+<script src="/assets/shell.js?v=477e0444" defer></script>
 </body>
 </html>

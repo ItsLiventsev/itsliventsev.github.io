@@ -715,9 +715,6 @@
     }
   }
 
-  /* Лента итераций на главной живёт в assets/iter-strip.js: она сама ведёт
-     паузу, секундомер и очередь шагов, поэтому здесь её поведения нет. */
-
   /* ——— code blocks: keyboard-focusable, copy action ——— */
   main?.querySelectorAll('pre').forEach(pre => {
     if (!pre.hasAttribute('tabindex')) pre.setAttribute('tabindex', '0');
