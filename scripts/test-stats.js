@@ -36,7 +36,7 @@ assert.equal(tile('термин').value, numbers.terms, 'плитка «терм
 assert.equal(tile('заметк').value, numbers.notes, 'плитка «заметки» должна совпадать с базой знаний');
 
 /* 2. Те же числа в текстах рядом: лид практики и ссылка на все маршруты */
-const lede = index.match(/(\d+) работ[аы] в трёх направлениях/);
+const lede = index.match(/(\d+) работ[аы] в трёх пространствах/);
 assert(lede, 'в лиде практики должно быть число работ');
 assert.equal(Number(lede[1]), numbers.works, 'лид практики расходится со счётом работ');
 const routesLink = index.match(/Все маршруты · (\d+)/);

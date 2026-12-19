@@ -17,7 +17,7 @@
   const clean = value => String(value || '').replace(/\s+/g, ' ').trim();
   const THEME_KEY = 'itsliventsev-theme';
 
-  /* ——— area accent for the three learning universes ——— */
+  /* ——— area accent for the three learning spaces ——— */
   const area = path.startsWith('/stands/office') ? 'office'
     : path.startsWith('/stands/ops') ? 'operations'
     : path.startsWith('/stands/') && path !== '/stands/index.html' ? 'network'
@@ -81,16 +81,42 @@
     { label: 'Архив', href: '/archive.html', icon: 'archive', test: p => p === '/archive.html' || p.startsWith('/archive/') },
     { label: 'Справка', href: '/faq.html', icon: 'help', test: p => p === '/faq.html' }
   ];
-  const universes = [
-    { label: 'СетьПолис', href: '/stands/setpolis.html', tone: 'net' },
-    { label: 'ОфисПолис', href: '/stands/office/index.html', tone: 'office' },
-    { label: 'ДатаПолис', href: '/stands/ops/index.html', tone: 'ops' }
+  const spaces = [
+    { label: 'СетьПолис', href: '/stands/setpolis.html', tone: 'net', profileKey: 'stands-profile' },
+    { label: 'ОфисПолис', href: '/stands/office/index.html', tone: 'office', profileKey: 'office-profile' },
+    { label: 'ДатаПолис', href: '/stands/ops/index.html', tone: 'ops', profileKey: 'ops-profile' }
   ];
   const networkResources = [
     { label: 'Тренажёры · 4 практикума', href: 'https://itsliventsev.github.io/netsys_trainer/' },
     { label: 'Сетевой диск · 24 инструкции', href: 'https://itsliventsev.github.io/netsys_drive/' }
   ];
   const isCurrent = test => { try { return test(path); } catch (error) { return false; } };
+
+  /* ——— continue entry point on the home page ———
+     «Продолжить» — из localStorage с честным пустым состоянием: пока профиль
+     не заполнен, герой предлагает просто открыть практику; с профилем кнопка
+     ведёт в последнее учебное пространство. */
+  const savedProfile = () => {
+    const read = key => {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return null;
+        const value = JSON.parse(raw);
+        return value && (value.name || value.group) ? value : null;
+      } catch (error) { return null; }
+    };
+    const hit = spaces.find(space => read(space.profileKey));
+    return hit || null;
+  };
+  function initContinue() {
+    const cta = doc.querySelector('[data-continue]');
+    if (!cta) return;
+    const space = savedProfile();
+    if (!space) return;
+    cta.textContent = 'Продолжить в ' + space.label;
+    cta.setAttribute('href', space.href);
+  }
+  initContinue();
 
   /* ——— legacy chrome removal ——— */
   doc.querySelectorAll('.site-header, .st-global-header, .bg-glyphs, .floating-elements, .ambient, .giant-word, .title-mark, #title-mark, .scroll-progress, .icon-moon, .site-nav').forEach(node => node.remove());
@@ -226,14 +252,14 @@
   if (shell.dataset.toc === 'true') shell.append(toc);
   page.append(root);
 
-  /* ——— contextual sub navigation of a universe ——— */
-  /* Полоса раздела вселенной берётся из запасной шапки страницы: сам <nav>
+  /* ——— contextual sub navigation of a space ——— */
+  /* Полоса раздела пространства берётся из запасной шапки страницы: сам <nav>
      становится подбаром. Раньше он заворачивался в новый <nav> с тем же именем
      — два одинаковых ориентира навигации на страницу (landmark-unique). */
   const legacyBar = doc.querySelector('.st-topbar');
   /* Ссылки раздела стендов повторяются в меню: на телефоне подбар скрыт
      (course.css, ≤820 px), чтобы у всех страниц был один сценарий — шапка,
-     таббар и меню, — а разделы вселенной остаются доступны из «Ещё». */
+     таббар и меню, — а разделы пространства остаются доступны из «Ещё». */
   let standLinks = [];
   if (legacyBar) {
     const legacyNav = legacyBar.querySelector('nav');
@@ -281,7 +307,7 @@
   const drawerGroups = [
     ...(standLinks.length ? [['Раздел стендов', standLinks]] : []),
     ['Разделы', navItems.map(item => [item.label, item.href, isCurrent(item.test)])],
-    ['Практика', universes.map(item => [item.label, item.href, path.startsWith(item.href.replace(/\/index\.html$/, ''))])],
+    ['Практика', spaces.map(item => [item.label, item.href, path.startsWith(item.href.replace(/\/index\.html$/, ''))])],
     ['Сетевые ресурсы', networkResources.map(item => [item.label, item.href, false, true])],
     ['Ещё', [['Карта сайта', '/sitemap.html', path === '/sitemap.html'], ['RSS-лента', '/feed.xml', false], ['Панель преподавателя', '/admin.html', path === '/admin.html']]]
   ];

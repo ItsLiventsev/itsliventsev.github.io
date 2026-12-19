@@ -1,6 +1,6 @@
 /* ==========================================================================
    Виртуальные стенды · клиентское приложение (v3)
-   Кабинет студента вселенной «СетьПолис»: профиль с маскотом-хэндлом,
+   Кабинет студента пространства «СетьПолис»: профиль с маскотом-хэндлом,
    квесты-стенды, обмен кодами ITS-LAB1/ITS-REV1 без сервера, взаимные проверки с
    PRP-очками, светлая/тёмная тема, онбординг, presence, автосейв ВМ.
    ========================================================================== */
@@ -631,6 +631,39 @@
       title: 'Комплексный проект ЛВС', desc: 'Бэклог, три спринта, защита и авария на время — сеть под ключ' }
   ];
 
+  /* Паспорт работы: цель, время, инструменты и критерий сдачи — те же факты,
+     что уже описаны в брифе и проверках стенда. Для статичных работ шапка
+     приходит из разметки (.st-hero-meta), здесь заполняются интерактивные. */
+  var PASSPORTS = {
+    'dhcp-alt': {
+      goal: 'Новый офис на 40 мест: DHCP-сервер раздаёт адреса, принтер получает .50 по MAC',
+      time: '4 ч',
+      tools: 'ALT Server + ALT Workstation, dhcpd.conf, dhclient',
+      criterion: 'служба активна, клиент получает адрес, резерв принтера вне пула'
+    },
+    'switch-ovs': {
+      goal: 'Два отдела в разных VLAN: access-порты 10 и 20, trunk-аплинк 10,20',
+      time: '5 ч',
+      tools: 'ALT Linux, Open vSwitch, br0, ovs-vsctl',
+      criterion: 'мост активен, порты access/trunk настроены по заданию'
+    }
+  };
+  function renderPassport(standId) {
+    var hero = document.querySelector('.st-hero');
+    if (!hero || hero.querySelector('.st-hero-meta')) return;
+    var q = QUESTS.filter(function (item) { return item.id === standId; })[0];
+    var p = PASSPORTS[standId];
+    if (!q || !p) return;
+    var meta = document.createElement('div');
+    meta.className = 'st-hero-meta';
+    meta.innerHTML =
+      '<span>цель: <strong>' + esc(p.goal) + '</strong></span>' +
+      '<span>примерно <strong>' + esc(p.time) + '</strong></span>' +
+      '<span>инструменты: <strong>' + esc(p.tools) + '</strong></span>' +
+      '<span>критерий: <strong>' + esc(p.criterion) + '</strong></span>';
+    (hero.querySelector('div') || hero).append(meta);
+  }
+
   function renderMascotPicker(selected) {
     if (!hasLeague()) return '';
     return '<div class="mascot-pick" id="mascot-pick">' + window.LEAGUE.MASCOTS.map(function (m) {
@@ -805,7 +838,7 @@
   /* ----------------------------- Онбординг-тур ----------------------------- */
   var TOUR_STEPS = [
     { mascot: 'raccoon', who: 'Енот Топотун · наставник',
-      text: 'Привет! Я проведу вас по учебной вселенной <strong>СетьПолис</strong>. Это потоковый проект: каждый стенд — глава одной истории про живую сеть компании.' },
+      text: 'Привет! Я проведу вас по учебному пространству <strong>СетьПолис</strong>. Это потоковый проект: каждая работа — глава одной истории про живую сеть компании.' },
     { mascot: 'fox', who: 'Лиса Василиса · руководитель IT',
       text: 'Квесты — это реальные задачи из практики. Внутри каждого: бриф-легенда, терминал виртуальной машины, автотесты как в CI и контрольный тест. Переключайте формы деятельности, когда захотите.' },
     { mascot: 'crab', who: 'Краб Клешня · инженер ЦОД',
@@ -1075,6 +1108,7 @@
     var profile = loadProfile();
     if (!profile) return;
     bindCodeModalsOnce();
+    safeWidget('паспорт', function () { renderPassport('dhcp-alt'); });
     safeWidget('xp-strip', function () { renderXpStrip($('lab-profile')); });
     safeWidget('skills', function () { renderSkills('dhcp-alt'); });
     safeWidget('presence', function () { startPresence('dhcp-alt'); });
@@ -1259,6 +1293,7 @@
     var profile = loadProfile();
     if (!profile) return;
     bindCodeModalsOnce();
+    safeWidget('паспорт', function () { renderPassport('switch-ovs'); });
     safeWidget('xp-strip', function () { renderXpStrip($('lab-profile')); });
     safeWidget('skills', function () { renderSkills('switch-ovs'); });
     safeWidget('presence', function () { startPresence('switch-ovs'); });
