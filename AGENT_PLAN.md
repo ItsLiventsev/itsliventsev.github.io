@@ -669,7 +669,9 @@ Revert и запись причины в `AGENTS.md`/`AGENT_PLAN.md`.
   дают одинаковые `?v=`); `scripts/build-seo.js` нормализует разделители путей; перештампованы
   31 страница материалов. Проверки на LF-копии, эквивалентной Linux CI: весь статический блок
   `site-checks` зелёный, `python scripts/audit-html.py` — 0 ошибок, `build-search-index.py --check` —
-  151 запись, `seo-audit.py --quiet` — exit 0. Результат CI — после пуша.
+  151 запись,   `seo-audit.py --quiet` — exit 0. После пуша `site-checks` #171 прошёл статический блок и
+  `browser-reading`; в `browser-a11y` остались только два `yandex_*.html` без `<title>` и `lang`.
+  `scripts/browser-a11y.js` теперь пропускает `yandex_*.html` — это токены подтверждения, а не страницы.
 - Python 3.15 установлен в системе; локальные проверки на Windows по-прежнему требуют LF-копии
   для `regression-static.js`/`build-related*` (Фаза 1 — общий read-хелпер и `.gitattributes`).
 

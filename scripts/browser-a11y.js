@@ -53,6 +53,9 @@ function contentPages() {
       const relative = dir === '.' ? item.name : dir + '/' + item.name;
       if (item.isDirectory()) walk(relative);
       else if (/\.html$/.test(item.name)) {
+        /* Yandex ownership tokens are served verbatim, not page documents:
+           у них нет <html lang> и <title>, и axe справедливо ругается. */
+        if (/^yandex_[0-9a-f]+\.html$/i.test(item.name)) continue;
         const source = fs.readFileSync(path.join(ROOT, relative), 'utf8');
         if (!/http-equiv="refresh"/i.test(source)) pages.push('/' + relative);
       }
