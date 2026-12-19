@@ -683,6 +683,13 @@ Revert и запись причины в `AGENTS.md`/`AGENT_PLAN.md`.
   `test-service-worker`, `test-palette`, `test-head`, `test-css-split`, `test-css-layers`,
   `test-design-doc`, `test-stats`, `runtime-smoke`; Python `audit-html.py` — 0 ошибок,
   `build-search-index.py --check` — 151 запись. Результат CI — после пуша.
+- **Фаза 2 (2026-12-19):** документация синхронизирована с кодом: `AGENTS.md` — 173 HTML-файла
+  (153 контентные страницы, 17 редиректов, 2 `yandex_*.html`, `assets/offline.html`), 42 работы
+  (15 + 10 + 17), 171 страница в `audit-html.py`, 151 запись поискового индекса, 4825 утверждений
+  `regression-static`, 81 страница с `knowledge.css`; контракт графа переписан как выведенный,
+  строка `test-graph.js` удалена из матрицы, U-17 помечен как исторический. `QA_REPORT.md`
+  переписан под 2026-12-19 и CI #173; `docs/notes.md` и `docs/design-system.md` больше не описывают
+  удалённый граф. `docs/seo/page-map.csv` не трогали — отдельная итерация.
 - Python 3.15 установлен в системе.
 
 ---

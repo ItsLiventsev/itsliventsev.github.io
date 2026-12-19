@@ -9,7 +9,7 @@
 - `assets/data/knowledge/notes.json` — все заметки: метаданные, связи, визуальные блоки, тело в Markdown.
 - `assets/data/knowledge/taxonomy.json` — рубрики (зоны) и словарь тегов.
 - `assets/data/knowledge/registry.json` — **генерируется**, не правится руками:
-  индекс для ленты, обратные ссылки и рёбра графа.
+  индекс для ленты, обратные ссылки и связи.
 
 `notes.json` собирается из `assets/data/knowledge/notes/*.md` командой
 `node scripts/build-knowledge.js --collect`. Если нужен полностью автономный
@@ -38,7 +38,7 @@
 
 Внутри `body` ссылки на другие заметки пишутся как `[[id]]` или `[[id|текст ссылки]]`.
 Генератор превращает их в обычные ссылки на HTML-страницы, а из них собирает
-обратные ссылки и рёбра графа. Обычные markdown-ссылки остаются внешними.
+обратные ссылки и связи. Обычные markdown-ссылки остаются внешними.
 
 ## 3. Правила
 
@@ -57,7 +57,7 @@
 ## 4. Сборка
 
 ```bash
-node scripts/build-knowledge.js --collect   # notes.json из Markdown → страницы, рубрики, граф, лента
+node scripts/build-knowledge.js --collect   # notes.json из Markdown → страницы, рубрики, лента
 node scripts/build-knowledge.js             # то же без пересбора Markdown (быстро, проверка)
 node scripts/build-knowledge.js --check     # только валидация контракта, без записи файлов
 python3 scripts/build-search-index.py       # поисковый индекс по всем страницам
@@ -74,7 +74,7 @@ node scripts/build-seo.js                   # SEO-блоки, sitemap.xml, feed.
 - `blog/<id>.html` — страницы заметок;
 - `blog/topics.html` — указатель рубрик;
 - `blog/topics/<zone>.html` — страницы рубрик;
-- `blog/graph.html` — граф связей;
+- `blog/graph.html` — заглушка-редирект: граф связей выведен (см. `docs/materials.md`);
 - `blog.html` — лента заметок (сгенерированная разметка внутри маркеров `KN:STREAM`);
 - `blog/posts.json`, `feed-counts.json` — манифесты лент;
 - `assets/data/knowledge/registry.json` — машинный индекс связей.
