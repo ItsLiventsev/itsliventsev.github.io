@@ -67,7 +67,7 @@
       ' · PRP тратятся при сдаче на взаимную проверку и возвращаются за проверку работ коллег' +
       ' · обменяй неткоины на <a href="rewards.html">бирже привилегий</a>' +
       (ordersInWork ? ' · ордеров в работе: ' + ordersInWork : '') +
-      (streak > 1 ? ' · <span class="rw-streak">🔥 серия: ' + streak + ' дн.</span>' : '') +
+      (streak > 1 ? ' · <span class="rw-streak"><svg class="ui-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#flame"></use></svg> серия: ' + streak + ' дн.</span>' : '') +
       '</p>';
   }
 

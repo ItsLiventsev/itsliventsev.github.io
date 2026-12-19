@@ -445,24 +445,28 @@
   }
 
   /* ----------------------------- Достижения (бейджи) -----------------------------
-     Вычисляются из реальных данных, ничего отдельно не храним — честность и простота. */
+     Вычисляются из реальных данных, ничего отдельно не храним — честность и простота.
+     Иконки — глифы спрайта assets/icons.svg; эмодзи из интерфейса убраны. */
+  function achIcon(name) {
+    return '<svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#' + name + '"></use></svg>';
+  }
   var ACHIEVEMENTS = [
-    { id: 'first-login', icon: '🌅', title: 'Первый день в СетьПолисе', desc: 'войти на стенды впервые' },
-    { id: 'first-submit', icon: '📤', title: 'Боевое крещение', desc: 'сдать первую лабораторную' },
-    { id: 'stand-ready', icon: '💯', title: 'Идеальная настройка', desc: 'пройти стенд на 100%' },
-    { id: 'autotests-master', icon: '🤖', title: 'Повелитель автотестов', desc: '8 из 8 автотестов на стенде' },
-    { id: 'quiz-perfect', icon: '🧠', title: 'Эрудит', desc: 'контрольный тест без единой ошибки' },
-    { id: 'both-stands', icon: '🗺️', title: 'Покоритель двух квестов', desc: 'сдать оба доступных стенда' },
-    { id: 'first-review', icon: '🤝', title: 'Первое ревью', desc: 'проверить работу однокурсника' },
-    { id: 'reviewer-5', icon: '⭐', title: 'Опытный проверяющий', desc: 'оставить 5 взаимных оценок' },
-    { id: 'fair-reviewer', icon: '⚖️', title: 'Справедливый глаз', desc: 'рейтинг справедливости не ниже 85' },
-    { id: 'kind-reviewer', icon: '💬', title: 'Доброе слово', desc: 'рейтинг доброжелательности не ниже 85' },
-    { id: 'prp-rich', icon: '🪙', title: 'Капитал доверия', desc: 'накопить 8 PRP проверками коллег' },
-    { id: 'tribe-mentor', icon: '🛡️', title: 'Наставник трайба', desc: 'три ревью коллегам своего трайба' },
-    { id: 'early-bird', icon: '🐦', title: 'Ранняя пташка', desc: 'начать работу до 9:00' },
-    { id: 'streak-3', icon: '🔥', title: 'На три дня', desc: 'заходить на стенды три разных дня' },
-    { id: 'streak-7', icon: '⚡', title: 'Неделя силы', desc: 'заходить на стенды семь разных дней' },
-    { id: 'level-3', icon: '🎓', title: 'Администратор сети', desc: 'достичь третьего уровня' }
+    { id: 'first-login', icon: achIcon('sunrise'), title: 'Первый день в СетьПолисе', desc: 'войти на стенды впервые' },
+    { id: 'first-submit', icon: achIcon('upload'), title: 'Боевое крещение', desc: 'сдать первую лабораторную' },
+    { id: 'stand-ready', icon: achIcon('award'), title: 'Идеальная настройка', desc: 'пройти стенд на 100%' },
+    { id: 'autotests-master', icon: achIcon('robot'), title: 'Повелитель автотестов', desc: '8 из 8 автотестов на стенде' },
+    { id: 'quiz-perfect', icon: achIcon('brain'), title: 'Эрудит', desc: 'контрольный тест без единой ошибки' },
+    { id: 'both-stands', icon: achIcon('map'), title: 'Покоритель двух квестов', desc: 'сдать оба доступных стенда' },
+    { id: 'first-review', icon: achIcon('doc-check'), title: 'Первое ревью', desc: 'проверить работу однокурсника' },
+    { id: 'reviewer-5', icon: achIcon('star'), title: 'Опытный проверяющий', desc: 'оставить 5 взаимных оценок' },
+    { id: 'fair-reviewer', icon: achIcon('scales'), title: 'Справедливый глаз', desc: 'рейтинг справедливости не ниже 85' },
+    { id: 'kind-reviewer', icon: achIcon('message'), title: 'Доброе слово', desc: 'рейтинг доброжелательности не ниже 85' },
+    { id: 'prp-rich', icon: achIcon('coin'), title: 'Капитал доверия', desc: 'накопить 8 PRP проверками коллег' },
+    { id: 'tribe-mentor', icon: achIcon('shield'), title: 'Наставник трайба', desc: 'три ревью коллегам своего трайба' },
+    { id: 'early-bird', icon: achIcon('clock'), title: 'Ранняя пташка', desc: 'начать работу до 9:00' },
+    { id: 'streak-3', icon: achIcon('flame'), title: 'На три дня', desc: 'заходить на стенды три разных дня' },
+    { id: 'streak-7', icon: achIcon('bolt'), title: 'Неделя силы', desc: 'заходить на стенды семь разных дней' },
+    { id: 'level-3', icon: achIcon('cap'), title: 'Администратор сети', desc: 'достичь третьего уровня' }
   ];
   function achievements(profileId) {
     var log = ledger().filter(function (e) { return e.profileId === profileId; });

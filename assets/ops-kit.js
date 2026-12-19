@@ -106,7 +106,7 @@
         cfg.theory.map(function (b, i) {
           return '<article class="theory-block"><h3><span class="theory-num">' + String(i + 1).padStart(2, '0') + '</span> ' + esc(b.h) + '</h3><p>' + b.p + '</p>' +
             (b.code ? '<pre class="lab-codeblock"><code>' + esc(b.code) + '</code></pre>' : '') +
-            (b.note ? '<p class="lab-note">⚑ ' + esc(b.note) + '</p>' : '') + '</article>';
+            (b.note ? '<p class="lab-note"><svg class="ui-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#flag"></use></svg> ' + esc(b.note) + '</p>' : '') + '</article>';
         }).join('') + '</div></section>';
     }
     function commandsHtml() {
@@ -168,7 +168,7 @@
     function rcaHtml() {
       if (!cfg.rca) return '';
       return '<section class="lab-panel rca-box" id="ops-rca"><div class="lp-head"><span>postmortem · разбор без вины</span><span class="kind-badge">blameless</span></div><div class="lp-body">' +
-        '<div class="blameless-note"><span>🛡</span><span>Цель разбора — найти <strong>причину и защиту на будущее</strong>, а не виноватого. Ошибка сотрудника — это дефект процесса, который чинится системно.</span></div>' +
+        '<div class="blameless-note"><span><svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#shield"></use></svg></span><span>Цель разбора — найти <strong>причину и защиту на будущее</strong>, а не виноватого. Ошибка сотрудника — это дефект процесса, который чинится системно.</span></div>' +
         '<div class="rca-fields">' +
         '<div><label for="ops-rca-impact">что произошло и влияние (какие сервисы/пользователи затронуты)</label><textarea id="ops-rca-impact" class="flat-input" data-rca="impact" rows="2">' + esc((state.rcaFields || {}).impact || '') + '</textarea></div>' +
         '<div><label for="ops-rca-cause">корневая причина (root cause)</label><textarea id="ops-rca-cause" class="flat-input" data-rca="cause" rows="2">' + esc((state.rcaFields || {}).cause || '') + '</textarea></div>' +

@@ -130,7 +130,7 @@
             '<h3><span class="theory-num">' + String(i + 1).padStart(2, '0') + '</span> ' + esc(b.h) + '</h3>' +
             '<p>' + b.p + '</p>' +
             (b.code ? '<pre class="lab-codeblock"><code>' + esc(b.code) + '</code></pre>' : '') +
-            (b.note ? '<p class="lab-note">⚑ ' + esc(b.note) + '</p>' : '') +
+            (b.note ? '<p class="lab-note"><svg class="ui-icon" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#flag"></use></svg> ' + esc(b.note) + '</p>' : '') +
           '</article>';
         }).join('') +
       '</div></section>';

@@ -19,6 +19,12 @@
   var CACHE_KEY = 'standings-cache-v1';
   var CACHE_TTL = 10 * 60 * 1000;
 
+  /* Медали — глифы спрайта assets/icons.svg (эмодзи из интерфейса убраны). */
+  function medalIcon(name) {
+    return '<svg class="ui-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#' + name + '"></use></svg>';
+  }
+  var MEDALS = ['medal-gold', 'medal-silver', 'medal-bronze'].map(medalIcon);
+
   var memory = {};
   var storage = (typeof localStorage !== 'undefined') ? localStorage : {
     getItem: function (k) { return k in memory ? memory[k] : null; },
@@ -94,7 +100,7 @@
     var rows = (snap && snap.setpolis && snap.setpolis.tribes) || [];
     if (!rows.length) return emptyState();
     var max = Math.max.apply(null, rows.map(function (r) { return num(r.xp); })) || 1;
-    var medals = ['🥇', '🥈', '🥉'];
+    var medals = MEDALS;
     return '<div class="std-table-wrap"><table class="std-table">' +
       '<thead><tr><th>трайб</th><th>опыт</th><th>неткоины</th><th>работ</th><th>состав</th><th class="std-col-bar">копилка опыта</th></tr></thead><tbody>' +
       rows.map(function (r, i) {
@@ -204,7 +210,7 @@
     var dp = snap && snap.datapolis;
     if (!dp || !dp.crews || !dp.crews.length) return '';
     var max = Math.max.apply(null, dp.crews.map(function (c) { return num(c.points); })) || 1;
-    var medals = ['🥇', '🥈', '🥉'];
+    var medals = MEDALS;
     var opsLine = '';
     if (dp.opsDone) {
       var parts = Object.keys(dp.opsDone).map(function (id) {

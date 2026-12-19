@@ -74,7 +74,7 @@
       mascotSvg(profile.mascotId, 52) +
       '<div class="rw-balance-main"><strong>' + esc(handle) + '</strong>' +
       '<span class="mono">' + esc(lvl.title) + ' · уровень ' + lvl.level +
-      (streak > 1 ? ' · <span class="rw-streak" title="подряд идущие дни входа">🔥 ' + streak + '</span>' : '') + '</span></div>' +
+      (streak > 1 ? ' · <span class="rw-streak" title="подряд идущие дни входа"><svg class="ui-icon" viewBox="0 0 24 24" width="12" height="12" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#flame"></use></svg> ' + streak + '</span>' : '') + '</span></div>' +
       '<div class="rw-balance-coins"><b>' + t.coins + ' ◈</b><span>на счету</span></div>' +
       '<div class="rw-balance-xp"><b>' + t.xp + '</b><span>XP</span></div>' +
       '</div>' +
