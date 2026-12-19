@@ -424,8 +424,8 @@ for (const file of ['projects/esports.html', 'projects/navigation.html']) {
   ok((strip.match(/data-state="work"/g) || []).length === 2, 'лента: в каждой копии ровно один текущий шаг');
   ok((strip.match(/class="iter-bar"/g) || []).length === 2, 'лента: у текущего шага должна быть полоска прогресса');
   ok((strip.match(/<time class="iter-time">/g) || []).length === 18, 'лента: у каждой строки своё время');
-  ok(strip.includes('170 страниц') && strip.includes('151 запись') && strip.includes('45 связей'),
-    'демо-лента: показатели должны совпадать с текущими страницами, индексом и графом');
+  ok(strip.includes('171 страница') && strip.includes('151 запись') && strip.includes('42 работы'),
+    'демо-лента: показатели должны совпадать с текущими страницами, индексом и работами');
   ok(strip.includes('не live-статус CI') && strip.includes('Демонстрационная лента'),
     'демо-лента должна явно отличаться от реального статуса CI');
   ok(!/76 страниц|72 страниц|74 термина/.test(strip), 'лента: в текстах остались устаревшие числа');

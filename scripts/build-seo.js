@@ -21,9 +21,12 @@ const BLOCK_START = '<!-- SEO:AUTO:START -->';
 const BLOCK_END = '<!-- SEO:AUTO:END -->';
 
 // Страницы, которые не должны попадать в индекс и получать разметку
-// 404/admin — служебные; stands/league.html — персональные данные студентов;
-// projects/glossary.html — редирект-заглушка на единый словарь stands/glossary.html
-const NOINDEX = new Set(['404.html', 'admin.html', 'stands/league.html', 'projects/glossary.html']);
+// 404/admin — служебные; projects/glossary.html — редирект-заглушка на единый словарь stands/glossary.html
+const NOINDEX = new Set(['404.html', 'admin.html', 'projects/glossary.html']);
+
+// Файлы подтверждения Яндекс.Вебмастера — не страницы сайта: не получают SEO-блок
+// и не попадают в sitemap (раньше в них вставлялась пустая разметка с og:title="").
+const isYandexVerification = (rel) => /^yandex_[a-f0-9]+\.html$/.test(rel);
 
 // Явный <meta name="robots" content="noindex"> на странице тоже исключает её из индекса и sitemap
 function isNoindex(html) {
@@ -230,6 +233,12 @@ const sitemapEntries = [];
 
 for (const rel of pages) {
   let html = read(rel);
+  if (isYandexVerification(rel)) {
+    /* Убираем ранее вставленный авто-блок, чтобы файл остался чистым токеном. */
+    const clean = stripAutoAndSocial(html);
+    if (clean !== html) write(rel, clean);
+    continue;
+  }
   if (NOINDEX.has(rel) || isNoindex(html)) continue;
 
   const info = pageInfo(rel, html);
