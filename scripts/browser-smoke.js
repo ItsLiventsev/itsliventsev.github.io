@@ -250,18 +250,23 @@ const noOverflow = page => page.evaluate(() => document.documentElement.scrollWi
       const title = getComputedStyle(document.querySelector('#activity h2'));
       return { bg: section.backgroundColor, card: card.backgroundColor, chipBg: chip.backgroundColor, chipText: chip.color, title: title.color };
     });
-    assert.equal(journal.bg, 'rgb(11, 23, 35)', 'светлая тема: журнал на тёмной панели #0b1723');
+    /* Chromium возвращает oklch(...) как есть — сверяемся со строкой из токена,
+       а не с sRGB-литералом: палитра живёт в tokens.css в OKLCH. */
+    const cssVar = (page, name) => page.evaluate((n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim(), name);
+    const token = async (name) => normalize(await cssVar(livePage, name));
+    const normalize = (value) => String(value).replace(/\s+/g, ' ').trim();
+    assert.equal(normalize(journal.bg), await token('--u-inverse'), 'светлая тема: журнал на тёмной панели --u-inverse');
     assert.notEqual(journal.card, journal.bg, 'карточки журнала должны быть на тон светлее панели');
-    assert.equal(journal.chipBg, 'rgb(0, 218, 210)', 'активный фильтр журнала — бирюзовый');
-    assert.equal(journal.chipText, 'rgb(11, 23, 35)', 'текст активного фильтра — тёмный');
-    assert.equal(journal.title, 'rgb(232, 240, 244)', 'заголовок журнала — инверсные чернила');
+    assert.equal(normalize(journal.chipBg), await token('--u-inverse-accent'), 'активный фильтр журнала — бирюзовый сигнал');
+    assert.equal(normalize(journal.chipText), await token('--u-inverse'), 'текст активного фильтра — тёмный');
+    assert.equal(normalize(journal.title), await token('--u-inverse-ink'), 'заголовок журнала — инверсные чернила');
 
     await livePage.evaluate(() => { document.documentElement.dataset.theme = 'dark'; });
     await livePage.waitForTimeout(150);
-    assert.equal(await livePage.evaluate(() => getComputedStyle(document.querySelector('#activity')).backgroundColor),
-      'rgb(229, 237, 241)', 'тёмная тема: журнал тоже становится светлым');
-    assert.equal(await livePage.evaluate(() => getComputedStyle(document.querySelector('#activity .feed-filter[aria-pressed="true"]')).backgroundColor),
-      'rgb(0, 109, 119)', 'тёмная тема: активный чип — бирюзовый');
+    assert.equal(normalize(await livePage.evaluate(() => getComputedStyle(document.querySelector('#activity')).backgroundColor)),
+      await token('--u-inverse'), 'тёмная тема: журнал тоже становится светлым');
+    assert.equal(normalize(await livePage.evaluate(() => getComputedStyle(document.querySelector('#activity .feed-filter[aria-pressed="true"]')).backgroundColor)),
+      await token('--u-inverse-accent'), 'тёмная тема: активный чип — бирюзовый');
     await livePage.setViewportSize({ width: 360, height: 800 });
     await livePage.waitForTimeout(150);
     assert(await noOverflow(livePage), 'главная не даёт горизонтальной прокрутки на 360px');
