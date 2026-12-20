@@ -26,11 +26,13 @@ function media({ dark, onChange }) {
 /* ——— 1. первый заход: системная тема становится темой сайта ——— */
 /* Значения theme-color берём из токенов: раньше в тесте жили литералы #f6f2e9
    и #131210, которые разъехались с палитрой (--u-paper #efeee9 / #121109). */
+const { toHex } = require('./lib/color');
 const tokens = require('node:fs').readFileSync('assets/tokens.css', 'utf8');
-const darkAt = tokens.indexOf(':root[data-theme="dark"]');
-const paper = block => (block.match(/--u-paper:\s*(#[0-9a-fA-F]{6})/) || [])[1];
-const LIGHT_PAPER = paper(tokens.slice(0, darkAt));
-const DARK_PAPER = paper(tokens.slice(darkAt));
+const lightBlock = tokens.match(/:root\[data-theme="light"\]\s*\{/);
+const darkBlock = tokens.match(/:root\[data-theme="dark"\]\s*\{/);
+const paper = block => { const m = block.match(/--u-paper:\s*([^;]+);/); return m ? toHex(m[1].trim()) : null; };
+const LIGHT_PAPER = lightBlock && darkBlock ? paper(tokens.slice(lightBlock.index, darkBlock.index)) : null;
+const DARK_PAPER = darkBlock ? paper(tokens.slice(darkBlock.index)) : null;
 for (const [dark, expected] of [[true, 'dark'], [false, undefined]]) {
   const dom = new JSDOM(
     `<!doctype html><html lang="ru"><head><meta name="theme-color" content="${LIGHT_PAPER}">${headScript[0]}</head><body></body></html>`,

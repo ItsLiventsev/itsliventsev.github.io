@@ -31,11 +31,14 @@ function head(source) {
    на сайте жили три разных значения theme-color (два старых и одно «своё»
    у офисных стендов) и перевёрнутый color-scheme «dark light» — браузер
    красил статус-бар мимо палитры, а тёмные виджеты включал по ошибке. */
+const { toHex } = require('./lib/color');
 const tokens = fs.readFileSync(path.join(ROOT, 'assets/tokens.css'), 'utf8');
-const darkAt = tokens.indexOf(':root[data-theme="dark"]');
-const paperOf = (block) => (block.match(/--u-paper:\s*(#[0-9a-fA-F]{6})/) || [])[1];
-const LIGHT_PAPER = paperOf(tokens.slice(0, darkAt));
-const DARK_PAPER = paperOf(tokens.slice(darkAt));
+const lightBlock = tokens.match(/:root\[data-theme="light"\]\s*\{/);
+const darkBlock = tokens.match(/:root\[data-theme="dark"\]\s*\{/);
+assert(lightBlock && darkBlock && lightBlock.index < darkBlock.index, 'в tokens.css нет блоков :root[data-theme="light"] и :root[data-theme="dark"]');
+const paperOf = (block) => { const m = block.match(/--u-paper:\s*([^;]+);/); return m ? toHex(m[1].trim()) : null; };
+const LIGHT_PAPER = paperOf(tokens.slice(lightBlock.index, darkBlock.index));
+const DARK_PAPER = paperOf(tokens.slice(darkBlock.index));
 assert(LIGHT_PAPER && DARK_PAPER, 'в tokens.css должны быть --u-paper для светлой и тёмной темы');
 
 const problems = [];

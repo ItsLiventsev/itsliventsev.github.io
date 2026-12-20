@@ -1,47 +1,95 @@
 'use strict';
-// Guard the v13 canvas: text and semantic colours must stay readable on canvas, cards and washes.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+
 const source = fs.readFileSync('assets/tokens.css', 'utf8');
-const light = source.split(':root[data-theme="dark"]')[0];
-const values = Object.fromEntries([...light.matchAll(/--u-([\w-]+):\s*(#[\da-f]{6})\s*;/gi)].map(m => [m[1], m[2]]));
-const darkSource = source.split(':root[data-theme="dark"]')[1].split('}')[0];
-const dark = Object.fromEntries([...darkSource.matchAll(/--u-([\w-]+):\s*(#[\da-f]{6})\s*;/gi)].map(m => [m[1], m[2]]));
-function luminance(hex) {
-  const rgb = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4);
-  return rgb[0] * .2126 + rgb[1] * .7152 + rgb[2] * .0722;
+const lightMatch = source.match(/:root\[data-theme="light"\]\s*\{/);
+const darkMatch = source.match(/:root\[data-theme="dark"\]\s*\{/);
+assert(lightMatch && darkMatch && lightMatch.index < darkMatch.index, 'в tokens.css нет блоков :root[data-theme="light"] и :root[data-theme="dark"]');
+const splitAt = lightMatch.index;
+const darkAt = darkMatch.index;
+const lightSource = source.slice(splitAt, darkAt);
+
+function tokens(css) {
+  const out = Object.fromEntries([...css.matchAll(/--u-([\w-]+):\s*([^;]+);/g)].map(m => [m[1], m[2].trim()]));
+  return out;
+}
+const light = tokens(lightSource);
+const dark = tokens(source.slice(darkAt));
+
+function oklchToLinear(L, C, H) {
+  const h = H * Math.PI / 180;
+  const a = C * Math.cos(h), b = C * Math.sin(h);
+  const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
+  const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
+  const s_ = L - 0.0894841775 * a - 1.2914855480 * b;
+  const l = l_ ** 3, m = m_ ** 3, s = s_ ** 3;
+  const r = 4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s;
+  const g = -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s;
+  const bl = -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s;
+  const clip = v => Math.min(1, Math.max(0, v));
+  return [clip(r), clip(g), clip(bl)];
+}
+function parse(value) {
+  const v = String(value).trim();
+  if (v.startsWith('#')) {
+    const hex = v.slice(1);
+    assert(hex.length === 6, `ожидался #rrggbb: ${v}`);
+    return [0, 2, 4].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(c => c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4);
+  }
+  const m = v.match(/^oklch\(\s*([\d.]+)\s+([\d.]+)\s+([\d.]+)\s*\)$/);
+  assert(m, `цвет не распознан (ожидался oklch(L C H) или #rrggbb): ${v}`);
+  const [L, C, H] = [+m[1], +m[2], +m[3]];
+  assert(L >= 0 && L <= 1 && C >= 0 && C <= 0.4 && H >= 0 && H <= 360, `oklch вне диапазона: ${v}`);
+  return oklchToLinear(L, C, H);
+}
+function luminance(value) {
+  const [r, g, b] = parse(value);
+  return r * 0.2126 + g * 0.7152 + b * 0.0722;
 }
 function ratio(a, b) {
-  const [x, y] = [luminance(a), luminance(b)].sort((p, q) => p - q);
-  return (y + .05) / (x + .05);
+  const x = luminance(a), y = luminance(b);
+  return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
 }
-assert.equal(values.paper.toLowerCase(), '#efeee9', 'canvas должен оставаться тёплым светлым #efeee9');
-assert.equal(values.surface.toLowerCase(), '#ffffff', 'карточки должны быть белыми');
-assert.equal(values.accent.toLowerCase(), '#a8391d', 'акцент — глиняный, не фиолетовый');
+
+// v16 «Станция»: canvas — холодная светлая станция, карточки белые, акцент — бирюзовый сигнал.
+assert(light.paper && light.paper.startsWith('oklch('), 'canvas: --u-paper в v16 задан через oklch');
+assert(light.surface && light.surface.startsWith('oklch('), 'surface: --u-surface в v16 задан через oklch');
+assert(light.accent && light.accent.startsWith('oklch('), 'accent: --u-accent в v16 задан через oklch');
+assert(ratio(light.paper, light.surface) >= 1.15, 'paper и surface должны различаться');
+assert(ratio(light.accent, light['accent-hover']) >= 1.25, 'accent и accent-hover должны различаться');
+
 for (const name of ['accent', 'ok', 'info', 'warn', 'danger', 'net', 'office', 'ops']) {
-  const solid = values[name];
-  const wash = values[name + '-soft'];
+  const solid = light[name];
+  const wash = light[name + '-soft'];
   assert(solid && wash, `нет пары ${name}/${name}-soft`);
   assert(ratio(solid, wash) >= 4.5, `${name} на ${name}-soft: ${ratio(solid, wash).toFixed(2)} < 4.5`);
-  assert(ratio(solid, values.paper) >= 4.5, `${name} на paper: ${ratio(solid, values.paper).toFixed(2)} < 4.5`);
-  assert(ratio(solid, values.surface) >= 4.5, `${name} на surface: ${ratio(solid, values.surface).toFixed(2)} < 4.5`);
+  assert(ratio(solid, light.paper) >= 4.5, `${name} на paper: ${ratio(solid, light.paper).toFixed(2)} < 4.5`);
+  assert(ratio(solid, light.surface) >= 4.5, `${name} на surface: ${ratio(solid, light.surface).toFixed(2)} < 4.5`);
 }
-for (const [theme, palette] of [['light', values], ['dark', dark]]) {
+for (const [theme, palette] of [['light', light], ['dark', dark]]) {
   for (const name of ['ink', 'ink-2', 'muted', 'accent']) {
     assert(palette[name] && palette.paper, `${theme}: нет ${name} или paper`);
     assert(ratio(palette[name], palette.paper) >= 4.5, `${theme}: ${name} на paper ниже 4.5:1`);
     assert(ratio(palette[name], palette.surface) >= 4.5, `${theme}: ${name} на surface ниже 4.5:1`);
   }
+  for (const name of ['ok', 'info', 'warn', 'danger', 'net', 'office', 'ops']) {
+    const solid = palette[name];
+    const wash = palette[name + '-soft'];
+    assert(solid && wash, `${theme}: нет пары ${name}/${name}-soft`);
+    assert(ratio(solid, wash) >= 4.5, `${theme}: ${name} на ${name}-soft: ${ratio(solid, wash).toFixed(2)} < 4.5`);
+  }
 }
-// Инверсная подложка (лента итераций на главной): на тёмной карточке работают
-// светлые акценты, в тёмной теме карточка светлая — акценты глиняные и зелёные.
-for (const [theme, palette] of [['light', values], ['dark', dark]]) {
+// Инверсная подложка (журнал на главной): на тёмной карточке — светлые акценты,
+// в тёмной теме карточка светлая — акценты тёмные. Контраст проверяется в обеих темах.
+for (const [theme, palette] of [['light', light], ['dark', dark]]) {
   assert(palette.inverse && palette['inverse-ink'], `${theme}: нет inverse/inverse-ink`);
   for (const name of ['inverse-ink', 'inverse-accent', 'inverse-ok', 'inverse-muted']) {
     assert(palette[name], `${theme}: нет ${name}`);
     assert(ratio(palette[name], palette.inverse) >= 4.5, `${theme}: ${name} на inverse ниже 4.5:1`);
   }
 }
-const rgb = values['net'].match(/\w{2}/g).map(h => parseInt(h, 16));
-assert(!(rgb[2] > rgb[1] + 24 && rgb[0] > 40), 'сетевой акцент не должен уходить в фиолетово-синий');
-console.log('Palette: paper, clay accent, semantic washes and inverse surface meet 4.5:1 in both themes');
+// Сетевой акцент не должен уходить в фиолетово-синий: hue у oklch — от 60 до 220.
+const netHue = Number(light['net'].match(/oklch\(\s*[\d.]+\s+[\d.]+\s+([\d.]+)/)[1]);
+assert(netHue >= 60 && netHue <= 220, `hue сетевого акцента ${netHue} вне 60–220`);
+console.log(`Palette OK: OKLCH v16 «Станция», контраст ≥4.5:1 в обеих темах (accent ${ratio(light.accent, light.paper).toFixed(2)} / ${ratio(dark.accent, dark.paper).toFixed(2)}, ink ${ratio(light.ink, light.paper).toFixed(2)} / ${ratio(dark.ink, dark.paper).toFixed(2)})`);

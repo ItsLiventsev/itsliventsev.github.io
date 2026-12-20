@@ -125,12 +125,9 @@ ok(/--u-font-ui:\s*"Golos Text"/.test(tokens) && /--u-font-display:\s*"Golos (Di
 ok(/--u-font-serif:\s*"Golos Text"/.test(tokens), 'длинный текст должен остаться на Golos Text: одна гарнитура на сайт');
 ok(!/Literata|JetBrains/.test(tokens), 'в токенах остались удалённые гарнитуры');
 ok(!tokens.includes('workspace.css'), 'в токенах остались ссылки на удалённый файл');
-function tokenColor(name) { return tokens.match(new RegExp(name + ':\\s*(#[0-9a-fA-F]{6})'))?.[1]; }
-function luminance(hex) {
-  const rgb = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4);
-  return .2126 * rgb[0] + .7152 * rgb[1] + .0722 * rgb[2];
-}
-function contrast(a, b) { const [l1, l2] = [luminance(a), luminance(b)].sort((x, y) => y - x); return (l1 + .05) / (l2 + .05); }
+const colorLib = require('./lib/color');
+function tokenColor(name) { return tokens.match(new RegExp(name + ':\\s*([^;]+);'))?.[1]?.trim(); }
+function contrast(a, b) { return colorLib.ratio(a, b); }
 for (const [fg, bg] of [['--u-ink', '--u-paper'], ['--u-ink-2', '--u-paper'], ['--u-muted', '--u-paper'], ['--u-faint', '--u-paper'], ['--u-accent', '--u-paper'], ['--u-ok', '--u-ok-soft'], ['--u-info', '--u-info-soft'], ['--u-warn', '--u-warn-soft'], ['--u-danger', '--u-danger-soft'], ['--u-net', '--u-net-soft'], ['--u-office', '--u-office-soft'], ['--u-ops', '--u-ops-soft']]) {
   const a = tokenColor(fg), b = tokenColor(bg);
   ok(a && b && contrast(a, b) >= 4.5, 'контраст пары ' + fg + ' / ' + bg + ' ниже WCAG AA');

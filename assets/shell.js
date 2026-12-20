@@ -33,10 +33,10 @@
     if (theme === 'dark') dcl.dataset.theme = 'dark'; else delete dcl.dataset.theme;
     const meta = themeMeta();
     /* Цвет оболочки браузера — из токена --u-paper: раньше здесь жили литералы
-       #131210 и #f6f2e9, которые разъехались с палитрой (#121109 / #efeee9). */
+       #131210 и #f6f2e9, которые разъехались с палитрой (#091018 / #e8f0f4). */
     if (meta) {
       const paper = getComputedStyle(dcl).getPropertyValue('--u-paper').trim();
-      meta.setAttribute('content', paper || (theme === 'dark' ? '#121109' : '#efeee9'));
+      meta.setAttribute('content', paper || (theme === 'dark' ? '#091018' : '#e8f0f4'));
     }
     doc.querySelectorAll('[data-ui-theme-toggle]').forEach(button => {
       button.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
