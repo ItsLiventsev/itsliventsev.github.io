@@ -254,20 +254,39 @@ const noOverflow = page => page.evaluate(() => document.documentElement.scrollWi
        а не с sRGB-литералом: палитра живёт в tokens.css в OKLCH. */
     const cssVar = (page, name) => page.evaluate((n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim(), name);
     const token = async (name) => normalize(await cssVar(livePage, name));
-    /* Chromium нормализует числа: «0.20» → «0.2» — сравниваем по значению. */
+    /* Chromium нормализует числа: «0.20» → «0.2», а после transition может
+       вернуть тот же OKLCH как OKLAB — сравниваем цвета по значению, а не строкой. */
     const normalize = (value) => String(value).replace(/\s+/g, ' ').trim()
       .replace(/\d*\.\d+/g, (n) => String(Number(n)));
-    assert.equal(normalize(journal.bg), await token('--u-inverse'), 'светлая тема: журнал на тёмной панели --u-inverse');
+    const colorParts = (value) => {
+      const s = normalize(value);
+      const lch = s.match(/^oklch\(\s*([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)(?:\s*\/\s*[\d.]+)?\s*\)$/);
+      if (lch) return { l: Number(lch[1]), c: Number(lch[2]), h: Number(lch[3]) };
+      const lab = s.match(/^oklab\(\s*([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)(?:\s*\/\s*[\d.]+)?\s*\)$/);
+      if (!lab) return null;
+      const l = Number(lab[1]), a = Number(lab[2]), b = Number(lab[3]);
+      let h = Math.atan2(b, a) * 180 / Math.PI;
+      if (h < 0) h += 360;
+      return { l, c: Math.hypot(a, b), h };
+    };
+    const assertColor = (actual, expected, message) => {
+      if (normalize(actual) === normalize(expected)) return;
+      const a = colorParts(actual), e = colorParts(expected);
+      const close = a && e && Math.abs(a.l - e.l) <= 0.01 && Math.abs(a.c - e.c) <= 0.015
+        && Math.min(Math.abs(a.h - e.h), 360 - Math.abs(a.h - e.h)) <= 2;
+      assert(close, message + ': ' + actual + ' != ' + expected);
+    };
+    assertColor(journal.bg, await token('--u-inverse'), 'светлая тема: журнал на тёмной панели --u-inverse');
     assert.notEqual(journal.card, journal.bg, 'карточки журнала должны быть на тон светлее панели');
-    assert.equal(normalize(journal.chipBg), await token('--u-inverse-accent'), 'активный фильтр журнала — бирюзовый сигнал');
-    assert.equal(normalize(journal.chipText), await token('--u-inverse'), 'текст активного фильтра — тёмный');
-    assert.equal(normalize(journal.title), await token('--u-inverse-ink'), 'заголовок журнала — инверсные чернила');
+    assertColor(journal.chipBg, await token('--u-inverse-accent'), 'активный фильтр журнала — бирюзовый сигнал');
+    assertColor(journal.chipText, await token('--u-inverse'), 'текст активного фильтра — тёмный');
+    assertColor(journal.title, await token('--u-inverse-ink'), 'заголовок журнала — инверсные чернила');
 
     await livePage.evaluate(() => { document.documentElement.dataset.theme = 'dark'; });
-    await livePage.waitForTimeout(150);
-    assert.equal(normalize(await livePage.evaluate(() => getComputedStyle(document.querySelector('#activity')).backgroundColor)),
+    await livePage.waitForTimeout(350);
+    assertColor(await livePage.evaluate(() => getComputedStyle(document.querySelector('#activity')).backgroundColor),
       await token('--u-inverse'), 'тёмная тема: журнал тоже становится светлым');
-    assert.equal(normalize(await livePage.evaluate(() => getComputedStyle(document.querySelector('#activity .feed-filter[aria-pressed="true"]')).backgroundColor)),
+    assertColor(await livePage.evaluate(() => getComputedStyle(document.querySelector('#activity .feed-filter[aria-pressed="true"]')).backgroundColor),
       await token('--u-inverse-accent'), 'тёмная тема: активный чип — бирюзовый');
     await livePage.setViewportSize({ width: 360, height: 800 });
     await livePage.waitForTimeout(150);
