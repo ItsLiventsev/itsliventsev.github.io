@@ -58,6 +58,7 @@
   /* ——— 2. Тренажёр ——— */
   var ROUND = 10;
   var STORE_KEY = 'itsliventsev-drill-v1';
+  var SHELF_KEY = 'itsliventsev-shelf-v1';
   var OPTION_LIMIT = 150;
 
   function clean(text) {
@@ -154,6 +155,151 @@
       }
       return best;
     } catch (e) { return null; }
+  }
+
+  /* ——— Полка повторения ———
+     Промах тренажёра кладёт термин на полку; срок повторения растёт с числом
+     промахов (1–4 дня). Данные — только localStorage, экспорт/импорт JSON
+     переносит полку между устройствами. Новый ключ, старые не трогаем. */
+  function shelfRead() {
+    try {
+      var raw = localStorage.getItem(SHELF_KEY);
+      var list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) ? list : [];
+    } catch (e) { return []; }
+  }
+
+  function shelfWrite(list) {
+    try { localStorage.setItem(SHELF_KEY, JSON.stringify(list)); } catch (e) { /* приватный режим */ }
+  }
+
+  function shelfDue(entry) {
+    var step = Math.min(entry.misses || 1, 4) * 86400000;
+    return (entry.last || entry.added || 0) + step - Date.now();
+  }
+
+  function shelfAdd(term) {
+    if (!term) return;
+    var list = shelfRead();
+    var now = Date.now();
+    var entry = null;
+    for (var i = 0; i < list.length; i += 1) if (list[i].term === term) entry = list[i];
+    if (entry) { entry.misses = (entry.misses || 1) + 1; entry.last = now; }
+    else list.push({ term: term, misses: 1, added: now, last: now });
+    shelfWrite(list);
+    renderShelf();
+  }
+
+  function renderShelf() {
+    var section = doc.querySelector('[data-shelf]');
+    if (!section) return;
+    var listBox = section.querySelector('[data-shelf-list]');
+    var countBox = section.querySelector('[data-shelf-count]');
+    var emptyBox = section.querySelector('[data-shelf-empty]');
+    var list = shelfRead();
+    section.hidden = list.length === 0;
+    if (countBox) countBox.textContent = list.length ? list.length + ' на полке' : '';
+    if (emptyBox) emptyBox.hidden = list.length !== 0;
+    if (!listBox) return;
+    listBox.innerHTML = '';
+    list.forEach(function (entry) {
+      var left = shelfDue(entry);
+      var item = document.createElement('li');
+      item.className = 'gl-shelf-item';
+      var term = document.createElement('span');
+      term.className = 'gl-shelf-term';
+      term.textContent = entry.term;
+      var due = document.createElement('span');
+      due.className = 'gl-shelf-due';
+      due.textContent = left <= 0
+        ? 'пора повторить · промахов: ' + (entry.misses || 1)
+        : 'через ' + Math.max(1, Math.ceil(left / 86400000)) + ' дн. · промахов: ' + (entry.misses || 1);
+      var done = document.createElement('button');
+      done.type = 'button';
+      done.className = 'flat-btn ghost gl-shelf-done';
+      done.setAttribute('data-shelf-done', entry.term);
+      done.textContent = 'вспомнил';
+      item.appendChild(term);
+      item.appendChild(due);
+      item.appendChild(done);
+      listBox.appendChild(item);
+    });
+  }
+
+  function initShelf() {
+    var section = doc.querySelector('[data-shelf]');
+    if (!section) return;
+    renderShelf();
+
+    section.addEventListener('click', function (event) {
+      var done = event.target && event.target.closest ? event.target.closest('[data-shelf-done]') : null;
+      if (done) {
+        var term = done.getAttribute('data-shelf-done');
+        var list = shelfRead().filter(function (entry) { return entry.term !== term; });
+        shelfWrite(list);
+        renderShelf();
+        var status = section.querySelector('[data-shelf-status]');
+        if (status) status.textContent = '«' + term + '» снят с полки';
+        return;
+      }
+      var exportBtn = event.target && event.target.closest ? event.target.closest('[data-shelf-export]') : null;
+      if (exportBtn) {
+        var payload = JSON.stringify({ version: 1, kind: 'itsliventsev-shelf', exported: new Date().toISOString(), entries: shelfRead() }, null, 2);
+        var blob = new Blob([payload], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var link = doc.createElement('a');
+        link.href = url;
+        link.download = 'polka-povtoreniya.json';
+        doc.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        var st = section.querySelector('[data-shelf-status]');
+        if (st) st.textContent = 'файл выгружен';
+        return;
+      }
+      var openBtn = event.target && event.target.closest ? event.target.closest('[data-shelf-import-open]') : null;
+      if (openBtn) {
+        var input = section.querySelector('[data-shelf-import]');
+        if (input) input.click();
+      }
+    });
+
+    var file = section.querySelector('[data-shelf-import]');
+    if (file) {
+      file.addEventListener('change', function () {
+        var status = section.querySelector('[data-shelf-status]');
+        var picked = file.files && file.files[0];
+        if (!picked) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var data = JSON.parse(String(reader.result));
+            var incoming = data && Array.isArray(data.entries) ? data.entries : [];
+            var merged = shelfRead();
+            incoming.forEach(function (entry) {
+              if (!entry || typeof entry.term !== 'string' || !entry.term) return;
+              var found = null;
+              for (var i = 0; i < merged.length; i += 1) if (merged[i].term === entry.term) found = merged[i];
+              if (found) {
+                found.misses = Math.max(found.misses || 1, entry.misses || 1);
+                found.added = Math.min(found.added || Date.now(), entry.added || Date.now());
+                found.last = Math.max(found.last || 0, entry.last || 0);
+              } else {
+                merged.push({ term: entry.term, misses: entry.misses || 1, added: entry.added || Date.now(), last: entry.last || Date.now() });
+              }
+            });
+            shelfWrite(merged);
+            renderShelf();
+            if (status) status.textContent = 'импортировано записей: ' + incoming.length;
+          } catch (error) {
+            if (status) status.textContent = 'файл не похож на выгрузку полки';
+          }
+          file.value = '';
+        };
+        reader.readAsText(picked);
+      });
+    }
   }
 
   function initDrill() {
@@ -257,6 +403,7 @@
       var question = questions[index];
       var ok = button.getAttribute('data-correct') === 'true';
       if (ok) right++;
+      else shelfAdd(question.term);
       Array.prototype.forEach.call(optionsBox.querySelectorAll('[data-drill-option]'), function (option) {
         option.disabled = true;
         if (option.getAttribute('data-correct') === 'true') option.setAttribute('data-state', 'right');
@@ -327,6 +474,7 @@
   function boot() {
     initFilter();
     initDrill();
+    initShelf();
   }
 
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot);
