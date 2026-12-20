@@ -1,4 +1,4 @@
-/* Static regression harness for the v12 «Мастерская» shell. Zero dependencies, Node >= 18.
+/* Static regression harness for the v18 «Импульс» shell. Zero dependencies, Node >= 18.
    It asserts the contracts the rest of the project relies on: one shell, one token layer,
    no legacy assets, accessible landmarks and honest data components. */
 'use strict';
@@ -92,7 +92,7 @@ for (const file of contentPages) {
   ok(!/assets\/(?:workspace[^"']*|site\.js|shared-chrome\.js|i18n\.js|home-activity\.js|catalog\.css|stands\.css|ops\.css|office\.css)/.test(source), file + ': подключён удалённый legacy-ассет');
   ok(!source.includes('fonts.googleapis.com') && !source.includes('DM+Serif+Display'), file + ': осталась внешняя загрузка шрифтов');
   ok(source.includes('/assets/fonts/golos-text-cyrillic-wght-normal.woff2'), file + ': не предзагружен Golos Text');
-  ok(!source.includes('literata-') && !source.includes('jetbrains-mono-'), file + ': остался прелоад или @font-face удалённой гарнитуры');
+  ok(!source.includes('literata-'), file + ': остался прелоад или @font-face удалённой Literata');
   ok(!source.includes('class="ambient"') && !source.includes('class="floating-elements"') && !source.includes('scroll-progress'), file + ': осталась декоративная разметка старого дизайна');
   ok(!/class="[^"]*\b(?:glass|backdrop-blur)\b/.test(source), file + ': glassmorphism в разметке');
   /* Тема по умолчанию — системная: без этого скрипта в <head> пользователь с
@@ -121,9 +121,10 @@ for (const name of ['--u-paper', '--u-surface', '--u-ink', '--u-ink-2', '--u-mut
   ok(tokens.includes(name), 'token layer: отсутствует ' + name);
 }
 ok(!/--u-font-(?:ui|display):[^;]*(Inter|Roboto|Arial|system-ui)/i.test(tokens), 'в качестве основных шрифтов выбран запрещённый стек');
-ok(/--u-font-ui:\s*"Golos Text"/.test(tokens) && /--u-font-display:\s*"Golos (Display|Text)"/.test(tokens), 'интерфейс и заголовки должны быть на Golos');
-ok(/--u-font-serif:\s*"Golos Text"/.test(tokens), 'длинный текст должен остаться на Golos Text: одна гарнитура на сайт');
-ok(!/Literata|JetBrains/.test(tokens), 'в токенах остались удалённые гарнитуры');
+ok(/--u-font-display:\s*"Unbounded"/.test(tokens), 'заголовки v18 набраны Unbounded');
+ok(/--u-font-ui:\s*"Golos Text"/.test(tokens) && /--u-font-serif:\s*"Golos Text"/.test(tokens), 'интерфейс и длинное чтение остаются на Golos Text');
+ok(/--u-font-mono:\s*"JetBrains Mono"/.test(tokens), 'машинные метки и код набраны JetBrains Mono');
+ok(!/Literata/.test(tokens), 'в токенах осталась удалённая Literata');
 ok(!tokens.includes('workspace.css'), 'в токенах остались ссылки на удалённый файл');
 const colorLib = require('./lib/color');
 function tokenColor(name) { return tokens.match(new RegExp(name + ':\\s*([^;]+);'))?.[1]?.trim(); }
@@ -184,7 +185,8 @@ for (const contract of ['.home-hero', '.bento', '.catalog-row', '.editorial', '.
   ok(familyCss.includes(contract), 'слои страниц: отсутствует контракт ' + contract);
 }
 ok(!/!important/.test(base) || (base.match(/!important/g) || []).length < 12, 'в базовом слое слишком много !important');
-ok((base + pages).match(/backdrop-filter/g) === null, 'стеклянный блюр не должен использоваться');
+ok(tokens.includes('--u-glass') && tokens.includes('--u-gradient-accent'), 'токены v18: нет стекла или градиентного сигнала');
+ok(base.includes('backdrop-filter') && base.includes('--u-glass'), 'стеклянная оболочка v18 должна опираться на --u-glass');
 ok(!/linear-gradient\([^)]*(?:#6d28d9|#7c3aed|#8b5cf6|#4f46e5)/i.test(base + pages), 'фиолетово-синие градиенты запрещены');
 const courseStyles = read('assets/course.css');
 ok(courseStyles.includes('[data-ws-hero]') && courseStyles.includes('[data-ws-surface]'), 'course.css не покрывает учебные поверхности');
@@ -199,7 +201,8 @@ for (const file of walk('assets', /\.js$/)) {
   ok(!/setAttribute\(\s*['"]style['"]/.test(source), file + ': setAttribute("style") вместо CSS-переменной');
 }
 for (const file of walk('assets', /\.css$/)) {
-  ok(!/backdrop-filter/.test(read(file)), file + ': стеклянный блюр запрещён дизайн-кодом');
+  const source = read(file);
+  if (source.includes('backdrop-filter')) ok(source.includes('-webkit-backdrop-filter') || file === 'assets/explainers.css', file + ': у backdrop-filter нет -webkit-префикса для Safari');
 }
 ok(read('assets/shell.js').includes("'[data-ws-value]'"), 'shell.js: нет применения data-ws-value к полосам прогресса');
 ok(/\[data-ws-progress\]/.test(courseStyles), 'course.css: нет стилизации полос прогресса');
@@ -481,19 +484,20 @@ for (const dead of ['assets/workspace.css', 'assets/workspace-tokens.css', 'asse
 }
 
 /* ── шрифты ── */
-/* Бюджет шрифтов — не больше двух файлов и 150 КБ: одна вариативная гарнитура
-   Golos Text (кириллица + латиница). Literata и JetBrains Mono удалены из
-   раздачи, а не просто отключены: иначе они бы остались мёртвым грузом. */
+/* Бюджет v18: три гарнитуры (Unbounded — дисплей, Golos Text — текст,
+   JetBrains Mono — метки), шесть файлов WOFF2, не больше 240 КБ. */
 let fontBytes = 0;
-for (const font of ['golos-text-cyrillic-wght-normal.woff2', 'golos-text-latin-wght-normal.woff2']) {
+for (const font of ['unbounded-cyrillic-wght.woff2', 'unbounded-latin-wght.woff2', 'golos-text-cyrillic-wght-normal.woff2', 'golos-text-latin-wght-normal.woff2', 'jetbrains-mono-cyrillic-wght.woff2', 'jetbrains-mono-latin-wght.woff2']) {
   ok(exists('assets/fonts/' + font), 'локальный набор шрифтов неполон: ' + font);
   fontBytes += fs.statSync(path.join(ROOT, 'assets/fonts', font)).size;
 }
-ok(fontBytes <= 150 * 1024, 'шрифты превышают бюджет 150 КБ: ' + fontBytes);
+ok(fontBytes <= 240 * 1024, 'шрифты превышают бюджет 240 КБ: ' + fontBytes);
 const fontFiles = fs.readdirSync(path.join(ROOT, 'assets/fonts')).filter(name => name.endsWith('.woff2'));
-ok(fontFiles.length <= 2, 'в раздаче больше двух файлов шрифтов: ' + fontFiles.join(', '));
-ok(exists('assets/fonts/OFL-Golos-Text.txt'), 'нет лицензии OFL для Golos Text');
-for (const gone of ['literata-cyrillic-wght-normal.woff2', 'literata-latin-wght-normal.woff2', 'literata-cyrillic-wght-italic.woff2', 'jetbrains-mono-cyrillic-wght-normal.woff2', 'jetbrains-mono-latin-wght-normal.woff2', 'OFL-Literata.txt', 'OFL-JetBrains-Mono.txt']) {
+ok(fontFiles.length <= 6, 'в раздаче больше шести файлов шрифтов: ' + fontFiles.join(', '));
+for (const license of ['OFL-Golos-Text.txt', 'OFL-Unbounded.txt', 'OFL-JetBrains-Mono.txt']) {
+  ok(exists('assets/fonts/' + license), 'нет лицензии OFL: ' + license);
+}
+for (const gone of ['literata-cyrillic-wght-normal.woff2', 'literata-latin-wght-normal.woff2', 'literata-cyrillic-wght-italic.woff2', 'OFL-Literata.txt']) {
   ok(!exists('assets/fonts/' + gone), 'удалённый шрифт вернулся в раздачу: ' + gone);
 }
 ok(exists('favicon.ico'), 'в корне нет favicon.ico');

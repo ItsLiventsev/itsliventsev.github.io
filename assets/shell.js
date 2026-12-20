@@ -1,8 +1,8 @@
 /* ==========================================================================
-   itsliventsev · shell.js — the single navigation/behaviour layer (v15 «Конспект», 2026)
-   Builds the masthead, editorial margin (table of contents), mobile drawer and
-   tab bar, theme control and reading utilities. The search palette is lazily
-   loaded from assets/search.js on first use.
+   itsliventsev · shell.js — the single navigation/behaviour layer (v18 «Импульс», 2026)
+   Builds the floating glass masthead, table of contents, mobile drawer and
+   tab bar, theme control, scroll progress, kinetic tilt and the live subnet
+   demo. The search palette is lazily loaded from assets/search.js on first use.
    No dependencies. Everything degrades to plain HTML without JavaScript.
    Lesson engines keep working: this file only attaches semantic hooks to the
    markup they generate, it never rewrites their state.
@@ -33,10 +33,10 @@
     if (theme === 'dark') dcl.dataset.theme = 'dark'; else delete dcl.dataset.theme;
     const meta = themeMeta();
     /* Цвет оболочки браузера — из токена --u-paper: раньше здесь жили литералы
-       #131210 и #f6f2e9, которые разъехались с палитрой (#091018 / #e9eff5). */
+       #131210 и #f6f2e9, которые разъехались с палитрой (#050810 / #edefec). */
     if (meta) {
       const paper = getComputedStyle(dcl).getPropertyValue('--u-paper').trim();
-      meta.setAttribute('content', paper || (theme === 'dark' ? '#091018' : '#e9eff5'));
+      meta.setAttribute('content', paper || (theme === 'dark' ? '#050810' : '#edefec'));
     }
     doc.querySelectorAll('[data-ui-theme-toggle]').forEach(button => {
       button.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
@@ -72,7 +72,7 @@
     });
   }
 
-  /* ——— navigation model (v17 «Маршрутная карта») ——— */
+  /* ——— navigation model (v18 «Импульс») ——— */
   /* Верхнее меню — не больше пяти пунктов: обзор, практика, объяснения,
      материалы и проекты. «О себе» живёт на отдельной странице и в подвале;
      «Связаться» — отдельная кнопка-действие в шапке. Всё остальное —
@@ -196,8 +196,9 @@
   masthead.innerHTML = [
     '<div class="ui-masthead-inner">',
     '  <a class="ui-brand" href="/">',
+    '    <span class="ui-brand-mark" aria-hidden="true"></span>',
     '    <span class="ui-brand-word">itsliventsev<span class="ui-brand-dot">.</span></span>',
-    '    <span class="ui-brand-role">сети · системы · практика</span>',
+    '    <span class="ui-brand-role">сети · системы · интерфейсы</span>',
     '    <span class="sr-only">— на главную</span>',
     '  </a>',
     '  <nav class="ui-nav" aria-label="Разделы сайта">',
@@ -209,6 +210,7 @@
     '    <button class="ui-iconbtn ui-theme" type="button" data-ui-theme-toggle aria-pressed="false" aria-label="Включить тёмную тему">' + svg('moon') + '</button>',
     '    <button class="ui-iconbtn ui-menu-open" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="ui-drawer">' + svg('menu') + '</button>',
     '  </div>',
+    '  <span class="ui-scroll-progress" aria-hidden="true"></span>',
     '</div>'
   ].join('');
   /* Ссылка «перейти к содержанию» — часть баннера, а не «контент вне ориентиров»:
@@ -514,8 +516,11 @@
   const mastheadBar = doc.querySelector('.ui-masthead');
   const updateToTop = () => {
     toTop.classList.toggle('show', window.scrollY > 520);
-    /* Шапка липкая и непрозрачная: линия снизу отделяет её от текста, который уезжает под неё. */
+    /* Шапка липкая и стеклянная: при прокрутке кромка становится ярче. */
     if (mastheadBar) mastheadBar.classList.toggle('is-scrolled', window.scrollY > 8);
+    const range = dcl.scrollHeight - window.innerHeight;
+    const progress = range > 0 ? Math.max(0, Math.min(1, window.scrollY / range)) : 0;
+    dcl.style.setProperty('--u-scroll', progress.toFixed(4));
     toTopTick = false;
   };
   window.addEventListener('scroll', () => { if (!toTopTick) { toTopTick = true; requestAnimationFrame(updateToTop); } }, { passive: true });
@@ -715,6 +720,91 @@
     })));
     observer.observe(root, { childList: true, subtree: true });
   }
+
+  /* ——— kinetic layer: pointer tilt for 3D cards and live scenes ———
+     Only sets CSS custom properties, never inline styles; prefers-reduced-motion
+     and touch devices keep the flat layout. Elements opt in with data-tilt. */
+  function initKinetic() {
+    if (reduceMotion() || (window.matchMedia && window.matchMedia('(hover: none)').matches)) return;
+    doc.querySelectorAll('[data-tilt]').forEach(node => {
+      node.classList.add('ui-tilt');
+      let frame = 0;
+      const move = event => {
+        if (frame) return;
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          const rect = node.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const px = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+          const py = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+          node.style.setProperty('--ry', ((px - 0.5) * 12).toFixed(2) + 'deg');
+          node.style.setProperty('--rx', ((0.5 - py) * 10).toFixed(2) + 'deg');
+          node.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
+          node.style.setProperty('--my', (py * 100).toFixed(1) + '%');
+        });
+      };
+      const reset = () => {
+        node.style.setProperty('--rx', '0deg');
+        node.style.setProperty('--ry', '0deg');
+      };
+      node.addEventListener('pointermove', move, { passive: true });
+      node.addEventListener('pointerleave', reset);
+      node.addEventListener('blur', reset);
+    });
+  }
+  initKinetic();
+
+  /* ——— live subnet demo on the home page ———
+     A small 2D model: the range input moves the prefix and the mask, network
+     and host count update immediately. Markup stays readable without JS. */
+  function initSubnetDemo() {
+    doc.querySelectorAll('[data-demo-subnet]').forEach(root => {
+      const range = root.querySelector('[data-demo-range]');
+      if (!range) return;
+      const ipInt = [192, 168, 10, 130].reduce((sum, octet) => sum * 256 + octet, 0);
+      const intToIp = value => [24, 16, 8, 0].map(shift => Math.floor(value / Math.pow(2, shift)) % 256).join('.');
+      const render = () => {
+        const prefix = Math.max(0, Math.min(32, Number(range.value) || 24));
+        const mask = prefix === 0 ? 0 : (0xffffffff << (32 - prefix)) >>> 0;
+        const network = (ipInt & mask) >>> 0;
+        const hosts = prefix >= 31 ? (prefix === 31 ? 2 : 0) : Math.pow(2, 32 - prefix) - 2;
+        const set = (selector, text) => { const node = root.querySelector(selector); if (node) node.textContent = text; };
+        set('[data-demo-prefix]', '/' + prefix);
+        set('[data-demo-mask]', intToIp(mask));
+        set('[data-demo-net]', intToIp(network));
+        set('[data-demo-hosts]', String(hosts));
+        range.setAttribute('aria-valuetext', 'Префикс ' + prefix + ', хостов ' + hosts);
+      };
+      range.addEventListener('input', render);
+      render();
+    });
+  }
+  initSubnetDemo();
+
+  /* ——— Mascot guide on study pages ———
+     Only inside educational projects (body.flat-scope): a small companion emoji
+     and one practical tip after the hero. Main pages stay restrained. */
+  function initAreaMascot() {
+    if (!body.classList.contains('flat-scope')) return;
+    const mainRoot = doc.querySelector('main');
+    if (!mainRoot || mainRoot.querySelector('.st-mascot-note')) return;
+    const hero = mainRoot.querySelector('.st-hero, [data-ws-hero]');
+    if (!hero) return;
+    const area = body.classList.contains('office-scope') ? 'office' : body.classList.contains('ops-scope') ? 'ops' : 'net';
+    const guides = {
+      net: ['🦝', 'Енот-наставник', 'подсказывает по шагам, но не решает за вас: ошибка в стенде — часть практики.'],
+      office: ['🦉', 'Сова-наставник', 'следит за структурой файлов и подписями: проверьте формат перед сдачей.'],
+      ops: ['🦀', 'Краб-дежурный', 'держит смену и напоминает о SLA: сначала фиксируем симптом, потом версию.']
+    };
+    const guide = guides[area] || guides.net;
+    const note = doc.createElement('div');
+    note.className = 'st-mascot-note';
+    note.dataset.mascot = area;
+    note.innerHTML = '<span class="st-mascot-emoji" aria-hidden="true">' + guide[0] + '</span>'
+      + '<p><strong>' + guide[1] + '.</strong> ' + guide[2] + '</p>';
+    hero.insertAdjacentElement('afterend', note);
+  }
+  initAreaMascot();
 
   body.classList.add('ui-ready');
   dcl.dataset.uiReady = 'true';

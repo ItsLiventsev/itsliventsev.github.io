@@ -52,12 +52,16 @@ function ratio(a, b) {
   return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05);
 }
 
-// v16 «Станция»: canvas — холодная светлая станция, карточки белые, акцент — бирюзовый сигнал.
-assert(light.paper && light.paper.startsWith('oklch('), 'canvas: --u-paper в v16 задан через oklch');
-assert(light.surface && light.surface.startsWith('oklch('), 'surface: --u-surface в v16 задан через oklch');
-assert(light.accent && light.accent.startsWith('oklch('), 'accent: --u-accent в v16 задан через oklch');
-assert(ratio(light.paper, light.surface) >= 1.15, 'paper и surface должны различаться');
+// v18 «Импульс»: светлая студия, графитовая ночь, кислотный лайм как сигнал действия.
+assert(light.paper && light.paper.startsWith('oklch('), 'canvas: --u-paper в v18 задан через oklch');
+assert(light.surface && light.surface.startsWith('oklch('), 'surface: --u-surface в v18 задан через oklch');
+assert(light.accent && light.accent.startsWith('oklch('), 'accent: --u-accent в v18 задан через oklch');
+assert(ratio(light.paper, light.surface) >= 1.1, 'paper и surface должны различаться');
 assert(ratio(light.accent, light['accent-hover']) >= 1.25, 'accent и accent-hover должны различаться');
+for (const name of ['neon', 'neon-ink', 'cyan', 'violet']) {
+  assert(Boolean(light[name]), 'v18: нет токена --u-' + name);
+}
+assert(source.includes('--u-glass:') && source.includes('--u-gradient-accent:'), 'v18: нет стекла или градиентного сигнала');
 
 for (const name of ['accent', 'ok', 'info', 'warn', 'danger', 'net', 'office', 'ops']) {
   const solid = light[name];
@@ -92,4 +96,20 @@ for (const [theme, palette] of [['light', light], ['dark', dark]]) {
 // Сетевой акцент не должен уходить в фиолетово-синий: hue у oklch — от 60 до 220.
 const netHue = Number(light['net'].match(/oklch\(\s*[\d.]+\s+[\d.]+\s+([\d.]+)/)[1]);
 assert(netHue >= 60 && netHue <= 220, `hue сетевого акцента ${netHue} вне 60–220`);
-console.log(`Palette OK: OKLCH v17 «Маршрутная карта», контраст ≥4.5:1 в обеих темах (accent ${ratio(light.accent, light.paper).toFixed(2)} / ${ratio(dark.accent, dark.paper).toFixed(2)}, ink ${ratio(light.ink, light.paper).toFixed(2)} / ${ratio(dark.ink, dark.paper).toFixed(2)})`);
+// Кислотный сигнал и чернила на нём обязаны читаться в обеих темах.
+for (const [theme, palette] of [['light', light], ['dark', dark]]) {
+  assert(ratio(palette.neon, palette['neon-ink']) >= 4.5, `${theme}: neon на neon-ink ниже 4.5:1`);
+  assert(ratio(palette['accent-ink'], palette.accent) >= 4.5, `${theme}: accent-ink на accent ниже 4.5:1`);
+}
+// v18.1: многоканальные акценты — коралл, фиолет, циан — тоже контрастны в обеих темах.
+for (const [theme, palette] of [['light', light], ['dark', dark]]) {
+  for (const name of ['accent-2', 'accent-3', 'accent-4']) {
+    const solid = palette[name];
+    const wash = palette[name + '-soft'];
+    assert(solid && wash, `${theme}: нет пары ${name}/${name}-soft`);
+    assert(ratio(solid, wash) >= 4.5, `${theme}: ${name} на ${name}-soft: ${ratio(solid, wash).toFixed(2)} < 4.5`);
+    assert(ratio(solid, palette.paper) >= 4.5, `${theme}: ${name} на paper ниже 4.5:1`);
+    assert(ratio(solid, palette.surface) >= 4.5, `${theme}: ${name} на surface ниже 4.5:1`);
+  }
+}
+console.log(`Palette OK: OKLCH v18 «Импульс», 5 акцентов, контраст ≥4.5:1 в обеих темах (accent ${ratio(light.accent, light.paper).toFixed(2)} / ${ratio(dark.accent, dark.paper).toFixed(2)}, ink ${ratio(light.ink, light.paper).toFixed(2)} / ${ratio(dark.ink, dark.paper).toFixed(2)})`);

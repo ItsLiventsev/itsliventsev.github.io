@@ -41,12 +41,13 @@ function head({ title, description }) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#e9eff5">
+<meta name="theme-color" content="#edefec">
 <meta name="color-scheme" content="light dark">
-<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#091018");}}catch(e){}})();</script>
+<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#050810");}}catch(e){}})();</script>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/tokens.css">
 <link rel="stylesheet" href="/assets/base.css">
@@ -74,8 +75,9 @@ function crumbs(current) {
   return `<nav class="ui-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers.html">Объяснения</a>${current ? `<span aria-hidden="true">/</span><span aria-current="page">${esc(current)}</span>` : ''}</nav>`;
 }
 
-function pagehead(kicker, title, lede) {
-  return `<header class="ui-pagehead">
+function pagehead(kicker, title, lede, emoji) {
+  return `<header class="ui-pagehead ex-pagehead">
+    ${emoji ? `<span class="ex-pagehead-badge" aria-hidden="true">${esc(emoji)}</span>` : ''}
     <p class="ui-eyebrow">${esc(kicker)}</p>
     <h1>${esc(title)}</h1>
     <p class="ui-lede">${esc(lede)}</p>
@@ -289,7 +291,7 @@ function modelPage(ex) {
     description: ex.desc,
     bodyClass: 'ui-page ex-page',
     crumbsHtml: crumbs(ex.title),
-    content: `  ${pagehead(ex.kicker, ex.title, ex.lede)}
+    content: `  ${pagehead(ex.kicker, ex.title, ex.lede, ex.emoji)}
   <div class="ex-layout">
     <div class="ex-main">
       ${goalBlock(ex)}
@@ -306,7 +308,7 @@ function modelPage(ex) {
 function card(ex) {
   const meta = ex.cardMeta.map((item) => `<span>${esc(item)}</span>`).join('<span aria-hidden="true">·</span>');
   return `<a class="ex-card" href="/${esc(ex.path)}">
-        <span class="ex-card-kicker">${esc(ex.kicker)}</span>
+        <span class="ex-card-head"><span class="ex-card-kicker">${esc(ex.kicker)}</span><span class="ex-card-emoji" aria-hidden="true">${esc(ex.emoji || '✦')}</span></span>
         <span class="ex-card-title">${esc(ex.title)}</span>
         <span class="ex-card-desc">${esc(ex.card)}</span>
         <span class="ex-card-meta">${meta}</span>
@@ -319,7 +321,7 @@ function catalogPage(explainers) {
     description: 'Пять интерактивных моделей: подсети, DHCP DORA, путь пакета, тег 802.1Q и таблица маршрутизации. С клавиатуры, без скриптов остаётся текст.',
     bodyClass: 'ui-page ex-catalog',
     crumbsHtml: crumbs(''),
-    content: `  ${pagehead('объяснения', 'Покрутите и заметьте сами', 'Статичная картинка показывает один случай. Модель даёт потянуть параметр самому и увидеть, что изменилось — с вопросом для самопроверки в конце.')}
+    content: `  ${pagehead('объяснения', 'Интерактивные объяснения', 'Пять моделей, в которых параметр можно изменить и сразу увидеть результат. У каждой есть цель, шаги и вопросы для самопроверки.', '🧩')}
   <div class="ex-grid">
       ${explainers.map(card).join('\n      ')}
     </div>
