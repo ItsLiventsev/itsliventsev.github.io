@@ -5,6 +5,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { parse } = require('./lib/css-split');
 const { readRepo } = require('./lib/read-text');
+const { minifyCss } = require('./lib/minify-css');
 const root = path.resolve(__dirname, '..');
 const read = (file) => readRepo(file);
 const start = '<!-- CRITICAL:START -->';
@@ -20,7 +21,7 @@ function heroRules(file) {
 }
 const css = read('assets/tokens.css') + '\n' + heroRules('assets/pages.css') + '\n' + heroRules('assets/home.css');
 if (/<\/style/i.test(css)) throw new Error('небезопасный текст внутри критического CSS');
-const block = start + '\n<style id="critical-home">\n' + css.trimEnd() + '\n</style>\n' + end;
+const block = start + '\n<style id="critical-home">\n' + minifyCss(css) + '\n</style>\n' + end;
 const file = path.join(root, 'index.html');
 const html = readRepo('index.html');
 const from = html.indexOf(start), to = html.indexOf(end);

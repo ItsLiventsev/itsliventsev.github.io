@@ -12,7 +12,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
-const SKIP_DIRS = new Set(['.git', 'node_modules', '__pycache__', '.arena']);
+const SKIP_DIRS = new Set(['.git', 'node_modules', '__pycache__', '.arena', '_site']);
 
 /* Поля, которых у нас быть не может: организация не зарегистрирована,
    рейтингов и отзывов на сайте нет. Появление любого из них — выдуманный

@@ -1,5 +1,5 @@
 # Публикация статического сайта на GitHub Pages через Actions.
-# Сборка не нужна: в артефакт уходит корень репозитория как есть.
+# В артефакт уходит только публичная часть сайта: _site/ собирает scripts/build-site-artifact.js.
 # Версии actions сверены со стартер-шаблоном actions/starter-workflows pages/static.yml (20.12.2026).
 name: Deploy static site to Pages
 
@@ -26,12 +26,18 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Build site artifact
+        run: node scripts/build-site-artifact.js
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: '_site'
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5

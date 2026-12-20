@@ -1,9 +1,7 @@
 # Дизайн-система — краткая справка
 
-Полное описание: **[`DESIGN_SYSTEM.md`](../DESIGN_SYSTEM.md)** (v16 «Станция»). Направление и
-альтернативы — [`redesign/11-design-system.md`](../redesign/11-design-system.md), бриф трендов —
-[`redesign/10-trend-brief.md`](../redesign/10-trend-brief.md), ограничения автоматики —
-[`redesign-constraints.md`](redesign-constraints.md). Движение интерфейса — [`motion.md`](motion.md).
+Полное описание: **[`DESIGN_SYSTEM.md`](../DESIGN_SYSTEM.md)** (v16 «Станция»). История
+редизайна — в git; движение интерфейса — [`motion.md`](motion.md).
 Здесь только карта слоёв и правила, которые нельзя нарушать: все числа сверены с
 `assets/tokens.css` и проверяются в `scripts/regression-static.js`.
 

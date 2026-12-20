@@ -17,7 +17,7 @@ function walk(dir, pattern) {
   for (const item of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
     const relative = path.join(dir, item.name);
     if (item.isDirectory()) {
-      if (!['.git', 'node_modules', '__pycache__', '.arena'].includes(item.name)) output.push(...walk(relative, pattern));
+      if (!['.git', 'node_modules', '__pycache__', '.arena', '_site'].includes(item.name)) output.push(...walk(relative, pattern));
     } else if (pattern.test(item.name)) output.push(relative.replace(/\\/g, '/'));
   }
   return output;

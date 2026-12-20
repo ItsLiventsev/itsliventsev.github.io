@@ -65,7 +65,7 @@ const planned = new Set(plan.map(entry => entry.file));
 const orphans = [];
 (function walk(dir) {
   for (const item of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
-    if (['.git', 'node_modules', '__pycache__', '.arena'].includes(item.name)) return;
+    if (['.git', 'node_modules', '__pycache__', '.arena', '_site'].includes(item.name)) return;
     const relative = dir === '.' ? item.name : dir + '/' + item.name;
     if (item.isDirectory()) walk(relative);
     else if (/\.html$/.test(item.name) && !planned.has(relative) && read(relative).includes(related.START)) orphans.push(relative);

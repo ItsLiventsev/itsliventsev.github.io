@@ -49,7 +49,7 @@ function contentPages() {
   const pages = [];
   (function walk(dir) {
     for (const item of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
-      if (['.git', 'node_modules', '__pycache__', '.arena'].includes(item.name)) continue;
+      if (['.git', 'node_modules', '__pycache__', '.arena', '_site'].includes(item.name)) continue;
       const relative = dir === '.' ? item.name : dir + '/' + item.name;
       if (item.isDirectory()) walk(relative);
       else if (/\.html$/.test(item.name)) {

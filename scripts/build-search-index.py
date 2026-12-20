@@ -24,7 +24,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'assets' / 'search-index.json'
 SKIP = {'admin.html', '404.html', 'assets/offline.html'}
-SKIP_DIRS = {'.git', 'node_modules', '__pycache__', '.arena'}
+SKIP_DIRS = {'.git', 'node_modules', '__pycache__', '.arena', '_site'}
 # Теги, чей текст не является содержимым страницы.
 # <nav> не глушим целиком: карта сайта и оглавления статей состоят из навигации,
 # а шапка сайта и так живёт внутри <header>. Глушим только оболочку.

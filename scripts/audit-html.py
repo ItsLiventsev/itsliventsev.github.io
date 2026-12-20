@@ -64,7 +64,7 @@ class P(HTMLParser):
 
 pages = []
 for root, dirs, files in os.walk(ROOT):
-    dirs[:] = [d for d in dirs if not d.startswith('.') and d not in ('node_modules',)]
+    dirs[:] = [d for d in dirs if not d.startswith('.') and d not in ('node_modules', '_site')]
     for fn in files:
         if fn.endswith('.html'):
             relative = os.path.relpath(os.path.join(root, fn), ROOT)

@@ -211,7 +211,7 @@ function pages() {
     for (const entry of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
       const rel = dir === '.' ? entry.name : dir + '/' + entry.name;
       if (entry.isDirectory()) {
-        if (!entry.name.startsWith('.') && entry.name !== 'assets') walk(rel);
+        if (!entry.name.startsWith('.') && entry.name !== 'assets' && entry.name !== '_site') walk(rel);
       } else if (entry.name.endsWith('.html')) acc.push(rel);
     }
   }('.'));
