@@ -254,7 +254,9 @@ const noOverflow = page => page.evaluate(() => document.documentElement.scrollWi
        а не с sRGB-литералом: палитра живёт в tokens.css в OKLCH. */
     const cssVar = (page, name) => page.evaluate((n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim(), name);
     const token = async (name) => normalize(await cssVar(livePage, name));
-    const normalize = (value) => String(value).replace(/\s+/g, ' ').trim();
+    /* Chromium нормализует числа: «0.20» → «0.2» — сравниваем по значению. */
+    const normalize = (value) => String(value).replace(/\s+/g, ' ').trim()
+      .replace(/\d*\.\d+/g, (n) => String(Number(n)));
     assert.equal(normalize(journal.bg), await token('--u-inverse'), 'светлая тема: журнал на тёмной панели --u-inverse');
     assert.notEqual(journal.card, journal.bg, 'карточки журнала должны быть на тон светлее панели');
     assert.equal(normalize(journal.chipBg), await token('--u-inverse-accent'), 'активный фильтр журнала — бирюзовый сигнал');
