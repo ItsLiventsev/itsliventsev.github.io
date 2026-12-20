@@ -79,38 +79,6 @@
   .space-list > :nth-child(3) { grid-column: span 12; }
 }
 
-/* Проверки: четыре bento-плитки вместо строк таблицы.
-   Селекторы идут от .checks-grid и не называют общих классов строк —
-   иначе семейный слой пришлось бы подключать чужим страницам. */
-.checks-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--u-card-gap);
-  padding: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-}
-
-.checks-grid > * {
-  display: block;
-  padding: var(--u-s5);
-  border-bottom: 0;
-  border-radius: var(--u-r-lg);
-  background: var(--u-surface);
-  box-shadow: var(--u-shadow-1);
-}
-
-.checks-grid > :first-child,
-.checks-grid > :last-child { padding: var(--u-s5); }
-
-.checks-grid dt { margin-block-end: var(--u-s2); font-family: var(--u-font-mono); font-size: var(--u-fs-2xs); font-weight: 500; letter-spacing: var(--u-ls-mono); }
-.checks-grid dd strong { font-size: var(--u-fs-md); }
-
-@media (max-width: 760px) {
-  .checks-grid { grid-template-columns: minmax(0, 1fr); }
-}
-
 .space-num {
   display: inline-flex;
   align-items: center;
@@ -289,9 +257,75 @@
 
 .home-stats { padding-block-start: var(--u-s4); }
 
-/* ——— Скелетоны: заглушки на время сборки данных ——— *//* ——— Скелетоны: заглушки на время сборки данных ——— */
+/* ==========================================================================
+   Образование: два входа — студентам и преподавателям.
+   Два равных листа конспекта; на узких экранах складываются в столбец.
+   ========================================================================== */
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--u-card-gap);
 }
 
+.edu-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--u-s3);
+  padding: var(--u-card-pad);
+  border: 1px solid var(--u-line-strong);
+  border-block-start: 3px solid var(--u-accent);
+  border-radius: var(--u-r-md);
+  background: var(--u-surface);
+}
+
+.edu-card > h3 { margin: 0; font-size: var(--u-fs-xl); line-height: var(--u-lh-snug); letter-spacing: -0.02em; }
+
+.edu-lede { margin: 0; color: var(--u-ink-2); font-size: var(--u-fs-base); line-height: var(--u-lh-ui); }
+
+.edu-list { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+
+.edu-list li { border-block-start: 1px solid var(--u-line); }
+.edu-list li:last-child { border-block-end: 1px solid var(--u-line); }
+
+.edu-list a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px var(--u-s3);
+  align-items: baseline;
+  padding: var(--u-s3) var(--u-s2);
+  border-radius: var(--u-r-xs);
+  color: var(--u-ink);
+  text-decoration: none;
+  transition: background var(--u-dur-1) var(--u-ease);
+}
+.edu-list a:hover { background: var(--u-surface-sunk); }
+.edu-list a strong { font-size: var(--u-fs-base); font-weight: 600; }
+.edu-list a span { grid-column: 1; color: var(--u-muted); font-size: var(--u-fs-sm); line-height: 1.45; }
+.edu-list a .edu-arrow { grid-column: 2; grid-row: 1 / span 2; align-self: center; color: var(--u-accent); font-family: var(--u-font-mono); font-size: var(--u-fs-sm); }
+
+.edu-refs { display: flex; flex-wrap: wrap; gap: var(--u-s2); margin: var(--u-s1) 0 0; padding: 0; list-style: none; }
+
+.edu-refs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 var(--u-s3);
+  border: 1px solid var(--u-line-strong);
+  border-radius: var(--u-r-sm);
+  color: var(--u-ink-2);
+  font-size: var(--u-fs-sm);
+  text-decoration: none;
+  transition: border-color var(--u-dur-1) var(--u-ease), color var(--u-dur-1) var(--u-ease);
+}
+.edu-refs a:hover { border-color: var(--u-accent); color: var(--u-accent); }
+
+.edu-note { margin: auto 0 0; padding-block-start: var(--u-s2); color: var(--u-muted); font-size: var(--u-fs-xs); }
+
+@media (max-width: 900px) {
+  .edu-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ——— Скелетоны: заглушки на время сборки данных ——— */
 .u-skeleton { position: relative; overflow: hidden; }
 
 .u-skeleton::after {

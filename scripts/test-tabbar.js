@@ -10,7 +10,7 @@ const { JSDOM } = require('jsdom');
 
 const ROOT = path.resolve(__dirname, '..');
 const shell = fs.readFileSync(path.join(ROOT, 'assets/shell.js'), 'utf8');
-const TABS = ['Обзор', 'Практика', 'Статьи', 'Проекты', 'Ещё'];
+const TABS = ['Обзор', 'Практика', 'Материалы', 'Проекты', 'Ещё'];
 
 function render(file, url) {
   const dom = new JSDOM(fs.readFileSync(path.join(ROOT, file), 'utf8'), {
@@ -73,8 +73,8 @@ assert(!subbar.querySelector('.st-nav-admin'), 'служебную ссылку 
 /* 2. Остальные страницы: тот же таббар, без группы стендов */
 for (const [file, url, expected] of [
   ['index.html', '/', 'Обзор'],
-  ['blog/kn-vlan.html', '/blog/kn-vlan.html', 'Статьи'],
-  ['articles.html', '/articles.html', 'Статьи'],
+  ['blog/kn-vlan.html', '/blog/kn-vlan.html', 'Материалы'],
+  ['articles.html', '/articles.html', 'Материалы'],
   ['projects.html', '/projects.html', 'Проекты'],
   ['archive.html', '/archive.html', 'Ещё'],
   ['faq.html', '/faq.html', 'Ещё'],

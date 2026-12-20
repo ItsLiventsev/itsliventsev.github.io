@@ -16,43 +16,21 @@
 <meta name="kn-zone" content="linux">
 <meta name="kn-ai" content="machine-assisted">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-<link rel="preload" href="/assets/fonts/literata-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <!-- CRITICAL:START -->
 <style id="critical-knowledge">
 /* ==========================================================================
-   itsliventsev · design tokens v14 «Сигнал» · 2026
-   Тёплая бумага с точечной фактурой, белые карточки, глиняный сигнал.
-   Golos Display ведёт заголовки, Literata — голос курсива и длинного текста,
-   JetBrains Mono — метки и машинные чипы. Каждое значение живёт здесь:
-   в компонентах нет литералов.
+   itsliventsev · design tokens v15 «Конспект» · 2026
+   Тёплая бумага в клетку, белые листы с тонкой обводкой, глиняное поле-линейка.
+   Одна гарнитура Golos Text (кириллица + латиница, вариативная 400–700):
+   заголовки, интерфейс и длинное чтение. Метки — системный моно-стек.
+   Каждое значение живёт здесь: в компонентах нет литералов.
    ========================================================================== */
 
-/* ——— Typefaces (self-hosted, SIL OFL, see assets/fonts) ——— */
-@font-face {
-  font-family: "Literata";
-  font-style: normal;
-  font-weight: 300 700;
-  font-display: optional;
-  src: url("/assets/fonts/literata-cyrillic-wght-normal.woff2") format("woff2");
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-@font-face {
-  font-family: "Literata";
-  font-style: normal;
-  font-weight: 300 700;
-  font-display: optional;
-  src: url("/assets/fonts/literata-latin-wght-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Literata";
-  font-style: italic;
-  font-weight: 300 700;
-  font-display: optional;
-  src: url("/assets/fonts/literata-cyrillic-wght-italic.woff2") format("woff2");
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
+/* ——— Typeface (self-hosted, SIL OFL, see assets/fonts/OFL-Golos-Text.txt) ———
+   Два файла на одну вариативную гарнитуру: кириллица и латиница.
+   font-display: optional — крупный текст не переверстывается после первой
+   отрисовки, CLS остаётся нулевым; запасной стек — PT Sans / Trebuchet MS. */
 @font-face {
   font-family: "Golos Text";
   font-style: normal;
@@ -63,41 +41,6 @@
 }
 @font-face {
   font-family: "Golos Text";
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: optional;
-  src: url("/assets/fonts/golos-text-latin-wght-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "JetBrains Mono";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("/assets/fonts/jetbrains-mono-cyrillic-wght-normal.woff2") format("woff2");
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-@font-face {
-  font-family: "JetBrains Mono";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("/assets/fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-/* Headlines use the same Golos files through an optional face: big type never
-   reflows between paint and font arrival, which keeps CLS at zero. */
-@font-face {
-  font-family: "Golos Display";
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: optional;
-  src: url("/assets/fonts/golos-text-cyrillic-wght-normal.woff2") format("woff2");
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-@font-face {
-  font-family: "Golos Display";
   font-style: normal;
   font-weight: 400 700;
   font-display: optional;
@@ -153,15 +96,15 @@
   --u-ops-soft: #e6eef6;
 
   /* ——— Typography ——— */
-  --u-font-display: "Golos Display", "Golos Text", "PT Sans", "Trebuchet MS", sans-serif;
+  --u-font-display: "Golos Text", "PT Sans", "Trebuchet MS", sans-serif;
   --u-font-ui: "Golos Text", "PT Sans", "Trebuchet MS", sans-serif;
-  --u-font-serif: "Literata", "Iowan Old Style", Georgia, serif;
-  --u-font-mono: "JetBrains Mono", "IBM Plex Mono", monospace;
+  --u-font-serif: "Golos Text", "PT Sans", "Trebuchet MS", sans-serif;
+  --u-font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
 
   --u-fs-2xs: 0.6875rem; /* 11 */
   --u-fs-xs: 0.75rem;    /* 12 */
   --u-fs-sm: 0.8125rem;  /* 13 */
-  --u-fs-base: 0.9375rem;/* 15 — UI */
+  --u-fs-base: 1rem;     /* 16 — UI и основной текст */
   --u-fs-read: 1.125rem; /* 18 — long-form */
   --u-fs-md: 1.125rem;   /* 18 */
   --u-fs-lg: 1.3125rem;  /* 21 */
@@ -171,19 +114,19 @@
   --u-fs-4xl: 3.25rem;   /* 52 */
   --u-fs-page-title: clamp(2.25rem, 5.2vw, 3.5rem);  /* обложка раздела */
   --u-fs-card-title: clamp(1.75rem, 4vw, var(--u-fs-3xl));         /* заголовок внутри карточки */
-  --u-fs-hero: clamp(2.35rem, 5.8vw, 4.4rem);        /* плакатный h1 первого экрана */
+  --u-fs-hero: clamp(2.5rem, 5.8vw, 4.5rem);         /* h1 первого экрана */
   --u-fs-display: clamp(2rem, 4.4vw, 3.1rem);        /* крупные числа и акценты */
 
   --u-lh-tight: 1.04;
   --u-lh-snug: 1.14;
   --u-lh-ui: 1.5;
   --u-lh-read: 1.68;
-  --u-lh-hero: 0.98;
+  --u-lh-hero: 1.0;
 
   --u-ls-display: -0.032em;
   --u-ls-ui: -0.008em;
   --u-ls-mono: 0.08em;
-  --u-ls-hero: -0.045em;
+  --u-ls-hero: -0.042em;
 
   /* ——— Space: 4 → 96, single rhythm ——— */
   --u-s1: 4px;
@@ -198,21 +141,21 @@
   --u-s10: 64px;
   --u-s11: 80px;
 
-  /* ——— Geometry: card radii, pill controls ——— */
-  --u-r-xs: 4px;
-  --u-r-sm: 10px;
-  --u-r-md: 14px;
-  --u-r-lg: 22px;
-  --u-r-xl: 28px;
+  /* ——— Geometry: листы и ярлыки конспекта, не «пилюли» ——— */
+  --u-r-xs: 3px;
+  --u-r-sm: 6px;
+  --u-r-md: 10px;
+  --u-r-lg: 12px;
+  --u-r-xl: 14px;
   --u-r-pill: 999px;
   --u-card-pad: clamp(20px, 2.6vw, 32px);
   --u-card-gap: 12px;
 
-  /* ——— Elevation: cards lift by a hair; key tiles add a tactile hard offset ——— */
-  --u-shadow-1: 0 1px 2px rgba(20, 19, 14, 0.06);
-  --u-shadow-2: 0 2px 6px rgba(20, 19, 14, 0.05), 0 18px 40px -28px rgba(20, 19, 14, 0.4);
-  --u-shadow-3: 0 30px 70px -30px rgba(20, 19, 14, 0.45);
-  --u-shadow-hard: 4px 4px 0 var(--u-ink);
+  /* ——— Elevation: лист лежит на столе почти плоско; тень — только у слоёв и hover-плиток ——— */
+  --u-shadow-1: 0 1px 0 rgba(20, 19, 14, 0.05);
+  --u-shadow-2: 0 10px 24px -18px rgba(20, 19, 14, 0.35), 0 1px 0 rgba(20, 19, 14, 0.05);
+  --u-shadow-3: 0 24px 60px -28px rgba(20, 19, 14, 0.45);
+  --u-shadow-hard: 3px 3px 0 var(--u-ink);
 
   /* ——— Layout ——— */
   --u-max: 1280px;
@@ -221,6 +164,7 @@
   --u-rail: 236px;
   --u-masthead: 64px;
   --u-tabbar: 60px;
+  --u-grid: 24px;        /* шаг клетки тетрадного фона */
 
   /* ——— Motion: short, physical, optional ——— */
   --u-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -274,9 +218,9 @@
   --u-office-soft: #332518;
   --u-ops: #a7c6e6;
   --u-ops-soft: #16232f;
-  --u-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.5);
-  --u-shadow-2: 0 2px 6px rgba(0, 0, 0, 0.4), 0 20px 44px -28px rgba(0, 0, 0, 0.9);
-  --u-shadow-3: 0 30px 70px -30px rgba(0, 0, 0, 0.9);
+  --u-shadow-1: 0 1px 0 rgba(0, 0, 0, 0.45);
+  --u-shadow-2: 0 10px 24px -18px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(0, 0, 0, 0.45);
+  --u-shadow-3: 0 24px 60px -28px rgba(0, 0, 0, 0.9);
   --u-focus: 0 0 0 2px var(--u-paper), 0 0 0 4px var(--u-accent);
 }
 
@@ -520,11 +464,11 @@ body { --u-area: var(--u-accent); --u-area-soft: var(--u-accent-soft); }
 }
 </style>
 <!-- CRITICAL:END -->
-<link rel="stylesheet" href="/assets/tokens.css?v=58b97b57" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="/assets/tokens.css?v=58b97b57"></noscript>
-<link rel="stylesheet" href="/assets/base.css?v=3b29ba11">
-<link rel="stylesheet" href="/assets/pages.css?v=16f84f32" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="/assets/pages.css?v=16f84f32"></noscript>
+<link rel="stylesheet" href="/assets/tokens.css?v=418f5a75" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/assets/tokens.css?v=418f5a75"></noscript>
+<link rel="stylesheet" href="/assets/base.css?v=957d0434">
+<link rel="stylesheet" href="/assets/pages.css?v=f065973a" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="/assets/pages.css?v=f065973a"></noscript>
 <link rel="stylesheet" href="/assets/knowledge.css?v=3a3949dd" media="print" onload="this.media='all'">
 <noscript><link rel="stylesheet" href="/assets/knowledge.css?v=3a3949dd"></noscript>
   <!-- SEO:AUTO:START -->
@@ -668,6 +612,6 @@ WantedBy=timers.target</code></pre>
   </footer>
 </main>
 <script src="/assets/knowledge.js?v=cd62e4cf" defer></script>
-<script src="/assets/shell.js?v=477e0444" defer></script>
+<script src="/assets/shell.js?v=36c81882" defer></script>
 </body>
 </html>

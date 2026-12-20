@@ -79,14 +79,14 @@
     }
     list.innerHTML = items.map(item => {
       const tag = item.tags[0];
-      return '<article class="feed-item" role="listitem">'
+      return '<div class="feed-item" role="listitem">'
         + '<span class="feed-when"><time datetime="' + esc(item.date) + '" title="' + esc(dayLabel(item.date)) + '">' + esc(stamp(item.date)) + '</time></span>'
         + '<div class="feed-body"><h3>' + esc(item.title) + '</h3>'
         + '<div class="feed-tags">'
         + item.tags.map(name => '<span class="ui-tag' + (name === 'fix' ? ' ui-tag--ok' : '') + '">' + TAG_LABEL[name] + '</span>').join('')
         + '<span class="ui-tag">' + STATUS[tag] + '</span>'
         + '<a class="feed-commit" href="' + esc(item.url) + '" target="_blank" rel="noopener">' + esc(item.sha) + ' ↗</a>'
-        + '</div></div></article>';
+        + '</div></div></div>';
     }).join('');
     if (!reduceMotion) {
       [...list.children].forEach((row, index) => {

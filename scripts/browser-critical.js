@@ -91,7 +91,7 @@ function compare(before, after, label, viewportHeight) {
         assert.equal(await page.locator('.home-paths').evaluate(el => getComputedStyle(el).display), 'grid');
         await page.goto(base + '/blog/kn-dns.html', { waitUntil: 'load' });
         assert.equal(await page.locator('.kn-note-head').evaluate(el => getComputedStyle(el).display), 'grid');
-        assert.equal(await page.locator('.kn-note-body').evaluate(el => getComputedStyle(el).fontFamily.includes('Literata')), true);
+        assert.equal(await page.locator('.kn-note-body').evaluate(el => getComputedStyle(el).fontFamily.includes('Golos')), true);
       } finally { await context.close(); }
     }
   } finally { await browser.close(); }

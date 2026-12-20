@@ -91,7 +91,8 @@ for (const file of contentPages) {
   ok(!/\sstyle="/.test(source), file + ': остались inline-стили');
   ok(!/assets\/(?:workspace[^"']*|site\.js|shared-chrome\.js|i18n\.js|home-activity\.js|catalog\.css|stands\.css|ops\.css|office\.css)/.test(source), file + ': подключён удалённый legacy-ассет');
   ok(!source.includes('fonts.googleapis.com') && !source.includes('DM+Serif+Display'), file + ': осталась внешняя загрузка шрифтов');
-  ok(source.includes('/assets/fonts/literata-cyrillic-wght-normal.woff2') && source.includes('/assets/fonts/golos-text-cyrillic-wght-normal.woff2'), file + ': не предзагружены Literata и Golos Text');
+  ok(source.includes('/assets/fonts/golos-text-cyrillic-wght-normal.woff2'), file + ': не предзагружен Golos Text');
+  ok(!source.includes('literata-') && !source.includes('jetbrains-mono-'), file + ': остался прелоад или @font-face удалённой гарнитуры');
   ok(!source.includes('class="ambient"') && !source.includes('class="floating-elements"') && !source.includes('scroll-progress'), file + ': осталась декоративная разметка старого дизайна');
   ok(!/class="[^"]*\b(?:glass|backdrop-blur)\b/.test(source), file + ': glassmorphism в разметке');
   /* Тема по умолчанию — системная: без этого скрипта в <head> пользователь с
@@ -121,7 +122,8 @@ for (const name of ['--u-paper', '--u-surface', '--u-ink', '--u-ink-2', '--u-mut
 }
 ok(!/--u-font-(?:ui|display):[^;]*(Inter|Roboto|Arial|system-ui)/i.test(tokens), 'в качестве основных шрифтов выбран запрещённый стек');
 ok(/--u-font-ui:\s*"Golos Text"/.test(tokens) && /--u-font-display:\s*"Golos (Display|Text)"/.test(tokens), 'интерфейс и заголовки должны быть на Golos');
-ok(/--u-font-serif:\s*"Literata"/.test(tokens), 'длинный текст должен остаться на Literata');
+ok(/--u-font-serif:\s*"Golos Text"/.test(tokens), 'длинный текст должен остаться на Golos Text: одна гарнитура на сайт');
+ok(!/Literata|JetBrains/.test(tokens), 'в токенах остались удалённые гарнитуры');
 ok(!tokens.includes('workspace.css'), 'в токенах остались ссылки на удалённый файл');
 function tokenColor(name) { return tokens.match(new RegExp(name + ':\\s*(#[0-9a-fA-F]{6})'))?.[1]; }
 function luminance(hex) {
@@ -207,9 +209,27 @@ ok(/\[data-ws-progress\]/.test(courseStyles), 'course.css: нет стилиза
 
 /* ── скрипты ── */
 const shell = read('assets/shell.js');
-for (const behavior of ['aria-current', 'aria-expanded', 'IntersectionObserver', 'search-index.json', "'Escape'", 'data-ui-theme-toggle', 'ui-toc', 'ui-drawer', 'ui-tabbar', 'matchMedia']) {
+for (const behavior of ['aria-current', 'aria-expanded', 'IntersectionObserver', "'Escape'", 'data-ui-theme-toggle', 'ui-toc', 'ui-drawer', 'ui-tabbar', 'matchMedia']) {
   ok(shell.includes(behavior), 'shell.js: отсутствует функциональный контракт ' + behavior);
 }
+/* Поиск вынесен в ленивый модуль: оболочка держит загрузчик, палитра и индекс
+   живут в search.js и скачиваются по первому обращению. */
+ok(exists('assets/search.js'), 'нет ленивого модуля поиска assets/search.js');
+ok(shell.includes('/assets/search.js') && shell.includes('__uiSearch'), 'shell.js: нет загрузчика палитры поиска');
+const searchModule = read('assets/search.js');
+for (const behavior of ['search-index.json', "'Escape'", 'ui-search-input', 'Возможно, вы имели в виду', 'Ничего не найдено', 'Индекс недоступен', 'withinOneEdit', 'go-practice']) {
+  ok(searchModule.includes(behavior), 'search.js: отсутствует контракт ' + behavior);
+}
+/* Верхнее меню — не больше пяти пунктов; «Связаться» — отдельное действие. */
+{
+  const navBlock = shell.slice(shell.indexOf('const navItems = ['), shell.indexOf('const allSections = ['));
+  ok((navBlock.match(/\{ label: '/g) || []).length === 5, 'в верхнем меню должно быть ровно пять пунктов');
+  for (const label of ["'Обзор'", "'Практика'", "'Проекты'", "'Материалы'", "'О себе'"]) ok(navBlock.includes('label: ' + label), 'в меню нет пункта ' + label);
+  ok(!navBlock.includes("'Заметки'") && !navBlock.includes("'Архив'") && !navBlock.includes("'Справка'"), 'меню в шапке должно остаться коротким');
+  ok(shell.includes('class="ui-nav-cta"') && shell.includes('href="/#contact"'), 'в шапке нет действия «Связаться»');
+  ok(shell.includes("'Материалы', p =>") || shell.includes("'Материалы',"), 'таббар должен называть раздел материалов');
+}
+ok(!read('assets/shell.js').includes('ui-emoji'), 'в оболочке остались эмодзи-акценты');
 ok(shell.includes("doc.querySelector('.st-topbar')") && !/root\.querySelector\('\.st-topbar'\)/.test(shell), 'shell.js должен искать верхнюю полосу в документе, а не в контенте');
 const feed = read('assets/feed.js');
 for (const behavior of ['/assets/data/activity.json', 'api.github.com/repos/ItsLiventsev/itsliventsev.github.io/commits', "per_page', '100'", 'sessionStorage', 'itsliventsev:activity:v2', 'data-activity-chart', 'data-activity-commit', 'data-activity-count', 'data-activity-total']) {
@@ -460,15 +480,36 @@ for (const dead of ['assets/workspace.css', 'assets/workspace-tokens.css', 'asse
 }
 
 /* ── шрифты ── */
-for (const font of ['literata-cyrillic-wght-normal.woff2', 'literata-latin-wght-normal.woff2', 'golos-text-cyrillic-wght-normal.woff2', 'golos-text-latin-wght-normal.woff2', 'jetbrains-mono-cyrillic-wght-normal.woff2']) {
+/* Бюджет шрифтов — не больше двух файлов и 150 КБ: одна вариативная гарнитура
+   Golos Text (кириллица + латиница). Literata и JetBrains Mono удалены из
+   раздачи, а не просто отключены: иначе они бы остались мёртвым грузом. */
+let fontBytes = 0;
+for (const font of ['golos-text-cyrillic-wght-normal.woff2', 'golos-text-latin-wght-normal.woff2']) {
   ok(exists('assets/fonts/' + font), 'локальный набор шрифтов неполон: ' + font);
+  fontBytes += fs.statSync(path.join(ROOT, 'assets/fonts', font)).size;
 }
+ok(fontBytes <= 150 * 1024, 'шрифты превышают бюджет 150 КБ: ' + fontBytes);
+const fontFiles = fs.readdirSync(path.join(ROOT, 'assets/fonts')).filter(name => name.endsWith('.woff2'));
+ok(fontFiles.length <= 2, 'в раздаче больше двух файлов шрифтов: ' + fontFiles.join(', '));
+ok(exists('assets/fonts/OFL-Golos-Text.txt'), 'нет лицензии OFL для Golos Text');
+for (const gone of ['literata-cyrillic-wght-normal.woff2', 'literata-latin-wght-normal.woff2', 'literata-cyrillic-wght-italic.woff2', 'jetbrains-mono-cyrillic-wght-normal.woff2', 'jetbrains-mono-latin-wght-normal.woff2', 'OFL-Literata.txt', 'OFL-JetBrains-Mono.txt']) {
+  ok(!exists('assets/fonts/' + gone), 'удалённый шрифт вернулся в раздачу: ' + gone);
+}
+ok(exists('favicon.ico'), 'в корне нет favicon.ico');
 
 /* ── содержимое ключевых страниц ── */
 const home = read('index.html');
 ok(home.includes('data-activity') && home.includes('data-activity-list') && home.includes('data-activity-chart'), 'на главной нет живой ленты активности');
 ok(home.includes('data-reading-shelf') && home.includes('data-reading-list'), 'на главной нет полки чтения');
-for (const id of ['about', 'projects', 'practice', 'resources', 'contact', 'activity']) ok(home.includes('id="' + id + '"'), 'главная: отсутствует секция #' + id);
+for (const id of ['about', 'projects', 'practice', 'education', 'contact', 'activity', 'experience']) ok(home.includes('id="' + id + '"'), 'главная: отсутствует секция #' + id);
+ok(!home.includes('ui-emoji') && !home.includes('checks-grid'), 'главная: вернулись эмодзи-акценты или блок «Проверки»');
+ok(home.includes('href="#contact"') && home.includes('data-continue'), 'главная: в герое нужны два действия — практика и связь');
+/* Секция «Студентам и преподавателям» делит материалы по роли и сохраняет
+   все внешние учебные ссылки, которые были в прежнем блоке ресурсов. */
+for (const href of ['netsys_trainer', 'netsys_drive', 'buildin.ai', 'boards.yandex.ru', 'admin.html', 'faq.html', 'articles.html', 'projects/esports.html']) {
+  ok(home.includes(href), 'главная: потеряна ссылка ' + href);
+}
+ok(home.includes('Студентам') && home.includes('Преподавателям'), 'главная: блок «Студентам и преподавателям» потерял одну из ролей');
 ok(read('stands/index.html').includes('<h1') && read('stands/index.html').includes('Три самостоятельные практики'), 'каталог пространств потерял заголовок или вводную');
 ok(read('projects.html').includes('data-catalog-list'), 'projects.html: нет каталога карточек');
 ok(read('projects.html').includes('data-catalog-status') || read('articles.html').includes('data-catalog-status'), 'каталог без области статуса фильтра');

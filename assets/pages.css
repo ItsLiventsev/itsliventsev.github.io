@@ -1,25 +1,27 @@
 /* ==========================================================================
-   itsliventsev · pages.css — v14 «Сигнал»
-   Editorial-минимализм с кинетикой на токенах: тёплая бумага, белые карточки,
-   глиняный сигнал, плакатный h1 с серифным курсивом Literata, моно-чипы и
-   асимметричные плитки. Композиции собираются из карточек, а не из линеек:
-   линейка остаётся только внутри карточки.
+   itsliventsev · pages.css — v15 «Конспект»
+   Тетрадь предметника: белые листы с тонкой обводкой, глиняное поле-линейка,
+   клетчатая бумага, крупный заголовок одной гарнитурой Golos Text и моно-метки.
+   Композиции собираются из листов и плиток; линейка — только поле и разделитель.
    ========================================================================== */
 
 /* ==========================================================================
    1. Home — витрина: герой-карточка, числа, плитки маршрутов
    ========================================================================== */
+/* Герой — первый лист конспекта: плоский белый лист, тонкая обводка и
+   глиняное поле слева, как линейка на полях тетради. */
 .home-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--u-s6);
   margin-block-start: var(--u-s5);
   padding: var(--u-card-pad);
-  border-radius: var(--u-r-xl);
-  background:
-    radial-gradient(120% 120% at 100% 0%, var(--u-accent-soft) 0%, transparent 52%),
-    var(--u-surface);
-  box-shadow: var(--u-shadow-2), inset 0 0 0 1px var(--u-line);
+  padding-inline-start: calc(var(--u-card-pad) + var(--u-s3));
+  border: 1px solid var(--u-line-strong);
+  border-inline-start: 3px solid var(--u-accent);
+  border-radius: var(--u-r-md);
+  background: var(--u-surface);
+  box-shadow: var(--u-shadow-1);
 }
 
 .home-hero h1 {
@@ -34,18 +36,20 @@
 
 .home-hero h1 em {
   display: inline-block;
-  font-family: var(--u-font-serif);
-  font-style: italic;
-  font-weight: 500;
-  letter-spacing: -0.02em;
+  font-family: var(--u-font-display);
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: inherit;
   color: var(--u-accent);
   text-decoration: underline;
-  text-decoration-thickness: 0.06em;
-  text-underline-offset: 0.1em;
-  text-decoration-color: color-mix(in srgb, var(--u-accent) 55%, transparent);
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.12em;
+  text-decoration-color: color-mix(in srgb, var(--u-accent) 45%, transparent);
 }
 
 .home-hero .home-eyebrow { margin-block-end: var(--u-s4); }
+.home-hero .home-eyebrow { align-items: flex-start; }
+.home-hero .home-eyebrow::before { margin-block-start: 0.42em; flex: none; }
 
 .home-lede {
   max-width: 54ch;
@@ -66,11 +70,6 @@
   to { transform: none; }
 }
 
-@keyframes u-hero-pop {
-  from { transform: scale(0.94); }
-  to { transform: none; }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .home-hero h1 { animation: u-hero-rise 520ms var(--u-ease-out) both; }
   .home-hero .home-eyebrow { animation: u-hero-rise 520ms var(--u-ease-out) 60ms both; }
@@ -82,7 +81,6 @@
   .home-stats li:nth-child(3) { animation-delay: 180ms; }
   .home-stats li:nth-child(4) { animation-delay: 240ms; }
   .home-stats li:nth-child(5) { animation-delay: 300ms; }
-  .home-hero h1 em { animation: u-hero-pop 520ms var(--u-ease-spring) 260ms both; }
 }
 
 /* “Where to start”: четыре плитки с асимметричной шириной — 1.35fr · 1fr · 1fr · 1.15fr */
@@ -516,7 +514,8 @@
 .card p { margin: 0; color: var(--u-muted); font-size: var(--u-fs-sm); line-height: 1.5; }
 
 /* ==========================================================================
-   5. Editorial pages: chrome is sans, the body is Literata
+   5. Editorial pages: chrome and body share Golos Text; the size and measure
+   carry the reading voice instead of a second family
    ========================================================================== */
 .editorial { max-width: var(--u-max-read); }
 
@@ -557,12 +556,12 @@
 .prose blockquote {
   margin: var(--u-s7) 0;
   padding: var(--u-s5) var(--u-s6);
-  border-inline-start: 0;
-  border-radius: var(--u-r-md);
-  background: var(--u-surface);
+  border-inline-start: 3px solid var(--u-accent);
+  border-radius: 0 var(--u-r-sm) var(--u-r-sm) 0;
+  background: var(--u-surface-sunk);
   font-family: var(--u-font-serif);
   font-size: 1.1875rem;
-  font-style: italic;
+  font-style: normal;
   line-height: 1.6;
   color: var(--u-ink);
 }
@@ -684,7 +683,7 @@
 
 .faq details[open] summary::after { content: "−"; }
 
-.faq details > *:not(summary) { margin-block-start: var(--u-s3); color: var(--u-ink-2); font-size: var(--u-fs-base); line-height: 1.6; }
+.faq details > *:not(summary) { margin-block-start: var(--u-s3); color: var(--u-ink-2); font-size: 1.0625rem; line-height: 1.6; }
 
 .faq details > p:last-child { margin-block-end: 0; }
 
@@ -1169,7 +1168,7 @@ label.btn { cursor: pointer; }
 }
 
 /* ==========================================================================
-   9. Reading passages (hand-written articles) — Literata body, sans chrome
+   9. Reading passages (hand-written articles) — Golos Text body, same chrome
    The older publications mark paragraphs with .prose-p inside .prose-measure
    rather than the .prose wrapper, so both paths are covered here.
    ========================================================================== */
@@ -2059,6 +2058,18 @@ label.btn { cursor: pointer; }
 .home-hero h1 { margin-block-end: var(--u-s4); }
 
 .home-lede { margin-block-end: var(--u-s5); }
+
+/* «О себе»: два абзаца связного текста перед профилем — мера 68ch, как у лонгридов. */
+.home-about {
+  display: grid;
+  gap: var(--u-s3);
+  max-width: 68ch;
+  margin: 0 0 var(--u-s6);
+  color: var(--u-ink-2);
+  font-size: var(--u-fs-md);
+  line-height: var(--u-lh-read);
+}
+.home-about p { margin: 0; }
 
 .home-paths { margin-block-start: var(--u-s4); }
 
