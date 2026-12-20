@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#edefec">
+<meta name="theme-color" content="#eceff2">
 <meta name="color-scheme" content="light dark">
 <script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#050810");}}catch(e){}})();</script>
 <title>Расчёт подсетей без калькулятора · itsliventsev</title>
 <meta name="description" content="Деление на подсети — это арифметика степеней двойки; один раз поняв связь маски с количеством адресов, вы перестанете ошибаться в планировании.">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-<link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/tokens.css?v=b62deb0b">
-<link rel="stylesheet" href="/assets/base.css?v=30fc5e49">
-<link rel="stylesheet" href="/assets/pages.css?v=4abc9773">
+<link rel="stylesheet" href="/assets/tokens.css?v=6e04f6a4">
+<link rel="stylesheet" href="/assets/base.css?v=6179f821">
+<link rel="stylesheet" href="/assets/pages.css?v=b8a0f10f">
 <link rel="stylesheet" href="/assets/knowledge.css?v=80662890">
-<link rel="stylesheet" href="/assets/explainers.css?v=fd730929">
+<link rel="stylesheet" href="/assets/explainers.css?v=b9e27337">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/blog/materials/raschet-podsetey.html">
   <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
@@ -83,8 +83,8 @@
         <h2 id="neravnye-podseti-vlsm">Неравные подсети (VLSM)</h2>
         <p>Когда отделы разного размера, делить на равные — расточительство. VLSM позволяет нарезать по потребности: сначала самая большая подсеть, потом следующая по размеру.</p>
         <p>Пример для <code>10.20.0.0/22</code> (1024 адреса):</p>
-        <ol><li>Серверы, 200 адресов → ближайшая степень двойки 256 → <code>/24</code> = <code>10.20.0.0/24</code></li><li>Рабочие места, 500 адресов → 512 → <code>/23</code> = <code>10.20.2.0/23</code></li><li>Гости, 100 адресов → 128 → <code>/25</code> = <code>10.20.4.0/25</code></li><li>Транзит, 2 адреса → <code>/30</code> = <code>10.20.4.4/30</code></li></ol>
-        <p>Итого занято 256 + 512 + 128 + 4 = 900 из 1024, свободно 124 адреса под рост. Если бы делили на четыре равные /24, не хватило бы уже на втором шаге.</p>
+        <ol><li>Рабочие места, 500 адресов → 512 → <code>/23</code> = <code>10.20.0.0/23</code></li><li>Серверы, 200 адресов → ближайшая степень двойки 256 → <code>/24</code> = <code>10.20.2.0/24</code></li><li>Гости, 100 адресов → 128 → <code>/25</code> = <code>10.20.3.0/25</code></li><li>Транзит, 2 адреса → <code>/30</code> = <code>10.20.3.128/30</code></li></ol>
+        <p>Итого занято 512 + 256 + 128 + 4 = 900 из 1024, свободно 124 адреса под рост. Блоки идут подряд, без пересечений: <code>/23</code> занимает <code>0.0–1.255</code>, <code>/24</code> — <code>2.0–2.255</code>, <code>/25</code> — <code>3.0–3.127</code>, <code>/30</code> — <code>3.128–3.131</code>. Если бы делили на четыре равные /24, не хватило бы уже на первом шаге: в /24 помещается только 254 узла.</p>
         <h2 id="zapas-kotoryy-nado-zakladyvat">Запас, который надо закладывать</h2>
         <p>Планировщики сетей сходятся в одном правиле: подсеть не должна заполняться более чем на 60–70 %. Причины простые:</p>
         <ul><li>DHCP-пул должен иметь свободные адреса для новых устройств.</li><li>Служебные адреса (принтеры, камеры, контроллеры) часто выдают статически «поверх» DHCP.</li><li>Гости приходят волной, а резервировать адреса заранее дешевле, чем перенастраивать подсеть.</li></ul>

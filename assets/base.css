@@ -14,9 +14,17 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 body {
+  position: relative;
+  isolation: isolate;
   margin: 0;
   min-height: 100dvh;
   background-color: var(--u-paper);
+  background-image:
+    radial-gradient(820px 420px at 86% -120px, color-mix(in srgb, var(--u-accent) 13%, transparent), transparent 70%),
+    radial-gradient(620px 320px at 8% 4%, color-mix(in srgb, var(--u-accent-4) 10%, transparent), transparent 72%),
+    linear-gradient(to right, color-mix(in srgb, var(--u-ink) 3.5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--u-ink) 3.5%, transparent) 1px, transparent 1px);
+  background-size: auto, auto, var(--u-grid) var(--u-grid), var(--u-grid) var(--u-grid);
   color: var(--u-ink);
   font-family: var(--u-font-ui);
   font-size: var(--u-fs-base);
@@ -25,6 +33,26 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
+body::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: min(620px, 64vh);
+  z-index: -1;
+  background: var(--u-accent);
+  opacity: 0.06;
+  -webkit-mask-image: url("/assets/route-field.svg");
+  mask-image: url("/assets/route-field.svg");
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center top;
+  mask-position: center top;
+  -webkit-mask-size: cover;
+  mask-size: cover;
+  pointer-events: none;
+}
+:root[data-theme="dark"] body::before { opacity: 0.08; }
 img, svg, video { max-width: 100%; height: auto; }
 button, input, select, textarea { font: inherit; color: inherit; }
 h1, h2, h3, h4, h5, h6 {
@@ -93,7 +121,7 @@ svg.ui-icon,
   position: sticky;
   inset-block-start: 0;
   z-index: 90;
-  background: var(--u-surface);
+  background: linear-gradient(180deg, var(--u-surface), color-mix(in srgb, var(--u-surface) 86%, var(--u-paper)));
   border-block-end: 1px solid var(--u-line);
 }
 .ui-masthead-inner {
@@ -488,10 +516,11 @@ svg.ui-icon,
 }
 .ui-eyebrow::before {
   content: "";
-  width: 16px;
-  height: 2px;
-  border-radius: 2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
   background: var(--u-section, var(--u-accent));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--u-section, var(--u-accent)) 18%, transparent);
   flex: none;
 }
 .ui-tag {

@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#edefec">
+<meta name="theme-color" content="#eceff2">
 <meta name="color-scheme" content="light dark">
 <script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#050810");}}catch(e){}})();</script>
 <title>IP-адресация: адрес, маска, шлюз · itsliventsev</title>
 <meta name="description" content="IP-адрес без маски бессмысленен: маска отделяет адрес сети от адреса узла, а шлюз — единственный способ выйти за пределы своего сегмента.">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-<link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/tokens.css?v=b62deb0b">
-<link rel="stylesheet" href="/assets/base.css?v=30fc5e49">
-<link rel="stylesheet" href="/assets/pages.css?v=4abc9773">
+<link rel="stylesheet" href="/assets/tokens.css?v=6e04f6a4">
+<link rel="stylesheet" href="/assets/base.css?v=6179f821">
+<link rel="stylesheet" href="/assets/pages.css?v=b8a0f10f">
 <link rel="stylesheet" href="/assets/knowledge.css?v=80662890">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/blog/materials/ip-adresaciya.html">
@@ -85,7 +85,7 @@
         <ul><li><strong>Шлюз из другой подсети.</strong> Формально настраивается, фактически не работает: узел не может отправить кадр шлюзу, потому что тот за пределами локального сегмента.</li><li><strong>Нет шлюза.</strong> Всё внутри работает, всё снаружи — нет. Симптом ровно такой: пинги по локальным адресам идут, интернет молчит.</li></ul>
         <h2 id="sluzhebnye-i-gostevye-diapazony">Служебные и гостевые диапазоны</h2>
         <p>В плане адресации полезно держать разделение по назначению, а не по «где свободно»:</p>
-        <div class="kn-table-wrap"><table class="kn-table"><thead><tr><th scope="col">Назначение</th><th scope="col">Пример</th><th scope="col">Почему отдельно</th></tr></thead><tbody><tr><th scope="row">Управление оборудованием</th><td>192.168.250.0/24</td><td>доступ только администраторам</td></tr><tr><th scope="row">Серверы</th><td>192.168.20.0/24</td><td>фиксированные адреса, резерв под рост</td></tr><tr><th scope="row">Рабочие места</th><td>192.168.10.0/23</td><td>DHCP, запас на 500 мест</td></tr><tr><th scope="row">Гости</th><td>192.168.99.0/24</td><td>изоляция и лимиты</td></tr><tr><th scope="row">Точка-точка</th><td>10.255.0.0/30 или /31</td><td>без широковещательного адреса</td></tr></tbody></table></div>
+        <div class="kn-table-wrap"><table class="kn-table"><thead><tr><th scope="col">Назначение</th><th scope="col">Пример</th><th scope="col">Почему отдельно</th></tr></thead><tbody><tr><th scope="row">Управление оборудованием</th><td>192.168.250.0/24</td><td>доступ только администраторам</td></tr><tr><th scope="row">Серверы</th><td>192.168.20.0/24</td><td>фиксированные адреса, резерв под рост</td></tr><tr><th scope="row">Рабочие места</th><td>192.168.10.0/23</td><td>DHCP, запас на 500 мест</td></tr><tr><th scope="row">Гости</th><td>192.168.99.0/24</td><td>изоляция и лимиты</td></tr><tr><th scope="row">Точка-точка</th><td>10.255.0.0/30 или /31</td><td>/31 — без служебных адресов; /30 — с сетевым и широковещательным</td></tr></tbody></table></div>
         <p>Для линков между маршрутизаторами по RFC 3021 используют /31: два адреса, ни одного занятого служебно. Это экономит адреса на магистралях с десятками сессий.</p>
         <h2 id="proverka-na-meste">Проверка на месте</h2>
         <pre class="kn-code"><code>ip address show            # адрес и маска

@@ -3028,3 +3028,71 @@ html.u-theme-switch *::after {
 .universe-num { color: var(--u-muted); font-family: var(--u-font-mono); }
 .universe-cta { border-radius: var(--u-r-xs); background: transparent; border: 1px solid var(--u-line); color: var(--u-ink); }
 .universe:hover .universe-cta { background: var(--u-accent); border-color: transparent; color: var(--u-accent-ink); }
+
+/* ==========================================================================
+   21. v18.3 «Воздух»: лёгкая глубина и живые детали в едином коде —
+   мягкие тени, скругления, подъём карточек, сетчатый фон героя и журнала
+   ========================================================================== */
+.home-hero {
+  border: 1px solid color-mix(in srgb, var(--u-line) 82%, transparent);
+  border-radius: var(--u-r-2xl);
+  background-color: var(--u-surface);
+  background-image:
+    radial-gradient(520px 280px at 92% 4%, color-mix(in srgb, var(--u-accent) 12%, transparent), transparent 70%),
+    radial-gradient(360px 220px at 4% 100%, color-mix(in srgb, var(--u-accent-4) 9%, transparent), transparent 72%),
+    linear-gradient(to right, color-mix(in srgb, var(--u-ink) 3%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--u-ink) 3%, transparent) 1px, transparent 1px);
+  background-size: auto, auto, var(--u-grid) var(--u-grid), var(--u-grid) var(--u-grid);
+  box-shadow: var(--u-shadow-2);
+}
+.home-hero::before {
+  content: "";
+  display: block;
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: clamp(22px, 3vw, 40px);
+  width: 88px;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--u-accent);
+}
+.home-path, .space, .universe {
+  border-radius: var(--u-r-xl);
+  box-shadow: var(--u-shadow-1);
+  transition: border-color var(--u-dur-1) var(--u-ease), box-shadow var(--u-dur-2) var(--u-ease), transform var(--u-dur-2) var(--u-ease);
+}
+.home-path:hover, .catalog-row:hover, .universe:hover {
+  border-color: color-mix(in srgb, var(--u-section, var(--u-accent)) 48%, var(--u-line));
+  box-shadow: var(--u-shadow-2);
+}
+.space:hover {
+  border-color: var(--space-tone);
+  box-shadow: var(--u-shadow-2);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .home-path:hover, .space:hover, .catalog-row:hover, .universe:hover { transform: translateY(-2px); }
+}
+.catalog-toolbar {
+  border-radius: var(--u-r-xl);
+  box-shadow: var(--u-shadow-1);
+}
+.catalog-row {
+  border-radius: var(--u-r-xl);
+  box-shadow: var(--u-shadow-1);
+  transition: border-color var(--u-dur-1) var(--u-ease), box-shadow var(--u-dur-2) var(--u-ease), transform var(--u-dur-2) var(--u-ease);
+}
+.journal {
+  border-radius: var(--u-r-2xl);
+  background-color: var(--u-inverse);
+  background-image:
+    radial-gradient(520px 300px at 96% 0%, color-mix(in srgb, var(--u-inverse-accent) 12%, transparent), transparent 72%),
+    linear-gradient(to right, color-mix(in srgb, var(--u-inverse-ink) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--u-inverse-ink) 4%, transparent) 1px, transparent 1px);
+  background-size: auto, var(--u-grid) var(--u-grid), var(--u-grid) var(--u-grid);
+  box-shadow: var(--u-shadow-2);
+}
+.def-list, .stack-group, .map-group, .faq details, .profile-card, .playground-card, .glossary-item {
+  box-shadow: var(--u-shadow-1);
+  transition: border-color var(--u-dur-1) var(--u-ease), box-shadow var(--u-dur-2) var(--u-ease);
+}
+.def-list:hover, .stack-group:hover, .map-group:hover, .profile-card:hover, .playground-card:hover { box-shadow: var(--u-shadow-2); }

@@ -345,3 +345,59 @@
   .project-card-visual, .project-card--wide .project-card-visual { aspect-ratio: 16 / 7; }
   .feed-item { grid-template-columns: minmax(0, 1fr); gap: 4px; }
 }
+
+/* ==========================================================================
+   v18.3 «Воздух»: лёгкая глубина карточек, маршрутные узлы этапов,
+   мягкие тени и подъём при наведении в едином ритме с pages.css
+   ========================================================================== */
+.home-stage {
+  border-radius: var(--u-r-xl);
+  background: linear-gradient(180deg, var(--u-surface), color-mix(in srgb, var(--u-surface) 86%, var(--u-paper)));
+  box-shadow: var(--u-shadow-1);
+}
+.home-map { position: relative; }
+.home-map::before {
+  content: "";
+  position: absolute;
+  inset-block: 30px;
+  inset-inline-start: 12px;
+  width: 1px;
+  background: var(--u-line);
+  pointer-events: none;
+}
+.home-map-row { grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; }
+.home-map-num {
+  position: relative;
+  z-index: 1;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid color-mix(in srgb, var(--u-accent) 34%, var(--u-line));
+  border-radius: 50%;
+  background: var(--u-surface);
+  color: var(--u-accent);
+  font-size: 10px;
+  line-height: 1;
+}
+.home-stage-head, .home-stage-foot { position: relative; z-index: 1; }
+.home-map-row .home-map-meta { text-align: end; }
+
+.project-card, .edu-card {
+  border-radius: var(--u-r-xl);
+  box-shadow: var(--u-shadow-1);
+  transition: border-color var(--u-dur-1) var(--u-ease), box-shadow var(--u-dur-2) var(--u-ease), transform var(--u-dur-2) var(--u-ease);
+}
+.project-card:hover, .edu-card:hover { box-shadow: var(--u-shadow-2); }
+.project-card-visual {
+  background-color: var(--u-surface-sunk);
+  background-image: radial-gradient(color-mix(in srgb, var(--u-ink) 10%, transparent) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-card:hover, .edu-card:hover { transform: translateY(-2px); }
+}
+@media (max-width: 760px) {
+  .home-map-row { grid-template-columns: 24px minmax(0, 1fr); }
+  .home-map-row .home-map-meta { grid-column: 2; text-align: start; }
+}
