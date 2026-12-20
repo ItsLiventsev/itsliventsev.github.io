@@ -10,7 +10,9 @@
 
 ## Что внутри
 
-- `index.html` — главная: практика, проекты, журнал изменений, контакты.
+- `index.html` — главная: роли, практика с прогрессом, объяснения, материалы, проекты, журнал изменений, контакты.
+- `about.html` — «О себе»: профиль, стек, педагогика и контакты.
+- `explainers.html`, `explainers/` — интерактивные объяснения: каталог и пять моделей (генератор `scripts/build-explainers.js`).
 - `stands/` — три учебных пространства: СетьПолис, ОфисПолис (в `stands/office/`) и ДатаПолис (в `stands/ops/`), 41 практическая работа, словарь и биржи привилегий.
 - `blog/` — база знаний: 43 заметки, рубрики и 30 учебных материалов (`blog/materials/`).
 - `projects/`, `articles/`, `archive/` — кейсы, статьи и архивные работы.
@@ -48,7 +50,8 @@ node scripts/test-sitemap.js
 .
 ├─ index.html, 404.html, robots.txt, sitemap.xml, feed.xml, site.webmanifest, sw.js
 ├─ yandex_*.html                 # служебные файлы подтверждения Яндекс.Вебмастера, не переименовывать
-├─ blog/ stands/ projects/ articles/ archive/   # публичные разделы сайта
+├─ blog/ stands/ projects/ articles/ archive/ explainers/   # публичные разделы сайта
+├─ about.html                   # страница «О себе»
 ├─ assets/                       # CSS, JS, шрифты, изображения, данные, офлайн-заглушка
 │  └─ data/knowledge/            # исходники заметок и материалов (.md) + собранные JSON
 ├─ scripts/                      # сборка и проверки (не публикуются на сайте)
@@ -56,7 +59,7 @@ node scripts/test-sitemap.js
 ├─ .github/workflows/            # site-checks, pages, post-index, activity
 ├─ README.md                     # этот файл
 ├─ AGENTS.md                     # контракты проекта для людей и агентов
-├─ DESIGN_SYSTEM.md              # дизайн-система v16 «Станция»
+├─ DESIGN_SYSTEM.md              # дизайн-система v17 «Маршрутная карта»
 ├─ LICENSE                       # MIT для кода
 └─ LICENSE-CONTENT.md            # условия для текстов, курсов и изображений
 ```

@@ -21,6 +21,10 @@ const ok = (condition, message) => {
   passed += 1;
 };
 
+/* 0. Первая пятёрка объяснений из плана редизайна обязательна. */
+assert.ok(DATA.explainers.length >= 5, 'нужно минимум пять объяснений, найдено ' + DATA.explainers.length);
+passed += 1;
+
 /* 1. Каталог и страницы моделей существуют и ссылаются друг на друга. */
 const catalog = read('explainers.html');
 for (const ex of DATA.explainers) {

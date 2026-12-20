@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="/assets/base.css?v=7794b8c1">
 <link rel="stylesheet" href="/assets/pages.css?v=438b5d95">
 <link rel="stylesheet" href="/assets/knowledge.css?v=3a3949dd">
+<link rel="stylesheet" href="/assets/explainers.css?v=f863e924">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/blog/materials/vlan-i-trunk.html">
   <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
@@ -69,7 +70,8 @@
 
     <div class="kn-note-body">
       <p class="kn-ai-note"><strong>Машинная обработка.</strong> Текст структурирован и собран с помощью ИИ на основе материалов автора: структура и формулировки — ассистента, содержание и терминология — авторские. Проверяйте команды и значения на своём стенде.</p>
-      <h2 id="zadacha-kotoruyu-reshaet-vlan">Задача, которую решает VLAN</h2>
+      <aside class="ex-embed" aria-label="Интерактивное объяснение"><span class="ex-embed-kicker">интерактивное объяснение</span><a class="ex-embed-link" href="/explainers/tag-8021q.html">Тег 802.1Q: Четыре кадра: как кадр получает тег на trunk и теряет его на выходе к хосту.</a><span class="ex-embed-note">модель на 30 секунд · работает с клавиатуры · без скриптов остаётся текст</span></aside>
+        <h2 id="zadacha-kotoruyu-reshaet-vlan">Задача, которую решает VLAN</h2>
         <p>В одном опенспейсе сидят бухгалтерия, отдел разработки и гости. Им нужен общий коммутатор, но не нужен общий широковещательный домен: гостевой ноутбук не должен видеть служебный трафик, а разработка не должна ловить широковещательные штормы бухгалтерии.</p>
         <p>VLAN решает это логически: порты одного коммутатора группируются в виртуальные сети, и кадр из VLAN 10 физически не может попасть в VLAN 20. Коммутатор ведёт для каждого VLAN отдельную таблицу MAC-адресов, то есть внутри одного устройства работают как бы несколько независимых коммутаторов.</p>
         <p>Номер VLAN — 12 бит в теге, значит допустимы значения 1–4094. VLAN 1 обычно остаётся служебным, и держать на нём пользователей не стоит: это удобная мишень и лишний широковещательный домен.</p>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e9eff5">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#091018");}}catch(e){}})();</script>
+<title>Тег 802.1Q — интерактивное объяснение · itsliventsev</title>
+<meta name="description" content="Интерактивная модель тега 802.1Q: четыре кадра на пути от хоста через trunk до выходного порта — где ставится тег и где снимается.">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/tokens.css?v=cde91e90">
+<link rel="stylesheet" href="/assets/base.css?v=7794b8c1">
+<link rel="stylesheet" href="/assets/pages.css?v=438b5d95">
+<link rel="stylesheet" href="/assets/explainers.css?v=f863e924">
+  <!-- SEO:AUTO:START -->
+  <link rel="canonical" href="https://itsliventsev.github.io/explainers/tag-8021q.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="https://itsliventsev.github.io/assets/apple-touch-icon.png">
+  <link rel="manifest" href="https://itsliventsev.github.io/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="itsliventsev · заметки и статьи" href="https://itsliventsev.github.io/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itsliventsev">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Тег 802.1Q — интерактивное объяснение · itsliventsev">
+  <meta property="og:description" content="Интерактивная модель тега 802.1Q: четыре кадра на пути от хоста через trunk до выходного порта — где ставится тег и где снимается.">
+  <meta property="og:url" content="https://itsliventsev.github.io/explainers/tag-8021q.html">
+  <meta property="og:image" content="https://itsliventsev.github.io/assets/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Тег 802.1Q — интерактивное объяснение · itsliventsev">
+  <meta name="twitter:description" content="Интерактивная модель тега 802.1Q: четыре кадра на пути от хоста через trunk до выходного порта — где ставится тег и где снимается.">
+  <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Тег 802.1Q — интерактивное объяснение","description":"Интерактивная модель тега 802.1Q: четыре кадра на пути от хоста через trunk до выходного порта — где ставится тег и где снимается.","url":"https://itsliventsev.github.io/explainers/tag-8021q.html","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"itsliventsev","url":"https://itsliventsev.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"explainers","item":"https://itsliventsev.github.io/explainers.html"},{"@type":"ListItem","position":3,"name":"Тег 802.1Q — интерактивное объяснение","item":"https://itsliventsev.github.io/explainers/tag-8021q.html"}]}</script>
+  <!-- SEO:AUTO:END -->
+</head>
+<body class="ui-page ex-page">
+<a class="skip-link" href="#main-content">перейти к содержанию</a>
+<main id="main-content">
+  <nav class="ui-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers.html">Объяснения</a><span aria-hidden="true">/</span><span aria-current="page">Тег 802.1Q</span></nav>
+    <header class="ui-pagehead">
+    <p class="ui-eyebrow">модель · коммутация</p>
+    <h1>Тег 802.1Q</h1>
+    <p class="ui-lede">Один кабель несёт потоки нескольких VLAN. Пройдите путь кадра: от обычного кадра хоста до тега на транке и обратно до access-порта.</p>
+  </header>
+  <div class="ex-layout">
+    <div class="ex-main">
+      <section class="ex-goal" aria-labelledby="ex-goal-title">
+    <h2 id="ex-goal-title">Цель</h2>
+    <p>Увидеть, где именно появляется тег VLAN и почему хост о нём ничего не знает.</p>
+  </section>
+      <section class="ex-model" data-ex-model="player" aria-labelledby="ex-model-title">
+      <div class="ex-model-head">
+      <h2>Модель</h2>
+      <p class="ex-model-hint">Кликните, потяните, пройдите по шагам — текст под моделью объяснит, что изменилось.</p>
+    </div>
+      <div class="ex-flow">
+        <ol class="ex-steps" data-ex-steps>
+          <li class="ex-step" data-ex-step="0">
+            <span class="ex-step-num" aria-hidden="true">01</span>
+            <div class="ex-step-body">
+              <h3>Кадр хоста</h3>
+              <p>Хост отправляет обычный кадр: о VLAN он не знает и знать не обязан. Принадлежность к сегменту определяет порт коммутатора, а не содержимое кадра.</p>
+              <dl class="ex-step-fields"><div><dt>Кадр</dt><dd>обычный, без тега</dd></div><div><dt>VLAN</dt><dd>10 — по порту</dd></div><div><dt>TPID</dt><dd>нет</dd></div></dl>
+            </div>
+          </li>
+          <li class="ex-step" data-ex-step="1">
+            <span class="ex-step-num" aria-hidden="true">02</span>
+            <div class="ex-step-body">
+              <h3>Вход в trunk</h3>
+              <p>На access-порту коммутатор запоминает VLAN 10 и, выпуская кадр в транк, вставляет тег 802.1Q: два байта TPID (0x8100) и два байта с ID и приоритетом.</p>
+              <dl class="ex-step-fields"><div><dt>Тег</dt><dd>TPID 0x8100 + TCI</dd></div><div><dt>ID VLAN</dt><dd>10</dd></div><div><dt>Размер</dt><dd>+4 байта</dd></div></dl>
+            </div>
+          </li>
+          <li class="ex-step" data-ex-step="2">
+            <span class="ex-step-num" aria-hidden="true">03</span>
+            <div class="ex-step-body">
+              <h3>Транк</h3>
+              <p>Пока кадр идёт по транку, тег — единственное, что отличает поток VLAN 10 от потока VLAN 20. Приоритет в TCI (PCP) может задерживать кадры, но для хостов это невидимо.</p>
+              <dl class="ex-step-fields"><div><dt>На линке</dt><dd>кадры всех VLAN</dd></div><div><dt>Отличие</dt><dd>ID в TCI</dd></div><div><dt>Для хоста</dt><dd>невидимо</dd></div></dl>
+            </div>
+          </li>
+          <li class="ex-step" data-ex-step="3">
+            <span class="ex-step-num" aria-hidden="true">04</span>
+            <div class="ex-step-body">
+              <h3>Выход на хост</h3>
+              <p>На выходном access-порту тег снимается: хост получает точно такой же обычный кадр, каким он и был. Круг замкнулся — VLAN не просочился к конечному устройству.</p>
+              <dl class="ex-step-fields"><div><dt>Выход</dt><dd>access-порт</dd></div><div><dt>Кадр</dt><dd>без тега</dd></div><div><dt>Хост</dt><dd>не замечает VLAN</dd></div></dl>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="ex-controls" data-ex-player hidden>
+        <button class="ex-btn" type="button" data-ex-play>Играть</button>
+        <div class="ex-dots" role="group" aria-label="Шаги модели"><button class="ex-dot" type="button" data-ex-goto="0" aria-label="Шаг 1: Кадр хоста"></button><button class="ex-dot" type="button" data-ex-goto="1" aria-label="Шаг 2: Вход в trunk"></button><button class="ex-dot" type="button" data-ex-goto="2" aria-label="Шаг 3: Транк"></button><button class="ex-dot" type="button" data-ex-goto="3" aria-label="Шаг 4: Выход на хост"></button></div>
+        <p class="ex-progress" data-ex-progress>Шаг 1 из 4</p>
+      </div>
+      <p class="ex-caption" data-ex-caption aria-live="polite">Хост шлёт обычный кадр: VLAN задаёт порт, а не кадр.</p>
+      <script type="application/json" data-ex-config>{"captions":["Хост шлёт обычный кадр: VLAN задаёт порт, а не кадр.","Тег добавлен: с этого места кабель несёт потоки всех VLAN сразу.","Один кабель — несколько логических сегментов, различимых по ID.","Тег снят: хост работает в своём сегменте и о теге не догадывается."]}</script>
+    </section>
+      <section class="ex-quiz" aria-labelledby="ex-quiz-title">
+    <h2 id="ex-quiz-title">Проверьте себя</h2>
+    <details class="ex-qa">
+        <summary>Сколько байт добавляет тег 802.1Q в кадр?</summary>
+        <p>Четыре: два байта TPID (0x8100) и два байта TCI с ID VLAN и приоритетом.</p>
+      </details>
+      <details class="ex-qa">
+        <summary>Почему хост не видит тег в кадрах?</summary>
+        <p>Тег живёт только между коммутаторами: на access-порт входа он не ставится, на выходе — снимается.</p>
+      </details>
+  </section>
+      <section class="ex-related" aria-labelledby="ex-related-title">
+    <h2 id="ex-related-title">Что дальше</h2>
+    <ul class="ex-related-list">
+      <li>
+        <a href="/stands/lab-vlan-cisco.html">
+          <strong>Работа: VLAN на Cisco</strong>
+          <small>access и trunk, проверка тега на выходе</small>
+        </a>
+      </li>
+      <li>
+        <a href="/blog/materials/vlan-i-trunk.html">
+          <strong>Материал: VLAN и trunk</strong>
+          <small>кадр, порт, тег и широковещательный домен</small>
+        </a>
+      </li>
+      <li>
+        <a href="/explainers.html">
+          <strong>Все объяснения</strong>
+          <small>каталог моделей: адресация, службы, маршрутизация</small>
+        </a>
+      </li>
+    </ul>
+  </section>
+    </div>
+  </div>
+  <footer class="ui-footer">
+    <span>© 2026 itsliventsev · Интерактивные объяснения</span>
+    <nav aria-label="Служебная навигация">
+      <a href="/about.html">О себе</a>
+      <a href="/explainers.html">Объяснения</a>
+      <a href="/sitemap.html">Карта сайта</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="/admin.html" rel="nofollow">Панель преподавателя</a>
+    </nav>
+    <time data-footer-updated></time>
+  </footer>
+</main>
+<script src="/assets/shell.js?v=3f996948" defer></script>
+<script src="/assets/explainers.js?v=fa090ca0" defer></script>
+</body>
+</html>

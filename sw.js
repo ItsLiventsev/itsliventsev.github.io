@@ -12,6 +12,7 @@ const PRECACHE = [
   '/projects.html', '/articles.html', '/blog.html', '/archive.html', '/blog/materials.html',
   '/stands/index.html', '/faq.html', '/sitemap.html', '/site.webmanifest',
   '/about.html', '/explainers.html', '/explainers/podseti.html', '/explainers/dhcp-dora.html', '/explainers/put-paketa.html',
+  '/explainers/tag-8021q.html', '/explainers/tablitsa-marshrutov.html',
   '/assets/explainers.css', '/assets/explainers.js'
 ];
 self.addEventListener('install', event => {

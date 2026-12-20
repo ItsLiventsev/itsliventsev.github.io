@@ -285,7 +285,7 @@ function modelPage(ex) {
   const render = RENDERERS[ex.type];
   if (!render) throw new Error('неизвестная модель: ' + ex.type);
   return shell({
-    title: `${ex.title} — интерактивное объяснение · itsliventsev`,
+    title: ex.seoTitle || `${ex.title} — интерактивное объяснение · itsliventsev`,
     description: ex.desc,
     bodyClass: 'ui-page ex-page',
     crumbsHtml: crumbs(ex.title),
@@ -316,7 +316,7 @@ function card(ex) {
 function catalogPage(explainers) {
   return shell({
     title: 'Интерактивные объяснения · itsliventsev',
-    description: 'Три интерактивные модели: подсети, DHCP DORA и путь пакета. Покрутите параметры и посмотрите, что изменится — с клавиатуры и без скриптов.',
+    description: 'Пять интерактивных моделей: подсети, DHCP DORA, путь пакета, тег 802.1Q и таблица маршрутизации. С клавиатуры, без скриптов остаётся текст.',
     bodyClass: 'ui-page ex-catalog',
     crumbsHtml: crumbs(''),
     content: `  ${pagehead('объяснения', 'Покрутите и заметьте сами', 'Статичная картинка показывает один случай. Модель даёт потянуть параметр самому и увидеть, что изменилось — с вопросом для самопроверки в конце.')}
