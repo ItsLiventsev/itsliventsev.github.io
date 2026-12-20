@@ -20,7 +20,23 @@ const snapshot = {
     { sha: 'ccccccc', title: 'docs: материалы', date: iso(2 * 86400e3), url: 'https://github.com/x/commit/c' }
   ]
 };
-const noOverflow = page => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
+let lastOverflow = '';
+/* Кроме булева ответа запоминаем, какой элемент вылез: падение в CI
+   должно называть виновника, а не только факт прокрутки. */
+const noOverflow = page => page.evaluate(() => {
+  const doc = document.documentElement;
+  if (doc.scrollWidth <= window.innerWidth + 1) return '';
+  const offenders = [...document.querySelectorAll('body *')]
+    .map(el => ({ el, r: el.getBoundingClientRect() }))
+    .filter(({ el, r }) => r.width > 0 && r.right > window.innerWidth + 1)
+    .slice(0, 6)
+    .map(({ el, r }) => {
+      const cls = typeof el.className === 'string' && el.className ? '.' + el.className.trim().split(/\s+/).join('.') : '';
+      return `${el.tagName.toLowerCase()}${el.id ? '#' + el.id : ''}${cls}→${Math.round(r.right)}`;
+    });
+  return `scrollWidth=${doc.scrollWidth}>${window.innerWidth}: ${offenders.join(' | ')}`;
+}).then(detail => { lastOverflow = detail; return detail === ''; });
+const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : '');
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.BROWSER_BIN, args: browserArgs, headless: true });
   try {
@@ -30,7 +46,7 @@ const noOverflow = page => page.evaluate(() => document.documentElement.scrollWi
     page.on('pageerror', error => errors.push(error.message));
     await page.goto(base + '/', { waitUntil: 'load' });
     await page.waitForSelector('.feed-item');
-    assert(await noOverflow(page), 'нет горизонтальной прокрутки на 390px');
+    assert(await noOverflow(page), overflowMsg('нет горизонтальной прокрутки на 390px'));
     assert((await page.locator('.ui-masthead').boundingBox()).height < 120, 'шапка компактна на мобильном');
     assert.equal(await page.locator('.ui-search-open').getAttribute('aria-label'), 'Поиск по материалам, Ctrl K');
 
@@ -47,7 +63,7 @@ const noOverflow = page => page.evaluate(() => document.documentElement.scrollWi
     const drawerLink = page.locator('.ui-drawer a', { hasText: 'Практика' }).first();
     await drawerLink.click();
     await page.waitForURL('**/stands/index.html');
-    assert(await noOverflow(page), 'каталог пространств без прокрутки на 390px');
+    assert(await noOverflow(page), overflowMsg('каталог пространств без прокрутки на 390px'));
 
     /* Один сценарий навигации: на стендах тот же таббар, что и на всём сайте,
        а собственная шапка раздела не добавляет вторую строку — её ссылки
@@ -69,7 +85,7 @@ const noOverflow = page => page.evaluate(() => document.documentElement.scrollWi
       'ссылки раздела должны быть доступны из меню');
     await page.keyboard.press('Escape');
     await page.waitForFunction(() => document.querySelector('.ui-drawer')?.dataset.open === 'false');
-    assert(await noOverflow(page), 'стенд без прокрутки на 390px');
+    assert(await noOverflow(page), overflowMsg('стенд без прокрутки на 390px'));
 
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(base + '/', { waitUntil: 'load' });
@@ -121,12 +137,15 @@ const noOverflow = page => page.evaluate(() => document.documentElement.scrollWi
     await page.goto(base + '/projects.html', { waitUntil: 'load' });
     const projectRows = page.locator('.catalog-row');
     const projectTotal = await projectRows.count();
+    /* Число разделов берём из разметки: витрина выросла до трёх групп
+       («Свои проекты»), литерал в ассерте устарел и рвался на сбросе. */
+    const projectGroupsVisible = await page.locator('[data-catalog-group]:not([hidden])').count();
     await page.locator('[data-catalog-filter="case"]').click();
     assert(await page.locator('.catalog-row:visible').count() < projectTotal, 'фильтр проектов сужает список');
     assert.equal(await page.locator('[data-catalog-group]:not([hidden])').count(), 1, 'пустой раздел сворачивается');
     await page.locator('[data-catalog-filter="all"]').click();
     assert.equal(await page.locator('.catalog-row:visible').count(), projectTotal, 'сброс возвращает все проекты');
-    assert.equal(await page.locator('[data-catalog-group]:not([hidden])').count(), 2);
+    assert.equal(await page.locator('[data-catalog-group]:not([hidden])').count(), projectGroupsVisible, 'сброс возвращает все разделы');
 
     /* Единая база знаний: wiki не перекрывает ленту и темы на десктопе,
        на мобильном её можно раскрыть. Проверяем и старый адрес. */
@@ -173,7 +192,7 @@ const noOverflow = page => page.evaluate(() => document.documentElement.scrollWi
     assert.equal(await page.locator('.kn-wiki-disclosure').getAttribute('open'), null, 'на телефоне меню изначально свёрнуто');
     await page.locator('.kn-wiki-home').click();
     assert.notEqual(await page.locator('.kn-wiki-disclosure').getAttribute('open'), null, 'дерево открывается на телефоне');
-    assert(await noOverflow(page), 'дерево не вызывает горизонтальную прокрутку');
+    assert(await noOverflow(page), overflowMsg('дерево не вызывает горизонтальную прокрутку'));
 
     const noJs = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
     try {
@@ -183,7 +202,7 @@ const noOverflow = page => page.evaluate(() => document.documentElement.scrollWi
       await plain.locator('.kn-wiki-home').click();
       await plain.locator('.kn-wiki-home').click();
       assert(await plain.locator('.kn-wiki-disclosure').evaluate(el => el.open), 'дерево открывается без JS');
-      assert(await noOverflow(plain), 'без JS дерево не создаёт горизонтальную прокрутку');
+      assert(await noOverflow(plain), overflowMsg('без JS дерево не создаёт горизонтальную прокрутку'));
     } finally { await noJs.close(); }
 
     await page.goto(base + '/stands/setpolis.html', { waitUntil: 'load' });
@@ -200,7 +219,7 @@ const noOverflow = page => page.evaluate(() => document.documentElement.scrollWi
       const box = await card.boundingBox();
       assert(box && box.width > 240, 'карточка этапа читаема на телефоне');
     }
-    assert(await noOverflow(page), 'этапы работы без горизонтальной прокрутки');
+    assert(await noOverflow(page), overflowMsg('этапы работы без горизонтальной прокрутки'));
     await page.setViewportSize({ width: 1440, height: 900 });
     const boxes = await Promise.all([0, 1, 2, 3].map(i => processCards.nth(i).boundingBox()));
     assert(boxes.every(box => box && box.width > 150), 'карточки видимы и читаемы на десктопе');
@@ -210,10 +229,29 @@ const noOverflow = page => page.evaluate(() => document.documentElement.scrollWi
       await page.setViewportSize({ width: 360, height: 800 });
       await page.goto(base + path, { waitUntil: 'load' });
       if (!(await noOverflow(page))) {
-        const outliers = await page.evaluate(() => [...document.querySelectorAll('body *')]
-          .filter(el => { const r = el.getBoundingClientRect(); return r.width && r.right > innerWidth + 1 && getComputedStyle(el).position !== 'fixed'; })
-          .slice(0, 12).map(el => el.tagName + '.' + el.className + ' (' + Math.round(el.getBoundingClientRect().right) + ')'));
-        assert.fail('горизонтальная прокрутка на 360px: ' + path + ': ' + outliers.join(' | '));
+        const diag = await page.evaluate(() => {
+          const fmt = el => {
+            if (!el) return '-';
+            const r = el.getBoundingClientRect();
+            const cls = typeof el.className === 'string' && el.className ? '.' + el.className.trim().split(/\s+/).join('.') : '';
+            return el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + cls + '[w=' + Math.round(r.width) + ' right=' + Math.round(r.right) + ' display=' + getComputedStyle(el).display + ']';
+          };
+          const outliers = [...document.querySelectorAll('body *')]
+            .filter(el => { const r = el.getBoundingClientRect(); return r.width && r.right > innerWidth + 1 && getComputedStyle(el).position !== 'fixed'; })
+            .slice(0, 12).map(el => el.tagName + '.' + el.className + ' (' + Math.round(el.getBoundingClientRect().right) + ')');
+          const head = document.querySelector('.ui-section-head');
+          const section = head && head.closest('.ui-section');
+          return {
+            outliers,
+            scrollW: document.documentElement.scrollWidth,
+            html: fmt(document.documentElement), body: fmt(document.body), main: fmt(document.querySelector('main')),
+            section: fmt(section), head: fmt(head),
+            mast: fmt(document.querySelector('.ui-masthead-inner')), brand: fmt(document.querySelector('.ui-brand'))
+          };
+        });
+        assert.fail('горизонтальная прокрутка на 360px: ' + path + ': ' + diag.outliers.join(' | ')
+          + ' :: scrollW=' + diag.scrollW + ' html' + diag.html + ' body' + diag.body + ' main' + diag.main
+          + ' section' + diag.section + ' head' + diag.head + ' mast' + diag.mast + ' brand' + diag.brand);
       }
       const smallTargets = await page.evaluate(() => [...document.querySelectorAll('.ui-btn, button, .ui-navlink, .ui-tabbar a, .ui-search-open')]
         .filter(el => el.offsetParent && el.getBoundingClientRect().height < 27)
@@ -290,7 +328,7 @@ const noOverflow = page => page.evaluate(() => document.documentElement.scrollWi
       await token('--u-inverse-accent'), 'тёмная тема: активный чип — бирюзовый');
     await livePage.setViewportSize({ width: 360, height: 800 });
     await livePage.waitForTimeout(150);
-    assert(await noOverflow(livePage), 'главная не даёт горизонтальной прокрутки на 360px');
+    assert(await noOverflow(livePage), overflowMsg('главная не даёт горизонтальной прокрутки на 360px'));
     assert.deepEqual(liveErrors, [], 'на главной нет ошибок в консоли');
     await liveContext.close();
 

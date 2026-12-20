@@ -22,6 +22,7 @@ const steps = [
   ['статический текст работ', ['scripts/build-lab-static.js']],
   ['мост «теория ↔ практика»', ['scripts/build-related.js']],
   ['списки работ в каталогах', ['scripts/build-stand-catalog.js']],
+  ['интерактивные объяснения', ['scripts/build-explainers.js']],
   /* SEO-блок между маркерами SEO:AUTO генерируется из разметки: без этого шага
      свежесгенерированные страницы остаются с пустыми canonical/og/JSON-LD. */
   ['SEO-блоки, sitemap и лента', ['scripts/build-seo.js']],

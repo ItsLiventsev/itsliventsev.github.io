@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e9eff5">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#091018");}}catch(e){}})();</script>
+<title>Подсети — интерактивное объяснение · itsliventsev</title>
+<meta name="description" content="Интерактивная модель подсети: двигайте длину префикса и смотрите, как меняются маска, адрес сети, broadcast и число хостов.">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/tokens.css?v=cde91e90">
+<link rel="stylesheet" href="/assets/base.css?v=7794b8c1">
+<link rel="stylesheet" href="/assets/pages.css?v=1234cd2b">
+<link rel="stylesheet" href="/assets/explainers.css?v=d2e146fa">
+  <!-- SEO:AUTO:START -->
+  <link rel="canonical" href="https://itsliventsev.github.io/explainers/podseti.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="https://itsliventsev.github.io/assets/apple-touch-icon.png">
+  <link rel="manifest" href="https://itsliventsev.github.io/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="itsliventsev · заметки и статьи" href="https://itsliventsev.github.io/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itsliventsev">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Подсети — интерактивное объяснение · itsliventsev">
+  <meta property="og:description" content="Интерактивная модель подсети: двигайте длину префикса и смотрите, как меняются маска, адрес сети, broadcast и число хостов.">
+  <meta property="og:url" content="https://itsliventsev.github.io/explainers/podseti.html">
+  <meta property="og:image" content="https://itsliventsev.github.io/assets/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Подсети — интерактивное объяснение · itsliventsev">
+  <meta name="twitter:description" content="Интерактивная модель подсети: двигайте длину префикса и смотрите, как меняются маска, адрес сети, broadcast и число хостов.">
+  <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Подсети — интерактивное объяснение","description":"Интерактивная модель подсети: двигайте длину префикса и смотрите, как меняются маска, адрес сети, broadcast и число хостов.","url":"https://itsliventsev.github.io/explainers/podseti.html","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"itsliventsev","url":"https://itsliventsev.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"explainers","item":"https://itsliventsev.github.io/explainers.html"},{"@type":"ListItem","position":3,"name":"Подсети — интерактивное объяснение","item":"https://itsliventsev.github.io/explainers/podseti.html"}]}</script>
+  <!-- SEO:AUTO:END -->
+</head>
+<body class="ui-page ex-page">
+<a class="skip-link" href="#main-content">перейти к содержанию</a>
+<main id="main-content">
+  <nav class="ui-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers.html">Объяснения</a><span aria-hidden="true">/</span><span aria-current="page">Подсети</span></nav>
+    <header class="ui-pagehead">
+    <p class="ui-eyebrow">модель · адресация</p>
+    <h1>Подсети</h1>
+    <p class="ui-lede">Один адрес, 192.168.10.130, и ползунок длины префикса. Двигайте его — и границы сети, маска и количество хостов меняются на глазах.</p>
+  </header>
+  <div class="ex-layout">
+    <div class="ex-main">
+      <section class="ex-goal" aria-labelledby="ex-goal-title">
+    <h2 id="ex-goal-title">Цель</h2>
+    <p>Увидеть, как длина префикса делит один и тот же адрес на сеть и хосты — и почему /24 и /26 дают разное число устройств.</p>
+  </section>
+      <section class="ex-model" data-ex-model="scrubber" aria-labelledby="ex-model-title">
+      <div class="ex-model-head">
+      <h2>Модель</h2>
+      <p class="ex-model-hint">Кликните, потяните, пройдите по шагам — текст под моделью объяснит, что изменилось.</p>
+    </div>
+      <div class="ex-controls">
+        <label class="ex-control" for="ex-prefix">
+          <span>Длина префикса</span>
+          <input id="ex-prefix" type="range" min="8" max="30" value="24" data-ex-prefix aria-describedby="ex-cidr">
+        </label>
+        <output class="ex-cidr" id="ex-cidr" data-ex-out="cidr" for="ex-prefix">/24</output>
+      </div>
+      <p class="ex-bitgrid" data-ex-bits role="img" aria-label="32 бита адреса 192.168.10.130, первые 24 — адрес сети"><i class="ex-bit is-net">1</i><i class="ex-bit is-net">1</i><i class="ex-bit is-net">0</i><i class="ex-bit is-net">0</i><i class="ex-bit is-net">0</i><i class="ex-bit is-net">0</i><i class="ex-bit is-net">0</i><i class="ex-bit is-net">0</i><i class="ex-bit is-net">1</i><i class="ex-bit is-net">0</i><i class="ex-bit is-net">1</i><i class="ex-bit is-net">0</i><i class="ex-bit is-net">1</i><i class="ex-bit is-net">0</i><i class="ex-bit is-net">0</i><i class="ex-bit is-net">0</i><i class="ex-bit is-net">0</i><i class="ex-bit is-net">0</i><i class="ex-bit is-net">0</i><i class="ex-bit is-net">0</i><i class="ex-bit is-net">1</i><i class="ex-bit is-net">0</i><i class="ex-bit is-net">1</i><i class="ex-bit is-net">0</i><i class="ex-bit">1</i><i class="ex-bit">0</i><i class="ex-bit">0</i><i class="ex-bit">0</i><i class="ex-bit">0</i><i class="ex-bit">0</i><i class="ex-bit">1</i><i class="ex-bit">0</i></p>
+      <dl class="ex-readouts">
+        <div><dt>Маска</dt><dd data-ex-out="mask">255.255.255.0</dd></div>
+        <div><dt>Адрес сети</dt><dd data-ex-out="network">192.168.10.0</dd></div>
+        <div><dt>Broadcast</dt><dd data-ex-out="broadcast">192.168.10.255</dd></div>
+        <div><dt>Хостов в сети</dt><dd data-ex-out="hosts">254</dd></div>
+      </dl>
+      <p class="ex-caption" data-ex-caption aria-live="polite">Классический сегмент на 254 хоста: рабочая группа, в которой вы, скорее всего, сидите.</p>
+      <script type="application/json" data-ex-config>{"ip":"192.168.10.130","min":8,"max":30,"captions":[{"max":15,"text":"Префикс короче /16 — сеть огромная, больше 16 миллионов адресов: так делят провайдеры, а не офис."},{"max":23,"text":"Крупный сегмент на тысячи адресов: подходит campus'у, но домашнему роутеру — избыточно."},{"max":24,"text":"Классический сегмент на 254 хоста: рабочая группа, в которой вы, скорее всего, сидите."},{"max":29,"text":"Маленькая сеть: чем короче префикс, тем меньше хостов и тем аккуратнее адресное пространство."},{"max":30,"text":"Точка-точка: ровно два адреса — по одному на каждый конец линка. Больше в /30 не помещается."}]}</script>
+    </section>
+      <section class="ex-quiz" aria-labelledby="ex-quiz-title">
+    <h2 id="ex-quiz-title">Проверьте себя</h2>
+    <details class="ex-qa">
+        <summary>Сколько хостов помещается в сеть 192.168.10.64/26?</summary>
+        <p>62. В /26 под сеть выделяется 64 адреса, два из них — сетевой и broadcast, остаётся 62 адреса для устройств.</p>
+      </details>
+      <details class="ex-qa">
+        <summary>Чему равен broadcast сети 192.168.10.130/26?</summary>
+        <p>192.168.10.191. Блок /26 начинается с 192.168.10.64, последний адрес блока — .191.</p>
+      </details>
+  </section>
+      <section class="ex-related" aria-labelledby="ex-related-title">
+    <h2 id="ex-related-title">Что дальше</h2>
+    <ul class="ex-related-list">
+      <li>
+        <a href="/stands/lab-ip-subnet.html">
+          <strong>Работа: IP-адресация и подсети</strong>
+          <small>поставить маску, посчитать хостов, проверить себя</small>
+        </a>
+      </li>
+      <li>
+        <a href="/blog/materials/raschet-podsetey.html">
+          <strong>Материал: расчёт подсетей</strong>
+          <small>формулы, таблицы и задачи на бумаге</small>
+        </a>
+      </li>
+      <li>
+        <a href="/explainers.html">
+          <strong>Все объяснения</strong>
+          <small>каталог моделей: адресация, службы, маршрутизация</small>
+        </a>
+      </li>
+    </ul>
+  </section>
+    </div>
+  </div>
+  <footer class="ui-footer">
+    <span>© 2026 itsliventsev · Интерактивные объяснения</span>
+    <nav aria-label="Служебная навигация">
+      <a href="/about.html">О себе</a>
+      <a href="/explainers.html">Объяснения</a>
+      <a href="/sitemap.html">Карта сайта</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="/admin.html" rel="nofollow">Панель преподавателя</a>
+    </nav>
+    <time data-footer-updated></time>
+  </footer>
+</main>
+<script src="/assets/shell.js?v=3f996948" defer></script>
+<script src="/assets/explainers.js?v=fa090ca0" defer></script>
+</body>
+</html>

@@ -44,8 +44,8 @@ const materialPages = contentPages.filter(file => file === 'blog/materials.html'
 const knowledgePages = contentPages.filter(file => (file === 'blog/topics.html'
   || /^blog\/topics\/[a-z-]+\.html$/.test(file) || /^blog\/[a-z0-9-]+\.html$/.test(file))
   && file !== 'blog/materials.html');
-ok(contentPages.length === 74 + knowledgePages.length + materialPages.length,
-  'ожидалось ' + (74 + knowledgePages.length + materialPages.length)
+ok(contentPages.length === 81 + knowledgePages.length + materialPages.length,
+  'ожидалось ' + (81 + knowledgePages.length + materialPages.length)
   + ' контентных HTML-страниц, получено ' + contentPages.length);
 ok(stands.length === 52, 'ожидалось 52 учебных маршрута, получено ' + stands.length);
 ok(exists('assets/offline.html'), 'нет автономной страницы для офлайн-перехода');
@@ -217,14 +217,18 @@ const searchModule = read('assets/search.js');
 for (const behavior of ['search-index.json', "'Escape'", 'ui-search-input', 'Возможно, вы имели в виду', 'Ничего не найдено', 'Индекс недоступен', 'withinOneEdit', 'go-practice']) {
   ok(searchModule.includes(behavior), 'search.js: отсутствует контракт ' + behavior);
 }
-/* Верхнее меню — не больше пяти пунктов; «Связаться» — отдельное действие. */
+/* Верхнее меню — не больше пяти пунктов; «Связаться» — отдельное действие.
+   Редизайн 2027: «О себе» переехало на /about.html, «Объяснения» —
+   первый пункт после практики. */
 {
   const navBlock = shell.slice(shell.indexOf('const navItems = ['), shell.indexOf('const allSections = ['));
   ok((navBlock.match(/\{ label: '/g) || []).length === 5, 'в верхнем меню должно быть ровно пять пунктов');
-  for (const label of ["'Обзор'", "'Практика'", "'Проекты'", "'Материалы'", "'О себе'"]) ok(navBlock.includes('label: ' + label), 'в меню нет пункта ' + label);
+  for (const label of ["'Обзор'", "'Практика'", "'Объяснения'", "'Материалы'", "'Проекты'"]) ok(navBlock.includes('label: ' + label), 'в меню нет пункта ' + label);
+  ok(!navBlock.includes("'О себе'"), '«О себе» живёт на /about.html, а не в верхнем меню');
   ok(!navBlock.includes("'Заметки'") && !navBlock.includes("'Архив'") && !navBlock.includes("'Справка'"), 'меню в шапке должно остаться коротким');
   ok(shell.includes('class="ui-nav-cta"') && shell.includes('href="/#contact"'), 'в шапке нет действия «Связаться»');
-  ok(shell.includes("'Материалы', p =>") || shell.includes("'Материалы',"), 'таббар должен называть раздел материалов');
+  ok(shell.includes("'База', p =>") || shell.includes("'База',"), 'таббар должен называть базу знаний «База»');
+  ok(shell.includes("'/explainers.html'"), 'оболочка не ссылается на каталог объяснений');
 }
 ok(!read('assets/shell.js').includes('ui-emoji'), 'в оболочке остались эмодзи-акценты');
 ok(shell.includes("doc.querySelector('.st-topbar')") && !/root\.querySelector\('\.st-topbar'\)/.test(shell), 'shell.js должен искать верхнюю полосу в документе, а не в контенте');
@@ -270,7 +274,7 @@ for (const file of ['projects.html', 'articles.html', 'blog.html']) {
   ok(source.includes('data-catalog-status'), file + ': нет области статуса фильтра');
   ok(source.includes('data-catalog-empty'), file + ': нет заглушки пустого результата');
 }
-ok((read('projects.html').match(/data-catalog-group/g) || []).length === 2, 'projects.html: два раздела должны сворачиваться при пустом фильтре');
+ok((read('projects.html').match(/data-catalog-group/g) || []).length === 3, 'projects.html: три раздела должны сворачиваться при пустом фильтре');
 ok(!read('assets/knowledge.js').includes('data-kn-filters') && !read('assets/knowledge.js').includes('data-kn-stream'),
   'knowledge.js: фильтр ленты должен жить в catalog.js, а не в базе знаний');
 /* ── граф связей заменён учебными материалами ──
@@ -445,7 +449,7 @@ for (const file of ['projects/esports.html', 'projects/navigation.html']) {
   ok(/const tabs = \[[\s\S]{0,700}'#ui-menu'/.test(navShell), 'таббар должен собираться в shell.js');
   ok((navShell.match(/\['[^']*', '[a-z]+', '[^']+', /g) || []).length === 5, 'в таббаре должно остаться ровно пять пунктов');
   ok(navShell.includes("'#ui-menu', 'menu', 'Ещё'"), 'пятый пункт — «Ещё»');
-  ok(/morePaths = \['\/faq\.html', '\/sitemap\.html', '\/archive\.html', '\/admin\.html'\]/.test(navShell),
+  ok(/morePaths = \['\/projects\.html', '\/faq\.html', '\/sitemap\.html', '\/archive\.html', '\/admin\.html', '\/about\.html'\]/.test(navShell),
     'на страницах из меню активным должно быть «Ещё», иначе таббар молчит');
   ok(navShell.includes("'Раздел стендов'"), 'ссылки собственной шапки стендов должны попадать в меню');
   ok(/legacyNav\.dataset\.uiSubbar = ''/.test(navShell), 'подбар раздела должен быть помечен data-ui-subbar');

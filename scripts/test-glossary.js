@@ -76,6 +76,21 @@ function press(window, node, key) {
   assert.ok(verdict.textContent.includes(firstTerm), 'в разборе назван термин');
   assert.equal(next.hidden, false, 'доступен следующий вопрос');
 
+  /* Полка повторения: промах кладёт термин на полку, ключ — свой, новый. */
+  const shelf = document.querySelector('[data-shelf]');
+  assert.equal(shelf.hidden, false, 'после промаха полка видна');
+  const shelfDone = [...shelf.querySelectorAll('[data-shelf-done]')];
+  assert.ok(shelfDone.some(button => button.getAttribute('data-shelf-done') === firstTerm),
+    'промахнувшийся термин лежит на полке');
+  const savedShelf = JSON.parse(window.localStorage.getItem('itsliventsev-shelf-v1'));
+  assert.ok(Array.isArray(savedShelf) && savedShelf.some(entry => entry.term === firstTerm && entry.misses >= 1),
+    'ключ itsliventsev-shelf-v1 записан');
+  assert.ok(shelf.querySelector('[data-shelf-export]'), 'выгрузка JSON на месте');
+  assert.ok(shelf.querySelector('[data-shelf-import-open]'), 'импорт JSON на месте');
+  click(window, shelfDone.find(button => button.getAttribute('data-shelf-done') === firstTerm));
+  assert.equal(shelf.hidden, true, '«вспомнил» снимает термин, полка снова скрыта');
+  assert.equal(JSON.parse(window.localStorage.getItem('itsliventsev-shelf-v1')).length, 0, 'запись удалена');
+
   /* Второй вариант по промаху не переигрывается. */
   click(window, right);
   assert.match(verdict.textContent, /^мимо\./, 'повторный клик ничего не меняет');
@@ -150,5 +165,5 @@ function press(window, node, key) {
   assert.equal(tiny.window.document.querySelector('[data-drill-open]').hidden, true, 'кнопка осталась скрытой');
   tiny.window.close();
 
-  console.log('Glossary: drill round, разбор ответов, клавиши, рекорд и фильтр OK');
+  console.log('Glossary: drill round, разбор ответов, клавиши, рекорд, фильтр и полка повторения OK');
 })().catch(error => { console.error(error); process.exitCode = 1; });

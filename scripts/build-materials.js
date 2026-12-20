@@ -31,6 +31,17 @@ const DATA_DIR = path.join(ROOT, 'assets/data/knowledge');
 const MD_DIR = path.join(DATA_DIR, 'materials');
 const TREE = JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'materials.json'), 'utf8'));
 const NOTES_JSON = path.join(DATA_DIR, 'notes.json');
+/* Интерактивные объяснения: {{ex:<id>}} вставляет врезку со ссылкой на модель. */
+const EXPLAINERS_JSON = path.join(ROOT, 'assets/data/explainers.json');
+const EXPLAINERS = new Map(JSON.parse(fs.readFileSync(EXPLAINERS_JSON, 'utf8')).explainers.map((item) => [item.id, item]));
+
+function exEmbedHtml(item) {
+  return '<aside class="ex-embed" aria-label="Интерактивное объяснение">'
+    + '<span class="ex-embed-kicker">интерактивное объяснение</span>'
+    + '<a class="ex-embed-link" href="/explainers/' + esc(item.id) + '.html">' + esc(item.title) + ': ' + esc(item.card) + '</a>'
+    + '<span class="ex-embed-note">модель на 30 секунд · работает с клавиатуры · без скриптов остаётся текст</span>'
+    + '</aside>';
+}
 const SITE = 'https://itsliventsev.github.io';
 const CHECK_ONLY = process.argv.includes('--check');
 const problems = [];
@@ -235,6 +246,14 @@ function renderBody(markdown, context) {
       out.push('<blockquote>' + inline(quote[1], context) + '</blockquote>');
       continue;
     }
+    const embed = /^\{\{ex:([a-z0-9-]+)\}\}$/.exec(raw.trim());
+    if (embed) {
+      flushAll();
+      const item = EXPLAINERS.get(embed[1]);
+      if (!item) problems.push('неизвестное объяснение {{ex:' + embed[1] + '}}');
+      else out.push(exEmbedHtml(item));
+      continue;
+    }
     if (!raw.trim()) { flushAll(); continue; }
     paragraph.push(raw.trim());
   }
@@ -245,13 +264,13 @@ function renderBody(markdown, context) {
 /* ─────────────────────────── шаблон страницы ─────────────────────────── */
 const YEAR = 2026;
 
-function head({ title, description }) {
+function head({ title, description, extraCss }) {
   return `<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#e8f0f4">
+<meta name="theme-color" content="#e9eff5">
 <meta name="color-scheme" content="light dark">
 <script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#091018");}}catch(e){}})();</script>
 <title>${esc(title)}</title>
@@ -261,7 +280,7 @@ function head({ title, description }) {
 ${critical.stylesheet('tokens', false)}
 ${critical.stylesheet('base', false)}
 ${critical.stylesheet('pages', false)}
-${critical.stylesheet('knowledge', false)}
+${critical.stylesheet('knowledge', false)}${extraCss || ''}
 <!-- SEO:AUTO:START --><!-- SEO:AUTO:END -->
 </head>`;
 }
@@ -269,7 +288,7 @@ ${critical.stylesheet('knowledge', false)}
 function footer() {
   return `<footer class="ui-footer">
     <span>© ${YEAR} itsliventsev · Учебные материалы</span>
-    <nav aria-label="Служебная навигация"><a href="/index.html">Главная</a><a href="/blog.html">Заметки</a><a href="/blog/topics.html">Рубрики</a><a href="/feed.xml">RSS</a></nav>
+    <nav aria-label="Служебная навигация"><a href="/index.html">Главная</a><a href="/about.html">О себе</a><a href="/explainers.html">Объяснения</a><a href="/blog.html">Заметки</a><a href="/blog/topics.html">Рубрики</a><a href="/feed.xml">RSS</a></nav>
     <time data-footer-updated></time>
   </footer>`;
 }
@@ -348,6 +367,7 @@ function pageToc(anchors) {
 function topicPage(topic, tree) {
   const note = tree.topicMeta.get(topic.id);
   const body = renderBody(note.body, tree.context);
+  const exLayer = body.html.includes('ex-embed') ? '\n<link rel="stylesheet" href="/assets/explainers.css">' : '';
   const index = tree.order.indexOf(topic.id);
   const prev = tree.order[index - 1] ? tree.topicMeta.get(tree.order[index - 1]) : null;
   const next = tree.order[index + 1] ? tree.topicMeta.get(tree.order[index + 1]) : null;
@@ -362,7 +382,7 @@ function topicPage(topic, tree) {
     ? '<p class="kn-ai-note"><strong>Машинная обработка.</strong> Текст структурирован и собран с помощью ИИ на основе материалов автора: структура и формулировки — ассистента, содержание и терминология — авторские. Проверяйте команды и значения на своём стенде.</p>'
     : '';
 
-  return `${head({ title: note.title + ' · itsliventsev', description: clamp(note.summary, 160) })}
+  return `${head({ title: note.title + ' · itsliventsev', description: clamp(note.summary, 160), extraCss: exLayer })}
 <body class="ui-page kn-page-material">
 <a class="skip-link" href="#main-content">перейти к содержанию</a>
 <main id="main-content">
@@ -502,6 +522,8 @@ function validate(tree, notes) {
       if (!noteIds.has(match[1])) problems.push(id + ': в тексте [[ ' + match[1] + ' ]] — такой заметки нет');
     }
     for (const match of String(topic.body).matchAll(/\{\{([a-z0-9-]+)/g)) {
+      /* {{ex:<id>}} — врезка интерактивного объяснения, не ссылка на тему. */
+      if (match[1] === 'ex') continue;
       if (!ids.has(match[1])) problems.push(id + ': в тексте {{ ' + match[1] + ' }} — такой темы нет');
     }
     if (!Array.isArray(topic.sources) || topic.sources.length < 1) problems.push(id + ': нужен хотя бы один источник');

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e9eff5">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#091018");}}catch(e){}})();</script>
+<title>Путь пакета — интерактивное объяснение · itsliventsev</title>
+<meta name="description" content="Интерактивная модель пути пакета: четыре узла от ПК до сервера, таблица MAC и IP на каждом шаге — что меняет коммутатор, а что маршрутизатор.">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/tokens.css?v=cde91e90">
+<link rel="stylesheet" href="/assets/base.css?v=7794b8c1">
+<link rel="stylesheet" href="/assets/pages.css?v=1234cd2b">
+<link rel="stylesheet" href="/assets/explainers.css?v=d2e146fa">
+  <!-- SEO:AUTO:START -->
+  <link rel="canonical" href="https://itsliventsev.github.io/explainers/put-paketa.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="https://itsliventsev.github.io/assets/apple-touch-icon.png">
+  <link rel="manifest" href="https://itsliventsev.github.io/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="itsliventsev · заметки и статьи" href="https://itsliventsev.github.io/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itsliventsev">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Путь пакета — интерактивное объяснение · itsliventsev">
+  <meta property="og:description" content="Интерактивная модель пути пакета: четыре узла от ПК до сервера, таблица MAC и IP на каждом шаге — что меняет коммутатор, а что маршрутизатор.">
+  <meta property="og:url" content="https://itsliventsev.github.io/explainers/put-paketa.html">
+  <meta property="og:image" content="https://itsliventsev.github.io/assets/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Путь пакета — интерактивное объяснение · itsliventsev">
+  <meta name="twitter:description" content="Интерактивная модель пути пакета: четыре узла от ПК до сервера, таблица MAC и IP на каждом шаге — что меняет коммутатор, а что маршрутизатор.">
+  <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Путь пакета — интерактивное объяснение","description":"Интерактивная модель пути пакета: четыре узла от ПК до сервера, таблица MAC и IP на каждом шаге — что меняет коммутатор, а что маршрутизатор.","url":"https://itsliventsev.github.io/explainers/put-paketa.html","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"itsliventsev","url":"https://itsliventsev.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"explainers","item":"https://itsliventsev.github.io/explainers.html"},{"@type":"ListItem","position":3,"name":"Путь пакета — интерактивное объяснение","item":"https://itsliventsev.github.io/explainers/put-paketa.html"}]}</script>
+  <!-- SEO:AUTO:END -->
+</head>
+<body class="ui-page ex-page">
+<a class="skip-link" href="#main-content">перейти к содержанию</a>
+<main id="main-content">
+  <nav class="ui-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers.html">Объяснения</a><span aria-hidden="true">/</span><span aria-current="page">Путь пакета</span></nav>
+    <header class="ui-pagehead">
+    <p class="ui-eyebrow">модель · маршрутизация</p>
+    <h1>Путь пакета</h1>
+    <p class="ui-lede">ПК отправляет пакет серверу в другой сети. Четыре узла, четыре шага — и таблица, в которой на каждом шаге видно, что именно изменилось.</p>
+  </header>
+  <div class="ex-layout">
+    <div class="ex-main">
+      <section class="ex-goal" aria-labelledby="ex-goal-title">
+    <h2 id="ex-goal-title">Цель</h2>
+    <p>Увидеть разницу между кадром (L2) и пакетом (L3): что меняет коммутатор, что меняет маршрутизатор и почему.</p>
+  </section>
+      <section class="ex-model" data-ex-model="stepper" aria-labelledby="ex-model-title">
+      <div class="ex-model-head">
+      <h2>Модель</h2>
+      <p class="ex-model-hint">Кликните, потяните, пройдите по шагам — текст под моделью объяснит, что изменилось.</p>
+    </div>
+      <ol class="ex-hops" data-ex-hops>
+          <li class="ex-hop" data-ex-hop="0">
+            <span class="ex-hop-num" aria-hidden="true">01</span>
+            <strong>ПК</strong>
+            <small>192.168.1.10</small>
+          </li>
+          <li class="ex-hop" data-ex-hop="1">
+            <span class="ex-hop-num" aria-hidden="true">02</span>
+            <strong>Коммутатор</strong>
+            <small>L2, без адресов</small>
+          </li>
+          <li class="ex-hop" data-ex-hop="2">
+            <span class="ex-hop-num" aria-hidden="true">03</span>
+            <strong>Маршрутизатор</strong>
+            <small>10.0.0.1</small>
+          </li>
+          <li class="ex-hop" data-ex-hop="3">
+            <span class="ex-hop-num" aria-hidden="true">04</span>
+            <strong>Сервер</strong>
+            <small>10.0.0.5</small>
+          </li>
+        </ol>
+      <div class="ex-table-wrap">
+        <table class="ex-table">
+          <caption>Кадр на каждом шаге: MAC меняются, IP остаются</caption>
+          <thead><tr><th scope="col">Шаг</th><th scope="col">MAC источник</th><th scope="col">MAC назначение</th><th scope="col">IP источник</th><th scope="col">IP назначение</th></tr></thead>
+          <tbody>
+          <tr data-ex-row="0">
+              <th scope="row">01</th>
+              <td>ПК</td>
+              <td>шлюз</td>
+              <td>192.168.1.10</td>
+              <td>10.0.0.5</td>
+            </tr>
+          <tr data-ex-row="1">
+              <th scope="row">02</th>
+              <td>ПК</td>
+              <td>шлюз</td>
+              <td>192.168.1.10</td>
+              <td>10.0.0.5</td>
+            </tr>
+          <tr data-ex-row="2">
+              <th scope="row">03</th>
+              <td>роутер</td>
+              <td>сервер</td>
+              <td>192.168.1.10</td>
+              <td>10.0.0.5</td>
+            </tr>
+          <tr data-ex-row="3">
+              <th scope="row">04</th>
+              <td>сервер</td>
+              <td>роутер</td>
+              <td>10.0.0.5</td>
+              <td>192.168.1.10</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ex-where" data-ex-caption aria-live="polite">ПК формирует кадр: destination MAC — не сервера, а шлюза, потому что цель в другой сети.</p>
+      <ol class="ex-steps" data-ex-steps>
+          <li class="ex-step" data-ex-step="0">
+            <span class="ex-step-num" aria-hidden="true">01</span>
+            <div class="ex-step-body">
+              <h3>Отправка</h3>
+              <p>ПК знает: 10.0.0.5 не в её сети. Значит пакет она отдаёт шлюзу — и в кадре ставит MAC роутера, а IP-адреса пишет свои и сервера.</p>
+              <dl class="ex-step-fields"></dl>
+            </div>
+          </li>
+          <li class="ex-step" data-ex-step="1">
+            <span class="ex-step-num" aria-hidden="true">02</span>
+            <div class="ex-step-body">
+              <h3>Коммутатор</h3>
+              <p>Коммутатору всё равно, какой внутри IP. Он сверяет MAC-адрес назначения со своей таблицей и проводит кадр к нужному порту.</p>
+              <dl class="ex-step-fields"></dl>
+            </div>
+          </li>
+          <li class="ex-step" data-ex-step="2">
+            <span class="ex-step-num" aria-hidden="true">03</span>
+            <div class="ex-step-body">
+              <h3>Маршрутизатор</h3>
+              <p>Маршрутизатор разбирает кадр, смотрит на IP назначения, ищет запись в таблице маршрутизации и пересобирает кадр для следующего линка.</p>
+              <dl class="ex-step-fields"></dl>
+            </div>
+          </li>
+          <li class="ex-step" data-ex-step="3">
+            <span class="ex-step-num" aria-hidden="true">04</span>
+            <div class="ex-step-body">
+              <h3>Сервер</h3>
+              <p>Пакет дошёл. Ответ идёт обратным зеркальным путём: тот же принцип, другие MAC на каждом линке.</p>
+              <dl class="ex-step-fields"></dl>
+            </div>
+          </li>
+        </ol>
+      <div class="ex-controls" data-ex-stepper hidden>
+        <button class="ex-btn" type="button" data-ex-prev>← Назад</button>
+        <p class="ex-progress" data-ex-progress>Шаг 1 из 4</p>
+        <button class="ex-btn" type="button" data-ex-next>Дальше →</button>
+      </div>
+      <script type="application/json" data-ex-config>{"captions":["ПК формирует кадр: destination MAC — не сервера, а шлюза, потому что цель в другой сети.","Коммутатор смотрит только на MAC-таблицу: кадр идёт к порту маршрутизатора, адреса не трогаются.","Маршрутизатор снимает кадр, читает IP, находит маршрут и собирает новый кадр: свой MAC как источник, MAC сервера — как назначение.","Сервер отвечает: IP-адреса меняются местами, MAC-адреса снова зеркальные относительно линка."]}</script>
+    </section>
+      <section class="ex-quiz" aria-labelledby="ex-quiz-title">
+    <h2 id="ex-quiz-title">Проверьте себя</h2>
+    <details class="ex-qa">
+        <summary>Что изменилось у пакета после прохода через маршрутизатор?</summary>
+        <p>MAC-адреса: кадр собран заново для нового линка. IP-адресы источника и назначения не меняются — они сквозные.</p>
+      </details>
+      <details class="ex-qa">
+        <summary>Кто на первом шаге выбрал destination MAC-адрес?</summary>
+        <p>Сам ПК: раз цель в другой сети, она взяла MAC шлюза — адрес роутера по умолчанию — из своей таблицы маршрутизации.</p>
+      </details>
+  </section>
+      <section class="ex-related" aria-labelledby="ex-related-title">
+    <h2 id="ex-related-title">Что дальше</h2>
+    <ul class="ex-related-list">
+      <li>
+        <a href="/stands/lab-intervlan.html">
+          <strong>Работа: маршрутизация между VLAN</strong>
+          <small>настроить интерфейсы и проверить путь пакета</small>
+        </a>
+      </li>
+      <li>
+        <a href="/blog/materials/model-osi.html">
+          <strong>Материал: модель OSI</strong>
+          <small>какие уровни живут на каждом узле</small>
+        </a>
+      </li>
+      <li>
+        <a href="/explainers.html">
+          <strong>Все объяснения</strong>
+          <small>каталог моделей: адресация, службы, маршрутизация</small>
+        </a>
+      </li>
+    </ul>
+  </section>
+    </div>
+  </div>
+  <footer class="ui-footer">
+    <span>© 2026 itsliventsev · Интерактивные объяснения</span>
+    <nav aria-label="Служебная навигация">
+      <a href="/about.html">О себе</a>
+      <a href="/explainers.html">Объяснения</a>
+      <a href="/sitemap.html">Карта сайта</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="/admin.html" rel="nofollow">Панель преподавателя</a>
+    </nav>
+    <time data-footer-updated></time>
+  </footer>
+</main>
+<script src="/assets/shell.js?v=3f996948" defer></script>
+<script src="/assets/explainers.js?v=fa090ca0" defer></script>
+</body>
+</html>
