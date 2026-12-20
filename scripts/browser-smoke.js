@@ -44,7 +44,7 @@ const noOverflow = page => page.evaluate(() => document.documentElement.scrollWi
 
     await page.locator('.ui-menu-open').click();
     await page.waitForSelector('.ui-drawer.is-open', { state: 'visible' }).catch(() => null);
-    const drawerLink = page.locator('.ui-drawer a', { hasText: 'Пространства' }).first();
+    const drawerLink = page.locator('.ui-drawer a', { hasText: 'Практика' }).first();
     await drawerLink.click();
     await page.waitForURL('**/stands/index.html');
     assert(await noOverflow(page), 'каталог пространств без прокрутки на 390px');

@@ -4,6 +4,9 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { JSDOM } = require('jsdom');
 const shell = fs.readFileSync('assets/shell.js', 'utf8');
+/* Палитра поиска живёт в отдельном ленивом модуле; тест подключает его так же,
+   как это делает оболочка после загрузки скрипта. */
+const search = fs.readFileSync('assets/search.js', 'utf8');
 const wait = () => new Promise(resolve => setTimeout(resolve, 40));
 function setup(fetch) {
   const dom = new JSDOM('<!doctype html><html lang="ru"><head><title>Тест</title></head><body><main id="main-content"><h1>Тест</h1><h2 id="a">Раздел</h2><p>текст</p></main></body></html>', { url: 'https://site.test/', runScripts: 'outside-only', pretendToBeVisual: true });
@@ -15,6 +18,7 @@ function setup(fetch) {
   w.requestAnimationFrame = cb => setTimeout(cb, 0);
   w.fetch = fetch;
   w.eval(shell);
+  w.eval(search);
   return dom;
 }
 function input(w, value) {

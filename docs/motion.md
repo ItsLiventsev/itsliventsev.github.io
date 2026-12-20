@@ -6,7 +6,7 @@
 | Что | Длительность | Свойства |
 |---|---:|---|
 | hover / focus / press | `--u-dur-1` = 120 ms | `color`, `background`, `border-color` |
-| сдвиг и раскрытие панелей, подъём карточек, наклон эмодзи-акцента | `--u-dur-2` = 200 ms | `transform`, `opacity` |
+| сдвиг и раскрытие панелей, подъём карточек, смена подчёркивания ссылок | `--u-dur-2` = 200 ms | `transform`, `opacity`, `box-shadow` |
 | шторка меню, смена темы | `--u-dur-3` = 320 ms | `transform`, `visibility` |
 | открытие поиска (`dialog` + подложка) | 190 ms, литерал в `base.css` | `opacity`, `transform` |
 | появление первого экрана главной | `--u-dur-4` = 520 ms, стаггер 60 ms | только `transform` |
