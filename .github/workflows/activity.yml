@@ -5,10 +5,6 @@ name: activity
 # на IP, поэтому сайт читает assets/data/activity.json, а этот workflow держит
 # файл актуальным: на каждый пуш в main и раз в сутки по расписанию.
 on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - 'assets/data/activity.json'
   schedule:
     - cron: '20 3 * * *'
   workflow_dispatch:

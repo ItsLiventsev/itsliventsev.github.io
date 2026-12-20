@@ -87,19 +87,20 @@ async function request(url, mode = 'cors') {
   assert((await message('CLEAR_CACHE')).cleared);
   response = await request('https://site.test/unknown', 'navigate'); assert.equal(await response.text(), '/assets/offline.html');
   response = await request('https://site.test/test-129.js'); assert.equal(response.status, 503);
-  /* Номер кэша живёт в одном файле. Документация с «актуальной» версией
-     устаревает молча: в QA_REPORT стоял v19 при действующем v42. */
-  const docs = ['QA_REPORT.md', 'REFERENCES.md', 'DESIGN_SYSTEM.md', 'CONTENT_QA.md', 'AGENTS.md'];
-  for (const file of docs) {
-    const full = path.join(ROOT, file);
-    if (!fs.existsSync(full)) continue;
+  /* Номер кэша живёт в одном файле. Документация не должна фиксировать версию. */
+  const docFiles = new Set(fs.readdirSync(ROOT).filter(file => file.endsWith('.md')).map(file => path.join(ROOT, file)));
+  const collectDocs = dir => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) collectDocs(full);
+      else if (entry.name.endsWith('.md')) docFiles.add(full);
+    }
+  };
+  collectDocs(path.join(ROOT, 'docs'));
+  for (const full of docFiles) {
+    const relative = path.relative(ROOT, full).replace(/\\/g, '/');
     const stale = fs.readFileSync(full, 'utf8').match(/itsliventsev-v\d+/g);
-    assert(!stale, file + ' фиксирует номер кэша (' + (stale || []).join(', ') + '): номер живёт только в sw.js');
-  }
-  for (const file of fs.readdirSync(path.join(ROOT, 'docs'))) {
-    if (!file.endsWith('.md')) continue;
-    const stale = fs.readFileSync(path.join(ROOT, 'docs', file), 'utf8').match(/itsliventsev-v\d+/g);
-    assert(!stale, 'docs/' + file + ' фиксирует номер кэша (' + (stale || []).join(', ') + ')');
+    assert(!stale, relative + ' фиксирует номер кэша (' + (stale || []).join(', ') + '): номер живёт только в sw.js');
   }
   console.log('Service worker: bounded runtime cache, isolation and offline shell OK (v' + current + ')');
 })().catch(error => { console.error(error); process.exitCode = 1; });

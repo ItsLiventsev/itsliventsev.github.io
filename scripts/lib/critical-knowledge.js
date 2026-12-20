@@ -3,6 +3,7 @@
    Базовый слой остаётся синхронным для оболочки. */
 const { parse } = require('./css-split');
 const { readRepo } = require('./read-text');
+const { minifyCss } = require('./minify-css');
 const read = file => readRepo(file);
 
 function criticalCss() {
@@ -14,7 +15,7 @@ function criticalCss() {
     wrappers.map(wrapper => wrapper + ' {\n').join('') + selector + ' {' + body + '}\n' + '}\n'.repeat(wrappers.length)
   ).join('\n');
   if (/<\/style/i.test(css)) throw new Error('небезопасный текст критического CSS');
-  return css.trimEnd();
+  return minifyCss(css);
 }
 function criticalBlock() {
   return '<!-- CRITICAL:START -->\n<style id="critical-knowledge">\n' + criticalCss() + '\n</style>\n<!-- CRITICAL:END -->';

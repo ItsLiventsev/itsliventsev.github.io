@@ -54,7 +54,7 @@ function walk(dir) {
   if (!fs.existsSync(path.join(ROOT, dir))) return [];
   return fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap((e) => {
     const p = path.join(dir, e.name);
-    if (e.isDirectory()) return e.name.startsWith('.') ? [] : walk(p);
+    if (e.isDirectory()) return (e.name.startsWith('.') || ['_site', 'node_modules', '__pycache__'].includes(e.name)) ? [] : walk(p);
     return e.name.endsWith('.html') ? [p] : [];
   });
 }

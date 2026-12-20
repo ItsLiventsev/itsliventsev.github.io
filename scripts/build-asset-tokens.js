@@ -14,7 +14,7 @@ const { assetUrl, version, ROOT } = require('./lib/asset-version');
 
 const write = process.argv.includes('--write');
 const check = process.argv.includes('--check');
-const SKIP_DIRS = new Set(['.git', 'node_modules', '__pycache__', '.arena']);
+const SKIP_DIRS = new Set(['.git', 'node_modules', '__pycache__', '.arena', '_site']);
 
 /* Только статика сайта: внешние адреса, картинки и JSON не версионируем —
    у них своя жизнь (изображения редко меняются, JSON обновляют сборщики). */

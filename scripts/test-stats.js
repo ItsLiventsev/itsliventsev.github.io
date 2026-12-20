@@ -55,20 +55,20 @@ assert.equal(Number(catalog[1]), numbers.universes, 'каталог проект
 assert.equal(Number(catalog[2]), numbers.works, 'каталог проектов расходится с числом работ');
 
 /* 4. Справка по оформлению описывает ровно эти числа */
-const references = read('REFERENCES.md');
+const references = read('README.md');
 const flatReferences = references.replace(/\s+/g, ' ');
 const doc = flatReferences.match(/(\d+) пространства, (\d+) работы, (\d+) маршрута, (\d+) термина/);
-assert(doc, 'в REFERENCES.md должны быть перечислены все четыре числа');
+assert(doc, 'в README.md должны быть перечислены все четыре числа');
 assert.deepEqual(doc.slice(1).map(Number), [numbers.universes, numbers.works, numbers.routes, numbers.terms],
-  'REFERENCES.md разошёлся с реальным счётом');
+  'README.md разошёлся с реальным счётом');
 const notesMention = flatReferences.match(/(\d+) заметки/);
-assert(notesMention, 'REFERENCES.md должен называть число заметок');
-assert.equal(Number(notesMention[1]), numbers.notes, 'REFERENCES.md расходится с числом заметок');
-assert(references.includes('scripts/lib/site-stats.js'), 'REFERENCES.md должен называть модуль, который считает числа');
+assert(notesMention, 'README.md должен называть число заметок');
+assert.equal(Number(notesMention[1]), numbers.notes, 'README.md расходится с числом заметок');
+assert(references.includes('scripts/lib/site-stats.js'), 'README.md должен называть модуль, который считает числа');
 
 /* 5. Следов старых чисел не осталось ни на сайте, ни в справке */
 const stale = [];
-for (const file of ['index.html', 'projects.html', 'REFERENCES.md']) {
+for (const file of ['index.html', 'projects.html', 'README.md']) {
   if (/41 работ/.test(read(file))) stale.push(file);
 }
 assert.deepEqual(stale, [], 'остались старые числа: ' + stale.join(', '));

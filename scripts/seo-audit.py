@@ -23,7 +23,7 @@ from collections import Counter, defaultdict
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://itsliventsev.github.io/'
 OUT = os.path.join(ROOT, 'docs', 'seo', 'page-map.csv')
-SKIP_DIRS = {'.git', 'node_modules', '__pycache__', '.arena'}
+SKIP_DIRS = {'.git', 'node_modules', '__pycache__', '.arena', '_site'}
 
 # 30–60 и 120–165 — контентные правила из docs/seo.md; для аудита берём
 # верхние пороги, при которых сниппет ещё не обрезается.

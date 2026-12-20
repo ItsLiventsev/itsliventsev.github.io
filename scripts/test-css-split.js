@@ -20,7 +20,7 @@ const OPTIONAL = {
 /* Слои, которые обязаны остаться в общем файле: мост нужен и заметкам, и стендам. */
 const SHARED = {}; // .rel-* теперь генерируется в knowledge.css и course.css.
 
-const SKIP_DIRS = new Set(['.git', 'node_modules', '__pycache__', '.arena']);
+const SKIP_DIRS = new Set(['.git', 'node_modules', '__pycache__', '.arena', '_site']);
 
 function pages(dir = '.', acc = []) {
   for (const item of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {

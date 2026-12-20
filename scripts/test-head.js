@@ -10,7 +10,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
-const SKIP_DIRS = new Set(['.git', 'node_modules', '__pycache__', '.arena', 'assets']);
+const SKIP_DIRS = new Set(['.git', 'node_modules', '__pycache__', '.arena', 'assets', '_site']);
 
 function pages(dir = '.', acc = []) {
   for (const item of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
