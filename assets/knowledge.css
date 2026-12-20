@@ -614,82 +614,68 @@
 }
 
 /* ==========================================================================
-   v18 «Импульс»: кинетическая база знаний — стеклянные карточки, крупные
-   заголовки Unbounded, объёмный рельс и wiki-дерево
+   v18.2 «Редакционная»: плоская база знаний — без стекла, размытий и
+   разноцветных ореолов; карточки и рельс читаются как каталог
    ========================================================================== */
-.kn-head { padding-block: var(--u-s8) var(--u-s6); }
-.kn-head h1 { font-weight: 750; }
-.kn-head-lede { font-size: var(--u-fs-md); }
+.kn-head { padding-block: var(--u-s7) var(--u-s5); }
+.kn-head h1 { font-weight: 700; }
 .kn-card {
   position: relative;
-  border: 1px solid var(--u-glass-line);
-  border-radius: var(--u-r-xl);
+  border: 1px solid var(--u-line);
+  border-radius: var(--u-r-lg);
   background: var(--u-surface);
-  background-image: var(--u-gradient-soft);
-  box-shadow: var(--u-shadow-1);
-  transition: transform var(--u-dur-2) var(--u-ease-spring), box-shadow var(--u-dur-2) var(--u-ease), border-color var(--u-dur-2) var(--u-ease);
+  box-shadow: none;
+  transition: border-color var(--u-dur-1) var(--u-ease);
 }
-.kn-card::after {
-  content: "";
-  position: absolute;
-  inset-block-start: -70px;
-  inset-inline-end: -50px;
-  width: 170px;
-  height: 170px;
-  border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--u-accent) 24%, transparent), transparent 68%);
-  opacity: 0;
-  transition: opacity var(--u-dur-3) var(--u-ease);
-  pointer-events: none;
+.kn-card::after { display: none; }
+.kn-card:hover { transform: none; border-color: color-mix(in srgb, var(--u-ink) 26%, var(--u-line)); box-shadow: none; }
+.kn-card-zone::before { width: 6px; height: 6px; border-radius: 2px; box-shadow: none; }
+.kn-card-title { font-weight: 650; letter-spacing: -0.03em; line-height: 1.15; }
+.kn-card--wide .kn-card-title { font-size: clamp(1.3rem, 2.2vw, 1.65rem); }
+.kn-ai { border-style: solid; border-color: var(--u-line); background: transparent; }
+.kn-ai-note { border-style: dashed; border-color: var(--u-line-strong); border-radius: var(--u-r-md); background: var(--u-surface); }
+.kn-note-body h2 { font-family: var(--u-font-display); font-weight: 650; letter-spacing: -0.03em; line-height: 1.15; }
+.kn-note-body h3 { font-family: var(--u-font-display); font-weight: 600; letter-spacing: -0.025em; }
+.kn-note-body pre { border: 1px solid var(--u-line); border-radius: var(--u-r-md); background: var(--u-inverse); color: var(--u-inverse-ink); }
+.kn-facts { border: 1px solid var(--u-line); border-radius: var(--u-r-lg); background: var(--u-surface); }
+.kn-table-wrap { border: 1px solid var(--u-line); border-radius: var(--u-r-md); box-shadow: none; }
+.kn-term { border: 1px solid var(--u-line); border-radius: var(--u-r-md); background: var(--u-surface); }
+.kn-lane { border: 1px solid var(--u-line); border-radius: var(--u-r-md); background: var(--u-surface-sunk); }
+.kn-tile { border: 1px solid var(--u-line); border-radius: var(--u-r-sm); }
+.kn-rail-card { border: 1px solid var(--u-line); border-radius: var(--u-r-lg); background: var(--u-surface); padding: var(--u-s5); }
+.kn-rail-card h2 { font-family: var(--u-font-display); font-weight: 650; letter-spacing: -0.025em; }
+.kn-rail-list a, .kn-related a, .kn-topic-row {
+  display: block;
+  padding: var(--u-s3) 0;
+  border: 0;
+  border-block-start: 1px solid var(--u-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--u-ink);
+  text-decoration: none;
+  transition: color var(--u-dur-1) var(--u-ease);
 }
-.kn-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--u-accent) 42%, var(--u-line)); box-shadow: var(--u-shadow-2); }
-.kn-card:hover::after { opacity: 1; }
-.kn-card-zone { letter-spacing: var(--u-ls-mono); text-transform: uppercase; }
-.kn-card-zone::before { width: 7px; height: 7px; border-radius: 50%; box-shadow: 0 0 10px var(--u-accent); }
-.kn-card-title { font-weight: 650; letter-spacing: -0.035em; line-height: 1.1; }
-.kn-card--wide .kn-card-title { font-size: clamp(1.35rem, 2.4vw, 1.8rem); }
-.kn-card-excerpt { color: var(--u-muted); }
-.kn-card-meta { font-family: var(--u-font-mono); font-size: var(--u-fs-2xs); }
-.kn-ai { border-style: solid; border-color: var(--u-glass-line); background: var(--u-glass); font-family: var(--u-font-mono); font-size: 10px; letter-spacing: 0.03em; }
-.kn-ai-note { border-style: dashed; border-color: var(--u-line-strong); border-radius: var(--u-r-md); background: var(--u-glass); }
-.kn-note-head h1 { font-weight: 750; }
-.kn-note-body h2 { font-family: var(--u-font-display); font-weight: 650; letter-spacing: var(--u-ls-display); line-height: 1.1; }
-.kn-note-body h3 { font-family: var(--u-font-display); font-weight: 600; letter-spacing: -0.03em; }
-.kn-note-body code { border-radius: var(--u-r-xs); }
-.kn-note-body pre { border: 1px solid var(--u-glass-line); border-radius: var(--u-r-lg); background: var(--u-inverse); color: var(--u-inverse-ink); padding: var(--u-s4); overflow-x: auto; }
-.kn-facts { border: 1px solid var(--u-glass-line); border-radius: var(--u-r-lg); background: var(--u-surface); background-image: var(--u-gradient-soft); }
-.kn-table-wrap { border: 1px solid var(--u-glass-line); border-radius: var(--u-r-lg); box-shadow: var(--u-shadow-1); }
-.kn-table thead th { font-family: var(--u-font-mono); letter-spacing: var(--u-ls-mono); }
-.kn-term { border: 1px solid var(--u-glass-line); border-radius: var(--u-r-md); background: var(--u-surface); background-image: var(--u-gradient-soft); }
-.kn-lane { border: 1px solid var(--u-glass-line); border-radius: var(--u-r-lg); background: var(--u-surface-sunk); }
-.kn-tile { border: 1px solid var(--u-glass-line); border-radius: var(--u-r-sm); }
-.kn-rail-card { border: 1px solid var(--u-glass-line); border-radius: var(--u-r-lg); background: var(--u-glass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); padding: var(--u-s5); }
-.kn-rail-card h2 { font-family: var(--u-font-display); font-weight: 650; letter-spacing: -0.03em; }
-.kn-rail-list a, .kn-related a, .kn-topic-row { display: block; padding: var(--u-s3); border: 1px solid var(--u-glass-line); border-radius: var(--u-r-md); background: var(--u-surface); color: var(--u-ink); text-decoration: none; transition: border-color var(--u-dur-1) var(--u-ease), transform var(--u-dur-2) var(--u-ease-spring); }
-.kn-rail-list a:hover, .kn-related a:hover, .kn-topic-row:hover { border-color: var(--u-accent); transform: translateX(3px); box-shadow: none; }
-.kn-tagcloud a { border: 1px solid var(--u-glass-line); border-radius: var(--u-r-pill); background: var(--u-glass); padding: 3px 10px; text-decoration: none; }
+.kn-rail-list a:hover, .kn-related a:hover, .kn-topic-row:hover { border-color: var(--u-line); color: var(--u-accent); transform: none; box-shadow: none; }
+.kn-tagcloud a { border: 1px solid var(--u-line); border-radius: var(--u-r-pill); background: transparent; padding: 3px 10px; text-decoration: none; }
 .kn-tagcloud a:hover { border-color: var(--u-accent); background: var(--u-accent-soft); }
-.kn-filterbar { border: 1px solid var(--u-glass-line); border-radius: var(--u-r-pill); background: var(--u-glass); padding: var(--u-s2); }
+.kn-filterbar { flex: 1 1 auto; border: 0; border-radius: 0; background: transparent; padding: 0; }
 .kn-pager { border-top: 1px solid var(--u-line); }
 .kn-pager a { font-weight: 600; }
-.kn-group-head h2 { font-family: var(--u-font-display); font-weight: 650; letter-spacing: -0.03em; }
-.kn-wiki { border: 1px solid var(--u-glass-line); border-radius: var(--u-r-lg); background: var(--u-glass); }
+.kn-group-head h2 { font-family: var(--u-font-display); font-weight: 650; letter-spacing: -0.025em; }
+.kn-wiki { border: 1px solid var(--u-line); border-radius: var(--u-r-lg); background: var(--u-surface); }
 .kn-wiki-home { font-weight: 600; }
-.kn-wiki-tree details > summary { border-radius: var(--u-r-sm); }
-.kn-wiki-tree a { border-radius: var(--u-r-sm); }
 .kn-wiki-tree a[aria-current="page"] { background: var(--u-accent-soft); color: var(--u-ink); font-weight: 600; }
 .kn-wiki-doc { gap: var(--u-s5); }
-.kn-goal { padding: var(--u-s5); border: 1px solid var(--u-glass-line); border-inline-start: 3px solid var(--u-accent); border-radius: var(--u-r-lg); background: var(--u-surface); background-image: var(--u-gradient-soft); }
-.kn-goal h2 { font-family: var(--u-font-display); font-weight: 650; letter-spacing: -0.03em; }
-.kn-code { border: 1px solid var(--u-glass-line); border-radius: var(--u-r-lg); background: var(--u-inverse); color: var(--u-inverse-ink); }
-.kn-mat-section > h2 { font-family: var(--u-font-display); font-weight: 650; letter-spacing: -0.03em; }
-.kn-mat-group { padding: var(--u-s5); border: 1px solid var(--u-glass-line); border-radius: var(--u-r-lg); background: var(--u-surface); background-image: var(--u-gradient-soft); }
+.kn-goal { padding: var(--u-s5); border: 1px solid var(--u-line); border-inline-start: 3px solid var(--u-accent); border-radius: var(--u-r-md); background: var(--u-surface); }
+.kn-goal h2 { font-family: var(--u-font-display); font-weight: 650; letter-spacing: -0.025em; }
+.kn-code { border: 1px solid var(--u-line); border-radius: var(--u-r-md); background: var(--u-inverse); color: var(--u-inverse-ink); }
+.kn-mat-section > h2 { font-family: var(--u-font-display); font-weight: 650; letter-spacing: -0.025em; }
+.kn-mat-group { padding: var(--u-s5); border: 1px solid var(--u-line); border-radius: var(--u-r-lg); background: var(--u-surface); }
 .kn-mat-list a { border-radius: var(--u-r-md); padding: var(--u-s3); }
 .kn-mat-list a:hover { background: var(--u-accent-soft); }
-@media (prefers-reduced-motion: reduce) {
-  .kn-card:hover, .kn-rail-list a:hover, .kn-related a:hover, .kn-topic-row:hover { transform: none; }
-}
-
 .kn-rail-list a { display: grid; gap: 2px; }
 .kn-rail-list a span { display: block; color: var(--u-muted); font-size: var(--u-fs-xs); line-height: 1.4; }
 .kn-rail-list a strong { font-size: var(--u-fs-sm); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) {
+  .kn-card:hover, .kn-rail-list a:hover, .kn-related a:hover, .kn-topic-row:hover { transform: none; }
+}

@@ -196,8 +196,7 @@
   masthead.innerHTML = [
     '<div class="ui-masthead-inner">',
     '  <a class="ui-brand" href="/">',
-    '    <span class="ui-brand-mark" aria-hidden="true"></span>',
-    '    <span class="ui-brand-word">itsliventsev<span class="ui-brand-dot">.</span></span>',
+    '    <span class="ui-brand-word">itsliventsev</span>',
     '    <span class="ui-brand-role">сети · системы · интерфейсы</span>',
     '    <span class="sr-only">— на главную</span>',
     '  </a>',
@@ -367,7 +366,7 @@
     ['Сетевые ресурсы', networkResources.map(item => [item.label, item.href, false, true])],
     ['Ещё', [['Карта сайта', '/sitemap.html', path === '/sitemap.html'], ['RSS-лента', '/feed.xml', false], ['Панель преподавателя', '/admin.html', path === '/admin.html']]]
   ];
-  drawer.innerHTML = '<div class="ui-drawer-head"><span class="ui-brand-word">itsliventsev<span class="ui-brand-dot">.</span></span>'
+  drawer.innerHTML = '<div class="ui-drawer-head"><span class="ui-brand-word">itsliventsev</span>'
     + '<button class="ui-iconbtn" type="button" data-ui-drawer-close aria-label="Закрыть меню">' + svg('close') + '</button></div>'
     + drawerGroups.map(([caption, links]) => '<div class="ui-drawer-group"><p class="ui-drawer-caption">' + caption + '</p>'
       + links.map(([label, href, current, external]) => '<a class="ui-drawer-link" href="' + href + '"' + (current ? ' aria-current="page"' : '') + (external ? ' target="_blank" rel="noopener"' : '') + '>' + label + '<span aria-hidden="true">' + (external ? '↗' : '→') + '</span>' + (external ? '<span class="sr-only"> (откроется в новой вкладке)</span>' : '') + '</a>').join('')
@@ -720,39 +719,6 @@
     })));
     observer.observe(root, { childList: true, subtree: true });
   }
-
-  /* ——— kinetic layer: pointer tilt for 3D cards and live scenes ———
-     Only sets CSS custom properties, never inline styles; prefers-reduced-motion
-     and touch devices keep the flat layout. Elements opt in with data-tilt. */
-  function initKinetic() {
-    if (reduceMotion() || (window.matchMedia && window.matchMedia('(hover: none)').matches)) return;
-    doc.querySelectorAll('[data-tilt]').forEach(node => {
-      node.classList.add('ui-tilt');
-      let frame = 0;
-      const move = event => {
-        if (frame) return;
-        frame = requestAnimationFrame(() => {
-          frame = 0;
-          const rect = node.getBoundingClientRect();
-          if (!rect.width || !rect.height) return;
-          const px = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
-          const py = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
-          node.style.setProperty('--ry', ((px - 0.5) * 12).toFixed(2) + 'deg');
-          node.style.setProperty('--rx', ((0.5 - py) * 10).toFixed(2) + 'deg');
-          node.style.setProperty('--mx', (px * 100).toFixed(1) + '%');
-          node.style.setProperty('--my', (py * 100).toFixed(1) + '%');
-        });
-      };
-      const reset = () => {
-        node.style.setProperty('--rx', '0deg');
-        node.style.setProperty('--ry', '0deg');
-      };
-      node.addEventListener('pointermove', move, { passive: true });
-      node.addEventListener('pointerleave', reset);
-      node.addEventListener('blur', reset);
-    });
-  }
-  initKinetic();
 
   /* ——— live subnet demo on the home page ———
      A small 2D model: the range input moves the prefix and the mask, network

@@ -121,7 +121,8 @@ for (const name of ['--u-paper', '--u-surface', '--u-ink', '--u-ink-2', '--u-mut
   ok(tokens.includes(name), 'token layer: отсутствует ' + name);
 }
 ok(!/--u-font-(?:ui|display):[^;]*(Inter|Roboto|Arial|system-ui)/i.test(tokens), 'в качестве основных шрифтов выбран запрещённый стек');
-ok(/--u-font-display:\s*"Unbounded"/.test(tokens), 'заголовки v18 набраны Unbounded');
+ok(/--u-font-display:\s*"Golos Text"/.test(tokens), 'заголовки v18.2 набраны Golos Text');
+ok(/--u-font-brand:\s*"Unbounded"/.test(tokens), 'словесный знак v18.2 набран Unbounded');
 ok(/--u-font-ui:\s*"Golos Text"/.test(tokens) && /--u-font-serif:\s*"Golos Text"/.test(tokens), 'интерфейс и длинное чтение остаются на Golos Text');
 ok(/--u-font-mono:\s*"JetBrains Mono"/.test(tokens), 'машинные метки и код набраны JetBrains Mono');
 ok(!/Literata/.test(tokens), 'в токенах осталась удалённая Literata');
@@ -185,8 +186,9 @@ for (const contract of ['.home-hero', '.bento', '.catalog-row', '.editorial', '.
   ok(familyCss.includes(contract), 'слои страниц: отсутствует контракт ' + contract);
 }
 ok(!/!important/.test(base) || (base.match(/!important/g) || []).length < 12, 'в базовом слое слишком много !important');
-ok(tokens.includes('--u-glass') && tokens.includes('--u-gradient-accent'), 'токены v18: нет стекла или градиентного сигнала');
-ok(base.includes('backdrop-filter') && base.includes('--u-glass'), 'стеклянная оболочка v18 должна опираться на --u-glass');
+ok(tokens.includes('--u-section') && tokens.includes('--u-area'), 'токены v18.2: нет ролей акцента раздела или пространства');
+ok(!/backdrop-filter/.test(base + pages + homeCss + casesCss), 'оболочка v18.2 не использует blur и backdrop-filter');
+ok(!base.includes('ui-brand-mark'), 'оболочка v18.2 оставляет только словесный знак без логотипа-знака');
 ok(!/linear-gradient\([^)]*(?:#6d28d9|#7c3aed|#8b5cf6|#4f46e5)/i.test(base + pages), 'фиолетово-синие градиенты запрещены');
 const courseStyles = read('assets/course.css');
 ok(courseStyles.includes('[data-ws-hero]') && courseStyles.includes('[data-ws-surface]'), 'course.css не покрывает учебные поверхности');

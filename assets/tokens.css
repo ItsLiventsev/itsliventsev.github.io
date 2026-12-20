@@ -1,23 +1,14 @@
 /* ==========================================================================
-   itsliventsev · design tokens v18 «Импульс» · 2026
-   Кинетическая редакционная система: графитовые глубины, синий как основной
-   сигнал действия и тёплые/холодные акценты по разделам, объёмные сцены и стекло.
-   OKLCH-палитра; светлая и тёмная темы равноправны и проверяются
-   scripts/test-palette.js (контраст ≥ 4.5:1). Каждое значение живёт здесь —
-   в компонентах нет литералов.
+   itsliventsev · design tokens v18.2 «Импульс» · 2026
+   Сдержанная редакционная система: нейтральные поверхности, один акцент на
+   раздел, плоские карточки с тонкой кромкой. OKLCH-палитра; светлая и тёмная
+   темы равноправны и проверяются scripts/test-palette.js (контраст ≥ 4.5:1).
+   Каждое значение живёт здесь — в компонентах нет литералов.
    ========================================================================== */
 
 /* ——— Typefaces (self-hosted, SIL OFL, см. assets/fonts/OFL-*.txt) ———
-   Unbounded — дисплей и числа, Golos Text — интерфейс и длинное чтение,
-   JetBrains Mono — машинные метки, код и подписи схем. */
-@font-face {
-  font-family: "Unbounded";
-  font-style: normal;
-  font-weight: 400 900;
-  font-display: swap;
-  src: url("/assets/fonts/unbounded-cyrillic-wght.woff2") format("woff2");
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
+   Golos Text — заголовки, интерфейс и длинное чтение; Unbounded (только
+   латиница) — словесный знак itsliventsev; JetBrains Mono — код и метки. */
 @font-face {
   font-family: "Unbounded";
   font-style: normal;
@@ -62,7 +53,7 @@
 :root {
   color-scheme: light;
 
-  /* ——— Surfaces: светлая тема «студия» ——— */
+  /* ——— Surfaces: светлая «студия» ——— */
   --u-paper: oklch(0.95 0.004 130);
   --u-paper-deep: oklch(0.90 0.006 130);
   --u-surface: oklch(0.995 0.002 130);
@@ -73,28 +64,28 @@
   --u-faint: oklch(0.48 0.022 265);
   --u-line: oklch(0.86 0.008 130);
   --u-line-strong: oklch(0.76 0.012 130);
-  --u-inverse: oklch(0.14 0.02 265);
-  --u-inverse-ink: oklch(0.96 0.008 250);
-  --u-inverse-accent: oklch(0.83 0.14 75);
-  --u-inverse-ok: oklch(0.80 0.15 155);
-  --u-inverse-muted: oklch(0.72 0.02 250);
+  --u-inverse: oklch(0.16 0.015 265);
+  --u-inverse-ink: oklch(0.96 0.005 250);
+  --u-inverse-accent: oklch(0.84 0.08 250);
+  --u-inverse-ok: oklch(0.80 0.10 155);
+  --u-inverse-muted: oklch(0.72 0.018 250);
 
-  /* ——— Signal: синий + коралл, фиолет, циан; лайм — редкий запас ——— */
-  --u-accent: oklch(0.48 0.19 265);
-  --u-accent-hover: oklch(0.41 0.18 265);
-  --u-accent-soft: oklch(0.93 0.04 260);
+  /* ——— Signal: спокойный синий + приглушённые акценты разделов ——— */
+  --u-accent: oklch(0.47 0.15 260);
+  --u-accent-hover: oklch(0.40 0.14 260);
+  --u-accent-soft: oklch(0.93 0.03 260);
   --u-accent-ink: oklch(0.985 0.005 260);
-  --u-accent-2: oklch(0.52 0.18 35);
-  --u-accent-2-soft: oklch(0.94 0.045 40);
-  --u-accent-3: oklch(0.50 0.17 300);
-  --u-accent-3-soft: oklch(0.94 0.05 300);
-  --u-accent-4: oklch(0.48 0.11 215);
-  --u-accent-4-soft: oklch(0.93 0.04 215);
+  --u-accent-2: oklch(0.50 0.13 35);
+  --u-accent-2-soft: oklch(0.94 0.035 40);
+  --u-accent-3: oklch(0.47 0.12 300);
+  --u-accent-3-soft: oklch(0.94 0.035 300);
+  --u-accent-4: oklch(0.45 0.09 215);
+  --u-accent-4-soft: oklch(0.93 0.03 215);
   --u-neon: oklch(0.905 0.21 128);
   --u-neon-ink: oklch(0.15 0.02 265);
-  --u-cyan: oklch(0.82 0.13 210);
-  --u-violet: oklch(0.72 0.17 295);
-  --u-hot: oklch(0.78 0.17 30);
+  --u-cyan: oklch(0.72 0.10 210);
+  --u-violet: oklch(0.62 0.12 295);
+  --u-hot: oklch(0.68 0.12 30);
 
   /* ——— Status hues, reserved for real state only ——— */
   --u-ok: oklch(0.45 0.12 155);
@@ -107,15 +98,16 @@
   --u-danger-soft: oklch(0.93 0.05 25);
 
   /* ——— Direction accents (pillar fills, badges, never page washes) ——— */
-  --u-net: oklch(0.48 0.13 205);
-  --u-net-soft: oklch(0.92 0.05 205);
-  --u-office: oklch(0.52 0.14 60);
-  --u-office-soft: oklch(0.94 0.05 75);
-  --u-ops: oklch(0.50 0.18 330);
-  --u-ops-soft: oklch(0.94 0.05 330);
+  --u-net: oklch(0.45 0.09 215);
+  --u-net-soft: oklch(0.93 0.03 215);
+  --u-office: oklch(0.50 0.10 70);
+  --u-office-soft: oklch(0.94 0.04 80);
+  --u-ops: oklch(0.48 0.12 330);
+  --u-ops-soft: oklch(0.94 0.04 330);
 
   /* ——— Typography ——— */
-  --u-font-display: "Unbounded", "Golos Text", "PT Sans", "Trebuchet MS", sans-serif;
+  --u-font-brand: "Unbounded", "Golos Text", "PT Sans", sans-serif;
+  --u-font-display: "Golos Text", "PT Sans", "Trebuchet MS", sans-serif;
   --u-font-ui: "Golos Text", "PT Sans", "Trebuchet MS", sans-serif;
   --u-font-serif: "Golos Text", "PT Sans", "Trebuchet MS", sans-serif;
   --u-font-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
@@ -131,21 +123,21 @@
   --u-fs-2xl: 2rem;      /* 32 */
   --u-fs-3xl: 2.5rem;    /* 40 */
   --u-fs-4xl: 3.25rem;   /* 52 */
-  --u-fs-page-title: clamp(2.1rem, 4.8vw, 3.5rem);
-  --u-fs-card-title: clamp(1.45rem, 3vw, var(--u-fs-3xl));
-  --u-fs-hero: clamp(2.05rem, 5.1vw, 4.35rem);
-  --u-fs-display: clamp(2rem, 4.4vw, 3.4rem);
+  --u-fs-page-title: clamp(1.9rem, 4vw, 3rem);
+  --u-fs-card-title: clamp(1.3rem, 2.4vw, 1.8rem);
+  --u-fs-hero: clamp(2rem, 4.1vw, 3.35rem);
+  --u-fs-display: clamp(1.9rem, 3.4vw, 2.9rem);
 
-  --u-lh-tight: 0.98;
-  --u-lh-snug: 1.08;
+  --u-lh-tight: 1.04;
+  --u-lh-snug: 1.16;
   --u-lh-ui: 1.5;
   --u-lh-read: 1.68;
-  --u-lh-hero: 0.96;
+  --u-lh-hero: 1.04;
 
-  --u-ls-display: -0.04em;
+  --u-ls-display: -0.03em;
   --u-ls-ui: -0.008em;
-  --u-ls-mono: 0.06em;
-  --u-ls-hero: -0.05em;
+  --u-ls-mono: 0.04em;
+  --u-ls-hero: -0.035em;
 
   /* ——— Space: 4 → 96, single rhythm ——— */
   --u-s1: 4px;
@@ -161,42 +153,42 @@
   --u-s11: 80px;
   --u-s12: 96px;
 
-  /* ——— Geometry: крупные скругления, пилюли, стекло ——— */
-  --u-r-xs: 6px;
-  --u-r-sm: 10px;
-  --u-r-md: 16px;
-  --u-r-lg: 22px;
-  --u-r-xl: 28px;
-  --u-r-2xl: 36px;
+  /* ——— Geometry: единая логика скруглений ——— */
+  --u-r-xs: 4px;
+  --u-r-sm: 6px;
+  --u-r-md: 10px;
+  --u-r-lg: 14px;
+  --u-r-xl: 18px;
+  --u-r-2xl: 22px;
   --u-r-pill: 999px;
-  --u-card-pad: clamp(20px, 2.6vw, 32px);
+  --u-card-pad: clamp(18px, 2.2vw, 28px);
   --u-card-gap: 16px;
 
-  /* ——— Elevation: объём и свечение ——— */
-  --u-shadow-1: 0 1px 2px oklch(0.2 0.03 265 / 0.06), 0 0 0 1px oklch(0.2 0.03 265 / 0.05);
-  --u-shadow-2: 0 18px 48px -24px oklch(0.2 0.05 265 / 0.35), 0 2px 6px oklch(0.2 0.03 265 / 0.06);
-  --u-shadow-3: 0 36px 90px -34px oklch(0.12 0.05 265 / 0.5);
-  --u-shadow-hard: 0 6px 0 -2px var(--u-ink);
-  --u-shadow-glow: 0 0 64px -14px var(--u-accent);
-  --u-glow-cyan: 0 0 70px -18px var(--u-cyan);
-  --u-glow-violet: 0 0 70px -18px var(--u-violet);
+  /* ——— Elevation: тонкая кромка и мягкая тень ——— */
+  --u-shadow-1: 0 1px 2px oklch(0.2 0.02 260 / 0.05);
+  --u-shadow-2: 0 10px 26px -20px oklch(0.2 0.03 260 / 0.3);
+  --u-shadow-3: 0 22px 54px -30px oklch(0.15 0.03 260 / 0.42);
+  --u-shadow-hard: 0 3px 0 -1px var(--u-ink);
+  --u-shadow-glow: none;
+  --u-glow-cyan: none;
+  --u-glow-violet: none;
 
-  /* ——— Glass and gradient surfaces (2026) ——— */
-  --u-glass: color-mix(in srgb, var(--u-surface) 68%, transparent);
-  --u-glass-strong: color-mix(in srgb, var(--u-surface) 86%, transparent);
-  --u-glass-line: color-mix(in srgb, var(--u-ink) 12%, transparent);
-  --u-glass-highlight: color-mix(in srgb, white 55%, transparent);
-  --u-gradient-accent: linear-gradient(120deg, var(--u-accent), var(--u-accent-2) 46%, var(--u-accent-3) 78%, var(--u-accent-4));
-  --u-gradient-soft: linear-gradient(145deg, color-mix(in srgb, var(--u-accent) 10%, transparent), transparent 44%, color-mix(in srgb, var(--u-accent-3) 8%, transparent));
-  --u-gradient-night: linear-gradient(160deg, oklch(0.17 0.03 265), oklch(0.11 0.02 265) 60%, oklch(0.16 0.04 300));
+  /* ——— Flat surfaces: без стекла и градиентных заливок ——— */
+  --u-glass: color-mix(in srgb, var(--u-surface) 96%, var(--u-paper));
+  --u-glass-strong: var(--u-surface);
+  --u-glass-line: var(--u-line);
+  --u-glass-highlight: transparent;
+  --u-gradient-accent: var(--u-accent);
+  --u-gradient-soft: none;
+  --u-gradient-night: linear-gradient(180deg, oklch(0.17 0.018 265), oklch(0.12 0.015 265));
 
   /* ——— Layout ——— */
   --u-max: 1280px;
   --u-max-read: 68ch;
   --u-gutter: clamp(16px, 3.2vw, 40px);
   --u-rail: 236px;
-  --u-masthead: 72px;
-  --u-tabbar: 64px;
+  --u-masthead: 64px;
+  --u-tabbar: 58px;
   --u-grid: 24px;
 
   /* ——— Section tone: цветовой акцент раздела, переопределяется на страницах ——— */
@@ -223,7 +215,7 @@
   --u-dur-6: 1100ms;
 
   /* ——— Focus ring, contrast-safe on panel and ink ——— */
-  --u-focus: 0 0 0 2px var(--u-paper), 0 0 0 5px var(--u-accent);
+  --u-focus: 0 0 0 2px var(--u-paper), 0 0 0 4px var(--u-accent);
 }
 
 /* ——— Light theme: явная светлая «студия» (совпадает с :root) ——— */
@@ -239,26 +231,26 @@
   --u-faint: oklch(0.48 0.022 265);
   --u-line: oklch(0.86 0.008 130);
   --u-line-strong: oklch(0.76 0.012 130);
-  --u-inverse: oklch(0.14 0.02 265);
-  --u-inverse-ink: oklch(0.96 0.008 250);
-  --u-inverse-accent: oklch(0.83 0.14 75);
-  --u-inverse-ok: oklch(0.80 0.15 155);
-  --u-inverse-muted: oklch(0.72 0.02 250);
-  --u-accent: oklch(0.48 0.19 265);
-  --u-accent-hover: oklch(0.41 0.18 265);
-  --u-accent-soft: oklch(0.93 0.04 260);
+  --u-inverse: oklch(0.16 0.015 265);
+  --u-inverse-ink: oklch(0.96 0.005 250);
+  --u-inverse-accent: oklch(0.84 0.08 250);
+  --u-inverse-ok: oklch(0.80 0.10 155);
+  --u-inverse-muted: oklch(0.72 0.018 250);
+  --u-accent: oklch(0.47 0.15 260);
+  --u-accent-hover: oklch(0.40 0.14 260);
+  --u-accent-soft: oklch(0.93 0.03 260);
   --u-accent-ink: oklch(0.985 0.005 260);
-  --u-accent-2: oklch(0.52 0.18 35);
-  --u-accent-2-soft: oklch(0.94 0.045 40);
-  --u-accent-3: oklch(0.50 0.17 300);
-  --u-accent-3-soft: oklch(0.94 0.05 300);
-  --u-accent-4: oklch(0.48 0.11 215);
-  --u-accent-4-soft: oklch(0.93 0.04 215);
+  --u-accent-2: oklch(0.50 0.13 35);
+  --u-accent-2-soft: oklch(0.94 0.035 40);
+  --u-accent-3: oklch(0.47 0.12 300);
+  --u-accent-3-soft: oklch(0.94 0.035 300);
+  --u-accent-4: oklch(0.45 0.09 215);
+  --u-accent-4-soft: oklch(0.93 0.03 215);
   --u-neon: oklch(0.905 0.21 128);
   --u-neon-ink: oklch(0.15 0.02 265);
-  --u-cyan: oklch(0.82 0.13 210);
-  --u-violet: oklch(0.72 0.17 295);
-  --u-hot: oklch(0.78 0.17 30);
+  --u-cyan: oklch(0.72 0.10 210);
+  --u-violet: oklch(0.62 0.12 295);
+  --u-hot: oklch(0.68 0.12 30);
   --u-ok: oklch(0.45 0.12 155);
   --u-ok-soft: oklch(0.92 0.05 155);
   --u-info: oklch(0.45 0.14 255);
@@ -267,19 +259,19 @@
   --u-warn-soft: oklch(0.94 0.06 85);
   --u-danger: oklch(0.50 0.18 25);
   --u-danger-soft: oklch(0.93 0.05 25);
-  --u-net: oklch(0.48 0.13 205);
-  --u-net-soft: oklch(0.92 0.05 205);
-  --u-office: oklch(0.52 0.14 60);
-  --u-office-soft: oklch(0.94 0.05 75);
-  --u-ops: oklch(0.50 0.18 330);
-  --u-ops-soft: oklch(0.94 0.05 330);
-  --u-shadow-1: 0 1px 2px oklch(0.2 0.03 265 / 0.06), 0 0 0 1px oklch(0.2 0.03 265 / 0.05);
-  --u-shadow-2: 0 18px 48px -24px oklch(0.2 0.05 265 / 0.35), 0 2px 6px oklch(0.2 0.03 265 / 0.06);
-  --u-shadow-3: 0 36px 90px -34px oklch(0.12 0.05 265 / 0.5);
-  --u-focus: 0 0 0 2px var(--u-paper), 0 0 0 5px var(--u-accent);
+  --u-net: oklch(0.45 0.09 215);
+  --u-net-soft: oklch(0.93 0.03 215);
+  --u-office: oklch(0.50 0.10 70);
+  --u-office-soft: oklch(0.94 0.04 80);
+  --u-ops: oklch(0.48 0.12 330);
+  --u-ops-soft: oklch(0.94 0.04 330);
+  --u-shadow-1: 0 1px 2px oklch(0.2 0.02 260 / 0.05);
+  --u-shadow-2: 0 10px 26px -20px oklch(0.2 0.03 260 / 0.3);
+  --u-shadow-3: 0 22px 54px -30px oklch(0.15 0.03 260 / 0.42);
+  --u-focus: 0 0 0 2px var(--u-paper), 0 0 0 4px var(--u-accent);
 }
 
-/* ——— Dark theme: графитовая ночь, неоновый лайм ——— */
+/* ——— Dark theme: графитовая ночь ——— */
 :root[data-theme="dark"] {
   color-scheme: dark;
   --u-paper: oklch(0.135 0.018 265);
@@ -294,48 +286,50 @@
   --u-line-strong: oklch(0.42 0.022 265);
   --u-inverse: oklch(0.10 0.015 265);
   --u-inverse-ink: oklch(0.96 0.008 250);
-  --u-inverse-accent: oklch(0.83 0.14 75);
-  --u-inverse-ok: oklch(0.80 0.15 155);
-  --u-inverse-muted: oklch(0.72 0.02 250);
-  --u-accent: oklch(0.80 0.13 260);
-  --u-accent-hover: oklch(0.87 0.10 260);
-  --u-accent-soft: oklch(0.28 0.07 265);
+  --u-inverse-accent: oklch(0.84 0.08 250);
+  --u-inverse-ok: oklch(0.80 0.10 155);
+  --u-inverse-muted: oklch(0.72 0.018 250);
+  --u-accent: oklch(0.78 0.10 260);
+  --u-accent-hover: oklch(0.85 0.08 260);
+  --u-accent-soft: oklch(0.27 0.05 260);
   --u-accent-ink: oklch(0.15 0.02 265);
-  --u-accent-2: oklch(0.80 0.14 45);
-  --u-accent-2-soft: oklch(0.28 0.06 40);
-  --u-accent-3: oklch(0.78 0.13 300);
-  --u-accent-3-soft: oklch(0.28 0.06 300);
-  --u-accent-4: oklch(0.80 0.11 210);
-  --u-accent-4-soft: oklch(0.26 0.05 210);
+  --u-accent-2: oklch(0.78 0.10 45);
+  --u-accent-2-soft: oklch(0.27 0.04 40);
+  --u-accent-3: oklch(0.77 0.10 300);
+  --u-accent-3-soft: oklch(0.27 0.04 300);
+  --u-accent-4: oklch(0.78 0.07 210);
+  --u-accent-4-soft: oklch(0.25 0.035 210);
   --u-neon: oklch(0.905 0.21 128);
   --u-neon-ink: oklch(0.15 0.02 265);
-  --u-cyan: oklch(0.82 0.13 210);
-  --u-violet: oklch(0.72 0.17 295);
-  --u-hot: oklch(0.78 0.17 30);
-  --u-ok: oklch(0.82 0.15 155);
+  --u-cyan: oklch(0.72 0.10 210);
+  --u-violet: oklch(0.62 0.12 295);
+  --u-hot: oklch(0.68 0.12 30);
+  --u-ok: oklch(0.80 0.12 155);
   --u-ok-soft: oklch(0.26 0.05 155);
-  --u-info: oklch(0.80 0.12 255);
+  --u-info: oklch(0.78 0.10 255);
   --u-info-soft: oklch(0.27 0.05 255);
-  --u-warn: oklch(0.85 0.14 80);
+  --u-warn: oklch(0.82 0.12 80);
   --u-warn-soft: oklch(0.28 0.05 85);
-  --u-danger: oklch(0.74 0.17 25);
+  --u-danger: oklch(0.74 0.15 25);
   --u-danger-soft: oklch(0.28 0.06 25);
-  --u-net: oklch(0.82 0.13 205);
-  --u-net-soft: oklch(0.25 0.05 205);
-  --u-office: oklch(0.84 0.14 75);
-  --u-office-soft: oklch(0.28 0.05 75);
-  --u-ops: oklch(0.78 0.14 330);
-  --u-ops-soft: oklch(0.28 0.06 330);
-  --u-shadow-1: 0 1px 2px oklch(0 0 0 / 0.4), 0 0 0 1px oklch(1 0 0 / 0.05);
-  --u-shadow-2: 0 20px 54px -26px oklch(0 0 0 / 0.8), 0 0 0 1px oklch(1 0 0 / 0.05);
-  --u-shadow-3: 0 42px 100px -36px oklch(0 0 0 / 0.9);
-  --u-shadow-glow: 0 0 80px -18px var(--u-accent);
-  --u-glass: color-mix(in srgb, var(--u-surface) 56%, transparent);
-  --u-glass-strong: color-mix(in srgb, var(--u-surface) 82%, transparent);
-  --u-glass-line: color-mix(in srgb, white 12%, transparent);
-  --u-glass-highlight: color-mix(in srgb, white 22%, transparent);
-  --u-gradient-soft: linear-gradient(145deg, color-mix(in srgb, var(--u-accent) 12%, transparent), transparent 44%, color-mix(in srgb, var(--u-accent-3) 12%, transparent));
-  --u-focus: 0 0 0 2px var(--u-paper), 0 0 0 5px var(--u-accent);
+  --u-net: oklch(0.78 0.07 210);
+  --u-net-soft: oklch(0.25 0.035 210);
+  --u-office: oklch(0.80 0.09 75);
+  --u-office-soft: oklch(0.27 0.04 75);
+  --u-ops: oklch(0.76 0.09 330);
+  --u-ops-soft: oklch(0.27 0.04 330);
+  --u-shadow-1: 0 1px 2px oklch(0 0 0 / 0.35);
+  --u-shadow-2: 0 12px 30px -22px oklch(0 0 0 / 0.7);
+  --u-shadow-3: 0 24px 60px -34px oklch(0 0 0 / 0.8);
+  --u-shadow-glow: none;
+  --u-glow-cyan: none;
+  --u-glow-violet: none;
+  --u-glass: color-mix(in srgb, var(--u-surface) 96%, var(--u-paper));
+  --u-glass-strong: var(--u-surface);
+  --u-glass-line: var(--u-line);
+  --u-glass-highlight: transparent;
+  --u-gradient-soft: none;
+  --u-focus: 0 0 0 2px var(--u-paper), 0 0 0 4px var(--u-accent);
 }
 
 /* ——— Learning universes inherit one accent each ——— */
