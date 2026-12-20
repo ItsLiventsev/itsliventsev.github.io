@@ -13,7 +13,7 @@ const end = '<!-- CRITICAL:END -->';
 
 function heroRules(file) {
   const units = parse(read(file)).units;
-  const selected = units.filter(({ selector }) => /\.home-(?:hero|lede|actions|stats)(?:\b|-)/.test(selector));
+  const selected = units.filter(({ selector }) => /\.home-(?:hero|lede|actions|stats|roles|role)(?:\b|-)/.test(selector));
   if (!selected.length) throw new Error(file + ': не найдены правила героя');
   return selected.map(({ selector, body, wrappers }) =>
     wrappers.map((wrapper) => wrapper + ' {\n').join('') + selector + ' {' + body + '}\n' + ' }\n'.repeat(wrappers.length)
