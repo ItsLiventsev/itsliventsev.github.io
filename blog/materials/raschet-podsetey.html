@@ -3,17 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#e8f0f4">
+<meta name="theme-color" content="#e9eff5">
 <meta name="color-scheme" content="light dark">
 <script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#091018");}}catch(e){}})();</script>
 <title>Расчёт подсетей без калькулятора · itsliventsev</title>
 <meta name="description" content="Деление на подсети — это арифметика степеней двойки; один раз поняв связь маски с количеством адресов, вы перестанете ошибаться в планировании.">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/tokens.css?v=eb78ae23">
-<link rel="stylesheet" href="/assets/base.css?v=55af9d6f">
-<link rel="stylesheet" href="/assets/pages.css?v=b8ea97b9">
+<link rel="stylesheet" href="/assets/tokens.css?v=cde91e90">
+<link rel="stylesheet" href="/assets/base.css?v=7794b8c1">
+<link rel="stylesheet" href="/assets/pages.css?v=438b5d95">
 <link rel="stylesheet" href="/assets/knowledge.css?v=3a3949dd">
+<link rel="stylesheet" href="/assets/explainers.css?v=f863e924">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/blog/materials/raschet-podsetey.html">
   <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
@@ -69,7 +70,8 @@
 
     <div class="kn-note-body">
       <p class="kn-ai-note"><strong>Машинная обработка.</strong> Текст структурирован и собран с помощью ИИ на основе материалов автора: структура и формулировки — ассистента, содержание и терминология — авторские. Проверяйте команды и значения на своём стенде.</p>
-      <h2 id="odna-tablica-kotoraya-zakryvaet-vopros">Одна таблица, которая закрывает вопрос</h2>
+      <aside class="ex-embed" aria-label="Интерактивное объяснение"><span class="ex-embed-kicker">интерактивное объяснение</span><a class="ex-embed-link" href="/explainers/podseti.html">Подсети: Сдвиньте префикс и увидите, где кончается сеть и сколько хостов остаётся.</a><span class="ex-embed-note">модель на 30 секунд · работает с клавиатуры · без скриптов остаётся текст</span></aside>
+        <h2 id="odna-tablica-kotoraya-zakryvaet-vopros">Одна таблица, которая закрывает вопрос</h2>
         <div class="kn-table-wrap"><table class="kn-table"><thead><tr><th scope="col">Префикс</th><th scope="col">Маска</th><th scope="col">Всего адресов</th><th scope="col">Для узлов</th></tr></thead><tbody><tr><th scope="row">/30</th><td>255.255.255.252</td><td>4</td><td>2</td></tr><tr><th scope="row">/29</th><td>255.255.255.248</td><td>8</td><td>6</td></tr><tr><th scope="row">/28</th><td>255.255.255.240</td><td>16</td><td>14</td></tr><tr><th scope="row">/27</th><td>255.255.255.224</td><td>32</td><td>30</td></tr><tr><th scope="row">/26</th><td>255.255.255.192</td><td>64</td><td>62</td></tr><tr><th scope="row">/25</th><td>255.255.255.128</td><td>128</td><td>126</td></tr><tr><th scope="row">/24</th><td>255.255.255.0</td><td>256</td><td>254</td></tr><tr><th scope="row">/23</th><td>255.255.254.0</td><td>512</td><td>510</td></tr><tr><th scope="row">/22</th><td>255.255.252.0</td><td>1024</td><td>1022</td></tr></tbody></table></div>
         <p>Правило одно: количество адресов равно 2 в степени (32 − префикс), для узлов вычитаем два — сетевой и широковещательный. Исключение — /31: два адреса, оба пригодны для узлов на point-to-point линках.</p>
         <h2 id="delenie-na-podseti">Деление на подсети</h2>
@@ -131,10 +133,10 @@ ip route get 192.168.10.100</code></pre>
   </div>
   <footer class="ui-footer">
     <span>© 2026 itsliventsev · Учебные материалы</span>
-    <nav aria-label="Служебная навигация"><a href="/index.html">Главная</a><a href="/blog.html">Заметки</a><a href="/blog/topics.html">Рубрики</a><a href="/feed.xml">RSS</a></nav>
+    <nav aria-label="Служебная навигация"><a href="/index.html">Главная</a><a href="/about.html">О себе</a><a href="/explainers.html">Объяснения</a><a href="/blog.html">Заметки</a><a href="/blog/topics.html">Рубрики</a><a href="/feed.xml">RSS</a></nav>
     <time data-footer-updated></time>
   </footer>
 </main>
-<script src="/assets/shell.js?v=6df8f99d" defer></script>
+<script src="/assets/shell.js?v=3f996948" defer></script>
 </body>
 </html>

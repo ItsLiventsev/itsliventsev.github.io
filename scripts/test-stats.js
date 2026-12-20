@@ -45,11 +45,11 @@ assert.equal(Number(routesLink[1]), numbers.routes, 'ссылка «Все ма�
 
 /* 3. Хаб пространств и каталог проектов: одно число работ на всех входах */
 const standsHub = read('stands/index.html');
-assert(standsHub.includes('<span>' + numbers.works + ' практические работы</span>'),
+assert(standsHub.includes('<span>' + numbers.works + ' практических работ</span>'),
   'хаб учебных пространств расходится с общим числом заданий');
 
 const projects = read('projects.html');
-const catalog = projects.match(/(\d+) пространства<\/span>[\s\S]{0,120}?(\d+) работы?<\/span>/);
+const catalog = projects.match(/(\d+) пространства<\/span>[\s\S]{0,120}?(\d+) работ[а-яё]*<\/span>/);
 assert(catalog, 'в каталоге проектов должна быть пара «пространства · работы»');
 assert.equal(Number(catalog[1]), numbers.universes, 'каталог проектов расходится с числом вселенных');
 assert.equal(Number(catalog[2]), numbers.works, 'каталог проектов расходится с числом работ');
@@ -57,7 +57,7 @@ assert.equal(Number(catalog[2]), numbers.works, 'каталог проектов
 /* 4. Справка по оформлению описывает ровно эти числа */
 const references = read('README.md');
 const flatReferences = references.replace(/\s+/g, ' ');
-const doc = flatReferences.match(/(\d+) пространства, (\d+) работы, (\d+) маршрута, (\d+) термина/);
+const doc = flatReferences.match(/(\d+) пространства, (\d+) работ[а-яё]*, (\d+) маршрута, (\d+) термина/);
 assert(doc, 'в README.md должны быть перечислены все четыре числа');
 assert.deepEqual(doc.slice(1).map(Number), [numbers.universes, numbers.works, numbers.routes, numbers.terms],
   'README.md разошёлся с реальным счётом');
@@ -66,13 +66,22 @@ assert(notesMention, 'README.md должен называть число зам�
 assert.equal(Number(notesMention[1]), numbers.notes, 'README.md расходится с числом заметок');
 assert(references.includes('scripts/lib/site-stats.js'), 'README.md должен называть модуль, который считает числа');
 
-/* 5. Следов старых чисел не осталось ни на сайте, ни в справке */
+/* 5. Следов старого числа «42 работы» не осталось ни на сайте, ни в справке.
+   Разворот «42 против 41» (редизайн 2027, этап 0): crew-ops.html — служебный
+   экран командных операций, а не работа, поэтому честное число — 41. */
 const stale = [];
 for (const file of ['index.html', 'projects.html', 'README.md']) {
-  if (/41 работ/.test(read(file))) stale.push(file);
+  if (/42 работ/.test(read(file))) stale.push(file);
 }
 assert.deepEqual(stale, [], 'остались старые числа: ' + stale.join(', '));
 
-console.log('Stats: ' + numbers.universes + ' пространства, ' + numbers.works + ' работы, '
-  + numbers.routes + ' маршрута, ' + numbers.terms + ' термина — разметка совпадает со скриптом');
+const plural = (n, one, few, many) => {
+  const a = n % 10, b = n % 100;
+  if (a === 1 && b !== 11) return one;
+  if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few;
+  return many;
+};
+console.log('Stats: ' + numbers.universes + ' пространства, ' + numbers.works + ' '
+  + plural(numbers.works, 'работа', 'работы', 'работ') + ', ' + numbers.routes + ' маршрута, '
+  + numbers.terms + ' термина — разметка совпадает со скриптом');
 console.log('Stats (notes): ' + numbers.notes + ' заметки ведут с главной на /blog.html');

@@ -1,9 +1,10 @@
 /* ==========================================================================
-   itsliventsev · design tokens v16 «Станция» · 2026
-   Холодная светлая станция с одним бирюзовым сигналом; тёмная — приборная
-   панель. OKLCH-палитра, обе темы, контраст ≥4.5:1 (scripts/test-palette.js).
-   Одна гарнитура Golos Text; каждое значение живёт здесь — в компонентах
-   нет литералов.
+   itsliventsev · design tokens v17 «Маршрутная карта» · 2027
+   Холодная светлая карта маршрута с одним бирюзовым сигналом; тёмная —
+   ночная схема. OKLCH-палитра, обе темы равны, контраст ≥4.5:1
+   (scripts/test-palette.js). Одна гарнитура Golos Text; каждое значение
+   живёт здесь — в компонентах нет литералов. Отдельная палитра схем
+   (--u-scheme-*) обслуживает интерактивные объяснения.
    ========================================================================== */
 
 /* ——— Typeface (self-hosted, SIL OFL, see assets/fonts/OFL-Golos-Text.txt) ———
@@ -32,29 +33,29 @@
 
   /* ——— Surfaces: станция, панель, утопленный блок ———
      :root держит светлую тему; тёмная — :root[data-theme="dark"] ниже. */
-  --u-paper: oklch(0.95 0.01 230);
-  --u-paper-deep: oklch(0.91 0.014 230);
+  --u-paper: oklch(0.95 0.01 245);
+  --u-paper-deep: oklch(0.91 0.014 245);
   --u-surface: oklch(1 0 0);
-  --u-surface-sunk: oklch(0.955 0.008 230);
-  --u-ink: oklch(0.22 0.03 250);
-  --u-ink-2: oklch(0.36 0.03 250);
-  --u-muted: oklch(0.48 0.03 250);
-  --u-faint: oklch(0.52 0.03 250);
-  --u-line: oklch(0.86 0.015 240);
-  --u-line-strong: oklch(0.76 0.02 240);
-  --u-inverse: oklch(0.20 0.03 250);
-  --u-inverse-ink: oklch(0.95 0.01 230);
+  --u-surface-sunk: oklch(0.955 0.008 245);
+  --u-ink: oklch(0.22 0.03 253);
+  --u-ink-2: oklch(0.36 0.03 253);
+  --u-muted: oklch(0.48 0.03 253);
+  --u-faint: oklch(0.52 0.03 253);
+  --u-line: oklch(0.86 0.015 245);
+  --u-line-strong: oklch(0.76 0.02 245);
+  --u-inverse: oklch(0.20 0.03 253);
+  --u-inverse-ink: oklch(0.95 0.01 245);
   /* Акценты на инверсной подложке: это цвета «другой» темы, поэтому пара
      объявлена явно. Контраст проверяет scripts/test-palette.js. */
   --u-inverse-accent: oklch(0.80 0.14 190);
   --u-inverse-ok: oklch(0.78 0.14 150);
-  --u-inverse-muted: oklch(0.72 0.02 240);
+  --u-inverse-muted: oklch(0.72 0.02 245);
 
   /* ——— One accent: бирюзовый сигнал. Не фиолетовый, не сине-фиолетовый градиент ——— */
   --u-accent: oklch(0.47 0.14 200);
   --u-accent-hover: oklch(0.41 0.14 200);
   --u-accent-soft: oklch(0.93 0.04 200);
-  --u-accent-ink: oklch(0.98 0.01 230);
+  --u-accent-ink: oklch(0.98 0.01 245);
 
   /* ——— Status hues, reserved for real state only ——— */
   --u-ok: oklch(0.45 0.12 150);
@@ -131,9 +132,9 @@
   --u-card-gap: 12px;
 
   /* ——— Elevation: панель приподнята над панелью; тень — только у слоёв ——— */
-  --u-shadow-1: 0 1px 0 oklch(0.80 0.02 250);
-  --u-shadow-2: 0 10px 24px -18px oklch(0.45 0.04 250), 0 1px 0 oklch(0.80 0.02 250);
-  --u-shadow-3: 0 24px 60px -28px oklch(0.35 0.05 250);
+  --u-shadow-1: 0 1px 0 oklch(0.80 0.02 253);
+  --u-shadow-2: 0 10px 24px -18px oklch(0.45 0.04 253), 0 1px 0 oklch(0.80 0.02 253);
+  --u-shadow-3: 0 24px 60px -28px oklch(0.35 0.05 253);
   --u-shadow-hard: 3px 3px 0 var(--u-ink);
 
   /* ——— Layout ——— */
@@ -144,6 +145,18 @@
   --u-masthead: 64px;
   --u-tabbar: 60px;
   --u-grid: 24px;        /* шаг сетки-направляющих (не «бумага в клетку») */
+
+  /* ——— Scheme palette: интерактивные объяснения и схемы ———
+     Отдельные имена поверх смысловых цветов: схема не знает про «успех»
+     и «ошибку», ей нужны линия, узел, заливка и движущийся пакет. */
+  --u-scheme-line: var(--u-line-strong);
+  --u-scheme-node: var(--u-ink-2);
+  --u-scheme-wash: var(--u-surface-sunk);
+  --u-scheme-packet: var(--u-accent);
+
+  /* ——— Route: узлы и линия маршрута (v17) ——— */
+  --u-route-line: var(--u-line-strong);
+  --u-route-node: var(--u-accent);
 
   /* ——— Motion: short, physical, optional ——— */
   --u-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -162,25 +175,25 @@
 /* ——— Light theme: явная светлая «станция» (совпадает с :root) ——— */
 :root[data-theme="light"] {
   color-scheme: light;
-  --u-paper: oklch(0.95 0.01 230);
-  --u-paper-deep: oklch(0.91 0.014 230);
+  --u-paper: oklch(0.95 0.01 245);
+  --u-paper-deep: oklch(0.91 0.014 245);
   --u-surface: oklch(1 0 0);
-  --u-surface-sunk: oklch(0.955 0.008 230);
-  --u-ink: oklch(0.22 0.03 250);
-  --u-ink-2: oklch(0.36 0.03 250);
-  --u-muted: oklch(0.48 0.03 250);
-  --u-faint: oklch(0.52 0.03 250);
-  --u-line: oklch(0.86 0.015 240);
-  --u-line-strong: oklch(0.76 0.02 240);
-  --u-inverse: oklch(0.20 0.03 250);
-  --u-inverse-ink: oklch(0.95 0.01 230);
+  --u-surface-sunk: oklch(0.955 0.008 245);
+  --u-ink: oklch(0.22 0.03 253);
+  --u-ink-2: oklch(0.36 0.03 253);
+  --u-muted: oklch(0.48 0.03 253);
+  --u-faint: oklch(0.52 0.03 253);
+  --u-line: oklch(0.86 0.015 245);
+  --u-line-strong: oklch(0.76 0.02 245);
+  --u-inverse: oklch(0.20 0.03 253);
+  --u-inverse-ink: oklch(0.95 0.01 245);
   --u-inverse-accent: oklch(0.80 0.14 190);
   --u-inverse-ok: oklch(0.78 0.14 150);
-  --u-inverse-muted: oklch(0.72 0.02 240);
+  --u-inverse-muted: oklch(0.72 0.02 245);
   --u-accent: oklch(0.47 0.14 200);
   --u-accent-hover: oklch(0.41 0.14 200);
   --u-accent-soft: oklch(0.93 0.04 200);
-  --u-accent-ink: oklch(0.98 0.01 230);
+  --u-accent-ink: oklch(0.98 0.01 245);
   --u-ok: oklch(0.45 0.12 150);
   --u-ok-soft: oklch(0.92 0.05 150);
   --u-info: oklch(0.45 0.12 260);
@@ -195,30 +208,30 @@
   --u-office-soft: oklch(0.94 0.05 85);
   --u-ops: oklch(0.45 0.12 260);
   --u-ops-soft: oklch(0.93 0.04 260);
-  --u-shadow-1: 0 1px 0 oklch(0.80 0.02 250);
-  --u-shadow-2: 0 10px 24px -18px oklch(0.45 0.04 250), 0 1px 0 oklch(0.80 0.02 250);
-  --u-shadow-3: 0 24px 60px -28px oklch(0.35 0.05 250);
+  --u-shadow-1: 0 1px 0 oklch(0.80 0.02 253);
+  --u-shadow-2: 0 10px 24px -18px oklch(0.45 0.04 253), 0 1px 0 oklch(0.80 0.02 253);
+  --u-shadow-3: 0 24px 60px -28px oklch(0.35 0.05 253);
   --u-focus: 0 0 0 2px var(--u-paper), 0 0 0 4px var(--u-accent);
 }
 
 /* ——— Dark theme: приборная панель, холодные чернила, тот же сигнал ——— */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --u-paper: oklch(0.17 0.02 250);
-  --u-paper-deep: oklch(0.13 0.02 250);
-  --u-surface: oklch(0.22 0.025 250);
-  --u-surface-sunk: oklch(0.26 0.025 250);
-  --u-ink: oklch(0.94 0.01 230);
-  --u-ink-2: oklch(0.82 0.015 230);
-  --u-muted: oklch(0.68 0.02 230);
-  --u-faint: oklch(0.64 0.02 230);
-  --u-line: oklch(0.32 0.02 250);
-  --u-line-strong: oklch(0.42 0.025 250);
-  --u-inverse: oklch(0.94 0.01 230);
-  --u-inverse-ink: oklch(0.17 0.02 250);
+  --u-paper: oklch(0.17 0.02 253);
+  --u-paper-deep: oklch(0.13 0.02 253);
+  --u-surface: oklch(0.22 0.025 253);
+  --u-surface-sunk: oklch(0.26 0.025 253);
+  --u-ink: oklch(0.94 0.01 245);
+  --u-ink-2: oklch(0.82 0.015 245);
+  --u-muted: oklch(0.68 0.02 245);
+  --u-faint: oklch(0.64 0.02 245);
+  --u-line: oklch(0.32 0.02 253);
+  --u-line-strong: oklch(0.42 0.025 253);
+  --u-inverse: oklch(0.94 0.01 245);
+  --u-inverse-ink: oklch(0.17 0.02 253);
   --u-inverse-accent: oklch(0.46 0.14 200);
   --u-inverse-ok: oklch(0.42 0.12 150);
-  --u-inverse-muted: oklch(0.46 0.03 250);
+  --u-inverse-muted: oklch(0.46 0.03 253);
   --u-accent: oklch(0.80 0.14 190);
   --u-accent-hover: oklch(0.86 0.12 190);
   --u-accent-soft: oklch(0.30 0.06 195);
@@ -237,9 +250,9 @@
   --u-office-soft: oklch(0.30 0.05 85);
   --u-ops: oklch(0.78 0.10 260);
   --u-ops-soft: oklch(0.28 0.05 260);
-  --u-shadow-1: 0 1px 0 oklch(0.10 0.02 250);
-  --u-shadow-2: 0 10px 24px -18px oklch(0.08 0.02 250), 0 1px 0 oklch(0.10 0.02 250);
-  --u-shadow-3: 0 24px 60px -28px oklch(0.06 0.02 250);
+  --u-shadow-1: 0 1px 0 oklch(0.10 0.02 253);
+  --u-shadow-2: 0 10px 24px -18px oklch(0.08 0.02 253), 0 1px 0 oklch(0.10 0.02 253);
+  --u-shadow-3: 0 24px 60px -28px oklch(0.06 0.02 253);
   --u-focus: 0 0 0 2px var(--u-paper), 0 0 0 4px var(--u-accent);
 }
 

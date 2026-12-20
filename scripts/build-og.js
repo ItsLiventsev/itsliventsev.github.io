@@ -50,7 +50,7 @@ FONT_FILES.forEach((file) => { if (!fs.existsSync(file)) throw new Error('build-
 /* Палитра — ровно токены из assets/tokens.css: карточки не должны жить
    в отдельной вселенной, иначе пост в соцсети выглядит как другой сайт. */
 const TOKENS = {
-  paper: '#e8f0f4',
+  paper: '#e9eff5',
   surface: '#ffffff',
   ink: '#101c28',
   ink2: '#313f4d',

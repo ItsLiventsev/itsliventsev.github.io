@@ -9,7 +9,11 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..', '..');
 
 /* Страницы раздела практики, которые не являются заданием: хабы, служебные
-   экраны лиги и словарь. Всё остальное — работа: лабораторная или модуль. */
+   экраны лиги, словарь и командные операции. Всё остальное — работа:
+   лабораторная или модуль. Разворот «42 против 41» (редизайн 2027, этап 0):
+   crew-ops.html — командный экран чек-листов (как rewards и league), а не
+   работа из QUESTS: в каталогах ДатаПолиса 16 работ, значит честное число
+   работ — 41 (15 + 10 + 16), а не 42. */
 const SERVICE_PAGES = new Set([
   'stands/index.html',
   'stands/glossary.html',
@@ -20,7 +24,8 @@ const SERVICE_PAGES = new Set([
   'stands/office/index.html',
   'stands/office/rewards.html',
   'stands/ops/index.html',
-  'stands/ops/rewards.html'
+  'stands/ops/rewards.html',
+  'stands/ops/crew-ops.html'
 ]);
 
 const UNIVERSES = ['stands/setpolis.html', 'stands/office/index.html', 'stands/ops/index.html'];

@@ -11,6 +11,7 @@
 /* Герой — первый лист конспекта: плоский белый лист, тонкая обводка и
    глиняное поле слева, как линейка на полях тетради. */
 .home-hero {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--u-s6);
@@ -22,6 +23,20 @@
   border-radius: var(--u-r-md);
   background: var(--u-surface);
   box-shadow: var(--u-shadow-1);
+}
+
+
+/* Терминальный узел первого экрана: линия маршрута v17 начинается здесь. */
+.home-hero::before {
+  content: "";
+  position: absolute;
+  inset-block-start: calc(var(--u-card-pad) - 6px);
+  inset-inline-start: -5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--u-surface);
+  border: 2px solid var(--u-route-node);
 }
 
 .home-hero h1 {
@@ -174,6 +189,9 @@
 
 .bento-head .ui-kicker { white-space: nowrap; }
 
+/* Обёртка строк-указателей: общий компонент главной, «О себе» и каталогов. */
+.index-list { display: grid; }
+
 .index-row {
   display: grid;
   grid-template-columns: 34px minmax(0, 1fr) auto;
@@ -304,6 +322,19 @@
 /* ==========================================================================
    3. Profile: experience, stack, contact
    ========================================================================== */
+/* Чипы стека: общий компонент главной и страницы «О себе». */
+.stack-items { display: flex; flex-wrap: wrap; gap: 6px; font-size: var(--u-fs-sm); }
+
+.stack-items span {
+  padding: 3px 10px;
+  border-radius: var(--u-r-pill);
+  background: var(--u-surface-sunk);
+  color: var(--u-ink-2);
+  font-size: var(--u-fs-xs);
+}
+
+.stack-items span + span::before { content: none; }
+
 .profile-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: var(--u-card-gap); align-items: start; }
 
 .def-list {
@@ -1906,7 +1937,7 @@ label.btn { cursor: pointer; }
 .catalog-toolbar { margin-block: var(--u-s4) var(--u-s2); }
 
 @media (min-width: 1081px) {
-  .home-hero { grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.55fr); align-items: start; gap: var(--u-s7); }
+  .home-hero { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; gap: var(--u-s7); }
 
 /* Схемы вселенных в тёмной теме: тон светлеет, поэтому штрихи можно сделать заметнее. */
 }
@@ -1916,6 +1947,28 @@ label.btn { cursor: pointer; }
 :root[data-theme="dark"] .u-art-soft { stroke: color-mix(in srgb, var(--space-tone) 55%, transparent); }
 
 :root[data-theme="dark"] .u-art-panel { stroke: color-mix(in srgb, var(--space-tone) 48%, transparent); }
+
+/* ==========================================================================
+   v17 «Маршрутная карта»: линия маршрута разделов главной.
+   Каждый раздел — остановка на общей линии: узел кикера наезжает на
+   hairline-разделитель. Журнальная панель живёт на инверсной подложке
+   и в линию не входит.
+   ========================================================================== */
+.home .ui-section {
+  position: relative;
+  border-block-start: 1px solid var(--u-line);
+  padding-block-start: var(--u-s7);
+  margin-block-start: var(--u-s9);
+}
+
+.home .ui-section:not(.journal) > .ui-section-head > div > .ui-eyebrow {
+  position: relative;
+  top: -8px;
+  margin-block-end: calc(var(--u-s3) - 8px);
+  padding-inline-end: var(--u-s2);
+  background: var(--u-paper);
+  align-self: flex-start;
+}
 
 /* ==========================================================================
    16. Справка: поиск по вопросам, ответы, деплинки

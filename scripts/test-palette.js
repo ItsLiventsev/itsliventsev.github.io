@@ -92,4 +92,4 @@ for (const [theme, palette] of [['light', light], ['dark', dark]]) {
 // Сетевой акцент не должен уходить в фиолетово-синий: hue у oklch — от 60 до 220.
 const netHue = Number(light['net'].match(/oklch\(\s*[\d.]+\s+[\d.]+\s+([\d.]+)/)[1]);
 assert(netHue >= 60 && netHue <= 220, `hue сетевого акцента ${netHue} вне 60–220`);
-console.log(`Palette OK: OKLCH v16 «Станция», контраст ≥4.5:1 в обеих темах (accent ${ratio(light.accent, light.paper).toFixed(2)} / ${ratio(dark.accent, dark.paper).toFixed(2)}, ink ${ratio(light.ink, light.paper).toFixed(2)} / ${ratio(dark.ink, dark.paper).toFixed(2)})`);
+console.log(`Palette OK: OKLCH v17 «Маршрутная карта», контраст ≥4.5:1 в обеих темах (accent ${ratio(light.accent, light.paper).toFixed(2)} / ${ratio(dark.accent, dark.paper).toFixed(2)}, ink ${ratio(light.ink, light.paper).toFixed(2)} / ${ratio(dark.ink, dark.paper).toFixed(2)})`);

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e9eff5">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#091018");}}catch(e){}})();</script>
+<title>DHCP DORA — интерактивное объяснение · itsliventsev</title>
+<meta name="description" content="Интерактивная модель DHCP: четыре шага DORA — Discover, Offer, Request, Ack — с полями пакета и объяснением каждого шага.">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/tokens.css?v=cde91e90">
+<link rel="stylesheet" href="/assets/base.css?v=7794b8c1">
+<link rel="stylesheet" href="/assets/pages.css?v=438b5d95">
+<link rel="stylesheet" href="/assets/explainers.css?v=f863e924">
+  <!-- SEO:AUTO:START -->
+  <link rel="canonical" href="https://itsliventsev.github.io/explainers/dhcp-dora.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="https://itsliventsev.github.io/assets/apple-touch-icon.png">
+  <link rel="manifest" href="https://itsliventsev.github.io/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="itsliventsev · заметки и статьи" href="https://itsliventsev.github.io/feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itsliventsev">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="DHCP DORA — интерактивное объяснение · itsliventsev">
+  <meta property="og:description" content="Интерактивная модель DHCP: четыре шага DORA — Discover, Offer, Request, Ack — с полями пакета и объяснением каждого шага.">
+  <meta property="og:url" content="https://itsliventsev.github.io/explainers/dhcp-dora.html">
+  <meta property="og:image" content="https://itsliventsev.github.io/assets/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DHCP DORA — интерактивное объяснение · itsliventsev">
+  <meta name="twitter:description" content="Интерактивная модель DHCP: четыре шага DORA — Discover, Offer, Request, Ack — с полями пакета и объяснением каждого шага.">
+  <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"DHCP DORA — интерактивное объяснение","description":"Интерактивная модель DHCP: четыре шага DORA — Discover, Offer, Request, Ack — с полями пакета и объяснением каждого шага.","url":"https://itsliventsev.github.io/explainers/dhcp-dora.html","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"itsliventsev","url":"https://itsliventsev.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"explainers","item":"https://itsliventsev.github.io/explainers.html"},{"@type":"ListItem","position":3,"name":"DHCP DORA — интерактивное объяснение","item":"https://itsliventsev.github.io/explainers/dhcp-dora.html"}]}</script>
+  <!-- SEO:AUTO:END -->
+</head>
+<body class="ui-page ex-page">
+<a class="skip-link" href="#main-content">перейти к содержанию</a>
+<main id="main-content">
+  <nav class="ui-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers.html">Объяснения</a><span aria-hidden="true">/</span><span aria-current="page">DHCP DORA</span></nav>
+    <header class="ui-pagehead">
+    <p class="ui-eyebrow">модель · службы</p>
+    <h1>DHCP DORA</h1>
+    <p class="ui-lede">Компьютер только что включился и не знает своего адреса. Проигрывайте шаги DORA и смотрите, что летит в каждом пакете.</p>
+  </header>
+  <div class="ex-layout">
+    <div class="ex-main">
+      <section class="ex-goal" aria-labelledby="ex-goal-title">
+    <h2 id="ex-goal-title">Цель</h2>
+    <p>Проследить путь аренды IP-адреса и понять, зачем клиенту два «спрашивания» вместо одного.</p>
+  </section>
+      <section class="ex-model" data-ex-model="player" aria-labelledby="ex-model-title">
+      <div class="ex-model-head">
+      <h2>Модель</h2>
+      <p class="ex-model-hint">Кликните, потяните, пройдите по шагам — текст под моделью объяснит, что изменилось.</p>
+    </div>
+      <div class="ex-flow">
+        <ol class="ex-steps" data-ex-steps>
+          <li class="ex-step" data-ex-step="0">
+            <span class="ex-step-num" aria-hidden="true">01</span>
+            <div class="ex-step-body">
+              <h3>Discover</h3>
+              <p>Клиент без адреса спрашивает всех подряд: «кто может мне дать адрес?». Пакет уходит в широковещание — адреса сервера клиент всё равно не знает.</p>
+              <dl class="ex-step-fields"><div><dt>Источник</dt><dd>0.0.0.0 → 255.255.255.255</dd></div><div><dt>MAC</dt><dd>клиент → ff:ff:ff:ff:ff:ff</dd></div><div><dt>Цель</dt><dd>найти любой DHCP-сервер</dd></div></dl>
+            </div>
+          </li>
+          <li class="ex-step" data-ex-step="1">
+            <span class="ex-step-num" aria-hidden="true">02</span>
+            <div class="ex-step-body">
+              <h3>Offer</h3>
+              <p>Сервис отвечает первым попавшимся: «вот адрес, вот маска, вот шлюз и DNS — держи, действует час». Предложение пока никем не подтверждено.</p>
+              <dl class="ex-step-fields"><div><dt>Источник</dt><dd>DHCP-сервер → клиент</dd></div><div><dt>Предложение</dt><dd>192.168.10.50/24</dd></div><div><dt>Срок</dt><dd>3600 с (Lease Time)</dd></div></dl>
+            </div>
+          </li>
+          <li class="ex-step" data-ex-step="2">
+            <span class="ex-step-num" aria-hidden="true">03</span>
+            <div class="ex-step-body">
+              <h3>Request</h3>
+              <p>Клиент подтверждает выбор — и снова всем: «беру адрес 192.168.10.50 у того сервера». Так узнают и другие серверы, что адрес занят не у них.</p>
+              <dl class="ex-step-fields"><div><dt>Источник</dt><dd>0.0.0.0 → 255.255.255.255</dd></div><div><dt>Выбор</dt><dd>192.168.10.50</dd></div><div><dt>Ещё раз</dt><dd>широковещание для всех серверов</dd></div></dl>
+            </div>
+          </li>
+          <li class="ex-step" data-ex-step="3">
+            <span class="ex-step-num" aria-hidden="true">04</span>
+            <div class="ex-step-body">
+              <h3>Ack</h3>
+              <p>Сервер закрепляет адрес: «принято, твой». Клиент настраивает маску, шлюз и DNS — и только теперь может работать в сети.</p>
+              <dl class="ex-step-fields"><div><dt>Источник</dt><dd>DHCP-сервер → клиент</dd></div><div><dt>Подтверждение</dt><dd>192.168.10.50 действителен</dd></div><div><dt>После</dt><dd>маска, шлюз, DNS включены</dd></div></dl>
+            </div>
+          </li>
+        </ol>
+      </div>
+      <div class="ex-controls" data-ex-player hidden>
+        <button class="ex-btn" type="button" data-ex-play>Играть</button>
+        <div class="ex-dots" role="group" aria-label="Шаги модели"><button class="ex-dot" type="button" data-ex-goto="0" aria-label="Шаг 1: Discover"></button><button class="ex-dot" type="button" data-ex-goto="1" aria-label="Шаг 2: Offer"></button><button class="ex-dot" type="button" data-ex-goto="2" aria-label="Шаг 3: Request"></button><button class="ex-dot" type="button" data-ex-goto="3" aria-label="Шаг 4: Ack"></button></div>
+        <p class="ex-progress" data-ex-progress>Шаг 1 из 4</p>
+      </div>
+      <p class="ex-caption" data-ex-caption aria-live="polite">Широковещание: клиент не знает адреса сервера и спрашивает всех.</p>
+      <script type="application/json" data-ex-config>{"captions":["Широковещание: клиент не знает адреса сервера и спрашивает всех.","Сервер предлагает адрес, но клиент ещё ничего не принял.","Клиент выбирает: один запрос подтверждает выбор и уведомляет остальных.","Аренды нет без Ack: подтверждение — и клиент в сети."]}</script>
+    </section>
+      <section class="ex-quiz" aria-labelledby="ex-quiz-title">
+    <h2 id="ex-quiz-title">Проверьте себя</h2>
+    <details class="ex-qa">
+        <summary>Почему Discover уходит в широковещание, а не адресно?</summary>
+        <p>Клиент не знает ни своего адреса, ни адреса сервера — ему физически не к кому обратиться напрямую.</p>
+      </details>
+      <details class="ex-qa">
+        <summary>Что будет, если сервер не пришлёт Ack?</summary>
+        <p>Аренда не подтверждена: клиент не настроит адрес и продолжит работать без сети, даже если Offer был получен.</p>
+      </details>
+  </section>
+      <section class="ex-related" aria-labelledby="ex-related-title">
+    <h2 id="ex-related-title">Что дальше</h2>
+    <ul class="ex-related-list">
+      <li>
+        <a href="/stands/dhcp-alt.html">
+          <strong>Работа: DHCP на роутере</strong>
+          <small>настроить пул, резерв и проверить выдачу</small>
+        </a>
+      </li>
+      <li>
+        <a href="/blog/materials/dhcp.html">
+          <strong>Материал: DHCP</strong>
+          <small>lease, область, резервные адреса</small>
+        </a>
+      </li>
+      <li>
+        <a href="/explainers.html">
+          <strong>Все объяснения</strong>
+          <small>каталог моделей: адресация, службы, маршрутизация</small>
+        </a>
+      </li>
+    </ul>
+  </section>
+    </div>
+  </div>
+  <footer class="ui-footer">
+    <span>© 2026 itsliventsev · Интерактивные объяснения</span>
+    <nav aria-label="Служебная навигация">
+      <a href="/about.html">О себе</a>
+      <a href="/explainers.html">Объяснения</a>
+      <a href="/sitemap.html">Карта сайта</a>
+      <a href="/feed.xml">RSS</a>
+      <a href="/admin.html" rel="nofollow">Панель преподавателя</a>
+    </nav>
+    <time data-footer-updated></time>
+  </footer>
+</main>
+<script src="/assets/shell.js?v=3f996948" defer></script>
+<script src="/assets/explainers.js?v=fa090ca0" defer></script>
+</body>
+</html>

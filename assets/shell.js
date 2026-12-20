@@ -33,10 +33,10 @@
     if (theme === 'dark') dcl.dataset.theme = 'dark'; else delete dcl.dataset.theme;
     const meta = themeMeta();
     /* Цвет оболочки браузера — из токена --u-paper: раньше здесь жили литералы
-       #131210 и #f6f2e9, которые разъехались с палитрой (#091018 / #e8f0f4). */
+       #131210 и #f6f2e9, которые разъехались с палитрой (#091018 / #e9eff5). */
     if (meta) {
       const paper = getComputedStyle(dcl).getPropertyValue('--u-paper').trim();
-      meta.setAttribute('content', paper || (theme === 'dark' ? '#091018' : '#e8f0f4'));
+      meta.setAttribute('content', paper || (theme === 'dark' ? '#091018' : '#e9eff5'));
     }
     doc.querySelectorAll('[data-ui-theme-toggle]').forEach(button => {
       button.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
@@ -72,28 +72,30 @@
     });
   }
 
-  /* ——— navigation model ——— */
-  /* Верхнее меню — не больше пяти пунктов: обзор, практика, проекты,
-     материалы (статьи + заметки + архив) и «О себе». Всё остальное живёт
-     в меню-шторке; «Связаться» — отдельная кнопка-действие в шапке. */
+  /* ——— navigation model (v17 «Маршрутная карта») ——— */
+  /* Верхнее меню — не больше пяти пунктов: обзор, практика, объяснения,
+     материалы и проекты. «О себе» живёт на отдельной странице и в подвале;
+     «Связаться» — отдельная кнопка-действие в шапке. Всё остальное —
+     в меню-шторке. */
   const navItems = [
     { label: 'Обзор', href: '/', icon: 'home', test: p => p === '/' || p === '/index.html' },
     { label: 'Практика', href: '/stands/index.html', icon: 'network', test: p => p.startsWith('/stands/') },
-    { label: 'Проекты', href: '/projects.html', icon: 'projects', test: p => p === '/projects.html' || p.startsWith('/projects/') },
+    { label: 'Объяснения', href: '/explainers.html', icon: 'nodes', test: p => p === '/explainers.html' || p.startsWith('/explainers/') },
     { label: 'Материалы', href: '/blog.html', icon: 'document', test: p => p === '/blog.html' || p.startsWith('/blog/') || p === '/articles.html' || p.startsWith('/articles/') },
-    { label: 'О себе', href: '/#experience', icon: 'award', test: () => false }
+    { label: 'Проекты', href: '/projects.html', icon: 'projects', test: p => p === '/projects.html' || p.startsWith('/projects/') }
   ];
   /* Полный перечень разделов для шторки: меню в шапке короче, но в шторке
-     на телефоне доступно всё, включая справку, архив и карту сайта. */
+     на телефоне доступно всё, включая справку, архив, «О себе» и карту сайта. */
   const allSections = [
     { label: 'Обзор', href: '/', icon: 'home', test: p => p === '/' || p === '/index.html' },
     { label: 'Практика', href: '/stands/index.html', icon: 'network', test: p => p.startsWith('/stands/') },
+    { label: 'Объяснения', href: '/explainers.html', icon: 'nodes', test: p => p === '/explainers.html' || p.startsWith('/explainers/') },
     { label: 'Проекты', href: '/projects.html', icon: 'projects', test: p => p === '/projects.html' || p.startsWith('/projects/') },
     { label: 'Статьи', href: '/articles.html', icon: 'document', test: p => p === '/articles.html' || p.startsWith('/articles/') },
     { label: 'Заметки', href: '/blog.html', icon: 'notes', test: p => p === '/blog.html' || p.startsWith('/blog/') },
     { label: 'Архив', href: '/archive.html', icon: 'archive', test: p => p === '/archive.html' || p.startsWith('/archive/') },
     { label: 'Справка', href: '/faq.html', icon: 'help', test: p => p === '/faq.html' },
-    { label: 'О себе', href: '/#experience', icon: 'award', test: () => false }
+    { label: 'О себе', href: '/about.html', icon: 'award', test: p => p === '/about.html' }
   ];
   const spaces = [
     { label: 'СетьПолис', href: '/stands/setpolis.html', tone: 'net', profileKey: 'stands-profile' },
@@ -131,6 +133,42 @@
     cta.setAttribute('href', space.href);
   }
   initContinue();
+
+  /* ——— progress of the three spaces on the home page ———
+     Движки на главной не грузятся, но их состояние — контракт
+     (AGENTS §2.3): labkit:, officekit:, opskit: хранят finished у каждой
+     сданной работы. Оболочка читает эти ключи и рисует полосу; без JS
+     остаётся честная подпись «прогресс считается в браузере». */
+  function initSpaceProgress() {
+    doc.querySelectorAll('[data-space-progress]').forEach(node => {
+      const prefix = node.getAttribute('data-space-progress');
+      const total = Number.parseInt(node.getAttribute('data-works-total'), 10);
+      const track = node.querySelector('[data-space-progress-track]');
+      const label = node.querySelector('[data-space-progress-label]');
+      if (!prefix || !Number.isFinite(total) || total <= 0 || !track || !label) return;
+      let done = 0;
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (!key || key.indexOf(prefix) !== 0) continue;
+          let value = null;
+          try { value = JSON.parse(localStorage.getItem(key)); } catch (error) { value = null; }
+          if (value && value.finished) done += 1;
+        }
+      } catch (error) { return; }
+      const percent = Math.round(done / total * 100);
+      const bar = track.querySelector('i');
+      if (bar) {
+        bar.setAttribute('data-ws-value', String(percent));
+        bar.style.setProperty('--p', String(percent / 100));
+      }
+      label.textContent = done === 0
+        ? '0 из ' + total + ' работ — начните с первой'
+        : done + ' из ' + total + ' работ · ' + percent + '%';
+      node.setAttribute('data-progress-ready', 'true');
+    });
+  }
+  initSpaceProgress();
 
   /* ——— legacy chrome removal ——— */
   doc.querySelectorAll('.site-header, .st-global-header, .bg-glyphs, .floating-elements, .ambient, .giant-word, .title-mark, #title-mark, .scroll-progress, .icon-moon, .site-nav').forEach(node => node.remove());
@@ -187,11 +225,12 @@
     projects: ['Проекты', '/projects.html'],
     articles: ['Статьи', '/articles.html'],
     blog: ['Заметки', '/blog.html'],
-    archive: ['Архив', '/archive.html']
+    archive: ['Архив', '/archive.html'],
+    explainers: ['Объяснения', '/explainers.html']
   };
   const h1 = main && main.querySelector('h1');
   const title = clean(h1 ? (h1.innerText || h1.textContent) : '') || clean((doc.title || '').split(/[·|—–]/)[0]);
-  if (main && segments.length > 1 && sectionCrumbs[segments[0]]) {
+  if (main && segments.length > 1 && sectionCrumbs[segments[0]] && !main.querySelector('.ui-crumbs')) {
     const crumbs = doc.createElement('nav');
     crumbs.className = 'ui-crumbs';
     crumbs.setAttribute('aria-label', 'Хлебные крошки');
@@ -343,12 +382,12 @@
   /* Пять пунктов — один сценарий на всех страницах: ровно один активный.
      То, что живёт только в меню (справка, карта, архив, панель), помечает
      активным «Ещё» — иначе на этих страницах таббар «молчит». */
-  const morePaths = ['/faq.html', '/sitemap.html', '/archive.html', '/admin.html'];
+  const morePaths = ['/projects.html', '/faq.html', '/sitemap.html', '/archive.html', '/admin.html', '/about.html'];
   const tabs = [
     ['/', 'home', 'Обзор', p => p === '/' || p === '/index.html'],
     ['/stands/index.html', 'network', 'Практика', p => p.startsWith('/stands/')],
-    ['/blog.html', 'document', 'Материалы', p => p.startsWith('/articles') || p === '/blog.html' || p.startsWith('/blog/')],
-    ['/projects.html', 'projects', 'Проекты', p => p === '/projects.html' || p.startsWith('/projects/')],
+    ['/explainers.html', 'nodes', 'Объяснения', p => p === '/explainers.html' || p.startsWith('/explainers/')],
+    ['/blog.html', 'document', 'База', p => p.startsWith('/articles') || p === '/blog.html' || p.startsWith('/blog/')],
     ['#ui-menu', 'menu', 'Ещё', p => morePaths.includes(p)]
   ];
   tabbar.innerHTML = tabs.map(([href, icon, label, test]) => '<a href="' + href + '"' + (isCurrent(test) ? ' aria-current="page"' : '') + '>' + svg(icon) + '<span>' + label + '</span></a>').join('');
@@ -430,6 +469,8 @@
     loadSearch().then(api => api.open()).catch(() => { location.href = '/sitemap.html'; });
   }
   masthead.querySelector('.ui-search-open').addEventListener('click', openSearch);
+  /* Кнопка поиска на первом экране главной: тот же палитра-загрузчик. */
+  doc.querySelectorAll('[data-ui-search-open]').forEach(button => button.addEventListener('click', openSearch));
   doc.addEventListener('keydown', event => {
     const typing = /input|textarea|select/i.test(event.target.tagName) || event.target.isContentEditable;
     if ((event.key.toLowerCase() === 'k' && (event.ctrlKey || event.metaKey)) || (event.key === '/' && !typing)) {
