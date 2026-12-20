@@ -193,7 +193,10 @@
 
 .ex-model[data-ex-ready] .ex-table tbody tr[data-active] { background: var(--u-accent-soft); }
 
-.ex-model[data-ex-ready] .ex-table tbody tr:not([data-active]) { opacity: 0.55; }
+/* Гашение неактивных строк — цветом, не прозрачностью: axe считает
+   композитный контраст, и opacity 0.55 ронял его ниже 4.5:1. */
+.ex-model[data-ex-ready] .ex-table tbody tr:not([data-active]) { color: var(--u-muted); }
+.ex-model[data-ex-ready] .ex-table tbody tr:not([data-active]) th { color: var(--u-muted); }
 
 /* ─── Управление ─── */
 
