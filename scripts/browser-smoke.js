@@ -137,12 +137,15 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
     await page.goto(base + '/projects.html', { waitUntil: 'load' });
     const projectRows = page.locator('.catalog-row');
     const projectTotal = await projectRows.count();
+    /* Число разделов берём из разметки: витрина выросла до трёх групп
+       («Свои проекты»), литерал в ассерте устарел и рвался на сбросе. */
+    const projectGroupsVisible = await page.locator('[data-catalog-group]:not([hidden])').count();
     await page.locator('[data-catalog-filter="case"]').click();
     assert(await page.locator('.catalog-row:visible').count() < projectTotal, 'фильтр проектов сужает список');
     assert.equal(await page.locator('[data-catalog-group]:not([hidden])').count(), 1, 'пустой раздел сворачивается');
     await page.locator('[data-catalog-filter="all"]').click();
     assert.equal(await page.locator('.catalog-row:visible').count(), projectTotal, 'сброс возвращает все проекты');
-    assert.equal(await page.locator('[data-catalog-group]:not([hidden])').count(), 2);
+    assert.equal(await page.locator('[data-catalog-group]:not([hidden])').count(), projectGroupsVisible, 'сброс возвращает все разделы');
 
     /* Единая база знаний: wiki не перекрывает ленту и темы на десктопе,
        на мобильном её можно раскрыть. Проверяем и старый адрес. */
