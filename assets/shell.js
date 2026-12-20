@@ -72,27 +72,30 @@
     });
   }
 
-  /* ——— navigation model (v18 «Импульс») ——— */
-  /* Верхнее меню — не больше пяти пунктов: обзор, практика, объяснения,
-     материалы и проекты. «О себе» живёт на отдельной странице и в подвале;
+  /* ——— navigation model (v19 «Четыре коридора») ——— */
+  /* Верхнее меню — не больше пяти пунктов, каждый кодирует тип контента:
+     обзор, учёба (учебный контент: практика + объяснения + материалы),
+     проекты, блог и статьи. «О себе» живёт на отдельной странице и в подвале;
      «Связаться» — отдельная кнопка-действие в шапке. Всё остальное —
-     в меню-шторке. */
+     в меню-шторке. Учебные материалы лежат в /blog/materials/ — их тест
+     относит к «Учёбе», а не к «Блогу». */
+  const isStudy = p => p.startsWith('/stands/') || p === '/explainers.html' || p.startsWith('/explainers/') || p.startsWith('/blog/materials');
+  const isBlog = p => p === '/blog.html' || (p.startsWith('/blog/') && !p.startsWith('/blog/materials'));
   const navItems = [
     { label: 'Обзор', href: '/', icon: 'home', test: p => p === '/' || p === '/index.html' },
-    { label: 'Практика', href: '/stands/index.html', icon: 'network', test: p => p.startsWith('/stands/') },
-    { label: 'Объяснения', href: '/explainers.html', icon: 'nodes', test: p => p === '/explainers.html' || p.startsWith('/explainers/') },
-    { label: 'Материалы', href: '/blog.html', icon: 'document', test: p => p === '/blog.html' || p.startsWith('/blog/') || p === '/articles.html' || p.startsWith('/articles/') },
-    { label: 'Проекты', href: '/projects.html', icon: 'projects', test: p => p === '/projects.html' || p.startsWith('/projects/') }
+    { label: 'Обучение', href: '/stands/index.html', icon: 'network', test: isStudy },
+    { label: 'Проекты', href: '/projects.html', icon: 'projects', test: p => p === '/projects.html' || p.startsWith('/projects/') },
+    { label: 'Блог', href: '/blog.html', icon: 'notes', test: isBlog },
+    { label: 'Статьи', href: '/articles.html', icon: 'document', test: p => p === '/articles.html' || p.startsWith('/articles/') }
   ];
   /* Полный перечень разделов для шторки: меню в шапке короче, но в шторке
      на телефоне доступно всё, включая справку, архив, «О себе» и карту сайта. */
   const allSections = [
     { label: 'Обзор', href: '/', icon: 'home', test: p => p === '/' || p === '/index.html' },
-    { label: 'Практика', href: '/stands/index.html', icon: 'network', test: p => p.startsWith('/stands/') },
-    { label: 'Объяснения', href: '/explainers.html', icon: 'nodes', test: p => p === '/explainers.html' || p.startsWith('/explainers/') },
+    { label: 'Обучение', href: '/stands/index.html', icon: 'network', test: isStudy },
     { label: 'Проекты', href: '/projects.html', icon: 'projects', test: p => p === '/projects.html' || p.startsWith('/projects/') },
+    { label: 'Блог', href: '/blog.html', icon: 'notes', test: isBlog },
     { label: 'Статьи', href: '/articles.html', icon: 'document', test: p => p === '/articles.html' || p.startsWith('/articles/') },
-    { label: 'Заметки', href: '/blog.html', icon: 'notes', test: p => p === '/blog.html' || p.startsWith('/blog/') },
     { label: 'Архив', href: '/archive.html', icon: 'archive', test: p => p === '/archive.html' || p.startsWith('/archive/') },
     { label: 'Справка', href: '/faq.html', icon: 'help', test: p => p === '/faq.html' },
     { label: 'О себе', href: '/about.html', icon: 'award', test: p => p === '/about.html' }
@@ -235,7 +238,13 @@
     const crumbs = doc.createElement('nav');
     crumbs.className = 'ui-crumbs';
     crumbs.setAttribute('aria-label', 'Хлебные крошки');
-    const [parentLabel, parentHref] = sectionCrumbs[segments[0]];
+    /* Учебные материалы лежат в /blog/materials, но относятся к «Учёбе»,
+       а не к блогу — крошка ведёт в учебный центр, а значение «Заметки»
+       берётся только для блог-заметок. */
+    const materialCrumb = segments[0] === 'blog' && segments[1] === 'materials'
+      ? ['Обучение', '/stands/index.html']
+      : sectionCrumbs[segments[0]];
+    const [parentLabel, parentHref] = materialCrumb;
     const trail = [['Главная', '/'], [parentLabel, parentHref]];
     if (segments[0] === 'stands' && segments[1] === 'ops') trail.push(['ДатаПолис', '/stands/ops/index.html']);
     if (segments[0] === 'stands' && segments[1] === 'office') trail.push(['ОфисПолис', '/stands/office/index.html']);
@@ -382,18 +391,20 @@
   tabbar.setAttribute('aria-label', 'Быстрая навигация');
   /* Пять пунктов — один сценарий на всех страницах: ровно один активный.
      То, что живёт только в меню (справка, карта, архив, панель), помечает
-     активным «Ещё» — иначе на этих страницах таббар «молчит». */
-  const morePaths = ['/projects.html', '/faq.html', '/sitemap.html', '/archive.html', '/admin.html', '/about.html'];
+     активным «Ещё» — иначе на этих страницах таббар «молчит». Статьи
+     вынесены из шторки в таббар, а кнопка «Ещё» открывает полное меню. */
+  const morePaths = ['/faq.html', '/sitemap.html', '/archive.html', '/admin.html', '/about.html'];
   const tabs = [
     ['/', 'home', 'Обзор', p => p === '/' || p === '/index.html'],
-    ['/stands/index.html', 'network', 'Практика', p => p.startsWith('/stands/')],
-    ['/explainers.html', 'nodes', 'Объяснения', p => p === '/explainers.html' || p.startsWith('/explainers/')],
-    ['/blog.html', 'document', 'База', p => p.startsWith('/articles') || p === '/blog.html' || p.startsWith('/blog/')],
-    ['#ui-menu', 'menu', 'Ещё', p => morePaths.includes(p)]
+    ['/stands/index.html', 'network', 'Обучение', isStudy],
+    ['/projects.html', 'projects', 'Проекты', p => p === '/projects.html' || p.startsWith('/projects/')],
+    ['/blog.html', 'notes', 'Блог', isBlog],
+    ['/articles.html', 'document', 'Статьи', p => p === '/articles.html' || p.startsWith('/articles/')]
   ];
   tabbar.innerHTML = tabs.map(([href, icon, label, test]) => '<a href="' + href + '"' + (isCurrent(test) ? ' aria-current="page"' : '') + '>' + svg(icon) + '<span>' + label + '</span></a>').join('');
   body.append(tabbar);
-  tabbar.querySelector('a[href="#ui-menu"]').addEventListener('click', event => { event.preventDefault(); setDrawer(true); });
+  const menuTab = tabbar.querySelector('a[href="#ui-menu"]');
+  if (menuTab) menuTab.addEventListener('click', event => { event.preventDefault(); setDrawer(true); });
 
   const menuButton = masthead.querySelector('.ui-menu-open');
   let lastFocus = null;

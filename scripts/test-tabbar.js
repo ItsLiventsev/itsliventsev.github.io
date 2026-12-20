@@ -10,7 +10,7 @@ const { JSDOM } = require('jsdom');
 
 const ROOT = path.resolve(__dirname, '..');
 const shell = fs.readFileSync(path.join(ROOT, 'assets/shell.js'), 'utf8');
-const TABS = ['Обзор', 'Практика', 'Объяснения', 'База', 'Ещё'];
+const TABS = ['Обзор', 'Обучение', 'Проекты', 'Блог', 'Статьи'];
 
 function render(file, url) {
   const dom = new JSDOM(fs.readFileSync(path.join(ROOT, file), 'utf8'), {
@@ -31,7 +31,7 @@ const hrefs = node => [...node.querySelectorAll('a')].map(link => link.getAttrib
 /* 1. Стенд: та же панель, что и на сайте, плюс разделы вселенной в меню */
 const stand = render('stands/lab-vlan-cisco.html', '/stands/lab-vlan-cisco.html');
 assert.deepEqual(tabs(stand), TABS, 'таббар стенда должен совпадать с общим: ' + tabs(stand).join(', '));
-assert.deepEqual(current(stand), ['Практика'], 'на стенде активен пункт «Практика»');
+assert.deepEqual(current(stand), ['Обучение'], 'на стенде активен пункт «Обучение»');
 assert.equal(stand.querySelectorAll('.ui-tabbar').length, 1, 'таббар на странице ровно один');
 assert.equal(stand.querySelector('.ui-tabbar').getAttribute('aria-label'), 'Быстрая навигация',
   'у таббара должно быть имя для скринридера');
@@ -73,17 +73,17 @@ assert(!subbar.querySelector('.st-nav-admin'), 'служебную ссылку 
 /* 2. Остальные страницы: тот же таббар, без группы стендов */
 for (const [file, url, expected] of [
   ['index.html', '/', 'Обзор'],
-  ['blog/kn-vlan.html', '/blog/kn-vlan.html', 'База'],
-  ['articles.html', '/articles.html', 'База'],
-  ['projects.html', '/projects.html', 'Ещё'],
-  ['archive.html', '/archive.html', 'Ещё'],
-  ['faq.html', '/faq.html', 'Ещё'],
-  ['sitemap.html', '/sitemap.html', 'Ещё'],
-  ['stands/index.html', '/stands/index.html', 'Практика']
+  ['blog/kn-vlan.html', '/blog/kn-vlan.html', 'Блог'],
+  ['articles.html', '/articles.html', 'Статьи'],
+  ['projects.html', '/projects.html', 'Проекты'],
+  ['archive.html', '/archive.html', ''],
+  ['faq.html', '/faq.html', ''],
+  ['sitemap.html', '/sitemap.html', ''],
+  ['stands/index.html', '/stands/index.html', 'Обучение']
 ]) {
   const doc = render(file, url);
   assert.deepEqual(tabs(doc), TABS, url + ': таббар должен быть одинаковым на всём сайте');
-  assert.deepEqual(current(doc), [expected], url + ': активный пункт — ' + expected);
+  assert.deepEqual(current(doc), expected ? [expected] : [], url + ': активный пункт — ' + (expected || 'нет'));
   assert.equal(group(doc, 'Раздел стендов'), undefined, url + ': группы стендов здесь быть не должно');
 }
 

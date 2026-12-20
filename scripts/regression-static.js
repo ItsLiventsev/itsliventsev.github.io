@@ -228,11 +228,11 @@ for (const behavior of ['search-index.json', "'Escape'", 'ui-search-input', 'В�
 {
   const navBlock = shell.slice(shell.indexOf('const navItems = ['), shell.indexOf('const allSections = ['));
   ok((navBlock.match(/\{ label: '/g) || []).length === 5, 'в верхнем меню должно быть ровно пять пунктов');
-  for (const label of ["'Обзор'", "'Практика'", "'Объяснения'", "'Материалы'", "'Проекты'"]) ok(navBlock.includes('label: ' + label), 'в меню нет пункта ' + label);
+  for (const label of ["'Обзор'", "'Обучение'", "'Проекты'", "'Блог'", "'Статьи'"]) ok(navBlock.includes('label: ' + label), 'в меню нет пункта ' + label);
   ok(!navBlock.includes("'О себе'"), '«О себе» живёт на /about.html, а не в верхнем меню');
   ok(!navBlock.includes("'Заметки'") && !navBlock.includes("'Архив'") && !navBlock.includes("'Справка'"), 'меню в шапке должно остаться коротким');
   ok(shell.includes('class="ui-nav-cta"') && shell.includes('href="/#contact"'), 'в шапке нет действия «Связаться»');
-  ok(shell.includes("'База', p =>") || shell.includes("'База',"), 'таббар должен называть базу знаний «База»');
+  ok(shell.includes("'Обучение'") && shell.includes("'Блог'") && shell.includes("'Статьи'"), 'таббар должен называть четыре направления: Обучение, Блог, Статьи');
   ok(shell.includes("'/explainers.html'"), 'оболочка не ссылается на каталог объяснений');
 }
 ok(!read('assets/shell.js').includes('ui-emoji'), 'в оболочке остались эмодзи-акценты');
@@ -451,11 +451,12 @@ for (const file of ['projects/esports.html', 'projects/navigation.html']) {
 {
   const navShell = read('assets/shell.js');
   const navCourse = read('assets/course.css');
-  ok(/const tabs = \[[\s\S]{0,700}'#ui-menu'/.test(navShell), 'таббар должен собираться в shell.js');
+  ok(/const tabs = \[[\s\S]{0,500}('Обзор'|'Обучение')/.test(navShell), 'таббар должен собираться в shell.js');
   ok((navShell.match(/\['[^']*', '[a-z]+', '[^']+', /g) || []).length === 5, 'в таббаре должно остаться ровно пять пунктов');
-  ok(navShell.includes("'#ui-menu', 'menu', 'Ещё'"), 'пятый пункт — «Ещё»');
-  ok(/morePaths = \['\/projects\.html', '\/faq\.html', '\/sitemap\.html', '\/archive\.html', '\/admin\.html', '\/about\.html'\]/.test(navShell),
-    'на страницах из меню активным должно быть «Ещё», иначе таббар молчит');
+  ok(navShell.includes("['/stands/index.html', 'network', 'Обучение'") && navShell.includes("['/projects.html', 'projects', 'Проекты'"), 'таббар должен вести на четыре направления и обзор');
+  ok(!navShell.includes("'#ui-menu', 'menu', 'Ещё'"), 'таббар не должен содержать «Ещё» — все четыре направления видны');
+  ok(/const tabs = \[[\s\S]{0,800}\['\/blog\.html'/.test(navShell), 'в таббаре есть пункт «Блог»');
+  ok(/const tabs = \[[\s\S]{0,800}\['\/articles\.html'/.test(navShell), 'в таббаре есть пункт «Статьи»');
   ok(navShell.includes("'Раздел стендов'"), 'ссылки собственной шапки стендов должны попадать в меню');
   ok(/legacyNav\.dataset\.uiSubbar = ''/.test(navShell), 'подбар раздела должен быть помечен data-ui-subbar');
   ok(/@media \(max-width: 820px\) \{\s*\.ui-subbar,[\s\S]{0,80}display: none;/.test(navCourse),

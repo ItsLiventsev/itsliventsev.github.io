@@ -679,3 +679,31 @@
 @media (prefers-reduced-motion: reduce) {
   .kn-card:hover, .kn-rail-list a:hover, .kn-related a:hover, .kn-topic-row:hover { transform: none; }
 }
+
+/* ——— Обложки-рубрики на карточках ленты (приём Нетологии/Практикума) ——— */
+/* Цветная панель сверху карточки с лёгким точечным узором текущего тона. */
+.kn-card { position: relative; padding-block-start: 76px; }
+.kn-card::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 76px;
+  background-color: var(--card-tone, var(--u-accent));
+  background-image:
+    radial-gradient(circle at 86% 32%, color-mix(in srgb, currentColor 24%, transparent) 0 2px, transparent 3px),
+    radial-gradient(circle at 78% 66%, color-mix(in srgb, currentColor 22%, transparent) 0 2px, transparent 3px);
+  color: #fff;
+}
+.kn-card[data-kn-zone="network"]::before { --card-tone: var(--u-net); }
+.kn-card[data-kn-zone="linux"]::before   { --card-tone: var(--u-ok); }
+.kn-card[data-kn-zone="databases"]::before{ --card-tone: var(--u-accent-3); }
+.kn-card[data-kn-zone="storage"]::before { --card-tone: var(--u-accent-2); }
+.kn-card[data-kn-zone="ops"]::before     { --card-tone: var(--u-ops); }
+.kn-card[data-kn-zone="practice"]::before{ --card-tone: var(--u-accent-4); }
+/* Учебные материалы (без data-kn-zone) — нейтральная графитовая обложка. */
+.kn-card:not([data-kn-zone])::before { background-color: var(--u-inverse); color: var(--u-inverse-ink); }
+@media (max-width: 760px) {
+  .kn-card { padding-block-start: 62px; }
+  .kn-card::before { height: 62px; }
+}

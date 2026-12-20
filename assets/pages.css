@@ -2691,6 +2691,43 @@ html.u-theme-switch *::after {
 .home-path strong { display: block; font-family: var(--u-font-display); font-size: var(--u-fs-base); font-weight: 650; letter-spacing: -0.02em; line-height: 1.25; }
 .home-path small { display: block; margin-block-start: 4px; color: var(--u-muted); font-size: var(--u-fs-sm); line-height: 1.45; }
 .home-path-arrow { display: none; }
+/* Варианты направлений: цветовой кант + мини-иллюстрация вверху карточки.
+   Тон каждого направления — свой акцент (идея «четырёх коридоров»). */
+.home-path--study   { --path-tone: var(--u-accent); }
+.home-path--projects{ --path-tone: var(--u-accent-2); }
+.home-path--blog    { --path-tone: var(--u-accent-3); }
+.home-path--articles{ --path-tone: var(--u-accent-4); }
+.home-path {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  gap: var(--u-s3);
+  padding: 0;
+  overflow: hidden;
+}
+.home-path > span:nth-child(3) { grid-column: 1 / -1; }
+.home-path-visual {
+  display: block;
+  position: relative;
+  color: var(--path-tone, var(--u-accent));
+  background: color-mix(in srgb, var(--path-tone, var(--u-accent)) 8%, var(--u-surface));
+  border-block-end: 1px solid var(--u-line);
+}
+.home-path-visual::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 0;
+  height: 3px;
+  background: var(--path-tone, var(--u-accent));
+  opacity: .9;
+}
+.home-path-visual svg { display: block; width: 100%; height: auto; aspect-ratio: 16 / 6; padding-block-start: 3px; }
+.home-path { padding: 0 var(--u-s4) var(--u-s4); }
+.home-path .home-path-visual { margin: 0 calc(-1 * var(--u-s4)) var(--u-s3); align-self: start; }
+.home-path-num { position: absolute; inset-block-start: auto; inset-block-end: var(--u-s4); inset-inline-end: var(--u-s4); }
+.home-path strong { font-size: var(--u-fs-base); }
+@media (max-width: 1080px){ .home-path-visual svg { aspect-ratio: 16 / 6; } }
+@media (max-width: 760px){ .home-path-visual svg { aspect-ratio: 16 / 5; } }
 
 /* ——— Пространства: один акцент раздела и чистая сетка ——— */
 .space-list { display: grid; gap: var(--u-card-gap); grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -3039,10 +3076,8 @@ html.u-theme-switch *::after {
   background-color: var(--u-surface);
   background-image:
     radial-gradient(520px 280px at 92% 4%, color-mix(in srgb, var(--u-accent) 12%, transparent), transparent 70%),
-    radial-gradient(360px 220px at 4% 100%, color-mix(in srgb, var(--u-accent-4) 9%, transparent), transparent 72%),
-    linear-gradient(to right, color-mix(in srgb, var(--u-ink) 3%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--u-ink) 3%, transparent) 1px, transparent 1px);
-  background-size: auto, auto, var(--u-grid) var(--u-grid), var(--u-grid) var(--u-grid);
+    radial-gradient(360px 220px at 4% 100%, color-mix(in srgb, var(--u-accent-4) 9%, transparent), transparent 72%);
+  background-size: auto, auto;
   box-shadow: var(--u-shadow-2);
 }
 .home-hero::before {
@@ -3085,10 +3120,8 @@ html.u-theme-switch *::after {
   border-radius: var(--u-r-2xl);
   background-color: var(--u-inverse);
   background-image:
-    radial-gradient(520px 300px at 96% 0%, color-mix(in srgb, var(--u-inverse-accent) 12%, transparent), transparent 72%),
-    linear-gradient(to right, color-mix(in srgb, var(--u-inverse-ink) 4%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in srgb, var(--u-inverse-ink) 4%, transparent) 1px, transparent 1px);
-  background-size: auto, var(--u-grid) var(--u-grid), var(--u-grid) var(--u-grid);
+    radial-gradient(520px 300px at 96% 0%, color-mix(in srgb, var(--u-inverse-accent) 12%, transparent), transparent 72%);
+  background-size: auto;
   box-shadow: var(--u-shadow-2);
 }
 .def-list, .stack-group, .map-group, .faq details, .profile-card, .playground-card, .glossary-item {
