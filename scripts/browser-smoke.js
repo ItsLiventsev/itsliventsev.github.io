@@ -229,10 +229,29 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
       await page.setViewportSize({ width: 360, height: 800 });
       await page.goto(base + path, { waitUntil: 'load' });
       if (!(await noOverflow(page))) {
-        const outliers = await page.evaluate(() => [...document.querySelectorAll('body *')]
-          .filter(el => { const r = el.getBoundingClientRect(); return r.width && r.right > innerWidth + 1 && getComputedStyle(el).position !== 'fixed'; })
-          .slice(0, 12).map(el => el.tagName + '.' + el.className + ' (' + Math.round(el.getBoundingClientRect().right) + ')'));
-        assert.fail('горизонтальная прокрутка на 360px: ' + path + ': ' + outliers.join(' | '));
+        const diag = await page.evaluate(() => {
+          const fmt = el => {
+            if (!el) return '-';
+            const r = el.getBoundingClientRect();
+            const cls = typeof el.className === 'string' && el.className ? '.' + el.className.trim().split(/\s+/).join('.') : '';
+            return el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + cls + '[w=' + Math.round(r.width) + ' right=' + Math.round(r.right) + ' display=' + getComputedStyle(el).display + ']';
+          };
+          const outliers = [...document.querySelectorAll('body *')]
+            .filter(el => { const r = el.getBoundingClientRect(); return r.width && r.right > innerWidth + 1 && getComputedStyle(el).position !== 'fixed'; })
+            .slice(0, 12).map(el => el.tagName + '.' + el.className + ' (' + Math.round(el.getBoundingClientRect().right) + ')');
+          const head = document.querySelector('.ui-section-head');
+          const section = head && head.closest('.ui-section');
+          return {
+            outliers,
+            scrollW: document.documentElement.scrollWidth,
+            html: fmt(document.documentElement), body: fmt(document.body), main: fmt(document.querySelector('main')),
+            section: fmt(section), head: fmt(head),
+            mast: fmt(document.querySelector('.ui-masthead-inner')), brand: fmt(document.querySelector('.ui-brand'))
+          };
+        });
+        assert.fail('горизонтальная прокрутка на 360px: ' + path + ': ' + diag.outliers.join(' | ')
+          + ' :: scrollW=' + diag.scrollW + ' html' + diag.html + ' body' + diag.body + ' main' + diag.main
+          + ' section' + diag.section + ' head' + diag.head + ' mast' + diag.mast + ' brand' + diag.brand);
       }
       const smallTargets = await page.evaluate(() => [...document.querySelectorAll('.ui-btn, button, .ui-navlink, .ui-tabbar a, .ui-search-open')]
         .filter(el => el.offsetParent && el.getBoundingClientRect().height < 27)
