@@ -133,3 +133,32 @@ Python 3.15.3. Проверки выполнялись на рабочей ко�
   #180 на `6ed6ca6` упал на `browser-smoke`: Chromium писал в консоль отмену `@view-transition` —
   правило убрано. LCP-наблюдения (не блокируют): главная 1124 → 1196 мс (1440) и 1124 → 1184 мс
   (390), в пределах шума.
+
+---
+
+## 7. Редизайн v16 «Станция» (2026-12-20)
+
+Полная смена дизайн-системы: тёплая бумага и глина заменены холодной OKLCH-палитрой.
+Светлая тема — `--u-paper oklch(0.95 0.01 230)`, поверхность `oklch(1 0 0)`, чернила
+`oklch(0.22 0.03 250)`, единственный акцент — бирюзовый сигнал `oklch(0.47 0.14 200)` (`#007079`);
+тёмная — приборная панель `oklch(0.17 0.02 250)`, поверхности `oklch(0.22 0.025 250)`, акцент
+`oklch(0.80 0.14 190)` (`#00dad2`). Клетчатая бумажная фактура удалена из `base.css`,
+критический CSS главной пересобран.
+
+- **Контраст посчитан, а не заявлен**: `scripts/lib/color.js` (oklch→linear sRGB→WCAG),
+  `scripts/test-palette.js` переписан под OKLCH; по расчёту подобраны `--u-faint` (0.52 / 0.64)
+  и `--u-inverse-muted` в тёмной теме (0.46).
+- **Синхронизация**: `theme-color` и инлайн-скрипт темы в 173 HTML и генераторах, `admin.js`,
+  `shell.js`, favicon, OG-SVG и `build-og.js`; `sw.js` → новая версия кэша (номер живёт только там).
+- **Проверки**: `test-head.js`, `test-theme.js`, `regression-static.js`, `browser-smoke.js`
+  переведены на OKLCH-строки и нормализацию чисел (`0.20 → 0.2`).
+- **Документация**: `DESIGN_SYSTEM.md` → v16 «Станция», `docs/design-system.md` → v16, `AGENTS.md` §3.
+
+**Проверки (локально, Windows)**
+- `regression-static.js` — **5015 passed, 0 failed**; `test-palette.js` OK (accent 5.09 / 10.86,
+  ink 14.98 / 16.06); `test-head.js` — 153 страницы; `test-css-layers.js` 144/0;
+  `test-css-split.js` 81/92; `test-design-doc.js` — 100 классов; `test-stats.js`,
+  `test-service-worker.js`, `test-sitemap.js`, `test-seo.js` (297 JSON-LD), `runtime-smoke.js`,
+  `build-all.js` — OK.
+- CI `site-checks` **#190** на `f2ebf63`: **success**
+  (<https://github.com/ItsLiventsev/itsliventsev.github.io/actions/runs/50656625897>).
