@@ -450,11 +450,16 @@ for (const file of ['projects/esports.html', 'projects/navigation.html']) {
     ok(!journalIndex.includes('/assets/feed.js') && !journalIndex.includes('/assets/home-reading.js'),
       'главная v19: скрипты ленты и полки не подключаются');
     const homeStyles = read('assets/home-v19.css');
-    ok(/\.hn-panel-dark \{[\s\S]*?background: var\(--hn-dark\)/.test(homeStyles), 'главная v19: тёмная панель на графите');
-    ok(/\.hn-hero \{[\s\S]*?background: var\(--hn-dark\)/.test(homeStyles), 'главная v19: герой на графите');
+    ok(/\.hn-hero \{[\s\S]*?background: var\(--hn-bg\)/.test(homeStyles), 'главная v19: первый экран светлый, без тёмной подложки');
+    ok(/\.hn-panel \{[\s\S]*?background: var\(--hn-mint\)/.test(homeStyles), 'главная v19: панель «как учиться» на мягком мятном фоне');
+    ok(/\.hn-cta \{[\s\S]*?background: var\(--hn-cream\)/.test(homeStyles), 'главная v19: финальный призыв на кремовом фоне');
+    ok(/\.hn-footer \{[\s\S]*?background: var\(--hn-panel\)/.test(homeStyles), 'главная v19: подвал на светлой панели');
+    ok(!/--hn-dark\b/.test(homeStyles), 'главная v19: чёрных панелей в светлой теме быть не должно');
     ok(/\.hn-header \{[\s\S]*?backdrop-filter: blur\(12px\)/.test(homeStyles), 'главная v19: стеклянная шапка с blur(12px)');
     ok(/-webkit-backdrop-filter/.test(homeStyles), 'главная v19: у backdrop-filter нет -webkit-префикса');
-    ok(/--hn-accent: #c9f24d/.test(homeStyles) && /--hn-bg: #f5f5f7/.test(homeStyles), 'главная v19: палитра «Графит и лайм» разъехалась');
+    ok(/--hn-accent: #3a4cf0/.test(homeStyles) && /--hn-bg: #fafaf7/.test(homeStyles), 'главная v19: палитра «Светлый класс» разъехалась');
+    ok(/--hn-sage-text:/.test(homeStyles) && /--hn-mint:/.test(homeStyles) && /--hn-cream:/.test(homeStyles), 'главная v19: мягкие тона секций потеряны');
+    ok((journalIndex.match(/class="hn-(?:space-visual|ex-art|proj-visual)"/g) || []).length >= 12, 'главная v19: иллюстрации карточек на месте');
   } else {
     ok(journalIndex.includes('<section class="ui-section journal" id="activity"'),
       'секция журнала должна быть инверсной панелью (класс journal)');
@@ -529,6 +534,18 @@ if (homeIsV19) {
      аудитория, о себе и контакты, FAQ. Журнал и полка чтения — на своих страницах. */
   for (const id of ['practice', 'how', 'explainers', 'projects', 'materials', 'audience', 'experience', 'contact', 'faq', 'content']) {
     ok(home.includes('id="' + id + '"'), 'главная v19: отсутствует секция #' + id);
+  }
+  ok(home.includes('class="hn-hero-copy"') && home.includes('hn-band--cream') && home.includes('hn-band--surface'), 'главная v19: светлые секции и герой потеряли свои классы');
+  {
+    /* Меньше акцента на технике: в первом экране и «как учиться» нет слов
+       про автопроверки и CI, а карточки проектов рассказывают результат. */
+    const heroHead = home.indexOf('class="hn-hero"'), statsHead = home.indexOf('class="home-stats"');
+    const heroBlock = heroHead >= 0 && statsHead > heroHead ? home.slice(heroHead, statsHead) : '';
+    ok(!/автопровер|CI|стенд|браузере/i.test(heroBlock), 'главная v19: первый экран ушёл в технику вместо учёбы');
+    const howBlock = home.slice(home.indexOf('id="how"'), home.indexOf('id="explainers"'));
+    ok(!/автопровер|бэклог|тест с разбором|70\s*%/i.test(howBlock), 'главная v19: секция «как учиться» говорит про оценку, а не про учёбу');
+    const outcomes = home.match(/class="hn-proj-outcome"/g) || [];
+    ok(outcomes.length >= 2, 'главная v19: у проектов-кейсов нет строки результата');
   }
   ok(home.includes('hn-btn--accent') && home.includes('stands/setpolis.html'), 'главная v19: нет основной кнопки в практику');
   ok(home.includes('data-hn-quiz') && home.includes('data-quiz-key'), 'главная v19: нет подбора направления в герое');

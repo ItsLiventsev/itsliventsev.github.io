@@ -49,15 +49,11 @@
 
   /* ——— Тема: светлая / тёмная, ключ совпадает с остальным сайтом ——— */
   var THEME_KEY = 'itsliventsev-theme';
-  var LIGHT_META = '#121214';
-  var DARK_META = '#0a0a0c';
+  var LIGHT_META = '#fafaf7';
+  var DARK_META = '#12141a';
   var themeMeta = doc.querySelector('meta[name="theme-color"]');
   function setThemeColor(theme) {
-    var color = LIGHT_META;
-    if (theme === 'dark') {
-      color = getComputedStyle(root).getPropertyValue('--hn-dark').trim() || DARK_META;
-    }
-    if (themeMeta) themeMeta.setAttribute('content', color);
+    if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? DARK_META : LIGHT_META);
   }
   function paintTheme(theme) {
     if (theme === 'dark') root.setAttribute('data-theme', 'dark');

@@ -289,22 +289,28 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
     }, token);
     for (const theme of ['light', 'dark']) {
       await livePage.evaluate((value) => { document.documentElement.dataset.theme = value; }, theme);
-      await livePage.waitForTimeout(80);
-      const darkExpected = await probeColor('--hn-dark');
-      for (const selector of ['.hn-hero', '.hn-panel-dark', '.hn-footer']) {
+      await livePage.waitForTimeout(350);
+      /* Светлый класс: герой на почти белом фоне, панель «как учиться» мятная,
+         подвал на светлой панели — чёрных подложек в обеих темах нет. */
+      const sameColor = async (selector, token, what) => {
+        const expected = await probeColor(token);
         const actual = await livePage.evaluate((sel) => getComputedStyle(document.querySelector(sel)).backgroundColor, selector);
-        /* Chromium квантует rgb() на единицу: допускаем расхождение ±1 по каналу. */
         const parts = value => (String(value).match(/\d+/g) || []).slice(0, 3).map(Number);
-        const [a, e] = [parts(actual), parts(darkExpected)];
-        assert(a.length === 3 && e.length === 3 && a.every((n, i) => Math.abs(n - e[i]) <= 1),
-          theme + ': ' + selector + ' на графите --hn-dark (' + actual + ' vs ' + darkExpected + ')');
-      }
-      const accentExpected = await probeColor('--hn-accent');
-      const accentActual = await livePage.evaluate(() => getComputedStyle(document.querySelector('.hn-btn--accent')).backgroundColor);
-      const rgbParts = value => (String(value).match(/\d+/g) || []).slice(0, 3).map(Number);
-      const [actual, expected] = [rgbParts(accentActual), rgbParts(accentExpected)];
-      assert(actual.length === 3 && expected.length === 3 && actual.every((n, i) => Math.abs(n - expected[i]) <= 3),
-        theme + ': главная кнопка на лайме --hn-accent (' + accentActual + ' vs ' + accentExpected + ')');
+        const [a, e] = [parts(actual), parts(expected)];
+        /* При смене темы у кнопки идёт 180-мс transition цвета — ждём его. */
+        assert(a.length === 3 && e.length === 3 && a.every((n, i) => Math.abs(n - e[i]) <= 2),
+          theme + ': ' + what + ' (' + actual + ' vs ' + expected + ')');
+      };
+      await sameColor('.hn-hero', '--hn-bg', 'первый экран на светлом фоне --hn-bg');
+      await sameColor('.hn-panel', '--hn-mint', 'панель «как учиться» на мятном --hn-mint');
+      await sameColor('.hn-footer', '--hn-panel', 'подвал на светлой панели --hn-panel');
+      await sameColor('.hn-btn--accent', '--hn-accent', 'главная кнопка на акценте --hn-accent');
+      await sameColor('.hn-space--net .hn-space-visual', '--hn-blue-soft', 'иллюстрация сети на мягком синем');
+      const heroLum = await livePage.evaluate(() => {
+        const [r, g, b] = (getComputedStyle(document.querySelector('.hn-hero')).backgroundColor.match(/\d+/g) || []).slice(0, 3).map(Number);
+        return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+      });
+      assert(heroLum > 0.8 || theme === 'dark', theme + ': герой не должен быть чёрным в светлой теме');
     }
     await livePage.setViewportSize({ width: 360, height: 800 });
     await livePage.waitForTimeout(150);

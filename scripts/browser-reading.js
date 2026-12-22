@@ -38,7 +38,7 @@ const serious = violations => violations.filter(v => ['serious', 'critical'].inc
 
       if (axeSource) {
         await page.addScriptTag({ content: axeSource });
-        for (const selector of ['main', '.hn-header', '.hn-hero', '.hn-panel-dark', '.hn-footer']) {
+        for (const selector of ['main', '.hn-header', '.hn-hero', '.hn-panel', '.hn-footer']) {
           const result = await page.evaluate(async sel => {
             const axe = window.axe;
             return (await axe.run(document.querySelector(sel), { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'] } }))
