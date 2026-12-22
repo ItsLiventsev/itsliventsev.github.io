@@ -5,7 +5,9 @@ const { chromium } = require('playwright-core');
 const base = process.env.BASE_URL || 'http://127.0.0.1:8000';
 const args = process.env.BROWSER_ARGS ? JSON.parse(process.env.BROWSER_ARGS) : ['--no-sandbox'];
 const capture = () => {
-  const selectors = ['.home-hero', '.home-hero h1', '.home-lede', '.home-actions', '.home-stats', '.home-stats li'];
+  /* Главная v19 «Графит и лайм»: первый экран — .hn-hero, .hn-hero-title, .hn-hero-lede,
+     .hn-hero-actions, .home-stats (плитки чисел). */
+  const selectors = ['.hn-hero', '.hn-hero-title', '.hn-hero-lede', '.hn-hero-actions', '.home-stats', '.home-stats li'];
   return Object.fromEntries(selectors.map((selector) => {
     const element = document.querySelector(selector), style = getComputedStyle(element), rect = element.getBoundingClientRect();
     return [selector, { x: rect.x, y: rect.y, width: rect.width, height: rect.height,
@@ -50,13 +52,15 @@ function compare(before, after, label, viewportHeight) {
         const pending = new Promise(resolve => { release = resolve; });
         try {
           await context.route('**/assets/fonts/**', route => route.abort()); // eliminate font swapping from the comparison
-          await context.route(/\/assets\/(?:tokens|pages|home)\.css(?:\?.*)?$/, async route => { await pending; await route.continue(); });
+          /* У v19 остальные стили — один слой home-v19.css; держим его до сверки. */
+          await context.route(/\/assets\/home-v19\.css(?:\?.*)?$/, async route => { await pending; await route.continue(); });
           const page = await context.newPage();
           await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
-          await page.waitForSelector('body.ui-ready');
+          await page.waitForSelector('body.hn');
           const before = await page.evaluate(capture);
           release();
           await page.waitForFunction(() => [...document.querySelectorAll('link[onload]')].every(link => link.media === 'all'));
+          await page.waitForFunction(() => getComputedStyle(document.querySelector('.hn-hero-grid')).display === 'grid');
           const after = await page.evaluate(capture);
           compare(before, after, `${viewport.width} ${colorScheme} home`);
           console.log(`Critical CSS: ${viewport.width}px ${colorScheme}, hero before/after styles match`);
@@ -88,7 +92,9 @@ function compare(before, after, label, viewportHeight) {
         const page = await context.newPage();
         await page.goto(base + '/', { waitUntil: 'load' });
         assert.equal(await page.locator('.home-stats').evaluate(el => getComputedStyle(el).display), 'grid');
-        assert.equal(await page.locator('.home-paths').evaluate(el => getComputedStyle(el).display), 'grid');
+        assert.equal(await page.locator('.hn-spaces').evaluate(el => getComputedStyle(el).display), 'grid');
+        assert.equal(await page.locator('.hn-proj-grid').evaluate(el => getComputedStyle(el).display), 'grid');
+        assert.equal(await page.locator('.hn-hero').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(18, 18, 20)');
         await page.goto(base + '/blog/kn-dns.html', { waitUntil: 'load' });
         assert.equal(await page.locator('.kn-note-head').evaluate(el => getComputedStyle(el).display), 'grid');
         assert.equal(await page.locator('.kn-note-body').evaluate(el => getComputedStyle(el).fontFamily.includes('Golos')), true);

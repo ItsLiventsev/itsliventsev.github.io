@@ -19,27 +19,53 @@ const end = '<!-- CRITICAL:END -->';
 const file = path.join(root, 'index.html');
 const html = readRepo('index.html');
 
-function checkV19(source) {
-  const v19start = source.indexOf('<!-- КРИТИЧЕСКИЕ СТИЛИ:START -->');
-  const v19end = source.indexOf('<!-- КРИТИЧЕСКИЕ СТИЛИ:END -->');
-  const block = source.slice(v19start, v19end);
+const V19_START = '<!-- КРИТИЧЕСКИЕ СТИЛИ:START -->';
+const V19_END = '<!-- КРИТИЧЕСКИЕ СТИЛИ:END -->';
+/* Классы первого экрана главной v19: шапка, герой, квиз-тизер, кнопки и плитки
+   чисел. Остальные правила слоя home-v19.css грузятся отложенно. */
+const V19_SELECTOR = /\.(?:hn-(?:header(?:-inner|-actions)?|brand(?:-dot)?|nav|iconbtn|menu-btn|theme|icon(?:-sun|-moon)?|hero(?:-(?:inner|grid|copy|title|mark|lede|actions|points))?|badge|quiz(?:-(?:kicker|title|lede|options|opt|result(?:-[a-z]+)?|noscript))?|btn(?:--[a-z-]+)?|wrap|skip)|home-stats)\b/;
+
+function v19CriticalCss() {
+  const units = parse(read('assets/home-v19.css')).units;
+  const selected = units.filter(({ selector }) => {
+    const s = selector.trim();
+    if (/^@font-face$/i.test(s)) return true;
+    /* Базовые правила страницы: box-sizing, сброс (нулевая специфичность :where),
+       токены body.hn и их тёмная пара. Без них первый экран до загрузки слоя
+       считается в content-box и расходится с итоговой вёрсткой. */
+    if (/^body\.hn(?:\b|$)/.test(s)) return true;
+    if (s === 'html[data-theme="dark"] body.hn') return true;
+    if (s.startsWith(':where(body.hn)')) return true;
+    return V19_SELECTOR.test(s);
+  });
+  if (!selected.some(({ selector }) => /\.hn-hero\b/.test(selector))) throw new Error('home-v19.css: не найдены правила героя');
+  const css = selected.map(({ selector, body, wrappers }) =>
+    wrappers.map((wrapper) => wrapper + ' {\n').join('') + selector + ' {' + body + '}\n' + ' }\n'.repeat(wrappers.length)
+  ).join('\n');
+  if (/<\/style/i.test(css)) throw new Error('небезопасный текст внутри критического CSS главной v19');
+  return minifyCss(css);
+}
+
+function v19Block() {
+  return V19_START + '\n<style id="high-home">\n' + v19CriticalCss() + '\n</style>\n' + V19_END;
+}
+
+function buildV19(source) {
   const problems = [];
-  if (v19end < v19start) problems.push('повреждены маркеры критических стилей главной v19');
-  if (!/body\.hn\s*\{/.test(block) || !/\.hn-hero\s*\{/.test(block) || !/\.hn-hero-title\s*\{/.test(block)) {
-    problems.push('в критическом каркасе нет базовых токенов или первого экрана (.hn-hero)');
-  }
+  const from = source.indexOf(V19_START), to = source.indexOf(V19_END);
+  if (from < 0 || to < from) throw new Error('повреждены маркеры критических стилей главной v19');
   if (!/<link rel="stylesheet" href="\/assets\/home-v19\.css\?v=[^" ]+" media="print" onload="this\.media='all'">/.test(source)) {
     problems.push('home-v19.css должен подключаться отложенно (media="print" + onload)');
   }
   if (!/<noscript><link rel="stylesheet" href="\/assets\/home-v19\.css\?v=[^" ]+"><\/noscript>/.test(source)) {
     problems.push('у home-v19.css нет noscript-фолбэка');
   }
-  if (problems.length) {
-    console.error('Критический каркас главной v19 требует правки:\n  ' + problems.join('\n  '));
-    process.exitCode = 1;
-  } else {
-    console.log('Критический CSS главной v19: первый экран в разметке, остальные стили отложены с фолбэком');
-  }
+  if (problems.length) { console.error('Главная v19: ' + problems.join('; ')); process.exitCode = 1; return; }
+  const next = source.slice(0, from) + v19Block() + source.slice(to + V19_END.length);
+  if (source !== next) {
+    if (process.argv.includes('--check')) { console.error('Критический CSS главной v19 устарел: node scripts/build-critical-css.js'); process.exitCode = 1; }
+    else { fs.writeFileSync(file, next); console.log('Критический CSS главной v19 обновлён'); }
+  } else console.log('Критический CSS главной v19 совпадает с исходниками');
 }
 
 function heroRules(asset) {
@@ -77,5 +103,5 @@ function buildLegacy(source) {
   } else console.log('Критический CSS главной совпадает с исходниками');
 }
 
-if (html.includes('<!-- КРИТИЧЕСКИЕ СТИЛИ:START -->')) checkV19(html);
+if (html.includes(V19_START)) buildV19(html);
 else buildLegacy(html);

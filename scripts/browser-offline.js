@@ -34,28 +34,26 @@ const server = http.createServer((req, res) => {
     await new Promise(resolve => server.close(resolve)); // no network, not merely a mocked fetch
     const response = await page.goto(base + '/', { waitUntil: 'load' });
     assert.equal(response.status(), 200);
-    await page.waitForSelector('.ui-masthead');
-    await page.locator('[data-reading-filter="all"]').waitFor({ state: 'visible' });
-    /* Полка чтения показывает четыре последние публикации из двух манифестов;
-       точное число зависит от контента, поэтому сверяем с данными, а не с константой. */
-    const shelf = await page.evaluate(async () => {
-      const load = async (url) => {
-        const response = await fetch(url);
-        return response.ok ? response.json() : [];
-      };
-      const manifests = [...await load('/blog/posts.json'), ...await load('/articles/posts.json')];
-      const published = manifests.filter((item) => item && item.status === 'published');
-      return { expected: Math.min(4, published.length), rendered: document.querySelectorAll('[data-reading-list] .ui-reading-row').length };
-    });
-    assert.equal(shelf.rendered, shelf.expected, 'полка чтения показывает четыре последние публикации');
+    /* Главная v19 «Графит и лайм» в офлайне: свой слой и свой скрипт, без
+       старой оболочки. Прекеш service worker несёт оба файла. */
+    await page.waitForSelector('.hn-hero');
+    assert.equal(await page.locator('.hn-btn--accent').count() > 0, true, 'первый экран v19 на месте');
+    await page.locator('[data-hn-filter="all"]').waitFor({ state: 'visible' });
+    const cards = await page.locator('[data-hn-project]').count();
+    assert(cards >= 5, 'витрина проектов v19 отрисована офлайн');
+    await page.locator('[data-hn-filter="case"]').click();
+    const narrowed = await page.locator('[data-hn-project]:visible').count();
+    assert(narrowed >= 1 && narrowed < cards, 'фильтр проектов сужает витрину офлайн');
+    await page.locator('[data-hn-filter="all"]').click();
+    assert.equal(await page.locator('[data-hn-project]:visible').count(), cards, 'сброс возвращает все проекты');
     const assets = await page.evaluate(async () => ({
       css: (await fetch('/assets/pages.css')).status,
-      js: (await fetch('/assets/feed.js')).status,
-      reading: (await fetch('/assets/home-reading.js')).status,
+      home: (await fetch('/assets/home-v19.css')).status,
+      script: (await fetch('/assets/home-v19.js')).status,
       publications: (await fetch('/blog/posts.json')).status,
       missing: (await fetch('/assets/missing.js')).status
     }));
-    assert.deepEqual(assets, { css: 200, js: 200, reading: 200, publications: 200, missing: 503 });
+    assert.deepEqual(assets, { css: 200, home: 200, script: 200, publications: 200, missing: 503 });
     await page.evaluate(() => new Promise(resolve => {
       const channel = new MessageChannel();
       channel.port1.onmessage = resolve;

@@ -8,18 +8,6 @@ const assert = require('node:assert/strict');
 const { chromium } = require('playwright-core');
 const base = process.env.BASE_URL || 'http://127.0.0.1:8000';
 const browserArgs = process.env.BROWSER_ARGS ? JSON.parse(process.env.BROWSER_ARGS) : ['--no-sandbox'];
-const iso = offset => new Date(Date.now() - offset).toISOString();
-const snapshot = {
-  generated: iso(0),
-  total: 3,
-  window: 30,
-  days: Array.from({ length: 30 }, (_, index) => ({ date: iso((29 - index) * 86400e3).slice(0, 10), count: index === 29 ? 1 : 0 })),
-  commits: [
-    { sha: 'aaaaaaa', title: 'feat: навигация', date: iso(3600e3), url: 'https://github.com/x/commit/a' },
-    { sha: 'bbbbbbb', title: 'fix: контраст кнопок', date: iso(86400e3), url: 'https://github.com/x/commit/b' },
-    { sha: 'ccccccc', title: 'docs: материалы', date: iso(2 * 86400e3), url: 'https://github.com/x/commit/c' }
-  ]
-};
 let lastOverflow = '';
 /* Кроме булева ответа запоминаем, какой элемент вылез: падение в CI
    должно называть виновника, а не только факт прокрутки. */
@@ -44,8 +32,10 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
     await context.route('**/assets/data/activity.json', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify(snapshot) }));
     const page = await context.newPage(), errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    await page.goto(base + '/', { waitUntil: 'load' });
-    await page.waitForSelector('.feed-item');
+    /* Оболочка (поиск, шторка, таббар) живёт на внутренних страницах;
+       главная v19 «Графит и лайм» проверяется отдельно ниже. */
+    await page.goto(base + '/projects.html', { waitUntil: 'load' });
+    await page.waitForSelector('body.ui-ready');
     assert(await noOverflow(page), overflowMsg('нет горизонтальной прокрутки на 390px'));
     assert((await page.locator('.ui-masthead').boundingBox()).height < 120, 'шапка компактна на мобильном');
     assert.equal(await page.locator('.ui-search-open').getAttribute('aria-label'), 'Поиск по материалам, Ctrl K');
@@ -60,7 +50,7 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
 
     await page.locator('.ui-menu-open').click();
     await page.waitForSelector('.ui-drawer.is-open', { state: 'visible' }).catch(() => null);
-    const drawerLink = page.locator('.ui-drawer a', { hasText: 'Практика' }).first();
+    const drawerLink = page.locator('.ui-drawer a', { hasText: 'Обучение' }).first();
     await drawerLink.click();
     await page.waitForURL('**/stands/index.html');
     assert(await noOverflow(page), overflowMsg('каталог пространств без прокрутки на 390px'));
@@ -71,13 +61,15 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
     await page.goto(base + '/stands/lab-vlan-cisco.html', { waitUntil: 'load' });
     assert(await page.locator('.ui-tabbar').isVisible(), 'на стендах должен быть общий таббар');
     assert.equal(await page.locator('.ui-tabbar a').count(), 5, 'в таббаре пять пунктов и на стенде');
-    assert.equal((await page.locator('.ui-tabbar a[aria-current="page"]').innerText()).trim(), 'Практика',
-      'на стенде активен пункт «Практика»');
+    assert.equal((await page.locator('.ui-tabbar a[aria-current="page"]').innerText()).trim(), 'Обучение',
+      'на стенде активен пункт «Обучение»');
     assert.equal(await page.locator('.ui-subbar').count(), 1, 'подбар раздела должен остаться в разметке');
     assert(!(await page.locator('.ui-subbar').isVisible()), 'на телефоне подбар скрыт — навигация одна');
     const tabbarBox = await page.locator('.ui-tabbar').boundingBox();
     assert(tabbarBox.height >= 44, 'таббар должен быть не ниже 44px: ' + tabbarBox.height);
-    await page.locator('.ui-tabbar a[href="#ui-menu"]').click();
+    /* Таббар ведёт на четыре направления и обзор; полное меню открывает
+       кнопка шторки в шапке. */
+    await page.locator('.ui-menu-open').click();
     await page.waitForFunction(() => document.querySelector('.ui-drawer')?.dataset.open === 'true');
     assert.equal(await page.locator('.ui-drawer-caption', { hasText: 'Раздел стендов' }).count(), 1,
       'в меню должна быть группа «Раздел стендов»');
@@ -88,21 +80,15 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
     assert(await noOverflow(page), overflowMsg('стенд без прокрутки на 390px'));
 
     await page.setViewportSize({ width: 1440, height: 900 });
+    /* Главная v19: свой переключатель темы и общий ключ высоты цвета. */
     await page.goto(base + '/', { waitUntil: 'load' });
-    const toggle = page.locator('[data-ui-theme-toggle]').first();
+    const toggle = page.locator('[data-hn-theme]').first();
     await toggle.click();
     assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'dark');
     await page.reload({ waitUntil: 'load' });
     assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'dark', 'тема переживает перезагрузку');
-    await page.locator('[data-ui-theme-toggle]').first().click();
+    await page.locator('[data-hn-theme]').first().click();
     assert.notEqual(await page.evaluate(() => document.documentElement.dataset.theme), 'dark');
-
-    await page.waitForSelector('.feed-item');
-    assert.equal(await page.locator('[data-activity-chart] i').count(), 14, 'график из 14 столбцов');
-    await page.locator('[data-impact="fix"]').click();
-    assert.equal(await page.locator('.feed-item').count(), 1, 'фильтр по тегу');
-    assert.match(await page.locator('.feed-item h3').first().innerText(), /контраст/);
-    assert.notEqual(await page.locator('[data-activity-count]').innerText(), '—');
 
     /* Каталог: фильтр, поиск и сброс работают на одной разметке во всех витринах.
        Статьи — единственная витрина, которая рисует и строки, и чипы из JSON уже
@@ -270,62 +256,56 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
         assert.fail('горизонтальная прокрутка учебной темы на 360px: ' + path + ': ' + outliers.join(' | '));
       }
     }
-    /* Журнал изменений и тема: отдельный контекст без reduced-motion, чтобы
-       проверить инверсную панель и переключение темы. */
+    /* Главная v19 «Графит и лайм»: квиз-тизер, фильтр проектов, тёмный герой
+       и появление блоков — в отдельном контексте без reduced-motion. */
     const liveContext = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'no-preference' });
     const livePage = await liveContext.newPage(), liveErrors = [];
     livePage.on('pageerror', error => liveErrors.push(error.message));
     await livePage.goto(base + '/', { waitUntil: 'load' });
-    /* Отложенные стили подключаются после load, а у чипа 120-мс transition
-       фона: без паузы успевает сняться стартовое значение кнопки. */
-    await livePage.waitForTimeout(500);
-    /* Журнал изменений — инверсная панель: тёмная в светлой теме,
-       светлая в тёмной, активный чип глиняный. */
-    const journal = await livePage.evaluate(() => {
-      const section = getComputedStyle(document.querySelector('#activity'));
-      const card = getComputedStyle(document.querySelector('#activity .feed-main'));
-      const chip = getComputedStyle(document.querySelector('#activity .feed-filter[aria-pressed="true"]'));
-      const title = getComputedStyle(document.querySelector('#activity h2'));
-      return { bg: section.backgroundColor, card: card.backgroundColor, chipBg: chip.backgroundColor, chipText: chip.color, title: title.color };
-    });
-    /* Chromium возвращает oklch(...) как есть — сверяемся со строкой из токена,
-       а не с sRGB-литералом: палитра живёт в tokens.css в OKLCH. */
-    const cssVar = (page, name) => page.evaluate((n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim(), name);
-    const token = async (name) => normalize(await cssVar(livePage, name));
-    /* Chromium нормализует числа: «0.20» → «0.2», а после transition может
-       вернуть тот же OKLCH как OKLAB — сравниваем цвета по значению, а не строкой. */
-    const normalize = (value) => String(value).replace(/\s+/g, ' ').trim()
-      .replace(/\d*\.\d+/g, (n) => String(Number(n)));
-    const colorParts = (value) => {
-      const s = normalize(value);
-      const lch = s.match(/^oklch\(\s*([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)(?:\s*\/\s*[\d.]+)?\s*\)$/);
-      if (lch) return { l: Number(lch[1]), c: Number(lch[2]), h: Number(lch[3]) };
-      const lab = s.match(/^oklab\(\s*([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)(?:\s*\/\s*[\d.]+)?\s*\)$/);
-      if (!lab) return null;
-      const l = Number(lab[1]), a = Number(lab[2]), b = Number(lab[3]);
-      let h = Math.atan2(b, a) * 180 / Math.PI;
-      if (h < 0) h += 360;
-      return { l, c: Math.hypot(a, b), h };
-    };
-    const assertColor = (actual, expected, message) => {
-      if (normalize(actual) === normalize(expected)) return;
-      const a = colorParts(actual), e = colorParts(expected);
-      const close = a && e && Math.abs(a.l - e.l) <= 0.01 && Math.abs(a.c - e.c) <= 0.015
-        && Math.min(Math.abs(a.h - e.h), 360 - Math.abs(a.h - e.h)) <= 2;
-      assert(close, message + ': ' + actual + ' != ' + expected);
-    };
-    assertColor(journal.bg, await token('--u-inverse'), 'светлая тема: журнал на тёмной панели --u-inverse');
-    assert.notEqual(journal.card, journal.bg, 'карточки журнала должны быть на тон светлее панели');
-    assertColor(journal.chipBg, await token('--u-inverse-accent'), 'активный фильтр журнала — бирюзовый сигнал');
-    assertColor(journal.chipText, await token('--u-inverse'), 'текст активного фильтра — тёмный');
-    assertColor(journal.title, await token('--u-inverse-ink'), 'заголовок журнала — инверсные чернила');
-
-    await livePage.evaluate(() => { document.documentElement.dataset.theme = 'dark'; });
-    await livePage.waitForTimeout(350);
-    assertColor(await livePage.evaluate(() => getComputedStyle(document.querySelector('#activity')).backgroundColor),
-      await token('--u-inverse'), 'тёмная тема: журнал тоже становится светлым');
-    assertColor(await livePage.evaluate(() => getComputedStyle(document.querySelector('#activity .feed-filter[aria-pressed="true"]')).backgroundColor),
-      await token('--u-inverse-accent'), 'тёмная тема: активный чип — бирюзовый');
+    /* Секции ниже первого экрана проявляются при прокрутке (IntersectionObserver). */
+    await livePage.locator('#practice').scrollIntoViewIfNeeded();
+    await livePage.waitForSelector('.hn-reveal.is-in');
+    /* Квиз-тизер: выбор направления показывает результат со ссылкой. */
+    await livePage.locator('.hn-quiz-opt[data-quiz-key="net"]').click();
+    await livePage.waitForSelector('[data-quiz-result]:not([hidden])');
+    assert.match(await livePage.locator('[data-quiz-title]').innerText(), /СетьПолис/, 'подбор направления советует СетьПолис');
+    assert.equal(await livePage.locator('[data-quiz-link]').getAttribute('href'), 'stands/setpolis.html');
+    assert.equal(await livePage.locator('.hn-quiz-opt[data-quiz-key="net"]').getAttribute('aria-pressed'), 'true');
+    /* Фильтр проектов: «кейсы» оставляют два кейса, сброс возвращает все. */
+    const homeProjects = await livePage.locator('[data-hn-project]').count();
+    await livePage.locator('[data-hn-filter="case"]').click();
+    assert.equal(await livePage.locator('[data-hn-project]:visible').count(), 2, 'фильтр «кейсы» оставляет два проекта');
+    assert.equal(await livePage.locator('[data-hn-filter="case"]').getAttribute('aria-pressed'), 'true');
+    await livePage.locator('[data-hn-filter="all"]').click();
+    assert.equal(await livePage.locator('[data-hn-project]:visible').count(), homeProjects, 'сброс возвращает все проекты');
+    /* Герой и тёмные панели живут на токене --hn-dark в обеих темах. */
+    const probeColor = token => livePage.evaluate((name) => {
+      const probe = document.createElement('span');
+      probe.style.color = 'var(' + name + ')';
+      document.body.append(probe);
+      const color = getComputedStyle(probe).color;
+      probe.remove();
+      return color;
+    }, token);
+    for (const theme of ['light', 'dark']) {
+      await livePage.evaluate((value) => { document.documentElement.dataset.theme = value; }, theme);
+      await livePage.waitForTimeout(80);
+      const darkExpected = await probeColor('--hn-dark');
+      for (const selector of ['.hn-hero', '.hn-panel-dark', '.hn-footer']) {
+        const actual = await livePage.evaluate((sel) => getComputedStyle(document.querySelector(sel)).backgroundColor, selector);
+        /* Chromium квантует rgb() на единицу: допускаем расхождение ±1 по каналу. */
+        const parts = value => (String(value).match(/\d+/g) || []).slice(0, 3).map(Number);
+        const [a, e] = [parts(actual), parts(darkExpected)];
+        assert(a.length === 3 && e.length === 3 && a.every((n, i) => Math.abs(n - e[i]) <= 1),
+          theme + ': ' + selector + ' на графите --hn-dark (' + actual + ' vs ' + darkExpected + ')');
+      }
+      const accentExpected = await probeColor('--hn-accent');
+      const accentActual = await livePage.evaluate(() => getComputedStyle(document.querySelector('.hn-btn--accent')).backgroundColor);
+      const rgbParts = value => (String(value).match(/\d+/g) || []).slice(0, 3).map(Number);
+      const [actual, expected] = [rgbParts(accentActual), rgbParts(accentExpected)];
+      assert(actual.length === 3 && expected.length === 3 && actual.every((n, i) => Math.abs(n - expected[i]) <= 3),
+        theme + ': главная кнопка на лайме --hn-accent (' + accentActual + ' vs ' + accentExpected + ')');
+    }
     await livePage.setViewportSize({ width: 360, height: 800 });
     await livePage.waitForTimeout(150);
     assert(await noOverflow(livePage), overflowMsg('главная не даёт горизонтальной прокрутки на 360px'));
@@ -334,6 +314,6 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
 
     await page.setViewportSize({ width: 1440, height: 900 });
     assert.deepEqual(errors, []);
-    console.log('Browser smoke: 360/390 overflow, search dialog, drawer, theme persistence, feed and targets OK');
+    console.log('Browser smoke: 360/390 overflow, search dialog, drawer, theme persistence, home v19 quiz/filter and targets OK');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

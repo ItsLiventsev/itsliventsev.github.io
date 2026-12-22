@@ -153,9 +153,12 @@
     });
   }
 
-  /* ——— Появление блоков при прокрутке ——— */
+  /* ——— Появление блоков при прокрутке ———
+     Секции страницы получают hn-reveal и плавно проявляются, когда входят в
+     кадр. Без JS, при reduced-motion и без IntersectionObserver страница
+     показывается сразу, без анимации. */
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var reveal = Array.prototype.slice.call(doc.querySelectorAll('[data-hn-reveal]'));
+  var reveal = Array.prototype.slice.call(doc.querySelectorAll('main > section:not(.hn-hero)'));
   if (!reduce && 'IntersectionObserver' in window && reveal.length) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -164,7 +167,7 @@
           io.unobserve(entry.target);
         }
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
     reveal.forEach(function (node) {
       node.classList.add('hn-reveal');
       io.observe(node);
