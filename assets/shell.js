@@ -179,6 +179,25 @@
   doc.querySelectorAll('body > .site-nav, body > .header-actions, body > .theme-toggle, body > .lang-btn').forEach(node => node.remove());
 
   const mainCandidate = doc.querySelector('main#main-content, main');
+  /* Разделы со своей оболочкой (главная v21, статьи v23): у них своя шапка,
+     свой сброс стилей и свой слой — общий shell им ничего не строит, чтобы не
+     навешивать чужую шапку поверх родной. */
+  if ((mainCandidate && mainCandidate.closest('.art-page')) || body.querySelector('main .art-article')) {
+    const shellRoot = mainCandidate && mainCandidate.parentElement && mainCandidate.parentElement !== body
+      ? mainCandidate.parentElement : mainCandidate;
+    shellRoot.dataset.uiRoot = 'true';
+    shellRoot.querySelectorAll('footer, .st-footer').forEach(footer => footer.classList.add('ui-footer'));
+    const lastModified = new Date(doc.lastModified);
+    if (!Number.isNaN(lastModified.getTime())) {
+      const pad = value => String(value).padStart(2, '0');
+      const iso = lastModified.getFullYear() + '-' + pad(lastModified.getMonth() + 1) + '-' + pad(lastModified.getDate());
+      const visible = lastModified.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric' });
+      shellRoot.querySelectorAll('time[data-footer-updated]').forEach(el => { el.dateTime = iso; el.textContent = 'Обновлено ' + visible; });
+    }
+    body.classList.add('ui-ready');
+    dcl.dataset.uiReady = 'true';
+    return;
+  }
   let root = doc.querySelector('[data-ui-root], [data-workspace-root], .page-wrap, .st-wrap');
   if (!root && mainCandidate) {
     const parent = mainCandidate.parentElement;

@@ -3,18 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#eceff2">
+<meta name="theme-color" content="#fafaf7">
 <meta name="color-scheme" content="light dark">
-<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#050810");}}catch(e){}})();</script>
+<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#111111");}else{var c=document.querySelector("meta[name=theme-color]");if(c)c.setAttribute("content","#fafaf7");}}catch(e){}})();</script>
 <title>Статьи · itsliventsev</title>
 <meta name="description" content="Публикации, методические материалы и статьи в сборниках конференций: завершённые академические тексты про практикоориентированное обучение и трудоустройство.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="preload" href="/assets/fonts/unbounded-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/tokens.css?v=6e04f6a4">
-<link rel="stylesheet" href="/assets/base.css?v=4dfd43a2">
-<link rel="stylesheet" href="/assets/pages.css?v=b5814264">
+<link rel="stylesheet" href="/assets/articles.css?v=f40b1cb7">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/articles.html">
   <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
@@ -38,89 +36,365 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Статьи","description":"Публикации, методические материалы и статьи в сборниках конференций: завершённые академические тексты про практикоориентированное обучение и трудоустройство.","url":"https://itsliventsev.github.io/articles.html","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"itsliventsev","url":"https://itsliventsev.github.io/"}}</script>
   <!-- SEO:AUTO:END -->
 </head>
-<body>
-<a class="skip-link" href="#main-content">перейти к содержанию</a>
-<main id="main-content">
-  <header class="ui-pagehead">
-    <p class="ui-eyebrow">публикации · методические материалы</p>
-    <h1>Статьи</h1>
-    <p>Завершённые тексты: материалы конференций и методические разработки. То, что прошло редактуру и опубликовано — без черновиков и случайных заметок.</p>
-    <div class="ui-pagehead-meta"><span id="stat-articles">—</span><span id="stat-conf">—</span><span id="stat-minutes">—</span><span id="stat-since">—</span></div>
-  </header>
+<body class="hn art-page art-page--feed art-tone--clay">
+<a class="art-skip" href="#content">перейти к содержанию</a>
 
-  <div class="catalog-toolbar">
-    <div class="catalog-search" data-catalog-search hidden>
-      <label for="catalog-query">Поиск по разделу</label>
-      <div class="ui-search-field">
-        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="/assets/icons.svg#search"></use></svg>
-        <input id="catalog-query" type="search" placeholder="Название или тема" autocomplete="off">
+<header class="art-header art-tone--clay">
+  <div class="art-wrap art-header-inner">
+    <a class="art-brand" href="/">itsliventsev</a>
+    <nav class="art-nav" aria-label="Разделы раздела">
+      <a href="/">Главная</a>
+      <a href="/blog.html">Заметки</a>
+      <a href="/projects.html">Проекты</a>
+      <a href="articles.html" aria-current="page">Статьи</a>
+      <a href="/explainers.html">Объяснения</a>
+    </nav>
+    <div class="art-header-actions">
+      <a class="art-btn art-btn--accent art-btn--sm art-header-cta art-tone--clay" href="#start">Написать о сотрудничестве</a>
+      <button class="art-iconbtn art-theme" type="button" data-art-theme aria-pressed="false" aria-label="Включить тёмную тему">
+        <svg class="art-icon art-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
+        <svg class="art-icon art-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
+      </button>
+      <button class="art-iconbtn art-menu-btn" type="button" data-art-menu-open aria-expanded="false" aria-controls="art-mobile" aria-label="Открыть меню">
+        <svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="art-mobile" id="art-mobile" data-art-mobile aria-label="Разделы раздела" hidden>
+    <a href="/">Главная <span aria-hidden="true">→</span></a>
+    <a href="/blog.html">Заметки <span aria-hidden="true">→</span></a>
+    <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
+    <a href="articles.html">Статьи <span aria-hidden="true">→</span></a>
+    <a href="/explainers.html">Объяснения <span aria-hidden="true">→</span></a>
+    <a class="art-btn art-btn--accent" href="#start">Написать о сотрудничестве</a>
+  </nav>
+</header>
+
+<div data-ui-page>
+<main id="content">
+
+  <section class="art-hero" id="top" aria-labelledby="art-title">
+    <div class="art-wrap art-hero-inner">
+      <div class="art-hero-grid">
+        <div class="art-hero-copy">
+          <p class="art-badge"><i aria-hidden="true"></i>публикации · методические материалы</p>
+          <h1 class="art-title" id="art-title">Исследования о том, как учится <span class="art-title-mark">средний профессионал</span></h1>
+          <p class="art-lede">Завершённые тексты: материалы конференций и методические разработки. То, что прошло редактуру и опубликовано — без черновиков и случайных заметок.</p>
+          <div class="art-hero-actions">
+            <a class="art-btn art-btn--accent art-btn--lg art-tone--clay" href="articles/praktiko-orientirovannoe-obuchenie-i-trudoustroystvo-vypusknikov.html">Читать статью <svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-right"></use></svg></a>
+            <a class="art-btn art-btn--ghost art-btn--lg art-tone--ink" href="#publications">Все публикации</a>
+          </div>
+          <ul class="art-hero-points" aria-label="Коротко о разделе">
+            <li><svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg>сборники конференций</li>
+            <li><svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg>списки литературы</li>
+            <li><svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg>для преподавателей и методистов</li>
+          </ul>
+        </div>
+
+        <div class="art-stage" data-art-stage aria-hidden="true">
+          <span class="art-stage-label"><b>витрина</b> · 2024 — 2026</span>
+          <div class="art-scene" data-art-scene>
+            <div class="art-floor">
+              <div class="art-slab art-slab--a">
+                <b><i></i>СПО</b>
+                <svg viewBox="0 0 86 58" focusable="false"><rect x="4" y="30" width="10" height="24" rx="2"/><rect x="20" y="22" width="10" height="32" rx="2"/><rect x="36" y="14" width="10" height="40" rx="2"/><rect x="52" y="6" width="10" height="48" rx="2"/><path d="M6 22 L82 4"/></svg>
+              </div>
+              <div class="art-slab art-slab--b">
+                <b><i></i>Данные</b>
+                <svg viewBox="0 0 86 58" focusable="false"><circle cx="18" cy="40" r="10"/><circle cx="44" cy="22" r="10"/><circle cx="72" cy="34" r="10"/><path d="M27 34 L35 27 M53 24 L63 30"/></svg>
+              </div>
+              <div class="art-slab art-slab--c">
+                <b><i></i>Методика</b>
+                <svg viewBox="0 0 86 58" focusable="false"><path d="M6 46 L26 30 L44 38 L60 18 L80 8"/><path d="M70 8 H80 V18"/></svg>
+              </div>
+              <span class="art-scene-pin art-scene-pin--1"></span>
+              <span class="art-scene-pin art-scene-pin--2"></span>
+            </div>
+          </div>
+          <span class="art-stage-note"><svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#info"></use></svg>дальше — практика и данные</span>
+        </div>
       </div>
-      <button type="button" data-catalog-clear hidden>Очистить</button>
+
+      <a class="art-scroll" href="#publications">
+        <span class="art-scroll-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Дальше — публикации</span>
+        <svg class="art-icon art-scroll-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-down"></use></svg>
+      </a>
     </div>
-    <div class="catalog-filters" id="pub-filters" role="group" aria-label="Тип публикации">
-      <button class="catalog-filter" type="button" aria-pressed="true" data-catalog-filter="all">Все</button>
+  </section>
+
+  <section class="art-section-pad art-band art-tone--steel" id="publications" aria-labelledby="pub-title">
+    <div class="art-wrap">
+      <div class="art-head">
+        <div>
+          <p class="art-eyebrow">01 · публикации</p>
+          <h2 class="art-h2" id="pub-title">Лента <span class="art-mark">публикаций</span></h2>
+          <p class="art-lede">Каждая карточка — завершённый текст с источниками. Сначала читайте аннотацию, затем переходите к статье: внутри — рисунки, ключевые цифры и полный список литературы.</p>
+        </div>
+        <a class="art-link" href="feed.xml">RSS-лента <span aria-hidden="true">→</span></a>
+      </div>
+
+      <div class="art-facts" aria-label="Ключевые факты о разделе">
+        <div class="art-fact art-tone--clay"><small>формат</small><strong>сборники конференций</strong><span>полные тексты с источниками и методической рамкой</span></div>
+        <div class="art-fact art-tone--steel"><small>что внутри</small><strong>рисунки и таблицы</strong><span>данные трудоустройства, сроки обучения, средние баллы</span></div>
+        <div class="art-fact art-tone--olive"><small>для кого</small><strong>преподаватели и методисты</strong><span>СПО, производственная практика, трудоустройство выпускников</span></div>
+      </div>
+
+      <div class="art-toolbar">
+        <div class="art-search" data-catalog-search hidden>
+          <label for="catalog-query">Поиск по разделу</label>
+          <div class="art-search-field">
+            <svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg>
+            <input id="catalog-query" type="search" placeholder="Название, тема или ключевое слово" autocomplete="off">
+          </div>
+          <button type="button" data-catalog-clear hidden>Очистить</button>
+        </div>
+        <div class="art-chips" aria-label="Фильтр по типу публикации">
+          <span class="art-chips-label">тип</span>
+          <div class="art-chips" id="pub-filters" role="group" aria-label="Тип публикации">
+            <button class="art-chip" type="button" aria-pressed="true" data-catalog-filter="all">Все</button>
+          </div>
+        </div>
+        <p class="art-status" data-catalog-status role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="art-feed" data-catalog-list id="pub-list" aria-live="polite">
+        <div class="catalog-empty">Загружаю список публикаций…</div>
+        <noscript>
+          <a class="art-paper" href="articles/praktiko-orientirovannoe-obuchenie-i-trudoustroystvo-vypusknikov.html"><span class="art-paper-kicker"><span class="art-paper-index">01</span><span>конференция · 2024</span><span>сборник «Актуальные вопросы образования»</span><span>≈ 10 мин</span></span><span class="art-paper-title">Практикоориентированное формирование знаний</span><span class="art-paper-desc">Статья о практикоориентированности в системе СПО и её влиянии на трудоустройство выпускников: стандарты 2023–2024, статистика и прогнозы.</span><span class="art-paper-foot"><span class="art-paper-cta">Читать статью <span class="art-paper-arrow" aria-hidden="true"><svg class="art-icon" viewBox="0 0 24 24" focusable="false"><use href="/assets/icons.svg#arrow-right"></use></svg></span></span></span></a>
+        </noscript>
+      </div>
+
+      <p class="art-feed-empty" data-catalog-empty hidden>Под этот фильтр или запрос публикаций нет. Попробуйте другой запрос — или откройте <a href="articles/praktiko-orientirovannoe-obuchenie-i-trudoustroystvo-vypusknikov.html">первую статью</a>.</p>
+
+      <p class="art-status">Статьи отличаются от заметок: это вычитанные тексты с источниками и методической рамкой. Заметки живут в <a class="art-link" href="blog.html">отдельной ленте <span aria-hidden="true">→</span></a>.</p>
     </div>
-    <p class="catalog-status" data-catalog-status role="status" aria-live="polite"></p>
-  </div>
+  </section>
 
-  <div class="catalog" data-catalog-list id="pub-list" aria-live="polite">
-    <div class="catalog-empty">Загружаю список публикаций…</div>
-    <noscript><a class="catalog-row" href="articles/praktiko-orientirovannoe-obuchenie-i-trudoustroystvo-vypusknikov.html"><span class="catalog-index">01</span><span><span class="catalog-title">Практикоориентированное формирование знаний</span><span class="catalog-desc">Статья о практикоориентированности в системе СПО и её влиянии на трудоустройство выпускников.</span></span><span class="catalog-side"><span class="ui-tag">конференция</span><span class="catalog-arrow" aria-hidden="true">↗</span></span></a></noscript>
-  </div>
+  <section class="art-section-pad art-tone--olive" id="topics" aria-labelledby="topics-title">
+    <div class="art-wrap">
+      <div class="art-head">
+        <div>
+          <p class="art-eyebrow">02 · подход</p>
+          <h2 class="art-h2" id="topics-title">Как устроена <span class="art-mark">работа</span> автора</h2>
+          <p class="art-lede">Три темы, которые держат тексты вместе: от стандартов и практики — к данным и прогнозу рынка труда.</p>
+        </div>
+      </div>
+      <div class="art-themes">
+        <article class="art-theme art-tone--clay">
+          <span class="art-theme-mark" aria-hidden="true"><svg class="art-icon" viewBox="0 0 24 24" focusable="false"><use href="/assets/icons.svg#cap"></use></svg></span>
+          <h3>СПО и стандарты</h3>
+          <p>Как меняются ФГОС, часы практики и сроки освоения программы — и что это значит для колледжей и предприятий.</p>
+          <span class="art-theme-meta"><b>ФГОС</b> · с 2023 года</span>
+        </article>
+        <article class="art-theme art-tone--steel">
+          <span class="art-theme-mark" aria-hidden="true"><svg class="art-icon" viewBox="0 0 24 24" focusable="false"><use href="/assets/icons.svg#projects"></use></svg></span>
+          <h3>Данные и трудоустройство</h3>
+          <p>Динамика занятости выпускников по профилю, распределение обучающихся по предприятиям и средний балл поступления.</p>
+          <span class="art-theme-meta"><b>статистика</b> · 2021–2024</span>
+        </article>
+        <article class="art-theme art-tone--plum">
+          <span class="art-theme-mark" aria-hidden="true"><svg class="art-icon" viewBox="0 0 24 24" focusable="false"><use href="/assets/icons.svg#award"></use></svg></span>
+          <h3>Прогноз и рынок</h3>
+          <p>Куда движется спрос на технических специалистов и почему ИТ-направления идут по другому сценарию.</p>
+          <span class="art-theme-meta"><b>прогноз</b> · на несколько лет</span>
+        </article>
+      </div>
+    </div>
+  </section>
 
-  <p class="catalog-empty" data-catalog-empty hidden>Под этот фильтр или запрос публикаций нет.</p>
+  <section class="art-section-pad art-band art-tone--clay" id="audience" aria-labelledby="aud-title">
+    <div class="art-wrap">
+      <div class="art-head">
+        <div>
+          <p class="art-eyebrow">03 · кому подойдёт</p>
+          <h2 class="art-h2" id="aud-title">Для <span class="art-mark">профессионалов</span>, а не только для студентов</h2>
+        </div>
+      </div>
+      <div class="art-aud">
+        <div class="art-aud-main">
+          <h3>Преподавателям и методистам</h3>
+          <p>Готовые тексты для обсуждения на педсовете, в методическом объединении и в работе с работодателями. Можно ссылаться в рабочей документации.</p>
+          <ul class="art-aud-list">
+            <li><svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg>сравнение старых и новых сроков обучения</li>
+            <li><svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg>два рисунка с данными по годам и профилям</li>
+            <li><svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg>список литературы с точными выходными данными</li>
+          </ul>
+        </div>
+        <aside class="art-aud-side">
+          <h3>Где читают</h3>
+          <p>Если пришли с конференции, из сборника или по ссылке от коллеги — начните с аннотации и оглавления, затем откройте нужный раздел.</p>
+          <ul>
+            <li><a href="#publications">Публикации раздела <span aria-hidden="true">→</span></a></li>
+            <li><a href="blog.html">Заметки и материалы <span aria-hidden="true">→</span></a></li>
+            <li><a href="projects.html">Проекты <span aria-hidden="true">→</span></a></li>
+            <li><a href="/stands/glossary.html">Словарь терминов <span aria-hidden="true">→</span></a></li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
 
-  <p class="catalog-note">Статьи отличаются от заметок: это вычитанные тексты с источниками и методической рамкой. Заметки живут в <a href="blog.html">отдельной ленте</a>.</p>
+  <section class="art-section-pad art-tone--plum" id="start" aria-labelledby="cta-title">
+    <div class="art-wrap">
+      <div class="art-cta">
+        <div>
+          <h2 id="cta-title">Нужна статья, рецензия или <span class="art-mark">методический разбор</span>?</h2>
+          <p>Пишите: разберём тему, подберём выход на конференцию или сборник и соберём текст вместе.</p>
+        </div>
+        <a class="art-btn art-btn--accent art-btn--lg art-tone--plum" href="/#contact">Написать автору <svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-right"></use></svg></a>
+      </div>
+    </div>
+  </section>
 
-  <footer class="ui-footer">
-    <span>© 2026 itsliventsev · Публикации</span>
-    <nav aria-label="Служебная навигация"><a href="index.html">Главная</a><a href="blog.html">Заметки</a><a href="projects.html">Проекты</a><a href="feed.xml">RSS</a><a href="/about.html">О себе</a><a href="/explainers.html">Объяснения</a></nav>
-    <time data-footer-updated></time>
-  </footer>
 </main>
+
+<footer class="art-footer">
+  <div class="art-wrap">
+    <div class="art-foot-grid">
+      <div class="art-foot-brand">
+        <a class="art-brand" href="/">itsliventsev</a>
+        <p>Публикации о среднем профессиональном образовании, производственной практике и трудоустройстве выпускников.</p>
+      </div>
+      <nav aria-label="Разделы сайта">
+        <p class="art-foot-caption">разделы</p>
+        <ul>
+          <li><a href="/">Главная</a></li>
+          <li><a href="/blog.html">Заметки</a></li>
+          <li><a href="/projects.html">Проекты</a></li>
+          <li><a href="/explainers.html">Объяснения</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Информация">
+        <p class="art-foot-caption">информация</p>
+        <ul>
+          <li><a href="/about.html">О себе</a></li>
+          <li><a href="/#contact">Контакты</a></li>
+          <li><a href="/sitemap.html">Карта сайта</a></li>
+          <li><a href="feed.xml">RSS</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Служебное">
+        <p class="art-foot-caption">служебное</p>
+        <ul>
+          <li><a href="/articles.html">Статьи</a></li>
+          <li><a href="/admin.html">Кабинет</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="art-foot-bottom">
+      <span>© 2026 itsliventsev · Публикации</span>
+      <time data-footer-updated></time>
+    </div>
+  </div>
+</footer>
+</div>
+
+<script src="/assets/shell.js?v=e84c713d"></script>
+<script src="/assets/catalog.js?v=6c3783c6"></script>
 <script>
 (function(){
-  var labels={conference:'конференция',methodical:'методический материал',book:'книга / сборник'};
-  var list=document.getElementById('pub-list'), filters=document.getElementById('pub-filters');
-  var posts=[];
-  var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
-  var date=function(s){if(!s)return '';if(/^\d{4}$/.test(s))return s;var d=new Date(s+'T00:00:00');return isNaN(d)?s:d.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});};
-  function render(){
-    var items=posts;
-    list.innerHTML=items.length?items.map(function(p,i){
-      var meta=[];
-      if(p.date)meta.push(esc(date(p.date)));
-      if(p.readtime)meta.push('≈ '+esc(p.readtime));
-      if(p.source)meta.push(esc(p.source));
-      return '<a class="catalog-row" data-catalog-tags="'+esc(p.type||'')+'" href="articles/'+esc(p.file)+'">'
-        +'<span class="catalog-index">'+String(i+1).padStart(2,'0')+'</span>'
-        +'<span><span class="catalog-title">'+esc(p.title)+'</span>'
-        +(p.excerpt?'<span class="catalog-desc">'+esc(p.excerpt)+'</span>':'')
-        +'<span class="catalog-meta">'+meta.join('<span aria-hidden="true">·</span>')
-        +(p.tags&&p.tags.length?'<span aria-hidden="true">·</span><span>'+p.tags.map(esc).join(', ')+'</span>':'')+'</span></span>'
-        +'<span class="catalog-side"><span class="ui-tag">'+esc(labels[p.type]||p.type)+'</span><span class="catalog-arrow" aria-hidden="true">↗</span></span></a>';
-    }).join(''):'<div class="catalog-empty">В этой категории пока нет публикаций.</div>';
+  'use strict';
+  var doc = document;
+  var root = doc.documentElement;
+  var body = doc.body;
+  var dcl = root;
+  var THEME_KEY = 'itsliventsev-theme';
+  var META = doc.querySelector('meta[name="theme-color"]');
+  function paintTheme(theme){
+    if (theme === 'dark') dcl.setAttribute('data-theme', 'dark'); else dcl.removeAttribute('data-theme');
+    if (META) META.setAttribute('content', theme === 'dark' ? '#111111' : '#fafaf7');
+    doc.querySelectorAll('[data-art-theme]').forEach(function(button){ button.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false'); button.setAttribute('aria-label', theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'); });
   }
-  fetch('articles/posts.json').then(function(r){if(!r.ok)throw Error(r.status);return r.json();}).then(function(data){
-    posts=Array.isArray(data)?data.filter(function(p){return p&&p.status!=='draft';}):[];
-    document.getElementById('stat-articles').textContent=posts.length+' '+(posts.length===1?'публикация':'публикации');
-    var conf=posts.filter(function(p){return p.type==='conference';}).length;
-    var confWord=conf%10===1&&conf%100!==11?'конференция':(conf%10>=2&&conf%10<=4&&(conf%100<12||conf%100>14)?'конференции':'конференций');
-    document.getElementById('stat-conf').textContent=conf?conf+' '+confWord:'';
-    var minutes=posts.reduce(function(n,p){return n+(parseInt(String(p.readtime||'').match(/\d+/)||0,10)||0);},0);
-    document.getElementById('stat-minutes').textContent=minutes?minutes+' мин чтения':'—';
-    var years=posts.map(function(p){return String(p.date||'').match(/\d{4}/);}).filter(Boolean).map(function(x){return Number(x[0]);});
-    var since=document.getElementById('stat-since');
-    if (since) since.textContent=years.length?'с '+Math.min.apply(null,years)+' года':'';
-    var types=Array.from(new Set(posts.map(function(p){return p.type;})));
-    filters.innerHTML='<button class="catalog-filter" type="button" aria-pressed="true" data-catalog-filter="all">Все</button>'+types.map(function(t){return '<button class="catalog-filter" type="button" aria-pressed="false" data-catalog-filter="'+esc(t)+'">'+esc(labels[t]||t)+'</button>';}).join('');
+  doc.querySelectorAll('[data-art-theme]').forEach(function(button){
+    button.addEventListener('click', function(){
+      var next = dcl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      paintTheme(next);
+    });
+  });
+  try { var saved = localStorage.getItem(THEME_KEY); if (saved === 'dark' || saved === 'light') paintTheme(saved); else paintTheme(dcl.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'); } catch (e) { paintTheme(dcl.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'); }
+
+  var open = doc.querySelector('[data-art-menu-open]');
+  var mobile = doc.querySelector('[data-art-mobile]');
+  if (open && mobile) {
+    open.addEventListener('click', function(){
+      var hidden = mobile.hasAttribute('hidden');
+      if (hidden) mobile.removeAttribute('hidden'); else mobile.setAttribute('hidden', '');
+      open.setAttribute('aria-expanded', hidden ? 'true' : 'false');
+    });
+    mobile.addEventListener('click', function(event){ if (event.target.closest('a')) { mobile.setAttribute('hidden', ''); open.setAttribute('aria-expanded', 'false'); } });
+    doc.addEventListener('keydown', function(event){ if (event.key === 'Escape' && !mobile.hasAttribute('hidden')) { mobile.setAttribute('hidden', ''); open.setAttribute('aria-expanded', 'false'); open.focus(); } });
+  }
+
+  /* 3D-сцена: наклон за указателем на десктопе */
+  var stage = doc.querySelector('[data-art-stage]');
+  var scene = doc.querySelector('[data-art-scene]');
+  if (stage && scene && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    stage.addEventListener('pointermove', function(event){
+      var box = stage.getBoundingClientRect();
+      var rx = ((event.clientY - box.top) / box.height - 0.5) * -10;
+      var rz = ((event.clientX - box.left) / box.width - 0.5) * 12;
+      scene.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+      scene.style.setProperty('--rz', rz.toFixed(2) + 'deg');
+    });
+    stage.addEventListener('pointerleave', function(){ scene.style.setProperty('--rx', '0deg'); scene.style.setProperty('--rz', '0deg'); });
+  }
+
+  body.classList.add('art-js');
+
+  /* Лента публикаций: данные из articles/posts.json, разметка — на контракте data-catalog-* */
+  var labels = { conference: 'конференция', methodical: 'методический материал', book: 'книга / сборник' };
+  var kindByType = { conference: 'conference', methodical: 'method', book: 'book' };
+  var year = function(s){ var m = String(s || '').match(/\d{4}/); return m ? m[0] : ''; };
+  var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var cover = function(type){
+    if (type === 'conference') return '<svg viewBox="0 0 300 120" focusable="false"><rect x="14" y="68" width="22" height="40" rx="4"/><rect x="52" y="52" width="22" height="56" rx="4"/><rect x="90" y="36" width="22" height="72" rx="4"/><rect x="128" y="20" width="22" height="88" rx="4"/><path d="M18 60 L160 14"/><circle cx="228" cy="44" r="22"/><path d="M228 22 V66 M206 44 H250"/><path d="M196 84 H284 M196 96 H258"/></svg>';
+    if (type === 'methodical') return '<svg viewBox="0 0 300 120" focusable="false"><path d="M40 30 H132 V100 H40 Z"/><path d="M168 30 H260 V100 H168 Z"/><path d="M58 52 H114 M58 68 H106 M58 84 H96"/><path d="M186 52 H242 M186 68 H234 M186 84 H224"/><path d="M132 65 H168"/></svg>';
+    return '<svg viewBox="0 0 300 120" focusable="false"><path d="M30 100 H270 M48 100 V20 M48 100 H270"/><path d="M70 78 L120 52 L166 68 L214 36 L252 24"/><circle cx="120" cy="52" r="4"/><circle cx="214" cy="36" r="4"/></svg>';
+  };
+  var posts = [];
+  var list = doc.getElementById('pub-list');
+  var filters = doc.getElementById('pub-filters');
+  var status = doc.querySelector('[data-catalog-status]');
+  var toneOf = function(type, i){ if (i === 0) return 'clay'; return type === 'methodical' ? 'olive' : type === 'book' ? 'plum' : 'clay'; };
+  function render(){
+    if (!posts.length) return;
+    list.innerHTML = posts.map(function(p, i){
+      var type = p.type || 'conference';
+      var meta = [];
+      if (p.date) meta.push('<span>' + esc(year(p.date) || p.date) + '</span>');
+      if (p.readtime) meta.push('<span>≈ ' + esc(p.readtime) + '</span>');
+      if (p.source) meta.push('<span>' + esc(p.source) + '</span>');
+      var tags = (p.tags || []).map(function(t){ return '<span class="art-tag">' + esc(t) + '</span>'; }).join('');
+      var href = 'articles/' + esc(p.file);
+      var extra = '';
+      if (p.pdf) extra += '<a href="' + esc(p.pdf) + '" aria-label="Скачать PDF: ' + esc(p.title) + '"><svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#document"></use></svg></a>';
+      return '<a class="art-paper' + (i === 0 ? ' art-paper--lead' : '') + ' art-tone--' + toneOf(type, i) + '" data-catalog-tags="' + esc(type) + '" href="' + href + '">'
+        + (i === 0
+          ? '<span class="art-paper-cover" aria-hidden="true"><span class="art-paper-stamp">' + 'ведущая публикация' + '</span>' + cover(type) + '</span>'
+          : '')
+        + '<span class="art-paper-body">'
+        +   '<span class="art-paper-kicker"><span class="art-paper-index">' + String(i + 1).padStart(2, '0') + '</span><span>' + esc(labels[type] || type) + (p.date ? ' · ' + esc(year(p.date) || p.date) : '') + '</span></span>'
+        +   '<span class="art-paper-title">' + esc(p.title) + '</span>'
+        +   (p.excerpt ? '<span class="art-paper-desc">' + esc(p.excerpt) + '</span>' : '')
+        +   '<span class="art-paper-meta">' + meta.join('<span class="art-dot" aria-hidden="true"></span>') + '</span>'
+        +   (tags ? '<span class="art-tags">' + tags + '</span>' : '')
+        +   '<span class="art-paper-foot"><span class="art-paper-cta">Читать статью <span class="art-paper-arrow" aria-hidden="true"><svg class="art-icon" viewBox="0 0 24 24" focusable="false"><use href="/assets/icons.svg#arrow-right"></use></svg></span></span>' + (extra ? '<span class="art-paper-extra">' + extra + '</span>' : '') + '</span>'
+        + '</span>'
+        + '</a>';
+    }).join('');
+  }
+  fetch('articles/posts.json').then(function(r){ if (!r.ok) throw Error(r.status); return r.json(); }).then(function(data){
+    posts = Array.isArray(data) ? data.filter(function(p){ return p && p.status !== 'draft'; }) : [];
+    var types = Array.from(new Set(posts.map(function(p){ return p.type; })));
+    filters.innerHTML = '<button class="art-chip" type="button" aria-pressed="true" data-catalog-filter="all">Все</button>' + types.map(function(t){ return '<button class="art-chip" type="button" aria-pressed="false" data-catalog-filter="' + esc(t) + '">' + esc(labels[t] || t) + '</button>'; }).join('');
     render();
+    if (doc.dispatchEvent) doc.dispatchEvent(new Event('art:ready'));
   }).catch(function(){
-    list.innerHTML='<div class="catalog-empty">Не удалось загрузить список. <a href="sitemap.html">Открыть карту сайта</a>.</div>';
+    list.innerHTML = '<div class="art-feed-empty">Не удалось загрузить список. <a href="sitemap.html">Открыть карту сайта</a>.</div>';
   });
 })();
 </script>
-<script src="/assets/catalog.js?v=6c3783c6" defer></script>
-<script src="/assets/shell.js?v=86f93b52" defer></script>
 </body>
 </html>

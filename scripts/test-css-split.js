@@ -14,7 +14,8 @@ const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 
 /* sheet → префиксы классов, которые он обслуживает */
 const OPTIONAL = {
-  'assets/knowledge.css': ['kn-']
+  'assets/knowledge.css': ['kn-'],
+  'assets/articles.css': ['art-']
 };
 
 /* Слои, которые обязаны остаться в общем файле: мост нужен и заметкам, и стендам. */
@@ -50,7 +51,9 @@ for (const [sheet, prefixes] of Object.entries(OPTIONAL)) {
   /* 2. Подключение совпадает с использованием. */
   for (const file of pages()) {
     const source = read(file);
-    const uses = prefixes.some((prefix) => new RegExp('class="[^"]*\\b' + prefix).test(source));
+    /* .u-art-* (иллюстрации оболочки) — другой класс, не слой статей: проверяем
+       токен класса, а не подстроку «art-» внутри другого имени. */
+    const uses = prefixes.some((prefix) => new RegExp('class="(?:[^"]*\\s)?' + prefix).test(source));
     const isLinked = source.includes('/' + sheet);
     if (uses && !isLinked) problems.push(file + ': использует .' + prefixes.join('/') + '* без ' + base);
     if (isLinked && !uses) problems.push(file + ': подключает ' + base + ' без единого класса этого файла');
@@ -88,6 +91,9 @@ for (const sheet of ['assets/home.css', 'assets/cases.css']) {
   for (const name of classes) for (const file of users.get(name) || []) audience.add(file);
   for (const file of routes(ROOT)) {
     const linked = read(file).includes('/' + sheet);
+    /* Самостоятельные разделы (главная v21, статьи v23) не подключают общие слои
+       кейсов и главной: у них свои токены и своя оболочка. */
+    if (sheet === 'assets/cases.css' && /^articles\//.test(file) && read(file).includes('/assets/articles.css')) continue;
     if (audience.has(file) && !linked) problems.push(file + ': нужны стили ' + sheet);
     if (!audience.has(file) && linked) problems.push(file + ': лишний слой ' + sheet);
   }

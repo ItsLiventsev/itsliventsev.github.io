@@ -46,6 +46,18 @@ let HOME_META = null;
   const darkMeta = pick(dark && dark[1]);
   if (lightMeta && darkMeta) HOME_META = { light: lightMeta, dark: darkMeta };
 }
+/* Раздел статей (v23) живёт на том же слое токенов --hn-bg: витрина и статьи
+   берут theme-color из своего слоя assets/articles.css. */
+let ART_META = null;
+{
+  const artCss = fs.readFileSync(path.join(ROOT, 'assets/articles.css'), 'utf8');
+  const light = artCss.match(/body\.hn \{([\s\S]*?)\n\}/);
+  const dark = artCss.match(/html\[data-theme="dark"\] body\.hn \{([\s\S]*?)\n\}/);
+  const pick = src => (src && src.match(/--hn-bg:\s*(#[0-9a-fA-F]{6})/) || [])[1];
+  const lightMeta = pick(light && light[1]);
+  const darkMeta = pick(dark && dark[1]);
+  if (lightMeta && darkMeta) ART_META = { light: lightMeta, dark: darkMeta };
+}
 
 const tokens = fs.readFileSync(path.join(ROOT, 'assets/tokens.css'), 'utf8');
 const lightBlock = tokens.match(/:root\[data-theme="light"\]\s*\{/);
@@ -96,9 +108,13 @@ for (const file of pages()) {
   /* Порядок: тема ставится инлайновым скриптом до таблиц стилей, иначе тёмная
      тема мигает светлой на первой отрисовке. */
   const isHome = file === 'index.html' && !!HOME_META;
+  const isArt = (file === 'articles.html' || file.startsWith('articles/')) && source.includes('/assets/articles.css') && !!ART_META;
+  const expectedLight = isHome ? HOME_META.light : isArt ? ART_META.light : LIGHT_PAPER;
+  const expectedDark = isHome ? HOME_META.dark : isArt ? ART_META.dark : DARK_PAPER;
+  const sourceNote = isHome ? '--hn-bg главной ' : isArt ? '--hn-bg раздела статей ' : '--u-paper ';
   const themeColor = headHtml.match(/name="theme-color" content="([^"]+)"/);
-  if (themeColor && themeColor[1].toLowerCase() !== (isHome ? HOME_META.light : LIGHT_PAPER).toLowerCase()) {
-    problems.push(file + ': theme-color ' + themeColor[1] + ' не совпадает с ' + (isHome ? '--hn-bg главной ' + HOME_META.light : '--u-paper ' + LIGHT_PAPER));
+  if (themeColor && themeColor[1].toLowerCase() !== expectedLight.toLowerCase()) {
+    problems.push(file + ': theme-color ' + themeColor[1] + ' не совпадает с ' + sourceNote + expectedLight);
   }
   const scheme = headHtml.match(/name="color-scheme" content="([^"]+)"/);
   if (scheme && scheme[1] !== 'light dark') {
@@ -111,8 +127,8 @@ for (const file of pages()) {
   }
   /* Скрипт темы перекрашивает статус-бар в тёмной теме — значение тоже из токенов. */
   const darkLiteral = headHtml.match(/m\.setAttribute\("content",\s*"(#[0-9a-fA-F]{6})"\)/);
-  if (darkLiteral && darkLiteral[1].toLowerCase() !== (isHome ? HOME_META.dark : DARK_PAPER).toLowerCase()) {
-    problems.push(file + ': тёмный theme-color ' + darkLiteral[1] + ' не совпадает с ' + (isHome ? '--hn-bg главной ' + HOME_META.dark : '--u-paper ' + DARK_PAPER));
+  if (darkLiteral && darkLiteral[1].toLowerCase() !== expectedDark.toLowerCase()) {
+    problems.push(file + ': тёмный theme-color ' + darkLiteral[1] + ' не совпадает с ' + sourceNote + expectedDark);
   }
 }
 

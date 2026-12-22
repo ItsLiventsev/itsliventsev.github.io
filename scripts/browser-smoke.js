@@ -95,28 +95,28 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
        после загрузки: здесь проверяется, что контракт видит новую разметку. */
     await page.goto(base + '/articles.html', { waitUntil: 'load' });
     await page.waitForFunction(() => document.querySelector('[data-catalog-search]')?.hidden === false);
-    const articleRows = page.locator('#pub-list .catalog-row');
+    const articleRows = page.locator('#pub-list [data-catalog-tags]');
     await articleRows.first().waitFor();
     const articleTotal = await articleRows.count();
     const articleChips = page.locator('#pub-filters [data-catalog-filter]');
     const articleStatus = page.locator('[data-catalog-status]');
     if (await articleChips.count() > 1) {
       await articleChips.nth(1).click();
-      const narrowed = await page.locator('#pub-list .catalog-row:visible').count();
+      const narrowed = await page.locator('#pub-list [data-catalog-tags]:visible').count();
       assert(narrowed >= 1 && narrowed <= articleTotal, 'фильтр статей сужает список');
       assert.match(await articleStatus.innerText(), /Найдено: \d+/, 'чип, нарисованный скриптом, обновляет статус');
       assert.equal(await articleChips.nth(1).getAttribute('aria-pressed'), 'true', 'выбранный чип нажат');
       assert.equal(await articleChips.first().getAttribute('aria-pressed'), 'false');
       await articleChips.first().click();
-      assert.equal(await page.locator('#pub-list .catalog-row:visible').count(), articleTotal, 'сброс возвращает все статьи');
+      assert.equal(await page.locator('#pub-list [data-catalog-tags]:visible').count(), articleTotal, 'сброс возвращает все статьи');
       assert.equal(await articleStatus.innerText(), '', 'без фильтра статус пуст');
     }
     await page.locator('[data-catalog-search] input').fill('нет такой статьи');
-    assert.equal(await page.locator('#pub-list .catalog-row:visible').count(), 0, 'поиск по статьям находит пусто');
+    assert.equal(await page.locator('#pub-list [data-catalog-tags]:visible').count(), 0, 'поиск по статьям находит пусто');
     assert.match(await articleStatus.innerText(), /Ничего не найдено/, 'пустой результат объяснён');
     assert.equal(await page.locator('[data-catalog-empty]').isVisible(), true, 'заглушка видна на пустом результате');
     await page.locator('[data-catalog-clear]').click();
-    assert.equal(await page.locator('#pub-list .catalog-row:visible').count(), articleTotal, 'очистка возвращает список');
+    assert.equal(await page.locator('#pub-list [data-catalog-tags]:visible').count(), articleTotal, 'очистка возвращает список');
     assert.equal(await page.locator('[data-catalog-empty]').isVisible(), false, 'заглушка снова спрятана');
 
     /* Проекты: два раздела, фильтр по типу, пустой раздел сворачивается. */

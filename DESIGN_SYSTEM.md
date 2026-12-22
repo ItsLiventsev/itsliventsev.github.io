@@ -266,11 +266,11 @@ Golos Text 16 px; длинное чтение — 18 px / 1.68; кикеры и 
 
 ### 3.3 Счётчиков на главной нет
 
-Плитки чисел `.home-stats` и счётчики у пространств убраны: числа работ, маршрутов, терминов
-и заметок не живут в разметке главной, чтобы их не обновлять после каждой новой работы.
-Числа считает `scripts/lib/site-stats.js`, `test-stats.js` следит, что счётчики не вернулись
-в HTML, а каталог проектов и хаб стендов показывают их только в служебных подписях.
-Подбор направления `.hn-quiz` устроен так же, как табы каталога: нативные кнопки
+Плитки чисел из героя и счётчики у карточек пространств убраны: числа работ, маршрутов,
+терминов и заметок не живут в разметке главной, чтобы их не обновлять после каждой новой
+работы. Числа считает `scripts/lib/site-stats.js`, `test-stats.js` следит, что счётчики
+не вернулись в HTML, а каталог проектов и хаб стендов показывают их только в служебных
+подписях. Подбор направления `.hn-quiz` устроен так же, как табы каталога: нативные кнопки
 `aria-pressed`, без JS остаётся список пространств в секции практики.
 
 ### 3.3а Прокрутка: зацепка и «подглядывание» следующего блока
@@ -350,6 +350,58 @@ FAQ — `ink`, призыв — `clay`. Дальше по странице, с �
 Шапка главной — `.hn-header` / `.hn-header-inner` / `.hn-nav` / `.hn-header-actions` /
 `.hn-iconbtn` / `.hn-menu-btn` и мобильное меню `.hn-mobile`; скрипт — `assets/home-v19.js`
 (тема, меню, квиз, фильтр, `hn-reveal` через `IntersectionObserver`).
+
+### 3.4б Раздел статей «Аудитория публикаций» (v23, `assets/articles.css`)
+
+Раздел статей — второй самостоятельный слой на той же чёрно-белой основе: собственные
+токены `--hn-*` (те же значения, что у главной, плюс шрифт JetBrains Mono для чисел,
+графиков и корпусной выжимки), своя шапка `.art-header` / `.art-header-inner` / `.art-nav` /
+`.art-header-actions` / `.art-iconbtn` / `.art-theme` / `.art-menu-btn` / `.art-mobile`,
+свой подвал `.art-footer` и `.art-foot-grid`. Свои имена нужны, чтобы слой был целым
+сам по себе и не делил правила с главной: у него нет общего `shell.js`-каркаса — только
+лёгкий `catalog.js` для поиска и фильтра. Классы оболочки повторяют главную один в один:
+`.art-wrap`, `.art-section-pad`, `.art-head`, `.art-eyebrow`, `.art-h2`, `.art-mark`,
+`.art-lede`, `.art-link`, `.art-btn` (`.art-btn--accent`, `.art-btn--ghost`, `.art-btn--lg`,
+`.art-btn--sm`), `.art-icon`, `.art-skip`, `.art-sr`, `.art-tone--*`, `.art-band`,
+`.art-scroll` / `.art-scroll-dots` / `.art-scroll-arrow` и `@keyframes art-dot`, `art-bob`.
+
+**Витрина `/articles.html`.** Герой `.art-hero`: бейдж `.art-badge`, заголовок `.art-title`
+с маркером `.art-title-mark`, лид `.art-lede`, действия `.art-hero-actions`, три пункта
+`.art-hero-points` и 3D-витрина `.art-stage` — изометрический этаж `.art-scene` /
+`.art-floor` с тремя плитами-слоями `.art-slab` (`--a`, `--b`, `--c`, у каждой своя
+SVG-диаграмма и подпись) и точками-маркерами `.art-scene-pin`. Сцена собирается через
+`perspective: 1100px` и `transform-style: preserve-3d`, слегка наклоняется за указателем
+(переменные `--rx`/`--rz`), в `prefers-reduced-motion` анимация `art-float` выключена.
+Ключевые факты — `.art-facts` / `.art-fact`; панель поиска и фильтра `.art-toolbar` /
+`.art-search` / `.art-search-field` / `.art-chip` / `.art-status` держит контракт
+`data-catalog-*`; лента `.art-feed` — карточки `.art-paper` (первая `.art-paper--lead`
+с обложкой `.art-paper-cover`, `.art-paper-stamp`, `.art-paper-kicker`, `.art-paper-body`,
+`.art-paper-title`, `.art-paper-desc`, `.art-paper-meta`, `.art-tags` / `.art-tag`,
+`.art-paper-foot`, `.art-paper-cta`, `.art-paper-arrow`), пустое состояние `.art-feed-empty`.
+Темы `.art-themes` / `.art-theme` (метка `.art-theme-mark`), аудитория `.art-aud` /
+`.art-aud-main` / `.art-aud-side` / `.art-aud-list`, призыв `.art-cta`.
+
+**Страница статьи `/articles/<slug>.html`.** Липкая линия прогресса `.art-progress`,
+обложка `.art-cover` / `.art-cover-grid` / `.art-cover-main` / `.art-cover-side` с типом
+`.art-cover-type`, заголовком `.art-cover-title`, авторами `.art-author` (`.art-author-avatar`,
+`.art-author-name`, `.art-author-role`), темами `.art-cover-tag`, паспортом `.art-meta-row`
+и кнопкой «скопировать ссылку» `.art-copy`; навигационная цепочка `.art-crumbs`;
+аннотация `.art-abstract-wrap` / `.art-abstract` / `.art-abstract-label` с ключевыми
+словами `.art-keywords` / `.art-keyword` и схемой `.art-abstract-art`; тело `.art-body`
+с липким оглавлением `.art-toc` (активный пункт `aria-current`, прогресс `.art-toc-progress`
+/ `.art-toc-track`) и мерой текста `.art-measure`. Разделы — `.art-section` с меткой
+`.art-section-label`, буквицей `.art-drop`, ссылками-источниками `.art-ref`, кодом
+`.art-code`; врезка ключевой мысли `.art-idea` / `.art-idea-icon`, списки `.art-list`
+(нумерация `.art-list-num`, варианты `.art-list--forecast` и `.art-list--refs`),
+сравнение сроков обучения `.art-etap-card` / `.art-etap-item` (`.art-etap-old`,
+`.art-etap-arrow`, `.art-etap-new`, `.art-etap-diff`), рисунки `.art-figure` / `.art-figure-head`
+/ `.art-figure-title` / `.art-legend` / `.art-plot` / `.art-plot-group` / `.art-plot-label` /
+`.art-plot-bars` / `.art-bar` (классы `is-full`, `is-roll`, `is-base`; высоты — через
+`data-h`), `.art-years` / `.art-year` (переключатель года), `.art-plot-axis`, полосы-диапазоны
+`.art-ranges` / `.art-range-item` / `.art-range-head` / `.art-range-track` / `.art-range`
+(`.art-range--it`, `.art-range--tech`) / `.art-range-scale`, примечание `.art-note`,
+нижняя навигация `.art-links` / `.art-back` / `.art-next`. Инлайн-скрипт страницы рисует
+переключатель года, прогресс чтения и копирует ссылку; без JS статья читается целиком.
 
 ### 3.6 Объяснения (`.ex-*`)
 

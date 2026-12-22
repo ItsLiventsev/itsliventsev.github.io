@@ -33,7 +33,8 @@ assert.deepEqual(missing, [], 'справка называет классы, к�
 /* 2. Удалённые компоненты не возвращаются в справку */
 const removed = ['catalog-stat', 'ui-btn--ghost', 'ui-meta-row', 'ui-hairline', 'ui-grid-2', 'ui-grid-3',
   'ui-stack', 'ui-field', 'ui-label', 'ui-input', 'ui-select', 'ui-textarea', 'editorial-meta',
-  'is-danger', 'fs-105', 'kn-graph-fallback', 'kn-card--lead', 'kn-card--tall', 'notice-rose'];
+  'is-danger', 'fs-105', 'kn-graph-fallback', 'kn-card--lead', 'kn-card--tall', 'notice-rose',
+  'home-stats', 'hn-space-count'];
 for (const dead of removed) {
   assert(!new RegExp('`\\.' + dead + '`').test(doc), 'справка описывает удалённый класс .' + dead);
 }
@@ -46,8 +47,8 @@ for (const item of mentioned.filter(entry => entry.family)) {
 }
 
 /* 4. Ключевые компоненты справка обязана называть: иначе её перестанут читать как контракт */
-for (const core of ['ui-tabbar', 'ui-subbar', 'home-stats', 'ui-callout', 'catalog-row', 'kn-card',
-  'kn-card--wide', 'kn-card--half', 'kn-card--flat']) {
+for (const core of ['ui-tabbar', 'ui-subbar', 'ui-callout', 'catalog-row', 'kn-card',
+  'kn-card--wide', 'kn-card--half', 'kn-card--flat', 'hn-scroll', 'art-stage', 'art-paper', 'art-toc', 'art-figure']) {
   assert(doc.includes('`.' + core), 'в DESIGN_SYSTEM.md не описан компонент .' + core);
 }
 

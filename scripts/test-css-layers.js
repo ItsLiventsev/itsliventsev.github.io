@@ -34,13 +34,14 @@ function parse(file) {
 }
 
 const layers = new Map(LAYERS.map(file => [file, parse(file)]));
+const LAYER_ORDER = ['assets/tokens.css', 'assets/base.css', 'assets/pages.css', 'assets/home.css', 'assets/home-v19.css', 'assets/articles.css', 'assets/cases.css', 'assets/knowledge.css', 'assets/course.css', 'assets/explainers.css'];
 
 /* 1. Простые селекторы, которые базовый слой отдаёт поздним слоям насовсем:
    свойство объявлено и там, и там, значения разные — базовый ничего не решает. */
 const conflicts = [];
 for (const [selector, baseProps] of layers.get('assets/base.css')) {
   if (!/^\.[a-zA-Z][\w-]*$/.test(selector)) continue;
-  for (const file of LAYERS.slice(1)) {
+  for (const file of LAYER_ORDER.slice(1)) {
     const later = layers.get(file).get(selector);
     if (!later) continue;
     for (const [prop, value] of Object.entries(baseProps)) {
@@ -52,19 +53,26 @@ for (const [selector, baseProps] of layers.get('assets/base.css')) {
 assert.deepEqual(conflicts, [], 'слои спорят за одно свойство:\n  ' + conflicts.join('\n  '));
 
 /* 2. Дубль полного правила: один и тот же селектор с теми же свойствами в двух слоях —
-   одно из определений просто не нужно. */
+   одно из определений просто не нужно. Исключения — пары слоёв, которые никогда не
+   грузятся на одной странице: мост (knowledge.css + course.css) и самостоятельные
+   оболочки разделов (home-v19.css для главной, articles.css для статей). Каждая из
+   них самодостаточна и повторяет сброс и токены осознанно — как два независимых
+   приложения на общем языке. */
+const STANDALONE = new Set(['assets/home-v19.css', 'assets/articles.css']);
 const clones = [];
 const seen = new Map();
 for (const file of LAYERS) {
   for (const [selector, props] of layers.get(file)) {
     const signature = selector + '|' + JSON.stringify(Object.entries(props).sort());
-    // Мост имеет один исходник и генерируется в два не совмещаемых на его страницах слоя.
-    if (seen.has(signature) && !(selector.includes('.rel-') && seen.get(signature) === 'assets/knowledge.css' && file === 'assets/course.css')) clones.push(selector + ' (' + path.basename(seen.get(signature)) + ' и ' + path.basename(file) + ')');
-    else seen.set(signature, file);
+    const previous = seen.get(signature);
+    const bridge = selector.includes('.rel-') && previous === 'assets/knowledge.css' && file === 'assets/course.css';
+    const twoShells = previous && STANDALONE.has(previous) && STANDALONE.has(file);
+    if (previous && !bridge && !twoShells) clones.push(selector + ' (' + path.basename(previous) + ' и ' + path.basename(file) + ')');
+    else if (!previous) seen.set(signature, file);
   }
 }
 assert.deepEqual(clones, [], 'правило объявлено дважды без изменений: ' + clones.join(', '));
 
 const shared = [...layers.get('assets/base.css').keys()]
-  .filter(selector => LAYERS.slice(1).some(file => layers.get(file).has(selector))).length;
+  .filter(selector => LAYER_ORDER.slice(1).some(file => layers.get(file).has(selector))).length;
 console.log('CSS layers: базовый слой не перекрывается (' + shared + ' селекторов делят слои, конфликтов 0)');

@@ -80,10 +80,20 @@ for (const file of contentPages) {
      правила в assets/home-v19.css, своя шапка и свой скрипт. Контракт старой
      оболочки (tokens/base/pages/shell) к ней не применяется. */
   const isHomeV19 = file === 'index.html' && source.includes('home-v19.css');
+  /* Раздел статей (v23) — такой же самостоятельный слой, как главная: витрина
+     /articles.html и страницы /articles/*.html живут на assets/articles.css,
+     своих токенах и своей шапке; общий shell подключается только ради поиска. */
+  const isArtV23 = (file === 'articles.html' || file.startsWith('articles/')) && source.includes('/assets/articles.css');
   if (isHomeV19) {
     ok(source.includes('/assets/home-v19.css'), 'index.html: не подключён слой главной home-v19.css');
     ok(read('assets/home-v19.css').includes('--hn-'), 'home-v19.css: нет собственных токенов главной (--hn-*)');
     ok(source.includes('/assets/home-v19.js'), 'index.html: не подключён скрипт главной home-v19.js');
+  } else if (isArtV23) {
+    ok(source.includes('/assets/articles.css'), file + ': не подключён слой статей articles.css');
+    ok(read('assets/articles.css').includes('--hn-bg'), 'articles.css: нет собственных токенов раздела (--hn-*)');
+    ok(source.includes('class="art-header'), file + ': у страницы статей нет своей шапки art-header');
+    ok(source.includes('data-art-theme'), file + ': нет переключателя темы раздела');
+    ok(exists('assets/articles.css'), 'нет слоя assets/articles.css');
   } else {
     ok(source.includes('/assets/tokens.css'), file + ': не подключены дизайн-токены');
     ok(source.includes('/assets/base.css'), file + ': не подключён базовый слой');
@@ -96,7 +106,9 @@ for (const file of contentPages) {
   ok((source.match(/<main\b/g) || []).length === 1, file + ': ожидался ровно один main');
   ok((source.match(/<h1\b/g) || []).length === 1, file + ': ожидался ровно один H1');
   ok(source.includes('lang="ru"'), file + ': не задан язык документа');
-  ok(source.includes('skip-link') || (isHomeV19 && source.includes('hn-skip')), file + ': нет ссылки перехода к содержимому');
+  if (isArtV23) ok(source.includes('class="art-skip"'), file + ': нет ссылки перехода к содержанию art-skip');
+  ok(source.includes('skip-link') || (isHomeV19 && source.includes('hn-skip')) || (isArtV23 && source.includes('art-skip')),
+    file + ': нет ссылки перехода к содержимому');
   ok(/<nav\b/.test(source), file + ': нет семантической навигации');
   ok(!/\sstyle="/.test(source), file + ': остались inline-стили');
   ok(!/assets\/(?:workspace[^"']*|site\.js|shared-chrome\.js|i18n\.js|home-activity\.js|catalog\.css|stands\.css|ops\.css|office\.css)/.test(source), file + ': подключён удалённый legacy-ассет');
@@ -187,6 +199,7 @@ function cssStructure(source, label) {
 }
 cssStructure(pages, 'pages.css');
 cssStructure(base, 'base.css');
+cssStructure(read('assets/articles.css'), 'articles.css');
 
 for (const contract of ['.ui-masthead', '.ui-navlink', '.ui-drawer', '.ui-tabbar', 'dialog.ui-search', '.ui-crumbs', '.ui-footer', '.ui-btn', '.skip-link', ':focus-visible']) {
   ok(base.includes(contract), 'base.css: отсутствует контракт ' + contract);
@@ -284,10 +297,29 @@ ok(/addEventListener\('click'/.test(catalog) && catalog.includes('closest(\'[dat
 for (const file of ['projects.html', 'articles.html', 'blog.html']) {
   const source = read(file);
   ok(source.includes('data-catalog-filter'), file + ': нет чипов фильтра каталога');
-  ok(source.includes('data-catalog-tags'), file + ': у элементов каталога нет тегов');
+  if (file !== 'articles.html') ok(source.includes('data-catalog-tags'), file + ': у элементов каталога нет тегов');
   ok(source.includes('data-catalog-list'), file + ': нет списка каталога');
   ok(source.includes('data-catalog-status'), file + ': нет области статуса фильтра');
   ok(source.includes('data-catalog-empty'), file + ': нет заглушки пустого результата');
+}
+/* Статьи v23: витрина сама рисует карточки из posts.json — теги data-catalog-tags
+   уходят в шаблон art-paper, а не в статическую разметку. */
+{
+  const feedSource = read('articles.html');
+  ok(/data-catalog-tags=/.test(feedSource), 'articles.html: шаблон карточки не отдаёт data-catalog-tags');
+  ok(feedSource.includes('class="art-stage"') && feedSource.includes('data-art-scene'), 'articles.html: потеряна 3D-сцена витрины');
+  ok(feedSource.includes('class="art-hero') && feedSource.includes('art-scroll'), 'articles.html: потерян герой или зацепка прокрутки');
+  ok(/articles\.css/.test(feedSource) && !/home-v19\.css/.test(feedSource), 'articles.html: витрина должна жить на своём слое articles.css');
+  const articleSource = read('articles/praktiko-orientirovannoe-obuchenie-i-trudoustroystvo-vypusknikov.html');
+  for (const cls of ['art-cover', 'art-abstract', 'art-toc', 'art-figure', 'art-idea', 'art-list', 'art-etap', 'art-note', 'art-progress']) {
+    ok(articleSource.includes(cls), 'статья v23: потерян блок .' + cls);
+  }
+  ok(articleSource.includes('data-fig-year="2021"') && articleSource.includes('data-fig-year="2024"'), 'статья v23: нет переключателя года у рисунка 1');
+  ok(articleSource.includes('data-art-copy') && articleSource.includes('data-art-pct'), 'статья v23: нет кнопки «скопировать ссылку» или прогресса чтения');
+  const arts = read('assets/articles.css');
+  ok(/\.art-scene \{[\s\S]*?transform-style: preserve-3d/.test(arts) && /perspective: 1100px/.test(arts), 'articles.css: 3D-сцена без perspective/transform-style');
+  ok(/prefers-reduced-motion: reduce[\s\S]*?\.art-slab \{ animation: none !important; \}/.test(arts), 'articles.css: анимация сцены не отключается при reduced-motion');
+  ok(!/style="/.test(articleSource) && !/style="/.test(feedSource), 'страницы статей v23: остались inline-стили');
 }
 ok((read('projects.html').match(/data-catalog-group/g) || []).length === 3, 'projects.html: три раздела должны сворачиваться при пустом фильтре');
 ok(!read('assets/knowledge.js').includes('data-kn-filters') && !read('assets/knowledge.js').includes('data-kn-stream'),
