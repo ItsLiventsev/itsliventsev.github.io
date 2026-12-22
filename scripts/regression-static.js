@@ -450,15 +450,19 @@ for (const file of ['projects/esports.html', 'projects/navigation.html']) {
     ok(!journalIndex.includes('/assets/feed.js') && !journalIndex.includes('/assets/home-reading.js'),
       'главная v19: скрипты ленты и полки не подключаются');
     const homeStyles = read('assets/home-v19.css');
-    ok(/\.hn-hero \{[\s\S]*?background: var\(--hn-bg\)/.test(homeStyles), 'главная v19: первый экран светлый, без тёмной подложки');
-    ok(/\.hn-panel \{[\s\S]*?background: var\(--hn-mint\)/.test(homeStyles), 'главная v19: панель «как учиться» на мягком мятном фоне');
-    ok(/\.hn-cta \{[\s\S]*?background: var\(--hn-cream\)/.test(homeStyles), 'главная v19: финальный призыв на кремовом фоне');
-    ok(/\.hn-footer \{[\s\S]*?background: var\(--hn-panel\)/.test(homeStyles), 'главная v19: подвал на светлой панели');
-    ok(!/--hn-dark\b/.test(homeStyles), 'главная v19: чёрных панелей в светлой теме быть не должно');
+    ok(/\.hn-hero \{[\s\S]*?background: var\(--hn-bg\)/.test(homeStyles), 'главная v21: первый экран на почти белом фоне');
+    ok(/\.hn-panel \{[\s\S]*?background: var\(--hn-tone-soft\)/.test(homeStyles), 'главная v21: панель «как учиться» на мягком тоне секции');
+    ok(/\.hn-cta \{[\s\S]*?background: var\(--hn-tone-soft\)/.test(homeStyles), 'главная v21: финальный призыв на мягком тоне секции');
+    ok(/\.hn-footer \{[\s\S]*?background: var\(--hn-paper\)/.test(homeStyles), 'главная v21: подвал на бумажной подложке');
+    ok(!/--hn-dark\b/.test(homeStyles), 'главная v21: чёрных панелей в светлой теме быть не должно');
+    ok(!/#3a4cf0|#9aa6ff/i.test(homeStyles), 'главная v21: индиго из палитры убран');
+    ok(/\.hn-tone--clay \{ --hn-tone: var\(--hn-clay\)/.test(homeStyles) && /\.hn-tone--olive \{ --hn-tone: var\(--hn-olive\)/.test(homeStyles) && /\.hn-tone--steel \{ --hn-tone: var\(--hn-steel\)/.test(homeStyles) && /\.hn-tone--plum \{ --hn-tone: var\(--hn-plum\)/.test(homeStyles) && /\.hn-tone--ochre \{ --hn-tone: var\(--hn-ochre\)/.test(homeStyles), 'главная v21: тоновые акценты блоков');
+    ok(/\.hn-mark \{[\s\S]*?linear-gradient\(180deg, transparent 60%, var\(--hn-tone-soft\) 60%\)/.test(homeStyles), 'главная v21: выделение маркером');
+    ok(/\.hn-eyebrow \{[\s\S]*?background: var\(--hn-tone\)/.test(homeStyles), 'главная v21: кикер-плашка на акценте секции');
     ok(/\.hn-header \{[\s\S]*?backdrop-filter: blur\(12px\)/.test(homeStyles), 'главная v19: стеклянная шапка с blur(12px)');
     ok(/-webkit-backdrop-filter/.test(homeStyles), 'главная v19: у backdrop-filter нет -webkit-префикса');
-    ok(/--hn-accent: #3a4cf0/.test(homeStyles) && /--hn-bg: #fafaf7/.test(homeStyles), 'главная v19: палитра «Светлый класс» разъехалась');
-    ok(/--hn-sage-text:/.test(homeStyles) && /--hn-mint:/.test(homeStyles) && /--hn-cream:/.test(homeStyles), 'главная v19: мягкие тона секций потеряны');
+    ok(/--hn-ink: #161616/.test(homeStyles) && /--hn-bg: #fafaf7/.test(homeStyles), 'главная v21: основа «Чёрно-белый класс»');
+    ok(/--hn-clay:/.test(homeStyles) && /--hn-olive:/.test(homeStyles) && /--hn-steel:/.test(homeStyles) && /--hn-plum:/.test(homeStyles) && /--hn-ochre:/.test(homeStyles) && /--hn-green-soft:/.test(homeStyles) && /--hn-panel:/.test(homeStyles), 'главная v21: акценты блоков');
     ok((journalIndex.match(/class="hn-(?:space-visual|ex-art|proj-visual)"/g) || []).length >= 12, 'главная v19: иллюстрации карточек на месте');
   } else {
     ok(journalIndex.includes('<section class="ui-section journal" id="activity"'),
@@ -535,7 +539,7 @@ if (homeIsV19) {
   for (const id of ['practice', 'how', 'explainers', 'projects', 'materials', 'audience', 'experience', 'contact', 'faq', 'content']) {
     ok(home.includes('id="' + id + '"'), 'главная v19: отсутствует секция #' + id);
   }
-  ok(home.includes('class="hn-hero-copy"') && home.includes('hn-band--cream') && home.includes('hn-band--surface'), 'главная v19: светлые секции и герой потеряли свои классы');
+  ok(home.includes('class="hn-hero-copy"') && home.includes('hn-mark') && home.includes('hn-tone--clay') && home.includes('hn-band--surface'), 'главная v21: тональные классы и маркер потеряны');
   {
     /* Меньше акцента на технике: в первом экране и «как учиться» нет слов
        про автопроверки и CI, а карточки проектов рассказывают результат. */

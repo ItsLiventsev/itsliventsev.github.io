@@ -302,10 +302,10 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
           theme + ': ' + what + ' (' + actual + ' vs ' + expected + ')');
       };
       await sameColor('.hn-hero', '--hn-bg', 'первый экран на светлом фоне --hn-bg');
-      await sameColor('.hn-panel', '--hn-mint', 'панель «как учиться» на мятном --hn-mint');
-      await sameColor('.hn-footer', '--hn-panel', 'подвал на светлой панели --hn-panel');
-      await sameColor('.hn-btn--accent', '--hn-accent', 'главная кнопка на акценте --hn-accent');
-      await sameColor('.hn-space--net .hn-space-visual', '--hn-blue-soft', 'иллюстрация сети на мягком синем');
+      await sameColor('.hn-panel', '--hn-olive-soft', 'панель «как учиться» на мягкой оливковой --hn-olive-soft');
+      await sameColor('.hn-footer', '--hn-paper', 'подвал на бумажной подложке --hn-paper');
+      await sameColor('.hn-btn--accent', '--hn-ink', 'главная кнопка в герое — графитовая --hn-ink');
+      await sameColor('.hn-space--net .hn-space-visual', '--hn-clay-soft', 'иллюстрация сети на мягкой терракоте');
       const heroLum = await livePage.evaluate(() => {
         const [r, g, b] = (getComputedStyle(document.querySelector('.hn-hero')).backgroundColor.match(/\d+/g) || []).slice(0, 3).map(Number);
         return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
