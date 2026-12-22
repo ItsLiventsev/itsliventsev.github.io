@@ -3,7 +3,17 @@
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { JSDOM } = require('jsdom');
-const html = fs.readFileSync('index.html', 'utf8');
+/* Редизайн 2027: полка чтения уехала с главной v19. Скрипт проверяем на том
+   же контрактном фрагменте разметки, который раньше жил в index.html. */
+const html = '<!doctype html><html lang="ru"><body>'
+  + '<section data-reading-shelf>'
+  + '<div data-reading-filters role="group" aria-label="Тип публикации">'
+  + '<button data-reading-filter="all" aria-pressed="true">все</button>'
+  + '<button data-reading-filter="blog" aria-pressed="false">заметки</button>'
+  + '<button data-reading-filter="articles" aria-pressed="false">статьи</button>'
+  + '</div><div data-reading-list></div>'
+  + '<p class="ui-reading-status" role="status" aria-live="polite"></p>'
+  + '</section></body></html>';
 const script = fs.readFileSync('assets/home-reading.js', 'utf8');
 const wait = () => new Promise(resolve => setTimeout(resolve, 40));
 const blog = [

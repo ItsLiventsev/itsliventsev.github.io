@@ -31,8 +31,19 @@ const tokens = require('node:fs').readFileSync('assets/tokens.css', 'utf8');
 const lightBlock = tokens.match(/:root\[data-theme="light"\]\s*\{/);
 const darkBlock = tokens.match(/:root\[data-theme="dark"\]\s*\{/);
 const paper = block => { const m = block.match(/--u-paper:\s*([^;]+);/); return m ? toHex(m[1].trim()) : null; };
-const LIGHT_PAPER = lightBlock && darkBlock ? paper(tokens.slice(lightBlock.index, darkBlock.index)) : null;
-const DARK_PAPER = darkBlock ? paper(tokens.slice(darkBlock.index)) : null;
+let LIGHT_PAPER = lightBlock && darkBlock ? paper(tokens.slice(lightBlock.index, darkBlock.index)) : null;
+let DARK_PAPER = darkBlock ? paper(tokens.slice(darkBlock.index)) : null;
+/* Главная v19 «Графит и лайм» берёт theme-color из своих токенов --hn-dark
+   (assets/home-v19.css): верхняя тёмная шапка, а не бумага старой темы. */
+if (page.includes('home-v19.css')) {
+  const homeCss = fs.readFileSync('assets/home-v19.css', 'utf8');
+  const light = homeCss.match(/body\.hn \{([\s\S]*?)\n\}/);
+  const dark = homeCss.match(/html\[data-theme="dark"\] body\.hn \{([\s\S]*?)\n\}/);
+  const pick = src => (src && src.match(/--hn-dark:\s*(#[0-9a-fA-F]{6})/) || [])[1];
+  const lightMeta = pick(light && light[1]);
+  const darkMeta = pick(dark && dark[1]);
+  if (lightMeta && darkMeta) { LIGHT_PAPER = lightMeta; DARK_PAPER = darkMeta; }
+}
 for (const [dark, expected] of [[true, 'dark'], [false, undefined]]) {
   const dom = new JSDOM(
     `<!doctype html><html lang="ru"><head><meta name="theme-color" content="${LIGHT_PAPER}">${headScript[0]}</head><body></body></html>`,

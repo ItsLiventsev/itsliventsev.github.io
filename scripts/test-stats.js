@@ -13,8 +13,11 @@ const numbers = stats();
 
 /* 1. Плитки героя: четыре числа и их подписи */
 const index = read('index.html');
-const tilesBlock = index.slice(index.indexOf('<ul class="home-stats">'), index.indexOf('</ul>', index.indexOf('<ul class="home-stats">')));
-const tiles = [...tilesBlock.matchAll(/<li><a href="([^"]+)"><b>(\d+)<\/b><span>([^<]+)<\/span><\/a><\/li>/g)]
+const statsOpen = index.indexOf('<ul class="home-stats"');
+const tilesBlock = index.slice(statsOpen, index.indexOf('</ul>', statsOpen));
+/* Плитки в разметке могут занимать несколько строк: проверяем каждый <li>
+   с числом и подписью, без привязки к пробелам и переносам строк. */
+const tiles = [...tilesBlock.matchAll(/<li>\s*<a\b[^>]*href="([^"]+)"[^>]*>\s*<b>(\d+)<\/b>\s*<span>([^<]+)<\/span>\s*<\/a>\s*<\/li>/g)]
   .map(match => ({ href: match[1], value: Number(match[2]), label: match[3].trim() }));
 assert.equal(tiles.length, 5, 'в герое ровно пять плиток: числа практики и база знаний, получено ' + tiles.length);
 assert.deepEqual(tiles.map(item => item.href).sort(), [...new Set(tiles.map(item => item.href))].sort(),

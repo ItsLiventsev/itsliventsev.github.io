@@ -32,6 +32,21 @@ function head(source) {
    у офисных стендов) и перевёрнутый color-scheme «dark light» — браузер
    красил статус-бар мимо палитры, а тёмные виджеты включал по ошибке. */
 const { toHex } = require('./lib/color');
+
+/* Главная v19 «Графит и лайм» живёт на собственной палитре (assets/home-v19.css):
+   theme-color здесь — цвет верхней тёмной шапки и героя, а не бумага старой
+   темы. Значения берём из токенов --hn-dark, чтобы они не разъехались. */
+let HOME_META = null;
+{
+  const homeCss = fs.readFileSync(path.join(ROOT, 'assets/home-v19.css'), 'utf8');
+  const light = homeCss.match(/body\.hn \{([\s\S]*?)\n\}/);
+  const dark = homeCss.match(/html\[data-theme="dark"\] body\.hn \{([\s\S]*?)\n\}/);
+  const pick = src => (src && src.match(/--hn-dark:\s*(#[0-9a-fA-F]{6})/) || [])[1];
+  const lightMeta = pick(light && light[1]);
+  const darkMeta = pick(dark && dark[1]);
+  if (lightMeta && darkMeta) HOME_META = { light: lightMeta, dark: darkMeta };
+}
+
 const tokens = fs.readFileSync(path.join(ROOT, 'assets/tokens.css'), 'utf8');
 const lightBlock = tokens.match(/:root\[data-theme="light"\]\s*\{/);
 const darkBlock = tokens.match(/:root\[data-theme="dark"\]\s*\{/);
@@ -80,9 +95,10 @@ for (const file of pages()) {
 
   /* Порядок: тема ставится инлайновым скриптом до таблиц стилей, иначе тёмная
      тема мигает светлой на первой отрисовке. */
+  const isHome = file === 'index.html' && !!HOME_META;
   const themeColor = headHtml.match(/name="theme-color" content="([^"]+)"/);
-  if (themeColor && themeColor[1].toLowerCase() !== LIGHT_PAPER.toLowerCase()) {
-    problems.push(file + ': theme-color ' + themeColor[1] + ' не совпадает с --u-paper ' + LIGHT_PAPER);
+  if (themeColor && themeColor[1].toLowerCase() !== (isHome ? HOME_META.light : LIGHT_PAPER).toLowerCase()) {
+    problems.push(file + ': theme-color ' + themeColor[1] + ' не совпадает с ' + (isHome ? '--hn-dark главной ' + HOME_META.light : '--u-paper ' + LIGHT_PAPER));
   }
   const scheme = headHtml.match(/name="color-scheme" content="([^"]+)"/);
   if (scheme && scheme[1] !== 'light dark') {
@@ -95,8 +111,8 @@ for (const file of pages()) {
   }
   /* Скрипт темы перекрашивает статус-бар в тёмной теме — значение тоже из токенов. */
   const darkLiteral = headHtml.match(/m\.setAttribute\("content",\s*"(#[0-9a-fA-F]{6})"\)/);
-  if (darkLiteral && darkLiteral[1].toLowerCase() !== DARK_PAPER.toLowerCase()) {
-    problems.push(file + ': тёмный theme-color ' + darkLiteral[1] + ' не совпадает с --u-paper ' + DARK_PAPER);
+  if (darkLiteral && darkLiteral[1].toLowerCase() !== (isHome ? HOME_META.dark : DARK_PAPER).toLowerCase()) {
+    problems.push(file + ': тёмный theme-color ' + darkLiteral[1] + ' не совпадает с ' + (isHome ? '--hn-dark главной ' + HOME_META.dark : '--u-paper ' + DARK_PAPER));
   }
 }
 

@@ -12,6 +12,7 @@ const LAYERS = [
   'assets/base.css',
   'assets/pages.css',
   'assets/home.css',
+  'assets/home-v19.css',
   'assets/cases.css',
   'assets/knowledge.css',
   'assets/course.css',

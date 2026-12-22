@@ -76,17 +76,27 @@ for (const manifest of ['blog/posts.json', 'articles/posts.json']) {
 /* ── каждая страница: один shell, одни токены, никакого legacy ── */
 for (const file of contentPages) {
   const source = read(file);
-  ok(source.includes('/assets/tokens.css'), file + ': не подключены дизайн-токены');
-  ok(source.includes('/assets/base.css'), file + ': не подключён базовый слой');
-  ok(source.includes('/assets/pages.css'), file + ': не подключён слой страниц');
-  ok(source.includes('/assets/shell.js'), file + ': не подключён общий shell');
+  /* Главная v19 «Графит и лайм» — самостоятельный слой: свои токены и базовые
+     правила в assets/home-v19.css, своя шапка и свой скрипт. Контракт старой
+     оболочки (tokens/base/pages/shell) к ней не применяется. */
+  const isHomeV19 = file === 'index.html' && source.includes('home-v19.css');
+  if (isHomeV19) {
+    ok(source.includes('/assets/home-v19.css'), 'index.html: не подключён слой главной home-v19.css');
+    ok(read('assets/home-v19.css').includes('--hn-'), 'home-v19.css: нет собственных токенов главной (--hn-*)');
+    ok(source.includes('/assets/home-v19.js'), 'index.html: не подключён скрипт главной home-v19.js');
+  } else {
+    ok(source.includes('/assets/tokens.css'), file + ': не подключены дизайн-токены');
+    ok(source.includes('/assets/base.css'), file + ': не подключён базовый слой');
+    ok(source.includes('/assets/pages.css'), file + ': не подключён слой страниц');
+    ok(source.includes('/assets/shell.js'), file + ': не подключён общий shell');
+  }
   /* Литерал undefined в разметке — всегда баг сборки: шаблон получил
      отсутствующее значение и напечатал его. Ловится здесь, а не глазами. */
   ok(!/undefined/.test(source.replace(/<script[\\s\\S]*?<\/script>/g, '')), file + ': в разметке литерал «undefined»');
   ok((source.match(/<main\b/g) || []).length === 1, file + ': ожидался ровно один main');
   ok((source.match(/<h1\b/g) || []).length === 1, file + ': ожидался ровно один H1');
   ok(source.includes('lang="ru"'), file + ': не задан язык документа');
-  ok(source.includes('skip-link'), file + ': нет ссылки перехода к содержимому');
+  ok(source.includes('skip-link') || (isHomeV19 && source.includes('hn-skip')), file + ': нет ссылки перехода к содержимому');
   ok(/<nav\b/.test(source), file + ': нет семантической навигации');
   ok(!/\sstyle="/.test(source), file + ': остались inline-стили');
   ok(!/assets\/(?:workspace[^"']*|site\.js|shared-chrome\.js|i18n\.js|home-activity\.js|catalog\.css|stands\.css|ops\.css|office\.css)/.test(source), file + ': подключён удалённый legacy-ассет');
@@ -427,24 +437,29 @@ for (const file of ['projects/esports.html', 'projects/navigation.html']) {
   ok(referenced.size >= 4, 'og:image: используется меньше четырёх карточек — шаблон разъехался');
 }
 
-/* ── Журнал изменений: инверсная подложка панели ── */
+/* ── Главная v19 «Графит и лайм»: журнал и лента активности уехали с главной ──
+   Редизайн 2027: главная — посадочная для студентов, а не пульт репозитория.
+   Лента коммитов и полка чтения остаются своими страницами, а на главной их
+   хуков быть не должно — иначе старые виджеты вернутся и потянут свои скрипты. */
 {
   const journalIndex = read('index.html');
-  const journalCss = pages + '\n' + homeCss;
-  ok(journalIndex.includes('<section class="ui-section journal" id="activity"'),
-    'секция журнала должна быть инверсной панелью (класс journal)');
-  ok(/\.journal \{[^}]*background: var\(--u-inverse\)/.test(journalCss), 'журнал: подложка должна быть инверсной');
-  ok(/\.journal \{[^}]*--u-ink: var\(--u-inverse-ink\)/.test(journalCss), 'журнал: токены темы внутри панели переопределены');
-  ok(/\.journal \{[^}]*--u-accent: var\(--u-inverse-accent\)/.test(journalCss), 'журнал: акцент внутри панели — инверсный');
-  ok(/\.journal \{[^}]*--u-line: color-mix/.test(journalCss), 'журнал: линии должны быть из инверсных чернил');
-  ok(/\.journal \.feed-filter\[aria-pressed="true"\] \{ background: var\(--u-inverse-accent\)/.test(journalCss),
-    'журнал: активный фильтр не должен растворяться в тёмной панели');
-  ok(/\.journal \.ui-inline-link:hover \{ background: var\(--u-inverse-accent\)/.test(journalCss),
-    'журнал: у ссылки «Вся история» должен быть глиняный hover');
-  ok(/\.journal \.ui-section-head \{[^}]*border-block-end/.test(journalCss), 'журнал: шапка раздела отделена линией');
-  ok(!/\.journal \{[^}]*--u-paper:/.test(journalCss), 'журнал: --u-paper не переопределяем — он нужен вложенным компонентам');
-  ok(journalIndex.includes('data-activity-list') && journalIndex.includes('data-activity-chart')
-    && journalIndex.includes('data-activity-count'), 'журнал: хуки данных должны остаться на месте');
+  const isV19 = journalIndex.includes('home-v19.css');
+  if (isV19) {
+    ok(!journalIndex.includes('data-activity') && !journalIndex.includes('data-reading-shelf'),
+      'главная v19: виджеты ленты активности и полки чтения не возвращаются на первый экран');
+    ok(!journalIndex.includes('/assets/feed.js') && !journalIndex.includes('/assets/home-reading.js'),
+      'главная v19: скрипты ленты и полки не подключаются');
+    const homeStyles = read('assets/home-v19.css');
+    ok(/\.hn-panel-dark \{[\s\S]*?background: var\(--hn-dark\)/.test(homeStyles), 'главная v19: тёмная панель на графите');
+    ok(/\.hn-hero \{[\s\S]*?background: var\(--hn-dark\)/.test(homeStyles), 'главная v19: герой на графите');
+    ok(/\.hn-header \{[\s\S]*?backdrop-filter: blur\(12px\)/.test(homeStyles), 'главная v19: стеклянная шапка с blur(12px)');
+    ok(/-webkit-backdrop-filter/.test(homeStyles), 'главная v19: у backdrop-filter нет -webkit-префикса');
+    ok(/--hn-accent: #c9f24d/.test(homeStyles) && /--hn-bg: #f5f5f7/.test(homeStyles), 'главная v19: палитра «Графит и лайм» разъехалась');
+  } else {
+    ok(journalIndex.includes('<section class="ui-section journal" id="activity"'),
+      'секция журнала должна быть инверсной панелью (класс journal)');
+    ok(/\.journal \{[^}]*background: var\(--u-inverse\)/.test(pages + '\n' + homeCss), 'журнал: подложка должна быть инверсной');
+  }
 }
 
 /* ── Один сценарий мобильной навигации: таббар одинаковый, подбар уходит в меню ── */
@@ -507,11 +522,31 @@ ok(exists('favicon.ico'), 'в корне нет favicon.ico');
 
 /* ── содержимое ключевых страниц ── */
 const home = read('index.html');
-ok(home.includes('data-activity') && home.includes('data-activity-list') && home.includes('data-activity-chart'), 'на главной нет живой ленты активности');
-ok(home.includes('data-reading-shelf') && home.includes('data-reading-list'), 'на главной нет полки чтения');
-for (const id of ['about', 'projects', 'practice', 'education', 'contact', 'activity', 'experience']) ok(home.includes('id="' + id + '"'), 'главная: отсутствует секция #' + id);
-ok(!home.includes('ui-emoji') && !home.includes('checks-grid'), 'главная: вернулись эмодзи-акценты или блок «Проверки»');
-ok(home.includes('href="#contact"') && home.includes('data-continue'), 'главная: в герое нужны два действия — практика и связь');
+const homeIsV19 = home.includes('home-v19.css');
+if (homeIsV19) {
+  /* Главная v19 «Графит и лайм»: посадочная для студентов — оффер, подбор
+     направления, три пространства, процесс, объяснения, проекты, материалы,
+     аудитория, о себе и контакты, FAQ. Журнал и полка чтения — на своих страницах. */
+  for (const id of ['practice', 'how', 'explainers', 'projects', 'materials', 'audience', 'experience', 'contact', 'faq', 'content']) {
+    ok(home.includes('id="' + id + '"'), 'главная v19: отсутствует секция #' + id);
+  }
+  ok(home.includes('hn-btn--accent') && home.includes('stands/setpolis.html'), 'главная v19: нет основной кнопки в практику');
+  ok(home.includes('data-hn-quiz') && home.includes('data-quiz-key'), 'главная v19: нет подбора направления в герое');
+  ok(home.includes('data-hn-filter') && home.includes('data-hn-project'), 'главная v19: нет фильтра проектов');
+  ok(home.includes('<ul class="home-stats">') && home.includes('class="hn-faq"'), 'главная v19: нет плиток чисел или FAQ');
+  ok((home.match(/<details\b/g) || []).length >= 5, 'главная v19: FAQ потерял вопросы');
+  ok(home.includes('data-hn-mobile') && home.includes('data-hn-theme') && home.includes('data-hn-menu-open'), 'главная v19: меню или переключатель темы потеряны');
+  ok(home.includes('<footer class="hn-footer"') && (home.match(/<nav\b/g) || []).length >= 4, 'главная v19: подвал должен содержать навигацию без JS');
+  ok(!/<img\b/.test(home), 'главная v19: изображения не нужны — только SVG и локальные шрифты');
+  ok(home.includes('class="hn-skip"'), 'главная v19: нет ссылки перехода к содержанию');
+  ok(home.includes('prefers-color-scheme: dark'), 'главная v19: тема не наследует системную настройку');
+} else {
+  ok(home.includes('data-activity') && home.includes('data-activity-list') && home.includes('data-activity-chart'), 'на главной нет живой ленты активности');
+  ok(home.includes('data-reading-shelf') && home.includes('data-reading-list'), 'на главной нет полки чтения');
+  for (const id of ['about', 'projects', 'practice', 'education', 'contact', 'activity', 'experience']) ok(home.includes('id="' + id + '"'), 'главная: отсутствует секция #' + id);
+  ok(!home.includes('ui-emoji') && !home.includes('checks-grid'), 'главная: вернулись эмодзи-акценты или блок «Проверки»');
+  ok(home.includes('href="#contact"') && home.includes('data-continue'), 'главная: в герое нужны два действия — практика и связь');
+}
 /* Секция «Студентам и преподавателям» делит материалы по роли и сохраняет
    все внешние учебные ссылки, которые были в прежнем блоке ресурсов. */
 for (const href of ['netsys_trainer', 'netsys_drive', 'buildin.ai', 'boards.yandex.ru', 'admin.html', 'faq.html', 'articles.html', 'projects/esports.html']) {

@@ -1,0 +1,173 @@
+/* ==========================================================================
+   itsliventsev · home-v19.js — интерактив главной «Графит и лайм»
+   Только нативные элементы: меню, тема, подбор направления, фильтр проектов,
+   плавное появление блоков. Без JS страница остаётся читаемой и навигабельной.
+   ========================================================================== */
+(function () {
+  'use strict';
+  var doc = document;
+  var root = doc.documentElement;
+  var body = doc.body;
+  if (!body || !body.classList.contains('hn')) return;
+  body.classList.add('hn-js');
+
+  /* ——— Шапка: тень-линия при прокрутке ——— */
+  var header = doc.querySelector('[data-hn-header]');
+  function onScroll() {
+    if (!header) return;
+    header.toggleAttribute('data-scrolled', window.scrollY > 8);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ——— Мобильное меню ——— */
+  var menuBtn = doc.querySelector('[data-hn-menu-open]');
+  var mobile = doc.querySelector('[data-hn-mobile]');
+  if (menuBtn && mobile) {
+    var setMenu = function (open) {
+      mobile.hidden = !open;
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuBtn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    };
+    menuBtn.addEventListener('click', function () {
+      setMenu(mobile.hidden);
+    });
+    mobile.addEventListener('click', function (event) {
+      var target = event.target;
+      if (target && target.closest && target.closest('a')) setMenu(false);
+    });
+    doc.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !mobile.hidden) {
+        setMenu(false);
+        menuBtn.focus();
+      }
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 1020 && !mobile.hidden) setMenu(false);
+    });
+  }
+
+  /* ——— Тема: светлая / тёмная, ключ совпадает с остальным сайтом ——— */
+  var THEME_KEY = 'itsliventsev-theme';
+  var LIGHT_META = '#121214';
+  var DARK_META = '#0a0a0c';
+  var themeMeta = doc.querySelector('meta[name="theme-color"]');
+  function setThemeColor(theme) {
+    var color = LIGHT_META;
+    if (theme === 'dark') {
+      color = getComputedStyle(root).getPropertyValue('--hn-dark').trim() || DARK_META;
+    }
+    if (themeMeta) themeMeta.setAttribute('content', color);
+  }
+  function paintTheme(theme) {
+    if (theme === 'dark') root.setAttribute('data-theme', 'dark');
+    else root.removeAttribute('data-theme');
+    setThemeColor(theme);
+    doc.querySelectorAll('[data-hn-theme]').forEach(function (button) {
+      var label = theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему';
+      button.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+      button.setAttribute('aria-label', label);
+      button.title = label;
+    });
+  }
+  doc.querySelectorAll('[data-hn-theme]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem(THEME_KEY, next); } catch (error) { /* приватный режим */ }
+      paintTheme(next);
+    });
+  });
+  window.addEventListener('storage', function (event) {
+    if (event.key !== THEME_KEY) return;
+    paintTheme(event.newValue === 'dark' ? 'dark' : 'light');
+  });
+  /* Пока пользователь не выбрал тему сам, следуем живой смене темы ОС. */
+  var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+  if (media) {
+    var onSystemTheme = function (event) {
+      var saved = null;
+      try { saved = localStorage.getItem(THEME_KEY); } catch (error) { /* приватный режим */ }
+      if (saved === 'dark' || saved === 'light') return;
+      var next = event.matches ? 'dark' : 'light';
+      if (next === 'dark') root.setAttribute('data-theme', 'dark');
+      else root.removeAttribute('data-theme');
+      setThemeColor(next);
+    };
+    if (media.addEventListener) media.addEventListener('change', onSystemTheme);
+    else if (media.addListener) media.addListener(onSystemTheme);
+  }
+  paintTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+
+  /* ——— Подбор направления ——— */
+  var quiz = doc.querySelector('[data-hn-quiz]');
+  if (quiz) {
+    var options = Array.prototype.slice.call(quiz.querySelectorAll('[data-quiz-key]'));
+    var result = quiz.querySelector('[data-quiz-result]');
+    var resultTitle = quiz.querySelector('[data-quiz-title]');
+    var resultText = quiz.querySelector('[data-quiz-text]');
+    var resultLabel = quiz.querySelector('[data-quiz-label]');
+    var resultLink = quiz.querySelector('[data-quiz-link]');
+    var data = {};
+    try { data = JSON.parse(quiz.getAttribute('data-results') || '{}'); } catch (error) { data = {}; }
+    options.forEach(function (button) {
+      button.addEventListener('click', function () {
+        var key = button.getAttribute('data-quiz-key');
+        var item = data[key];
+        if (!item || !result || !resultTitle || !resultText || !resultLabel || !resultLink) return;
+        options.forEach(function (other) {
+          other.setAttribute('aria-pressed', other === button ? 'true' : 'false');
+        });
+        resultTitle.textContent = item.title;
+        resultText.textContent = item.text;
+        resultLabel.textContent = item.label;
+        resultLink.setAttribute('href', item.href);
+        result.hidden = false;
+      });
+    });
+  }
+
+  /* ——— Фильтр проектов ——— */
+  var chips = Array.prototype.slice.call(doc.querySelectorAll('[data-hn-filter]'));
+  var cards = Array.prototype.slice.call(doc.querySelectorAll('[data-hn-project]'));
+  var filterStatus = doc.querySelector('[data-hn-filter-status]');
+  if (chips.length && cards.length) {
+    chips.forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        var value = chip.getAttribute('data-hn-filter');
+        var shown = 0;
+        chips.forEach(function (other) {
+          other.setAttribute('aria-pressed', other === chip ? 'true' : 'false');
+        });
+        cards.forEach(function (card) {
+          var tags = (card.getAttribute('data-hn-project') || '').split(/\s+/);
+          var visible = value === 'all' || tags.indexOf(value) !== -1;
+          card.hidden = !visible;
+          if (visible) shown += 1;
+        });
+        if (filterStatus) {
+          filterStatus.textContent = value === 'all'
+            ? 'Показаны все проекты: ' + shown + '.'
+            : 'Показано проектов: ' + shown + '.';
+        }
+      });
+    });
+  }
+
+  /* ——— Появление блоков при прокрутке ——— */
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reveal = Array.prototype.slice.call(doc.querySelectorAll('[data-hn-reveal]'));
+  if (!reduce && 'IntersectionObserver' in window && reveal.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    reveal.forEach(function (node) {
+      node.classList.add('hn-reveal');
+      io.observe(node);
+    });
+  }
+})();
