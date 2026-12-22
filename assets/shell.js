@@ -182,7 +182,7 @@
   /* Разделы со своей оболочкой (главная v21, статьи v23): у них своя шапка,
      свой сброс стилей и свой слой — общий shell им ничего не строит, чтобы не
      навешивать чужую шапку поверх родной. */
-  if ((mainCandidate && mainCandidate.closest('.art-page')) || body.querySelector('main .art-article')) {
+  if ((mainCandidate && mainCandidate.closest('.art-page, .prj-page')) || body.querySelector('main .art-article')) {
     const shellRoot = mainCandidate && mainCandidate.parentElement && mainCandidate.parentElement !== body
       ? mainCandidate.parentElement : mainCandidate;
     shellRoot.dataset.uiRoot = 'true';

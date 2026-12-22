@@ -15,7 +15,8 @@ const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 /* sheet → префиксы классов, которые он обслуживает */
 const OPTIONAL = {
   'assets/knowledge.css': ['kn-'],
-  'assets/articles.css': ['art-']
+  'assets/articles.css': ['art-'],
+  'assets/projects.css': ['prj-']
 };
 
 /* Слои, которые обязаны остаться в общем файле: мост нужен и заметкам, и стендам. */
@@ -94,6 +95,9 @@ for (const sheet of ['assets/home.css', 'assets/cases.css']) {
     /* Самостоятельные разделы (главная v21, статьи v23) не подключают общие слои
        кейсов и главной: у них свои токены и своя оболочка. */
     if (sheet === 'assets/cases.css' && /^articles\//.test(file) && read(file).includes('/assets/articles.css')) continue;
+    /* Раздел проектов v24 — самостоятельная оболочка на assets/projects.css:
+       кейсы и витрина используют свои классы и не грузят общие слои кейсов/главной. */
+    if ((sheet === 'assets/cases.css' || sheet === 'assets/home.css') && read(file).includes('/assets/projects.css')) continue;
     if (audience.has(file) && !linked) problems.push(file + ': нужны стили ' + sheet);
     if (!audience.has(file) && linked) problems.push(file + ': лишний слой ' + sheet);
   }

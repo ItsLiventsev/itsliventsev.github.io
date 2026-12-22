@@ -59,6 +59,19 @@ let ART_META = null;
   if (lightMeta && darkMeta) ART_META = { light: lightMeta, dark: darkMeta };
 }
 
+/* Раздел проектов (v24) живёт на том же слое токенов --hn-bg: витрина, кейсы,
+   объяснения, словарь и архив берут theme-color из своего слоя assets/projects.css. */
+let PRJ_META = null;
+{
+  const prjCss = fs.readFileSync(path.join(ROOT, 'assets/projects.css'), 'utf8');
+  const light = prjCss.match(/body\.hn \{([\s\S]*?)\n\}/);
+  const dark = prjCss.match(/html\[data-theme="dark"\] body\.hn \{([\s\S]*?)\n\}/);
+  const pick = src => (src && src.match(/--hn-bg:\s*(#[0-9a-fA-F]{6})/) || [])[1];
+  const lightMeta = pick(light && light[1]);
+  const darkMeta = pick(dark && dark[1]);
+  if (lightMeta && darkMeta) PRJ_META = { light: lightMeta, dark: darkMeta };
+}
+
 const tokens = fs.readFileSync(path.join(ROOT, 'assets/tokens.css'), 'utf8');
 const lightBlock = tokens.match(/:root\[data-theme="light"\]\s*\{/);
 const darkBlock = tokens.match(/:root\[data-theme="dark"\]\s*\{/);
@@ -109,9 +122,10 @@ for (const file of pages()) {
      тема мигает светлой на первой отрисовке. */
   const isHome = file === 'index.html' && !!HOME_META;
   const isArt = (file === 'articles.html' || file.startsWith('articles/')) && source.includes('/assets/articles.css') && !!ART_META;
-  const expectedLight = isHome ? HOME_META.light : isArt ? ART_META.light : LIGHT_PAPER;
-  const expectedDark = isHome ? HOME_META.dark : isArt ? ART_META.dark : DARK_PAPER;
-  const sourceNote = isHome ? '--hn-bg главной ' : isArt ? '--hn-bg раздела статей ' : '--u-paper ';
+  const isPrj = source.includes('/assets/projects.css') && !!PRJ_META;
+  const expectedLight = isHome ? HOME_META.light : isArt ? ART_META.light : isPrj ? PRJ_META.light : LIGHT_PAPER;
+  const expectedDark = isHome ? HOME_META.dark : isArt ? ART_META.dark : isPrj ? PRJ_META.dark : DARK_PAPER;
+  const sourceNote = isHome ? '--hn-bg главной ' : isArt ? '--hn-bg раздела статей ' : isPrj ? '--hn-bg раздела проектов ' : '--u-paper ';
   const themeColor = headHtml.match(/name="theme-color" content="([^"]+)"/);
   if (themeColor && themeColor[1].toLowerCase() !== expectedLight.toLowerCase()) {
     problems.push(file + ': theme-color ' + themeColor[1] + ' не совпадает с ' + sourceNote + expectedLight);

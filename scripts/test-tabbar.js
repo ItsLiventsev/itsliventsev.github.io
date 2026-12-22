@@ -74,8 +74,6 @@ assert(!subbar.querySelector('.st-nav-admin'), 'служебную ссылку 
 for (const [file, url, expected] of [
   ['index.html', '/', 'Обзор'],
   ['blog/kn-vlan.html', '/blog/kn-vlan.html', 'Блог'],
-  ['projects.html', '/projects.html', 'Проекты'],
-  ['archive.html', '/archive.html', ''],
   ['faq.html', '/faq.html', ''],
   ['sitemap.html', '/sitemap.html', ''],
   ['stands/index.html', '/stands/index.html', 'Обучение']
@@ -98,6 +96,25 @@ for (const [file, url, active] of [
   assert.deepEqual(own, ['Главная', 'Заметки', 'Проекты', 'Статьи', 'Объяснения'], url + ': своя навигация раздела потеряна');
   assert.equal(doc.querySelector('.art-nav a[aria-current="page"]').textContent.trim(), active, url + ': активный пункт раздела');
   assert(doc.querySelector('[data-art-theme]') && doc.querySelector('[data-art-menu-open]'), url + ': нет переключателя темы или меню');
+}
+
+/* Раздел проектов v24: витрина, кейсы, объяснения, словарь и архив — тоже своя
+   оболочка (.prj-page). Общий shell.js им ничего не строит, навигация — .prj-nav. */
+for (const [file, url, active] of [
+  ['projects.html', '/projects.html', 'Проекты'],
+  ['projects/navigation.html', '/projects/navigation.html', 'Проекты'],
+  ['projects/esports.html', '/projects/esports.html', 'Проекты'],
+  ['explainers.html', '/explainers.html', 'Объяснения'],
+  ['stands/glossary.html', '/stands/glossary.html', 'Словарь'],
+  ['archive.html', '/archive.html', '']
+]) {
+  const doc = render(file, url);
+  assert.equal(doc.querySelectorAll('.ui-masthead').length, 0, url + ': чужая шапка shell.js не должна ставиться');
+  const own = [...doc.querySelectorAll('.prj-nav a')].map(link => link.textContent.trim());
+  assert.deepEqual(own, ['Главная', 'Заметки', 'Проекты', 'Статьи', 'Объяснения', 'Словарь'], url + ': своя навигация раздела потеряна');
+  const current = doc.querySelector('.prj-nav a[aria-current="page"]');
+  assert.equal(current ? current.textContent.trim() : '', active, url + ': активный пункт раздела');
+  assert(doc.querySelector('[data-prj-theme]') && doc.querySelector('[data-prj-menu-open]'), url + ': нет переключателя темы или меню');
 }
 
 /* 3. Разметка страниц не дублирует панель: её строит только оболочка */

@@ -403,6 +403,59 @@ SVG-диаграмма и подпись) и точками-маркерами `
 нижняя навигация `.art-links` / `.art-back` / `.art-next`. Инлайн-скрипт страницы рисует
 переключатель года, прогресс чтения и копирует ссылку; без JS статья читается целиком.
 
+### 3.4в Раздел проектов «Витрина проектов» (v24, `assets/projects.css`)
+
+Третий самостоятельный слой на той же чёрно-белой основе: токены `--hn-*` (те же значения,
+что у главной и статей) плюс собственные цвета кейса «Навигация» (`--prj-sign-blue`,
+`--prj-sign-ink`, `--prj-sign-green`), шапка `.prj-header` / `.prj-header-inner` / `.prj-brand` /
+`.prj-nav` / `.prj-header-actions` / `.prj-iconbtn` / `.prj-theme` / `.prj-menu-btn` / `.prj-mobile`,
+подвал `.prj-footer` / `.prj-foot-grid` / `.prj-foot-brand` / `.prj-foot-caption` / `.prj-foot-bottom`
+и скрипт `assets/projects.js` (тема `data-prj-theme`, меню `data-prj-menu-open`, наклон сцены
+`data-prj-stage` / `data-prj-scene`, появление `.prj-reveal`). Классы повторяют главную:
+`.prj-wrap`, `.prj-section`, `.prj-band`, `.prj-head`, `.prj-eyebrow`, `.prj-h2`, `.prj-mark`,
+`.prj-lede`, `.prj-link`, `.prj-btn` (`.prj-btn--accent`, `.prj-btn--ghost`, `.prj-btn--lg`,
+`.prj-btn--sm`), `.prj-icon`, `.prj-skip`, `.prj-sr`, `.prj-tone--*`, `.prj-scroll` /
+`.prj-scroll-dots` / `.prj-scroll-arrow`.
+
+**Витрина `/projects.html`.** Мини-лендинг: герой `.prj-hero` с бейджем `.prj-badge`, заголовком
+`.prj-title` и маркером `.prj-title-mark`, 3D-сцена `.prj-stage` (этаж `.prj-scene` / `.prj-floor`
+с плитами `.prj-slab` `--a`/`--b`/`--c` и точками `.prj-scene-pin`), факты `.prj-facts` /
+`.prj-fact`, выбор маршрута `.prj-pick` / `.prj-pick-card` / `.prj-pick-num` / `.prj-pick-link`,
+каталог `.prj-toolbar` / `.prj-search` / `.prj-search-field` / `.prj-chips` / `.prj-chip` /
+`.prj-status` / `.prj-empty` на контракте `data-catalog-*`, группы `.prj-group` /
+`.prj-group-head` / `.prj-group-title` / `.prj-group-kicker` и карточки `.prj-grid` /
+`.prj-card` / `.prj-card-visual` / `.prj-card-body` / `.prj-card-kicker` / `.prj-card-index` /
+`.prj-card-title` / `.prj-card-desc` / `.prj-card-meta` / `.prj-card-foot` / `.prj-card-status`
+(`--live`, `--case`, `--info`) / `.prj-card-arrow`, призыв `.prj-cta`. Тона секций и карточек:
+`clay` — витрина и спортивный кейс, `olive` — учебные материалы и объяснения, `steel` — навигация
+и модели, `plum` — словарь и личные инструменты, `ochre` — архив.
+
+**Кейсы `/projects/navigation.html` и `/projects/esports.html`.** Разметка-контракт
+`.editorial.case-study` остаётся, а оформление переведено в язык v24: `.esp-hero` с `.esp-hero-main`
+и `.case-facts` / `.case-fact`, разделы `.esp-section` с плашкой `.esp-label` и заголовком
+`.esp-title`, сетки `.prose-grid` / `.prose-grid--2` / `.prose-grid--3`, карточки `.light-card`
+и `.p-card` (`.p-num`, `.p-tag` с тонами `.tag-verm`, `.tag-purple`, `.tag-pink`, `.tag-orange`,
+`.tag-green`, `.p-title`, `.p-desc`), шаги `.flow-steps` / `.flow-step` / `.flow-step-num`,
+схема лестниц `.stair-scheme` / `.stair-row` / `.stair-badges` / `.stair-badge`, знаки
+`.sign-grid` / `.sign-card` / `.sign-meta` / `.sign-kind` / `.sign-title` / `.sign-note`,
+палитра `.swatch` / `.swatch-color` / `.hex` / `.swatch-body`, шаги `.step-card` /
+`.step-card-num`, хронология `.esp-timeline` / `.esp-tl-item` / `.esp-tl-date` / `.esp-tl-title` /
+`.esp-tl-desc`, трофей `.trophy-card`, плитки дисциплин `.tint-panel` / `.game-tag`,
+полоса программы `.split-bar` / `.seg-theory` / `.seg-practice`, «Честный разбор»
+`.verdict-col` (`.is-growth`, `.is-future`) и итог `.case-outcome`. Тон кейса задан на
+`body`: `prj-tone--steel` у навигации, `prj-tone--clay` у киберспорта.
+
+**Словарь, объяснения, архив.** `/stands/glossary.html` получает класс `.prj-gloss` и
+`gl-wrap`: инструменты `.glossary-toolbar`, `.glossary-search`, `.glossary-filters`,
+`.glossary-toc`, `.glossary-legend`, `.glossary-status`, тренажёр `.gl-drill` (`gl-drill-head`,
+`gl-drill-options`, `gl-drill-term`, `gl-drill-verdict`, `gl-drill-foot`), полку `.gl-shelf`,
+разделы `.st-section-head` / `.st-section-num` / `.st-section-tag`, сетку `.glossary-grid` /
+`.glossary-item` / `.gl-term-tag`. Каталог `/explainers.html` собран генератором как
+мини-лендинг с тем же `.prj-hero`, `.prj-stage`, карточками `.prj-card` и блоком «Как устроено
+объяснение» `.prj-how` / `.prj-how-note`. Архив `/archive.html` — `.prj-arch` /
+`.prj-arch-cat` / `.prj-arch-name` / `.prj-arch-hint` / `.prj-arch-count` / `.prj-arch-list` /
+`.prj-arch-off`.
+
 ### 3.6 Объяснения (`.ex-*`)
 
 Каталог `.ex-grid`, карточка `.ex-card`, пошаговая страница `.ex-model`, сетка битов

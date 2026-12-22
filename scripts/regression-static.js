@@ -84,6 +84,10 @@ for (const file of contentPages) {
      /articles.html и страницы /articles/*.html живут на assets/articles.css,
      своих токенах и своей шапке; общий shell подключается только ради поиска. */
   const isArtV23 = (file === 'articles.html' || file.startsWith('articles/')) && source.includes('/assets/articles.css');
+  /* Раздел проектов (v24) — третий самостоятельный слой после главной и статей:
+     витрина проектов, кейсы, каталог объяснений, словарь и архив живут на
+     assets/projects.css, со своей шапкой, темой, меню и подвалом. */
+  const isPrjV24 = source.includes('/assets/projects.css');
   if (isHomeV19) {
     ok(source.includes('/assets/home-v19.css'), 'index.html: не подключён слой главной home-v19.css');
     ok(read('assets/home-v19.css').includes('--hn-'), 'home-v19.css: нет собственных токенов главной (--hn-*)');
@@ -94,6 +98,16 @@ for (const file of contentPages) {
     ok(source.includes('class="art-header'), file + ': у страницы статей нет своей шапки art-header');
     ok(source.includes('data-art-theme'), file + ': нет переключателя темы раздела');
     ok(exists('assets/articles.css'), 'нет слоя assets/articles.css');
+  } else if (isPrjV24) {
+    ok(source.includes('/assets/projects.css'), file + ': не подключён слой раздела проектов projects.css');
+    ok(read('assets/projects.css').includes('--hn-bg'), 'projects.css: нет собственных токенов раздела (--hn-*)');
+    ok(source.includes('class="prj-header'), file + ': у страницы раздела проектов нет своей шапки prj-header');
+    ok(source.includes('data-prj-theme'), file + ': нет переключателя темы раздела');
+    ok(exists('assets/projects.css'), 'нет слоя assets/projects.css');
+    ok(exists('assets/projects.js'), 'нет скрипта assets/projects.js');
+    ok(source.includes('/assets/projects.js'), file + ': не подключён скрипт раздела проектов projects.js');
+    ok(!source.includes('/assets/tokens.css') && !source.includes('/assets/base.css') && !source.includes('/assets/pages.css'), file + ': самостоятельная страница тянет чужие общие слои');
+    ok(source.includes('<main id="content">'), file + ': main без id="content"');
   } else {
     ok(source.includes('/assets/tokens.css'), file + ': не подключены дизайн-токены');
     ok(source.includes('/assets/base.css'), file + ': не подключён базовый слой');
@@ -107,7 +121,7 @@ for (const file of contentPages) {
   ok((source.match(/<h1\b/g) || []).length === 1, file + ': ожидался ровно один H1');
   ok(source.includes('lang="ru"'), file + ': не задан язык документа');
   if (isArtV23) ok(source.includes('class="art-skip"'), file + ': нет ссылки перехода к содержанию art-skip');
-  ok(source.includes('skip-link') || (isHomeV19 && source.includes('hn-skip')) || (isArtV23 && source.includes('art-skip')),
+  ok(source.includes('skip-link') || (isHomeV19 && source.includes('hn-skip')) || (isArtV23 && source.includes('art-skip')) || (isPrjV24 && source.includes('prj-skip')),
     file + ': нет ссылки перехода к содержимому');
   ok(/<nav\b/.test(source), file + ': нет семантической навигации');
   ok(!/\sstyle="/.test(source), file + ': остались inline-стили');
@@ -124,7 +138,7 @@ for (const file of contentPages) {
     const tag = match[0];
     ok(/\balt="/.test(tag) && /\bwidth="\d+"/.test(tag) && /\bheight="\d+"/.test(tag) && /\bloading="lazy"/.test(tag), file + ': изображению нужны alt, размеры и lazy loading');
   }
-  if (file.startsWith('stands/')) {
+  if (file.startsWith('stands/') && !isPrjV24) {
     ok(source.includes('/assets/course.css'), file + ': учебная страница без course.css');
     if (file !== 'stands/index.html') ok(/data-ws-|class="(?:st-|ops-|office-|lab-|league-)/.test(source), file + ': учебная страница без хуков course.css');
   }
@@ -200,6 +214,7 @@ function cssStructure(source, label) {
 cssStructure(pages, 'pages.css');
 cssStructure(base, 'base.css');
 cssStructure(read('assets/articles.css'), 'articles.css');
+cssStructure(read('assets/projects.css'), 'projects.css');
 
 for (const contract of ['.ui-masthead', '.ui-navlink', '.ui-drawer', '.ui-tabbar', 'dialog.ui-search', '.ui-crumbs', '.ui-footer', '.ui-btn', '.skip-link', ':focus-visible']) {
   ok(base.includes(contract), 'base.css: отсутствует контракт ' + contract);
@@ -322,6 +337,36 @@ for (const file of ['projects.html', 'articles.html', 'blog.html']) {
   ok(!/style="/.test(articleSource) && !/style="/.test(feedSource), 'страницы статей v23: остались inline-стили');
 }
 ok((read('projects.html').match(/data-catalog-group/g) || []).length === 3, 'projects.html: три раздела должны сворачиваться при пустом фильтре');
+
+/* ── раздел проектов v24: витрина-мини-лендинг, 3D-сцена, карточки, кейсы в тонах ── */
+{
+  for (const file of ['projects.html', 'projects/navigation.html', 'projects/esports.html', 'explainers.html', 'stands/glossary.html', 'archive.html']) {
+    const src = read(file);
+    ok(src.includes('/assets/projects.css'), file + ': не подключён слой раздела проектов');
+    ok(src.includes('class="prj-header'), file + ': нет своей шапки prj-header');
+    ok(src.includes('data-prj-theme') && src.includes('data-prj-menu-open'), file + ': нет переключателя темы или меню');
+    ok(src.includes('data-prj-mobile'), file + ': нет мобильного меню');
+    ok(!src.includes('/assets/cases.css') && !src.includes('/assets/explainers.css'), file + ': лишний слой на самостоятельной странице');
+  }
+  const landing = read('projects.html');
+  ok(landing.includes('class="prj-stage"') && landing.includes('data-prj-scene'), 'projects.html: потеряна 3D-сцена витрины');
+  ok(landing.includes('class="prj-scroll"'), 'projects.html: потеряна зацепка прокрутки');
+  ok((landing.match(/class="prj-card prj-tone--/g) || []).length >= 9, 'projects.html: карточек витрины меньше девяти');
+  ok(landing.includes('class="prj-pick"') && landing.includes('class="prj-facts"'), 'projects.html: потерян выбор маршрута или факты');
+  ok(landing.includes('class="prj-search"') && landing.includes('data-catalog-search'), 'projects.html: потерян поиск по каталогу');
+  const prj = read('assets/projects.css');
+  ok(/\.prj-scene \{[\s\S]*?transform-style: preserve-3d/.test(prj) && /perspective: 1100px/.test(prj), 'projects.css: 3D-сцена без perspective/transform-style');
+  ok(/prefers-reduced-motion: reduce[\s\S]*?\.prj-slab \{ animation: none !important; \}/.test(prj), 'projects.css: анимация сцены не отключается при reduced-motion');
+  ok(!/font-family: var\(--hn-mono\)[^;]*\.prj-eyebrow/.test(prj) && /\.prj-eyebrow \{[\s\S]*?font-family: var\(--hn-font\)/.test(prj), 'projects.css: кикеры должны быть на общем шрифте');
+  const js = read('assets/projects.js');
+  for (const hook of ['data-prj-theme', 'data-prj-menu-open', 'data-prj-stage', 'IntersectionObserver', 'itsliventsev-theme']) ok(js.includes(hook), 'projects.js: отсутствует ' + hook);
+  const nav = read('projects/navigation.html');
+  ok(nav.includes('prj-tone--steel') && read('projects/esports.html').includes('prj-tone--clay'), 'кейсы должны быть окрашены в тона своих проектов');
+  ok(read('stands/glossary.html').includes('data-ws-glossary-filter') && read('stands/glossary.html').includes('data-drill-zone'), 'словарь v24: потеряны хуки glossary.js');
+  ok(read('stands/glossary.html').includes('class="glossary-grid"') && read('stands/glossary.html').includes('glossary-item'), 'словарь v24: потеряна сетка терминов');
+  ok(read('archive.html').includes('class="prj-arch-cat"') && (read('archive.html').match(/prj-arch-cat/g) || []).length === 5, 'архив v24: пять категорий должны остаться на месте');
+  ok(read('explainers.html').includes('href="/explainers/podseti.html"') && read('explainers.html').includes('prj-card'), 'explainers.html: витрина моделей на карточках потеряна');
+}
 ok(!read('assets/knowledge.js').includes('data-kn-filters') && !read('assets/knowledge.js').includes('data-kn-stream'),
   'knowledge.js: фильтр ленты должен жить в catalog.js, а не в базе знаний');
 /* ── граф связей заменён учебными материалами ──

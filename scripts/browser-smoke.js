@@ -34,7 +34,9 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
     page.on('pageerror', error => errors.push(error.message));
     /* Оболочка (поиск, шторка, таббар) живёт на внутренних страницах;
        главная v19 «Графит и лайм» проверяется отдельно ниже. */
-    await page.goto(base + '/projects.html', { waitUntil: 'load' });
+    /* Оболочка shell.js проверяется на странице, которая её использует;
+       витрина проектов v24 — своя оболочка .prj-page, её проверки ниже. */
+    await page.goto(base + '/faq.html', { waitUntil: 'load' });
     await page.waitForSelector('body.ui-ready');
     assert(await noOverflow(page), overflowMsg('нет горизонтальной прокрутки на 390px'));
     assert((await page.locator('.ui-masthead').boundingBox()).height < 120, 'шапка компактна на мобильном');
@@ -119,18 +121,19 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
     assert.equal(await page.locator('#pub-list [data-catalog-tags]:visible').count(), articleTotal, 'очистка возвращает список');
     assert.equal(await page.locator('[data-catalog-empty]').isVisible(), false, 'заглушка снова спрятана');
 
-    /* Проекты: два раздела, фильтр по типу, пустой раздел сворачивается. */
+    /* Проекты v24: три раздела, фильтр по типу, пустой раздел сворачивается.
+       Карточки — на контракте data-catalog-tags, а не на старом классе. */
     await page.goto(base + '/projects.html', { waitUntil: 'load' });
-    const projectRows = page.locator('.catalog-row');
+    const projectRows = page.locator('[data-catalog-list] [data-catalog-tags]');
     const projectTotal = await projectRows.count();
     /* Число разделов берём из разметки: витрина выросла до трёх групп
        («Свои проекты»), литерал в ассерте устарел и рвался на сбросе. */
     const projectGroupsVisible = await page.locator('[data-catalog-group]:not([hidden])').count();
     await page.locator('[data-catalog-filter="case"]').click();
-    assert(await page.locator('.catalog-row:visible').count() < projectTotal, 'фильтр проектов сужает список');
+    assert(await page.locator('[data-catalog-list] [data-catalog-tags]:visible').count() < projectTotal, 'фильтр проектов сужает список');
     assert.equal(await page.locator('[data-catalog-group]:not([hidden])').count(), 1, 'пустой раздел сворачивается');
     await page.locator('[data-catalog-filter="all"]').click();
-    assert.equal(await page.locator('.catalog-row:visible').count(), projectTotal, 'сброс возвращает все проекты');
+    assert.equal(await page.locator('[data-catalog-list] [data-catalog-tags]:visible').count(), projectTotal, 'сброс возвращает все проекты');
     assert.equal(await page.locator('[data-catalog-group]:not([hidden])').count(), projectGroupsVisible, 'сброс возвращает все разделы');
 
     /* Единая база знаний: wiki не перекрывает ленту и темы на десктопе,
