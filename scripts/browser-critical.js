@@ -5,9 +5,9 @@ const { chromium } = require('playwright-core');
 const base = process.env.BASE_URL || 'http://127.0.0.1:8000';
 const args = process.env.BROWSER_ARGS ? JSON.parse(process.env.BROWSER_ARGS) : ['--no-sandbox'];
 const capture = () => {
-  /* Главная v19 «Графит и лайм»: первый экран — .hn-hero, .hn-hero-title, .hn-hero-lede,
-     .hn-hero-actions, .home-stats (плитки чисел). */
-  const selectors = ['.hn-hero', '.hn-hero-title', '.hn-hero-lede', '.hn-hero-actions', '.home-stats', '.home-stats li'];
+  /* Главная v21: первый экран — .hn-hero, .hn-hero-title, .hn-hero-lede,
+     .hn-hero-actions и зацепка прокрутки .hn-scroll. */
+  const selectors = ['.hn-hero', '.hn-hero-title', '.hn-hero-lede', '.hn-hero-actions', '.hn-hero-points', '.hn-scroll', '.hn-scroll-dots', '.hn-scroll-arrow'];
   return Object.fromEntries(selectors.map((selector) => {
     const element = document.querySelector(selector), style = getComputedStyle(element), rect = element.getBoundingClientRect();
     return [selector, { x: rect.x, y: rect.y, width: rect.width, height: rect.height,
@@ -91,7 +91,7 @@ function compare(before, after, label, viewportHeight) {
       try {
         const page = await context.newPage();
         await page.goto(base + '/', { waitUntil: 'load' });
-        assert.equal(await page.locator('.home-stats').evaluate(el => getComputedStyle(el).display), 'grid');
+        assert.equal(await page.locator('.hn-scroll').first().evaluate(el => getComputedStyle(el).display), 'inline-flex');
         assert.equal(await page.locator('.hn-spaces').evaluate(el => getComputedStyle(el).display), 'grid');
         assert.equal(await page.locator('.hn-proj-grid').evaluate(el => getComputedStyle(el).display), 'grid');
         assert.equal(await page.locator('.hn-hero').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(250, 250, 247)');

@@ -21,9 +21,9 @@ const html = readRepo('index.html');
 
 const V19_START = '<!-- КРИТИЧЕСКИЕ СТИЛИ:START -->';
 const V19_END = '<!-- КРИТИЧЕСКИЕ СТИЛИ:END -->';
-/* Классы первого экрана главной v19: шапка, герой, квиз-тизер, кнопки и плитки
-   чисел. Остальные правила слоя home-v19.css грузятся отложенно. */
-const V19_SELECTOR = /\.(?:hn-(?:header(?:-inner|-actions)?|brand(?:-dot)?|nav|iconbtn|menu-btn|theme|icon(?:-sun|-moon)?|hero(?:-(?:inner|grid|copy|title|mark|lede|actions|points))?|badge|quiz(?:-(?:kicker|title|lede|options|opt|result(?:-[a-z]+)?|noscript))?|btn(?:--[a-z-]+)?|wrap|skip)|home-stats)\b/;
+/* Классы первого экрана главной v21: шапка, герой, квиз-тизер, кнопки и зацепка
+   прокрутки. Остальные правила слоя home-v19.css грузятся отложенно. */
+const V19_SELECTOR = /\.(?:hn-(?:header(?:-inner|-actions)?|brand(?:-dot)?|nav|iconbtn|menu-btn|theme|icon(?:-sun|-moon)?|hero(?:-(?:inner|grid|copy|title|mark|lede|actions|points))?|badge|quiz(?:-(?:kicker|title|lede|options|opt|result(?:-[a-z]+)?|noscript))?|btn(?:--[a-z-]+)?|scroll(?:-(?:dots|arrow))?|wrap|skip))\b/;
 
 function v19CriticalCss() {
   const units = parse(read('assets/home-v19.css')).units;

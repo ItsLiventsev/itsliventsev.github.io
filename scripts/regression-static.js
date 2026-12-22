@@ -531,6 +531,7 @@ ok(exists('favicon.ico'), 'в корне нет favicon.ico');
 
 /* ── содержимое ключевых страниц ── */
 const home = read('index.html');
+const homeCss22 = read('assets/home-v19.css');
 const homeIsV19 = home.includes('home-v19.css');
 if (homeIsV19) {
   /* Главная v19 «Графит и лайм»: посадочная для студентов — оффер, подбор
@@ -554,7 +555,31 @@ if (homeIsV19) {
   ok(home.includes('hn-btn--accent') && home.includes('stands/setpolis.html'), 'главная v19: нет основной кнопки в практику');
   ok(home.includes('data-hn-quiz') && home.includes('data-quiz-key'), 'главная v19: нет подбора направления в герое');
   ok(home.includes('data-hn-filter') && home.includes('data-hn-project'), 'главная v19: нет фильтра проектов');
-  ok(home.includes('<ul class="home-stats">') && home.includes('class="hn-faq"'), 'главная v19: нет плиток чисел или FAQ');
+  ok(home.includes('class="hn-faq"'), 'главная v19: нет FAQ');
+  /* Счётчики убраны: числа не живут в разметке главной, их не нужно обновлять
+     после каждой новой работы или заметки. */
+  ok(!/home-stats|hn-space-count|41\s+работ|74\s+термин|52\s+маршрут/i.test(home),
+    'главная v22: счётчики вернулись в разметку — числа не должны быть на первом плане');
+  {
+    /* Зацепка прокрутки: в герое и в конце секций — ссылка на следующий блок
+       с подписью, чтобы было понятно, что ниже есть продолжение. */
+    const cues = [...home.matchAll(/<a class="hn-scroll" href="#([a-z-]+)">([\s\S]*?)<\/a>/g)];
+    ok(cues.length >= 8, 'главная v22: потеряны зацепки прокрутки hn-scroll (' + cues.length + ')');
+    const missingTarget = cues.filter(match => !home.includes('id="' + match[1] + '"'));
+    ok(missingTarget.length === 0, 'главная v22: ссылка прокрутки ведёт в несуществующий блок: ' + missingTarget.map(m => m[1]).join(', '));
+    ok(cues.every(match => match[2].includes('hn-scroll-dots') && /<span>[^<]{3,}<\/span>/.test(match[2])),
+      'главная v22: у зацепки прокрутки нет точек или подписи');
+    ok(home.includes('class="hn-hero hn-tone--ink hn-has-next"'), 'главная v22: герой потерял класс продолжения hn-has-next');
+    ok((home.match(/hn-section [^"]*hn-has-next/g) || []).length >= 6, 'главная v22: секции потеряли класс продолжения hn-has-next');
+  }
+  ok(home.includes('id="start"'), 'главная v22: у финального призыва нет якоря #start');
+  ok(/\.hn-scroll \{[\s\S]*?border-radius: var\(--hn-r-pill\)/.test(homeCss22), 'главная v22: пилюля зацепки прокрутки потеряна');
+  ok(/@keyframes hn-dot[\s\S]*?@keyframes hn-bob/.test(homeCss22) && /prefers-reduced-motion: reduce[\s\S]*?\.hn-scroll-arrow \{ animation: none; \}/.test(homeCss22),
+    'главная v22: анимация зацепки должна отключаться при reduced-motion');
+  ok(/\.hn-iconbtn \{[\s\S]*?background: var\(--hn-surface\); border: 1px solid var\(--hn-line\)/.test(homeCss22), 'главная v22: кнопка темы должна быть видимой поверхностью с рамкой');
+  ok(/html\[data-theme="dark"\] \.hn-iconbtn \{[^}]*background: var\(--hn-panel\)/.test(homeCss22), 'главная v22: у кнопки темы нет тёмной пары');
+  ok(!/\.hn-eyebrow \{[^}]*var\(--hn-mono\)/.test(homeCss22) && !/font-family: var\(--hn-mono\)/.test(homeCss22), 'главная v22: мелкие подписи должны быть на общем шрифте, а не моноширинном');
+  ok(/--hn-section: clamp\(24px, 2\.8vw, 44px\)/.test(homeCss22), 'главная v22: отступы секций снова раздуты');
   ok((home.match(/<details\b/g) || []).length >= 5, 'главная v19: FAQ потерял вопросы');
   ok(home.includes('data-hn-mobile') && home.includes('data-hn-theme') && home.includes('data-hn-menu-open'), 'главная v19: меню или переключатель темы потеряны');
   ok(home.includes('<footer class="hn-footer"') && (home.match(/<nav\b/g) || []).length >= 4, 'главная v19: подвал должен содержать навигацию без JS');
