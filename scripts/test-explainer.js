@@ -94,7 +94,9 @@ for (const ex of DATA.explainers) {
 for (const file of routes) {
   const html = read(file);
   const links = html.includes('/assets/explainers.css');
-  const uses = /class="[^"]*\bex-/.test(html);
+  /* Токен класса, а не подстрока: `data-catalog-search`/`hn-hex-…` не должны
+   притворяться классом ex-*. */
+const uses = /class="(?:[^"]*\s)?ex-/.test(html);
   if (uses) ok(links, file + ': использует ex-* без explainers.css');
   if (links && !uses && file !== 'index.html') ok(false, file + ': подключает explainers.css без ex-* классов');
 }

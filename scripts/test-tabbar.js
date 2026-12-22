@@ -74,7 +74,6 @@ assert(!subbar.querySelector('.st-nav-admin'), 'служебную ссылку 
 for (const [file, url, expected] of [
   ['index.html', '/', 'Обзор'],
   ['blog/kn-vlan.html', '/blog/kn-vlan.html', 'Блог'],
-  ['articles.html', '/articles.html', 'Статьи'],
   ['projects.html', '/projects.html', 'Проекты'],
   ['archive.html', '/archive.html', ''],
   ['faq.html', '/faq.html', ''],
@@ -85,6 +84,20 @@ for (const [file, url, expected] of [
   assert.deepEqual(tabs(doc), TABS, url + ': таббар должен быть одинаковым на всём сайте');
   assert.deepEqual(current(doc), expected ? [expected] : [], url + ': активный пункт — ' + (expected || 'нет'));
   assert.equal(group(doc, 'Раздел стендов'), undefined, url + ': группы стендов здесь быть не должно');
+}
+
+/* Разделы со своей оболочкой (главная v21, статьи v23) строят шапку, меню и
+   таббар сами: shell.js для них выключается. У них тот же набор навигации. */
+for (const [file, url, active] of [
+  ['articles.html', '/articles.html', 'Статьи'],
+  ['articles/praktiko-orientirovannoe-obuchenie-i-trudoustroystvo-vypusknikov.html', '/articles/praktiko-orientirovannoe-obuchenie-i-trudoustroystvo-vypusknikov.html', 'Статьи']
+]) {
+  const doc = render(file, url);
+  assert.equal(doc.querySelectorAll('.ui-masthead').length, 0, url + ': чужая шапка shell.js не должна ставиться');
+  const own = [...doc.querySelectorAll('.art-nav a')].map(link => link.textContent.trim());
+  assert.deepEqual(own, ['Главная', 'Заметки', 'Проекты', 'Статьи', 'Объяснения'], url + ': своя навигация раздела потеряна');
+  assert.equal(doc.querySelector('.art-nav a[aria-current="page"]').textContent.trim(), active, url + ': активный пункт раздела');
+  assert(doc.querySelector('[data-art-theme]') && doc.querySelector('[data-art-menu-open]'), url + ': нет переключателя темы или меню');
 }
 
 /* 3. Разметка страниц не дублирует панель: её строит только оболочка */
