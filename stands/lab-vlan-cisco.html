@@ -102,16 +102,6 @@
     </div>
 
 <aside class="ex-embed" aria-label="Интерактивное объяснение"><span class="ex-embed-kicker">интерактивное объяснение</span><a class="ex-embed-link" href="/explainers/tag-8021q.html">Тег 802.1Q: где кадр получает тег и где теряет</a><span class="ex-embed-note">модель на 30 секунд · работает с клавиатуры · без скриптов остаётся текст</span></aside>
-    <!-- RELATED:START -->
-    <aside class="rel-block" aria-labelledby="rel-theory">
-      <div class="rel-head"><h2 id="rel-theory">Теория по теме</h2><span>3 заметки</span></div>
-      <ul class="rel-list">
-      <li><a class="rel-item" href="/blog/kn-vlan.html"><span class="rel-area">База знаний</span><span class="rel-title">VLAN и 802.1Q: один провод, много сетей</span><span class="rel-go" aria-hidden="true">→</span></a></li>
-      <li><a class="rel-item" href="/blog/kn-stp.html"><span class="rel-area">База знаний</span><span class="rel-title">STP: почему коммутатор сам выключил порт</span><span class="rel-go" aria-hidden="true">→</span></a></li>
-      <li><a class="rel-item" href="/blog/kn-lacp.html"><span class="rel-area">База знаний</span><span class="rel-title">LACP: два кабеля, один адрес</span><span class="rel-go" aria-hidden="true">→</span></a></li>
-      </ul>
-    </aside>
-    <!-- RELATED:END -->
 <!-- LAB:STATIC:START --><article class="lab-static" data-lab-static><header class="lab-static-head"><h2>О работе</h2><p class="lab-static-meta">спринт 2 · Кадр · 6 ч · 90 неткоинов</p><p class="lab-static-lead">Сегментация коммутатора: access и trunk-порты, протокол STP, PortFast и агрегация каналов.</p></header>
 <section class="lab-panel lab-static-section" id="lab-static-brief"><div class="lp-head"><h2>Бриф практики</h2></div><div class="lp-body"><p class="lab-static-who"><strong>волк Тихон — коммутаторный старожил</strong> · бриф практики</p><p>Этаж вырос до двух отделов, и трафик бухгалтерии больше не должен гулять рядом с трафиком отдела продаж. Вы разделите коммутатор на VLAN, свяжете два коммутатора транком, защитите периметр от петель через STP и соберёте из двух линков один широкий канал EtherChannel — ровно как в заводской сети «Промприбора».</p></div></section>
 <section class="lab-panel lab-static-section" id="lab-static-theory"><div class="lp-head"><h2>Теория</h2><span class="flat-badge">опорный конспект</span></div><div class="lp-body"><article class="theory-block"><h3><span class="theory-num">01</span> VLAN и access-порты</h3><p>VLAN — логический широковещательный домен внутри коммутатора. Access-порт принадлежит ровно одному VLAN и не тегирует кадры для конечного устройства. Транк несёт несколько VLAN одновременно, помечая кадры тегом 802.1Q.</p><pre class="lab-codeblock"><code>SW(config)# vlan 10

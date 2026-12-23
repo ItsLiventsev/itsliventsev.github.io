@@ -77,10 +77,9 @@
      обзор, учёба (учебный контент: практика + объяснения + материалы),
      проекты, блог и статьи. «О себе» живёт на отдельной странице и в подвале;
      «Связаться» — отдельная кнопка-действие в шапке. Всё остальное —
-     в меню-шторке. Учебные материалы лежат в /blog/materials/ — их тест
-     относит к «Учёбе», а не к «Блогу». */
-  const isStudy = p => p.startsWith('/stands/') || p === '/explainers.html' || p.startsWith('/explainers/') || p.startsWith('/blog/materials');
-  const isBlog = p => p === '/blog.html' || (p.startsWith('/blog/') && !p.startsWith('/blog/materials'));
+    в меню-шторке. */
+  const isStudy = p => p.startsWith('/stands/') || p === '/explainers.html' || p.startsWith('/explainers/');
+  const isBlog = p => p === '/blog.html' || p.startsWith('/blog/');
   const navItems = [
     { label: 'Обзор', href: '/', icon: 'home', test: p => p === '/' || p === '/index.html' },
     { label: 'Обучение', href: '/stands/index.html', icon: 'network', test: isStudy },
@@ -257,13 +256,7 @@
     const crumbs = doc.createElement('nav');
     crumbs.className = 'ui-crumbs';
     crumbs.setAttribute('aria-label', 'Хлебные крошки');
-    /* Учебные материалы лежат в /blog/materials, но относятся к «Учёбе»,
-       а не к блогу — крошка ведёт в учебный центр, а значение «Заметки»
-       берётся только для блог-заметок. */
-    const materialCrumb = segments[0] === 'blog' && segments[1] === 'materials'
-      ? ['Обучение', '/stands/index.html']
-      : sectionCrumbs[segments[0]];
-    const [parentLabel, parentHref] = materialCrumb;
+    const [parentLabel, parentHref] = sectionCrumbs[segments[0]];
     const trail = [['Главная', '/'], [parentLabel, parentHref]];
     if (segments[0] === 'stands' && segments[1] === 'ops') trail.push(['ДатаПолис', '/stands/ops/index.html']);
     if (segments[0] === 'stands' && segments[1] === 'office') trail.push(['ОфисПолис', '/stands/office/index.html']);

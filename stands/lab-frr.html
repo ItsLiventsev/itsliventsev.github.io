@@ -99,15 +99,6 @@
         <div class="st-hero-meta"><span>формат: <strong>групповой штурм + индивидуальная настройка</strong></span><span>примерно <strong>6 ч</strong></span><span>начисление: <strong>100 неткоинов</strong></span></div>
       </div>
     </div>
-
-    <!-- RELATED:START -->
-    <aside class="rel-block" aria-labelledby="rel-theory">
-      <div class="rel-head"><h2 id="rel-theory">Теория по теме</h2><span>1 заметка</span></div>
-      <ul class="rel-list">
-      <li><a class="rel-item" href="/blog/kn-routing.html"><span class="rel-area">База знаний</span><span class="rel-title">Таблица маршрутов: как пакет выбирает выход</span><span class="rel-go" aria-hidden="true">→</span></a></li>
-      </ul>
-    </aside>
-    <!-- RELATED:END -->
 <!-- LAB:STATIC:START --><article class="lab-static" data-lab-static><header class="lab-static-head"><h2>О работе</h2><p class="lab-static-meta">спринт 3 · Маршрут · 6 ч · 100 неткоинов</p><p class="lab-static-lead">FRR и его оболочка vtysh: динамические протоколы на Linux, синтаксис почти как у Cisco — сравните вживую.</p></header>
 <section class="lab-panel lab-static-section" id="lab-static-brief"><div class="lp-head"><h2>Бриф практики</h2></div><div class="lp-body"><p class="lab-static-who"><strong>сова Агата — теперь про алгоритмы Дейкстры</strong> · бриф практики</p><p>Сеть подросла до шести маршрутизаторов, ручные маршруты уже никто не успевает поддерживать. Пора включить голову маршрутизаторам: пусть обмениваются маршрутами сами. На ALT для этого есть FR Routing — набор демонов с интерфейсом vtysh, который мигрировавшие с Cisco инженеры осваивают за вечер. Вы поднимете OSPF как основной протокол и посмотрите RIP и EIGRP на демо-топологии.</p></div></section>
 <section class="lab-panel lab-static-section" id="lab-static-theory"><div class="lp-head"><h2>Теория</h2><span class="flat-badge">опорный конспект</span></div><div class="lp-body"><article class="theory-block"><h3><span class="theory-num">01</span> Зачем протоколы маршрутизации</h3><p>Динамический протокол сам обнаруживает соседей, раздаёт префиксы и перестраивает маршруты при обрыве. RIP — простой и устаревший (хопы до 15), OSPF — стандарт компаний (зоны, метрики по пропускной способности), EIGRP — протокол Cisco, во FRR поддерживается совместимая реализация.</p></article><article class="theory-block"><h3><span class="theory-num">02</span> OSPF за 10 минут</h3><p>Все роутеры одной зоны (area 0 — магистраль) обмениваются объявлениями о сетях, строят единый граф и считают кратчайшие пути. Минимальная настройка: router-id, включение протокола на интерфейсах через network или ip ospf area.</p><pre class="lab-codeblock"><code># apt-get install frr

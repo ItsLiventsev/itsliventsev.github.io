@@ -99,15 +99,6 @@
         <div class="st-hero-meta"><span>формат: <strong>индивидуальная защита + 1:1 разбор</strong></span><span>примерно <strong>5 ч</strong></span><span>начисление: <strong>95 неткоинов</strong></span></div>
       </div>
     </div>
-
-    <!-- RELATED:START -->
-    <aside class="rel-block" aria-labelledby="rel-theory">
-      <div class="rel-head"><h2 id="rel-theory">Теория по теме</h2><span>1 заметка</span></div>
-      <ul class="rel-list">
-      <li><a class="rel-item" href="/blog/kn-ssh.html"><span class="rel-area">База знаний</span><span class="rel-title">SSH: ключ вместо пароля и что закрыть в sshd</span><span class="rel-go" aria-hidden="true">→</span></a></li>
-      </ul>
-    </aside>
-    <!-- RELATED:END -->
 <!-- LAB:STATIC:START --><article class="lab-static" data-lab-static><header class="lab-static-head"><h2>О работе</h2><p class="lab-static-meta">спринт 4 · Защита · 5 ч · 95 неткоинов</p><p class="lab-static-lead">Ключи вместо паролей, минимальные привилегии через sudoers и AAA: вход в оборудование по-взрослому.</p></header>
 <section class="lab-panel lab-static-section" id="lab-static-brief"><div class="lp-head"><h2>Бриф практики</h2></div><div class="lp-body"><p class="lab-static-who"><strong>енот Арчи — безопасник доступов</strong> · бриф практики</p><p>Аудит безопасности показал три греха: вход root по паролю с рабочей станции стажёра, общий пароль на коммутаторы и пустые vty-линии. Вы закроете все три: переведёте SSH на ключи, настроите разграничение прав через wheel/sudoers, а на Cisco включите локальную AAA и сгенерируете RSA-ключи для SSH-доступа. В конце — короткий ван-ту-ван с преподавателем по вашей конфигурации.</p></div></section>
 <section class="lab-panel lab-static-section" id="lab-static-theory"><div class="lp-head"><h2>Теория</h2><span class="flat-badge">опорный конспект</span></div><div class="lp-body"><article class="theory-block"><h3><span class="theory-num">01</span> SSH-сервер на ALT и ключи</h3><p>openssh-server ставится пакетом, служба — sshd. Ключевая пара генерируется у пользователя (ssh-keygen), открытый ключ помещается в ~/.ssh/authorized_keys. После проверки входа по ключу парольный вход для root запрещают в sshd_config.</p><pre class="lab-codeblock"><code># apt-get install openssh-server

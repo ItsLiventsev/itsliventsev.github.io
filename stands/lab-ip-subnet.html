@@ -102,14 +102,6 @@
     </div>
 
 <aside class="ex-embed" aria-label="Интерактивное объяснение"><span class="ex-embed-kicker">интерактивное объяснение</span><a class="ex-embed-link" href="/explainers/podseti.html">Подсети: сдвиньте префикс и посмотрите, где кончается сеть</a><span class="ex-embed-note">модель на 30 секунд · работает с клавиатуры · без скриптов остаётся текст</span></aside>
-    <!-- RELATED:START -->
-    <aside class="rel-block" aria-labelledby="rel-theory">
-      <div class="rel-head"><h2 id="rel-theory">Теория по теме</h2><span>1 заметка</span></div>
-      <ul class="rel-list">
-      <li><a class="rel-item" href="/blog/kn-ipam.html"><span class="rel-area">База знаний</span><span class="rel-title">План адресации: сеть начинается с таблицы</span><span class="rel-go" aria-hidden="true">→</span></a></li>
-      </ul>
-    </aside>
-    <!-- RELATED:END -->
 <!-- LAB:STATIC:START --><article class="lab-static" data-lab-static><header class="lab-static-head"><h2>О работе</h2><p class="lab-static-meta">спринт 1 · Новобранец · 4 ч · 70 неткоинов</p><p class="lab-static-lead">Маски, адрес сети, широковещание и VLSM: навык, без которого не настраивается ни один интерфейс.</p></header>
 <section class="lab-panel lab-static-section" id="lab-static-brief"><div class="lp-head"><h2>Бриф практики</h2></div><div class="lp-body"><p class="lab-static-who"><strong>сова Агата — мастер двоичной математики</strong> · бриф практики</p><p>Архитектор передал вам IP-план этажа: одна сеть /24, которую нужно аккуратно разрезать на подсети под отделы. Ошибётесь с маской — два устройства окажутся в разных сетях без маршрута, или адрес уйдёт «в broadcast». Учимся считать руками, а калькулятор используем только для проверки.</p></div></section>
 <section class="lab-panel lab-static-section" id="lab-static-theory"><div class="lp-head"><h2>Теория</h2><span class="flat-badge">опорный конспект</span></div><div class="lp-body"><article class="theory-block"><h3><span class="theory-num">01</span> Адрес, маска и префикс</h3><p>IPv4-адрес — 32 бита, записанные четырьмя октетами. Маска делит адрес на сетевую и хостовую части. Запись /24 означает 24 единичных бита маски = 255.255.255.0. Число узлов подсети = 2^h − 2, где h — нулевые биты маски (минус сетевой и широковещательный адреса).</p><pre class="lab-codeblock"><code>192.168.10.0/24

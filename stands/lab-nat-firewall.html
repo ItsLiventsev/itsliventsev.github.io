@@ -99,15 +99,6 @@
         <div class="st-hero-meta"><span>формат: <strong>парная, со сменой ролей атакующий/администратор</strong></span><span>примерно <strong>5 ч</strong></span><span>начисление: <strong>90 неткоинов</strong></span></div>
       </div>
     </div>
-
-    <!-- RELATED:START -->
-    <aside class="rel-block" aria-labelledby="rel-theory">
-      <div class="rel-head"><h2 id="rel-theory">Теория по теме</h2><span>1 заметка</span></div>
-      <ul class="rel-list">
-      <li><a class="rel-item" href="/blog/kn-netfilter.html"><span class="rel-area">База знаний</span><span class="rel-title">Файрвол в Linux: nftables и порядок правил</span><span class="rel-go" aria-hidden="true">→</span></a></li>
-      </ul>
-    </aside>
-    <!-- RELATED:END -->
 <!-- LAB:STATIC:START --><article class="lab-static" data-lab-static><header class="lab-static-head"><h2>О работе</h2><p class="lab-static-meta">спринт 3 · Маршрут · 5 ч · 90 неткоинов</p><p class="lab-static-lead">ip_forward, MASQUERADE, цепочки filter с DROP и REJECT: Linux как граничный маршрутизатор офиса.</p></header>
 <section class="lab-panel lab-static-section" id="lab-static-brief"><div class="lp-head"><h2>Бриф практики</h2></div><div class="lp-body"><p class="lab-static-who"><strong>кот Мурр — страж периметра</strong> · бриф практики</p><p>Офис получил один белый IP, а в сети — сорок машин. Знакомая задача: выпустить всех наружу через NAT и не пустить никого лишнего внутрь. Вы настроите форвардинг, трансляцию адресов и правила фильтрации на ALT, а затем сравните поведение DROP и REJECT — разницу знают только те, кто ловил таймауты в три часа ночи.</p></div></section>
 <section class="lab-panel lab-static-section" id="lab-static-theory"><div class="lp-head"><h2>Теория</h2><span class="flat-badge">опорный конспект</span></div><div class="lp-body"><article class="theory-block"><h3><span class="theory-num">01</span> Форвардинг и таблица nat</h3><p>По умолчанию Linux не пересылает чужие пакеты. sysctl net.ipv4.ip_forward=1 делает его маршрутизатором. MASQUERADE в цепочке POSTROUTING подменяет исходный адрес на адрес внешнего интерфейса — классический офисный NAT.</p><pre class="lab-codeblock"><code># sysctl -w net.ipv4.ip_forward=1

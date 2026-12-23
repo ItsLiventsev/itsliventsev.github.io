@@ -96,18 +96,6 @@
         </div>
       </div>
     </div>
-
-    <!-- RELATED:START -->
-    <aside class="rel-block" aria-labelledby="rel-theory">
-      <div class="rel-head"><h2 id="rel-theory">Теория по теме</h2><span>4 заметки</span></div>
-      <ul class="rel-list">
-      <li><a class="rel-item" href="/blog/kn-indexes.html"><span class="rel-area">База знаний</span><span class="rel-title">Индексы и планы: почему запрос медленный</span><span class="rel-go" aria-hidden="true">→</span></a></li>
-      <li><a class="rel-item" href="/blog/kn-mysql.html"><span class="rel-area">База знаний</span><span class="rel-title">MySQL: InnoDB, кеш запросов и вред кеша</span><span class="rel-go" aria-hidden="true">→</span></a></li>
-      <li><a class="rel-item" href="/blog/kn-postgres.html"><span class="rel-area">База знаний</span><span class="rel-title">PostgreSQL: версии строк и VACUUM</span><span class="rel-go" aria-hidden="true">→</span></a></li>
-      <li><a class="rel-item" href="/blog/kn-tx.html"><span class="rel-area">База знаний</span><span class="rel-title">Транзакции: уровни изоляции и три аномалии</span><span class="rel-go" aria-hidden="true">→</span></a></li>
-      </ul>
-    </aside>
-    <!-- RELATED:END -->
     <!-- LAB:STATIC:START --><article class="lab-static" data-lab-static><header class="lab-static-head"><h2>О работе</h2><p class="lab-static-meta">спринт 4 · Графика и базы · 5 ч · 85 неткоинов</p><p class="lab-static-lead">Таблицы и связи, нормализация, формы, запросы (QBE и SQL), отчёты в LibreOffice Base и Access.</p></header>
 <section class="lab-panel lab-static-section" id="lab-static-brief"><div class="lp-head"><h2>Бриф практики</h2></div><div class="lp-body"><p class="lab-static-who"><strong>волк Тихон — держит базы в порядке: ключи, связи и никакого дубляжа</strong> · бриф практики</p><p>Учебная часть вела записи в одной гигантской таблице: один студент дублировался в шести строках, а опечатка в названии группы ломала фильтры. Тихон разбирает базу по нормальным таблицам со связями «один ко многим», формы для ввода и запросы, которые отвечают на вопросы без ручного перебора.</p></div></section>
 <section class="lab-panel lab-static-section" id="lab-static-theory"><div class="lp-head"><h2>Теория</h2><span class="flat-badge">опорный конспект</span></div><div class="lp-body"><article class="theory-block"><h3><span class="theory-num">01</span> Таблицы, ключи и нормализация</h3><p>Каждая сущность — своя таблица: студенты, группы, работы. Первичный ключ однозначно задаёт запись, внешний ключ ссылается на неё из другой таблицы. Первая нормальная форма убирает списки в ячейке, вторая убирает повторяющиеся факты — дубликаты исчезают.</p><pre class="lab-codeblock"><code>-- пример связи и запроса
