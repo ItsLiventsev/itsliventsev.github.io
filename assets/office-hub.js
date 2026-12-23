@@ -11,6 +11,20 @@
   var setMsg = window.DOMKIT.setMsg;  // общий статус: dom-kit.js
   function mascotSvg(id, size) { return window.MASCOTS ? MASCOTS.svg(id || 'fox', { size: size || 44, floating: false }) : ''; }
 
+  /* Кнопки «Оформиться в бюро» ведут к форме, пока профиля нет, и в кабинет,
+     когда он уже создан: иначе ссылка бьёт в скрытый #gate и клик выглядит
+     как «ничего не произошло». */
+  function syncCta(showDash) {
+    var gateHref = '#gate', dashHref = '#dash';
+    document.querySelectorAll('a[href="' + gateHref + '"], a[href="' + dashHref + '"]').forEach(function (a) {
+      a.setAttribute('href', showDash ? dashHref : gateHref);
+      if (a.classList.contains('hn-header-cta') || a.closest('.hn-mobile')) {
+        if (!a.dataset.labelGate) a.dataset.labelGate = a.textContent.replace(/\s+/g, ' ').trim();
+        a.textContent = showDash ? 'Мой кабинет' : a.dataset.labelGate;
+      }
+    });
+  }
+
   /* Роадмап третьей вселенной — синхронизирован с id страниц работ */
   var SPRINTS = {
     1: { title: 'Документы', note: 'сложные текстовые документы и работа со сканами' },
@@ -47,7 +61,7 @@
   }
 
   function renderDashboard(p) {
-    $('gate').hidden = true; $('dash').hidden = false;
+    $('gate').hidden = true; $('dash').hidden = false; syncCta(true);
     var nameField = $('fp-name'), groupField = $('fp-group');
     if (nameField) nameField.textContent = p.name;
     if (groupField) groupField.textContent = p.group;
@@ -110,8 +124,15 @@
       .sort(function (a, b) { return (b.at || '').localeCompare(a.at || ''); }).slice(0, 8);
     $('feed').innerHTML = events.length ? '<ul class="feed-list">' + events.map(function (e) {
       var d = new Date(e.at);
-      return '<li><span class="feed-type">+' + e.xp + ' XP</span><span class="feed-note">' + esc(e.note || e.type) + '</span>' +
-        '<span class="feed-date">' + d.toLocaleDateString('ru-RU') + ' ' + d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) + '</span></li>';
+      var work = e.standId ? QUESTS.filter(function (q) { return q.id === e.standId; })[0] : null;
+      var when = isNaN(d.getTime()) ? '' : d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }) + ', ' +
+        d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+      return '<li class="feed-item">' +
+        '<span class="feed-type">+' + (e.xp || 0) + ' XP</span>' +
+        '<span class="feed-main"><span class="feed-note">' + esc(e.note || e.type || 'начисление') + '</span>' +
+        (work ? '<span class="feed-work">' + esc(work.title) + '</span>' : '') + '</span>' +
+        (when ? '<time class="feed-date" datetime="' + esc(e.at || '') + '">' + esc(when) + '</time>' : '') +
+        '</li>';
     }).join('') + '</ul>' : '<div class="rv-empty rv-empty--mascot">' + mascotSvg('fox', 44) + '<span>лента пуста: откройте первую работу бюро</span></div>';
   }
 
@@ -131,6 +152,11 @@
     var existing = OFFICE.getProfile();
     if (existing && existing.name) { renderDashboard(existing); }
     else { gate.hidden = false; mountPicker(picked); }
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href="#gate"]') : null;
+      if (!a) return;
+      setTimeout(function () { var first = $('p-name'); if (first) first.focus({ preventScroll: true }); }, 80);
+    });
 
     if (form) form.addEventListener('submit', function (e) {
       e.preventDefault();

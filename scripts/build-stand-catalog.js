@@ -45,11 +45,13 @@ function render(universe) {
   }).join('');
 
   return '<nav class="stand-catalog" id="' + universe.rootId + '" aria-labelledby="' + universe.rootId + '-title">' +
-    '<div class="stand-catalog-head"><h2 id="' + universe.rootId + '-title">' + esc(universe.title) + '</h2>' +
-    '<span class="stand-catalog-meta">' + universe.quests.length + ' работ · по спринтам</span></div>' +
-    sections +
-    '<p class="stand-catalog-note">Список открывается без JavaScript и ведёт на страницу каждой работы: ' +
-    'теория, задачи и контрольный тест читаются сразу, а прогресс и сдача включаются после входа в кабинет.</p>' +
+    '<details class="stand-catalog-fold">' +
+    '<summary class="stand-catalog-summary">' +
+    '<h2 id="' + universe.rootId + '-title">' + esc(universe.title) + '</h2>' +
+    '<span class="stand-catalog-meta">' + universe.quests.length + ' работ · по спринтам</span></summary>' +
+    '<div class="stand-catalog-groups">' + sections + '</div>' +
+    '<p class="stand-catalog-note">Каждая работа открывается без входа в кабинет — прогресс и сдача включатся после получения пропуска.</p>' +
+    '</details>' +
     '</nav>';
 }
 

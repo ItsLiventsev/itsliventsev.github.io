@@ -681,6 +681,25 @@
     var pickerHost = $('mascot-picker-host');
     var pickedMascot = null;
 
+    /* Кнопки «Получить пропуск» ведут к форме, пока профиля нет, и в кабинет,
+       когда он уже создан: иначе ссылка бьёт в скрытый #profile-gate и клик
+       выглядит как «ничего не произошло». */
+    function syncCta(showDash) {
+      var gateHref = '#profile-gate', dashHref = '#cab-dashboard';
+      document.querySelectorAll('a[href="' + gateHref + '"], a[href="' + dashHref + '"]').forEach(function (a) {
+        a.setAttribute('href', showDash ? dashHref : gateHref);
+        if (a.classList.contains('hn-header-cta') || a.closest('.hn-mobile')) {
+          if (!a.dataset.labelGate) a.dataset.labelGate = a.textContent.replace(/\s+/g, ' ').trim();
+          a.textContent = showDash ? 'Мой кабинет' : a.dataset.labelGate;
+        }
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a[href="#profile-gate"]') : null;
+      if (!a) return;
+      setTimeout(function () { var first = $('p-name'); if (first) first.focus({ preventScroll: true }); }, 80);
+    });
+
     function mountPicker(current) {
       pickedMascot = current || (window.LEAGUE ? window.LEAGUE.MASCOTS[0].id : 'raccoon');
       pickerHost.innerHTML = renderMascotPicker(pickedMascot);
@@ -696,6 +715,7 @@
     function renderDashboard(profile) {
       gate.hidden = true;
       dashboard.hidden = false;
+      syncCta(true);
       initGreeting(profile);
       var L = window.LEAGUE;
       L.dailyLogin(profile.id);
@@ -776,9 +796,15 @@
         .sort(function (a, b) { return (b.at || '').localeCompare(a.at || ''); }).slice(0, 8);
       $('cab-feed').innerHTML = events.length ? '<ul class="feed-list">' + events.map(function (e) {
         var d = new Date(e.at);
-        return '<li><span class="feed-type">+' + e.xp + ' XP</span><span class="feed-note">' + esc(e.note || e.type) +
-          (e.standId ? ' · ' + esc(e.standId) : '') + '</span><span class="feed-date">' +
-          d.toLocaleDateString('ru-RU') + ' ' + d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' }) + '</span></li>';
+        var work = e.standId ? QUESTS.filter(function (q) { return q.id === e.standId; })[0] : null;
+        var when = isNaN(d.getTime()) ? '' : d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }) + ', ' +
+          d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+        return '<li class="feed-item">' +
+          '<span class="feed-type">+' + (e.xp || 0) + ' XP</span>' +
+          '<span class="feed-main"><span class="feed-note">' + esc(e.note || e.type || 'начисление') + '</span>' +
+          (work ? '<span class="feed-work">' + esc(work.title) + '</span>' : '') + '</span>' +
+          (when ? '<time class="feed-date" datetime="' + esc(e.at || '') + '">' + esc(when) + '</time>' : '') +
+          '</li>';
       }).join('') + '</ul>' : emptyHtml('лента пуста: откройте первый квест', 'raccoon');
 
       bindExchange('cab-code-input', 'cab-code-go', 'cab-msg', function () { renderDashboard(profile); });
@@ -789,6 +815,7 @@
       var mc = $('cab-mascot-change');
       if (mc) mc.onclick = function () {
         dashboard.hidden = true; gate.hidden = false;
+        syncCta(false);
         mountPicker(profile.mascotId);
         nameInput.value = profile.name; groupInput.value = profile.group;
       };
@@ -831,6 +858,7 @@
       groupInput.value = p.group || '';
       dashboard.hidden = true;
       gate.hidden = false;
+      syncCta(false);
       mountPicker(p.mascotId);
     });
   }

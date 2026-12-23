@@ -13,7 +13,7 @@
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 
 <link rel="stylesheet" href="/assets/tokens.css?v=6e04f6a4">
-<link rel="stylesheet" href="/assets/course.css?v=c0246c87">
+<link rel="stylesheet" href="/assets/course.css?v=5ca8588d">
 <link rel="stylesheet" href="/assets/home-v19.css?v=c8392596">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/stands/ops/index.html">
@@ -78,10 +78,10 @@
         <div class="hn-hero-copy">
           <p class="hn-badge"><i aria-hidden="true"></i>учебная вселенная · эксплуатация и администрирование</p>
           <h1 class="hn-hero-title" id="hero-title">Сервисный центр <span class="hn-hero-mark">«ДатаПолис»</span></h1>
-          <p class="hn-hero-lede">Если СетьПолис — это про построить сеть, то ДатаПолис — про то, чтобы она работала каждый день: заявки пользователей, инциденты, изменения с планом отката, дежурства, мониторинг и честный разбор без поиска виноватых.</p>
+          <p class="hn-hero-lede">Практика по эксплуатации сервисов: заявки, инциденты, изменения с планом отката, дежурства и мониторинг. 16 работ в пяти спринтах — от установки сервера до запуска сервиса под ключ, без поиска виноватых.</p>
           <div class="hn-hero-actions">
             <a class="hn-btn hn-btn--accent hn-btn--lg" href="#gate">Взять смену <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-right"></use></svg></a>
-            <a class="hn-btn hn-btn--ghost hn-btn--lg" href="#loop">Выбрать направление</a>
+            <a class="hn-btn hn-btn--ghost hn-btn--lg" href="#loop">Как проходит смена</a>
           </div>
           <ul class="hn-hero-points" aria-label="Коротко о практике">
             <li><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg>16 работ · 5 спринтов</li>
@@ -91,10 +91,20 @@
           </ul>
           <a class="hn-scroll" href="#loop">
             <span class="hn-scroll-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span>Дальше — петля смены</span>
+            <span>Дальше — как устроена смена</span>
             <svg class="hn-icon hn-scroll-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-down"></use></svg>
           </a>
         </div>
+        <aside class="hub-start" aria-labelledby="start-title">
+          <p class="hub-start-kicker">с чего начать</p>
+          <h2 class="hub-start-title" id="start-title">Три шага</h2>
+          <ol class="hub-start-list">
+            <li><span aria-hidden="true">1</span><div><strong>Возьмите смену</strong><p>Имя, группа и маскот-инженер — около минуты.</p></div></li>
+            <li><span aria-hidden="true">2</span><div><strong>Закройте заявку</strong><p>Настройте сервис, разберите инцидент или проведите изменение.</p></div></li>
+            <li><span aria-hidden="true">3</span><div><strong>Запишите разбор</strong><p>Runbook и postmortem без виноватых.</p></div></li>
+          </ol>
+          <p class="hub-start-note">Профиль и прогресс хранятся только в этом браузере.</p>
+        </aside>
       </div>
     </div>
   </section>
@@ -143,26 +153,33 @@
   </section>
   <div class="hn-wrap hub-legacy">
 
-<!-- Легенда смены: приоритеты и SLA -->
-    <section class="ops-legend lab-panel" aria-labelledby="legend-title">
-      <div class="lp-head"><span>легенда смены · как читать заявки</span><span class="kind-badge">SLA</span></div>
-      <div class="lp-body">
-        <h2 id="legend-title" class="ops-legend-title">Приоритеты и время реакции</h2>
-        <ul class="ops-legend-list">
-          <li><span class="sev sev-P1">P1</span><span><strong>авария · 30 минут.</strong> Сервис недоступен полностью, работа стоит.</span></li>
-          <li><span class="sev sev-P2">P2</span><span><strong>высокий · 60 минут.</strong> Ключевая функция деградировала, есть обходной путь.</span></li>
-          <li><span class="sev sev-P3">P3</span><span><strong>обычный · 4 часа (240 минут).</strong> Стандартная заявка пользователя.</span></li>
-          <li><span class="sev sev-P4">P4</span><span><strong>низкий · 24 часа (1440 минут).</strong> Бэклог, улучшения и мелкие правки.</span></li>
-        </ul>
-        <p class="ops-legend-note mono">время идёт в рабочих минутах смены; выдержанный SLA напрямую влияет на метрику «SLA выдержан, %» на дашборде</p>
+    <section class="hub-block" id="legend" aria-labelledby="legend-title">
+      <div class="hub-block-head">
+        <div>
+          <p class="hn-eyebrow">легенда смены · как читать заявки</p>
+          <h2 class="hub-block-title" id="legend-title">Приоритеты и <span class="hn-mark">время реакции</span></h2>
+        </div>
+        <span class="hub-chip">SLA</span>
       </div>
+      <ul class="hub-rules">
+        <li><span class="hub-rule-mark">P1</span><div><strong>Авария · 30 минут</strong><p>Сервис недоступен полностью, работа стоит.</p></div></li>
+        <li><span class="hub-rule-mark">P2</span><div><strong>Высокий · 60 минут</strong><p>Ключевая функция деградировала, есть обходной путь.</p></div></li>
+        <li><span class="hub-rule-mark">P3</span><div><strong>Обычный · 4 часа</strong><p>Стандартная заявка пользователя.</p></div></li>
+        <li><span class="hub-rule-mark">P4</span><div><strong>Низкий · 24 часа</strong><p>Бэклог, улучшения и мелкие правки.</p></div></li>
+      </ul>
+      <p class="hub-hint">Время идёт в рабочих минутах смены; выдержанный SLA напрямую влияет на метрику «SLA выдержан, %» в кабинете.</p>
     </section>
 
-    <!-- Гейт профиля -->
-    <section id="gate" class="lab-panel lab-panel--narrow" hidden>
-      <div class="lp-head"><span>выход на смену · пропуск инженера</span><span class="kind-badge">профиль</span></div>
-      <div class="lp-body">
-        <form class="flat-form" id="gate-form">
+    <section id="gate" class="hub-block hub-gate" aria-labelledby="gate-title">
+      <div class="hub-block-head">
+        <div>
+          <p class="hn-eyebrow">шаг 01 · пропуск</p>
+          <h2 class="hub-block-title" id="gate-title">Выход на смену</h2>
+          <p class="hub-lede">Введите имя и группу, выберите маскота-инженера. Данные остаются в этом браузере.</p>
+        </div>
+      </div>
+      <form class="flat-form hub-form" id="gate-form">
+        <div class="hub-form-row">
           <div class="flat-field">
             <label for="p-name">ФИО</label>
             <input class="flat-input" id="p-name" type="text" autocomplete="name" placeholder="Иванов Иван Иванович" required>
@@ -172,124 +189,134 @@
             <input class="flat-input" id="p-group" type="text" placeholder="ИС-21, СА-22…" list="group-list" required>
             <datalist id="group-list"><option value="ИС-21"></option><option value="ИС-22"></option><option value="СА-21"></option></datalist>
           </div>
-          <div class="flat-field">
-            <label>маскот-инженер (можно сменить позже)</label>
-            <div id="mascot-host"></div>
-            <p class="flat-caption">Хэндл вида «волк #7» — ваше имя в тикетах и разборах.</p>
-          </div>
-          <button class="flat-btn" type="submit">выйти на смену →</button>
+        </div>
+        <div class="flat-field">
+          <p class="flat-label">маскот-инженер <span>· можно сменить позже</span></p>
+          <div id="mascot-host"></div>
+          <p class="flat-caption">Хэндл вида «волк #7» — ваше имя в тикетах и разборах.</p>
+        </div>
+        <div class="hub-form-foot">
+          <button class="hn-btn hn-btn--accent" type="submit">выйти на смену <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-right"></use></svg></button>
           <p class="ops-msg" id="gate-msg" role="status"></p>
-        </form>
-      </div>
+        </div>
+      </form>
     </section>
 
-    <!-- Кабинет -->
     <div id="dash" hidden>
-      <div class="st-section-head">
-        <span class="st-section-num">01</span>
-        <h2>Пропуск инженера</h2>
-        <span class="st-section-tag">личный кабинет</span>
-      </div>
-
-      <div class="cab-grid">
-        <aside>
-          <div class="id-card">
-            <div id="id-card"></div>
-            <div class="id-card-actions">
-              <a class="flat-btn" href="rewards.html">биржа привилегий</a>
-              <button class="flat-btn" id="profile-change" type="button">ФИО / группа</button>
-            </div>
+      <section class="hub-block" aria-labelledby="pass-title">
+        <div class="hub-block-head">
+          <div>
+            <p class="hn-eyebrow">01 · пропуск</p>
+            <h2 class="hub-block-title" id="pass-title">Пропуск инженера</h2>
           </div>
-        </aside>
-        <section>
-          <div class="role-ribbon" id="role-ribbon"></div>
-          <div class="ops-statusbar">
-            <span><span class="ops-dot"></span>сервис <b>в работе</b></span>
-            <span>смена: <b id="duty-day">—</b></span>
-            <span>экипаж закреплён за профилем</span>
-          </div>
-        </section>
-      </div>
-
-      <div class="st-section-head">
-        <span class="st-section-num">02</span>
-        <h2>Метрики сервиса</h2>
-        <span class="st-section-tag">SLA без штрафов</span>
-      </div>
-      <div class="metrics-block"><div class="sla-grid" id="sla-grid"></div></div>
-
-      <div class="st-section-head">
-        <span class="st-section-num">03</span>
-        <h2>Доска заявок и инцидентов</h2>
-        <span class="st-section-tag">kanban</span>
-      </div>
-      <div class="ops-board" id="board"></div>
-
-      <div class="st-section-head">
-        <span class="st-section-num">04</span>
-        <h2>Операции экипажа</h2>
-        <span class="st-section-tag">общая работа</span>
-      </div>
-      <section class="lab-panel">
-        <div class="lp-body">
-          <p class="lp-lead">
-            Смена дежурства NOC, war room по инциденту, аудит доступов, репетиция отката, день Service Desk парой —
-            пять командных операций с чек-листами. Минимум два-три инженера на состав, награда каждому участнику
-            и очки в зачёт экипажа. Заработанные неткоины тратятся на <a href="rewards.html">бирже привилегий</a>.
-          </p>
-          <div class="flat-row">
-            <a class="flat-btn" href="crew-ops.html">к операциям экипажа →</a>
-            <a class="flat-btn ghost" href="rewards.html">биржа привилегий</a>
-            <a class="flat-btn ghost" href="../teams.html">командный зачёт</a>
-          </div>
+          <span class="hub-chip">личный кабинет</span>
         </div>
-      </section>
-
-      <div class="st-section-head">
-        <span class="st-section-num">05</span>
-        <h2>Роадмап эксплуатации</h2>
-        <span class="st-section-tag">5 спринтов · 16 работ</span>
-      </div>
-      <div id="roadmap"></div>
-
-      <div class="st-section-head">
-        <span class="st-section-num">06</span>
-        <h2>Лента смены</h2>
-        <span class="st-section-tag">последние награды</span>
-      </div>
-      <section class="lab-panel"><div id="feed"></div></section>
-
-      <div class="st-section-head">
-        <span class="st-section-num">07</span>
-        <h2>Обмен артефактами</h2>
-        <span class="st-section-tag">без сервера</span>
-      </div>
-      <section class="lab-panel">
-        <div class="lp-body">
-          <p class="lp-lead">
-            Коды <code>ITS-SD1</code> (заявка), <code>ITS-INC1</code> (инцидент), <code>ITS-CHG1</code> (изменение),
-            <code>ITS-RCA1</code> (postmortem), <code>ITS-RUN1</code> (runbook). Вставьте один или несколько по строке.
-          </p>
-          <div class="exchange-grid">
-            <textarea class="flat-input" id="code-input" rows="3" aria-label="Коды заявок, инцидентов, изменений, postmortem и runbook, по одному на строке" placeholder="ITS-INC1.…&#10;ITS-RUN1.…"></textarea>
-            <div class="exchange-row">
-              <p class="ops-msg" id="code-msg" role="status"></p>
-              <div class="flat-row">
-                <button class="flat-btn" id="code-go" type="button">принять коды</button>
+        <div class="cab-grid">
+          <aside>
+            <div class="id-card">
+              <div id="id-card"></div>
+              <div class="id-card-actions">
+                <a class="flat-btn" href="rewards.html">биржа привилегий</a>
+                <button class="flat-btn" id="profile-change" type="button">ФИО / группа</button>
               </div>
             </div>
+          </aside>
+          <section>
+            <div class="role-ribbon" id="role-ribbon"></div>
+            <div class="ops-statusbar">
+              <span><span class="ops-dot"></span>сервис <b>в работе</b></span>
+              <span>смена: <b id="duty-day">—</b></span>
+              <span>экипаж закреплён за профилем</span>
+            </div>
+            <p class="hub-hint">Заявки и инциденты приходят с лабораторных ниже: роадмап ведёт от приёмки сервера до запуска сервиса под ключ.</p>
+          </section>
+        </div>
+      </section>
+
+      <section class="hub-block" aria-labelledby="metrics-title">
+        <div class="hub-block-head">
+          <div>
+            <p class="hn-eyebrow">02 · метрики</p>
+            <h2 class="hub-block-title" id="metrics-title">Метрики сервиса</h2>
+          </div>
+          <span class="hub-chip">SLA без штрафов</span>
+        </div>
+        <div class="metrics-block"><div class="sla-grid" id="sla-grid"></div></div>
+      </section>
+
+      <section class="hub-block" aria-labelledby="board-title">
+        <div class="hub-block-head">
+          <div>
+            <p class="hn-eyebrow">03 · доска</p>
+            <h2 class="hub-block-title" id="board-title">Доска заявок и инцидентов</h2>
+          </div>
+          <span class="hub-chip">kanban</span>
+        </div>
+        <div class="ops-board" id="board"></div>
+      </section>
+
+      <section class="hub-block" aria-labelledby="crew-title">
+        <div class="hub-block-head">
+          <div>
+            <p class="hn-eyebrow">04 · команда</p>
+            <h2 class="hub-block-title" id="crew-title">Операции экипажа</h2>
+          </div>
+          <span class="hub-chip">общая работа</span>
+        </div>
+        <p class="hub-text">Пять командных операций с чек-листами: смена дежурства NOC, war room по инциденту, аудит доступов, репетиция отката и день Service Desk парой. Нужно два-три инженера на состав — награда каждому участнику и очки в зачёт экипажа. Заработанные неткоины тратятся на <a class="hn-link" href="rewards.html">бирже привилегий</a>.</p>
+        <div class="hub-actions">
+          <a class="hn-btn hn-btn--accent hn-btn--sm" href="crew-ops.html">к операциям экипажа <span aria-hidden="true">→</span></a>
+          <a class="hn-btn hn-btn--ghost hn-btn--sm" href="rewards.html">биржа привилегий</a>
+          <a class="hn-btn hn-btn--ghost hn-btn--sm" href="../teams.html">командный зачёт</a>
+        </div>
+      </section>
+
+      <section class="hub-block" aria-labelledby="roadmap-title">
+        <div class="hub-block-head">
+          <div>
+            <p class="hn-eyebrow">05 · роадмап</p>
+            <h2 class="hub-block-title" id="roadmap-title">Роадмап эксплуатации</h2>
+          </div>
+          <span class="hub-chip">5 спринтов · 16 работ</span>
+        </div>
+        <div id="roadmap"></div>
+      </section>
+
+      <section class="hub-block" aria-labelledby="feed-title">
+        <div class="hub-block-head">
+          <div>
+            <p class="hn-eyebrow">06 · лента</p>
+            <h2 class="hub-block-title" id="feed-title">Лента смены</h2>
+          </div>
+          <span class="hub-chip">последние награды</span>
+        </div>
+        <div id="feed"></div>
+      </section>
+
+      <section class="hub-block" aria-labelledby="exchange-title">
+        <div class="hub-block-head">
+          <div>
+            <p class="hn-eyebrow">07 · обмен</p>
+            <h2 class="hub-block-title" id="exchange-title">Обмен артефактами</h2>
+          </div>
+          <span class="hub-chip">без сервера</span>
+        </div>
+        <p class="hub-text">Коды <code>ITS-SD1</code> (заявка), <code>ITS-INC1</code> (инцидент), <code>ITS-CHG1</code> (изменение), <code>ITS-RCA1</code> (postmortem) и <code>ITS-RUN1</code> (runbook). Вставьте один или несколько по строке.</p>
+        <div class="exchange-grid">
+          <textarea class="flat-input" id="code-input" rows="3" aria-label="Коды заявок, инцидентов, изменений, postmortem и runbook, по одному на строке" placeholder="ITS-INC1.…&#10;ITS-RUN1.…"></textarea>
+          <div class="exchange-row">
+            <div class="hub-actions">
+              <button class="hn-btn hn-btn--accent hn-btn--sm" id="code-go" type="button">принять коды</button>
+            </div>
+            <p class="ops-msg" id="code-msg" role="status"></p>
           </div>
         </div>
       </section>
 
-      <p class="uni-footnote mono">
-        Пасхалка для своих: коллеги из СетьПолиса — лис Итан и краб Клешня — уже строили здесь сеть.
-        В ДатаПолисе вы принимаете её на сопровождение: их конфиги встретятся в заявках и runbook.
-      </p>
+      <p class="hub-hint">Пасхалка для своих: коллеги из СетьПолиса — лис Итан и краб Клешня — уже строили здесь сеть. В ДатаПолисе вы принимаете её на сопровождение: их конфиги встретятся в заявках и runbook.</p>
     </div>
-
   </div>
-  <!-- STAND:CATALOG:START --><nav class="stand-catalog" id="stand-catalog" aria-labelledby="stand-catalog-title"><div class="stand-catalog-head"><h2 id="stand-catalog-title">Все работы ДатаПолиса</h2><span class="stand-catalog-meta">16 работ · по спринтам</span></div><section class="stand-catalog-group"><h3><span class="stand-catalog-num">01</span> Приёмка <span class="stand-catalog-count">3</span></h3><ul class="stand-catalog-list"><li><a href="ops-install-alt.html">Установка и база ALT Server</a></li><li><a href="ops-install-win.html">Установка Windows Server</a></li><li><a href="ops-inventory.html">Инвентаризация и сервисный каталог</a></li></ul></section><section class="stand-catalog-group"><h3><span class="stand-catalog-num">02</span> Учёт <span class="stand-catalog-count">3</span></h3><ul class="stand-catalog-list"><li><a href="ops-samba-ad.html">Samba DC · домен и учётные записи</a></li><li><a href="ops-win-ad.html">Windows AD · подразделения и политики</a></li><li><a href="ops-domain-join.html">Ввод рабочих станций в домен</a></li></ul></section><section class="stand-catalog-group"><h3><span class="stand-catalog-num">03</span> Сервисы <span class="stand-catalog-count">4</span></h3><ul class="stand-catalog-list"><li><a href="ops-dns-time.html">DNS и синхронизация времени</a></li><li><a href="ops-files.html">Файловые сервисы NFS и права</a></li><li><a href="ops-web.html">Веб-стек, Docker и reverse proxy</a></li><li><a href="ops-remote.html">Удалённый доступ SSH и RDP</a></li></ul></section><section class="stand-catalog-group"><h3><span class="stand-catalog-num">04</span> Эксплуатация <span class="stand-catalog-count">4</span></h3><ul class="stand-catalog-list"><li><a href="ops-monitor.html">Мониторинг, алерты и логи</a></li><li><a href="ops-backup.html">Резервное копирование</a></li><li><a href="ops-log-audit.html">Журналы, auditd и ротация</a></li><li><a href="ops-net-tshoot.html">Диагностика сети · парный инцидент</a></li></ul></section><section class="stand-catalog-group"><h3><span class="stand-catalog-num">05</span> Изменения и релиз <span class="stand-catalog-count">2</span></h3><ul class="stand-catalog-list"><li><a href="ops-security-change.html">Безопасность и управление изменениями</a></li><li><a href="ops-final.html">Запуск сервиса под ключ</a></li></ul></section><p class="stand-catalog-note">Список открывается без JavaScript и ведёт на страницу каждой работы: теория, задачи и контрольный тест читаются сразу, а прогресс и сдача включаются после входа в кабинет.</p></nav>
+  <!-- STAND:CATALOG:START --><nav class="stand-catalog" id="stand-catalog" aria-labelledby="stand-catalog-title"><details class="stand-catalog-fold"><summary class="stand-catalog-summary"><h2 id="stand-catalog-title">Все работы ДатаПолиса</h2><span class="stand-catalog-meta">16 работ · по спринтам</span></summary><div class="stand-catalog-groups"><section class="stand-catalog-group"><h3><span class="stand-catalog-num">01</span> Приёмка <span class="stand-catalog-count">3</span></h3><ul class="stand-catalog-list"><li><a href="ops-install-alt.html">Установка и база ALT Server</a></li><li><a href="ops-install-win.html">Установка Windows Server</a></li><li><a href="ops-inventory.html">Инвентаризация и сервисный каталог</a></li></ul></section><section class="stand-catalog-group"><h3><span class="stand-catalog-num">02</span> Учёт <span class="stand-catalog-count">3</span></h3><ul class="stand-catalog-list"><li><a href="ops-samba-ad.html">Samba DC · домен и учётные записи</a></li><li><a href="ops-win-ad.html">Windows AD · подразделения и политики</a></li><li><a href="ops-domain-join.html">Ввод рабочих станций в домен</a></li></ul></section><section class="stand-catalog-group"><h3><span class="stand-catalog-num">03</span> Сервисы <span class="stand-catalog-count">4</span></h3><ul class="stand-catalog-list"><li><a href="ops-dns-time.html">DNS и синхронизация времени</a></li><li><a href="ops-files.html">Файловые сервисы NFS и права</a></li><li><a href="ops-web.html">Веб-стек, Docker и reverse proxy</a></li><li><a href="ops-remote.html">Удалённый доступ SSH и RDP</a></li></ul></section><section class="stand-catalog-group"><h3><span class="stand-catalog-num">04</span> Эксплуатация <span class="stand-catalog-count">4</span></h3><ul class="stand-catalog-list"><li><a href="ops-monitor.html">Мониторинг, алерты и логи</a></li><li><a href="ops-backup.html">Резервное копирование</a></li><li><a href="ops-log-audit.html">Журналы, auditd и ротация</a></li><li><a href="ops-net-tshoot.html">Диагностика сети · парный инцидент</a></li></ul></section><section class="stand-catalog-group"><h3><span class="stand-catalog-num">05</span> Изменения и релиз <span class="stand-catalog-count">2</span></h3><ul class="stand-catalog-list"><li><a href="ops-security-change.html">Безопасность и управление изменениями</a></li><li><a href="ops-final.html">Запуск сервиса под ключ</a></li></ul></section></div><p class="stand-catalog-note">Каждая работа открывается без входа в кабинет — прогресс и сдача включатся после получения пропуска.</p></details></nav>
 <!-- STAND:CATALOG:END -->
   </main>
 
@@ -338,8 +365,8 @@
 <script defer src="/assets/mascots.js?v=91bda625"></script>
 <script defer src="/assets/ops-engine.js?v=ed50483d"></script>
 <script defer src="/assets/dom-kit.js?v=e2471e3d"></script>
-<script defer src="/assets/stands.js?v=5deb6928"></script>
-<script defer src="/assets/ops-hub.js?v=823ec274"></script>
+<script defer src="/assets/stands.js?v=81d95821"></script>
+<script defer src="/assets/ops-hub.js?v=b6ac98f7"></script>
 <script src="/assets/home-v19.js?v=fe5bf9a1" defer></script>
 </body>
 </html>
