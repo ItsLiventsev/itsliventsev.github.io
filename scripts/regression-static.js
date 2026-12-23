@@ -92,8 +92,8 @@ for (const file of contentPages) {
 const isExplainersV19 = file.startsWith('explainers/') && source.includes('/assets/home-v19.css') && source.includes('/assets/explainers.css');
 const isFaqV19 = file === 'faq.html' && source.includes('/assets/home-v19.css') && source.includes('/assets/faq-v19.css');
 const isRedirectPage = ['blog.html', 'explainers.html'].includes(file) && /http-equiv="refresh"/i.test(source);
-const isStandV19 = ['stands/rewards.html', 'stands/teams.html'].includes(file) && source.includes('/assets/home-v19.css') && source.includes('/assets/course.css');
-const isServiceV19 = ['404.html', 'assets/offline.html', 'sitemap.html'].includes(file) && source.includes('/assets/home-v19.css');
+const isStandV19 = ['stands/rewards.html', 'stands/teams.html', 'stands/league.html', 'stands/office/rewards.html', 'stands/ops/rewards.html', 'stands/ops/crew-ops.html'].includes(file) && source.includes('/assets/home-v19.css') && source.includes('/assets/course.css');
+const isServiceV19 = ['404.html', 'assets/offline.html', 'sitemap.html', 'projects/glossary.html'].includes(file) && source.includes('/assets/home-v19.css');
 const isArchiveV19 = file.startsWith('archive/') && source.includes('/assets/home-v19.css') && source.includes('/assets/about-v19.css');
 const isAdminV19 = file === 'admin.html' && source.includes('/assets/home-v19.css') && source.includes('/assets/admin-v19.css');
 /* «its — медиа» (blog.html) — четвёртый самостоятельный слой: тёмная база,
