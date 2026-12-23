@@ -120,7 +120,8 @@ for (const file of pages()) {
 
   /* Порядок: тема ставится инлайновым скриптом до таблиц стилей, иначе тёмная
      тема мигает светлой на первой отрисовке. */
-  const isHome = file === 'index.html' && !!HOME_META;
+  const HUB_FILES = ['stands/index.html', 'stands/setpolis.html', 'stands/office/index.html', 'stands/ops/index.html'];
+  const isHome = !!HOME_META && (file === 'index.html' || (HUB_FILES.includes(file) && source.includes('/assets/home-v19.css')));
   const isArt = (file === 'articles.html' || file.startsWith('articles/')) && source.includes('/assets/articles.css') && !!ART_META;
   const isPrj = source.includes('/assets/projects.css') && !!PRJ_META;
   const expectedLight = isHome ? HOME_META.light : isArt ? ART_META.light : isPrj ? PRJ_META.light : LIGHT_PAPER;

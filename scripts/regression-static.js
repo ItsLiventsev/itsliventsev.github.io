@@ -88,10 +88,16 @@ for (const file of contentPages) {
      витрина проектов, кейсы, каталог объяснений, словарь и архив живут на
      assets/projects.css, со своей шапкой, темой, меню и подвалом. */
   const isPrjV24 = source.includes('/assets/projects.css');
+  /* Хабы учебных вселенных v27 живут на языке главной: home-v19.css + course.css, своя шапка hn-header без shell.js. */
+  const isHubV27 = ['stands/index.html', 'stands/setpolis.html', 'stands/office/index.html', 'stands/ops/index.html'].includes(file) && source.includes('/assets/home-v19.css');
   if (isHomeV19) {
     ok(source.includes('/assets/home-v19.css'), 'index.html: не подключён слой главной home-v19.css');
     ok(read('assets/home-v19.css').includes('--hn-'), 'home-v19.css: нет собственных токенов главной (--hn-*)');
     ok(source.includes('/assets/home-v19.js'), 'index.html: не подключён скрипт главной home-v19.js');
+  } else if (isHubV27) {
+    ok(source.includes('/assets/home-v19.css'), file + ': не подключён слой главной home-v19.css');
+    ok(source.includes('/assets/course.css'), file + ': учебная страница без course.css');
+    ok(source.includes('data-hn-theme') && source.includes('data-hn-menu-open'), file + ': у хаба нет переключателя темы или меню');
   } else if (isArtV23) {
     ok(source.includes('/assets/articles.css'), file + ': не подключён слой статей articles.css');
     ok(read('assets/articles.css').includes('--hn-bg'), 'articles.css: нет собственных токенов раздела (--hn-*)');
@@ -121,7 +127,7 @@ for (const file of contentPages) {
   ok((source.match(/<h1\b/g) || []).length === 1, file + ': ожидался ровно один H1');
   ok(source.includes('lang="ru"'), file + ': не задан язык документа');
   if (isArtV23) ok(source.includes('class="art-skip"'), file + ': нет ссылки перехода к содержанию art-skip');
-  ok(source.includes('skip-link') || (isHomeV19 && source.includes('hn-skip')) || (isArtV23 && source.includes('art-skip')) || (isPrjV24 && source.includes('prj-skip')),
+  ok(source.includes('skip-link') || ((isHomeV19 || isHubV27) && source.includes('hn-skip')) || (isArtV23 && source.includes('art-skip')) || (isPrjV24 && source.includes('prj-skip')),
     file + ': нет ссылки перехода к содержимому');
   ok(/<nav\b/.test(source), file + ': нет семантической навигации');
   ok(!/\sstyle="/.test(source), file + ': остались inline-стили');
