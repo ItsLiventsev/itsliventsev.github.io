@@ -1,11 +1,11 @@
-// Offline cache for the site. Keep cache names scoped to this application.
+﻿// Offline cache for the site. Keep cache names scoped to this application.
 const CACHE = 'itsliventsev-v74';
 const RUNTIME_CACHE = CACHE + '-runtime';
 const MAX_RUNTIME_ENTRIES = 120;
 const PRECACHE = [
   '/', '/index.html', '/assets/offline.html',
   '/assets/tokens.css', '/assets/base.css', '/assets/pages.css', '/assets/home.css', '/assets/home-v19.css', '/assets/home-v19.js', '/assets/articles.css', '/assets/projects.css', '/assets/projects.js', '/assets/cases.css', '/assets/knowledge.css', '/assets/course.css',
-  '/assets/shell.js', '/assets/blog.css', '/assets/blog.js', '/assets/search.js', '/assets/catalog.js', '/assets/feed.js', '/assets/home-reading.js',
+  '/assets/shell.js', '/assets/search.js', '/assets/catalog.js', '/assets/feed.js', '/assets/home-reading.js',
   '/assets/search-index.json', '/assets/data/activity.json', '/articles/posts.json',
   '/assets/fonts/unbounded-cyrillic-wght.woff2', '/assets/fonts/unbounded-latin-wght.woff2',
   '/assets/fonts/golos-text-cyrillic-wght-normal.woff2', '/assets/fonts/golos-text-latin-wght-normal.woff2',
