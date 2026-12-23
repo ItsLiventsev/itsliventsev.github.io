@@ -85,8 +85,7 @@ const isIts = p => p === '/its.html';
     { label: 'Обзор', href: '/', icon: 'home', test: p => p === '/' || p === '/index.html' },
     { label: 'Обучение', href: '/stands/index.html', icon: 'network', test: isStudy },
     { label: 'Проекты', href: '/projects.html', icon: 'projects', test: p => p === '/projects.html' || p.startsWith('/projects/') },
-    { label: 'its', href: '/its.html', icon: 'notes', test: isIts },
-    { label: 'Статьи', href: '/articles.html', icon: 'document', test: p => p === '/articles.html' || p.startsWith('/articles/') }
+      { label: 'Статьи', href: '/articles.html', icon: 'document', test: p => p === '/articles.html' || p.startsWith('/articles/') }
   ];
   /* Полный перечень разделов для шторки: меню в шапке короче, но в шторке
      на телефоне доступно всё, включая справку, архив, «О себе» и карту сайта. */
