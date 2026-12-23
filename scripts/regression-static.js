@@ -322,7 +322,7 @@ for (const file of ['projects.html', 'articles.html', 'blog.html']) {
 {
   const feedSource = read('articles.html');
   ok(/data-catalog-tags=/.test(feedSource), 'articles.html: шаблон карточки не отдаёт data-catalog-tags');
-  ok(feedSource.includes('class="art-stage"') && feedSource.includes('data-art-scene'), 'articles.html: потеряна 3D-сцена витрины');
+  ok(!feedSource.includes('art-stage') && !feedSource.includes('data-art-scene'), 'articles.html: 3D-сцена должна быть убрана со страницы');
   ok(feedSource.includes('class="art-hero') && feedSource.includes('art-scroll'), 'articles.html: потерян герой или зацепка прокрутки');
   ok(/articles\.css/.test(feedSource) && !/home-v19\.css/.test(feedSource), 'articles.html: витрина должна жить на своём слое articles.css');
   const articleSource = read('articles/praktiko-orientirovannoe-obuchenie-i-trudoustroystvo-vypusknikov.html');
@@ -349,7 +349,7 @@ ok((read('projects.html').match(/data-catalog-group/g) || []).length === 3, 'pro
     ok(!src.includes('/assets/cases.css') && !src.includes('/assets/explainers.css'), file + ': лишний слой на самостоятельной странице');
   }
   const landing = read('projects.html');
-  ok(landing.includes('class="prj-stage"') && landing.includes('data-prj-scene'), 'projects.html: потеряна 3D-сцена витрины');
+  ok(!landing.includes('prj-stage') && !landing.includes('data-prj-scene'), 'projects.html: 3D-сцена должна быть убрана со страницы');
   ok(landing.includes('class="prj-scroll"'), 'projects.html: потеряна зацепка прокрутки');
   ok((landing.match(/class="prj-card prj-tone--/g) || []).length >= 9, 'projects.html: карточек витрины меньше девяти');
   ok(landing.includes('class="prj-pick"') && landing.includes('class="prj-facts"'), 'projects.html: потерян выбор маршрута или факты');

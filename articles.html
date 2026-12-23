@@ -12,7 +12,7 @@
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/articles.css?v=f40b1cb7">
+<link rel="stylesheet" href="/assets/articles.css?v=8d438af1">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/articles.html">
   <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
@@ -75,7 +75,7 @@
 
   <section class="art-hero" id="top" aria-labelledby="art-title">
     <div class="art-wrap art-hero-inner">
-      <div class="art-hero-grid">
+      <div class="art-hero-grid art-hero-grid--solo">
         <div class="art-hero-copy">
           <p class="art-badge"><i aria-hidden="true"></i>публикации · методические материалы</p>
           <h1 class="art-title" id="art-title">Исследования о том, как учится <span class="art-title-mark">средний профессионал</span></h1>
@@ -89,29 +89,6 @@
             <li><svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg>списки литературы</li>
             <li><svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg>для преподавателей и методистов</li>
           </ul>
-        </div>
-
-        <div class="art-stage" data-art-stage aria-hidden="true">
-          <span class="art-stage-label"><b>витрина</b> · 2024 — 2026</span>
-          <div class="art-scene" data-art-scene>
-            <div class="art-floor">
-              <div class="art-slab art-slab--a">
-                <b><i></i>СПО</b>
-                <svg viewBox="0 0 86 58" focusable="false"><rect x="4" y="30" width="10" height="24" rx="2"/><rect x="20" y="22" width="10" height="32" rx="2"/><rect x="36" y="14" width="10" height="40" rx="2"/><rect x="52" y="6" width="10" height="48" rx="2"/><path d="M6 22 L82 4"/></svg>
-              </div>
-              <div class="art-slab art-slab--b">
-                <b><i></i>Данные</b>
-                <svg viewBox="0 0 86 58" focusable="false"><circle cx="18" cy="40" r="10"/><circle cx="44" cy="22" r="10"/><circle cx="72" cy="34" r="10"/><path d="M27 34 L35 27 M53 24 L63 30"/></svg>
-              </div>
-              <div class="art-slab art-slab--c">
-                <b><i></i>Методика</b>
-                <svg viewBox="0 0 86 58" focusable="false"><path d="M6 46 L26 30 L44 38 L60 18 L80 8"/><path d="M70 8 H80 V18"/></svg>
-              </div>
-              <span class="art-scene-pin art-scene-pin--1"></span>
-              <span class="art-scene-pin art-scene-pin--2"></span>
-            </div>
-          </div>
-          <span class="art-stage-note"><svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#info"></use></svg>дальше — практика и данные</span>
         </div>
       </div>
 
@@ -327,19 +304,6 @@
     doc.addEventListener('keydown', function(event){ if (event.key === 'Escape' && !mobile.hasAttribute('hidden')) { mobile.setAttribute('hidden', ''); open.setAttribute('aria-expanded', 'false'); open.focus(); } });
   }
 
-  /* 3D-сцена: наклон за указателем на десктопе */
-  var stage = doc.querySelector('[data-art-stage]');
-  var scene = doc.querySelector('[data-art-scene]');
-  if (stage && scene && window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    stage.addEventListener('pointermove', function(event){
-      var box = stage.getBoundingClientRect();
-      var rx = ((event.clientY - box.top) / box.height - 0.5) * -10;
-      var rz = ((event.clientX - box.left) / box.width - 0.5) * 12;
-      scene.style.setProperty('--rx', rx.toFixed(2) + 'deg');
-      scene.style.setProperty('--rz', rz.toFixed(2) + 'deg');
-    });
-    stage.addEventListener('pointerleave', function(){ scene.style.setProperty('--rx', '0deg'); scene.style.setProperty('--rz', '0deg'); });
-  }
 
   body.classList.add('art-js');
 
