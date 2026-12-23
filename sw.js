@@ -1,5 +1,5 @@
 ﻿// Offline cache for the site. Keep cache names scoped to this application.
-const CACHE = 'itsliventsev-v77';
+const CACHE = 'itsliventsev-v78';
 const RUNTIME_CACHE = CACHE + '-runtime';
 const MAX_RUNTIME_ENTRIES = 120;
 const PRECACHE = [
@@ -10,6 +10,9 @@ const PRECACHE = [
   '/assets/fonts/unbounded-cyrillic-wght.woff2', '/assets/fonts/unbounded-latin-wght.woff2',
   '/assets/fonts/golos-text-cyrillic-wght-normal.woff2', '/assets/fonts/golos-text-latin-wght-normal.woff2',
   '/assets/fonts/jetbrains-mono-cyrillic-wght.woff2', '/assets/fonts/jetbrains-mono-latin-wght.woff2',
+  '/assets/fonts/media/onest-cyrillic-wght.woff2', '/assets/fonts/media/onest-latin-wght.woff2',
+  '/assets/fonts/media/playfair-display-cyrillic-wght.woff2', '/assets/fonts/media/playfair-display-latin-wght.woff2',
+  '/assets/fonts/media/playfair-display-italic-cyrillic-wght.woff2', '/assets/fonts/media/playfair-display-italic-latin-wght.woff2',
   '/assets/icons.svg', '/assets/route-field.svg', '/assets/favicon.svg', '/favicon.ico',
   '/projects.html', '/articles.html', '/blog.html', '/archive.html',
   '/stands/index.html', '/faq.html', '/sitemap.html', '/site.webmanifest',
