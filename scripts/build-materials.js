@@ -289,7 +289,7 @@ ${critical.stylesheet('knowledge', false)}${extraCss || ''}
 function footer() {
   return `<footer class="ui-footer">
     <span>© ${YEAR} itsliventsev · Учебные материалы</span>
-    <nav aria-label="Служебная навигация"><a href="/index.html">Главная</a><a href="/about.html">О себе</a><a href="/explainers.html">Объяснения</a><a href="/blog.html">Заметки</a><a href="/blog/topics.html">Рубрики</a><a href="/feed.xml">RSS</a></nav>
+    <nav aria-label="Служебная навигация"><a href="/index.html">Главная</a><a href="/about.html">О себе</a><a href="/explainers/index.html">Объяснения</a><a href="/blog.html">Заметки</a><a href="/blog/topics.html">Рубрики</a><a href="/feed.xml">RSS</a></nav>
     <time data-footer-updated></time>
   </footer>`;
 }

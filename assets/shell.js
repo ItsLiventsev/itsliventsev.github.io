@@ -78,7 +78,7 @@
      проекты, блог и статьи. «О себе» живёт на отдельной странице и в подвале;
      «Связаться» — отдельная кнопка-действие в шапке. Всё остальное —
     в меню-шторке. */
-  const isStudy = p => p.startsWith('/stands/') || p === '/explainers.html' || p.startsWith('/explainers/');
+  const isStudy = p => p.startsWith('/stands/') || p === '/explainers/index.html' || p.startsWith('/explainers/');
   const isBlog = p => p === '/blog.html' || p.startsWith('/blog/');
 const isIts = p => p === '/its.html';
   const navItems = [
@@ -248,7 +248,7 @@ const isIts = p => p === '/its.html';
     articles: ['Статьи', '/articles.html'],
     its: ['its', '/its.html'],
     archive: ['Архив', '/archive.html'],
-    explainers: ['Объяснения', '/explainers.html']
+    explainers: ['Объяснения', '/explainers/index.html']
   };
   const h1 = main && main.querySelector('h1');
   const title = clean(h1 ? (h1.innerText || h1.textContent) : '') || clean((doc.title || '').split(/[·|—–]/)[0]);

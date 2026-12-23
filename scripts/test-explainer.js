@@ -26,10 +26,10 @@ assert.ok(DATA.explainers.length >= 5, 'нужно минимум пять об�
 passed += 1;
 
 /* 1. Каталог и страницы моделей существуют и ссылаются друг на друга. */
-const catalog = read('explainers.html');
+const catalog = read('explainers/index.html');
 for (const ex of DATA.explainers) {
   ok(fs.existsSync(path.join(ROOT, ex.path)), ex.path + ': страница не записана');
-  ok(catalog.includes('href="/' + ex.path + '"'), 'explainers.html: нет карточки ' + ex.id);
+  ok(catalog.includes('href="/' + ex.path + '"'), 'explainers/index.html: нет карточки ' + ex.id);
   const html = read(ex.path);
 
   /* 2. Обязательная оболочка страницы. */
@@ -85,7 +85,7 @@ const routes = [];
 
 for (const ex of DATA.explainers) {
   const link = 'href="/explainers/' + ex.id + '.html"';
-  const users = routes.filter((file) => read(file).includes(link) && file !== ex.path && file !== 'explainers.html');
+  const users = routes.filter((file) => read(file).includes(link) && file !== ex.path && file !== 'explainers/index.html' && file !== 'explainers.html');
   const works = users.filter((file) => file.startsWith('stands/'));
   ok(works.length >= 1, ex.id + ': нужна хотя бы одна работа со врезкой');
 }

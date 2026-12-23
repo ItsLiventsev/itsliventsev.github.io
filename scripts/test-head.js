@@ -136,7 +136,7 @@ for (const file of pages()) {
   /* Справка faq.html переехала на палитру главной (home-v19.css + faq-v19.css):
      её theme-color тоже берётся из --hn-bg, а не из старой --u-paper. */
   const isHome = !!HOME_META && (file === 'index.html'
-    || ((HUB_FILES.includes(file) || source.includes('/assets/faq-v19.css') || source.includes('/assets/about-v19.css') || (file.startsWith('explainers/') && source.includes('/assets/explainers.css'))) && source.includes('/assets/home-v19.css')));
+  || (source.includes('/assets/home-v19.css') && !source.includes('/assets/projects.css') && !source.includes('/assets/articles.css') && !source.includes('/assets/blog.css')));
   const isArt = (file === 'articles.html' || file.startsWith('articles/')) && source.includes('/assets/articles.css') && !!ART_META;
   const isPrj = source.includes('/assets/projects.css') && !!PRJ_META;
   const isBlog = file === 'its.html' && source.includes('/assets/blog.css') && !!BLOG_META;

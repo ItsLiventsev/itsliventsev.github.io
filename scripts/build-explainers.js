@@ -5,7 +5,7 @@
    Источник правды: assets/data/explainers.json — контент, цели, квиз и модели.
 
    Что пишется:
-     explainers.html              каталог объяснений (витрина + как это работает)
+     explainers/index.html        каталог объяснений (витрина + как это работает)
      explainers/<id>.html         страница модели
 
    Контракты (AGENTS.md):
@@ -68,7 +68,7 @@ function footer() {
         <p class="hn-footer-caption">учёба</p>
         <ul>
           <li><a href="/stands/index.html">Практика</a></li>
-          <li><a href="/explainers.html">Объяснения</a></li>
+          <li><a href="/explainers/index.html">Объяснения</a></li>
           <li><a href="/stands/glossary.html">Словарь</a></li>
         </ul>
       </nav>
@@ -105,7 +105,7 @@ function headerBar() {
     <nav class="hn-nav" aria-label="Разделы сайта">
       <a href="/#practice">Практика</a>
       <a href="/#how">Как учиться</a>
-      <a href="/explainers.html" aria-current="page">Объяснения</a>
+      <a href="/explainers/index.html" aria-current="page">Объяснения</a>
       <a href="/#projects">Проекты</a>
       <a href="/#materials">Материалы</a>
     </nav>
@@ -123,7 +123,7 @@ function headerBar() {
   <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
     <a href="/#practice">Практика <span aria-hidden="true">→</span></a>
     <a href="/#how">Как учиться <span aria-hidden="true">→</span></a>
-    <a href="/explainers.html" aria-current="page">Объяснения <span aria-hidden="true">→</span></a>
+    <a href="/explainers/index.html" aria-current="page">Объяснения <span aria-hidden="true">→</span></a>
     <a href="/#projects">Проекты <span aria-hidden="true">→</span></a>
     <a href="/#materials">Материалы <span aria-hidden="true">→</span></a>
     <a href="/about.html">О себе <span aria-hidden="true">→</span></a>
@@ -136,7 +136,7 @@ function headerBar() {
 function pagehead(kicker, title, lede, emoji) {
   return `<section class="hn-section hn-band--surface hn-tone--steel ex-hero" id="top" aria-labelledby="ex-title">
     <div class="hn-wrap">
-      <nav class="ex-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers.html">Объяснения</a><span aria-hidden="true">/</span><span aria-current="page">${esc(title)}</span></nav>
+      <nav class="ex-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Объяснения</a><span aria-hidden="true">/</span><span aria-current="page">${esc(title)}</span></nav>
       <p class="hn-badge"><i aria-hidden="true"></i>${esc(kicker)}</p>
       <h1 class="ex-title" id="ex-title">${esc(title)}</h1>
       <p class="ex-lede">${esc(lede)}</p>
@@ -192,7 +192,7 @@ function relatedBlock(ex) {
     <ul class="ex-related-list">
       ${items}
       <li>
-        <a href="/explainers.html">
+        <a href="/explainers/index.html">
           <strong>Все объяснения</strong>
           <small>каталог моделей: адресация, службы, маршрутизация</small>
         </a>
@@ -368,7 +368,7 @@ function modelPage(ex) {
 
 const CATALOG_NAV = [
   ['/', 'Главная'], ['/projects.html', 'Проекты'],
-  ['/articles.html', 'Статьи и заметки'], ['/explainers.html', 'Объяснения'], ['/stands/glossary.html', 'Словарь']
+  ['/articles.html', 'Статьи и заметки'], ['/explainers/index.html', 'Объяснения'], ['/stands/glossary.html', 'Словарь']
 ];
 const CATALOG_TONES = ['steel', 'clay', 'plum', 'olive', 'ochre'];
 const CATALOG_VISUALS = {
@@ -435,7 +435,7 @@ function catalogFooter() {
           <li><a href="/">Главная</a></li>
           <li><a href="/blog.html">Заметки</a></li>
           <li><a href="/articles.html">Статьи</a></li>
-          <li><a href="/explainers.html">Объяснения</a></li>
+          <li><a href="/explainers/index.html">Объяснения</a></li>
         </ul>
       </nav>
       <nav aria-label="Информация">
@@ -465,110 +465,57 @@ function catalogFooter() {
 }
 
 function catalogPage(explainers) {
-  return `<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fafaf7">
-<meta name="color-scheme" content="light dark">
-<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#111111");}else{var c=document.querySelector("meta[name=theme-color]");if(c)c.setAttribute("content","#fafaf7");}}catch(e){}})();</script>
-<title>Интерактивные объяснения · itsliventsev</title>
-<meta name="description" content="Пять интерактивных моделей: подсети, DHCP DORA, путь пакета, тег 802.1Q и таблица маршрутизации. С клавиатуры, без скриптов остаётся текст.">
-<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-<link rel="preload" href="/assets/fonts/unbounded-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/projects.css">
-<!-- SEO:AUTO:START --><!-- SEO:AUTO:END -->
-</head>
-<body class="hn prj-page prj-how-page prj-tone--olive">
-<a class="prj-skip" href="#content">перейти к содержанию</a>
-
-${catalogHeader()}
-
-<div data-ui-page>
+  const tones = ['steel', 'olive', 'plum', 'clay', 'ochre'];
+  const cards = explainers.map((ex, i) => {
+    const tone = tones[i % tones.length];
+    const meta = ex.cardMeta.map((item) => `<span>${esc(item)}</span>`).join('');
+    return `<a class="ex-hub-card ex-tone--${tone}" href="/${esc(ex.path)}">
+      <span class="ex-hub-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+      <span class="ex-hub-kicker">${esc(ex.kicker)}</span>
+      <strong class="ex-hub-title">${esc(ex.title)}</strong>
+      <span class="ex-hub-desc">${esc(ex.card)}</span>
+      <span class="ex-hub-meta">${meta}</span>
+      <span class="ex-hub-more">Открыть модель <span aria-hidden="true">→</span></span>
+    </a>`;
+  }).join('\n');
+  return `${head({
+    title: 'Интерактивные объяснения · itsliventsev',
+    description: 'Пять интерактивных моделей: подсети, DHCP DORA, путь пакета, тег 802.1Q и таблица маршрутизации. С клавиатуры, без скриптов остаётся текст.'
+  })}
+<body class="hn ex-page ex-hub-page">
+<a class="hn-skip" href="#content">перейти к содержанию</a>
+${headerBar()}
 <main id="content">
-
-  <section class="prj-hero prj-tone--olive" id="top" aria-labelledby="ex-title">
-    <div class="prj-wrap prj-hero-inner">
-      <div class="prj-hero-grid prj-hero-grid--solo">
-        <div class="prj-hero-copy">
-          <p class="prj-badge"><i aria-hidden="true"></i>объяснения · интерактивные модели</p>
-          <h1 class="prj-title" id="ex-title">Интерактивные <span class="prj-title-mark">объяснения</span></h1>
-          <p class="prj-lede">Пять моделей, в которых параметр можно изменить и сразу увидеть результат. У каждой есть цель, шаги и вопросы для самопроверки.</p>
-          <div class="prj-hero-actions">
-            <a class="prj-btn prj-btn--accent prj-btn--lg prj-tone--olive" href="/explainers/podseti.html">Открыть первую модель <svg class="prj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-right"></use></svg></a>
-            <a class="prj-btn prj-btn--ghost prj-btn--lg prj-tone--ink" href="#models">Все модели</a>
-          </div>
-          <ul class="prj-hero-points" aria-label="Коротко о разделе">
-            <li><svg class="prj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg>ползунок, проигрыватель, шаги</li>
-            <li><svg class="prj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg>с клавиатуры</li>
-            <li><svg class="prj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg>без скриптов остаётся текст</li>
-          </ul>
-          <a class="prj-scroll" href="#models">
-            <span class="prj-scroll-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span>Дальше — модели</span>
-            <svg class="prj-icon prj-scroll-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-down"></use></svg>
-          </a>
-        </div>
-      </div>
+  <section class="hn-section hn-band--surface hn-tone--steel ex-hero" id="top" aria-labelledby="ex-title">
+    <div class="hn-wrap">
+      <nav class="ex-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Объяснения</span></nav>
+      <p class="hn-badge"><i aria-hidden="true"></i>объяснения · интерактивные модели</p>
+      <h1 class="ex-title" id="ex-title">Интерактивные <span class="ex-title-mark">объяснения</span></h1>
+      <p class="ex-lede">Пять моделей, в которых параметр можно изменить и сразу увидеть результат. У каждой есть цель, шаги и вопросы для самопроверки.</p>
+      <ul class="ex-hub-points" aria-label="Коротко о разделе">
+        <li>ползунок, проигрыватель, шаги</li>
+        <li>с клавиатуры</li>
+        <li>без скриптов остаётся текст</li>
+      </ul>
     </div>
   </section>
-
-  <section class="prj-section prj-band prj-tone--olive" id="models" aria-labelledby="models-title">
-    <div class="prj-wrap">
-      <div class="prj-head">
+  <section class="hn-section ex-section" id="models" aria-labelledby="models-title">
+    <div class="hn-wrap">
+      <div class="ex-hub-head">
         <div>
-          <p class="prj-eyebrow">01 · модели</p>
-          <h2 class="prj-h2" id="models-title">Пять моделей — <span class="prj-mark">по одной идее</span></h2>
-          <p class="prj-lede">Каждая меняет один параметр или шаг за раз и подписывает, что изменилось. Начните с любой — или с первой.</p>
+          <p class="ex-hub-eyebrow">05 моделей</p>
+          <h2 class="ex-hub-h2" id="models-title">Выберите <span>объяснение</span></h2>
         </div>
-        <a class="prj-link" href="/projects.html">В каталог проектов <span aria-hidden="true">→</span></a>
+        <a class="ex-hub-more-link" href="/explainers/podseti.html">Начать с подсетей <span aria-hidden="true">→</span></a>
       </div>
-      <div class="prj-grid">
-      ${explainers.map(catalogCard).join('\n      ')}
+      <div class="ex-hub-grid">
+${cards}
       </div>
     </div>
   </section>
-
-  <section class="prj-section prj-tone--olive" id="how" aria-labelledby="ex-how-title">
-    <div class="prj-wrap">
-      <div class="prj-head">
-        <div>
-          <p class="prj-eyebrow">02 · как устроено</p>
-          <h2 class="prj-h2" id="ex-how-title">Как устроено <span class="prj-mark">объяснение</span></h2>
-          <p class="prj-lede">Одна идея — одна модель. Внутри каждой: цель, шаги, живая подпись и два вопроса для самопроверки.</p>
-        </div>
-      </div>
-      <ol class="prj-how">
-        <li><b>01</b><span><strong>Цель.</strong> Что вы сможете объяснить после модели — одной строкой, до начала взаимодействия.</span></li>
-        <li><b>02</b><span><strong>Модель.</strong> Один параметр или один шаг за раз: ползунок, проигрыватель или пошаговый переход.</span></li>
-        <li><b>03</b><span><strong>Что изменилось.</strong> Под моделью — живая подпись к состоянию, чтобы движение не превращалось в шум.</span></li>
-        <li><b>04</b><span><strong>Проверьте себя.</strong> Два вопроса с ответами: закройте — и сначала ответьте сами.</span></li>
-      </ol>
-      <p class="prj-how-note">Без скриптов остаётся текст: цель, шаги, вопросы и ссылки на работу и материал. Модель — улучшение, а не условие чтения.</p>
-    </div>
-  </section>
-
-  <section class="prj-section prj-tone--clay" id="start" aria-labelledby="cta-title">
-    <div class="prj-wrap">
-      <div class="prj-cta">
-        <div>
-          <h2 id="cta-title">Нужна модель <span class="prj-mark">под свою тему</span>?</h2>
-          <p>Интерактивные объяснения — часть каталога проектов. Посмотрите другие работы или напишите, если хотите разобрать тему так же.</p>
-        </div>
-        <a class="prj-btn prj-btn--accent prj-btn--lg prj-tone--clay" href="/projects.html">Смотреть проекты <svg class="prj-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-right"></use></svg></a>
-      </div>
-    </div>
-  </section>
-
+  ${footer()}
 </main>
-
-${catalogFooter()}
-</div>
-
-<script src="/assets/shell.js" defer></script>
-<script src="/assets/projects.js" defer></script>
+<script src="/assets/home-v19.js" defer></script>
 </body>
 </html>
 `;
@@ -577,7 +524,32 @@ ${catalogFooter()}
 /* ─────────────────────────── запись ─────────────────────────── */
 
 const files = new Map();
-files.set('explainers.html', catalogPage(DATA.explainers));
+files.set('explainers/index.html', catalogPage(DATA.explainers));
+files.set('explainers.html', `<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fafaf7">
+<meta name="color-scheme" content="light dark">
+<title>Интерактивные объяснения переехали · itsliventsev</title>
+<meta name="description" content="Каталог интерактивных объяснений переехал на страницу /explainers/index.html.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://itsliventsev.github.io/explainers/index.html">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta http-equiv="refresh" content="0; url=/explainers/index.html">
+<script>location.replace('/explainers/index.html');</script>
+</head>
+<body>
+<nav aria-label="Разделы сайта"><a href="/">Главная</a> · <a href="/explainers/index.html">Объяснения</a></nav>
+<main>
+<h1>Объяснения переехали</h1>
+<p>Каталог интерактивных объяснений теперь на странице <a href="/explainers/index.html">/explainers/index.html</a>.</p>
+</main>
+</body>
+</html>
+`);
 for (const ex of DATA.explainers) files.set(ex.path, modelPage(ex));
 
 /* SEO-блок между маркерами пишет build-seo уже после генератора —

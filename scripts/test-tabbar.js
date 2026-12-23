@@ -10,7 +10,7 @@ const { JSDOM } = require('jsdom');
 
 const ROOT = path.resolve(__dirname, '..');
 const shell = fs.readFileSync(path.join(ROOT, 'assets/shell.js'), 'utf8');
-const TABS = ['Обзор', 'Обучение', 'Проекты', 'Блог', 'Статьи'];
+const TABS = ['Обзор', 'Обучение', 'Проекты', 'its', 'Статьи'];
 
 function render(file, url) {
   const dom = new JSDOM(fs.readFileSync(path.join(ROOT, file), 'utf8'), {
@@ -104,7 +104,7 @@ for (const [file, url, active] of [
   ['projects.html', '/projects.html', 'Проекты'],
   ['projects/navigation.html', '/projects/navigation.html', 'Проекты'],
   ['projects/esports.html', '/projects/esports.html', 'Проекты'],
-  ['explainers.html', '/explainers.html', 'Объяснения'],
+  ['explainers/index.html', '/explainers/index.html', 'Объяснения'],
   ['stands/glossary.html', '/stands/glossary.html', 'Словарь']
 ]) {
   const doc = render(file, url);

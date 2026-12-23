@@ -44,8 +44,8 @@ const materialPages = contentPages.filter(file => file === 'blog/materials.html'
 const knowledgePages = contentPages.filter(file => (file === 'blog/topics.html'
   || /^blog\/topics\/[a-z-]+\.html$/.test(file) || /^blog\/[a-z0-9-]+\.html$/.test(file))
   && file !== 'blog/materials.html');
-ok(contentPages.length === 82 + knowledgePages.length + materialPages.length,
-  'ожидалось ' + (82 + knowledgePages.length + materialPages.length)
+ok(contentPages.length === 83 + knowledgePages.length + materialPages.length,
+  'ожидалось ' + (83 + knowledgePages.length + materialPages.length)
   + ' контентных HTML-страниц, получено ' + contentPages.length);
 ok(stands.length === 52, 'ожидалось 52 учебных маршрута, получено ' + stands.length);
 ok(exists('assets/offline.html'), 'нет автономной страницы для офлайн-перехода');
@@ -91,7 +91,9 @@ for (const file of contentPages) {
   /* Страницы интерактивных объяснений переехали на язык главной: home-v19.css + explainers.css. */
 const isExplainersV19 = file.startsWith('explainers/') && source.includes('/assets/home-v19.css') && source.includes('/assets/explainers.css');
 const isFaqV19 = file === 'faq.html' && source.includes('/assets/home-v19.css') && source.includes('/assets/faq-v19.css');
-const isRedirectPage = file === 'blog.html' && /http-equiv="refresh"/i.test(source);
+const isRedirectPage = ['blog.html', 'explainers.html'].includes(file) && /http-equiv="refresh"/i.test(source);
+const isStandV19 = ['stands/rewards.html', 'stands/teams.html'].includes(file) && source.includes('/assets/home-v19.css') && source.includes('/assets/course.css');
+const isServiceV19 = ['404.html', 'assets/offline.html', 'sitemap.html'].includes(file) && source.includes('/assets/home-v19.css');
 /* «its — медиа» (blog.html) — четвёртый самостоятельный слой: тёмная база,
      своя шапка, логотип с перебором слов и форма «прислать своё» на
      assets/blog.css (классы .med-*). */
@@ -122,6 +124,17 @@ ok(source.includes('class="hn-header') && source.includes('class="hn-footer'), f
 ok(source.includes('data-hn-theme') && source.includes('data-hn-menu-open'), file + ': нет переключателя темы или меню');
 ok(!source.includes('/assets/tokens.css') && !source.includes('/assets/base.css') && !source.includes('/assets/pages.css'), file + ': самостоятельная страница тянет чужие общие слои');
 ok(source.includes('<main id="content">'), file + ': main без id="content"');
+} else if (isStandV19) {
+ok(source.includes('/assets/home-v19.css'), file + ': не подключён слой главной home-v19.css');
+ok(source.includes('/assets/course.css'), file + ': не подключён слой практики course.css');
+ok(source.includes('class="hn-header') && source.includes('class="hn-footer'), file + ': нет шапки или подвала главной');
+ok(source.includes('data-hn-theme') && source.includes('data-hn-menu-open'), file + ': нет переключателя темы или меню');
+ok(!source.includes('/assets/tokens.css') && !source.includes('/assets/base.css') && !source.includes('/assets/pages.css'), file + ': самостоятельная страница тянет чужие общие слои');
+ok(source.includes('<main id="content">'), file + ': main без id="content"');
+} else if (isServiceV19) {
+ok(source.includes('/assets/home-v19.css'), file + ': не подключён слой главной home-v19.css');
+ok(!source.includes('/assets/tokens.css') && !source.includes('/assets/base.css') && !source.includes('/assets/pages.css'), file + ': служебная страница тянет чужие общие слои');
+ok(/<main id="content">/.test(source), file + ': main без id="content"');
 } else if (isFaqV19) {
 ok(source.includes('/assets/home-v19.css'), file + ': не подключён слой главной home-v19.css');
 ok(source.includes('/assets/faq-v19.css'), file + ': не подключён слой справки faq-v19.css');
@@ -129,7 +142,7 @@ ok(source.includes('class="hn-header'), file + ': нет шапки главно
 ok(!source.includes('/assets/tokens.css') && !source.includes('/assets/base.css') && !source.includes('/assets/pages.css'), file + ': самостоятельная страница тянет чужие общие слои');
 ok(source.includes('<main id="content">'), file + ': main без id="content"');
 } else if (isRedirectPage) {
-ok(/http-equiv="refresh"/i.test(source) && source.includes('url=/articles.html'), file + ': редирект должен вести на articles.html');
+ok(/http-equiv="refresh"/i.test(source) && (source.includes('url=/articles.html') || source.includes('url=/explainers/index.html')), file + ': редирект ведёт не туда');
 } else if (isBlogMed) {
     ok(source.includes('/assets/blog.css'), file + ': не подключён слой раздела «its — медиа» blog.css');
     ok(read('assets/blog.css').includes('--med-'), 'blog.css: нет собственных токенов раздела (--med-*)');
@@ -169,7 +182,7 @@ ok(/http-equiv="refresh"/i.test(source) && source.includes('url=/articles.html')
   ok((source.match(/<h1\b/g) || []).length === 1, file + ': ожидался ровно один H1');
   ok(source.includes('lang="ru"'), file + ': не задан язык документа');
   if (isArtV23) ok(source.includes('class="art-skip"'), file + ': нет ссылки перехода к содержанию art-skip');
-  ok(source.includes('skip-link') || ((isHomeV19 || isHubV27 || isAboutV19) && source.includes('hn-skip')) || (isArtV23 && source.includes('art-skip')) || (isPrjV24 && source.includes('prj-skip')) || isExplainersV19 || isFaqV19 || isRedirectPage || (isBlogMed && source.includes('med-skip')),
+  ok(source.includes('skip-link') || ((isHomeV19 || isHubV27 || isAboutV19) && source.includes('hn-skip')) || (isArtV23 && source.includes('art-skip')) || (isPrjV24 && source.includes('prj-skip')) || isExplainersV19 || isFaqV19 || isRedirectPage || isStandV19 || isServiceV19 || (isBlogMed && source.includes('med-skip')),
     file + ': нет ссылки перехода к содержимому');
   ok(/<nav\b/.test(source), file + ': нет семантической навигации');
   ok(!/\sstyle="/.test(source), file + ': остались inline-стили');
@@ -319,7 +332,7 @@ for (const behavior of ['search-index.json', "'Escape'", 'ui-search-input', 'В�
   ok(!navBlock.includes("'Заметки'") && !navBlock.includes("'Архив'") && !navBlock.includes("'Справка'"), 'меню в шапке должно остаться коротким');
   ok(shell.includes('class="ui-nav-cta"') && shell.includes('href="/#contact"'), 'в шапке нет действия «Связаться»');
   ok(shell.includes("'Обучение'") && shell.includes("'its'") && shell.includes("'Статьи'"), 'таббар должен называть четыре направления: Обучение, Блог, Статьи');
-  ok(shell.includes("'/explainers.html'"), 'оболочка не ссылается на каталог объяснений');
+  ok(shell.includes("'/explainers/index.html'"), 'оболочка не ссылается на каталог объяснений');
 }
 ok(!read('assets/shell.js').includes('ui-emoji'), 'в оболочке остались эмодзи-акценты');
 ok(shell.includes("doc.querySelector('.st-topbar')") && !/root\.querySelector\('\.st-topbar'\)/.test(shell), 'shell.js должен искать верхнюю полосу в документе, а не в контенте');
@@ -388,7 +401,7 @@ ok((read('projects.html').match(/data-catalog-group/g) || []).length === 3, 'pro
 
 /* ── раздел проектов v24: витрина-мини-лендинг, 3D-сцена, карточки, кейсы в тонах ── */
 {
-  for (const file of ['projects.html', 'projects/navigation.html', 'projects/esports.html', 'explainers.html', 'stands/glossary.html']) {
+  for (const file of ['projects.html', 'projects/navigation.html', 'projects/esports.html', 'stands/glossary.html']) {
     const src = read(file);
     ok(src.includes('/assets/projects.css'), file + ': не подключён слой раздела проектов');
     ok(src.includes('class="prj-header'), file + ': нет своей шапки prj-header');
@@ -413,7 +426,7 @@ ok((read('projects.html').match(/data-catalog-group/g) || []).length === 3, 'pro
   ok(read('stands/glossary.html').includes('data-ws-glossary-filter') && read('stands/glossary.html').includes('data-drill-zone'), 'словарь v24: потеряны хуки glossary.js');
   ok(read('stands/glossary.html').includes('class="glossary-grid"') && read('stands/glossary.html').includes('glossary-item'), 'словарь v24: потеряна сетка терминов');
   ok(read('archive.html').includes('class="ar-cat"') && (read('archive.html').match(/class="ar-cat"/g) || []).length === 5, 'архив v19: пять категорий должны остаться на месте');
-  ok(read('explainers.html').includes('href="/explainers/podseti.html"') && read('explainers.html').includes('prj-card'), 'explainers.html: витрина моделей на карточках потеряна');
+  ok(read('explainers/index.html').includes('href="/explainers/podseti.html"') && read('explainers/index.html').includes('ex-hub-card'), 'explainers/index.html: витрина моделей на карточках потеряна');
 }
 ok(!read('assets/knowledge.js').includes('data-kn-filters') && !read('assets/knowledge.js').includes('data-kn-stream'),
   'knowledge.js: фильтр ленты должен жить в catalog.js, а не в базе знаний');
