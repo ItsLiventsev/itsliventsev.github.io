@@ -44,8 +44,8 @@ const materialPages = contentPages.filter(file => file === 'blog/materials.html'
 const knowledgePages = contentPages.filter(file => (file === 'blog/topics.html'
   || /^blog\/topics\/[a-z-]+\.html$/.test(file) || /^blog\/[a-z0-9-]+\.html$/.test(file))
   && file !== 'blog/materials.html');
-ok(contentPages.length === 81 + knowledgePages.length + materialPages.length,
-  'ожидалось ' + (81 + knowledgePages.length + materialPages.length)
+ok(contentPages.length === 82 + knowledgePages.length + materialPages.length,
+  'ожидалось ' + (82 + knowledgePages.length + materialPages.length)
   + ' контентных HTML-страниц, получено ' + contentPages.length);
 ok(stands.length === 52, 'ожидалось 52 учебных маршрута, получено ' + stands.length);
 ok(exists('assets/offline.html'), 'нет автономной страницы для офлайн-перехода');
@@ -88,7 +88,11 @@ for (const file of contentPages) {
      витрина проектов, кейсы, каталог объяснений, словарь и архив живут на
      assets/projects.css, со своей шапкой, темой, меню и подвалом. */
   const isPrjV24 = source.includes('/assets/projects.css');
-  /* «its — медиа» (blog.html) — четвёртый самостоятельный слой: тёмная база,
+  /* Страницы интерактивных объяснений переехали на язык главной: home-v19.css + explainers.css. */
+const isExplainersV19 = file.startsWith('explainers/') && source.includes('/assets/home-v19.css') && source.includes('/assets/explainers.css');
+const isFaqV19 = file === 'faq.html' && source.includes('/assets/home-v19.css') && source.includes('/assets/faq-v19.css');
+const isRedirectPage = file === 'blog.html' && /http-equiv="refresh"/i.test(source);
+/* «its — медиа» (blog.html) — четвёртый самостоятельный слой: тёмная база,
      своя шапка, логотип с перебором слов и форма «прислать своё» на
      assets/blog.css (классы .med-*). */
   const isBlogMed = file === 'its.html' && source.includes('/assets/blog.css');
@@ -111,7 +115,22 @@ for (const file of contentPages) {
     ok(source.includes('class="art-header'), file + ': у страницы статей нет своей шапки art-header');
     ok(source.includes('data-art-theme'), file + ': нет переключателя темы раздела');
     ok(exists('assets/articles.css'), 'нет слоя assets/articles.css');
-  } else if (isBlogMed) {
+  } else if (isExplainersV19) {
+ok(source.includes('/assets/home-v19.css'), file + ': не подключён слой главной home-v19.css');
+ok(source.includes('/assets/explainers.css'), file + ': не подключён слой объяснений explainers.css');
+ok(source.includes('class="hn-header') && source.includes('class="hn-footer'), file + ': нет шапки или подвала главной');
+ok(source.includes('data-hn-theme') && source.includes('data-hn-menu-open'), file + ': нет переключателя темы или меню');
+ok(!source.includes('/assets/tokens.css') && !source.includes('/assets/base.css') && !source.includes('/assets/pages.css'), file + ': самостоятельная страница тянет чужие общие слои');
+ok(source.includes('<main id="content">'), file + ': main без id="content"');
+} else if (isFaqV19) {
+ok(source.includes('/assets/home-v19.css'), file + ': не подключён слой главной home-v19.css');
+ok(source.includes('/assets/faq-v19.css'), file + ': не подключён слой справки faq-v19.css');
+ok(source.includes('class="hn-header'), file + ': нет шапки главной');
+ok(!source.includes('/assets/tokens.css') && !source.includes('/assets/base.css') && !source.includes('/assets/pages.css'), file + ': самостоятельная страница тянет чужие общие слои');
+ok(source.includes('<main id="content">'), file + ': main без id="content"');
+} else if (isRedirectPage) {
+ok(/http-equiv="refresh"/i.test(source) && source.includes('url=/articles.html'), file + ': редирект должен вести на articles.html');
+} else if (isBlogMed) {
     ok(source.includes('/assets/blog.css'), file + ': не подключён слой раздела «its — медиа» blog.css');
     ok(read('assets/blog.css').includes('--med-'), 'blog.css: нет собственных токенов раздела (--med-*)');
     ok(source.includes('class="med-header'), file + ': у страницы медиа нет своей шапки med-header');
@@ -150,7 +169,7 @@ for (const file of contentPages) {
   ok((source.match(/<h1\b/g) || []).length === 1, file + ': ожидался ровно один H1');
   ok(source.includes('lang="ru"'), file + ': не задан язык документа');
   if (isArtV23) ok(source.includes('class="art-skip"'), file + ': нет ссылки перехода к содержанию art-skip');
-  ok(source.includes('skip-link') || ((isHomeV19 || isHubV27 || isAboutV19) && source.includes('hn-skip')) || (isArtV23 && source.includes('art-skip')) || (isPrjV24 && source.includes('prj-skip')) || (isBlogMed && source.includes('med-skip')),
+  ok(source.includes('skip-link') || ((isHomeV19 || isHubV27 || isAboutV19) && source.includes('hn-skip')) || (isArtV23 && source.includes('art-skip')) || (isPrjV24 && source.includes('prj-skip')) || isExplainersV19 || isFaqV19 || isRedirectPage || (isBlogMed && source.includes('med-skip')),
     file + ': нет ссылки перехода к содержимому');
   ok(/<nav\b/.test(source), file + ': нет семантической навигации');
   ok(!/\sstyle="/.test(source), file + ': остались inline-стили');
@@ -294,8 +313,8 @@ for (const behavior of ['search-index.json', "'Escape'", 'ui-search-input', 'В�
    первый пункт после практики. */
 {
   const navBlock = shell.slice(shell.indexOf('const navItems = ['), shell.indexOf('const allSections = ['));
-  ok((navBlock.match(/\{ label: '/g) || []).length === 5, 'в верхнем меню должно быть ровно пять пунктов');
-  for (const label of ["'Обзор'", "'Обучение'", "'Проекты'", "'its'", "'Статьи'"]) ok(navBlock.includes('label: ' + label), 'в меню нет пункта ' + label);
+  ok((navBlock.match(/\{ label: '/g) || []).length === 4, 'в верхнем меню должно быть четыре пункта');
+  for (const label of ["'Обзор'", "'Обучение'", "'Проекты'", "'Статьи'"]) ok(navBlock.includes('label: ' + label), 'в меню нет пункта ' + label);
   ok(!navBlock.includes("'О себе'"), '«О себе» живёт на /about.html, а не в верхнем меню');
   ok(!navBlock.includes("'Заметки'") && !navBlock.includes("'Архив'") && !navBlock.includes("'Справка'"), 'меню в шапке должно остаться коротким');
   ok(shell.includes('class="ui-nav-cta"') && shell.includes('href="/#contact"'), 'в шапке нет действия «Связаться»');
@@ -719,7 +738,7 @@ ok(read('faq.html').includes('01 · С чего начать'), 'FAQ потер�
   ok(items.length >= 17, 'справка: потерялись вопросы (найдено ' + items.length + ')');
   const stripped = items.map(([, attrs, body]) => ({
     id: (/id="([^"]+)"/.exec(attrs) || [])[1] || '',
-    summary: (/<summary>([^<]+)<\/summary>/.exec(body) || [])[1] || '',
+    summary: ((/<summary>([\s\S]*?)<\/summary>/.exec(body) || [])[1] || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
     answer: body.replace(/<summary>[\s\S]*?<\/summary>/, '').replace(/<p class="faq-anchor">[\s\S]*?<\/p>/, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(),
   }));
   for (const item of stripped) {

@@ -3,18 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#eceff2">
+<meta name="theme-color" content="#fafaf7">
 <meta name="color-scheme" content="light dark">
-<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#050810");}}catch(e){}})();</script>
+<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#111111");}}catch(e){}})();</script>
 <title>Подсети — интерактивное объяснение · itsliventsev</title>
 <meta name="description" content="Интерактивная модель подсети: двигайте длину префикса и смотрите, как меняются маска, адрес сети, broadcast и число хостов.">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-<link rel="preload" href="/assets/fonts/unbounded-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/tokens.css?v=6e04f6a4">
-<link rel="stylesheet" href="/assets/base.css?v=4dfd43a2">
-<link rel="stylesheet" href="/assets/pages.css?v=9f73e0fc">
-<link rel="stylesheet" href="/assets/explainers.css?v=b9e27337">
+<link rel="preload" href="/assets/fonts/unbounded-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/home-v19.css?v=7ff5d6f7">
+<link rel="stylesheet" href="/assets/explainers.css?v=375bd26c">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/explainers/podseti.html">
   <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
@@ -39,23 +38,57 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"explainers","item":"https://itsliventsev.github.io/explainers.html"},{"@type":"ListItem","position":3,"name":"Подсети — интерактивное объяснение","item":"https://itsliventsev.github.io/explainers/podseti.html"}]}</script>
   <!-- SEO:AUTO:END -->
 </head>
-<body class="ui-page ex-page">
-<a class="skip-link" href="#main-content">перейти к содержанию</a>
-<main id="main-content">
-  <nav class="ui-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers.html">Объяснения</a><span aria-hidden="true">/</span><span aria-current="page">Подсети</span></nav>
-    <header class="ui-pagehead ex-pagehead">
-    <span class="ex-pagehead-badge" aria-hidden="true">🧮</span>
-    <p class="ui-eyebrow">модель · адресация</p>
-    <h1>Подсети</h1>
-    <p class="ui-lede">Один адрес, 192.168.10.130, и ползунок длины префикса. Двигайте его — и границы сети, маска и количество хостов меняются на глазах.</p>
-  </header>
-  <div class="ex-layout">
-    <div class="ex-main">
-      <section class="ex-goal" aria-labelledby="ex-goal-title">
+<body class="hn ex-page">
+<a class="hn-skip" href="#content">перейти к содержанию</a>
+<header class="hn-header" data-hn-header>
+  <div class="hn-wrap hn-header-inner">
+    <a class="hn-brand" href="/">itsliventsev</a>
+    <nav class="hn-nav" aria-label="Разделы сайта">
+      <a href="/#practice">Практика</a>
+      <a href="/#how">Как учиться</a>
+      <a href="/explainers.html" aria-current="page">Объяснения</a>
+      <a href="/#projects">Проекты</a>
+      <a href="/#materials">Материалы</a>
+    </nav>
+    <div class="hn-header-actions">
+      <a class="hn-btn hn-btn--accent hn-btn--sm hn-header-cta hn-tone--ink" href="/stands/setpolis.html">Начать учиться</a>
+      <button class="hn-iconbtn hn-theme" type="button" data-hn-theme aria-pressed="false" aria-label="Включить тёмную тему">
+        <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
+        <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
+      </button>
+      <button class="hn-iconbtn hn-menu-btn" type="button" data-hn-menu-open aria-expanded="false" aria-controls="hn-mobile" aria-label="Открыть меню">
+        <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
+    <a href="/#practice">Практика <span aria-hidden="true">→</span></a>
+    <a href="/#how">Как учиться <span aria-hidden="true">→</span></a>
+    <a href="/explainers.html" aria-current="page">Объяснения <span aria-hidden="true">→</span></a>
+    <a href="/#projects">Проекты <span aria-hidden="true">→</span></a>
+    <a href="/#materials">Материалы <span aria-hidden="true">→</span></a>
+    <a href="/about.html">О себе <span aria-hidden="true">→</span></a>
+    <a href="/its.html">its — медиа · альфа <span aria-hidden="true">↗</span></a>
+    <a class="hn-btn hn-btn--accent" href="/stands/setpolis.html">Начать учиться</a>
+  </nav>
+</header>
+<main id="content">
+  <section class="hn-section hn-band--surface hn-tone--steel ex-hero" id="top" aria-labelledby="ex-title">
+    <div class="hn-wrap">
+      <nav class="ex-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers.html">Объяснения</a><span aria-hidden="true">/</span><span aria-current="page">Подсети</span></nav>
+      <p class="hn-badge"><i aria-hidden="true"></i>модель · адресация</p>
+      <h1 class="ex-title" id="ex-title">Подсети</h1>
+      <p class="ex-lede">Один адрес, 192.168.10.130, и ползунок длины префикса. Двигайте его — и границы сети, маска и количество хостов меняются на глазах.</p>
+    </div>
+  </section>
+  <section class="hn-section ex-section">
+    <div class="hn-wrap ex-layout">
+      <div class="ex-main">
+        <section class="ex-goal" aria-labelledby="ex-goal-title">
     <h2 id="ex-goal-title">Цель</h2>
     <p>Увидеть, как длина префикса делит один и тот же адрес на сеть и хосты — и почему /24 и /26 дают разное число устройств.</p>
   </section>
-      <section class="ex-model" data-ex-model="scrubber" aria-labelledby="ex-model-title">
+        <section class="ex-model" data-ex-model="scrubber" aria-labelledby="ex-model-title">
       <div class="ex-model-head">
       <h2>Модель</h2>
       <p class="ex-model-hint">Кликните, потяните, пройдите по шагам — текст под моделью объяснит, что изменилось.</p>
@@ -77,7 +110,7 @@
       <p class="ex-caption" data-ex-caption aria-live="polite">Классический сегмент на 254 хоста: рабочая группа, в которой вы, скорее всего, сидите.</p>
       <script type="application/json" data-ex-config>{"ip":"192.168.10.130","min":8,"max":30,"captions":[{"max":15,"text":"Префикс короче /16 — сеть огромная, до 16 миллионов адресов: так делят провайдеры, а не офис."},{"max":23,"text":"Сегмент от 512 до 65 536 адресов: подходит кампусу или крупному отделу, но домашнему роутеру — избыточно."},{"max":24,"text":"Классический сегмент на 254 хоста: рабочая группа, в которой вы, скорее всего, сидите."},{"max":29,"text":"Маленькая сеть: чем длиннее префикс, тем меньше хостов и тем аккуратнее расходуется адресное пространство."},{"max":30,"text":"Точка-точка: в блоке /30 четыре адреса, два из них — сеть и broadcast, остаётся два хоста — по одному на каждый конец линка."}]}</script>
     </section>
-      <section class="ex-quiz" aria-labelledby="ex-quiz-title">
+        <section class="ex-quiz" aria-labelledby="ex-quiz-title">
     <h2 id="ex-quiz-title">Проверьте себя</h2>
     <details class="ex-qa">
         <summary>Сколько хостов помещается в сеть 192.168.10.64/26?</summary>
@@ -88,7 +121,7 @@
         <p>192.168.10.191. Блок /26 начинается с 192.168.10.64, последний адрес блока — .191.</p>
       </details>
   </section>
-      <section class="ex-related" aria-labelledby="ex-related-title">
+        <section class="ex-related" aria-labelledby="ex-related-title">
     <h2 id="ex-related-title">Что дальше</h2>
     <ul class="ex-related-list">
       <li>
@@ -105,21 +138,50 @@
       </li>
     </ul>
   </section>
+      </div>
+    </div>
+  </section>
+  <footer class="hn-footer">
+  <div class="hn-wrap">
+    <div class="hn-footer-grid">
+      <div class="hn-footer-brand">
+        <a class="hn-brand" href="/">itsliventsev</a>
+        <p>Учебная платформа и портфолио: практика, объяснения, проекты и заметки в одном месте.</p>
+      </div>
+      <nav aria-label="Учёба">
+        <p class="hn-footer-caption">учёба</p>
+        <ul>
+          <li><a href="/stands/index.html">Практика</a></li>
+          <li><a href="/explainers.html">Объяснения</a></li>
+          <li><a href="/stands/glossary.html">Словарь</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Контент">
+        <p class="hn-footer-caption">контент</p>
+        <ul>
+          <li><a href="/projects.html">Проекты</a></li>
+          <li><a href="/articles.html">Статьи и заметки</a></li>
+          <li><a href="/about.html">О себе</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Служебные страницы">
+        <p class="hn-footer-caption">служебное</p>
+        <ul>
+          <li><a href="/faq.html">Вопросы и ответы</a></li>
+          <li><a href="/sitemap.html">Карта сайта</a></li>
+          <li><a href="/feed.xml">RSS</a></li>
+          <li><a href="/admin.html" rel="nofollow">Панель преподавателя</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hn-footer-bottom">
+      <span>© 2026 itsliventsev · интерактивные объяснения</span>
+      <time data-footer-updated></time>
     </div>
   </div>
-  <footer class="ui-footer">
-    <span>© 2026 itsliventsev · Интерактивные объяснения</span>
-    <nav aria-label="Служебная навигация">
-      <a href="/about.html">О себе</a>
-      <a href="/explainers.html">Объяснения</a>
-      <a href="/sitemap.html">Карта сайта</a>
-      <a href="/feed.xml">RSS</a>
-      <a href="/admin.html" rel="nofollow">Панель преподавателя</a>
-    </nav>
-    <time data-footer-updated></time>
-  </footer>
+</footer>
 </main>
-<script src="/assets/shell.js?v=804d65de" defer></script>
+<script src="/assets/home-v19.js?v=ffe85808" defer></script>
 <script src="/assets/explainers.js?v=fa090ca0" defer></script>
 </body>
 </html>

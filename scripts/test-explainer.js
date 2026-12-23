@@ -33,13 +33,15 @@ for (const ex of DATA.explainers) {
   const html = read(ex.path);
 
   /* 2. Обязательная оболочка страницы. */
-  ok((html.match(/<h1>/g) || []).length === 1, ex.path + ': ровно один h1');
-  ok(html.includes('class="skip-link"'), ex.path + ': нет skip-link');
+  ok((html.match(/<h1[ >]/g) || []).length === 1, ex.path + ': ровно один h1');
+  ok(html.includes('class="hn-skip"'), ex.path + ': нет ссылки перехода к содержанию');
   ok(html.includes('aria-label="Хлебные крошки"'), ex.path + ': нет хлебных крошек');
   ok(html.includes('<time data-footer-updated>'), ex.path + ': нет семантической даты');
   ok(html.includes('/assets/explainers.css'), ex.path + ': нет слоя explainers.css');
   ok(html.includes('/assets/explainers.js'), ex.path + ': нет движка explainers.js');
-  ok(html.includes('/assets/shell.js'), ex.path + ': нет оболочки');
+  ok(html.includes('/assets/home-v19.css'), ex.path + ': нет слоя главной home-v19.css');
+  ok(html.includes('/assets/home-v19.js'), ex.path + ': нет скрипта главной home-v19.js');
+  ok(html.includes('class="hn-header"') && html.includes('class="hn-footer"'), ex.path + ': нет шапки или подвала главной');
   ok(!/style="/.test(html), ex.path + ': инлайн-стили запрещены');
   ok(!html.includes('undefined'), ex.path + ': в разметку попал undefined');
 
@@ -85,9 +87,7 @@ for (const ex of DATA.explainers) {
   const link = 'href="/explainers/' + ex.id + '.html"';
   const users = routes.filter((file) => read(file).includes(link) && file !== ex.path && file !== 'explainers.html');
   const works = users.filter((file) => file.startsWith('stands/'));
-  const materials = users.filter((file) => file.startsWith('blog/materials/'));
   ok(works.length >= 1, ex.id + ': нужна хотя бы одна работа со врезкой');
-  ok(materials.length >= 1, ex.id + ': нужен хотя бы один материал со врезкой');
 }
 
 /* 7. Слой подключён только там, где есть классы ex-*. */

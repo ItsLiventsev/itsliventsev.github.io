@@ -41,59 +41,119 @@ function head({ title, description }) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#eceff2">
+<meta name="theme-color" content="#fafaf7">
 <meta name="color-scheme" content="light dark">
-<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#050810");}}catch(e){}})();</script>
+<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#111111");}}catch(e){}})();</script>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-<link rel="preload" href="/assets/fonts/unbounded-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/tokens.css">
-<link rel="stylesheet" href="/assets/base.css">
-<link rel="stylesheet" href="/assets/pages.css">
+<link rel="preload" href="/assets/fonts/unbounded-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/home-v19.css">
 <link rel="stylesheet" href="/assets/explainers.css">
 <!-- SEO:AUTO:START --><!-- SEO:AUTO:END -->
 </head>`;
 }
 
 function footer() {
-  return `<footer class="ui-footer">
-    <span>© ${YEAR} itsliventsev · Интерактивные объяснения</span>
-    <nav aria-label="Служебная навигация">
-      <a href="/about.html">О себе</a>
-      <a href="/explainers.html">Объяснения</a>
-      <a href="/sitemap.html">Карта сайта</a>
-      <a href="/feed.xml">RSS</a>
-      <a href="/admin.html" rel="nofollow">Панель преподавателя</a>
-    </nav>
-    <time data-footer-updated></time>
-  </footer>`;
+  return `<footer class="hn-footer">
+  <div class="hn-wrap">
+    <div class="hn-footer-grid">
+      <div class="hn-footer-brand">
+        <a class="hn-brand" href="/">itsliventsev</a>
+        <p>Учебная платформа и портфолио: практика, объяснения, проекты и заметки в одном месте.</p>
+      </div>
+      <nav aria-label="Учёба">
+        <p class="hn-footer-caption">учёба</p>
+        <ul>
+          <li><a href="/stands/index.html">Практика</a></li>
+          <li><a href="/explainers.html">Объяснения</a></li>
+          <li><a href="/stands/glossary.html">Словарь</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Контент">
+        <p class="hn-footer-caption">контент</p>
+        <ul>
+          <li><a href="/projects.html">Проекты</a></li>
+          <li><a href="/articles.html">Статьи и заметки</a></li>
+          <li><a href="/about.html">О себе</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Служебные страницы">
+        <p class="hn-footer-caption">служебное</p>
+        <ul>
+          <li><a href="/faq.html">Вопросы и ответы</a></li>
+          <li><a href="/sitemap.html">Карта сайта</a></li>
+          <li><a href="/feed.xml">RSS</a></li>
+          <li><a href="/admin.html" rel="nofollow">Панель преподавателя</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hn-footer-bottom">
+      <span>© ${YEAR} itsliventsev · интерактивные объяснения</span>
+      <time data-footer-updated></time>
+    </div>
+  </div>
+</footer>`;
 }
 
-function crumbs(current) {
-  return `<nav class="ui-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers.html">Объяснения</a>${current ? `<span aria-hidden="true">/</span><span aria-current="page">${esc(current)}</span>` : ''}</nav>`;
+function headerBar() {
+  return `<header class="hn-header" data-hn-header>
+  <div class="hn-wrap hn-header-inner">
+    <a class="hn-brand" href="/">itsliventsev</a>
+    <nav class="hn-nav" aria-label="Разделы сайта">
+      <a href="/#practice">Практика</a>
+      <a href="/#how">Как учиться</a>
+      <a href="/explainers.html" aria-current="page">Объяснения</a>
+      <a href="/#projects">Проекты</a>
+      <a href="/#materials">Материалы</a>
+    </nav>
+    <div class="hn-header-actions">
+      <a class="hn-btn hn-btn--accent hn-btn--sm hn-header-cta hn-tone--ink" href="/stands/setpolis.html">Начать учиться</a>
+      <button class="hn-iconbtn hn-theme" type="button" data-hn-theme aria-pressed="false" aria-label="Включить тёмную тему">
+        <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
+        <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
+      </button>
+      <button class="hn-iconbtn hn-menu-btn" type="button" data-hn-menu-open aria-expanded="false" aria-controls="hn-mobile" aria-label="Открыть меню">
+        <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
+    <a href="/#practice">Практика <span aria-hidden="true">→</span></a>
+    <a href="/#how">Как учиться <span aria-hidden="true">→</span></a>
+    <a href="/explainers.html" aria-current="page">Объяснения <span aria-hidden="true">→</span></a>
+    <a href="/#projects">Проекты <span aria-hidden="true">→</span></a>
+    <a href="/#materials">Материалы <span aria-hidden="true">→</span></a>
+    <a href="/about.html">О себе <span aria-hidden="true">→</span></a>
+    <a href="/its.html">its — медиа · альфа <span aria-hidden="true">↗</span></a>
+    <a class="hn-btn hn-btn--accent" href="/stands/setpolis.html">Начать учиться</a>
+  </nav>
+</header>`;
 }
 
 function pagehead(kicker, title, lede, emoji) {
-  return `<header class="ui-pagehead ex-pagehead">
-    ${emoji ? `<span class="ex-pagehead-badge" aria-hidden="true">${esc(emoji)}</span>` : ''}
-    <p class="ui-eyebrow">${esc(kicker)}</p>
-    <h1>${esc(title)}</h1>
-    <p class="ui-lede">${esc(lede)}</p>
-  </header>`;
+  return `<section class="hn-section hn-band--surface hn-tone--steel ex-hero" id="top" aria-labelledby="ex-title">
+    <div class="hn-wrap">
+      <nav class="ex-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers.html">Объяснения</a><span aria-hidden="true">/</span><span aria-current="page">${esc(title)}</span></nav>
+      <p class="hn-badge"><i aria-hidden="true"></i>${esc(kicker)}</p>
+      <h1 class="ex-title" id="ex-title">${esc(title)}</h1>
+      <p class="ex-lede">${esc(lede)}</p>
+    </div>
+  </section>`;
 }
 
-function shell({ title, description, bodyClass, crumbsHtml, content }) {
+function shell({ title, description, bodyClass, content }) {
   return `${head({ title, description })}
 <body class="${bodyClass}">
-<a class="skip-link" href="#main-content">перейти к содержанию</a>
-<main id="main-content">
-  ${crumbsHtml}
+<a class="hn-skip" href="#content">перейти к содержанию</a>
+${headerBar()}
+<main id="content">
   ${content}
   ${footer()}
 </main>
-<script src="/assets/shell.js" defer></script>
+<script src="/assets/home-v19.js" defer></script>
 <script src="/assets/explainers.js" defer></script>
 </body>
 </html>
@@ -289,25 +349,26 @@ function modelPage(ex) {
   return shell({
     title: ex.seoTitle || `${ex.title} — интерактивное объяснение · itsliventsev`,
     description: ex.desc,
-    bodyClass: 'ui-page ex-page',
-    crumbsHtml: crumbs(ex.title),
-    content: `  ${pagehead(ex.kicker, ex.title, ex.lede, ex.emoji)}
-  <div class="ex-layout">
-    <div class="ex-main">
-      ${goalBlock(ex)}
-      ${render(ex)}
-      ${quizBlock(ex)}
-      ${relatedBlock(ex)}
+    bodyClass: 'hn ex-page',
+    content: `${pagehead(ex.kicker, ex.title, ex.lede, ex.emoji)}
+  <section class="hn-section ex-section">
+    <div class="hn-wrap ex-layout">
+      <div class="ex-main">
+        ${goalBlock(ex)}
+        ${render(ex)}
+        ${quizBlock(ex)}
+        ${relatedBlock(ex)}
+      </div>
     </div>
-  </div>`
+  </section>`
   });
 }
 
 /* ─────────────────────────── каталог ─────────────────────────── */
 
 const CATALOG_NAV = [
-  ['/', 'Главная'], ['/blog.html', 'Заметки'], ['/projects.html', 'Проекты'],
-  ['/articles.html', 'Статьи'], ['/explainers.html', 'Объяснения'], ['/stands/glossary.html', 'Словарь']
+  ['/', 'Главная'], ['/projects.html', 'Проекты'],
+  ['/articles.html', 'Статьи и заметки'], ['/explainers.html', 'Объяснения'], ['/stands/glossary.html', 'Словарь']
 ];
 const CATALOG_TONES = ['steel', 'clay', 'plum', 'olive', 'ochre'];
 const CATALOG_VISUALS = {
