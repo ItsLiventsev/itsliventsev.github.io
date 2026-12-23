@@ -72,17 +72,15 @@ let PRJ_META = null;
   if (lightMeta && darkMeta) PRJ_META = { light: lightMeta, dark: darkMeta };
 }
 /* Раздел «its — медиа» (blog.html) живёт на своём слое assets/blog.css:
-   база у него тёмная, поэтому исходный theme-color — тёмный --med-bg, а не
-   светлый. Светлая тема включается переключателем и берёт свой --med-bg. */
+   оформление постоянное тёмное, поэтому theme-color — тёмный --med-bg из
+   единственного блока body.med-page. */
 let BLOG_META = null;
 {
   const blogCss = fs.readFileSync(path.join(ROOT, 'assets/blog.css'), 'utf8');
-  const light = blogCss.match(/body\.med-page \{([\s\S]*?)\n\}/);
-  const dark = blogCss.match(/html\[data-theme="dark"\] body\.med-page \{([\s\S]*?)\n\}/);
+  const dark = blogCss.match(/body\.med-page \{([\s\S]*?)\n\}/);
   const pick = src => (src && src.match(/--med-bg:\s*(#[0-9a-fA-F]{6})/) || [])[1];
-  const lightMeta = pick(light && light[1]);
   const darkMeta = pick(dark && dark[1]);
-  if (lightMeta && darkMeta) BLOG_META = { light: lightMeta, dark: darkMeta };
+  if (darkMeta) BLOG_META = { light: darkMeta, dark: darkMeta };
 }
 
 const tokens = fs.readFileSync(path.join(ROOT, 'assets/tokens.css'), 'utf8');

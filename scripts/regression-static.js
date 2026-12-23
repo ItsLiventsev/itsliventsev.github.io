@@ -113,7 +113,7 @@ for (const file of contentPages) {
     ok(source.includes('/assets/blog.css'), file + ': не подключён слой раздела «its — медиа» blog.css');
     ok(read('assets/blog.css').includes('--med-'), 'blog.css: нет собственных токенов раздела (--med-*)');
     ok(source.includes('class="med-header'), file + ': у страницы медиа нет своей шапки med-header');
-    ok(source.includes('data-med-theme'), file + ': нет переключателя темы раздела');
+    ok(source.includes('data-med-menu-open') && source.includes('data-catalog-search'), file + ': нет меню или поиска по ленте');
     ok(exists('assets/blog.js'), 'нет скрипта assets/blog.js');
     ok(source.includes('/assets/blog.js'), file + ': не подключён скрипт раздела blog.js');
     ok(!source.includes('/assets/tokens.css') && !source.includes('/assets/base.css') && !source.includes('/assets/pages.css'), file + ': самостоятельная страница тянет чужие общие слои');
@@ -391,10 +391,10 @@ ok(!read('assets/knowledge.js').includes('data-kn-filters') && !read('assets/kno
   'knowledge.js: фильтр ленты должен жить в catalog.js, а не в базе знаний');
 /* ── «its — медиа»: блог — самостоятельный медиараздел, а не база знаний ──
    Каталог blog/ (заметки, рубрики, материалы и граф) убран вместе с базой
-   знаний. blog.html — витрина медиараздела на своём слое assets/blog.css:
-   логотип с перебором слов, миссия, рубрики, форматы, лента на общем
-   контракте каталога и форма «прислать своё». Проверяем, что концепция на
-   месте и удалённая база знаний не проросла обратно. */
+   знаний. blog.html — лента медиараздела на своём тёмном слое assets/blog.css:
+   логотип с перебором слов, шапка с рубриками и поиском, ведущие материалы,
+   сетка карточек на общем контракте каталога и форма «прислать своё».
+   Проверяем, что концепция на месте и удалённая база знаний не проросла. */
 {
   const page = read('blog.html');
   const blogJs = read('assets/blog.js');
@@ -403,14 +403,17 @@ ok(!read('assets/knowledge.js').includes('data-kn-filters') && !read('assets/kno
   ok(page.includes('class="med-header'), 'блог: нет шапки медиараздела med-header');
   ok(page.includes('data-med-logo') && page.includes('data-med-words="liventsev|новости|игры|кино|сериалы|аниме|медиа"'),
     'блог: потерян логотип с перебором слов (its + liventsev → новости/игры/кино/сериалы/аниме/медиа)');
-  ok(page.includes('id="mission"') && page.includes('id="formats"'), 'блог: нет миссии или форматов');
-  ok((page.match(/class="med-rubric med-tone--/g) || []).length === 6, 'блог: должно быть шесть рубрик медиараздела');
+  ok(page.includes('id="feed"') && page.includes('data-catalog-filter') && page.includes('data-catalog-search'),
+    'блог: нет ленты с фильтром по рубрикам и поиском');
+  ok((page.match(/data-catalog-tags="/g) || []).length >= 12, 'блог: в ленте должно быть не меньше 12 материалов');
+  ok((page.match(/class="med-cover med-cover--/g) || []).length >= 12, 'блог: у карточек пропали обложки рубрик');
+  ok((page.match(/med-tone--(?:lime|yellow|orange|red|pink|violet|blue|cyan|mint)/g) || []).length >= 20,
+    'блог: в разметке должно быть много акцентных тонов');
   ok(page.includes('id="submit"') && page.includes('data-med-submit') && page.includes('data-med-submit-state'),
     'блог: нет блока «прислать своё» с формой');
-  ok(page.includes('data-med-entry-template'), 'блог: нет шаблона карточки ленты');
   ok(!page.includes('class="kn-wiki-layout'), 'блог: вернулась сетка удалённой базы знаний');
   ok(!page.includes('href="/blog/materials.html"') && !page.includes('/blog/topics.html'), 'блог: ссылки на удалённую базу знаний');
-  for (const hook of ['data-med-logo', 'data-med-theme', 'data-med-menu-open', 'data-med-submit', 'IntersectionObserver', 'itsliventsev-theme', 'prefers-reduced-motion']) {
+  for (const hook of ['data-med-logo', 'data-med-menu-open', 'data-med-submit', 'IntersectionObserver', 'prefers-reduced-motion']) {
     ok(blogJs.includes(hook), 'blog.js: отсутствует ' + hook);
   }
   ok(blogJs.includes('mailto:') && blogJs.includes('livencev01@ya.ru'), 'blog.js: форма «прислать своё» должна собирать письмо на почту редакции');

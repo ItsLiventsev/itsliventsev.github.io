@@ -1,14 +1,12 @@
 /* ==========================================================================
    itsliventsev · blog.js — раздел «its — медиа» (blog.html).
-   Необязательные улучшения поверх статики:
    - логотип: слово после «its» перебирается буквами
      (liventsev → новости → игры → кино → сериалы → аниме → медиа);
-   - переключатель темы (база — тёмная, светлая — по выбору);
    - мобильное меню;
-   - форма «прислать своё»: собирает письмо mailto из полей;
-   - появление секций при прокрутке (IntersectionObserver).
-   Без JS страница целая: логотип показывает «liventsev», форма остаётся
-   обычным набором полей, все блоки видны.
+   - клик по рубрике в шапке показывает ленту;
+   - форма «прислать своё» собирает письмо mailto из полей;
+   - появление карточек при прокрутке (IntersectionObserver).
+   Без JS страница целая: логотип показывает «liventsev», все карточки видны.
    ========================================================================== */
 (function () {
   'use strict';
@@ -18,28 +16,6 @@
   if (!body || !body.classList.contains('med-page')) return;
 
   var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var THEME_KEY = 'itsliventsev-theme';
-  var THEME_COLORS = { dark: '#0a0b0f', light: '#f5f4ef' };
-
-  /* ── тема ── */
-  var themeMeta = doc.querySelector('meta[name="theme-color"]');
-  function paintTheme(theme) {
-    var dark = theme === 'dark';
-    if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
-    if (themeMeta) themeMeta.setAttribute('content', dark ? THEME_COLORS.dark : THEME_COLORS.light);
-    Array.prototype.forEach.call(doc.querySelectorAll('[data-med-theme]'), function (button) {
-      button.setAttribute('aria-pressed', dark ? 'true' : 'false');
-      button.setAttribute('aria-label', dark ? 'Включить светлую тему' : 'Включить тёмную тему');
-    });
-  }
-  Array.prototype.forEach.call(doc.querySelectorAll('[data-med-theme]'), function (button) {
-    button.addEventListener('click', function () {
-      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem(THEME_KEY, next); } catch (error) {}
-      paintTheme(next);
-    });
-  });
-  paintTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
 
   /* ── логотип: перебор слов буквами ── */
   Array.prototype.forEach.call(doc.querySelectorAll('[data-med-logo]'), function (logo) {
@@ -66,7 +42,6 @@
     var busy = false;
     nodes[0].classList.add('is-active');
     if (tones[0]) logo.setAttribute('data-med-tone', tones[0]);
-
     if (reduceMotion) return;
 
     function step() {
@@ -105,6 +80,14 @@
       if (event.key === 'Escape' && !mobile.hasAttribute('hidden')) { setMenu(false); menuOpen.focus(); }
     });
   }
+
+  /* ── рубрика в шапке — прокрутка к ленте; фильтр применяет catalog.js ── */
+  Array.prototype.forEach.call(doc.querySelectorAll('.med-nav [data-catalog-filter]'), function (button) {
+    button.addEventListener('click', function () {
+      var feed = doc.getElementById('feed');
+      if (feed && feed.scrollIntoView) feed.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    });
+  });
 
   /* ── форма «прислать своё»: собирает письмо, ничего не отправляет само ── */
   var form = doc.querySelector('[data-med-submit]');
@@ -149,7 +132,7 @@
         entry.target.classList.add('is-in');
         observer.unobserve(entry.target);
       });
-    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
     revealNodes.forEach(function (node) { observer.observe(node); });
   }
 
