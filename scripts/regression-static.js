@@ -91,7 +91,7 @@ for (const file of contentPages) {
   /* «its — медиа» (blog.html) — четвёртый самостоятельный слой: тёмная база,
      своя шапка, логотип с перебором слов и форма «прислать своё» на
      assets/blog.css (классы .med-*). */
-  const isBlogMed = file === 'blog.html' && source.includes('/assets/blog.css');
+  const isBlogMed = file === 'its.html' && source.includes('/assets/blog.css');
   /* «О себе» и «Архив» переехали на язык главной: home-v19.css + about-v19.css, своя шапка hn-header без shell.js. */
   const isAboutV19 = ['about.html', 'archive.html'].includes(file) && source.includes('/assets/home-v19.css');
   /* Хабы учебных вселенных v27 живут на языке главной: home-v19.css + course.css, своя шапка hn-header без shell.js. */
@@ -295,11 +295,11 @@ for (const behavior of ['search-index.json', "'Escape'", 'ui-search-input', 'В�
 {
   const navBlock = shell.slice(shell.indexOf('const navItems = ['), shell.indexOf('const allSections = ['));
   ok((navBlock.match(/\{ label: '/g) || []).length === 5, 'в верхнем меню должно быть ровно пять пунктов');
-  for (const label of ["'Обзор'", "'Обучение'", "'Проекты'", "'Блог'", "'Статьи'"]) ok(navBlock.includes('label: ' + label), 'в меню нет пункта ' + label);
+  for (const label of ["'Обзор'", "'Обучение'", "'Проекты'", "'its'", "'Статьи'"]) ok(navBlock.includes('label: ' + label), 'в меню нет пункта ' + label);
   ok(!navBlock.includes("'О себе'"), '«О себе» живёт на /about.html, а не в верхнем меню');
   ok(!navBlock.includes("'Заметки'") && !navBlock.includes("'Архив'") && !navBlock.includes("'Справка'"), 'меню в шапке должно остаться коротким');
   ok(shell.includes('class="ui-nav-cta"') && shell.includes('href="/#contact"'), 'в шапке нет действия «Связаться»');
-  ok(shell.includes("'Обучение'") && shell.includes("'Блог'") && shell.includes("'Статьи'"), 'таббар должен называть четыре направления: Обучение, Блог, Статьи');
+  ok(shell.includes("'Обучение'") && shell.includes("'its'") && shell.includes("'Статьи'"), 'таббар должен называть четыре направления: Обучение, Блог, Статьи');
   ok(shell.includes("'/explainers.html'"), 'оболочка не ссылается на каталог объяснений');
 }
 ok(!read('assets/shell.js').includes('ui-emoji'), 'в оболочке остались эмодзи-акценты');
@@ -338,7 +338,7 @@ for (const hook of ['[data-catalog-search]', '[data-catalog-filter]', '[data-cat
    такие чипы мёртвыми, и это уже ломалось в CI. */
 ok(/addEventListener\('click'/.test(catalog) && catalog.includes('closest(\'[data-catalog-filter]\')'),
   'catalog.js: чипы должны обрабатываться делегированием, а не привязкой к найденным узлам');
-for (const file of ['projects.html', 'articles.html', 'blog.html']) {
+for (const file of ['projects.html', 'articles.html', 'its.html']) {
   const source = read(file);
   ok(source.includes('data-catalog-filter'), file + ': нет чипов фильтра каталога');
   if (file !== 'articles.html') ok(source.includes('data-catalog-tags'), file + ': у элементов каталога нет тегов');
@@ -405,11 +405,11 @@ ok(!read('assets/knowledge.js').includes('data-kn-filters') && !read('assets/kno
    сетка карточек на общем контракте каталога и форма «прислать своё».
    Проверяем, что концепция на месте и удалённая база знаний не проросла. */
 {
-  const page = read('blog.html');
+  const page = read('its.html');
   const blogJs = read('assets/blog.js');
   ok(!exists('blog'), 'каталог blog/ удалён вместе с базой знаний и не должен вернуться');
   ok(!exists('blog/graph.html') && !exists('blog/materials.html'), 'удалённые страницы базы знаний не должны вернуться');
-  ok(page.includes('class="med-header'), 'блог: нет шапки медиараздела med-header');
+  ok(page.includes('class="med-header'), 'its: нет шапки медиараздела med-header');
   ok(page.includes('data-med-logo') && page.includes('data-med-words="liventsev|новости|игры|кино|сериалы|аниме|медиа"'),
     'блог: потерян логотип с перебором слов (its + liventsev → новости/игры/кино/сериалы/аниме/медиа)');
   ok(page.includes('id="feed"') && page.includes('data-catalog-filter') && page.includes('data-catalog-search'),
@@ -587,7 +587,7 @@ for (const file of ['projects/esports.html', 'projects/navigation.html']) {
   ok((navShell.match(/\['[^']*', '[a-z]+', '[^']+', /g) || []).length === 5, 'в таббаре должно остаться ровно пять пунктов');
   ok(navShell.includes("['/stands/index.html', 'network', 'Обучение'") && navShell.includes("['/projects.html', 'projects', 'Проекты'"), 'таббар должен вести на четыре направления и обзор');
   ok(!navShell.includes("'#ui-menu', 'menu', 'Ещё'"), 'таббар не должен содержать «Ещё» — все четыре направления видны');
-  ok(/const tabs = \[[\s\S]{0,800}\['\/blog\.html'/.test(navShell), 'в таббаре есть пункт «Блог»');
+  ok(/const tabs = \[[\s\S]{0,800}\['\/its\.html'/.test(navShell), 'в таббаре есть пункт «its»');
   ok(/const tabs = \[[\s\S]{0,800}\['\/articles\.html'/.test(navShell), 'в таббаре есть пункт «Статьи»');
   ok(navShell.includes("'Раздел стендов'"), 'ссылки собственной шапки стендов должны попадать в меню');
   ok(/legacyNav\.dataset\.uiSubbar = ''/.test(navShell), 'подбар раздела должен быть помечен data-ui-subbar');

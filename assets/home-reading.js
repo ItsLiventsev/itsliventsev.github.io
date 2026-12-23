@@ -76,7 +76,7 @@
     if (unavailable && !items.length) {
       const link = document.createElement('a');
       link.className = 'ui-inline-link';
-      link.href = selected === 'articles' ? '/articles.html' : selected === 'blog' ? '/blog.html' : '/sitemap.html';
+      link.href = selected === 'articles' ? '/articles.html' : selected === 'blog' ? '/articles.html' : '/sitemap.html';
       link.textContent = 'Открыть разделы →';
       list.append(link);
     }

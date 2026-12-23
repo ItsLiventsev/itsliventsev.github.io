@@ -80,11 +80,12 @@
     в меню-шторке. */
   const isStudy = p => p.startsWith('/stands/') || p === '/explainers.html' || p.startsWith('/explainers/');
   const isBlog = p => p === '/blog.html' || p.startsWith('/blog/');
+const isIts = p => p === '/its.html';
   const navItems = [
     { label: 'Обзор', href: '/', icon: 'home', test: p => p === '/' || p === '/index.html' },
     { label: 'Обучение', href: '/stands/index.html', icon: 'network', test: isStudy },
     { label: 'Проекты', href: '/projects.html', icon: 'projects', test: p => p === '/projects.html' || p.startsWith('/projects/') },
-    { label: 'Блог', href: '/blog.html', icon: 'notes', test: isBlog },
+    { label: 'its', href: '/its.html', icon: 'notes', test: isIts },
     { label: 'Статьи', href: '/articles.html', icon: 'document', test: p => p === '/articles.html' || p.startsWith('/articles/') }
   ];
   /* Полный перечень разделов для шторки: меню в шапке короче, но в шторке
@@ -93,7 +94,7 @@
     { label: 'Обзор', href: '/', icon: 'home', test: p => p === '/' || p === '/index.html' },
     { label: 'Обучение', href: '/stands/index.html', icon: 'network', test: isStudy },
     { label: 'Проекты', href: '/projects.html', icon: 'projects', test: p => p === '/projects.html' || p.startsWith('/projects/') },
-    { label: 'Блог', href: '/blog.html', icon: 'notes', test: isBlog },
+    { label: 'its', href: '/its.html', icon: 'notes', test: isIts },
     { label: 'Статьи', href: '/articles.html', icon: 'document', test: p => p === '/articles.html' || p.startsWith('/articles/') },
     { label: 'Архив', href: '/archive.html', icon: 'archive', test: p => p === '/archive.html' || p.startsWith('/archive/') },
     { label: 'Справка', href: '/faq.html', icon: 'help', test: p => p === '/faq.html' },
@@ -246,7 +247,7 @@
     stands: ['Пространства', '/stands/index.html'],
     projects: ['Проекты', '/projects.html'],
     articles: ['Статьи', '/articles.html'],
-    blog: ['Заметки', '/blog.html'],
+    its: ['its', '/its.html'],
     archive: ['Архив', '/archive.html'],
     explainers: ['Объяснения', '/explainers.html']
   };
@@ -410,7 +411,7 @@
     ['/', 'home', 'Обзор', p => p === '/' || p === '/index.html'],
     ['/stands/index.html', 'network', 'Обучение', isStudy],
     ['/projects.html', 'projects', 'Проекты', p => p === '/projects.html' || p.startsWith('/projects/')],
-    ['/blog.html', 'notes', 'Блог', isBlog],
+    ['/its.html', 'notes', 'its', isIts],
     ['/articles.html', 'document', 'Статьи', p => p === '/articles.html' || p.startsWith('/articles/')]
   ];
   tabbar.innerHTML = tabs.map(([href, icon, label, test]) => '<a href="' + href + '"' + (isCurrent(test) ? ' aria-current="page"' : '') + '>' + svg(icon) + '<span>' + label + '</span></a>').join('');

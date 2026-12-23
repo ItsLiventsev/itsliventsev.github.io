@@ -139,7 +139,7 @@ for (const file of pages()) {
     || ((HUB_FILES.includes(file) || source.includes('/assets/faq-v19.css') || source.includes('/assets/about-v19.css')) && source.includes('/assets/home-v19.css')));
   const isArt = (file === 'articles.html' || file.startsWith('articles/')) && source.includes('/assets/articles.css') && !!ART_META;
   const isPrj = source.includes('/assets/projects.css') && !!PRJ_META;
-  const isBlog = file === 'blog.html' && source.includes('/assets/blog.css') && !!BLOG_META;
+  const isBlog = file === 'its.html' && source.includes('/assets/blog.css') && !!BLOG_META;
   const expectedLight = isBlog ? BLOG_META.dark : isHome ? HOME_META.light : isArt ? ART_META.light : isPrj ? PRJ_META.light : LIGHT_PAPER;
   const expectedDark = isBlog ? BLOG_META.dark : isHome ? HOME_META.dark : isArt ? ART_META.dark : isPrj ? PRJ_META.dark : DARK_PAPER;
   const sourceNote = isBlog ? '--med-bg раздела «its — медиа» (тёмная база) ' : isHome ? '--hn-bg главной ' : isArt ? '--hn-bg раздела статей ' : isPrj ? '--hn-bg раздела проектов ' : '--u-paper ';

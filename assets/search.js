@@ -37,7 +37,7 @@
     { id: 'go-drive', label: 'Открыть хранилище', desc: '24 файла и инструкции · отдельный сайт', icon: 'archive', run: () => { window.open(networkResources[1].href, '_blank', 'noopener'); } },
     { id: 'go-projects', label: 'Перейти в «Проекты»', desc: '/projects.html', icon: 'projects', run: () => { location.href = '/projects.html'; } },
     { id: 'go-articles', label: 'Перейти в «Статьи»', desc: '/articles.html', icon: 'document', run: () => { location.href = '/articles.html'; } },
-    { id: 'go-notes', label: 'Перейти в «Заметки»', desc: '/blog.html', icon: 'notes', run: () => { location.href = '/blog.html'; } },
+    { id: 'go-notes', label: 'Перейти в «Статьи и заметки»', desc: '/articles.html', icon: 'document', run: () => { location.href = '/articles.html'; } },
     { id: 'go-archive', label: 'Перейти в «Архив»', desc: '/archive.html', icon: 'archive', run: () => { location.href = '/archive.html'; } },
     { id: 'toggle-theme', label: 'Переключить тему', desc: 'светлая ↔ тёмная', icon: 'moon', run: toggleTheme },
     { id: 'copy-link', label: 'Скопировать ссылку страницы', desc: 'в буфер обмена', icon: 'document', run: () => { if (navigator.clipboard) navigator.clipboard.writeText(location.href).catch(() => {}); } },

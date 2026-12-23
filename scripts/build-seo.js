@@ -177,7 +177,7 @@ function ogImage(rel, html = '') {
      карточка сайта, для раздела заметок — его собственная. */
   const cover = /<meta\s+property="og:image"\s+content="([^"]+)"/i.exec(html);
   if (cover) return cover[1];
-  if (rel === 'blog.html') return SITE_URL + '/assets/og-media.png';
+  if (rel === 'its.html') return SITE_URL + '/assets/og-media.png';
   if (/^blog\/topics\//.test(rel)) return SITE_URL + '/assets/og-notes.png';
   return SITE_URL + '/assets/og.png';
 }
@@ -328,7 +328,7 @@ const rss = ['<?xml version="1.0" encoding="UTF-8"?>',
   '  <channel>',
   '    <title>itsliventsev — заметки и статьи</title>',
   `    <link>${SITE_URL}/</link>`,
-  '    <description>Заметки, статьи и учебные материалы по сетям, системному администрированию и IT-образованию.</description>',
+  '    <description>Личные заметки и статьи об обучении, практике преподавания и методических подходах.</description>',
   '    <language>ru-RU</language>',
   `    <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>`,
   ...feedItems.map((i) => [

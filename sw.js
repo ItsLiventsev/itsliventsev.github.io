@@ -1,5 +1,5 @@
 ﻿// Offline cache for the site. Keep cache names scoped to this application.
-const CACHE = 'itsliventsev-v80';
+const CACHE = 'itsliventsev-v81';
 const RUNTIME_CACHE = CACHE + '-runtime';
 const MAX_RUNTIME_ENTRIES = 120;
 const PRECACHE = [
@@ -12,7 +12,7 @@ const PRECACHE = [
   '/assets/fonts/jetbrains-mono-cyrillic-wght.woff2', '/assets/fonts/jetbrains-mono-latin-wght.woff2',
   '/assets/fonts/media/onest-cyrillic-wght.woff2', '/assets/fonts/media/onest-latin-wght.woff2',
   '/assets/icons.svg', '/assets/route-field.svg', '/assets/favicon.svg', '/favicon.ico',
-  '/projects.html', '/articles.html', '/blog.html', '/archive.html',
+  '/projects.html', '/articles.html', '/its.html', '/blog.html', '/archive.html',
   '/stands/index.html', '/faq.html', '/sitemap.html', '/site.webmanifest',
   '/about.html', '/explainers.html', '/explainers/podseti.html', '/explainers/dhcp-dora.html', '/explainers/put-paketa.html',
   '/explainers/tag-8021q.html', '/explainers/tablitsa-marshrutov.html',

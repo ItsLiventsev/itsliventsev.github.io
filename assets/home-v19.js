@@ -192,3 +192,53 @@
   }
 
 })();
+
+
+/* ── its — медиа: перебор слов в кнопке-логотипе ── */
+(function () {
+  var doc = document;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  Array.prototype.forEach.call(doc.querySelectorAll('[data-hn-its]'), function (logo) {
+    var words = String(logo.getAttribute('data-hn-words') || '').split('|').map(function (w) { return w.trim(); }).filter(Boolean);
+    var tones = String(logo.getAttribute('data-hn-tones') || '').split('|').map(function (t) { return t.trim(); });
+    var slot = logo.querySelector('.hn-its-slot');
+    if (words.length < 2 || !slot) return;
+    slot.textContent = '';
+    var nodes = words.map(function (word) {
+      var el = doc.createElement('span');
+      el.className = 'hn-its-word';
+      for (var i = 0; i < word.length; i += 1) {
+        var letter = doc.createElement('span');
+        letter.className = 'hn-its-letter';
+        letter.textContent = word.charAt(i);
+        el.appendChild(letter);
+      }
+      slot.appendChild(el);
+      return el;
+    });
+    var index = 0;
+    var busy = false;
+    nodes[0].classList.add('is-active');
+    if (tones[0]) logo.setAttribute('data-hn-tone', tones[0]);
+    if (reduce) return;
+    function step() {
+      if (busy || doc.hidden) return;
+      busy = true;
+      var current = nodes[index];
+      var nextIndex = (index + 1) % nodes.length;
+      var upcoming = nodes[nextIndex];
+      if (tones[nextIndex]) logo.setAttribute('data-hn-tone', tones[nextIndex]);
+      current.classList.add('is-leaving');
+      window.setTimeout(function () {
+        current.classList.remove('is-active', 'is-leaving');
+        index = nextIndex;
+        upcoming.classList.add('is-active', 'is-entering');
+        window.setTimeout(function () {
+          upcoming.classList.remove('is-entering');
+          busy = false;
+        }, 700);
+      }, 380);
+    }
+    window.setInterval(step, 3100);
+  });
+})();

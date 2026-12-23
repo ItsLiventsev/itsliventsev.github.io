@@ -818,3 +818,51 @@ button.hn-chip[aria-pressed="true"] { background: var(--hn-ink); border-color: v
   .hn-footer-grid { grid-template-columns: minmax(0, 1fr); }
   .hn-quiz-options .hn-quiz-opt { min-height: 52px; }
 }
+
+
+/* ── its — медиа: отдельная тестовая кнопка в стилистике логотипа медиа ── */
+.hn-nav-its { font-family: "Unbounded", "Golos Text", system-ui, sans-serif; font-weight: 600; letter-spacing: -0.02em; }
+.hn-its-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 5px 9px 5px 7px;
+  border-radius: 12px;
+  border: 1px dashed var(--hn-line-2);
+  background: var(--hn-surface);
+  color: var(--hn-ink);
+  text-decoration: none;
+  transition: border-color .2s var(--hn-ease), background .2s var(--hn-ease), transform .2s var(--hn-ease);
+}
+.hn-its-btn:hover { border-color: var(--hn-ink); background: var(--hn-bg); transform: translateY(-1px); }
+.hn-its-btn:active { transform: translateY(1px); }
+.hn-its-btn:focus-visible { outline: none; box-shadow: var(--hn-ring); }
+.hn-its-logo { display: inline-flex; align-items: baseline; white-space: nowrap; padding: 6px 8px; border-radius: 8px; background: #0b0b0b; color: #fff; font-family: "Unbounded", "Golos Text", system-ui, sans-serif; font-weight: 700; font-size: 15px; line-height: 1; letter-spacing: -0.03em; }
+.hn-its-its { color: #fff; }
+.hn-its-slot { display: inline-grid; justify-items: start; margin-left: .16em; color: var(--hn-its-word, #fff); transition: color .35s ease; }
+.hn-its-word { grid-area: 1 / 1; display: inline-flex; perspective: 500px; opacity: 0; visibility: hidden; }
+.hn-its-word.is-active { opacity: 1; visibility: visible; }
+.hn-its-letter { display: inline-block; transform-origin: 50% 70%; backface-visibility: hidden; }
+.hn-its-word .hn-its-letter:nth-child(1) { --hn-lgy: 0; }
+.hn-its-word .hn-its-letter:nth-child(2) { --hn-lgy: 1; }
+.hn-its-word .hn-its-letter:nth-child(3) { --hn-lgy: 2; }
+.hn-its-word .hn-its-letter:nth-child(4) { --hn-lgy: 3; }
+.hn-its-word .hn-its-letter:nth-child(5) { --hn-lgy: 4; }
+.hn-its-word .hn-its-letter:nth-child(6) { --hn-lgy: 5; }
+.hn-its-word .hn-its-letter:nth-child(7) { --hn-lgy: 6; }
+.hn-its-word.is-leaving .hn-its-letter { animation: hn-its-out .34s var(--hn-ease) both; animation-delay: calc(var(--hn-lgy, 0) * 26ms); }
+.hn-its-word.is-entering .hn-its-letter { animation: hn-its-in .46s var(--hn-ease) both; animation-delay: calc(var(--hn-lgy, 0) * 30ms + 40ms); }
+@keyframes hn-its-out { 0% { opacity: 1; transform: translateY(0) rotateX(0); } 100% { opacity: 0; transform: translateY(-.5em) rotateX(-72deg); } }
+@keyframes hn-its-in { 0% { opacity: 0; transform: translateY(.55em) rotateX(72deg); } 100% { opacity: 1; transform: translateY(0) rotateX(0); } }
+.hn-its-logo[data-hn-tone="ink"] { --hn-its-word: #fff; }
+.hn-its-logo[data-hn-tone="yellow"] { --hn-its-word: #ffe75a; }
+.hn-its-logo[data-hn-tone="orange"] { --hn-its-word: #ffa251; }
+.hn-its-logo[data-hn-tone="violet"] { --hn-its-word: #bda5ff; }
+.hn-its-logo[data-hn-tone="cyan"] { --hn-its-word: #62e5f8; }
+.hn-its-logo[data-hn-tone="pink"] { --hn-its-word: #ff7cc0; }
+.hn-its-logo[data-hn-tone="lime"] { --hn-its-word: #d4ff47; }
+.hn-its-badge { flex: none; padding: 4px 6px; border-radius: 999px; background: #d4ff47; color: #111; border: 1px solid #111; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 9px; line-height: 1; letter-spacing: .08em; text-transform: uppercase; }
+@media (max-width: 900px) { .hn-its-btn { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hn-its-word.is-leaving .hn-its-letter, .hn-its-word.is-entering .hn-its-letter { animation: none; } }
