@@ -177,7 +177,8 @@ function ogImage(rel, html = '') {
      карточка сайта, для раздела заметок — его собственная. */
   const cover = /<meta\s+property="og:image"\s+content="([^"]+)"/i.exec(html);
   if (cover) return cover[1];
-  if (rel === 'blog.html' || /^blog\/topics\//.test(rel)) return SITE_URL + '/assets/og-notes.png';
+  if (rel === 'blog.html') return SITE_URL + '/assets/og-media.png';
+  if (/^blog\/topics\//.test(rel)) return SITE_URL + '/assets/og-notes.png';
   return SITE_URL + '/assets/og.png';
 }
 

@@ -71,6 +71,19 @@ let PRJ_META = null;
   const darkMeta = pick(dark && dark[1]);
   if (lightMeta && darkMeta) PRJ_META = { light: lightMeta, dark: darkMeta };
 }
+/* Раздел «its — медиа» (blog.html) живёт на своём слое assets/blog.css:
+   база у него тёмная, поэтому исходный theme-color — тёмный --med-bg, а не
+   светлый. Светлая тема включается переключателем и берёт свой --med-bg. */
+let BLOG_META = null;
+{
+  const blogCss = fs.readFileSync(path.join(ROOT, 'assets/blog.css'), 'utf8');
+  const light = blogCss.match(/body\.med-page \{([\s\S]*?)\n\}/);
+  const dark = blogCss.match(/html\[data-theme="dark"\] body\.med-page \{([\s\S]*?)\n\}/);
+  const pick = src => (src && src.match(/--med-bg:\s*(#[0-9a-fA-F]{6})/) || [])[1];
+  const lightMeta = pick(light && light[1]);
+  const darkMeta = pick(dark && dark[1]);
+  if (lightMeta && darkMeta) BLOG_META = { light: lightMeta, dark: darkMeta };
+}
 
 const tokens = fs.readFileSync(path.join(ROOT, 'assets/tokens.css'), 'utf8');
 const lightBlock = tokens.match(/:root\[data-theme="light"\]\s*\{/);
@@ -127,9 +140,10 @@ for (const file of pages()) {
     || ((HUB_FILES.includes(file) || source.includes('/assets/faq-v19.css')) && source.includes('/assets/home-v19.css')));
   const isArt = (file === 'articles.html' || file.startsWith('articles/')) && source.includes('/assets/articles.css') && !!ART_META;
   const isPrj = source.includes('/assets/projects.css') && !!PRJ_META;
-  const expectedLight = isHome ? HOME_META.light : isArt ? ART_META.light : isPrj ? PRJ_META.light : LIGHT_PAPER;
-  const expectedDark = isHome ? HOME_META.dark : isArt ? ART_META.dark : isPrj ? PRJ_META.dark : DARK_PAPER;
-  const sourceNote = isHome ? '--hn-bg главной ' : isArt ? '--hn-bg раздела статей ' : isPrj ? '--hn-bg раздела проектов ' : '--u-paper ';
+  const isBlog = file === 'blog.html' && source.includes('/assets/blog.css') && !!BLOG_META;
+  const expectedLight = isBlog ? BLOG_META.dark : isHome ? HOME_META.light : isArt ? ART_META.light : isPrj ? PRJ_META.light : LIGHT_PAPER;
+  const expectedDark = isBlog ? BLOG_META.dark : isHome ? HOME_META.dark : isArt ? ART_META.dark : isPrj ? PRJ_META.dark : DARK_PAPER;
+  const sourceNote = isBlog ? '--med-bg раздела «its — медиа» (тёмная база) ' : isHome ? '--hn-bg главной ' : isArt ? '--hn-bg раздела статей ' : isPrj ? '--hn-bg раздела проектов ' : '--u-paper ';
   const themeColor = headHtml.match(/name="theme-color" content="([^"]+)"/);
   if (themeColor && themeColor[1].toLowerCase() !== expectedLight.toLowerCase()) {
     problems.push(file + ': theme-color ' + themeColor[1] + ' не совпадает с ' + sourceNote + expectedLight);

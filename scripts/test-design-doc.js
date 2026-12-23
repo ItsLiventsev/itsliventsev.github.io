@@ -58,9 +58,14 @@ assert(/max-width: 820px/.test(read('assets/course.css')), 'в course.css дол
 
 /* 6. Обложек нет — и справка этого не обещает */
 assert(!doc.includes('960×540'), 'справка обещает обложки 960×540, которых в системе нет');
-const noteFiles = fs.readdirSync(path.join(ROOT, 'blog')).filter(file => /^kn-.+\.html$/.test(file));
-assert(noteFiles.length > 30, 'заметки не найдены: ' + noteFiles.length);
-const withImages = noteFiles.filter(file => /<img/.test(read('blog/' + file)));
-assert.deepEqual(withImages, [], 'в заметках появились обложки, хотя система их не описывает: ' + withImages.join(', '));
+/* Каталог blog/ убран вместе с базой знаний — блог стал медиаразделом
+   «its — медиа» (assets/blog.css). Если заметки вернутся, проверка снова
+   сверит, что обложек у них нет. */
+if (fs.existsSync(path.join(ROOT, 'blog'))) {
+  const noteFiles = fs.readdirSync(path.join(ROOT, 'blog')).filter(file => /^kn-.+\.html$/.test(file));
+  assert(noteFiles.length > 30, 'заметки не найдены: ' + noteFiles.length);
+  const withImages = noteFiles.filter(file => /<img/.test(read('blog/' + file)));
+  assert.deepEqual(withImages, [], 'в заметках появились обложки, хотя система их не описывает: ' + withImages.join(', '));
+}
 
 console.log('Design doc: ' + seen.size + ' классов в справке существуют в CSS, удалённые компоненты не вернулись');

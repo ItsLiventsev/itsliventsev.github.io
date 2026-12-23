@@ -3,16 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fafaf7">
+<meta name="theme-color" content="#0a0b0f">
 <meta name="color-scheme" content="light dark">
-<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#111111");}else{var c=document.querySelector("meta[name=theme-color]");if(c)c.setAttribute("content","#fafaf7");}}catch(e){}})();</script>
-<title>Заметки · itsliventsev</title>
-<meta name="description" content="Личные заметки администратора: короткие разборы по сетям, системам и эксплуатации. Лента перестраивается — первые записи появятся здесь.">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="any">
+<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="light"?"light":"dark";/* база раздела — тёмная: prefers-color-scheme: dark не спрашиваем, светлую можно включить переключателем */var m=document.querySelector("meta[name=theme-color]");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");if(m)m.setAttribute("content","#0a0b0f");}else{if(m)m.setAttribute("content","#f5f4ef");}}catch(e){}})();</script>
+<title>its — медиа о кино, играх и технологиях · itsliventsev</title>
+<meta name="description" content="its — медиа о кино, сериалах, играх, аниме и технологиях: обзоры, разборы, подборки и мнения. Пишем сами и принимаем материалы читателей.">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/unbounded-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-
-<link rel="stylesheet" href="/assets/articles.css?v=e74d5811">
+<link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/blog.css?v=3b9e4541">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/blog.html">
   <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
@@ -22,215 +21,385 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="itsliventsev">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="Заметки · itsliventsev">
-  <meta property="og:description" content="Личные заметки администратора: короткие разборы по сетям, системам и эксплуатации. Лента перестраивается — первые записи появятся здесь.">
+  <meta property="og:title" content="its — медиа о кино, играх и технологиях · itsliventsev">
+  <meta property="og:description" content="its — медиа о кино, сериалах, играх, аниме и технологиях: обзоры, разборы, подборки и мнения. Пишем сами и принимаем материалы читателей.">
   <meta property="og:url" content="https://itsliventsev.github.io/blog.html">
-  <meta property="og:image" content="https://itsliventsev.github.io/assets/og.png">
+  <meta property="og:image" content="https://itsliventsev.github.io/assets/og-media.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Заметки · itsliventsev">
-  <meta name="twitter:description" content="Личные заметки администратора: короткие разборы по сетям, системам и эксплуатации. Лента перестраивается — первые записи появятся здесь.">
-  <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Заметки","description":"Личные заметки администратора: короткие разборы по сетям, системам и эксплуатации. Лента перестраивается — первые записи появятся здесь.","url":"https://itsliventsev.github.io/blog.html","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"itsliventsev","url":"https://itsliventsev.github.io/"}}</script>
+  <meta name="twitter:title" content="its — медиа о кино, играх и технологиях · itsliventsev">
+  <meta name="twitter:description" content="its — медиа о кино, сериалах, играх, аниме и технологиях: обзоры, разборы, подборки и мнения. Пишем сами и принимаем материалы читателей.">
+  <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og-media.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"its — медиа о кино, играх и технологиях","description":"its — медиа о кино, сериалах, играх, аниме и технологиях: обзоры, разборы, подборки и мнения. Пишем сами и принимаем материалы читателей.","url":"https://itsliventsev.github.io/blog.html","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"itsliventsev","url":"https://itsliventsev.github.io/"}}</script>
   <!-- SEO:AUTO:END -->
 </head>
-<body class="hn art-page art-page--feed art-tone--olive">
-<a class="art-skip" href="#content">перейти к содержанию</a>
+<body class="med-page">
+<a class="med-skip" href="#content">перейти к содержанию</a>
 
-<header class="art-header art-tone--olive">
-  <div class="art-wrap art-header-inner">
-    <a class="art-brand" href="/">itsliventsev</a>
-    <nav class="art-nav" aria-label="Разделы раздела">
+<header class="med-header" data-med-header>
+  <div class="med-wrap med-header-inner">
+    <a class="med-brand" href="/blog.html" aria-label="its — медиа: на главную страницу раздела">
+      <span class="med-logo" data-med-logo data-med-tone="ink" data-med-words="liventsev|новости|игры|кино|сериалы|аниме|медиа" data-med-tones="ink|amber|violet|coral|cyan|pink|lime">
+        <span class="med-logo-its" aria-hidden="true">its</span><span class="med-logo-slot" aria-hidden="true"><span class="med-logo-word is-active">liventsev</span></span>
+      </span>
+    </a>
+    <nav class="med-nav" aria-label="Разделы сайта">
       <a href="/">Главная</a>
-      <a href="/blog.html" aria-current="page">Заметки</a>
+      <a href="/blog.html" aria-current="page">Медиа</a>
       <a href="/projects.html">Проекты</a>
       <a href="/articles.html">Статьи</a>
       <a href="/explainers.html">Объяснения</a>
     </nav>
-    <div class="art-header-actions">
-      <a class="art-btn art-btn--accent art-btn--sm art-header-cta art-tone--olive" href="feed.xml">RSS</a>
-      <button class="art-iconbtn art-theme" type="button" data-art-theme aria-pressed="false" aria-label="Включить тёмную тему">
-        <svg class="art-icon art-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
-        <svg class="art-icon art-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
+    <div class="med-header-actions">
+      <a class="med-btn med-btn--primary med-btn--sm med-header-cta" href="#submit">Прислать своё</a>
+      <button class="med-iconbtn med-theme" type="button" data-med-theme aria-pressed="true" aria-label="Включить светлую тему">
+        <svg class="med-icon med-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
+        <svg class="med-icon med-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
       </button>
-      <button class="art-iconbtn art-menu-btn" type="button" data-art-menu-open aria-expanded="false" aria-controls="art-mobile" aria-label="Открыть меню">
-        <svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg>
+      <button class="med-iconbtn med-menu-btn" type="button" data-med-menu-open aria-expanded="false" aria-controls="med-mobile" aria-label="Открыть меню">
+        <svg class="med-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg>
       </button>
     </div>
   </div>
-  <nav class="art-mobile" id="art-mobile" data-art-mobile aria-label="Разделы раздела" hidden>
+  <nav class="med-mobile" id="med-mobile" data-med-mobile aria-label="Разделы сайта" hidden>
     <a href="/">Главная <span aria-hidden="true">→</span></a>
-    <a href="/blog.html">Заметки <span aria-hidden="true">→</span></a>
+    <a href="/blog.html" aria-current="page">Медиа <span aria-hidden="true">→</span></a>
     <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
     <a href="/articles.html">Статьи <span aria-hidden="true">→</span></a>
     <a href="/explainers.html">Объяснения <span aria-hidden="true">→</span></a>
-    <a class="art-btn art-btn--accent art-tone--olive" href="feed.xml">RSS-лента</a>
+    <a class="med-btn med-btn--primary" href="#submit">Прислать своё</a>
   </nav>
 </header>
 
 <div data-ui-page>
 <main id="content">
 
-  <section class="art-feedpage art-tone--olive" aria-labelledby="blog-title">
-    <div class="art-wrap">
-      <div class="art-feedgrid">
+  <!-- Первый экран: логотип-передёргивание слов и миссия в одной строке -->
+  <section class="med-hero" id="top" aria-labelledby="med-title">
+    <div class="med-hero-bg" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="med-wrap med-hero-inner">
+      <p class="med-eyebrow">медиа о кино · играх · технологиях</p>
+      <p class="med-hero-lockup" aria-hidden="true">
+        <span class="med-logo med-logo--hero" data-med-logo data-med-tone="ink" data-med-words="liventsev|новости|игры|кино|сериалы|аниме|медиа" data-med-tones="ink|amber|violet|coral|cyan|pink|lime">
+          <span class="med-logo-its">its</span><span class="med-logo-slot"><span class="med-logo-word is-active">liventsev</span></span>
+        </span>
+      </p>
+      <h1 class="med-hero-title" id="med-title">Разбираем то, что <span class="med-mark">смотрим</span>, во что играем и чем живём</h1>
+      <p class="med-hero-lede">Кино, сериалы, аниме, игры, технологии и интернет — без снобизма и воды. Обзоры, разборы, подборки и мнения: пишем сами и даём место тем, кому есть что сказать.</p>
+      <div class="med-hero-actions">
+        <a class="med-btn med-btn--primary med-btn--lg" href="#submit">Прислать свой материал <svg class="med-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-right"></use></svg></a>
+        <a class="med-btn med-btn--ghost med-btn--lg" href="#rubrics">Смотреть рубрики</a>
+      </div>
+      <ul class="med-hero-facts" aria-label="Коротко о разделе">
+        <li><b>6</b> рубрик</li>
+        <li><b>5</b> форматов</li>
+        <li><b>открыт</b> для авторов</li>
+      </ul>
+    </div>
+  </section>
 
-        <div class="art-feedcol">
+  <!-- Бегущая строка: темы раздела -->
+  <div class="med-ticker" aria-hidden="true">
+    <div class="med-ticker-track">
+      <div class="med-ticker-group">
+        <span>кино</span><span>сериалы</span><span>игры</span><span>аниме</span><span>технологии</span><span>интернет</span><span>обзоры</span><span>разборы</span><span>подборки</span><span>мнения</span>
+      </div>
+      <div class="med-ticker-group">
+        <span>кино</span><span>сериалы</span><span>игры</span><span>аниме</span><span>технологии</span><span>интернет</span><span>обзоры</span><span>разборы</span><span>подборки</span><span>мнения</span>
+      </div>
+    </div>
+  </div>
 
-          <header class="art-feedhead">
-            <div class="art-feedhead-top">
-              <p class="art-eyebrow">лента заметок</p>
-              <span class="art-feedhead-count">0 заметок</span>
-            </div>
-            <h1 class="art-feedhead-title" id="blog-title">Заметки <span class="art-mark">из практики</span></h1>
-            <p class="art-lede">Короткие разборы, подтверждённые на живой системе: как было, как оказалось, — и что я не буду повторять. Лента перестраивается заново, и первые записи появятся здесь, когда дойдёт дело до содержимого.</p>
-            <div class="art-hero-actions">
-              <a class="art-btn art-btn--accent art-btn--sm art-tone--olive" href="feed.xml">RSS-лента <svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-right"></use></svg></a>
-              <a class="art-btn art-btn--ghost art-btn--sm art-tone--ink" href="#directions">Темы заметок</a>
-            </div>
-            <ul class="art-hero-points" aria-label="Кратко о разделе">
-              <li><svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg>короткие разборы</li>
-              <li><svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg>подтверждение на стенде</li>
-              <li><svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg>связка с практикой</li>
-            </ul>
-          </header>
+  <!-- Миссия -->
+  <section class="med-section" id="mission" aria-labelledby="med-mission-title">
+    <div class="med-wrap">
+      <div class="med-mission">
+        <header class="med-mission-head med-reveal">
+          <p class="med-eyebrow">миссия</p>
+          <h2 class="med-h2" id="med-mission-title">Медиа — это разговор, <span class="med-mark">а не доставка</span></h2>
+          <p class="med-lede">its существует, чтобы то, что вы смотрите, во что играете и чем пользуетесь, обсуждалось по-человечески: с фактами, мнением и уважением к времени читателя. Здесь не пересказывают пресс-релизы — здесь объясняют, почему вещь работает или нет, и оставляют место для тех, кому есть что сказать.</p>
+        </header>
+        <ul class="med-principles">
+          <li class="med-principle med-reveal">
+            <span class="med-principle-num">01</span>
+            <h3>Объясняем, а не пересказываем</h3>
+            <p>Пишем о том, почему что-то работает, а не о том, что «вышел трейлер». Если новость — то с ответом на вопрос «и что?».</p>
+          </li>
+          <li class="med-principle med-reveal">
+            <span class="med-principle-num">02</span>
+            <h3>Мнение — отдельно от факта</h3>
+            <p>У каждого текста виден автор и его позиция: мы не прячем оценки под нейтральными словами и не выдаём рекламу за обзор.</p>
+          </li>
+          <li class="med-principle med-reveal">
+            <span class="med-principle-num">03</span>
+            <h3>Читатель — не зритель</h3>
+            <p>Любой может прислать материал: обзор, разбор, подборку или мысль, которая не помещается в комментарий. Авторство остаётся за вами.</p>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-          <div class="art-toolbar art-feedbar" aria-label="Фильтры ленты">
-            <div class="art-chips">
-              <span class="art-chips-label">категории</span>
-              <div class="art-chips" id="blog-categories" data-blog-categories>
-                <span class="art-chips-empty">категории появятся вместе с первыми заметками</span>
-              </div>
-            </div>
-            <div class="art-chips">
-              <span class="art-chips-label">теги</span>
-              <div class="art-tags" id="blog-tags" data-blog-tags>
-                <span class="art-tags-empty">теги появятся вместе с первыми заметками</span>
-              </div>
-            </div>
-            <p class="art-status" data-catalog-status role="status" aria-live="polite"></p>
+  <!-- Рубрики -->
+  <section class="med-section med-section--tinted" id="rubrics" aria-labelledby="med-rubrics-title">
+    <div class="med-wrap">
+      <header class="med-sechead med-reveal">
+        <p class="med-eyebrow">рубрики</p>
+        <h2 class="med-h2" id="med-rubrics-title">Шесть направлений — <span class="med-mark">обо всём</span>, что цепляет</h2>
+        <p class="med-lede">Кино и сериалы, игры и аниме, технологии и сама сеть. Рубрика — это не перегородка, а приглашение: начните с той, что ближе, и заглядывайте в соседние.</p>
+      </header>
+      <div class="med-rubrics">
+        <article class="med-rubric med-tone--coral med-reveal">
+          <div class="med-rubric-top"><span class="med-rubric-num">01</span><span class="med-rubric-dot" aria-hidden="true"></span></div>
+          <div>
+            <h3>Кино</h3>
+            <p>Премьеры, разборы кадров и честные обзоры — от блокбастеров до фестивального кино.</p>
           </div>
-
-          <div class="art-feed" id="feed" data-catalog-list aria-live="polite">
-            <div class="art-feed-empty">
-              <svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#notes"></use></svg>
-              <strong>Лента перестраивается.</strong>
-              <p>Старые заметки убраны, и новые ещё не написаны. Первая запись появится здесь, когда дойдёт дело до содержимого — следите за <a href="feed.xml">RSS-лентой</a>.</p>
-            </div>
+          <div class="med-tags"><span class="med-tag">премьеры</span><span class="med-tag">обзоры</span><span class="med-tag">разборы</span></div>
+        </article>
+        <article class="med-rubric med-tone--cyan med-reveal">
+          <div class="med-rubric-top"><span class="med-rubric-num">02</span><span class="med-rubric-dot" aria-hidden="true"></span></div>
+          <div>
+            <h3>Сериалы</h3>
+            <p>Сезоны, финалы и то, что осталось за кадром. Обновляемся после каждой серии.</p>
           </div>
-          <p class="art-feed-empty" data-catalog-empty hidden>Под этот фильтр или запрос заметок нет. Попробуйте другой запрос — или следите за <a href="feed.xml">RSS-лентой</a>.</p>
+          <div class="med-tags"><span class="med-tag">сезоны</span><span class="med-tag">финалы</span><span class="med-tag">пилоты</span></div>
+        </article>
+        <article class="med-rubric med-tone--violet med-reveal">
+          <div class="med-rubric-top"><span class="med-rubric-num">03</span><span class="med-rubric-dot" aria-hidden="true"></span></div>
+          <div>
+            <h3>Игры</h3>
+            <p>AAA и инди, механики, релизы и патчи — глазами того, кто играет сам.</p>
+          </div>
+          <div class="med-tags"><span class="med-tag">инди</span><span class="med-tag">релизы</span><span class="med-tag">геймплей</span></div>
+        </article>
+        <article class="med-rubric med-tone--pink med-reveal">
+          <div class="med-rubric-top"><span class="med-rubric-num">04</span><span class="med-rubric-dot" aria-hidden="true"></span></div>
+          <div>
+            <h3>Аниме</h3>
+            <p>Онгоинги, манга и классика — без снисходительного тона и лишнего пафоса.</p>
+          </div>
+          <div class="med-tags"><span class="med-tag">онгоинги</span><span class="med-tag">манга</span><span class="med-tag">классика</span></div>
+        </article>
+        <article class="med-rubric med-tone--amber med-reveal">
+          <div class="med-rubric-top"><span class="med-rubric-num">05</span><span class="med-rubric-dot" aria-hidden="true"></span></div>
+          <div>
+            <h3>Технологии</h3>
+            <p>ИИ, устройства, софт и то, как они меняют быт, — на человеческом языке.</p>
+          </div>
+          <div class="med-tags"><span class="med-tag">ии</span><span class="med-tag">устройства</span><span class="med-tag">софт</span></div>
+        </article>
+        <article class="med-rubric med-tone--lime med-reveal">
+          <div class="med-rubric-top"><span class="med-rubric-num">06</span><span class="med-rubric-dot" aria-hidden="true"></span></div>
+          <div>
+            <h3>Интернет</h3>
+            <p>Культура сети: платформы, тренды, мемы и то, что обсуждают все.</p>
+          </div>
+          <div class="med-tags"><span class="med-tag">платформы</span><span class="med-tag">тренды</span><span class="med-tag">мемы</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-          <p class="art-status">Заметки отличаются от статей: это живая, меняющаяся история из практики, а не вычитанный текст. Связанные разборы и стороны связи — в учебных <a class="art-link" href="/stands/index.html">стендах</a>.</p>
+  <!-- Форматы -->
+  <section class="med-section" id="formats" aria-labelledby="med-formats-title">
+    <div class="med-wrap">
+      <header class="med-sechead med-reveal">
+        <p class="med-eyebrow">форматы</p>
+        <h2 class="med-h2" id="med-formats-title">Пять способов <span class="med-mark">сказать</span></h2>
+        <p class="med-lede">Материал не обязан быть длинным, чтобы быть полезным. Выбирайте формат под задачу — от короткой новости до большого разбора.</p>
+      </header>
+      <ul class="med-formats">
+        <li class="med-format med-tone--amber med-reveal">
+          <span class="med-format-mark">новость</span>
+          <h3>Новость</h3>
+          <p>Коротко: что случилось и почему это важно.</p>
+        </li>
+        <li class="med-format med-tone--coral med-reveal">
+          <span class="med-format-mark">обзор</span>
+          <h3>Обзор</h3>
+          <p>Впечатления после просмотра или прохождения — с оценкой и без рекламы.</p>
+        </li>
+        <li class="med-format med-tone--violet med-reveal">
+          <span class="med-format-mark">разбор</span>
+          <h3>Разбор</h3>
+          <p>Глубже: как это сделано и почему работает.</p>
+        </li>
+        <li class="med-format med-tone--cyan med-reveal">
+          <span class="med-format-mark">подборка</span>
+          <h3>Подборка</h3>
+          <p>Что посмотреть, во что поиграть и что почитать.</p>
+        </li>
+        <li class="med-format med-tone--pink med-reveal">
+          <span class="med-format-mark">мнение</span>
+          <h3>Мнение</h3>
+          <p>Личный взгляд автора — с аргументами, а не с криком.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
 
-          <section class="art-feedblock" id="directions" aria-labelledby="directions-title">
-            <div class="art-feedblock-head">
-              <p class="art-eyebrow">направления</p>
-              <h2 class="art-feedblock-title" id="directions-title">Что будет <span class="art-mark">дальше</span></h2>
-              <p class="art-lede">Шесть направлений, по которым появятся первые заметки. Связи с учебными стендами — после того, как дойдёт дело до содержимого.</p>
-            </div>
-            <div class="art-themes">
-              <article class="art-theme art-tone--steel">
-                <span class="art-theme-mark" aria-hidden="true"><svg class="art-icon" viewBox="0 0 24 24" focusable="false"><use href="/assets/icons.svg#network"></use></svg></span>
-                <h3>Сети и подсети</h3>
-                <p>Арифметика подсетей, маски и маршрутизация — как считаются сети без калькулятора.</p>
-                <span class="art-theme-meta"><b>сети</b> · скоро</span>
-              </article>
-              <article class="art-theme art-tone--olive">
-                <span class="art-theme-mark" aria-hidden="true"><svg class="art-icon" viewBox="0 0 24 24" focusable="false"><use href="/assets/icons.svg#server"></use></svg></span>
-                <h3>Linux и службы</h3>
-                <p>Журналы, systemd, cron и диагностика — чем журналы спасли день и чем их не стоит ограничивать.</p>
-                <span class="art-theme-meta"><b>Linux</b> · скоро</span>
-              </article>
-              <article class="art-theme art-tone--plum">
-                <span class="art-theme-mark" aria-hidden="true"><svg class="art-icon" viewBox="0 0 24 24" focusable="false"><use href="/assets/icons.svg#nodes"></use></svg></span>
-                <h3>Базы данных</h3>
-                <p>PostgreSQL, версии строк и VACUUM — почему база «тормозит» без единой ошибки.</p>
-                <span class="art-theme-meta"><b>Базы</b> · скоро</span>
-              </article>
-              <article class="art-theme art-tone--clay">
-                <span class="art-theme-mark" aria-hidden="true"><svg class="art-icon" viewBox="0 0 24 24" focusable="false"><use href="/assets/icons.svg#archive"></use></svg></span>
-                <h3>Хранение и бэкапы</h3>
-                <p>RAID и ZFS, 3-2-1 и проверка восстановлением — три копии, два носителя, одна вне площадки.</p>
-                <span class="art-theme-meta"><b>Хранение</b> · скоро</span>
-              </article>
-              <article class="art-theme art-tone--steel">
-                <span class="art-theme-mark" aria-hidden="true"><svg class="art-icon" viewBox="0 0 24 24" focusable="false"><use href="/assets/icons.svg#operations"></use></svg></span>
-                <h3>Эксплуатация</h3>
-                <p>Мониторинг, алерты и отказоустойчивость — метрика, симптом или алерт?</p>
-                <span class="art-theme-meta"><b>Эксплуатация</b> · скоро</span>
-              </article>
-              <article class="art-theme art-tone--plum">
-                <span class="art-theme-mark" aria-hidden="true"><svg class="art-icon" viewBox="0 0 24 24" focusable="false"><use href="/assets/icons.svg#cap"></use></svg></span>
-                <h3>Практика и обучение</h3>
-                <p>Как проверить, что студент умеет: стенд, чек-лист и воспроизводимость результата.</p>
-                <span class="art-theme-meta"><b>Практика</b> · скоро</span>
-              </article>
-            </div>
-          </section>
-
-          <section class="art-cta art-tone--plum" id="start" aria-labelledby="cta-title">
-            <div>
-              <h2 id="cta-title">Записал <span class="art-mark">разбор</span>?</h2>
-              <p>Тема из практики, которую не хочется искать — напишите: добавим в ленту, свяжем со стендом и подтвердим на живой системе.</p>
-            </div>
-            <a class="art-btn art-btn--accent art-btn--lg art-tone--plum" href="/#contact">Связаться с автором <svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-right"></use></svg></a>
-          </section>
-
+  <!-- Лента: контракт каталога (data-catalog-*) + честная пустая лента -->
+  <section class="med-section med-section--tinted" id="feed-section" aria-labelledby="med-feed-title">
+    <div class="med-wrap med-feed-wrap">
+      <div class="med-feed-main">
+        <header class="med-sechead med-reveal">
+          <p class="med-eyebrow">лента</p>
+          <h2 class="med-h2" id="med-feed-title">Все записи</h2>
+          <p class="med-lede">Материалы выходят по мере готовности. Лента только открывается — первые тексты уже пишутся, и первый из них может быть вашим.</p>
+        </header>
+        <div class="med-toolbar" aria-label="Фильтры ленты">
+          <div class="med-chips" role="group" aria-label="Рубрики">
+            <button class="med-chip" type="button" aria-pressed="true" data-catalog-filter="all">все</button>
+          </div>
+          <p class="med-status" data-catalog-status role="status" aria-live="polite"></p>
         </div>
+        <div class="med-feed" id="feed" data-catalog-list aria-live="polite">
+          <div class="med-feed-empty">
+            <span class="med-feed-empty-mark" aria-hidden="true"><svg class="med-icon" viewBox="0 0 24 24" focusable="false"><use href="/assets/icons.svg#notes"></use></svg></span>
+            <strong>Лента начинается с первой записи.</strong>
+            <p>Раздел только открылся: опубликованных записей ещё нет. Пришлите обзор, разбор или подборку — <a class="med-link" href="#submit">это проще, чем кажется</a>. А пока загляните в рубрики и форматы выше, чтобы понять, о чём здесь пишут.</p>
+          </div>
+          <!-- Как добавить запись: скопируйте template ниже, заполните поля и вставьте в .med-feed.
+               У карточки обязателен data-catalog-tags (рубрика через пробел) — по нему работает фильтр catalog.js. -->
+          <template data-med-entry-template>
+            <article class="med-entry" data-catalog-tags="">
+              <span class="med-entry-kind">обзор · кино</span>
+              <h3 class="med-entry-title">Заголовок записи</h3>
+              <p class="med-entry-text">Один абзац, который объясняет, зачем это читать.</p>
+              <span class="med-entry-meta"><time datetime="2026-01-01">1 января 2026</time> · автор</span>
+            </article>
+          </template>
+        </div>
+        <p class="med-empty" data-catalog-empty hidden>Под этот фильтр записей нет. <a class="med-link" href="feed.xml">RSS-лента</a> расскажет, когда появятся новые.</p>
+      </div>
+      <aside class="med-feed-side" aria-label="О ленте">
+        <section class="med-sidecard">
+          <p class="med-sidecard-title">сейчас в разделе</p>
+          <ul class="med-factlist">
+            <li><b>0</b><span>записей в ленте</span></li>
+            <li><b>6</b><span>рубрик</span></li>
+            <li><b>5</b><span>форматов</span></li>
+          </ul>
+        </section>
+        <section class="med-sidecard">
+          <p class="med-sidecard-title">что уже готовим</p>
+          <ol class="med-plan">
+            <li><b>обзор</b>Что стоит посмотреть в этом сезоне — первый большой текст и точка отсчёта.</li>
+            <li><b>разбор</b>Как устроены сервисы, которыми мы пользуемся каждый день.</li>
+            <li><b>подборка</b>Во что поиграть, когда времени мало, а хочется во что-то стоящее.</li>
+          </ol>
+        </section>
+      </aside>
+    </div>
+  </section>
 
-        <aside class="art-feedside" aria-label="О ленте">
-
-          <section class="art-sidecard">
-            <h2 class="art-sidecard-title">категории</h2>
-            <ul class="art-sidecard-list" id="blog-categories-list" data-blog-categories-list>
-              <li class="art-sidecard-empty">Категории появятся вместе с первыми заметками.</li>
+  <!-- Прислать своё: шаги, правила и форма, собирающая письмо -->
+  <section class="med-section" id="submit" aria-labelledby="med-submit-title">
+    <div class="med-wrap">
+      <header class="med-sechead med-reveal">
+        <p class="med-eyebrow">поделиться</p>
+        <h2 class="med-h2" id="med-submit-title">Прислать своё — <span class="med-mark">проще, чем кажется</span></h2>
+        <p class="med-lede">its открыт для авторов. Если у вас есть обзор, разбор, подборка или просто мысль, которая не помещается в комментарий, — присылайте. Лучшее выходит в ленте с указанием автора.</p>
+      </header>
+      <div class="med-submit-grid">
+        <div class="med-submit-steps">
+          <ol class="med-steps">
+            <li class="med-step med-reveal">
+              <span class="med-step-num">01</span>
+              <h3>Присылаете материал</h3>
+              <p>Текст, ссылку на документ или хотя бы идею — форма справа сама соберёт письмо.</p>
+            </li>
+            <li class="med-step med-reveal">
+              <span class="med-step-num">02</span>
+              <h3>Редакция читает</h3>
+              <p>Отвечаем в течение недели: берём в работу, просим доработать или честно говорим, что это не наше.</p>
+            </li>
+            <li class="med-step med-reveal">
+              <span class="med-step-num">03</span>
+              <h3>Выходит с вашим именем</h3>
+              <p>Правки согласуем заранее. Подпись, ссылка на профиль и условия — обсуждаются лично.</p>
+            </li>
+          </ol>
+          <div class="med-submit-rules">
+            <p class="med-rules-title">что берём</p>
+            <ul class="med-rules med-rules--yes">
+              <li>обзоры фильмов, сериалов, игр и аниме;</li>
+              <li>разборы и объяснения — как это устроено;</li>
+              <li>подборки и гайды — что посмотреть и во что поиграть;</li>
+              <li>мнения и колонки — с аргументами, а не с криком;</li>
+              <li>заметки о технологиях и интернет-культуре.</li>
             </ul>
-          </section>
-
-          <section class="art-sidecard">
-            <h2 class="art-sidecard-title">теги</h2>
-            <div class="art-tags" id="blog-tags-list" data-blog-tags-list>
-              <span class="art-sidecard-empty">Теги появятся вместе с первыми заметками.</span>
+            <p class="med-rules-title">чего не берём</p>
+            <ul class="med-rules med-rules--no">
+              <li>заказную рекламу и нативные посты;</li>
+              <li>чужие тексты без пересказа и указания автора;</li>
+              <li>спам, вбросы и оскорбления.</li>
+            </ul>
+          </div>
+        </div>
+        <form class="med-form" data-med-submit novalidate aria-describedby="med-form-note">
+          <p class="med-form-title">Собрать письмо</p>
+          <div class="med-field">
+            <label for="med-kind">Что присылаете</label>
+            <select id="med-kind" name="kind">
+              <option>Обзор</option>
+              <option>Разбор</option>
+              <option>Подборка</option>
+              <option>Мнение</option>
+              <option>Новость</option>
+              <option>Идея без текста</option>
+            </select>
+          </div>
+          <div class="med-field">
+            <label for="med-topic">О чём</label>
+            <input id="med-topic" name="topic" type="text" placeholder="Рабочий заголовок или тема" autocomplete="off">
+          </div>
+          <div class="med-field">
+            <label for="med-body">Пара слов по сути</label>
+            <textarea id="med-body" name="body" rows="4" placeholder="Что это и почему заинтересует читателей its"></textarea>
+          </div>
+          <div class="med-field-row">
+            <div class="med-field">
+              <label for="med-name">Как вас подписать</label>
+              <input id="med-name" name="name" type="text" placeholder="Имя или ник" autocomplete="name">
             </div>
-          </section>
-
-          <section class="art-sidecard" aria-label="Ключевые факты о разделе">
-            <h2 class="art-sidecard-title">о ленте</h2>
-            <ul class="art-sidecard-facts">
-              <li class="art-tone--olive"><small>формат</small><b>короткие разборы</b><span>одна тема, одно подтверждение, один правильный вывод</span></li>
-              <li class="art-tone--steel"><small>что внутри</small><b>практика и ссылки</b><span>соседние заметки и учебные стенды рядом с темой</span></li>
-              <li class="art-tone--plum"><small>для кого</small><b>администраторы и практики</b><span>системные, сетевые и эксплуатационные вопросы</span></li>
-            </ul>
-          </section>
-
-        </aside>
-
+            <div class="med-field">
+              <label for="med-link">Ссылка на текст</label>
+              <input id="med-link" name="link" type="url" placeholder="https://…" autocomplete="off">
+            </div>
+          </div>
+          <button class="med-btn med-btn--primary med-btn--lg med-form-send" type="submit">Открыть письмо в почте <svg class="med-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-up-right"></use></svg></button>
+          <p class="med-form-note" id="med-form-note">Форма ничего не отправляет сама: она откроет ваш почтовый клиент с готовым письмом на <a class="med-link" href="mailto:livencev01@ya.ru">livencev01@ya.ru</a>. Отправить письмо или сохранить черновик — решаете вы.</p>
+          <p class="med-form-state" data-med-submit-state role="status" aria-live="polite"></p>
+        </form>
       </div>
     </div>
   </section>
 
 </main>
 
-<footer class="art-footer">
-  <div class="art-wrap">
-    <div class="art-foot-grid">
-      <div class="art-foot-brand">
-        <a class="art-brand" href="/">itsliventsev</a>
-        <p>Личные заметки администратора: короткие разборы, подтверждённые на практике, — без вычитанных и скучных текстов.</p>
+<footer class="med-footer">
+  <div class="med-wrap">
+    <div class="med-foot-grid">
+      <div class="med-foot-brand">
+        <a class="med-foot-brand-name" href="/">its<span aria-hidden="true">·</span>liventsev</a>
+        <p>its — медиа о кино, сериалах, играх, аниме и технологиях. Раздел сайта itsliventsev: пишем сами и принимаем материалы читателей.</p>
       </div>
       <nav aria-label="Разделы сайта">
-        <p class="art-foot-caption">разделы</p>
+        <p class="med-foot-caption">разделы</p>
         <ul>
           <li><a href="/">Главная</a></li>
-          <li><a href="/blog.html">Заметки</a></li>
+          <li><a href="/blog.html">Медиа</a></li>
           <li><a href="/projects.html">Проекты</a></li>
+          <li><a href="/articles.html">Статьи</a></li>
           <li><a href="/explainers.html">Объяснения</a></li>
         </ul>
       </nav>
       <nav aria-label="Информация">
-        <p class="art-foot-caption">информация</p>
+        <p class="med-foot-caption">информация</p>
         <ul>
           <li><a href="/about.html">О себе</a></li>
           <li><a href="/#contact">Контакты</a></li>
@@ -239,59 +408,22 @@
         </ul>
       </nav>
       <nav aria-label="Служебное">
-        <p class="art-foot-caption">служебное</p>
+        <p class="med-foot-caption">служебное</p>
         <ul>
-          <li><a href="/articles.html">Статьи</a></li>
+          <li><a href="#submit">Прислать материал</a></li>
           <li><a href="/admin.html">Кабинет</a></li>
         </ul>
       </nav>
     </div>
-    <div class="art-foot-bottom">
-      <span>© 2026 itsliventsev · Заметки</span>
+    <div class="med-foot-bottom">
+      <span>© 2026 itsliventsev · its — медиа</span>
       <time data-footer-updated></time>
     </div>
   </div>
 </footer>
 </div>
 
-<script src="/assets/shell.js?v=05b8d348"></script>
+<script src="/assets/blog.js?v=6e890be8"></script>
 <script src="/assets/catalog.js?v=6c3783c6"></script>
-<script>
-(function(){
-  'use strict';
-  var doc = document;
-  var root = doc.documentElement;
-  var body = doc.body;
-  var THEME_KEY = 'itsliventsev-theme';
-  var META = doc.querySelector('meta[name="theme-color"]');
-  function paintTheme(theme){
-    if (theme === 'dark') root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
-    if (META) META.setAttribute('content', theme === 'dark' ? '#111111' : '#fafaf7');
-    doc.querySelectorAll('[data-art-theme]').forEach(function(button){ button.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false'); button.setAttribute('aria-label', theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему'); });
-  }
-  doc.querySelectorAll('[data-art-theme]').forEach(function(button){
-    button.addEventListener('click', function(){
-      var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
-      paintTheme(next);
-    });
-  });
-  try { var saved = localStorage.getItem(THEME_KEY); if (saved === 'dark' || saved === 'light') paintTheme(saved); else paintTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'); } catch (e) { paintTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light'); }
-
-  var open = doc.querySelector('[data-art-menu-open]');
-  var mobile = doc.querySelector('[data-art-mobile]');
-  if (open && mobile) {
-    open.addEventListener('click', function(){
-      var hidden = mobile.hasAttribute('hidden');
-      if (hidden) mobile.removeAttribute('hidden'); else mobile.setAttribute('hidden', '');
-      open.setAttribute('aria-expanded', hidden ? 'true' : 'false');
-    });
-    mobile.addEventListener('click', function(event){ if (event.target.closest('a')) { mobile.setAttribute('hidden', ''); open.setAttribute('aria-expanded', 'false'); } });
-    doc.addEventListener('keydown', function(event){ if (event.key === 'Escape' && !mobile.hasAttribute('hidden')) { mobile.setAttribute('hidden', ''); open.setAttribute('aria-expanded', 'false'); open.focus(); } });
-  }
-
-  body.classList.add('art-js');
-})();
-</script>
 </body>
 </html>

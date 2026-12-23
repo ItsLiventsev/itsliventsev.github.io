@@ -88,6 +88,10 @@ for (const file of contentPages) {
      витрина проектов, кейсы, каталог объяснений, словарь и архив живут на
      assets/projects.css, со своей шапкой, темой, меню и подвалом. */
   const isPrjV24 = source.includes('/assets/projects.css');
+  /* «its — медиа» (blog.html) — четвёртый самостоятельный слой: тёмная база,
+     своя шапка, логотип с перебором слов и форма «прислать своё» на
+     assets/blog.css (классы .med-*). */
+  const isBlogMed = file === 'blog.html' && source.includes('/assets/blog.css');
   /* Хабы учебных вселенных v27 живут на языке главной: home-v19.css + course.css, своя шапка hn-header без shell.js. */
   const isHubV27 = ['stands/index.html', 'stands/setpolis.html', 'stands/office/index.html', 'stands/ops/index.html'].includes(file) && source.includes('/assets/home-v19.css');
   if (isHomeV19) {
@@ -104,6 +108,15 @@ for (const file of contentPages) {
     ok(source.includes('class="art-header'), file + ': у страницы статей нет своей шапки art-header');
     ok(source.includes('data-art-theme'), file + ': нет переключателя темы раздела');
     ok(exists('assets/articles.css'), 'нет слоя assets/articles.css');
+  } else if (isBlogMed) {
+    ok(source.includes('/assets/blog.css'), file + ': не подключён слой раздела «its — медиа» blog.css');
+    ok(read('assets/blog.css').includes('--med-'), 'blog.css: нет собственных токенов раздела (--med-*)');
+    ok(source.includes('class="med-header'), file + ': у страницы медиа нет своей шапки med-header');
+    ok(source.includes('data-med-theme'), file + ': нет переключателя темы раздела');
+    ok(exists('assets/blog.js'), 'нет скрипта assets/blog.js');
+    ok(source.includes('/assets/blog.js'), file + ': не подключён скрипт раздела blog.js');
+    ok(!source.includes('/assets/tokens.css') && !source.includes('/assets/base.css') && !source.includes('/assets/pages.css'), file + ': самостоятельная страница тянет чужие общие слои');
+    ok(source.includes('<main id="content">'), file + ': main без id="content"');
   } else if (isPrjV24) {
     ok(source.includes('/assets/projects.css'), file + ': не подключён слой раздела проектов projects.css');
     ok(read('assets/projects.css').includes('--hn-bg'), 'projects.css: нет собственных токенов раздела (--hn-*)');
@@ -127,7 +140,7 @@ for (const file of contentPages) {
   ok((source.match(/<h1\b/g) || []).length === 1, file + ': ожидался ровно один H1');
   ok(source.includes('lang="ru"'), file + ': не задан язык документа');
   if (isArtV23) ok(source.includes('class="art-skip"'), file + ': нет ссылки перехода к содержанию art-skip');
-  ok(source.includes('skip-link') || ((isHomeV19 || isHubV27) && source.includes('hn-skip')) || (isArtV23 && source.includes('art-skip')) || (isPrjV24 && source.includes('prj-skip')),
+  ok(source.includes('skip-link') || ((isHomeV19 || isHubV27) && source.includes('hn-skip')) || (isArtV23 && source.includes('art-skip')) || (isPrjV24 && source.includes('prj-skip')) || (isBlogMed && source.includes('med-skip')),
     file + ': нет ссылки перехода к содержимому');
   ok(/<nav\b/.test(source), file + ': нет семантической навигации');
   ok(!/\sstyle="/.test(source), file + ': остались inline-стили');
@@ -375,36 +388,33 @@ ok((read('projects.html').match(/data-catalog-group/g) || []).length === 3, 'pro
 }
 ok(!read('assets/knowledge.js').includes('data-kn-filters') && !read('assets/knowledge.js').includes('data-kn-stream'),
   'knowledge.js: фильтр ленты должен жить в catalog.js, а не в базе знаний');
-/* ── граф связей заменён учебными материалами ──
-   Раньше здесь сверялись узлы-стенды на поле графа. Теперь blog/graph.html —
-   заглушка-редирект, а раздел собран из materials.json; проверяем, что графа
-   нет ни в разметке, ни в движке, а дерево материалов знает про свои темы. */
+/* ── «its — медиа»: блог — самостоятельный медиараздел, а не база знаний ──
+   Каталог blog/ (заметки, рубрики, материалы и граф) убран вместе с базой
+   знаний. blog.html — витрина медиараздела на своём слое assets/blog.css:
+   логотип с перебором слов, миссия, рубрики, форматы, лента на общем
+   контракте каталога и форма «прислать своё». Проверяем, что концепция на
+   месте и удалённая база знаний не проросла обратно. */
 {
-  const graph = read('blog/graph.html');
-  const knowledge = read('assets/knowledge.js');
-  const tree = JSON.parse(read('assets/data/knowledge/materials.json'));
-  const ids = tree.sections.flatMap((section) => section.groups.flatMap((group) => group.items || []));
-  ok(graph.includes('http-equiv="refresh"') && graph.includes('noindex, follow'),
-    'blog/graph.html: должен остаться заглушкой с редиректом и noindex');
-  ok(!/data-kind="stand"|kn-graph-stage|data-graph-zone/.test(graph), 'граф связей: разметка поля должна быть удалена');
-  ok(!/initGraph|kn-node|data-kn-graph/.test(knowledge), 'knowledge.js: движок графа должен быть удалён');
-  ok(ids.length >= 20, 'материалы: в дереве должно быть не меньше 20 активных тем');
-  for (const id of ids) ok(exists('blog/materials/' + id + '.html'), 'материалы: нет страницы темы ' + id);
-  ok(exists('blog/materials.html'), 'материалы: нет индексной страницы раздела');
-  const notesPage = read('blog.html');
-  ok(notesPage.includes('class="kn-wiki-layout kn-unified-layout"'), 'заметки: нет общей сетки с деревом');
-  ok(notesPage.includes('id="materials"') && notesPage.includes('Все записи') && !notesPage.includes('class="kn-materials-index"'), 'заметки: нет единого списка записей');
-  ok(!notesPage.includes('href="/blog/materials.html"'), 'заметки: отдельный вход в материалы должен исчезнуть');
-  ok(read('blog/materials.html').includes('url=/blog.html#materials'), 'старый адрес материалов должен вести в заметки');
-  for (const id of ids) ok(notesPage.includes('/blog/materials/' + id + '.html'), 'заметки: в общем указателе нет темы ' + id);
+  const page = read('blog.html');
+  const blogJs = read('assets/blog.js');
+  ok(!exists('blog'), 'каталог blog/ удалён вместе с базой знаний и не должен вернуться');
+  ok(!exists('blog/graph.html') && !exists('blog/materials.html'), 'удалённые страницы базы знаний не должны вернуться');
+  ok(page.includes('class="med-header'), 'блог: нет шапки медиараздела med-header');
+  ok(page.includes('data-med-logo') && page.includes('data-med-words="liventsev|новости|игры|кино|сериалы|аниме|медиа"'),
+    'блог: потерян логотип с перебором слов (its + liventsev → новости/игры/кино/сериалы/аниме/медиа)');
+  ok(page.includes('id="mission"') && page.includes('id="formats"'), 'блог: нет миссии или форматов');
+  ok((page.match(/class="med-rubric med-tone--/g) || []).length === 6, 'блог: должно быть шесть рубрик медиараздела');
+  ok(page.includes('id="submit"') && page.includes('data-med-submit') && page.includes('data-med-submit-state'),
+    'блог: нет блока «прислать своё» с формой');
+  ok(page.includes('data-med-entry-template'), 'блог: нет шаблона карточки ленты');
+  ok(!page.includes('class="kn-wiki-layout'), 'блог: вернулась сетка удалённой базы знаний');
+  ok(!page.includes('href="/blog/materials.html"') && !page.includes('/blog/topics.html'), 'блог: ссылки на удалённую базу знаний');
+  for (const hook of ['data-med-logo', 'data-med-theme', 'data-med-menu-open', 'data-med-submit', 'IntersectionObserver', 'itsliventsev-theme', 'prefers-reduced-motion']) {
+    ok(blogJs.includes(hook), 'blog.js: отсутствует ' + hook);
+  }
+  ok(blogJs.includes('mailto:') && blogJs.includes('livencev01@ya.ru'), 'blog.js: форма «прислать своё» должна собирать письмо на почту редакции');
   const process = read('stands/setpolis.html');
   ok(process.includes('class="st-process"') && (process.match(/class="st-process-card"/g) || []).length === 4, 'СетьПолис: четыре этапа работы должны быть карточками');
-  /* Ссылка без текста — дефект доступности (axe: link-name): {{tema}} берёт
-     подпись из meta темы, и молчаливая потеря заголовка ломала её. */
-  for (const id of ids) {
-    const page = read('blog/materials/' + id + '.html');
-    ok(!/<a href="[^"]*"><\/a>/.test(page), 'материалы: ссылка без подписи на странице ' + id);
-  }
 }
 
 /* ── страницы-кейсы собраны по одному шаблону ──
@@ -431,7 +441,9 @@ for (const file of ['projects/esports.html', 'projects/navigation.html']) {
    В blog/ лежат редирект-заглушки переехавших заметок; подсчёт по файлам
    давал 59 вместо 45 и менял число в навигации на каждой сборке. */
 {
-  const posts = JSON.parse(read('blog/posts.json'));
+  /* Каталог блога убран вместе с базой знаний: манифест может отсутствовать,
+     и тогда публикаций в ленте ноль. */
+  const posts = exists('blog/posts.json') ? JSON.parse(read('blog/posts.json')) : [];
   const counts = JSON.parse(read('feed-counts.json'));
   ok(counts.blog === posts.length, 'feed-counts.blog=' + counts.blog + ', а публикаций в blog/posts.json ' + posts.length);
 }
@@ -730,8 +742,11 @@ ok(sw.includes('/assets/tokens.css') && sw.includes('/assets/shell.js') && !sw.i
    Проверяем обе стороны: заметка ведёт на стенд, стенд — на заметку, и блоков
    ровно столько, сколько страниц в таблице связей. */
 {
+  /* Мост «теория ↔ практика» выведен вместе с базой знаний: таблица связей
+     осталась пустой, а блоки RELATED:START из страниц удалены. */
   const topics = JSON.parse(read('assets/data/topics.json'));
-  ok(Array.isArray(topics.pairs) && topics.pairs.length >= 40, 'topics.json: слишком мало связей «заметка ↔ стенд»');
+  ok(Array.isArray(topics.pairs), 'topics.json: pairs должен остаться массивом');
+  ok(topics.pairs.length === 0, 'topics.json: мост выведен — связей быть не должно (найдено ' + topics.pairs.length + ')');
   const linkedNotes = new Set(), linkedPractices = new Set();
   for (const pair of topics.pairs) {
     ok(exists('blog/' + pair.note + '.html'), 'topics.json: нет страницы заметки ' + pair.note);

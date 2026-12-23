@@ -80,7 +80,7 @@ async function request(url, mode = 'cors') {
   assert(!stores.get(RUNTIME_CACHE).has(normalize('/test-0.js')));
   network = async () => { throw Error('offline'); };
   response = await request('https://site.test/test-129.js'); assert.equal(await response.text(), 'fresh');
-  response = await request('https://site.test/blog/posts.json'); assert.equal(await response.text(), '/blog/posts.json');
+  response = await request('https://site.test/articles/posts.json'); assert.equal(await response.text(), '/articles/posts.json');
   response = await request('https://site.test/assets/home-reading.js?v=20261102r2'); assert.equal(await response.text(), '/assets/home-reading.js');
   response = await request('https://site.test/assets/shell.js?v=new'); assert.equal(await response.text(), '/assets/shell.js');
   assert((await message('GET_CACHE_SIZE')).count > 120);
