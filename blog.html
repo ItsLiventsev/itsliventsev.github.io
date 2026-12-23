@@ -12,7 +12,7 @@
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/articles.css?v=8d438af1">
+<link rel="stylesheet" href="/assets/articles.css?v=20bd59b9">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/blog.html">
   <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
@@ -73,120 +73,152 @@
 <div data-ui-page>
 <main id="content">
 
-  <section class="art-hero art-tone--olive" id="top" aria-labelledby="blog-title">
-    <div class="art-wrap art-hero-inner">
-      <div class="art-hero-grid art-hero-grid--solo">
-        <div class="art-hero-copy">
-          <p class="art-badge"><i aria-hidden="true"></i>блог · личные заметки администратора</p>
-          <h1 class="art-title" id="blog-title">Заметки <span class="art-title-mark">из практики</span></h1>
-          <p class="art-lede">Короткие разборы, подтверждённые на живой системе: как было, как оказалось, — и что я не буду повторять. Лента перестраивается заново, и первые записи появятся здесь, когда дойдёт дело до содержимого.</p>
-          <div class="art-hero-actions">
-            <a class="art-btn art-btn--accent art-btn--lg art-tone--olive" href="feed.xml">RSS-лента <svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-right"></use></svg></a>
-            <a class="art-btn art-btn--ghost art-btn--lg art-tone--ink" href="#feed">К ленте</a>
+  <section class="art-feedpage art-tone--olive" aria-labelledby="blog-title">
+    <div class="art-wrap">
+      <div class="art-feedgrid">
+
+        <div class="art-feedcol">
+
+          <header class="art-feedhead">
+            <div class="art-feedhead-top">
+              <p class="art-eyebrow">лента заметок</p>
+              <span class="art-feedhead-count">0 заметок</span>
+            </div>
+            <h1 class="art-feedhead-title" id="blog-title">Заметки <span class="art-mark">из практики</span></h1>
+            <p class="art-lede">Короткие разборы, подтверждённые на живой системе: как было, как оказалось, — и что я не буду повторять. Лента перестраивается заново, и первые записи появятся здесь, когда дойдёт дело до содержимого.</p>
+            <div class="art-hero-actions">
+              <a class="art-btn art-btn--accent art-btn--sm art-tone--olive" href="feed.xml">RSS-лента <svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-right"></use></svg></a>
+              <a class="art-btn art-btn--ghost art-btn--sm art-tone--ink" href="#directions">Темы заметок</a>
+            </div>
+            <ul class="art-hero-points" aria-label="Кратко о разделе">
+              <li><svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg>короткие разборы</li>
+              <li><svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg>подтверждение на стенде</li>
+              <li><svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg>связка с практикой</li>
+            </ul>
+          </header>
+
+          <div class="art-toolbar art-feedbar" aria-label="Фильтры ленты">
+            <div class="art-chips">
+              <span class="art-chips-label">категории</span>
+              <div class="art-chips" id="blog-categories" data-blog-categories>
+                <span class="art-chips-empty">категории появятся вместе с первыми заметками</span>
+              </div>
+            </div>
+            <div class="art-chips">
+              <span class="art-chips-label">теги</span>
+              <div class="art-tags" id="blog-tags" data-blog-tags>
+                <span class="art-tags-empty">теги появятся вместе с первыми заметками</span>
+              </div>
+            </div>
+            <p class="art-status" data-catalog-status role="status" aria-live="polite"></p>
           </div>
-          <ul class="art-hero-points" aria-label="Кратко о разделе">
-            <li><svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg>короткие разборы</li>
-            <li><svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg>подтверждение на стенде</li>
-            <li><svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg>связка с практикой</li>
-          </ul>
+
+          <div class="art-feed" id="feed" data-catalog-list aria-live="polite">
+            <div class="art-feed-empty">
+              <svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#notes"></use></svg>
+              <strong>Лента перестраивается.</strong>
+              <p>Старые заметки убраны, и новые ещё не написаны. Первая запись появится здесь, когда дойдёт дело до содержимого — следите за <a href="feed.xml">RSS-лентой</a>.</p>
+            </div>
+          </div>
+          <p class="art-feed-empty" data-catalog-empty hidden>Под этот фильтр или запрос заметок нет. Попробуйте другой запрос — или следите за <a href="feed.xml">RSS-лентой</a>.</p>
+
+          <p class="art-status">Заметки отличаются от статей: это живая, меняющаяся история из практики, а не вычитанный текст. Связанные разборы и стороны связи — в учебных <a class="art-link" href="/stands/index.html">стендах</a>.</p>
+
+          <section class="art-feedblock" id="directions" aria-labelledby="directions-title">
+            <div class="art-feedblock-head">
+              <p class="art-eyebrow">направления</p>
+              <h2 class="art-feedblock-title" id="directions-title">Что будет <span class="art-mark">дальше</span></h2>
+              <p class="art-lede">Шесть направлений, по которым появятся первые заметки. Связи с учебными стендами — после того, как дойдёт дело до содержимого.</p>
+            </div>
+            <div class="art-themes">
+              <article class="art-theme art-tone--steel">
+                <span class="art-theme-mark" aria-hidden="true"><svg class="art-icon" viewBox="0 0 24 24" focusable="false"><use href="/assets/icons.svg#network"></use></svg></span>
+                <h3>Сети и подсети</h3>
+                <p>Арифметика подсетей, маски и маршрутизация — как считаются сети без калькулятора.</p>
+                <span class="art-theme-meta"><b>сети</b> · скоро</span>
+              </article>
+              <article class="art-theme art-tone--olive">
+                <span class="art-theme-mark" aria-hidden="true"><svg class="art-icon" viewBox="0 0 24 24" focusable="false"><use href="/assets/icons.svg#server"></use></svg></span>
+                <h3>Linux и службы</h3>
+                <p>Журналы, systemd, cron и диагностика — чем журналы спасли день и чем их не стоит ограничивать.</p>
+                <span class="art-theme-meta"><b>Linux</b> · скоро</span>
+              </article>
+              <article class="art-theme art-tone--plum">
+                <span class="art-theme-mark" aria-hidden="true"><svg class="art-icon" viewBox="0 0 24 24" focusable="false"><use href="/assets/icons.svg#nodes"></use></svg></span>
+                <h3>Базы данных</h3>
+                <p>PostgreSQL, версии строк и VACUUM — почему база «тормозит» без единой ошибки.</p>
+                <span class="art-theme-meta"><b>Базы</b> · скоро</span>
+              </article>
+              <article class="art-theme art-tone--clay">
+                <span class="art-theme-mark" aria-hidden="true"><svg class="art-icon" viewBox="0 0 24 24" focusable="false"><use href="/assets/icons.svg#archive"></use></svg></span>
+                <h3>Хранение и бэкапы</h3>
+                <p>RAID и ZFS, 3-2-1 и проверка восстановлением — три копии, два носителя, одна вне площадки.</p>
+                <span class="art-theme-meta"><b>Хранение</b> · скоро</span>
+              </article>
+              <article class="art-theme art-tone--steel">
+                <span class="art-theme-mark" aria-hidden="true"><svg class="art-icon" viewBox="0 0 24 24" focusable="false"><use href="/assets/icons.svg#operations"></use></svg></span>
+                <h3>Эксплуатация</h3>
+                <p>Мониторинг, алерты и отказоустойчивость — метрика, симптом или алерт?</p>
+                <span class="art-theme-meta"><b>Эксплуатация</b> · скоро</span>
+              </article>
+              <article class="art-theme art-tone--plum">
+                <span class="art-theme-mark" aria-hidden="true"><svg class="art-icon" viewBox="0 0 24 24" focusable="false"><use href="/assets/icons.svg#cap"></use></svg></span>
+                <h3>Практика и обучение</h3>
+                <p>Как проверить, что студент умеет: стенд, чек-лист и воспроизводимость результата.</p>
+                <span class="art-theme-meta"><b>Практика</b> · скоро</span>
+              </article>
+            </div>
+          </section>
+
+          <section class="art-cta art-tone--plum" id="start" aria-labelledby="cta-title">
+            <div>
+              <h2 id="cta-title">Записал <span class="art-mark">разбор</span>?</h2>
+              <p>Тема из практики, которую не хочется искать — напишите: добавим в ленту, свяжем со стендом и подтвердим на живой системе.</p>
+            </div>
+            <a class="art-btn art-btn--accent art-btn--lg art-tone--plum" href="/#contact">Связаться с автором <svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-right"></use></svg></a>
+          </section>
+
         </div>
-      </div>
 
-      <a class="art-scroll" href="#feed">
-        <span class="art-scroll-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span>Дальше — лента заметок</span>
-        <svg class="art-icon art-scroll-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-down"></use></svg>
-      </a>
-    </div>
-  </section>
+        <aside class="art-feedside" aria-label="О ленте">
 
-  <section class="art-section-pad art-band art-tone--steel" id="feed" aria-labelledby="feed-title">
-    <div class="art-wrap">
-      <div class="art-head">
-        <div>
-          <p class="art-eyebrow">01 · лента</p>
-          <h2 class="art-h2" id="feed-title">Лента <span class="art-mark">заметок</span></h2>
-          <p class="art-lede">Каждая заметка — короткий разбор, подтверждённый на стенде: проблема, как оказалось на деле, что я не буду повторять. Новые записи появятся здесь — следите за RSS.</p>
-        </div>
-        <a class="art-link" href="feed.xml">RSS-лента <span aria-hidden="true">→</span></a>
-      </div>
+          <section class="art-sidecard art-tone--olive">
+            <div class="art-sidecard-profile">
+              <span class="art-sidecard-avatar" aria-hidden="true">il</span>
+              <div>
+                <p class="art-sidecard-name">itsliventsev</p>
+                <p class="art-sidecard-role">личные заметки администратора</p>
+              </div>
+            </div>
+            <p class="art-sidecard-text">Короткие разборы, подтверждённые на живой системе: как было, как оказалось, — и что я не буду повторять.</p>
+            <a class="art-btn art-btn--ghost art-btn--sm" href="feed.xml">Подписаться по RSS</a>
+          </section>
 
-      <div class="art-facts" aria-label="Ключевые факты о разделе">
-        <div class="art-fact art-tone--olive"><small>формат</small><strong>короткие разборы</strong><span>одна тема, одно подтверждение, один правильный вывод</span></div>
-        <div class="art-fact art-tone--steel"><small>что внутри</small><strong>практика и ссылки</strong><span>соседние заметки и учебные стенды рядом с темой</span></div>
-        <div class="art-fact art-tone--plum"><small>для кого</small><strong>администраторы и практики</strong><span>системные, сетевые и эксплуатационные вопросы</span></div>
-      </div>
+          <section class="art-sidecard">
+            <h2 class="art-sidecard-title">категории</h2>
+            <ul class="art-sidecard-list" id="blog-categories-list" data-blog-categories-list>
+              <li class="art-sidecard-empty">Категории появятся вместе с первыми заметками.</li>
+            </ul>
+          </section>
 
-      <div class="art-feed" data-blog-feed>
-        <div class="art-feed-empty">
-          <svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#notes"></use></svg>
-          <strong>Лента перестраивается.</strong>
-          <p>Старые заметки убраны, и новые ещё не написаны. Первая запись появится здесь, когда дойдёт дело до содержимого — следите за <a href="feed.xml">RSS-лентой</a>.</p>
-        </div>
-      </div>
+          <section class="art-sidecard">
+            <h2 class="art-sidecard-title">теги</h2>
+            <div class="art-tags" id="blog-tags-list" data-blog-tags-list>
+              <span class="art-sidecard-empty">Теги появятся вместе с первыми заметками.</span>
+            </div>
+          </section>
 
-      <p class="art-status">Заметки отличаются от статей: это живая, меняющаяся история из практики, а не вычитанный текст. Связанные разборы и стороны связи — в учебных <a class="art-link" href="/stands/index.html">стендах</a>.</p>
-    </div>
-  </section>
+          <section class="art-sidecard" aria-label="Ключевые факты о разделе">
+            <h2 class="art-sidecard-title">о ленте</h2>
+            <ul class="art-sidecard-facts">
+              <li class="art-tone--olive"><small>формат</small><b>короткие разборы</b><span>одна тема, одно подтверждение, один правильный вывод</span></li>
+              <li class="art-tone--steel"><small>что внутри</small><b>практика и ссылки</b><span>соседние заметки и учебные стенды рядом с темой</span></li>
+              <li class="art-tone--plum"><small>для кого</small><b>администраторы и практики</b><span>системные, сетевые и эксплуатационные вопросы</span></li>
+            </ul>
+          </section>
 
-  <section class="art-section-pad art-tone--olive" id="directions" aria-labelledby="directions-title">
-    <div class="art-wrap">
-      <div class="art-head">
-        <div>
-          <p class="art-eyebrow">02 · направления</p>
-          <h2 class="art-h2" id="directions-title">Что будет <span class="art-mark">дальше</span></h2>
-          <p class="art-lede">Шесть направлений, по которым появятся первые заметки. Связи с учебными стендами — после того, как дойдёт дело до содержимого.</p>
-        </div>
-      </div>
-      <div class="art-themes">
-        <article class="art-theme art-tone--steel">
-          <span class="art-theme-mark" aria-hidden="true"><svg class="art-icon" viewBox="0 0 24 24" focusable="false"><use href="/assets/icons.svg#network"></use></svg></span>
-          <h3>Сети и подсети</h3>
-          <p>Арифметика подсетей, маски и маршрутизация — как считаются сети без калькулятора.</p>
-          <span class="art-theme-meta"><b>сети</b> · скоро</span>
-        </article>
-        <article class="art-theme art-tone--olive">
-          <span class="art-theme-mark" aria-hidden="true"><svg class="art-icon" viewBox="0 0 24 24" focusable="false"><use href="/assets/icons.svg#server"></use></svg></span>
-          <h3>Linux и службы</h3>
-          <p>Журналы, systemd, cron и диагностика — чем журналы спасли день и чем их не стоит ограничивать.</p>
-          <span class="art-theme-meta"><b>Linux</b> · скоро</span>
-        </article>
-        <article class="art-theme art-tone--plum">
-          <span class="art-theme-mark" aria-hidden="true"><svg class="art-icon" viewBox="0 0 24 24" focusable="false"><use href="/assets/icons.svg#nodes"></use></svg></span>
-          <h3>Базы данных</h3>
-          <p>PostgreSQL, версии строк и VACUUM — почему база «тормозит» без единой ошибки.</p>
-          <span class="art-theme-meta"><b>Базы</b> · скоро</span>
-        </article>
-        <article class="art-theme art-tone--clay">
-          <span class="art-theme-mark" aria-hidden="true"><svg class="art-icon" viewBox="0 0 24 24" focusable="false"><use href="/assets/icons.svg#archive"></use></svg></span>
-          <h3>Хранение и бэкапы</h3>
-          <p>RAID и ZFS, 3-2-1 и проверка восстановлением — три копии, два носителя, одна вне площадки.</p>
-          <span class="art-theme-meta"><b>Хранение</b> · скоро</span>
-        </article>
-        <article class="art-theme art-tone--steel">
-          <span class="art-theme-mark" aria-hidden="true"><svg class="art-icon" viewBox="0 0 24 24" focusable="false"><use href="/assets/icons.svg#operations"></use></svg></span>
-          <h3>Эксплуатация</h3>
-          <p>Мониторинг, алерты и отказоустойчивость — метрика, симптом или алерт?</p>
-          <span class="art-theme-meta"><b>Эксплуатация</b> · скоро</span>
-        </article>
-        <article class="art-theme art-tone--plum">
-          <span class="art-theme-mark" aria-hidden="true"><svg class="art-icon" viewBox="0 0 24 24" focusable="false"><use href="/assets/icons.svg#cap"></use></svg></span>
-          <h3>Практика и обучение</h3>
-          <p>Как проверить, что студент умеет: стенд, чек-лист и воспроизводимость результата.</p>
-          <span class="art-theme-meta"><b>Практика</b> · скоро</span>
-        </article>
-      </div>
-    </div>
-  </section>
+        </aside>
 
-  <section class="art-section-pad art-tone--plum" id="start" aria-labelledby="cta-title">
-    <div class="art-wrap">
-      <div class="art-cta">
-        <div>
-          <h2 id="cta-title">Записал <span class="art-mark">разбор</span>?</h2>
-          <p>Тема из практики, которую не хочется искать — напишите: добавим в ленту, свяжем со стендом и подтвердим на живой системе.</p>
-        </div>
-        <a class="art-btn art-btn--accent art-btn--lg art-tone--plum" href="/#contact">Связаться с автором <svg class="art-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-right"></use></svg></a>
       </div>
     </div>
   </section>
@@ -234,7 +266,8 @@
 </footer>
 </div>
 
-<script src="/assets/shell.js?v=9cb0d09b"></script>
+<script src="/assets/shell.js?v=05b8d348"></script>
+<script src="/assets/catalog.js?v=6c3783c6"></script>
 <script>
 (function(){
   'use strict';
