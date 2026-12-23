@@ -21,7 +21,8 @@ const LAYERS = [
   'assets/knowledge.css',
   'assets/course.css',
   'assets/explainers.css',
-  'assets/blog.css'
+  'assets/blog.css',
+  'assets/admin-v19.css'
 ];
 
 module.exports = { LAYERS };

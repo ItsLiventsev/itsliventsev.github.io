@@ -94,6 +94,8 @@ const isFaqV19 = file === 'faq.html' && source.includes('/assets/home-v19.css') 
 const isRedirectPage = ['blog.html', 'explainers.html'].includes(file) && /http-equiv="refresh"/i.test(source);
 const isStandV19 = ['stands/rewards.html', 'stands/teams.html'].includes(file) && source.includes('/assets/home-v19.css') && source.includes('/assets/course.css');
 const isServiceV19 = ['404.html', 'assets/offline.html', 'sitemap.html'].includes(file) && source.includes('/assets/home-v19.css');
+const isArchiveV19 = file.startsWith('archive/') && source.includes('/assets/home-v19.css') && source.includes('/assets/about-v19.css');
+const isAdminV19 = file === 'admin.html' && source.includes('/assets/home-v19.css') && source.includes('/assets/admin-v19.css');
 /* «its — медиа» (blog.html) — четвёртый самостоятельный слой: тёмная база,
      своя шапка, логотип с перебором слов и форма «прислать своё» на
      assets/blog.css (классы .med-*). */
@@ -135,6 +137,16 @@ ok(source.includes('<main id="content">'), file + ': main без id="content"');
 ok(source.includes('/assets/home-v19.css'), file + ': не подключён слой главной home-v19.css');
 ok(!source.includes('/assets/tokens.css') && !source.includes('/assets/base.css') && !source.includes('/assets/pages.css'), file + ': служебная страница тянет чужие общие слои');
 ok(/<main id="content">/.test(source), file + ': main без id="content"');
+} else if (isArchiveV19) {
+ok(source.includes('/assets/home-v19.css') && source.includes('/assets/about-v19.css'), file + ': не подключены слои главной и архива');
+ok(source.includes('class="hn-header') && source.includes('class="hn-footer'), file + ': нет шапки или подвала главной');
+ok(!source.includes('/assets/tokens.css') && !source.includes('/assets/base.css') && !source.includes('/assets/pages.css'), file + ': самостоятельная страница тянет чужие общие слои');
+ok(source.includes('<main id="content">') && source.includes('class="ar-crumbs"'), file + ': нет main или хлебных крошек');
+} else if (isAdminV19) {
+ok(source.includes('/assets/home-v19.css') && source.includes('/assets/admin-v19.css'), file + ': не подключены слои главной и админки');
+ok(source.includes('class="hn-header') && source.includes('class="hn-footer'), file + ': нет шапки или подвала главной');
+ok(!source.includes('/assets/tokens.css') && !source.includes('/assets/base.css') && !source.includes('/assets/pages.css'), file + ': админка тянет старые общие слои');
+ok(source.includes('<main id="content">') && source.includes('id="sub-modal"'), file + ': нет main или модального окна');
 } else if (isFaqV19) {
 ok(source.includes('/assets/home-v19.css'), file + ': не подключён слой главной home-v19.css');
 ok(source.includes('/assets/faq-v19.css'), file + ': не подключён слой справки faq-v19.css');
@@ -182,7 +194,7 @@ ok(/http-equiv="refresh"/i.test(source) && (source.includes('url=/articles.html'
   ok((source.match(/<h1\b/g) || []).length === 1, file + ': ожидался ровно один H1');
   ok(source.includes('lang="ru"'), file + ': не задан язык документа');
   if (isArtV23) ok(source.includes('class="art-skip"'), file + ': нет ссылки перехода к содержанию art-skip');
-  ok(source.includes('skip-link') || ((isHomeV19 || isHubV27 || isAboutV19) && source.includes('hn-skip')) || (isArtV23 && source.includes('art-skip')) || (isPrjV24 && source.includes('prj-skip')) || isExplainersV19 || isFaqV19 || isRedirectPage || isStandV19 || isServiceV19 || (isBlogMed && source.includes('med-skip')),
+  ok(source.includes('skip-link') || ((isHomeV19 || isHubV27 || isAboutV19) && source.includes('hn-skip')) || (isArtV23 && source.includes('art-skip')) || (isPrjV24 && source.includes('prj-skip')) || isExplainersV19 || isFaqV19 || isRedirectPage || isStandV19 || isServiceV19 || isArchiveV19 || isAdminV19 || (isBlogMed && source.includes('med-skip')),
     file + ': нет ссылки перехода к содержимому');
   ok(/<nav\b/.test(source), file + ': нет семантической навигации');
   ok(!/\sstyle="/.test(source), file + ': остались inline-стили');

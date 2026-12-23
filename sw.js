@@ -1,5 +1,5 @@
 ﻿// Offline cache for the site. Keep cache names scoped to this application.
-const CACHE = 'itsliventsev-v82';
+const CACHE = 'itsliventsev-v83';
 const RUNTIME_CACHE = CACHE + '-runtime';
 const MAX_RUNTIME_ENTRIES = 120;
 const PRECACHE = [
@@ -17,7 +17,7 @@ const PRECACHE = [
   '/about.html', '/explainers/index.html', '/explainers.html', '/explainers/podseti.html', '/explainers/dhcp-dora.html', '/explainers/put-paketa.html',
   '/explainers/tag-8021q.html', '/explainers/tablitsa-marshrutov.html',
   '/assets/explainers.css', '/assets/explainers.js',
-  '/assets/blog.css', '/assets/blog.js'
+  '/assets/blog.css', '/assets/blog.js', '/assets/admin-v19.css'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache =>
