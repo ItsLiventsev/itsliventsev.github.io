@@ -29,7 +29,7 @@ const group = (doc, caption) => [...doc.querySelectorAll('.ui-drawer-group')]
 const hrefs = node => [...node.querySelectorAll('a')].map(link => link.getAttribute('href'));
 
 /* 1. Стенд: та же панель, что и на сайте, плюс разделы вселенной в меню */
-const stand = render('stands/lab-vlan-cisco.html', '/stands/lab-vlan-cisco.html');
+const stand = render('stands/league.html', '/stands/league.html');
 assert.deepEqual(tabs(stand), TABS, 'таббар стенда должен совпадать с общим: ' + tabs(stand).join(', '));
 assert.deepEqual(current(stand), ['Обучение'], 'на стенде активен пункт «Обучение»');
 assert.equal(stand.querySelectorAll('.ui-tabbar').length, 1, 'таббар на странице ровно один');

@@ -169,4 +169,26 @@
       io.observe(node);
     });
   }
+  /* ——— Полосы прогресса из данных ———
+     Элементы с data-ws-value получают --p: 0.42 (её читает заливка полос),
+     включая узлы, которые движки стендов добавляют после загрузки. */
+  function paintProgress(scope) {
+    var nodes = scope && scope.querySelectorAll ? scope.querySelectorAll('[data-ws-value]') : [];
+    Array.prototype.forEach.call(nodes, function (el) {
+      var raw = Number(String(el.getAttribute('data-ws-value')).replace('%', '').replace(',', '.'));
+      if (!isFinite(raw)) return;
+      el.style.setProperty('--p', String(Math.max(0, Math.min(100, raw)) / 100));
+    });
+  }
+  paintProgress(doc);
+  if ('MutationObserver' in window) {
+    new MutationObserver(function (records) {
+      records.forEach(function (record) {
+        Array.prototype.forEach.call(record.addedNodes, function (node) {
+          if (node.nodeType === 1) paintProgress(node);
+        });
+      });
+    }).observe(doc.body, { childList: true, subtree: true });
+  }
+
 })();

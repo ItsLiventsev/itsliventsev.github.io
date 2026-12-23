@@ -133,7 +133,8 @@ for (const file of pages()) {
 
   /* Порядок: тема ставится инлайновым скриптом до таблиц стилей, иначе тёмная
      тема мигает светлой на первой отрисовке. */
-  const HUB_FILES = ['stands/index.html', 'stands/setpolis.html', 'stands/office/index.html', 'stands/ops/index.html'];
+  const HUB_FILES = ['stands/index.html', 'stands/setpolis.html', 'stands/office/index.html', 'stands/ops/index.html',
+    'stands/lab-ios-basics.html', 'stands/lab-alt-basics.html', 'stands/lab-ip-subnet.html', 'stands/lab-cabling.html', 'stands/switch-ovs.html', 'stands/lab-vlan-cisco.html', 'stands/lab-intervlan.html', 'stands/lab-static-cisco.html', 'stands/lab-frr.html', 'stands/lab-nat-firewall.html', 'stands/dhcp-alt.html', 'stands/lab-ssh-sudo.html', 'stands/lab-dns-bind.html', 'stands/lab-netdoc.html', 'stands/lab-final.html', 'stands/office/office-docs.html', 'stands/office/office-scan.html', 'stands/office/office-sheets.html', 'stands/office/office-charts.html', 'stands/office/office-slides.html', 'stands/office/office-animation.html', 'stands/office/office-draw.html', 'stands/office/office-db.html', 'stands/office/office-monitor.html', 'stands/office/office-web.html', 'stands/ops/ops-install-alt.html', 'stands/ops/ops-install-win.html', 'stands/ops/ops-inventory.html', 'stands/ops/ops-samba-ad.html', 'stands/ops/ops-win-ad.html', 'stands/ops/ops-domain-join.html', 'stands/ops/ops-dns-time.html', 'stands/ops/ops-files.html', 'stands/ops/ops-web.html', 'stands/ops/ops-remote.html', 'stands/ops/ops-monitor.html', 'stands/ops/ops-backup.html', 'stands/ops/ops-log-audit.html', 'stands/ops/ops-net-tshoot.html', 'stands/ops/ops-security-change.html', 'stands/ops/ops-final.html'];
   /* Справка faq.html переехала на палитру главной (home-v19.css + faq-v19.css):
      её theme-color тоже берётся из --hn-bg, а не из старой --u-paper. */
   const isHome = !!HOME_META && (file === 'index.html'

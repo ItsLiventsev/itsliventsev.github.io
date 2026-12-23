@@ -60,7 +60,7 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
     /* Один сценарий навигации: на стендах тот же таббар, что и на всём сайте,
        а собственная шапка раздела не добавляет вторую строку — её ссылки
        приходят в меню группой «Раздел стендов». */
-    await page.goto(base + '/stands/lab-vlan-cisco.html', { waitUntil: 'load' });
+    await page.goto(base + '/stands/league.html', { waitUntil: 'load' });
     assert(await page.locator('.ui-tabbar').isVisible(), 'на стендах должен быть общий таббар');
     assert.equal(await page.locator('.ui-tabbar a').count(), 5, 'в таббаре пять пунктов и на стенде');
     assert.equal((await page.locator('.ui-tabbar a[aria-current="page"]').innerText()).trim(), 'Обучение',
