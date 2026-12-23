@@ -25,8 +25,8 @@ def text(fragment: str) -> str:
 def collect(html: str) -> list:
     items = []
     for chunk in re.findall(r'<details\b.*?</details>', html, re.S):
-        question = re.search(r'<summary>(.*?)</summary>', chunk, re.S)
-        answer = re.search(r'<div class="faq-answer">(.*?)</div>', chunk, re.S)
+        question = re.search(r'<summary[^>]*>(.*?)</summary>', chunk, re.S)
+        answer = re.search(r'<div class="faq-answer[^"]*"[^>]*>(.*?)</div>', chunk, re.S)
         if not question or not answer:
             continue
         body = re.sub(r'<p class="faq-anchor">.*?</p>', '', answer.group(1), flags=re.S)

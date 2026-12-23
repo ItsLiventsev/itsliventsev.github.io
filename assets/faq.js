@@ -10,7 +10,7 @@
 
   var input = document.getElementById('faq-filter');
   var status = document.getElementById('faq-status');
-  var sections = Array.prototype.slice.call(document.querySelectorAll('.ui-section'))
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.faq-group'))
     .filter(function (s) { return s.querySelector('.faq'); });
   var all = Array.prototype.slice.call(document.querySelectorAll('.faq details'));
   var total = all.length;
@@ -128,28 +128,6 @@
       }).catch(function () {});
     });
   });
-
-  /* ---------- рельс разделов: подсветка активного раздела ---------- */
-  var railLinks = Array.prototype.slice.call(document.querySelectorAll('.faq-rail-nav a[href^="#"]'));
-  if (railLinks.length && 'IntersectionObserver' in window) {
-    var railPairs = [];
-    railLinks.forEach(function (link) {
-      var node = document.getElementById(link.getAttribute('href').slice(1));
-      if (node) railPairs.push([node, link]);
-    });
-    var setCurrent = function (id) {
-      railLinks.forEach(function (link) {
-        if (link.getAttribute('href') === '#' + id) link.setAttribute('aria-current', 'true');
-        else link.removeAttribute('aria-current');
-      });
-    };
-    var railObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) setCurrent(entry.target.id);
-      });
-    }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
-    railPairs.forEach(function (pair) { railObserver.observe(pair[0]); });
-  }
 
   /* ---------- печать: закрытые ответы иначе не попадут на бумагу ---------- */
   var printed = [];

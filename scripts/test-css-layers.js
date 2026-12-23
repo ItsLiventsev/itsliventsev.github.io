@@ -34,7 +34,7 @@ function parse(file) {
 }
 
 const layers = new Map(LAYERS.map(file => [file, parse(file)]));
-const LAYER_ORDER = ['assets/tokens.css', 'assets/base.css', 'assets/pages.css', 'assets/home.css', 'assets/home-v19.css', 'assets/articles.css', 'assets/projects.css', 'assets/cases.css', 'assets/knowledge.css', 'assets/course.css', 'assets/explainers.css'];
+const LAYER_ORDER = ['assets/tokens.css', 'assets/base.css', 'assets/pages.css', 'assets/home.css', 'assets/home-v19.css', 'assets/faq-v19.css', 'assets/articles.css', 'assets/projects.css', 'assets/cases.css', 'assets/knowledge.css', 'assets/course.css', 'assets/explainers.css'];
 
 /* 1. Простые селекторы, которые базовый слой отдаёт поздним слоям насовсем:
    свойство объявлено и там, и там, значения разные — базовый ничего не решает. */

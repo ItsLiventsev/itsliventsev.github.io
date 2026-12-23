@@ -1,0 +1,151 @@
+/* ==========================================================================
+   itsliventsev · faq-v19.css — страница справки на языке главной (v21)
+   Наследует токены и компоненты home-v19.css: шапка, фон, кнопка, hn-faq.
+   Здесь только то, чего нет на главной: поиск по вопросам, группы разделов
+   и ответы внутри аккордеона.
+   ========================================================================== */
+
+/* ——— Поиск по вопросам ——— */
+.faq-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  max-width: 920px;
+  margin: 0 0 22px;
+}
+.faq-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 280px;
+  max-width: 520px;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--hn-line-2);
+  border-radius: 14px;
+  background: var(--hn-surface);
+  color: var(--hn-muted);
+  transition: border-color 0.15s var(--hn-ease), box-shadow 0.15s var(--hn-ease);
+}
+.faq-search:focus-within {
+  border-color: var(--hn-ink);
+  box-shadow: 0 0 0 3px var(--hn-tone-soft);
+}
+.faq-search .hn-icon { width: 18px; height: 18px; }
+.faq-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--hn-ink);
+  font: inherit;
+  font-size: 15px;
+}
+.faq-search input:focus-visible { outline: none; }
+.faq-search input::placeholder { color: var(--hn-muted); }
+.faq-status {
+  margin: 0;
+  font-size: 13px;
+  color: var(--hn-muted);
+}
+.faq-empty {
+  max-width: 920px;
+  margin: 0 0 22px;
+  padding: 18px 20px;
+  border: 1px dashed var(--hn-line-2);
+  border-radius: 16px;
+  background: var(--hn-surface);
+  color: var(--hn-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ——— Группы разделов ——— */
+.faq-group { max-width: 920px; }
+.faq-group + .faq-group { margin-top: 28px; }
+.faq-group-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+.faq-group-count {
+  color: var(--hn-muted);
+  font-size: 13px;
+  line-height: 1.3;
+}
+.faq-group[hidden],
+.faq details[hidden],
+.faq-empty[hidden] { display: none !important; }
+
+/* ——— Переход по ссылке #faq-… подсвечивает открытый ответ ——— */
+.hn-faq details.is-target {
+  border-color: var(--hn-ink);
+  box-shadow: 0 0 0 3px var(--hn-tone-soft);
+}
+
+/* ——— Ответ внутри аккордеона (отступы, кегль и цвет даёт .hn-faq-body) ——— */
+.hn-faq .faq-answer > *:first-child { margin-top: 0; }
+.hn-faq .faq-answer p { margin: 0 0 12px; }
+.hn-faq .faq-answer p:last-child { margin-bottom: 0; }
+.hn-faq .faq-answer ul,
+.hn-faq .faq-answer ol {
+  margin: 10px 0 12px;
+  padding-left: 1.25em;
+}
+.hn-faq .faq-answer ul { list-style: disc; }
+.hn-faq .faq-answer ol { list-style: decimal; }
+.hn-faq .faq-answer li + li { margin-top: 6px; }
+.hn-faq .faq-answer strong { color: var(--hn-ink); font-weight: 600; }
+.hn-faq .faq-answer code,
+.hn-faq .faq-answer kbd {
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: var(--hn-sunk);
+  color: var(--hn-ink);
+  font-family: var(--hn-mono);
+  font-size: 0.92em;
+}
+.hn-faq .faq-answer a {
+  color: var(--hn-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: color 0.15s var(--hn-ease);
+}
+.hn-faq .faq-answer a:hover { color: var(--hn-tone); }
+.hn-faq .faq-anchor {
+  margin: 14px 0 0;
+  font-family: var(--hn-mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+.hn-faq .faq-anchor a {
+  color: var(--hn-muted);
+  text-decoration: none;
+}
+.hn-faq .faq-anchor a:hover { color: var(--hn-ink); text-decoration: underline; }
+
+/* ——— Плашка «Не нашли ответ?» ——— */
+.faq-more-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+}
+.faq-more-actions .hn-btn .hn-icon { width: 18px; height: 18px; }
+
+/* ——— Адаптив ——— */
+@media (max-width: 640px) {
+  .faq-tools { margin-bottom: 18px; }
+  .faq-search { max-width: none; }
+  .hn-faq .faq-answer { padding: 0 14px 14px; }
+  .hn-faq .faq-anchor { margin-top: 12px; }
+  .faq-group + .faq-group { margin-top: 24px; }
+  .faq-more-actions { width: 100%; flex-direction: column; align-items: stretch; }
+  .faq-more-actions .hn-btn { width: 100%; }
+}

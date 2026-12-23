@@ -121,7 +121,10 @@ for (const file of pages()) {
   /* Порядок: тема ставится инлайновым скриптом до таблиц стилей, иначе тёмная
      тема мигает светлой на первой отрисовке. */
   const HUB_FILES = ['stands/index.html', 'stands/setpolis.html', 'stands/office/index.html', 'stands/ops/index.html'];
-  const isHome = !!HOME_META && (file === 'index.html' || (HUB_FILES.includes(file) && source.includes('/assets/home-v19.css')));
+  /* Справка faq.html переехала на палитру главной (home-v19.css + faq-v19.css):
+     её theme-color тоже берётся из --hn-bg, а не из старой --u-paper. */
+  const isHome = !!HOME_META && (file === 'index.html'
+    || ((HUB_FILES.includes(file) || source.includes('/assets/faq-v19.css')) && source.includes('/assets/home-v19.css')));
   const isArt = (file === 'articles.html' || file.startsWith('articles/')) && source.includes('/assets/articles.css') && !!ART_META;
   const isPrj = source.includes('/assets/projects.css') && !!PRJ_META;
   const expectedLight = isHome ? HOME_META.light : isArt ? ART_META.light : isPrj ? PRJ_META.light : LIGHT_PAPER;
