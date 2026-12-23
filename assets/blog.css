@@ -1,9 +1,9 @@
 /* ==========================================================================
    itsliventsev · blog.css — «its — медиа».
-   Полностью самостоятельный слой: настоящий чёрный фон, белый текст,
-   девять светлых акцентов и журнальная типографика:
-   Onest (крупные заголовки) + Playfair Display (акцентный курсив и обложки)
-   + Golos Text (текст) + JetBrains Mono (метки) + Unbounded (логотип).
+   Строгая типографика в духе медиапортала (Канобу): настоящий чёрный фон,
+   белый текст, девять светлых акцентов:
+   Onest (заголовки и обложки) + Golos Text (текст) + JetBrains Mono (метки)
+   + Unbounded (логотип и словесный знак сайта — как на главной).
    Шрифты раздела лежат в assets/fonts/media/ — общий набор шрифтов сайта
    не растёт. Подключается только на blog.html.
    ========================================================================== */
@@ -23,38 +23,6 @@
   font-weight: 100 900;
   font-display: swap;
   src: url("/assets/fonts/media/onest-latin-wght.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Playfair Display";
-  font-style: normal;
-  font-weight: 400 900;
-  font-display: swap;
-  src: url("/assets/fonts/media/playfair-display-cyrillic-wght.woff2") format("woff2");
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-@font-face {
-  font-family: "Playfair Display";
-  font-style: normal;
-  font-weight: 400 900;
-  font-display: swap;
-  src: url("/assets/fonts/media/playfair-display-latin-wght.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Playfair Display";
-  font-style: italic;
-  font-weight: 400 900;
-  font-display: swap;
-  src: url("/assets/fonts/media/playfair-display-italic-cyrillic-wght.woff2") format("woff2");
-  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
-}
-@font-face {
-  font-family: "Playfair Display";
-  font-style: italic;
-  font-weight: 400 900;
-  font-display: swap;
-  src: url("/assets/fonts/media/playfair-display-italic-latin-wght.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
@@ -142,7 +110,6 @@ body.med-page {
   --med-gutter: clamp(16px, 4vw, 40px);
   --med-font: "Golos Text", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --med-display: "Onest", "Golos Text", system-ui, sans-serif;
-  --med-serif: "Playfair Display", Georgia, "Times New Roman", serif;
   --med-brand: "Unbounded", "Onest", system-ui, sans-serif;
   --med-mono: "JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
   --med-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -307,11 +274,14 @@ body.med-page ::selection { background: var(--med-lime); color: var(--med-on-acc
 .med-mobile a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 2px; font-family: var(--med-display); font-size: 16px; font-weight: 500; border-bottom: 1px solid var(--med-line); }
 .med-mobile a:hover { color: var(--med-lime); }
 
-/* ── Шапка страницы: крупный заголовок с курсивным акцентом ── */
-.med-mast { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px 44px; flex-wrap: wrap; padding: 34px 0 20px; border-bottom: 1px solid var(--med-line); margin-bottom: 20px; }
+/* ── Шапка страницы: строгий заголовок и крошка к itsliventsev ── */
+.med-mast { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px 44px; flex-wrap: wrap; padding: 26px 0 20px; border-bottom: 1px solid var(--med-line); margin-bottom: 20px; }
 .med-mast-copy { display: grid; gap: 10px; }
-.med-h1 { font-family: var(--med-display); font-size: clamp(2.15rem, 1.15rem + 4.1vw, 4.15rem); font-weight: 800; line-height: 0.96; letter-spacing: -0.045em; text-wrap: balance; }
-.med-h1 em { font-family: var(--med-serif); font-style: italic; font-weight: 500; letter-spacing: -0.02em; line-height: 0.95; color: var(--med-lime); padding-right: 0.04em; }
+.med-crumbs { display: flex; align-items: center; gap: 8px; font-family: var(--med-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--med-faint); }
+.med-crumbs a { font-family: var(--med-brand); font-size: 13px; font-weight: 600; letter-spacing: -0.02em; text-transform: none; color: var(--med-ink-2); transition: color 0.15s var(--med-ease); }
+.med-crumbs a:hover { color: var(--med-lime); }
+.med-h1 { font-family: var(--med-display); font-size: clamp(2.15rem, 1.15rem + 4.1vw, 4.15rem); font-weight: 800; line-height: 0.98; letter-spacing: -0.045em; text-wrap: balance; }
+.med-h1 em { font-style: normal; color: var(--med-lime); }
 .med-mast-note { max-width: 38ch; font-size: 14px; line-height: 1.5; color: var(--med-muted); padding-bottom: 6px; }
 
 /* ── Ведущие материалы ── */
@@ -321,16 +291,16 @@ body.med-page ::selection { background: var(--med-lime); color: var(--med-on-acc
 .med-story { position: relative; display: flex; flex-direction: column; min-height: 430px; border-radius: 16px; overflow: hidden; border: 1px solid var(--med-line); background: var(--med-surface); transition: border-color 0.25s var(--med-ease); }
 .med-story:hover { border-color: color-mix(in srgb, var(--tone) 60%, var(--med-line)); }
 .med-story .med-cover { position: absolute; inset: 0; aspect-ratio: auto; border-bottom: 0; border-radius: 0; justify-content: flex-start; padding: 22px; }
-.med-story .med-cover-word { font-size: clamp(3.6rem, 7.6vw, 6.8rem); }
+.med-story .med-cover-word { font-size: clamp(2.6rem, 5.6vw, 5rem); }
 .med-story-body { position: relative; z-index: 2; margin-top: auto; padding: 30px 24px 22px; display: grid; gap: 10px; background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--med-surface) 86%, transparent) 40%, var(--med-surface) 100%); }
-.med-story-title { font-family: var(--med-serif); font-weight: 600; font-size: clamp(1.5rem, 1.1rem + 1.3vw, 2.25rem); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+.med-story-title { font-family: var(--med-display); font-weight: 700; font-size: clamp(1.45rem, 1.1rem + 1.2vw, 2.1rem); line-height: 1.1; letter-spacing: -0.03em; text-wrap: balance; }
 .med-story-text { max-width: 50ch; font-size: 15px; line-height: 1.55; color: var(--med-ink-2); }
 
 .med-lead-side { display: grid; gap: 14px; grid-template-rows: repeat(2, minmax(0, 1fr)); }
 .med-mini { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 14px; align-items: center; padding: 12px; border-radius: 16px; border: 1px solid var(--med-line); background: var(--med-surface); transition: transform 0.25s var(--med-ease), border-color 0.25s var(--med-ease); }
 .med-mini:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--tone) 55%, var(--med-line)); }
 .med-mini .med-cover { width: 132px; height: 104px; aspect-ratio: auto; border-bottom: 0; border-radius: 11px; padding: 10px; }
-.med-mini .med-cover-word { font-size: 1.15rem; }
+.med-mini .med-cover-word { font-size: 0.95rem; }
 .med-mini .med-cover::after { font-size: 9px; right: 8px; top: 6px; }
 .med-mini-body { display: grid; gap: 6px; align-content: center; min-width: 0; }
 .med-mini-title { font-family: var(--med-display); font-size: 1.02rem; font-weight: 600; line-height: 1.24; letter-spacing: -0.02em; }
@@ -370,12 +340,13 @@ body.med-page ::selection { background: var(--med-lime); color: var(--med-on-acc
 .med-cover-word {
   position: relative;
   z-index: 1;
-  font-family: var(--med-serif);
-  font-style: italic;
-  font-weight: 500;
-  font-size: clamp(2.2rem, 1.6rem + 2.2vw, 3.5rem);
-  line-height: 0.88;
-  letter-spacing: -0.025em;
+  font-family: var(--med-display);
+  font-style: normal;
+  font-weight: 800;
+  font-size: clamp(1.7rem, 1.4rem + 1.5vw, 2.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
   color: var(--tone);
   text-shadow: 0 0 44px color-mix(in srgb, var(--tone) 26%, transparent);
 }
@@ -389,8 +360,7 @@ body.med-page ::selection { background: var(--med-lime); color: var(--med-on-acc
 /* ── Бейджи и мета ── */
 .med-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .med-badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--med-line-2); background: transparent; font-family: var(--med-mono); font-size: 10px; font-weight: 500; letter-spacing: 0.1em; line-height: 1.35; text-transform: uppercase; color: var(--med-ink-2); }
-.med-badge--tone { color: var(--tone); border-color: color-mix(in srgb, var(--tone) 42%, transparent); }
-.med-badge--tone::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--tone); }
+.med-badge--tone { color: var(--med-on-accent); background: var(--tone); border-color: transparent; font-weight: 700; }
 .med-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-family: var(--med-mono); font-size: 11px; letter-spacing: 0.02em; color: var(--med-faint); }
 
 /* ── Лента ── */
@@ -401,7 +371,7 @@ body.med-page ::selection { background: var(--med-lime); color: var(--med-on-acc
 
 .med-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 14px; }
 .med-chips { display: flex; flex-wrap: wrap; gap: 7px; }
-.med-chip { display: inline-flex; align-items: center; min-height: 31px; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--med-line-2); background: transparent; font-family: var(--med-mono); font-size: 10.5px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--med-ink-2); cursor: pointer; transition: border-color 0.18s var(--med-ease), background-color 0.18s var(--med-ease), color 0.18s var(--med-ease); }
+.med-chip { display: inline-flex; align-items: center; min-height: 32px; padding: 5px 12px; border-radius: 8px; border: 1px solid var(--med-line-2); background: transparent; font-family: var(--med-mono); font-size: 10.5px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--med-ink-2); cursor: pointer; transition: border-color 0.18s var(--med-ease), background-color 0.18s var(--med-ease), color 0.18s var(--med-ease); }
 .med-chip:hover { border-color: var(--med-ink); color: var(--med-ink); }
 .med-chip[aria-pressed="true"] { border-color: var(--med-lime); background: var(--med-lime); color: var(--med-on-accent); font-weight: 600; }
 .med-status { margin: 0; font-family: var(--med-mono); font-size: 11px; color: var(--med-muted); }
@@ -462,8 +432,7 @@ body.med-page ::selection { background: var(--med-lime); color: var(--med-on-acc
 .med-footer { padding-block: 34px 22px; border-top: 1px solid var(--med-line); background: var(--med-bg); }
 .med-foot-top { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 0.7fr)); gap: 24px; padding-bottom: 24px; }
 .med-foot-brand { display: grid; gap: 8px; align-content: start; }
-.med-foot-logo { font-family: var(--med-display); font-size: 24px; font-weight: 800; letter-spacing: -0.04em; }
-.med-foot-logo span { color: var(--med-lime); margin: 0 2px; }
+.med-foot-logo { font-family: var(--med-brand); font-size: 22px; font-weight: 700; letter-spacing: -0.03em; color: var(--med-ink); }
 .med-foot-brand p { max-width: 34ch; font-size: 13px; line-height: 1.55; color: var(--med-muted); }
 .med-foot-cap { margin-bottom: 8px; font-family: var(--med-mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--med-faint); }
 .med-foot-top nav ul { display: grid; gap: 2px; }
