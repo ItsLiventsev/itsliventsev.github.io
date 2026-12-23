@@ -1,0 +1,63 @@
+/* ==========================================================================
+   itsliventsev · about-v19.css — страницы «О себе» и «Архив» в языке главной
+   Тёплая светлая основа, белые карточки, графит и точечные тона --hn-*.
+   Слой подключается после home-v19.css и обслуживает только about.html и
+   archive.html: факты-строки профиля, группы инструментов, ссылки-карточки,
+   контакты и раскрывающиеся категории архива.
+   ========================================================================== */
+
+/* ——— О себе: факты профиля ——— */
+body.about-page .ab-hero-chips { margin: 18px 0 0; }
+body.about-page .ab-facts { display: grid; gap: 0; margin: 0; }
+body.about-page .ab-fact { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 12px 24px; align-items: start; padding: 16px 0; border-top: 1px solid var(--hn-line); }
+body.about-page .ab-fact:first-child { border-top: 0; padding-top: 0; }
+body.about-page .ab-fact dt { margin: 0; font-family: var(--hn-mono); font-size: 11px; line-height: 1.5; letter-spacing: 0.04em; color: var(--hn-muted); }
+body.about-page .ab-fact dd { margin: 0; min-width: 0; }
+body.about-page .ab-fact dd strong { display: block; font-size: 16px; font-weight: 700; line-height: 1.35; letter-spacing: -0.01em; color: var(--hn-ink); }
+body.about-page .ab-fact dd p { margin: 5px 0 0; max-width: 64ch; font-size: 14.5px; line-height: 1.6; color: var(--hn-ink-2); }
+body.about-page .ab-fact dd ul { display: grid; gap: 6px; margin: 0; padding-left: 1.15em; font-size: 14px; line-height: 1.55; color: var(--hn-ink-2); }
+body.about-page .ab-stack-title { margin: 0; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+body.about-page .ab-stack-group { margin-top: 18px; }
+body.about-page .ab-stack-group h3 { margin: 0; font-size: 13px; font-weight: 600; line-height: 1.35; color: var(--hn-ink); }
+body.about-page .ab-stack-group .hn-chips { margin: 8px 0 0; }
+body.about-page .ab-stack-group .hn-chip { background: var(--hn-sunk); border-color: transparent; }
+
+/* ——— Ссылки-карточки разделов ——— */
+body.about-page .ab-links { display: grid; gap: 8px; margin-top: 16px; }
+body.about-page .ab-link { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 14px 16px; border: 1px solid var(--hn-line); border-radius: var(--hn-r-lg); background: var(--hn-surface); color: var(--hn-ink); text-decoration: none; transition: border-color 0.15s var(--hn-ease), transform 0.15s var(--hn-ease); }
+body.about-page .ab-link:hover { border-color: var(--hn-tone); }
+body.about-page .ab-link-num { font-family: var(--hn-mono); font-size: 11.5px; font-weight: 600; color: var(--hn-tone); }
+body.about-page .ab-link-body { display: block; min-width: 0; }
+body.about-page .ab-link-body strong { display: block; font-size: 15px; font-weight: 600; line-height: 1.35; }
+body.about-page .ab-link-body small { display: block; margin-top: 2px; font-size: 13px; line-height: 1.45; color: var(--hn-muted); }
+body.about-page .ab-link-arrow { font-size: 15px; color: var(--hn-tone); }
+
+/* ——— Контакты ——— */
+body.about-page .ab-contact-card { grid-column: auto; max-width: 760px; }
+body.about-page .ab-contact-card .hn-contact { text-decoration: none; }
+body.about-page .ab-contact-card .hn-contact:last-child { border-bottom: 1px solid var(--hn-line); }
+
+/* ——— Архив: категории и позиции ——— */
+body.archive-page .ar-cats { display: grid; gap: 10px; margin-top: 16px; }
+body.archive-page .ar-cat { border: 1px solid var(--hn-line); border-radius: var(--hn-r-lg); background: var(--hn-surface); box-shadow: var(--hn-shadow-1); }
+body.archive-page .ar-cat summary { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; gap: 10px 12px; align-items: start; padding: 16px 18px; cursor: pointer; list-style: none; }
+body.archive-page .ar-cat summary::-webkit-details-marker { display: none; }
+body.archive-page .ar-cat summary::before { content: "+"; display: grid; place-items: center; width: 22px; height: 22px; border-radius: var(--hn-r-pill); background: var(--hn-tone-soft); color: var(--hn-tone); font-family: var(--hn-mono); font-size: 14px; line-height: 1; }
+body.archive-page .ar-cat[open] summary::before { content: "–"; }
+body.archive-page .ar-cat-head { display: block; min-width: 0; }
+body.archive-page .ar-cat-name { display: block; font-size: 15.5px; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; color: var(--hn-ink); }
+body.archive-page .ar-cat-hint { display: block; margin-top: 3px; font-family: var(--hn-mono); font-size: 11px; line-height: 1.4; color: var(--hn-muted); }
+body.archive-page .ar-cat-count { font-family: var(--hn-mono); font-size: 11px; line-height: 1.5; color: var(--hn-tone); white-space: nowrap; }
+body.archive-page .ar-list { display: grid; gap: 2px; margin: 0; padding: 10px 18px 16px; border-top: 1px solid var(--hn-line); list-style: none; }
+body.archive-page .ar-item { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 7px 10px; border-radius: 10px; color: var(--hn-ink-2); text-decoration: none; }
+body.archive-page a.ar-item:hover { background: var(--hn-sunk); color: var(--hn-ink); }
+body.archive-page .ar-item strong { min-width: 0; font-size: 14px; font-weight: 500; line-height: 1.45; }
+body.archive-page .ar-item small { flex: 0 0 auto; font-family: var(--hn-mono); font-size: 10.5px; line-height: 1.5; color: var(--hn-tone); white-space: nowrap; }
+body.archive-page .ar-item--off strong { font-weight: 400; color: var(--hn-muted); }
+body.archive-page .ar-item--off small { color: var(--hn-muted); }
+
+@media (max-width: 720px) {
+  body.about-page .ab-fact { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  body.archive-page .ar-cat summary { grid-template-columns: 22px minmax(0, 1fr); }
+  body.archive-page .ar-cat-count { grid-column: 2; }
+}

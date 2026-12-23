@@ -34,7 +34,7 @@
   const commands = [
     { id: 'go-practice', label: 'Открыть практику', desc: 'три пространства · задания и автопроверка', icon: 'network', run: () => { location.href = '/stands/index.html'; } },
     { id: 'go-trainer', label: 'Открыть сетевые тренажёры', desc: '4 практикума · отдельный сайт', icon: 'network', run: () => { window.open(networkResources[0].href, '_blank', 'noopener'); } },
-    { id: 'go-drive', label: 'Открыть сетевой диск', desc: '24 инструкции · отдельный сайт', icon: 'archive', run: () => { window.open(networkResources[1].href, '_blank', 'noopener'); } },
+    { id: 'go-drive', label: 'Открыть хранилище', desc: '24 файла и инструкции · отдельный сайт', icon: 'archive', run: () => { window.open(networkResources[1].href, '_blank', 'noopener'); } },
     { id: 'go-projects', label: 'Перейти в «Проекты»', desc: '/projects.html', icon: 'projects', run: () => { location.href = '/projects.html'; } },
     { id: 'go-articles', label: 'Перейти в «Статьи»', desc: '/articles.html', icon: 'document', run: () => { location.href = '/articles.html'; } },
     { id: 'go-notes', label: 'Перейти в «Заметки»', desc: '/blog.html', icon: 'notes', run: () => { location.href = '/blog.html'; } },

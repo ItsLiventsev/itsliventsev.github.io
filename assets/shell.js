@@ -106,7 +106,7 @@
   ];
   const networkResources = [
     { label: 'Тренажёры · 4 практикума', href: 'https://itsliventsev.github.io/netsys_trainer/' },
-    { label: 'Сетевой диск · 24 инструкции', href: 'https://itsliventsev.github.io/netsys_drive/' }
+    { label: 'Хранилище · 24 инструкции', href: 'https://itsliventsev.github.io/netsys_drive/' }
   ];
   const isCurrent = test => { try { return test(path); } catch (error) { return false; } };
 

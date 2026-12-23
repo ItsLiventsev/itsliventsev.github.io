@@ -105,8 +105,7 @@ for (const [file, url, active] of [
   ['projects/navigation.html', '/projects/navigation.html', 'Проекты'],
   ['projects/esports.html', '/projects/esports.html', 'Проекты'],
   ['explainers.html', '/explainers.html', 'Объяснения'],
-  ['stands/glossary.html', '/stands/glossary.html', 'Словарь'],
-  ['archive.html', '/archive.html', '']
+  ['stands/glossary.html', '/stands/glossary.html', 'Словарь']
 ]) {
   const doc = render(file, url);
   assert.equal(doc.querySelectorAll('.ui-masthead').length, 0, url + ': чужая шапка shell.js не должна ставиться');

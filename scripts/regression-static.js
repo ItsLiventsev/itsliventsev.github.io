@@ -92,6 +92,8 @@ for (const file of contentPages) {
      своя шапка, логотип с перебором слов и форма «прислать своё» на
      assets/blog.css (классы .med-*). */
   const isBlogMed = file === 'blog.html' && source.includes('/assets/blog.css');
+  /* «О себе» и «Архив» переехали на язык главной: home-v19.css + about-v19.css, своя шапка hn-header без shell.js. */
+  const isAboutV19 = ['about.html', 'archive.html'].includes(file) && source.includes('/assets/home-v19.css');
   /* Хабы учебных вселенных v27 живут на языке главной: home-v19.css + course.css, своя шапка hn-header без shell.js. */
   const HN_WORK_PAGES = ['stands/lab-ios-basics.html', 'stands/lab-alt-basics.html', 'stands/lab-ip-subnet.html', 'stands/lab-cabling.html', 'stands/switch-ovs.html', 'stands/lab-vlan-cisco.html', 'stands/lab-intervlan.html', 'stands/lab-static-cisco.html', 'stands/lab-frr.html', 'stands/lab-nat-firewall.html', 'stands/dhcp-alt.html', 'stands/lab-ssh-sudo.html', 'stands/lab-dns-bind.html', 'stands/lab-netdoc.html', 'stands/lab-final.html', 'stands/office/office-docs.html', 'stands/office/office-scan.html', 'stands/office/office-sheets.html', 'stands/office/office-charts.html', 'stands/office/office-slides.html', 'stands/office/office-animation.html', 'stands/office/office-draw.html', 'stands/office/office-db.html', 'stands/office/office-monitor.html', 'stands/office/office-web.html', 'stands/ops/ops-install-alt.html', 'stands/ops/ops-install-win.html', 'stands/ops/ops-inventory.html', 'stands/ops/ops-samba-ad.html', 'stands/ops/ops-win-ad.html', 'stands/ops/ops-domain-join.html', 'stands/ops/ops-dns-time.html', 'stands/ops/ops-files.html', 'stands/ops/ops-web.html', 'stands/ops/ops-remote.html', 'stands/ops/ops-monitor.html', 'stands/ops/ops-backup.html', 'stands/ops/ops-log-audit.html', 'stands/ops/ops-net-tshoot.html', 'stands/ops/ops-security-change.html', 'stands/ops/ops-final.html'];
   const isHubV27 = ['stands/index.html', 'stands/setpolis.html', 'stands/office/index.html', 'stands/ops/index.html'].concat(HN_WORK_PAGES).includes(file) && source.includes('/assets/home-v19.css');
@@ -118,6 +120,13 @@ for (const file of contentPages) {
     ok(source.includes('/assets/blog.js'), file + ': не подключён скрипт раздела blog.js');
     ok(!source.includes('/assets/tokens.css') && !source.includes('/assets/base.css') && !source.includes('/assets/pages.css'), file + ': самостоятельная страница тянет чужие общие слои');
     ok(source.includes('<main id="content">'), file + ': main без id="content"');
+  } else if (isAboutV19) {
+    ok(source.includes('/assets/home-v19.css'), file + ': не подключён слой главной home-v19.css');
+    ok(source.includes('/assets/about-v19.css'), file + ': не подключён слой страниц about-v19.css');
+    ok(read('assets/about-v19.css').includes('--hn-'), 'about-v19.css: нет токенов главной');
+    ok(source.includes('data-hn-theme') && source.includes('data-hn-menu-open'), file + ': нет переключателя темы или меню');
+    ok(!source.includes('/assets/tokens.css') && !source.includes('/assets/base.css') && !source.includes('/assets/pages.css'), file + ': самостоятельная страница тянет чужие общие слои');
+    ok(source.includes('<main id="content">'), file + ': main без id="content"');
   } else if (isPrjV24) {
     ok(source.includes('/assets/projects.css'), file + ': не подключён слой раздела проектов projects.css');
     ok(read('assets/projects.css').includes('--hn-bg'), 'projects.css: нет собственных токенов раздела (--hn-*)');
@@ -141,7 +150,7 @@ for (const file of contentPages) {
   ok((source.match(/<h1\b/g) || []).length === 1, file + ': ожидался ровно один H1');
   ok(source.includes('lang="ru"'), file + ': не задан язык документа');
   if (isArtV23) ok(source.includes('class="art-skip"'), file + ': нет ссылки перехода к содержанию art-skip');
-  ok(source.includes('skip-link') || ((isHomeV19 || isHubV27) && source.includes('hn-skip')) || (isArtV23 && source.includes('art-skip')) || (isPrjV24 && source.includes('prj-skip')) || (isBlogMed && source.includes('med-skip')),
+  ok(source.includes('skip-link') || ((isHomeV19 || isHubV27 || isAboutV19) && source.includes('hn-skip')) || (isArtV23 && source.includes('art-skip')) || (isPrjV24 && source.includes('prj-skip')) || (isBlogMed && source.includes('med-skip')),
     file + ': нет ссылки перехода к содержимому');
   ok(/<nav\b/.test(source), file + ': нет семантической навигации');
   ok(!/\sstyle="/.test(source), file + ': остались inline-стили');
@@ -360,7 +369,7 @@ ok((read('projects.html').match(/data-catalog-group/g) || []).length === 3, 'pro
 
 /* ── раздел проектов v24: витрина-мини-лендинг, 3D-сцена, карточки, кейсы в тонах ── */
 {
-  for (const file of ['projects.html', 'projects/navigation.html', 'projects/esports.html', 'explainers.html', 'stands/glossary.html', 'archive.html']) {
+  for (const file of ['projects.html', 'projects/navigation.html', 'projects/esports.html', 'explainers.html', 'stands/glossary.html']) {
     const src = read(file);
     ok(src.includes('/assets/projects.css'), file + ': не подключён слой раздела проектов');
     ok(src.includes('class="prj-header'), file + ': нет своей шапки prj-header');
@@ -384,7 +393,7 @@ ok((read('projects.html').match(/data-catalog-group/g) || []).length === 3, 'pro
   ok(nav.includes('prj-tone--steel') && read('projects/esports.html').includes('prj-tone--clay'), 'кейсы должны быть окрашены в тона своих проектов');
   ok(read('stands/glossary.html').includes('data-ws-glossary-filter') && read('stands/glossary.html').includes('data-drill-zone'), 'словарь v24: потеряны хуки glossary.js');
   ok(read('stands/glossary.html').includes('class="glossary-grid"') && read('stands/glossary.html').includes('glossary-item'), 'словарь v24: потеряна сетка терминов');
-  ok(read('archive.html').includes('class="prj-arch-cat"') && (read('archive.html').match(/prj-arch-cat/g) || []).length === 5, 'архив v24: пять категорий должны остаться на месте');
+  ok(read('archive.html').includes('class="ar-cat"') && (read('archive.html').match(/class="ar-cat"/g) || []).length === 5, 'архив v19: пять категорий должны остаться на месте');
   ok(read('explainers.html').includes('href="/explainers/podseti.html"') && read('explainers.html').includes('prj-card'), 'explainers.html: витрина моделей на карточках потеряна');
 }
 ok(!read('assets/knowledge.js').includes('data-kn-filters') && !read('assets/knowledge.js').includes('data-kn-stream'),
