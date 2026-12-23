@@ -116,8 +116,8 @@ const isAdminV19 = file === 'admin.html' && source.includes('/assets/home-v19.cs
   } else if (isArtV23) {
     ok(source.includes('/assets/articles.css'), file + ': не подключён слой статей articles.css');
     ok(read('assets/articles.css').includes('--hn-bg'), 'articles.css: нет собственных токенов раздела (--hn-*)');
-    ok(source.includes('class="art-header'), file + ': у страницы статей нет своей шапки art-header');
-    ok(source.includes('data-art-theme'), file + ': нет переключателя темы раздела');
+    ok(source.includes('/assets/home-v19.css') && source.includes('class="hn-header') && source.includes('class="hn-footer'), file + ': нет общей шапки или подвала главной');
+    ok(source.includes('data-hn-theme') && source.includes('data-hn-menu-open'), file + ': нет переключателя темы или меню');
     ok(exists('assets/articles.css'), 'нет слоя assets/articles.css');
   } else if (isExplainersV19) {
 ok(source.includes('/assets/home-v19.css'), file + ': не подключён слой главной home-v19.css');
@@ -174,8 +174,8 @@ ok(/http-equiv="refresh"/i.test(source) && (source.includes('url=/articles.html'
   } else if (isPrjV24) {
     ok(source.includes('/assets/projects.css'), file + ': не подключён слой раздела проектов projects.css');
     ok(read('assets/projects.css').includes('--hn-bg'), 'projects.css: нет собственных токенов раздела (--hn-*)');
-    ok(source.includes('class="prj-header'), file + ': у страницы раздела проектов нет своей шапки prj-header');
-    ok(source.includes('data-prj-theme'), file + ': нет переключателя темы раздела');
+    ok(source.includes('/assets/home-v19.css') && source.includes('class="hn-header') && source.includes('class="hn-footer'), file + ': нет общей шапки или подвала главной');
+    ok(source.includes('data-hn-theme') && source.includes('data-hn-menu-open'), file + ': нет переключателя темы или меню');
     ok(exists('assets/projects.css'), 'нет слоя assets/projects.css');
     ok(exists('assets/projects.js'), 'нет скрипта assets/projects.js');
     ok(source.includes('/assets/projects.js'), file + ': не подключён скрипт раздела проектов projects.js');
@@ -397,7 +397,7 @@ for (const file of ['projects.html', 'articles.html', 'its.html']) {
   ok(/data-catalog-tags=/.test(feedSource), 'articles.html: шаблон карточки не отдаёт data-catalog-tags');
   ok(!feedSource.includes('art-stage') && !feedSource.includes('data-art-scene'), 'articles.html: 3D-сцена должна быть убрана со страницы');
   ok(feedSource.includes('class="art-hero') && feedSource.includes('art-scroll'), 'articles.html: потерян герой или зацепка прокрутки');
-  ok(/articles\.css/.test(feedSource) && !/home-v19\.css/.test(feedSource), 'articles.html: витрина должна жить на своём слое articles.css');
+  ok(/articles\.css/.test(feedSource) && /home-v19\.css/.test(feedSource), 'articles.html: витрина должна жить на своём слое articles.css под оболочкой главной');
   const articleSource = read('articles/praktiko-orientirovannoe-obuchenie-i-trudoustroystvo-vypusknikov.html');
   for (const cls of ['art-cover', 'art-abstract', 'art-toc', 'art-figure', 'art-idea', 'art-list', 'art-etap', 'art-note', 'art-progress']) {
     ok(articleSource.includes(cls), 'статья v23: потерян блок .' + cls);
@@ -416,9 +416,9 @@ ok((read('projects.html').match(/data-catalog-group/g) || []).length === 3, 'pro
   for (const file of ['projects.html', 'projects/navigation.html', 'projects/esports.html', 'stands/glossary.html']) {
     const src = read(file);
     ok(src.includes('/assets/projects.css'), file + ': не подключён слой раздела проектов');
-    ok(src.includes('class="prj-header'), file + ': нет своей шапки prj-header');
-    ok(src.includes('data-prj-theme') && src.includes('data-prj-menu-open'), file + ': нет переключателя темы или меню');
-    ok(src.includes('data-prj-mobile'), file + ': нет мобильного меню');
+    ok(src.includes('/assets/home-v19.css') && src.includes('class="hn-header') && src.includes('class="hn-footer'), file + ': нет общей шапки или подвала главной');
+    ok(src.includes('data-hn-theme') && src.includes('data-hn-menu-open'), file + ': нет переключателя темы или меню');
+    ok(src.includes('data-hn-mobile'), file + ': нет мобильного меню');
     ok(!src.includes('/assets/cases.css') && !src.includes('/assets/explainers.css'), file + ': лишний слой на самостоятельной странице');
   }
   const landing = read('projects.html');
