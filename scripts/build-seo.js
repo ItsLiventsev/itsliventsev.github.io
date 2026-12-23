@@ -70,7 +70,7 @@ function meta(html, name) {
 // Даты публикаций из posts.json (+ запасной разбор meta post-date)
 function loadPostDates() {
   const map = new Map();
-  for (const idx of ['blog/posts.json', 'articles/posts.json']) {
+  for (const idx of ['blog/posts.json', 'articles/posts.json', 'media/posts.json']) {
     const fp = path.join(ROOT, idx);
     if (!fs.existsSync(fp)) continue;
     const dir = idx.split('/')[0];
@@ -94,7 +94,7 @@ function pageInfo(rel, html) {
 
   let type = 'website';          // og:type
   let schema = 'CollectionPage'; // JSON-LD
-  if (dir === 'blog') { type = 'article'; schema = 'BlogPosting'; }
+  if (dir === 'blog' || dir === 'media') { type = 'article'; schema = 'BlogPosting'; }
   else if (dir === 'articles' || dir === 'archive' || rel.startsWith('projects/')) {
     type = 'article'; schema = 'Article';
   } else if (dir === 'stands' && rel !== 'stands/index.html') {
@@ -102,7 +102,8 @@ function pageInfo(rel, html) {
   } else if (rel === 'index.html') { schema = 'Home'; }
 
   // Хлебные крошки
-  const sectionNames = { blog: 'заметки', articles: 'статьи', archive: 'архив', projects: 'проекты' };
+  const sectionUrls = { blog: '/blog.html', articles: '/articles.html', archive: '/archive.html', projects: '/projects.html', media: '/its.html' };
+  const sectionNames = { blog: 'заметки', articles: 'статьи', archive: 'архив', projects: 'проекты', media: 'медиа' };
   const crumbs = [{ name: 'главная', url: SITE_URL + '/' }];
   if (dir === 'stands') {
     // раздел практик: главная → проекты → портал вселенных → вселенная → страница
@@ -115,7 +116,7 @@ function pageInfo(rel, html) {
       crumbs.push({ name: headline, url: abs(rel) });
     }
   } else if (dir) {
-    crumbs.push({ name: sectionNames[dir] || dir, url: SITE_URL + '/' + dir + '.html' });
+    crumbs.push({ name: sectionNames[dir] || dir, url: SITE_URL + (sectionUrls[dir] || ('/' + dir + '.html')) });
     crumbs.push({ name: headline, url: abs(rel) });
   }
   return { title, headline, description, tags, date: normDate, type, schema, crumbs, dir };
@@ -177,7 +178,7 @@ function ogImage(rel, html = '') {
      карточка сайта, для раздела заметок — его собственная. */
   const cover = /<meta\s+property="og:image"\s+content="([^"]+)"/i.exec(html);
   if (cover) return cover[1];
-  if (rel === 'its.html') return SITE_URL + '/assets/og-media.png';
+  if (rel === 'its.html' || rel.startsWith('media/')) return SITE_URL + '/assets/og-media.png';
   if (/^blog\/topics\//.test(rel)) return SITE_URL + '/assets/og-notes.png';
   return SITE_URL + '/assets/og.png';
 }
@@ -305,7 +306,7 @@ function rfc822(d) {
   return `${days[dt.getUTCDay()]}, ${String(dt.getUTCDate()).padStart(2, '0')} ${months[dt.getUTCMonth()]} ${dt.getUTCFullYear()} 12:00:00 GMT`;
 }
 const feedItems = [];
-for (const idx of ['blog/posts.json', 'articles/posts.json']) {
+for (const idx of ['blog/posts.json', 'articles/posts.json', 'media/posts.json']) {
   const fp = path.join(ROOT, idx);
   if (!fs.existsSync(fp)) continue;
   const dir = idx.split('/')[0];
@@ -317,7 +318,7 @@ for (const idx of ['blog/posts.json', 'articles/posts.json']) {
     feedItems.push({
       title: p.title, desc: p.excerpt || '', date: String(p.date),
       url: SITE_URL + '/' + dir + '/' + p.file, dir,
-      category: (p.tags && p.tags[0]) || (dir === 'blog' ? 'заметки' : 'статьи'),
+      category: (p.tags && p.tags[0]) || (dir === 'media' ? 'медиа' : (dir === 'blog' ? 'заметки' : 'статьи')),
       categories: Array.isArray(p.tags) ? p.tags : [],
     });
   }

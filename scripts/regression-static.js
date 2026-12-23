@@ -39,13 +39,15 @@ const stands = html.filter(file => file.startsWith('stands/'));
    теперь считается частью базы знаний, а не отдельным документом. */
 const materialPages = contentPages.filter(file => file === 'blog/materials.html'
   || /^blog\/materials\/[a-z0-9-]+\.html$/.test(file));
+/* its — медиа: 13 материалов в media/ — отдельный массив, как статьи базы знаний. */
+const mediaPages = contentPages.filter(file => file.startsWith('media/') && file.endsWith('.html'));
 /* blog/materials.html тоже подходит под шаблон заметки верхнего уровня, поэтому
    из базы знаний он исключён явно — иначе страница посчиталась бы дважды. */
 const knowledgePages = contentPages.filter(file => (file === 'blog/topics.html'
   || /^blog\/topics\/[a-z-]+\.html$/.test(file) || /^blog\/[a-z0-9-]+\.html$/.test(file))
   && file !== 'blog/materials.html');
-ok(contentPages.length === 83 + knowledgePages.length + materialPages.length,
-  'ожидалось ' + (83 + knowledgePages.length + materialPages.length)
+ok(contentPages.length === 83 + knowledgePages.length + materialPages.length + mediaPages.length,
+  'ожидалось ' + (83 + knowledgePages.length + materialPages.length + mediaPages.length)
   + ' контентных HTML-страниц, получено ' + contentPages.length);
 ok(stands.length === 52, 'ожидалось 52 учебных маршрута, получено ' + stands.length);
 ok(exists('assets/offline.html'), 'нет автономной страницы для офлайн-перехода');
@@ -62,7 +64,7 @@ ok(exists('assets/offline.html'), 'нет автономной страницы 
   ok((feed.match(/<item>/g) || []).length > 0, 'feed.xml: лента пуста');
 }
 
-for (const manifest of ['blog/posts.json', 'articles/posts.json']) {
+for (const manifest of ['blog/posts.json', 'articles/posts.json', 'media/posts.json']) {
   if (!exists(manifest)) continue;
   const posts = JSON.parse(read(manifest));
   const stubs = posts.filter((post) => {
@@ -100,6 +102,9 @@ const isAdminV19 = file === 'admin.html' && source.includes('/assets/home-v19.cs
      своя шапка, логотип с перебором слов и форма «прислать своё» на
      assets/blog.css (классы .med-*). */
   const isBlogMed = file === 'its.html' && source.includes('/assets/blog.css');
+  /* Материалы медиараздела (media/*.html) — те же токены blog.css, но другая разметка:
+     shell со своей шапкой med-header, без data-catalog-filter и без data-med-menu-open. */
+  const isMediaPage = file.startsWith('media/') && source.includes('/assets/blog.css');
   /* «О себе» и «Архив» переехали на язык главной: home-v19.css + about-v19.css, своя шапка hn-header без shell.js. */
   const isAboutV19 = ['about.html', 'archive.html'].includes(file) && source.includes('/assets/home-v19.css');
   /* Хабы учебных вселенных v27 живут на языке главной: home-v19.css + course.css, своя шапка hn-header без shell.js. */
@@ -164,6 +169,15 @@ ok(/http-equiv="refresh"/i.test(source) && (source.includes('url=/articles.html'
     ok(source.includes('/assets/blog.js'), file + ': не подключён скрипт раздела blog.js');
     ok(!source.includes('/assets/tokens.css') && !source.includes('/assets/base.css') && !source.includes('/assets/pages.css'), file + ': самостоятельная страница тянет чужие общие слои');
     ok(source.includes('<main id="content">'), file + ': main без id="content"');
+  } else if (isMediaPage) {
+    ok(source.includes('/assets/blog.css'), file + ': не подключён слой раздела «its — медиа» blog.css');
+    ok(read('assets/blog.css').includes('--med-'), 'blog.css: нет собственных токенов раздела (--med-*)');
+    ok(source.includes('class="med-header'), file + ': у страницы медиа нет своей шапки med-header');
+    ok(source.includes('class="med-skip"'), file + ': нет ссылки перехода к содержанию med-skip');
+    ok(exists('assets/blog.js'), 'нет скрипта assets/blog.js');
+    ok(source.includes('/assets/blog.js'), file + ': не подключён скрипт раздела blog.js');
+    ok(!source.includes('/assets/tokens.css') && !source.includes('/assets/base.css') && !source.includes('/assets/pages.css'), file + ': самостоятельная страница тянет чужие общие слои');
+    ok(/<main id="content"/.test(source), file + ': main без id="content"');
   } else if (isAboutV19) {
     ok(source.includes('/assets/home-v19.css'), file + ': не подключён слой главной home-v19.css');
     ok(source.includes('/assets/about-v19.css'), file + ': не подключён слой страниц about-v19.css');
@@ -194,7 +208,7 @@ ok(/http-equiv="refresh"/i.test(source) && (source.includes('url=/articles.html'
   ok((source.match(/<h1\b/g) || []).length === 1, file + ': ожидался ровно один H1');
   ok(source.includes('lang="ru"'), file + ': не задан язык документа');
   if (isArtV23) ok(source.includes('class="art-skip"'), file + ': нет ссылки перехода к содержанию art-skip');
-  ok(source.includes('skip-link') || ((isHomeV19 || isHubV27 || isAboutV19) && source.includes('hn-skip')) || (isArtV23 && source.includes('art-skip')) || (isPrjV24 && source.includes('prj-skip')) || isExplainersV19 || isFaqV19 || isRedirectPage || isStandV19 || isServiceV19 || isArchiveV19 || isAdminV19 || (isBlogMed && source.includes('med-skip')),
+  ok(source.includes('skip-link') || ((isHomeV19 || isHubV27 || isAboutV19) && source.includes('hn-skip')) || (isArtV23 && source.includes('art-skip')) || (isPrjV24 && source.includes('prj-skip')) || isExplainersV19 || isFaqV19 || isRedirectPage || isStandV19 || isServiceV19 || isArchiveV19 || isAdminV19 || (isBlogMed && source.includes('med-skip')) || (isMediaPage && source.includes('med-skip')),
     file + ': нет ссылки перехода к содержимому');
   ok(/<nav\b/.test(source), file + ': нет семантической навигации');
   ok(!/\sstyle="/.test(source), file + ': остались inline-стили');

@@ -1,0 +1,87 @@
+/* ==========================================================================
+   itsliventsev · media-quiz.js — интерактивный квиз на странице материала.
+   - клик по варианту фиксирует ответ: верный — зелёный, неверный — красный,
+     сразу показывает правильный и короткую разборку;
+   - показывается прогресс (счётчик вопросов и шкала);
+   - в конце — итог с рейтингом и кнопкой «пройти заново»;
+   - без JS контент доступен: страница несёт разборку в <noscript>,
+     а кнопки не нажимаются молча (поведение вразметке скрыта).
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  var root = document.querySelector('[data-med-quiz]');
+  if (!root) return;
+
+  var questions = Array.prototype.slice.call(root.querySelectorAll('.med-quiz-q[data-answer]'));
+  if (!questions.length) return;
+
+  var total = questions.length;
+  var answered = 0;
+  var correct = 0;
+  var bar = root.querySelector('.med-quiz-bar i');
+  var counter = root.querySelector('[data-quiz-counter]');
+  var scoreCard = root.querySelector('.med-quiz-score');
+  var scoreNum = root.querySelector('.med-quiz-score-num');
+  var scoreTier = root.querySelector('.med-quiz-score-tier');
+  var scoreNote = root.querySelector('.med-quiz-score-note');
+  var restart = root.querySelector('.med-quiz-restart');
+
+  var tierFor = function (value) {
+    var share = value / total;
+    if (share === 1) return ['Безупречно', 'Ты знаешь медиа лучше редакции — давай всё заново, шутки в сторону.'];
+    if (share >= 0.75) return ['Хорошо', 'Знаете тему. Остался последний рывок — повтори разбор и запиши его.'];
+    if (share >= 0.5) return ['Неплохо', 'Есть база, но где-то не так помнились даты. Открой разбор после квоста — это лучшее решение.'];
+    return ['Только начинаешь', 'Без обид: квизы — это точная карта незнаний. Перечитай разбор — он коротко объясняет и цифры, и даты.'];
+  };
+
+  var update = function () {
+    if (bar) bar.style.width = ((answered / total) * 100).toFixed(1) + '%';
+    if (counter) counter.textContent = 'Отвечено: ' + answered + ' из ' + total;
+  };
+
+  var renderScore = function () {
+    var tier = tierFor(correct);
+    if (scoreNum) scoreNum.textContent = correct + ' / ' + total;
+    if (scoreTier) scoreTier.textContent = tier[0];
+    if (scoreNote) scoreNote.textContent = tier[1];
+    if (scoreCard) scoreCard.classList.add('is-shown');
+    if (restart) restart.hidden = false;
+    try {
+      var best = parseInt(window.localStorage.getItem('its-quiz-best') || '0', 10) || 0;
+      if (correct > best) window.localStorage.setItem('its-quiz-best', String(correct));
+    } catch (error) { /* приватный режим — рекорд не нужен */ }
+  };
+
+  var answer = function (question, button, index) {
+    if (question.classList.contains('is-answered')) return;
+    question.classList.add('is-answered');
+    var correctIndex = Number(question.getAttribute('data-answer'));
+    var isRight = index === correctIndex;
+    var buttons = question.querySelectorAll('.med-quiz-opt');
+    Array.prototype.forEach.call(buttons, function (btn) { btn.disabled = true; });
+    buttons[correctIndex].classList.add('med-quiz-opt--correct');
+    if (!isRight) button.classList.add('med-quiz-opt--wrong');
+    var why = question.querySelector('.med-quiz-why');
+    if (why) why.classList.add('is-shown');
+    answered += 1;
+    if (isRight) correct += 1;
+    update();
+    if (answered === total) renderScore();
+  };
+
+  Array.prototype.forEach.call(questions, function (question) {
+    var buttons = question.querySelectorAll('.med-quiz-opt');
+    Array.prototype.forEach.call(buttons, function (button, index) {
+      button.addEventListener('click', function () { answer(question, button, index); });
+    });
+  });
+
+  if (restart) {
+    restart.addEventListener('click', function () {
+      window.location.reload();
+    });
+  }
+
+  update();
+})();
