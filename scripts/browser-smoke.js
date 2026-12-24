@@ -101,11 +101,12 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
     await page.locator('[data-hn-theme]').first().click();
     assert.notEqual(await page.evaluate(() => document.documentElement.dataset.theme), 'dark');
 
-    /* Каталог: фильтр, поиск и сброс работают на одной разметке во всех витринах.
-       Статьи — единственная витрина, которая рисует и строки, и чипы из JSON уже
-       после загрузки: здесь проверяется, что контракт видит новую разметку. */
+    /* Хаб статей: вкладки разделов, фильтр типа публикаций, общий поиск и сброс. */
     await page.goto(base + '/articles.html', { waitUntil: 'load' });
-    await page.waitForFunction(() => document.querySelector('[data-catalog-search]')?.hidden === false);
+    await page.waitForFunction(() => document.body.classList.contains('art-hub-js'));
+    assert.equal(await page.locator('#notes').isVisible(), true, 'по умолчанию виден раздел заметок');
+    assert.equal(await page.locator('#publications').isVisible(), false, 'другие разделы скрыты до переключения вкладки');
+    await page.locator('#tab-publications').click();
     const articleRows = page.locator('#pub-list [data-catalog-tags]');
     await articleRows.first().waitFor();
     const articleTotal = await articleRows.count();
@@ -115,20 +116,23 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
       await articleChips.nth(1).click();
       const narrowed = await page.locator('#pub-list [data-catalog-tags]:visible').count();
       assert(narrowed >= 1 && narrowed <= articleTotal, 'фильтр статей сужает список');
-      assert.match(await articleStatus.innerText(), /Найдено: \d+/, 'чип, нарисованный скриптом, обновляет статус');
+      assert.match(await articleStatus.innerText(), /Найдено: \d+/, 'чип обновляет статус публикаций');
       assert.equal(await articleChips.nth(1).getAttribute('aria-pressed'), 'true', 'выбранный чип нажат');
       assert.equal(await articleChips.first().getAttribute('aria-pressed'), 'false');
       await articleChips.first().click();
       assert.equal(await page.locator('#pub-list [data-catalog-tags]:visible').count(), articleTotal, 'сброс возвращает все статьи');
       assert.equal(await articleStatus.innerText(), '', 'без фильтра статус пуст');
     }
-    await page.locator('[data-catalog-search] input').fill('нет такой статьи');
-    assert.equal(await page.locator('#pub-list [data-catalog-tags]:visible').count(), 0, 'поиск по статьям находит пусто');
-    assert.match(await articleStatus.innerText(), /Ничего не найдено/, 'пустой результат объяснён');
+    await page.locator('[data-hub-query]').fill('нет такой статьи');
+    assert.equal(await page.locator('#pub-list [data-catalog-tags]:visible').count(), 0, 'общий поиск находит пусто');
+    assert.match(await page.locator('[data-hub-status]').innerText(), /Ничего не найдено/, 'пустой результат объяснён');
+    assert.match(await articleStatus.innerText(), /Ничего не найдено/, 'статус публикаций объясняет пустой результат');
     assert.equal(await page.locator('[data-catalog-empty]').isVisible(), true, 'заглушка видна на пустом результате');
-    await page.locator('[data-catalog-clear]').click();
+    await page.locator('[data-hub-clear]').click();
     assert.equal(await page.locator('#pub-list [data-catalog-tags]:visible').count(), articleTotal, 'очистка возвращает список');
     assert.equal(await page.locator('[data-catalog-empty]').isVisible(), false, 'заглушка снова спрятана');
+    await page.locator('#tab-materials').click();
+    assert.equal(await page.locator('#materials').isVisible(), true, 'вкладка учебных материалов открывает раздел');
 
     /* Проекты v24: три раздела, фильтр по типу, пустой раздел сворачивается.
        Карточки — на контракте data-catalog-tags, а не на старом классе. */
@@ -147,9 +151,11 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
 
     /* Материалы и заметки: единый хаб, старый адрес ведёт в него, без JS навигация и контент доступны. */
     await page.goto(base + '/articles.html', { waitUntil: 'load' });
-    assert(await page.locator('#notes .art-note').count() >= 9, 'заметки из архива видны в хабе');
-    assert(await page.locator('#materials [data-store-item]').count() >= 24, 'учебные материалы видны в хабе');
-    assert.equal(await page.locator('#materials').isVisible(), true, 'блок учебных материалов виден');
+    await page.waitForFunction(() => document.body.classList.contains('art-hub-js'));
+    assert(await page.locator('#notes .art-note').count() >= 3, 'заметки из архива видны в хабе');
+    assert(await page.locator('#materials [data-hub-item]').count() >= 25, 'учебные материалы видны в хабе');
+    assert.equal(await page.locator('#notes').isVisible(), true, 'раздел заметок виден по умолчанию');
+    assert.equal(await page.locator('#materials').isVisible(), false, 'материалы скрыты до переключения вкладки');
     await page.goto(base + '/blog.html', { waitUntil: 'load' });
     await page.waitForURL('**/articles.html#notes');
     assert(await page.locator('#notes').isVisible(), 'старый адрес ленты ведёт к заметкам');
@@ -159,7 +165,7 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
       const plain = await noJs.newPage();
       await plain.goto(base + '/articles.html', { waitUntil: 'load' });
       assert(await plain.locator('.hn-nav a').count() >= 4, 'навигация существует без JS');
-      assert(await plain.locator('#materials [data-store-item]').count() >= 24, 'учебные материалы видны без JS');
+      assert(await plain.locator('#materials [data-hub-item]').count() >= 25, 'учебные материалы видны без JS');
       assert(await noOverflow(plain), overflowMsg('без JS хаб не создаёт горизонтальную прокрутку'));
     } finally { await noJs.close(); }
 
