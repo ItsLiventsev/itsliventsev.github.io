@@ -26,7 +26,8 @@ const SERVICE_PAGES = new Set([
   'stands/ops/index.html',
   'stands/ops/rewards.html',
   'stands/ops/crew-ops.html',
-  'stands/methodology.html'
+  'stands/methodology.html',
+  'stands/ai/index.html'
 ]);
 
 const UNIVERSES = ['stands/setpolis.html', 'stands/office/index.html', 'stands/ops/index.html'];
@@ -53,6 +54,7 @@ function stats() {
   const terms = (glossary.match(/class="glossary-item"/g) || []).length;
   const notes = walk('blog').filter(file => /^blog\/kn-[a-z0-9-]+\.html$/.test(file));
   return {
+    directions: 2,
     universes: UNIVERSES.filter(file => fs.existsSync(path.join(ROOT, file))).length,
     works: works.length,
     routes: routes.length,
@@ -69,6 +71,7 @@ module.exports = { stats, UNIVERSES, SERVICE_PAGES };
 if (require.main === module) {
   const value = stats();
   console.log(JSON.stringify({
+    directions: value.directions,
     universes: value.universes, works: value.works, routes: value.routes,
     terms: value.terms, notes: value.notes
   }, null, 1));

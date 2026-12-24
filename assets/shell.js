@@ -100,7 +100,8 @@
   const spaces = [
     { label: 'СетьПолис', href: '/stands/setpolis.html', tone: 'net', profileKey: 'stands-profile' },
     { label: 'ОфисПолис', href: '/stands/office/index.html', tone: 'office', profileKey: 'office-profile' },
-    { label: 'ДатаПолис', href: '/stands/ops/index.html', tone: 'ops', profileKey: 'ops-profile' }
+    { label: 'ДатаПолис', href: '/stands/ops/index.html', tone: 'ops', profileKey: 'ops-profile' },
+    { label: 'Искусственный интеллект', href: '/stands/ai/index.html', tone: 'ai', profileKey: 'ai-profile' }
   ];
   const networkResources = [
     { label: 'Тренажёры · 4 практикума', href: 'https://itsliventsev.github.io/netsys_trainer/' },

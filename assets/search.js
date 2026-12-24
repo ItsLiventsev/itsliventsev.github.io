@@ -32,7 +32,7 @@
   let index = null, loadingIndex = false, active = -1;
 
   const commands = [
-    { id: 'go-practice', label: 'Открыть практику', desc: 'три пространства · задания и автопроверка', icon: 'network', run: () => { location.href = '/stands/index.html'; } },
+    { id: 'go-practice', label: 'Открыть практику', desc: 'направление Сетевой администрирование · задания и автопроверка', icon: 'network', run: () => { location.href = '/stands/index.html'; } },
     { id: 'go-trainer', label: 'Открыть сетевые тренажёры', desc: '4 практикума · отдельный сайт', icon: 'network', run: () => { window.open(networkResources[0].href, '_blank', 'noopener'); } },
     { id: 'go-drive', label: 'Открыть хранилище', desc: '24 файла и инструкции · отдельный сайт', icon: 'archive', run: () => { window.open(networkResources[1].href, '_blank', 'noopener'); } },
     { id: 'go-projects', label: 'Перейти в «Проекты»', desc: '/projects.html', icon: 'projects', run: () => { location.href = '/projects.html'; } },

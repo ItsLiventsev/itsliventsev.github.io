@@ -37,6 +37,8 @@ assert.equal(Number(catalog[2]), numbers.works, 'каталог проектов
 
 /* 3. README описывает ровно эти числа */
 const references = read('README.md');
+assert.equal(numbers.directions, 2, 'site-stats должен считать 2 направления');
+assert(references.includes('2 направления'), 'README.md должен называть 2 направления');
 const flatReferences = references.replace(/\s+/g, ' ');
 const doc = flatReferences.match(/(\d+) пространства, (\d+) работ[а-яё]*, (\d+) маршрута, (\d+) термина/);
 assert(doc, 'в README.md должны быть перечислены все четыре числа');
