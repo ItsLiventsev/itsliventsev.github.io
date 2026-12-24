@@ -81,18 +81,35 @@
   }
 
   /* ----------------------------- Тема (светлая/тёмная) ----------------------------- */
+  function applyThemeChoice(theme) {
+    if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    else document.documentElement.removeAttribute('data-theme');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#111111' : '#fafaf7');
+  }
+  function systemPrefersDark() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
   function initTheme() {
-    // Theme belongs to the shared shell: engines only restore the saved choice.
-    try {
-      var saved = localStorage.getItem(THEME_KEY);
-      if (saved === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-      else document.documentElement.removeAttribute('data-theme');
-    } catch (e) { /* private mode */ }
+    // Тема принадлежит общей оболочке: без сохранённого выбора следуем системе.
+    var saved = null;
+    try { saved = localStorage.getItem(THEME_KEY); } catch (e) { /* private mode */ }
+    applyThemeChoice(saved === 'dark' || saved === 'light' ? saved : (systemPrefersDark() ? 'dark' : 'light'));
     window.addEventListener('storage', function (e) {
       if (e.key !== THEME_KEY) return;
-      if (e.newValue === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-      else document.documentElement.removeAttribute('data-theme');
+      applyThemeChoice(e.newValue === 'dark' ? 'dark' : 'light');
     });
+    if (window.matchMedia) {
+      var mq = window.matchMedia('(prefers-color-scheme: dark)');
+      var onSystemTheme = function (event) {
+        var current = null;
+        try { current = localStorage.getItem(THEME_KEY); } catch (e) { /* private mode */ }
+        if (current === 'dark' || current === 'light') return;
+        applyThemeChoice(event.matches ? 'dark' : 'light');
+      };
+      if (mq.addEventListener) mq.addEventListener('change', onSystemTheme);
+      else if (mq.addListener) mq.addListener(onSystemTheme);
+    }
   }
 
   /* ----------------------------- Мини-тест ----------------------------- */
