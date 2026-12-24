@@ -126,6 +126,15 @@
     });
   }
 
+  /* ── плашка «Тут используют роботов»: закрывается и запоминается в браузере ── */
+  var robotsOk = doc.querySelector('[data-med-robots-ok]');
+  if (robotsOk) {
+    robotsOk.addEventListener('click', function () {
+      root.classList.add('med-robots-dismissed');
+      try { window.localStorage.setItem('itsliventsev-robots-ok', '1'); } catch (e) {}
+    });
+  }
+
   /* ── появление при прокрутке ── */
   var revealNodes = Array.prototype.slice.call(doc.querySelectorAll('.med-reveal'));
   if (revealNodes.length && !reduceMotion && 'IntersectionObserver' in window) {
