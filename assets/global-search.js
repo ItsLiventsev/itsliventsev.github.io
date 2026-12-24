@@ -91,7 +91,8 @@
       a.appendChild(meta); a.appendChild(title); a.appendChild(text);
       li.appendChild(a); results.appendChild(li);
     });
-    if (!items.length) setStatus(note || 'Ничего не найдено — попробуйте другой запрос.');
+    if (!items.length) { setStatus(note || 'Ничего не найдено — попробуйте другой запрос.'); return; }
+    if (items.length > 10) setStatus('Найдено: ' + items.length + ' · показаны первые 10');
   }
   function runSearch() {
     if (!input) return;
@@ -120,8 +121,8 @@
       });
       found.sort(function (a, b) { return b.score - a.score || String(a.item.title).localeCompare(String(b.item.title), 'ru'); });
       if (!found.length) { results.textContent = ''; setStatus('Ничего не найдено — попробуйте другой запрос.'); return; }
-      setStatus('Найдено: ' + found.length + (found.length === 1 ? ' страница' : (found.length < 5 ? ' страницы' : ' страниц')));
       render(found.map(function (x) { return x.item; }), query);
+      if (found.length <= 10) setStatus('Найдено: ' + found.length + (found.length === 1 ? ' страница' : (found.length < 5 ? ' страницы' : ' страниц')));
     }).catch(function () {
       results.textContent = '';
       setStatus('Индекс недоступен — проверьте подключение и попробуйте ещё раз.');

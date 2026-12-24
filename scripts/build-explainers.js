@@ -103,11 +103,11 @@ function headerBar() {
   <div class="hn-wrap hn-header-inner">
     <a class="hn-brand" href="/">itsliventsev</a>
     <nav class="hn-nav" aria-label="Разделы сайта">
-      <a href="/#practice">Практика</a>
+      <a href="/stands/index.html">Практика</a>
       <a href="/#how">Как учиться</a>
       <a href="/explainers/index.html" aria-current="page">Объяснения</a>
-      <a href="/#projects">Проекты</a>
-      <a href="/#materials">Материалы</a>
+      <a href="/projects.html">Проекты</a>
+      <a href="/articles.html">Материалы</a>
     </nav>
     <div class="hn-header-actions">
       <a class="hn-btn hn-btn--accent hn-btn--sm hn-header-cta hn-tone--ink" href="/stands/setpolis.html">Начать учиться</a>
@@ -121,13 +121,13 @@ function headerBar() {
     </div>
   </div>
   <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
-    <a href="/#practice">Практика <span aria-hidden="true">→</span></a>
+    <a href="/stands/index.html">Практика <span aria-hidden="true">→</span></a>
     <a href="/#how">Как учиться <span aria-hidden="true">→</span></a>
     <a href="/explainers/index.html" aria-current="page">Объяснения <span aria-hidden="true">→</span></a>
-    <a href="/#projects">Проекты <span aria-hidden="true">→</span></a>
-    <a href="/#materials">Материалы <span aria-hidden="true">→</span></a>
+    <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
+    <a href="/articles.html">Материалы <span aria-hidden="true">→</span></a>
     <a href="/about.html">О себе <span aria-hidden="true">→</span></a>
-    <a href="/its.html">its — медиа · альфа</a>
+    <a href="/its.html">its</a>
     <a class="hn-btn hn-btn--accent" href="/stands/setpolis.html">Начать учиться</a>
   </nav>
 </header>`;

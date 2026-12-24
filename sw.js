@@ -1,5 +1,5 @@
 // Offline cache for the site. Keep cache names scoped to this application.
-const CACHE = 'itsliventsev-v85';
+const CACHE = 'itsliventsev-v87';
 const RUNTIME_CACHE = CACHE + '-runtime';
 const MAX_RUNTIME_ENTRIES = 120;
 // Минимальное ядро для офлайна: оболочка, шрифты и страница-заглушка.

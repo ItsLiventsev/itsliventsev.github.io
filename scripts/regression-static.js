@@ -761,7 +761,7 @@ if (homeIsV19) {
 }
 /* Секция «Студентам и преподавателям» делит материалы по роли и сохраняет
    все внешние учебные ссылки, которые были в прежнем блоке ресурсов. */
-for (const href of ['netsys_trainer', 'netsys_drive', 'buildin.ai', 'boards.yandex.ru', 'admin.html', 'faq.html', 'articles.html', 'projects/esports.html']) {
+for (const href of ['netsys_trainer', 'articles.html#materials', 'buildin.ai', 'boards.yandex.ru', 'admin.html', 'faq.html', 'articles.html', 'projects/esports.html']) {
   ok(home.includes(href), 'главная: потеряна ссылка ' + href);
 }
 ok(home.includes('Студентам') && home.includes('Преподавателям'), 'главная: блок «Студентам и преподавателям» потерял одну из ролей');

@@ -2,7 +2,7 @@
 /* ==========================================================================
    SEO-сборщик статического сайта.
    Идемпотентно обогащает <head> всех индексируемых HTML и генерирует:
-     - sitemap.xml  (абсолютные URL, приоритеты, lastmod из дат постов)
+     - sitemap.xml  (абсолютные URL, приоритеты, lastmod у всех страниц)
      - feed.xml     (RSS 2.0: заметки + статьи)
    Встраиваемый блок помечен маркерами SEO:AUTO — повторный запуск
    заменяет блок, а не дублирует теги. Ручные og:/twitter: meta удаляются
@@ -277,9 +277,8 @@ const sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
   ...sitemapEntries
     .sort((a, b) => (a.rel === 'index.html' ? -1 : b.rel === 'index.html' ? 1 : a.rel.localeCompare(b.rel)))
     .map((e) => {
-      const lastmod = e.date || (e.rel.endsWith('.html') && !e.rel.includes('/')
-        ? (latestByDir[Object.keys(latestByDir).find((d) => e.rel.startsWith(d))] || newestDate)
-        : '');
+      const dir = e.rel.includes('/') ? e.rel.split('/')[0] : '';
+      const lastmod = e.date || (dir ? (latestByDir[dir] || newestDate) : newestDate);
       return [
         '  <url>',
         `    <loc>${esc(e.url)}</loc>`,
