@@ -1,23 +1,16 @@
-﻿// Offline cache for the site. Keep cache names scoped to this application.
-const CACHE = 'itsliventsev-v83';
+// Offline cache for the site. Keep cache names scoped to this application.
+const CACHE = 'itsliventsev-v84';
 const RUNTIME_CACHE = CACHE + '-runtime';
 const MAX_RUNTIME_ENTRIES = 120;
+// Минимальное ядро для офлайна: оболочка, шрифты и страница-заглушка.
+// Остальные страницы и ассеты попадают в рантайм-кэш после первого визита.
 const PRECACHE = [
-  '/', '/index.html', '/assets/offline.html',
-  '/assets/tokens.css', '/assets/base.css', '/assets/pages.css', '/assets/home.css', '/assets/home-v19.css', '/assets/about-v19.css', '/assets/home-v19.js', '/assets/articles.css', '/assets/projects.css', '/assets/projects.js', '/assets/cases.css', '/assets/knowledge.css', '/assets/course.css',
-  '/assets/shell.js', '/assets/search.js', '/assets/catalog.js', '/assets/feed.js', '/assets/home-reading.js',
-  '/assets/search-index.json', '/assets/data/activity.json', '/articles/posts.json',
-  '/assets/fonts/unbounded-cyrillic-wght.woff2', '/assets/fonts/unbounded-latin-wght.woff2',
+  '/', '/assets/offline.html',
+  '/assets/home-v19.css', '/assets/home-v19.js', '/assets/sw-register.js',
+  '/assets/global-search.css', '/assets/global-search.js',
   '/assets/fonts/golos-text-cyrillic-wght-normal.woff2', '/assets/fonts/golos-text-latin-wght-normal.woff2',
-  '/assets/fonts/jetbrains-mono-cyrillic-wght.woff2', '/assets/fonts/jetbrains-mono-latin-wght.woff2',
-  '/assets/fonts/media/onest-cyrillic-wght.woff2', '/assets/fonts/media/onest-latin-wght.woff2',
-  '/assets/icons.svg', '/assets/route-field.svg', '/assets/favicon.svg', '/favicon.ico',
-  '/projects.html', '/articles.html', '/its.html', '/blog.html', '/archive.html',
-  '/stands/index.html', '/faq.html', '/sitemap.html', '/site.webmanifest',
-  '/about.html', '/explainers/index.html', '/explainers.html', '/explainers/podseti.html', '/explainers/dhcp-dora.html', '/explainers/put-paketa.html',
-  '/explainers/tag-8021q.html', '/explainers/tablitsa-marshrutov.html',
-  '/assets/explainers.css', '/assets/explainers.js',
-  '/assets/blog.css', '/assets/blog.js', '/assets/admin-v19.css'
+  '/assets/fonts/unbounded-cyrillic-wght.woff2', '/assets/fonts/unbounded-latin-wght.woff2',
+  '/assets/icons.svg', '/assets/favicon.svg', '/favicon.ico', '/site.webmanifest'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache =>
@@ -51,13 +44,15 @@ self.addEventListener('fetch', event => {
     } catch (_) {
       const cache = await caches.open(CACHE);
       const runtime = await caches.open(RUNTIME_CACHE);
-      const cached = await runtime.match(request) || await cache.match(request);
-      if (cached) return cached;
-      // HTML uses ?v= cache busters while the installation cache uses clean paths.
-      if (url.pathname.startsWith('/assets/') && /\.(?:js|css)$/.test(url.pathname) && url.searchParams.has('v') && [...url.searchParams.keys()].every(key => key === 'v')) {
-        const versionless = await cache.match(url.pathname);
-        if (versionless) return versionless;
+      let cached = await runtime.match(request) || await cache.match(request);
+      if (!cached && request.mode === 'navigate' && url.pathname === '/index.html') cached = await cache.match('/');
+      if (!cached) {
+        // HTML uses ?v= cache busters while the installation cache uses clean paths.
+        if (url.pathname.startsWith('/assets/') && /\.(?:js|css)$/.test(url.pathname) && url.searchParams.has('v') && [...url.searchParams.keys()].every(key => key === 'v')) {
+          cached = await runtime.match(url.pathname) || await cache.match(url.pathname);
+        }
       }
+      if (cached) return cached;
       if (request.mode === 'navigate') {
         const offline = await cache.match('/assets/offline.html');
         if (offline) return offline;

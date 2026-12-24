@@ -73,6 +73,10 @@
       if (open) mobile.removeAttribute('hidden'); else mobile.setAttribute('hidden', '');
       menuOpen.setAttribute('aria-expanded', open ? 'true' : 'false');
       menuOpen.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+      if (open) {
+        var firstItem = mobile.querySelector('a, button');
+        if (firstItem) firstItem.focus();
+      }
     };
     menuOpen.addEventListener('click', function () { setMenu(mobile.hasAttribute('hidden')); });
     mobile.addEventListener('click', function (event) { if (event.target.closest('a')) setMenu(false); });

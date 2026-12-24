@@ -28,6 +28,10 @@
       mobile.hidden = !open;
       menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
       menuBtn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+      if (open) {
+        var firstItem = mobile.querySelector('a, button');
+        if (firstItem) firstItem.focus();
+      }
     };
     menuBtn.addEventListener('click', function () {
       setMenu(mobile.hidden);

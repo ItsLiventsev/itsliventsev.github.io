@@ -57,7 +57,7 @@ async function request(url, mode = 'cors') {
 }
 (async () => {
   await lifecycle('install'); assert(skipped);
-  assert(stores.get(CURRENT_CACHE).has(normalize('/index.html'))); // one failed file does not discard the rest
+  assert(stores.get(CURRENT_CACHE).has(normalize('/'))); // one failed file does not discard the rest
   await lifecycle('activate'); assert(claimed);
   for (let version = 1; version < current; version += 1) {
     assert(!stores.has('itsliventsev-v' + version), 'старый кэш v' + version + ' должен быть удалён');
@@ -66,12 +66,12 @@ async function request(url, mode = 'cors') {
   assert(stores.has('unrelated-app'), 'чужие кэши не трогаем');
   let response = await request('https://site.test/missing.js');
   assert.equal(response.status, 503); assert.match(response.headers.get('content-type'), /text\/plain/);
-  response = await request('https://site.test/assets/base.css?v=1'); assert.equal(await response.text(), '/assets/base.css');
-  for (const sheet of ['home.css', 'cases.css']) {
-    response = await request('https://site.test/assets/' + sheet + '?v=hash');
-    assert.equal(await response.text(), '/assets/' + sheet, sheet + ': офлайн-слой должен быть в прекеше');
-  }
-  response = await request('https://site.test/assets/base.css?v=1&other=2'); assert.equal(response.status, 503);
+  response = await request('https://site.test/assets/home-v19.css?v=1'); assert.equal(await response.text(), '/assets/home-v19.css');
+  response = await request('https://site.test/assets/global-search.css?v=hash');
+  assert.equal(await response.text(), '/assets/global-search.css', 'global-search.css: офлайн-слой должен быть в прекеше');
+  response = await request('https://site.test/assets/offline.html'); assert.equal(await response.text(), '/assets/offline.html');
+  response = await request('https://site.test/assets/home-v19.css?v=1&other=2'); assert.equal(response.status, 503);
+  response = await request('https://site.test/index.html', 'navigate'); assert.equal(await response.text(), '/');
   response = await request('https://site.test/unknown', 'navigate'); assert.equal(await response.text(), '/assets/offline.html');
   assert.equal(await request('https://api.github.com/repos/example'), null);
   network = async () => new Response('fresh');
@@ -80,9 +80,9 @@ async function request(url, mode = 'cors') {
   assert(!stores.get(RUNTIME_CACHE).has(normalize('/test-0.js')));
   network = async () => { throw Error('offline'); };
   response = await request('https://site.test/test-129.js'); assert.equal(await response.text(), 'fresh');
-  response = await request('https://site.test/articles/posts.json'); assert.equal(await response.text(), '/articles/posts.json');
-  response = await request('https://site.test/assets/home-reading.js?v=20261102r2'); assert.equal(await response.text(), '/assets/home-reading.js');
-  response = await request('https://site.test/assets/shell.js?v=new'); assert.equal(await response.text(), '/assets/shell.js');
+  response = await request('https://site.test/assets/home-v19.js?v=new'); assert.equal(await response.text(), '/assets/home-v19.js');
+  response = await request('https://site.test/assets/shell.js?v=new'); assert.equal(response.status, 503);
+  response = await request('https://site.test/articles/posts.json'); assert.equal(response.status, 503);
   assert((await message('GET_CACHE_SIZE')).count > 120);
   assert((await message('CLEAR_CACHE')).cleared);
   response = await request('https://site.test/unknown', 'navigate'); assert.equal(await response.text(), '/assets/offline.html');

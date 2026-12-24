@@ -112,4 +112,21 @@ for (const [theme, palette] of [['light', light], ['dark', dark]]) {
     assert(ratio(solid, palette.surface) >= 4.5, `${theme}: ${name} на surface ниже 4.5:1`);
   }
 }
-console.log(`Palette OK: OKLCH v18 «Импульс», 5 акцентов, контраст ≥4.5:1 в обеих темах (accent ${ratio(light.accent, light.paper).toFixed(2)} / ${ratio(dark.accent, dark.paper).toFixed(2)}, ink ${ratio(light.ink, light.paper).toFixed(2)} / ${ratio(dark.ink, dark.paper).toFixed(2)})`);
+
+// Медиа-раздел использует отдельную тёмную палитру --med-* в assets/blog.css.
+// Проверяем её токены теми же порогами WCAG AA (≥ 4.5:1), что и основную тему.
+{
+  const blog = fs.readFileSync('assets/blog.css', 'utf8');
+  const med = Object.fromEntries([...blog.matchAll(/--med-([\w-]+):\s*(#[0-9a-fA-F]{6})\s*;/g)].map(m => [m[1], m[2]]));
+  for (const name of ['bg', 'bg-2', 'surface', 'ink', 'ink-2', 'muted', 'faint', 'lime']) {
+    assert(med[name], 'blog.css: нет токена --med-' + name);
+  }
+  for (const bg of ['bg', 'bg-2', 'surface']) {
+    for (const fg of ['ink', 'ink-2', 'muted', 'faint']) {
+      const value = ratio(med[fg], med[bg]);
+      assert(value >= 4.5, `медиа: --med-${fg} на --med-${bg} = ${value.toFixed(2)} < 4.5`);
+    }
+    assert(ratio(med.lime, med[bg]) >= 4.5, `медиа: --med-lime на --med-${bg} ниже 4.5:1`);
+  }
+}
+console.log(`Palette OK: OKLCH v18 «Импульс» + медиа-палитра, 5 акцентов, контраст ≥4.5:1 в обеих темах (accent ${ratio(light.accent, light.paper).toFixed(2)} / ${ratio(dark.accent, dark.paper).toFixed(2)}, ink ${ratio(light.ink, light.paper).toFixed(2)} / ${ratio(dark.ink, dark.paper).toFixed(2)})`);

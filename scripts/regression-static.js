@@ -223,7 +223,7 @@ ok(/http-equiv="refresh"/i.test(source) && (source.includes('url=/articles.html'
   ok(/http-equiv="refresh"/i.test(source) || source.includes('prefers-color-scheme: dark'), file + ': тема не наследует системную настройку');
   for (const match of source.matchAll(/<img\b[^>]*>/gi)) {
     const tag = match[0];
-    ok(/\balt="/.test(tag) && /\bwidth="\d+"/.test(tag) && /\bheight="\d+"/.test(tag) && /\bloading="lazy"/.test(tag), file + ': изображению нужны alt, размеры и lazy loading');
+    ok(/\balt="/.test(tag) && /\bwidth="\d+"/.test(tag) && /\bheight="\d+"/.test(tag) && /(\bloading="lazy"|\bfetchpriority="high")/.test(tag), file + ': изображению нужны alt, размеры и lazy loading или fetchpriority=high для LCP');
   }
   if (file.startsWith('stands/') && !isPrjV24) {
     ok(source.includes('/assets/course.css'), file + ': учебная страница без course.css');
@@ -806,7 +806,7 @@ const office = read('scripts/build-office.js');
 ok(office.includes('assets/tokens.css') && office.includes('assets/shell.js') && !office.includes('workspace.css'), 'генератор ОфисПолиса не переведён на новую систему');
 ok(office.includes('prefers-color-scheme'), 'генератор ОфисПолиса: тема не наследует системную настройку');
 const sw = read('sw.js');
-ok(sw.includes('/assets/tokens.css') && sw.includes('/assets/shell.js') && !sw.includes('workspace'), 'service worker кэширует удалённые ассеты');
+ok(sw.includes('/assets/home-v19.css') && sw.includes('/assets/offline.html') && !sw.includes('/assets/shell.js') && !sw.includes('/assets/search-index.json'), 'service worker кэширует только ядро офлайн-оболочки');
 
 /* ── мост «теория ↔ практика» ──
    Связи хранятся в assets/data/topics.json, страницы собирает build-related.js.

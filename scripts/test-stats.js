@@ -42,9 +42,13 @@ const doc = flatReferences.match(/(\d+) пространства, (\d+) рабо
 assert(doc, 'в README.md должны быть перечислены все четыре числа');
 assert.deepEqual(doc.slice(1).map(Number), [numbers.universes, numbers.works, numbers.routes, numbers.terms],
   'README.md разошёлся с реальным счётом');
-const notesMention = flatReferences.match(/(\d+) заметки/);
-assert(notesMention, 'README.md должен называть число заметок');
-assert.equal(Number(notesMention[1]), numbers.notes, 'README.md расходится с числом заметок');
+if (numbers.notes === 0) {
+  assert(!/\b\d+ заметки\b/.test(flatReferences), 'README.md содержит устаревшее число заметок');
+} else {
+  const notesMention = flatReferences.match(/(\d+) заметки/);
+  assert(notesMention, 'README.md должен называть число заметок');
+  assert.equal(Number(notesMention[1]), numbers.notes, 'README.md расходится с числом заметок');
+}
 assert(references.includes('scripts/lib/site-stats.js'), 'README.md должен называть модуль, который считает числа');
 
 /* 4. Следов старого числа «42 работы» не осталось ни на сайте, ни в справке.
