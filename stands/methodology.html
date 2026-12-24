@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fafaf7">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#111111");}else{var c=document.querySelector("meta[name=theme-color]");if(c)c.setAttribute("content","#fafaf7");}}catch(e){}})();</script>
+<title>Методика агентного обучения · itsliventsev</title>
+<meta name="description" content="Как устроено агентное обучение в трёх вселенных: четыре фазы цикла, шесть форматов работы, Tutor-navigator без сервера и 95% сдачи по DoD.">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" href="/assets/fonts/unbounded-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/course.css?v=0e23dceb">
+<link rel="stylesheet" href="/assets/home-v19.css?v=f05442ff">
+<link rel="stylesheet" href="/assets/global-search.css?v=9bb5660c">
+  <!-- SEO:AUTO:START -->
+  <link rel="canonical" href="https://itsliventsev.github.io/stands/methodology.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="https://itsliventsev.github.io/assets/apple-touch-icon.png">
+  <link rel="manifest" href="https://itsliventsev.github.io/site.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="itsliventsev · заметки и статьи" href="https://itsliventsev.github.io/feed.xml">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="itsliventsev">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Методика агентного обучения · itsliventsev">
+  <meta property="og:description" content="Как устроено агентное обучение в трёх вселенных: четыре фазы цикла, шесть форматов работы, Tutor-navigator без сервера и 95% сдачи по DoD.">
+  <meta property="og:url" content="https://itsliventsev.github.io/stands/methodology.html">
+  <meta property="og:image" content="https://itsliventsev.github.io/assets/og-stands.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Методика агентного обучения · itsliventsev">
+  <meta name="twitter:description" content="Как устроено агентное обучение в трёх вселенных: четыре фазы цикла, шесть форматов работы, Tutor-navigator без сервера и 95% сдачи по DoD.">
+  <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og-stands.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Методика агентного обучения","description":"Как устроено агентное обучение в трёх вселенных: четыре фазы цикла, шесть форматов работы, Tutor-navigator без сервера и 95% сдачи по DoD.","url":"https://itsliventsev.github.io/stands/methodology.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://itsliventsev.github.io/stands/methodology.html"},"inLanguage":"ru-RU","author":{"@type":"Person","name":"itsliventsev","url":"https://itsliventsev.github.io/","sameAs":["https://github.com/ItsLiventsev"]},"publisher":{"@type":"Person","name":"itsliventsev"},"image":"https://itsliventsev.github.io/assets/og-stands.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"проекты","item":"https://itsliventsev.github.io/projects.html"},{"@type":"ListItem","position":3,"name":"учебные вселенные","item":"https://itsliventsev.github.io/stands/index.html"},{"@type":"ListItem","position":4,"name":"Методика агентного обучения","item":"https://itsliventsev.github.io/stands/methodology.html"}]}</script>
+  <!-- SEO:AUTO:END -->
+</head>
+<body class="hn hub-page">
+<a class="hn-skip" href="#content">перейти к содержанию</a>
+<header class="hn-header" data-hn-header>
+  <div class="hn-wrap hn-header-inner">
+    <a class="hn-brand" href="/">itsliventsev</a>
+    <nav class="hn-nav" aria-label="Разделы страницы">
+      <a href="/stands/index.html">Пространства</a>
+      <a href="/stands/methodology.html" aria-current="page">Методика</a>
+      <a href="/stands/glossary.html">Словарь</a>
+    </nav>
+    <div class="hn-header-actions">
+<a class="hn-header-all" href="/sitemap.html">Все разделы</a>
+      <a class="hn-btn hn-btn--accent hn-btn--sm hn-header-cta hn-tone--ink" href="/stands/setpolis.html">Начать учиться</a>
+      <button class="hn-iconbtn hn-theme" type="button" data-hn-theme aria-pressed="false" aria-label="Включить тёмную тему">
+        <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
+        <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
+      </button>
+      <button class="hn-iconbtn hn-menu-btn" type="button" data-hn-menu-open aria-expanded="false" aria-controls="hn-mobile" aria-label="Открыть меню">
+        <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы страницы" hidden>
+    <a href="/stands/index.html">Пространства <span aria-hidden="true">→</span></a>
+    <a href="/stands/methodology.html" aria-current="page">Методика <span aria-hidden="true">→</span></a>
+    <a href="/stands/glossary.html">Словарь <span aria-hidden="true">→</span></a>
+    <a class="hn-btn hn-btn--accent" href="/stands/setpolis.html">Начать учиться</a>
+<a href="/stands/index.html" aria-current="page">Практика <span aria-hidden="true">→</span></a>
+<a href="/explainers/index.html">Объяснения <span aria-hidden="true">→</span></a>
+<a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
+<a href="/articles.html">Материалы <span aria-hidden="true">→</span></a>
+<a href="/about.html">О себе <span aria-hidden="true">→</span></a>
+</nav>
+</header>
+<div data-ui-page>
+<main id="content">
+  <section class="hn-hero hn-tone--clay hn-has-next" id="top" aria-labelledby="hero-title">
+    <div class="hn-wrap hn-hero-inner">
+      <div class="hn-hero-grid hub-hero-grid">
+        <div class="hn-hero-copy">
+          <p class="hn-badge"><i aria-hidden="true"></i>методика · агентное обучение</p>
+          <h1 class="hn-hero-title" id="hero-title">Методика <span class="hn-hero-mark">агентного</span> обучения</h1>
+          <p class="hn-hero-lede">Три вселенные переосмыслены вокруг агента: <strong>методист</strong> подсказывает следующий шаг, <strong>курсоразработчик</strong> держит дорожную карту, <strong>веб-билдер</strong> собирает форматы, <strong>кодер</strong> держит проверку. Цикл — Понять → Сделать → Проверить → Разобрать.</p>
+          <div class="hn-hero-actions">
+            <a class="hn-btn hn-btn--accent hn-btn--lg" href="/stands/setpolis.html">Начать учиться <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-right"></use></svg></a>
+            <a class="hn-btn hn-btn--ghost hn-btn--lg" href="#phases">Четыре фазы</a>
+          </div>
+          <ul class="hn-hero-points" aria-label="Коротко о методике">
+            <li><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg><span>4 фазы цикла</span></li>
+            <li><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg>6 форматов</li>
+            <li><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg>tutor-navigator без сервера</li>
+            <li><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg>сдача по DoD 95%</li>
+          </ul>
+          <a class="hn-scroll" href="#phases">
+            <span class="hn-scroll-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>Дальше — четыре фазы</span>
+            <svg class="hn-icon hn-scroll-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-down"></use></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hn-section hn-tone--clay hn-has-next" id="phases" aria-labelledby="phases-title">
+    <div class="hn-wrap">
+      <div class="hn-head">
+        <div>
+          <p class="hn-eyebrow">01 · цикл</p>
+          <h2 class="hn-h2" id="phases-title">Четыре <span class="hn-mark">фазы</span> пути</h2>
+          <p class="hn-lede">Курсы трёх вселенных перешли с пяти спринтов на четыре фазы цикла «Понять → Сделать → Проверить → Разобрать». URL и номера работ остаются прежними — переименований нет; меняется только структура вокруг фаз.</p>
+        </div>
+        <span class="hn-link">2026 · пересборка</span>
+      </div>
+      <div class="hub-grid">
+        <div class="hub-card">
+          <span class="hub-card-num">01 · понять</span>
+          <h3>Понять</h3>
+          <p>Ученик разбирает короткую теорию, роль и ситуацию работы, легенду и то, что должно получиться. Проверяется, что маршрут совпадает с профилем и целями. Артефакт — чек-лист задачи.</p>
+        </div>
+        <div class="hub-card">
+          <span class="hub-card-num">02 · сделать</span>
+          <h3>Сделать</h3>
+          <p>Практика руками: конфиг, документ, сервис или заявка. Проверяется выполнение шагов работы, а не самооценка. Артефакт — решение: рабочий файл, запись или настроенный сервис.</p>
+        </div>
+        <div class="hub-card">
+          <span class="hub-card-num">03 · проверить</span>
+          <h3>Проверить</h3>
+          <p>Автотесты, тест и чек-лист показывают результат. Проверяется степень готовности по DoD — от 95%. Артефакт — тест и протокол проверки.</p>
+        </div>
+        <div class="hub-card">
+          <span class="hub-card-num">04 · разобрать</span>
+          <h3>Разобрать</h3>
+          <p>Честный разбор: что получилось, что нет, что повторить. Проверяется степень честности рефлексии. Артефакт — рефлексия, без которой зачёт не закрывается.</p>
+        </div>
+      </div>
+      <p class="hn-lede">Работа остаётся по прежнему адресу и номеру: циклами фаз кратно зашита только структура — фаза «Понять» открывает работы, «Разобрать» закрывает их.</p>
+    </div>
+  </section>
+
+  <section class="hn-section hn-tone--steel hn-has-next" id="formats" aria-labelledby="formats-title">
+    <div class="hn-wrap">
+      <div class="hn-head">
+        <div>
+          <p class="hn-eyebrow">02 · форматы</p>
+          <h2 class="hn-h2" id="formats-title">Шесть <span class="hn-mark">форматов</span> работы</h2>
+          <p class="hn-lede">Один и тот же цикл повторяется в шести форматах: от индивидуальной работы до war room и геймификации. У каждого — своё применение, награда и то, что проверяется.</p>
+        </div>
+        <span class="hn-link">6 форматов</span>
+      </div>
+      <div class="hub-grid">
+        <div class="hub-card"><span class="hub-card-num">F01 · индивидуально</span><h3>Индивидуально</h3><p>Когда — первая работа в фазе и простая задача. Награда — XP и уровень. Проверяется — результат работы и автотест.</p></div>
+        <div class="hub-card"><span class="hub-card-num">F02 · пара</span><h3>Пара (P2P)</h3><p>Когда — закрепление навыка и взаимное ревью. Награда — бонус пары и credit рецензента. Проверяется — чек-лист взаимной рецензии.</p></div>
+        <div class="hub-card"><span class="hub-card-num">F03 · группа</span><h3>Группа</h3><p>Когда — совместная задача, общий результат. Награда — суммарный XP группы. Проверяется — совместный результат и вклад ролей.</p></div>
+        <div class="hub-card"><span class="hub-card-num">F04 · бригада</span><h3>Бригада</h3><p>Смешанные трайбы, экипажи дежурств и бригады бюро. Когда — проекты и смены. Награда — место команды в рейтинге. Проверяется — результат экипажа и роль каждого.</p></div>
+        <div class="hub-card"><span class="hub-card-num">F05 · war room</span><h3>War room</h3><p>Когда — инцидент или дежурство. Награда — бонус инцидента. Проверяется — ход разбора, приоритезация шагов и время реакции.</p></div>
+        <div class="hub-card"><span class="hub-card-num">F06 · геймификация</span><h3>XP и неткоины</h3><p>XP, неткоины, PRP и рейтинг проверяющего. Когда — состятельно, непрерывно. Награда — точки прогресса и привилегии. Проверяется — честность проверки и качество решения.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hn-section hn-tone--plum hn-has-next" id="agent" aria-labelledby="agent-title">
+    <div class="hn-wrap">
+      <div class="hn-head">
+        <div>
+          <p class="hn-eyebrow">03 · агент</p>
+          <h2 class="hn-h2" id="agent-title">Tutor-navigator — <span class="hn-mark">агент-навигатор</span></h2>
+          <p class="hn-lede">Браузерный слой, который читает профиль из localStorage и помогает проходить цикл без преподавателя.</p>
+        </div>
+        <span class="hn-link">без сервера</span>
+      </div>
+      <div class="hub-block">
+        <p class="hub-text">Tutor-navigator — <strong>клиентский слой</strong>: он открывает сохранённый профиль, находит ближайшую фазу и шаг, показывает блокеры, подсказывает формат работы и приглашение к рефлексии.</p>
+        <ol class="hub-rules">
+          <li><span class="hub-rule-mark">localStorage</span><span>Читает профиль, прогресс и настройки — без переписывания в сеть: ничего не уходит на сервер.</span></li>
+          <li><span class="hub-rule-mark">Фаза / шаг</span><span>Показывает ближайшую фазу цикла и шаг внутри неё, начиная с «Понять», если профиль пуст.</span></li>
+          <li><span class="hub-rule-mark">Блокеры</span><span>Подсвечивает шаг, который намеренно блокирует прогресс, и объясняет, что нужно исправить.</span></li>
+          <li><span class="hub-rule-mark">Формат</span><span>Подсказывает, какой формат работы подходит под текущую задачу: индивидуально, пара или бригада.</span></li>
+          <li><span class="hub-rule-mark">Рефлексия</span><span>Приглашает к закрытию фазы «Разобрать» и оплачивает вклад в рефлексию — без неё зачёт не закрывается.</span></li>
+        </ol>
+        <p class="hub-hint">Без сервера, без API-ключа, без сетевых вызовов. Код — <code>agent-kit.js</code>: один ванильный скрипт, подключается одним тегом <code>&lt;script defer src="/assets/agent-kit.js?v=702934f7"&gt;&lt;/script&gt;</code> в каждой странице вселенных; страницы остаются читаемыми и навигабельными без него.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="hn-section hn-tone--olive hn-has-next" id="practice" aria-labelledby="practice-title">
+    <div class="hn-wrap">
+      <div class="hn-head">
+        <div>
+          <p class="hn-eyebrow">04 · тренд</p>
+          <h2 class="hn-h2" id="practice-title">Меньше теории — <span class="hn-mark">больше работ руками</span></h2>
+          <p class="hn-lede">Практика перестала быть «в конце главы»: теория сжимается до короткого введения, дальше — работа, проверка и рефлексия.</p>
+        </div>
+        <span class="hn-link">70 / 30 → больше практики</span>
+      </div>
+      <div class="hub-grid">
+        <div class="hub-card"><span class="hub-card-num">P01</span><h3>Доля теории падает</h3><p>Доля теории ушла с 70/30 к преимущественно практической композиции: несколько минут легенды — и руки в работе.</p></div>
+        <div class="hub-card"><span class="hub-card-num">P02</span><h3>Сдача по DoD</h3><p>Результат считается сданным только после автопроверки — минимум 95% выполнения критериев завершения работы.</p></div>
+        <div class="hub-card"><span class="hub-card-num">P03</span><h3>Цикл «проверить → разобрать»</h3><p>Сдача без рефлексии не закрывается: цикл проверка → рефлексия снова превращает результат в опыт.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hn-section hn-tone--clay" id="hub-links" aria-labelledby="hub-title">
+    <div class="hn-wrap">
+      <div class="hn-head"><div>
+        <p class="hn-eyebrow">05 · связки</p>
+        <h2 class="hn-h2" id="hub-title">Связь с <span class="hn-mark">хабом</span></h2>
+        <p class="hn-lede">С методикой работают три кабинета и общий словарь: каждая вселенная ведёт в свой роадмап, хаб — в общий обзор.</p>
+      </div></div>
+      <div class="hub-links">
+        <a href="/stands/setpolis.html"><span>СетьПолис</span><span aria-hidden="true">↗</span></a>
+        <a href="/stands/office/index.html"><span>ОфисПолис</span><span aria-hidden="true">↗</span></a>
+        <a href="/stands/ops/index.html"><span>ДатаПолис</span><span aria-hidden="true">↗</span></a>
+        <a href="/stands/index.html"><span>Хаб Пространства</span><span aria-hidden="true">↗</span></a>
+        <a href="/stands/glossary.html"><span>Словарь терминов</span><span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="hn-footer">
+  <div class="hn-wrap">
+    <div class="hn-footer-grid">
+      <div class="hn-footer-brand">
+        <a class="hn-brand" href="/">itsliventsev</a>
+        <p>Учебная практика по сетям, офисным системам и эксплуатации сервисов. Профиль и прогресс хранятся в браузере.</p>
+      </div>
+      <nav aria-label="Учёба">
+        <p class="hn-footer-caption">учёба</p>
+        <ul>
+          <li><a href="/stands/index.html">Пространства</a></li>
+          <li><a href="/stands/glossary.html">Словарь</a></li>
+          <li><a href="/explainers/index.html">Объяснения</a></li>
+          <li><a href="/articles.html">Заметки</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Практика">
+        <p class="hn-footer-caption">практика</p>
+        <ul>
+          <li><a href="/stands/setpolis.html">СетьПолис</a></li>
+          <li><a href="/stands/office/index.html">ОфисПолис</a></li>
+          <li><a href="/stands/ops/index.html">ДатаПолис</a></li>
+          <li><a href="/stands/methodology.html">Методика</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Служебные страницы">
+        <p class="hn-footer-caption">служебное</p>
+        <ul>
+          <li><a href="/faq.html">Вопросы и ответы</a></li>
+          <li><a href="/sitemap.html">Карта сайта</a></li>
+          <li><a href="/about.html">О себе</a></li>
+          <li><a href="/projects.html">Проекты</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hn-footer-bottom">
+      <span>© 2026 itsliventsev · учебная практика</span>
+      <time data-footer-updated></time>
+    </div>
+  </div>
+</footer>
+</div>
+<script src="/assets/home-v19.js?v=844d6443" defer></script>
+<script src="/assets/sw-register.js?v=0aec094c" defer></script>
+<script src="/assets/global-search.js?v=c04eac46" defer></script>
+</body>
+</html>

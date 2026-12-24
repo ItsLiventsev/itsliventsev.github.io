@@ -54,6 +54,12 @@
     try { cfg = JSON.parse(node.textContent); }
     catch (e) { showBootError('данные лабораторной', e); return; }
 
+    /* Фазы цикла «Понять → Сделать → Проверить → Разобрать»: старые спринты (1–5)
+       схлопнуты в четыре фазы. id и href работ не менялись. */
+    var SPRINT_TO_PHASE = { 1: 1, 2: 2, 3: 2, 4: 3, 5: 4 };
+    var PHASE_TITLE = { 1: 'Понять', 2: 'Сделать', 3: 'Проверить', 4: 'Разобрать' };
+    function phaseOf(sprint) { return SPRINT_TO_PHASE[sprint] || 1; }
+
     /* Без профиля страница остаётся читаемой: текст работы уже свёрстан
        статически (scripts/build-lab-static.js), интерактив подключается
        после входа. Раньше здесь стоял location.href на кабинет, и читатель
@@ -364,7 +370,7 @@
     var root = $('ops-root');
     root.innerHTML =
       '<div class="lk-progress-strip"><div class="xp-bar"><i id="ops-progress-bar" data-ws-value="0"></i></div><span class="xp-meta" id="ops-progress-label">—</span>' +
-      '<span class="kind-badge">спринт ' + cfg.sprint + ' · ' + esc(cfg.sprintTitle) + '</span></div>' +
+      '<span class="kind-badge">фаза ' + phaseOf(cfg.sprint) + ' · ' + PHASE_TITLE[phaseOf(cfg.sprint)] + '</span></div>' +
       briefHtml() + theoryHtml() + commandsHtml() + tasksHtml() + ticketHtml() + runbookHtml() + rcaHtml() + quizHtml() + reflectionHtml() + finishHtml();
     dropStatic();
 

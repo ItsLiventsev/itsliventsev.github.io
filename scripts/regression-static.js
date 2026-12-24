@@ -46,10 +46,10 @@ const mediaPages = contentPages.filter(file => file.startsWith('media/') && file
 const knowledgePages = contentPages.filter(file => (file === 'blog/topics.html'
   || /^blog\/topics\/[a-z-]+\.html$/.test(file) || /^blog\/[a-z0-9-]+\.html$/.test(file))
   && file !== 'blog/materials.html');
-ok(contentPages.length === 83 + knowledgePages.length + materialPages.length + mediaPages.length,
-  'ожидалось ' + (83 + knowledgePages.length + materialPages.length + mediaPages.length)
+ok(contentPages.length === 84 + knowledgePages.length + materialPages.length + mediaPages.length,
+  'ожидалось ' + (84 + knowledgePages.length + materialPages.length + mediaPages.length)
   + ' контентных HTML-страниц, получено ' + contentPages.length);
-ok(stands.length === 52, 'ожидалось 52 учебных маршрута, получено ' + stands.length);
+ok(stands.length === 53, 'ожидалось 53 учебных маршрута, получено ' + stands.length);
 ok(exists('assets/offline.html'), 'нет автономной страницы для офлайн-перехода');
 
 /* Лента не должна показывать редирект-заглушки: их файлы живут, чтобы старый
@@ -109,7 +109,7 @@ const isAdminV19 = file === 'admin.html' && source.includes('/assets/home-v19.cs
   const isAboutV19 = ['about.html', 'archive.html'].includes(file) && source.includes('/assets/home-v19.css');
   /* Хабы учебных вселенных v27 живут на языке главной: home-v19.css + course.css, своя шапка hn-header без shell.js. */
   const HN_WORK_PAGES = ['stands/lab-ios-basics.html', 'stands/lab-alt-basics.html', 'stands/lab-ip-subnet.html', 'stands/lab-cabling.html', 'stands/switch-ovs.html', 'stands/lab-vlan-cisco.html', 'stands/lab-intervlan.html', 'stands/lab-static-cisco.html', 'stands/lab-frr.html', 'stands/lab-nat-firewall.html', 'stands/dhcp-alt.html', 'stands/lab-ssh-sudo.html', 'stands/lab-dns-bind.html', 'stands/lab-netdoc.html', 'stands/lab-final.html', 'stands/office/office-docs.html', 'stands/office/office-scan.html', 'stands/office/office-sheets.html', 'stands/office/office-charts.html', 'stands/office/office-slides.html', 'stands/office/office-animation.html', 'stands/office/office-draw.html', 'stands/office/office-db.html', 'stands/office/office-monitor.html', 'stands/office/office-web.html', 'stands/ops/ops-install-alt.html', 'stands/ops/ops-install-win.html', 'stands/ops/ops-inventory.html', 'stands/ops/ops-samba-ad.html', 'stands/ops/ops-win-ad.html', 'stands/ops/ops-domain-join.html', 'stands/ops/ops-dns-time.html', 'stands/ops/ops-files.html', 'stands/ops/ops-web.html', 'stands/ops/ops-remote.html', 'stands/ops/ops-monitor.html', 'stands/ops/ops-backup.html', 'stands/ops/ops-log-audit.html', 'stands/ops/ops-net-tshoot.html', 'stands/ops/ops-security-change.html', 'stands/ops/ops-final.html'];
-  const isHubV27 = ['stands/index.html', 'stands/setpolis.html', 'stands/office/index.html', 'stands/ops/index.html'].concat(HN_WORK_PAGES).includes(file) && source.includes('/assets/home-v19.css');
+  const isHubV27 = ['stands/index.html', 'stands/setpolis.html', 'stands/office/index.html', 'stands/ops/index.html', 'stands/methodology.html'].concat(HN_WORK_PAGES).includes(file) && source.includes('/assets/home-v19.css');
   if (isHomeV19) {
     ok(source.includes('/assets/home-v19.css'), 'index.html: не подключён слой главной home-v19.css');
     ok(read('assets/home-v19.css').includes('--hn-'), 'home-v19.css: нет собственных токенов главной (--hn-*)');
@@ -227,7 +227,7 @@ ok(/http-equiv="refresh"/i.test(source) && (source.includes('url=/articles.html'
   }
   if (file.startsWith('stands/') && !isPrjV24) {
     ok(source.includes('/assets/course.css'), file + ': учебная страница без course.css');
-    if (file !== 'stands/index.html') ok(/data-ws-|class="(?:st-|ops-|office-|lab-|league-)/.test(source), file + ': учебная страница без хуков course.css');
+    if (file !== 'stands/index.html' && file !== 'stands/methodology.html') ok(/data-ws-|class="(?:st-|ops-|office-|lab-|league-)/.test(source), file + ': учебная страница без хуков course.css');
   }
   /* data-accent — мёртвый атрибут: ни один селектор и ни один скрипт его не
      читает, а значения разъехались (cocoa у двух страниц, amber у десяти). */
