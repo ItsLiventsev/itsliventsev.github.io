@@ -57,6 +57,45 @@
     if (qParam && firstInput) firstInput.value = qParam;
   }
 
+  /* Подсветка совпадений в карточках ленты «its»: <mark class="med-mark">. */
+  let lastHighlight = null;
+  const HIGHLIGHT_SELECTOR = '.med-card-title a, .med-story-title a, .med-mini-title a, .med-card-text, .med-story-text, .med-mini-text';
+  function highlight(all, words) {
+    if (!isMedPage) return;
+    const key = words.join(' ');
+    if (key === lastHighlight) return;
+    lastHighlight = key;
+    const pattern = words
+      .map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/е/g, '[её]'))
+      .filter(Boolean)
+      .join('|');
+    const re = pattern ? new RegExp('(' + pattern + ')', 'gi') : null;
+    for (const item of all) {
+      for (const el of item.querySelectorAll(HIGHLIGHT_SELECTOR)) {
+        if (el.dataset.medText === undefined) el.dataset.medText = el.textContent;
+        const original = el.dataset.medText;
+        if (!re) {
+          if (el.querySelector('.med-mark')) el.textContent = original;
+          continue;
+        }
+        el.textContent = '';
+        let last = 0;
+        let m;
+        re.lastIndex = 0;
+        while ((m = re.exec(original))) {
+          if (!m[0].length) { re.lastIndex += 1; continue; }
+          if (m.index > last) el.appendChild(document.createTextNode(original.slice(last, m.index)));
+          const mark = document.createElement('mark');
+          mark.className = 'med-mark';
+          mark.textContent = m[0];
+          el.appendChild(mark);
+          last = m.index + m[0].length;
+        }
+        if (last < original.length) el.appendChild(document.createTextNode(original.slice(last)));
+      }
+    }
+  }
+
   function update() {
     const panel = panelNode();
     const input = panel ? panel.querySelector('input') : null;
@@ -105,6 +144,8 @@
       /* Пишем только изменения: иначе правка текста сама будит наблюдатель. */
       if (status.textContent !== text) status.textContent = text;
     }
+
+    highlight(all, words);
 
     /* Состояние ленты «its» живет в адресе: ?tag=...&q=... — ссылкой можно поделиться. */
     if (isMedPage && urlParams && window.history && window.history.replaceState) {

@@ -88,10 +88,29 @@
     });
   });
 
-  if (restart) {
-    restart.addEventListener('click', function () {
-      window.location.reload();
+  var resetQuiz = function () {
+    answered = 0;
+    correct = 0;
+    questions.forEach(function (question) {
+      question.classList.remove('is-answered');
+      Array.prototype.forEach.call(question.querySelectorAll('.med-quiz-opt'), function (btn) {
+        btn.disabled = false;
+        btn.classList.remove('med-quiz-opt--correct', 'med-quiz-opt--wrong');
+      });
+      var why = question.querySelector('.med-quiz-why');
+      if (why) why.classList.remove('is-shown');
     });
+    if (scoreCard) scoreCard.classList.remove('is-shown');
+    if (bestEl) bestEl.hidden = true;
+    if (restart) restart.hidden = true;
+    update();
+    if (root.scrollIntoView) root.scrollIntoView();
+    var firstOpt = root.querySelector('.med-quiz-opt');
+    if (firstOpt && firstOpt.focus) firstOpt.focus();
+  };
+
+  if (restart) {
+    restart.addEventListener('click', resetQuiz);
   }
 
   update();
