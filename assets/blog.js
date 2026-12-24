@@ -102,6 +102,10 @@
   var form = doc.querySelector('[data-med-submit]');
   var state = doc.querySelector('[data-med-submit-state]');
   if (form) {
+    var linkField = form.elements['link'];
+    if (linkField) {
+      linkField.addEventListener('input', function () { linkField.removeAttribute('aria-invalid'); });
+    }
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       var read = function (name) {
@@ -117,6 +121,11 @@
         if (state) state.textContent = 'Заполните тему и пару слов по сути — иначе письмо получится пустым.';
         var topicField = form.elements['topic'];
         if (topicField && topicField.focus) topicField.focus();
+        return;
+      }
+      if (link && !/^https?:\/\/\S+$/i.test(link)) {
+        if (state) state.textContent = 'Ссылка должна начинаться с http:// или https:// — проверьте поле.';
+        if (linkField) { linkField.setAttribute('aria-invalid', 'true'); linkField.focus(); }
         return;
       }
       var subject = 'Материал для its · ' + (topic || kind);
@@ -310,7 +319,76 @@
       section.appendChild(title);
       section.appendChild(list);
       article.parentNode.insertBefore(section, article.nextSibling);
+
+      /* соседние материалы: предыдущий и следующий по порядку ленты */
+      var currentIndex = posts.indexOf(current);
+      if (currentIndex !== -1) {
+        var prevPost = posts[currentIndex - 1] || null;
+        var nextPost = posts[currentIndex + 1] || null;
+        if (prevPost || nextPost) {
+          var pager = doc.createElement('nav');
+          pager.className = 'med-pager';
+          pager.setAttribute('aria-label', 'Соседние материалы');
+          if (prevPost) {
+            var prevLink = doc.createElement('a');
+            prevLink.className = 'med-pager-link';
+            prevLink.href = '/media/' + prevPost.file;
+            var prevCap = doc.createElement('span'); prevCap.className = 'med-pager-cap'; prevCap.textContent = '← Предыдущий';
+            var prevName = doc.createElement('span'); prevName.className = 'med-pager-name'; prevName.textContent = prevPost.title;
+            prevLink.appendChild(prevCap); prevLink.appendChild(prevName);
+            pager.appendChild(prevLink);
+          }
+          if (nextPost) {
+            var nextLink = doc.createElement('a');
+            nextLink.className = 'med-pager-link med-pager-link--next';
+            nextLink.href = '/media/' + nextPost.file;
+            var nextCap = doc.createElement('span'); nextCap.className = 'med-pager-cap'; nextCap.textContent = 'Следующий →';
+            var nextName = doc.createElement('span'); nextName.className = 'med-pager-name'; nextName.textContent = nextPost.title;
+            nextLink.appendChild(nextCap); nextLink.appendChild(nextName);
+            pager.appendChild(nextLink);
+          }
+          article.parentNode.insertBefore(pager, section);
+        }
+      }
     }).catch(function () {});
+  }
+
+  /* «прочитано»: помечаем открытый материал и подсвечиваем его карточку в ленте */
+  var READ_KEY = 'itsliventsev-read';
+  function readStored() {
+    try {
+      var raw = window.localStorage.getItem(READ_KEY);
+      var list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) ? list : [];
+    } catch (e) { return []; }
+  }
+  var currentFile = decodeURIComponent(location.pathname).split('/').pop();
+  if (article) {
+    if (/\.html$/.test(currentFile)) {
+      var seenFiles = readStored();
+      if (seenFiles.indexOf(currentFile) === -1) {
+        seenFiles.push(currentFile);
+        try { window.localStorage.setItem(READ_KEY, JSON.stringify(seenFiles.slice(-60))); } catch (e) {}
+      }
+    }
+  } else {
+    var readFiles = readStored();
+    if (readFiles.length) {
+      Array.prototype.forEach.call(doc.querySelectorAll('a[href^="/media/"]'), function (link) {
+        var file = link.getAttribute('href').split('/').pop();
+        if (readFiles.indexOf(file) === -1) return;
+        var card = link.closest ? link.closest('article') : null;
+        if (!card || card.classList.contains('is-read')) return;
+        card.classList.add('is-read');
+        var meta = card.querySelector('.med-meta');
+        if (meta && !meta.querySelector('.med-read-mark')) {
+          var mark = doc.createElement('span');
+          mark.className = 'med-read-mark';
+          mark.textContent = 'прочитано';
+          meta.appendChild(mark);
+        }
+      });
+    }
   }
 
   /* кнопка «наверх»: появляется после прокрутки */

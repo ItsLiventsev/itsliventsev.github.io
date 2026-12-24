@@ -642,3 +642,23 @@ html.med-robots-dismissed .med-robots { display: none; }
 .med-related-meta { font-family: var(--med-mono); font-size: 10.5px; color: var(--med-faint); }
 a.med-badge:hover { color: var(--med-on-accent); filter: brightness(1.1); }
 @media (max-width: 900px) { .med-related-list { grid-template-columns: minmax(0, 1fr); } }
+
+/* ── «Прочитано» в ленте и переходы «предыдущий / следующий» ── */
+.med-read-mark { color: var(--med-lime); }
+.med-read-mark::before { content: "·"; margin: 0 6px 0 2px; color: var(--med-faint); }
+.is-read .med-card-title, .is-read .med-story-title, .is-read .med-mini-title { opacity: 0.62; }
+.is-read .med-cover-img { opacity: 0.6; }
+.med-pager { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding-top: 26px; }
+.med-pager-link { display: grid; gap: 6px; padding: 16px 18px; border-radius: 16px; background: var(--med-surface); border: 1px solid var(--med-line); transition: border-color 0.18s var(--med-ease); }
+.med-pager-link:hover { border-color: var(--med-line-2); }
+.med-pager-link--next { text-align: right; }
+.med-pager-cap { font-family: var(--med-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--med-lime); }
+.med-pager-name { font-family: var(--med-display); font-weight: 600; font-size: 15px; line-height: 1.3; letter-spacing: -0.01em; color: var(--med-ink); }
+
+/* ── Мобильная шапка: поиск не сжимается в пиктограмму, а уходит на вторую строку ── */
+@media (max-width: 720px) {
+  .med-header-in { flex-wrap: wrap; padding-block: 8px; row-gap: 8px; }
+  .med-tools { flex: 1 1 100%; justify-content: flex-end; }
+  .med-search { flex: 1 1 auto; max-width: none; }
+}
+@media (max-width: 720px) { .med-pager { grid-template-columns: minmax(0, 1fr); } }

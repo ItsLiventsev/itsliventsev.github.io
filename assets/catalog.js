@@ -142,6 +142,17 @@
     update();
   });
 
+  /* Esc в поле поиска — очистить запрос и вернуть полный список. */
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    const bar = panelNode();
+    const field = bar && bar.querySelector('input');
+    if (!field || document.activeElement !== field || !field.value) return;
+    event.stopPropagation();
+    field.value = '';
+    update();
+  });
+
   /* Списки и чипы дорисовывают скрипты (статьи из posts.json) — держим фильтр,
      статус и aria-pressed в согласии с тем, что реально лежит в разметке. */
   let queued = false;
