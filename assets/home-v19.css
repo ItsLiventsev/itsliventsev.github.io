@@ -64,7 +64,7 @@ body.hn {
   color-scheme: light;
 
   /* ——— Поверхности: чёрно-белая основа ——— */
-  --hn-bg: #fafaf7;
+  --hn-bg: #ffffff;
   --hn-surface: #ffffff;
   --hn-sunk: #f1f0eb;
   --hn-ink: #161616;
@@ -74,7 +74,7 @@ body.hn {
   --hn-line-2: #cfcdc5;
 
   /* ——— Мягкие нейтральные полосы секций ——— */
-  --hn-paper: #f3f2ed;
+  --hn-paper: #ffffff;
   --hn-panel: #f2f1ec;
   --hn-panel-2: #ffffff;
   --hn-panel-ink: #161616;
@@ -141,7 +141,7 @@ body.hn {
 html[data-theme="dark"] body.hn {
   color-scheme: dark;
 
-  --hn-bg: #111111;
+  --hn-bg: #000000;
   --hn-surface: #191919;
   --hn-sunk: #141414;
   --hn-ink: #f4f4f1;
@@ -150,7 +150,7 @@ html[data-theme="dark"] body.hn {
   --hn-line: #2c2c2c;
   --hn-line-2: #474747;
 
-  --hn-paper: #161616;
+  --hn-paper: #000000;
   --hn-panel: #1d1d1d;
   --hn-panel-2: #222222;
   --hn-panel-ink: #f4f4f1;
@@ -347,29 +347,13 @@ html[data-theme="dark"] .hn-theme .hn-icon-moon { display: none; }
 .hn-mobile a:not(.hn-btn):hover { color: var(--hn-muted); }
 .hn-mobile .hn-btn { width: 100%; margin-top: 16px; }
 
-/* ——— Первый экран: светлый, с лёгкой сеткой и мягким свечением ——— */
+/* ——— Первый экран: светлый, без фоновой сетки и свечения ——— */
 .hn-hero {
   position: relative; overflow: clip;
   background: var(--hn-bg); color: var(--hn-ink);
   /* В герое мягкое выделение — шалфейное, как маркер по слову в заголовке. */
   --hn-tone-soft: var(--hn-green-soft);
   padding-block: clamp(18px, 2.4vw, 32px) clamp(14px, 1.6vw, 20px);
-}
-.hn-hero::before {
-  content: ""; position: absolute; inset: -40% -10% auto 40%; height: 120%;
-  background:
-    radial-gradient(closest-side, color-mix(in srgb, var(--hn-tone-soft) 80%, transparent), transparent 70%),
-    radial-gradient(closest-side at 20% 80%, color-mix(in srgb, var(--hn-ochre-soft) 50%, transparent), transparent 70%);
-  pointer-events: none;
-}
-.hn-hero::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background-image:
-    linear-gradient(var(--hn-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--hn-line) 1px, transparent 1px);
-  background-size: 56px 56px; opacity: 0.55;
-  -webkit-mask-image: linear-gradient(180deg, #000, transparent 78%);
-  mask-image: linear-gradient(180deg, #000, transparent 78%);
 }
 .hn-hero-inner { position: relative; z-index: 1; }
 .hn-hero-grid {

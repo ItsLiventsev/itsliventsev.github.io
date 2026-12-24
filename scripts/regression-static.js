@@ -633,7 +633,7 @@ for (const file of ['projects/esports.html', 'projects/navigation.html']) {
     ok(/\.hn-eyebrow \{[\s\S]*?background: var\(--hn-tone\)/.test(homeStyles), 'главная v21: кикер-плашка на акценте секции');
     ok(/\.hn-header \{[\s\S]*?backdrop-filter: blur\(12px\)/.test(homeStyles), 'главная v19: стеклянная шапка с blur(12px)');
     ok(/-webkit-backdrop-filter/.test(homeStyles), 'главная v19: у backdrop-filter нет -webkit-префикса');
-    ok(/--hn-ink: #161616/.test(homeStyles) && /--hn-bg: #fafaf7/.test(homeStyles), 'главная v21: основа «Чёрно-белый класс»');
+    ok(/--hn-ink: #161616/.test(homeStyles) && /--hn-bg: #ffffff/.test(homeStyles), 'главная v21: основа «Чёрно-белый класс»');
     ok(/--hn-clay:/.test(homeStyles) && /--hn-olive:/.test(homeStyles) && /--hn-steel:/.test(homeStyles) && /--hn-plum:/.test(homeStyles) && /--hn-ochre:/.test(homeStyles) && /--hn-green-soft:/.test(homeStyles) && /--hn-panel:/.test(homeStyles), 'главная v21: акценты блоков');
     ok((journalIndex.match(/class="hn-(?:space-visual|ex-art|proj-visual)"/g) || []).length >= 12, 'главная v19: иллюстрации карточек на месте');
   } else {
