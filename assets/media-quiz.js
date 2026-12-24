@@ -62,6 +62,33 @@
       bestEl.textContent = 'Лучший результат: ' + best + ' / ' + total;
       bestEl.hidden = false;
     }
+    if (scoreCard && !scoreCard.querySelector('.med-quiz-share')) {
+      var shareBtn = document.createElement('button');
+      shareBtn.type = 'button';
+      shareBtn.className = 'med-btn med-btn--ghost med-btn--sm med-quiz-share';
+      var shareNote = document.createElement('span');
+      shareNote.className = 'med-quiz-share-state';
+      shareNote.setAttribute('role', 'status');
+      shareNote.setAttribute('aria-live', 'polite');
+      var canShare = typeof navigator.share === 'function';
+      shareBtn.textContent = canShare ? 'Поделиться результатом' : 'Скопировать результат';
+      shareBtn.addEventListener('click', function () {
+        var text = 'Мой результат в квизе its — медиа: ' + correct + ' из ' + total + '. ' + location.href.split('#')[0];
+        if (canShare) {
+          navigator.share({ title: document.title, text: text }).catch(function () {});
+          return;
+        }
+        var done = function () {
+          shareNote.textContent = 'Результат скопирован';
+          window.setTimeout(function () { shareNote.textContent = ''; }, 2500);
+        };
+        var fail = function () { shareNote.textContent = 'Не удалось скопировать — выделите текст вручную'; };
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fail);
+        else fail();
+      });
+      scoreCard.appendChild(shareBtn);
+      scoreCard.appendChild(shareNote);
+    }
   };
 
   var answer = function (question, button, index) {

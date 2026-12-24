@@ -410,6 +410,26 @@
     }).catch(function () {});
   }
 
+  /* счётчики материалов в чипах рубрик: «Кино 2», «все 13» */
+  if (!article) {
+    var countCards = Array.prototype.slice.call(doc.querySelectorAll('[data-catalog-tags]'));
+    Array.prototype.forEach.call(doc.querySelectorAll('.med-bar [data-catalog-filter]'), function (chip) {
+      var chipTag = (chip.dataset.catalogFilter || 'all').trim().toLowerCase();
+      if (chipTag === 'saved') return;
+      var chipCount = chipTag === 'all'
+        ? countCards.length
+        : countCards.filter(function (card) {
+          return (' ' + (card.dataset.catalogTags || '').toLowerCase() + ' ').indexOf(' ' + chipTag + ' ') !== -1;
+        }).length;
+      if (!chipCount) return;
+      var countNode = doc.createElement('span');
+      countNode.className = 'med-chip-n';
+      countNode.setAttribute('aria-hidden', 'true');
+      countNode.textContent = String(chipCount);
+      chip.appendChild(countNode);
+    });
+  }
+
   /* «прочитано»: помечаем открытый материал и подсвечиваем его карточку в ленте */
   var READ_KEY = 'itsliventsev-read';
   function readStored() {
@@ -484,7 +504,16 @@
   } else {
     var savedFiles = savedStored();
     var savedChip = doc.querySelector('[data-catalog-filter="saved"]');
-    if (savedChip) savedChip.hidden = savedFiles.length === 0;
+    if (savedChip) {
+      savedChip.hidden = savedFiles.length === 0;
+      if (savedFiles.length) {
+        var savedCount = doc.createElement('span');
+        savedCount.className = 'med-chip-n';
+        savedCount.setAttribute('aria-hidden', 'true');
+        savedCount.textContent = String(savedFiles.length);
+        savedChip.appendChild(savedCount);
+      }
+    }
     if (savedFiles.length) {
       Array.prototype.forEach.call(doc.querySelectorAll('a[href^="/media/"]'), function (link) {
         var file = link.getAttribute('href').split('/').pop();
