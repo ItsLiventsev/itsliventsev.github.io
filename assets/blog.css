@@ -262,10 +262,14 @@ body.med-page ::selection { background: var(--med-lime); color: var(--med-on-acc
 
 .med-tools { margin-left: auto; display: flex; align-items: center; gap: 8px; min-width: 0; flex: 0 1 auto; }
 .med-search { position: relative; display: flex; align-items: center; gap: 8px; height: 38px; width: clamp(150px, 17vw, 220px); padding: 0 9px 0 11px; border-radius: 11px; border: 0; background: var(--med-surface); transition: background-color 0.18s var(--med-ease), box-shadow 0.18s var(--med-ease); }
-.med-search:focus-within { box-shadow: 0 0 0 2px color-mix(in srgb, var(--med-lime) 55%, transparent); }
+.med-search:focus-within { background: var(--med-surface-2); box-shadow: 0 0 0 2px var(--med-lime); }
 .med-search-ico { width: 16px; height: 16px; color: var(--med-muted); }
 .med-search input { flex: 1; min-width: 0; height: 100%; background: none; border: 0; outline: none; font-size: 14px; color: var(--med-ink); }
+/* Внутри скруглённой плашки поиска общая focus-рамка с отступом давала вторую,
+   перекошенную рамку поверх контейнера — фокус показывает кольцо у .med-search. */
+.med-search input:focus-visible { outline: none; border-radius: 0; }
 .med-search input::placeholder { color: var(--med-faint); }
+.med-search-clear:focus-visible { outline-offset: 1px; }
 .med-search-clear { flex: none; width: 22px; height: 22px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; line-height: 1; color: var(--med-muted); }
 .med-search-clear:hover { color: var(--med-ink); background: var(--med-surface-2); }
 .med-menu-btn { display: none; }
@@ -608,3 +612,33 @@ html:not(.has-js) .med-quiz-static { display: grid; }
 .med-robots-ok { flex: none; }
 html.med-robots-dismissed .med-robots { display: none; }
 @media (max-width: 560px) { .med-robots-ok { width: 100%; } }
+
+/* ── Страница материала: прогресс чтения, «наверх», содержание, похожие, поделиться ── */
+.med-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 70; pointer-events: none; }
+.med-progress i { display: block; height: 100%; background: var(--med-lime); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.1s linear; }
+.med-top { position: fixed; right: 18px; bottom: calc(18px + var(--med-banner-h, 0px)); z-index: 65; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 14px; border-radius: 999px; background: var(--med-surface-2); color: var(--med-ink); border: 1px solid var(--med-line-2); font-family: var(--med-mono); font-size: 10.5px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity 0.2s var(--med-ease), transform 0.2s var(--med-ease), visibility 0.2s; }
+.med-top.is-on { opacity: 1; visibility: visible; transform: none; }
+.med-top:hover { background: var(--med-surface-3); }
+.med-toc { max-width: 680px; margin: 0 auto 28px; padding: 16px 20px; border-radius: 16px; background: var(--med-surface); border: 1px solid var(--med-line); }
+.med-toc-title { font-family: var(--med-mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--med-muted); margin-bottom: 8px; }
+.med-toc ol { display: grid; gap: 6px; counter-reset: medtoc; }
+.med-toc li { counter-increment: medtoc; }
+.med-toc a { display: inline-flex; gap: 10px; color: var(--med-ink-2); font-size: 15px; line-height: 1.45; }
+.med-toc a::before { content: counter(medtoc, decimal-leading-zero); font-family: var(--med-mono); font-size: 11px; color: var(--med-lime); padding-top: 3px; }
+.med-toc a:hover { color: var(--med-lime); }
+.med-share { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 26px; }
+.med-share-title { font-family: var(--med-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--med-muted); margin-right: 4px; }
+.med-share-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 6px 12px; border-radius: 10px; background: var(--med-surface); border: 1px solid var(--med-line); color: var(--med-ink-2); font-size: 13px; line-height: 1.2; cursor: pointer; transition: background-color 0.15s var(--med-ease), color 0.15s var(--med-ease); }
+.med-share-btn:hover { background: var(--med-surface-2); color: var(--med-ink); }
+.med-share-state { font-family: var(--med-mono); font-size: 11px; color: var(--med-lime); }
+.med-related { padding: 30px 0 46px; border-top: 1px solid var(--med-line); }
+.med-related-title { font-family: var(--med-display); font-weight: 700; font-size: clamp(1.3rem, 1.1rem + 0.8vw, 1.6rem); line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 16px; }
+.med-related-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.med-related-item { display: grid; align-content: start; gap: 8px; padding: 16px 18px; border-radius: 16px; background: var(--med-surface); border: 1px solid var(--med-line); transition: border-color 0.18s var(--med-ease), transform 0.18s var(--med-ease); }
+.med-related-item:hover { border-color: var(--med-line-2); transform: translateY(-2px); }
+.med-related-kicker { font-family: var(--med-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--tone, var(--med-lime)); }
+.med-related-name { font-family: var(--med-display); font-weight: 600; font-size: 16px; line-height: 1.3; letter-spacing: -0.015em; color: var(--med-ink); }
+.med-related-text { font-size: 13.5px; line-height: 1.5; color: var(--med-muted); }
+.med-related-meta { font-family: var(--med-mono); font-size: 10.5px; color: var(--med-faint); }
+a.med-badge:hover { color: var(--med-on-accent); filter: brightness(1.1); }
+@media (max-width: 900px) { .med-related-list { grid-template-columns: minmax(0, 1fr); } }

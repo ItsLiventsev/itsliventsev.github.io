@@ -133,12 +133,203 @@
 
   /* ── плашка «Тут используют роботов»: закрывается и запоминается в браузере ── */
   var robotsOk = doc.querySelector('[data-med-robots-ok]');
+  function updateBannerOffset() {
+    var banner = doc.querySelector('[data-med-robots]');
+    var height = banner && !root.classList.contains('med-robots-dismissed') ? Math.round(banner.getBoundingClientRect().height) : 0;
+    root.style.setProperty('--med-banner-h', height + 'px');
+  }
   if (robotsOk) {
     robotsOk.addEventListener('click', function () {
       root.classList.add('med-robots-dismissed');
       try { window.localStorage.setItem(CONFIG.robotsOkKey, '1'); } catch (e) {}
+      updateBannerOffset();
     });
   }
+  updateBannerOffset();
+  window.addEventListener('resize', updateBannerOffset);
+
+  /* ── страница материала: рубрика-ссылка, содержание, прогресс чтения, «поделиться», похожие ── */
+  var article = doc.querySelector('article.med-art');
+  var prose = article ? article.querySelector('.med-prose') : null;
+
+  /* бейдж рубрики в шапке статьи ведёт в ленту с включённым фильтром */
+  if (article) {
+    Array.prototype.forEach.call(article.querySelectorAll('.med-badges .med-badge--tone'), function (badge) {
+      var tag = (badge.textContent || '').trim();
+      if (!tag) return;
+      var link = doc.createElement('a');
+      link.className = badge.className;
+      link.href = '/its.html?tag=' + encodeURIComponent(tag) + '#feed';
+      link.textContent = tag;
+      badge.parentNode.replaceChild(link, badge);
+    });
+  }
+
+  /* содержание: по h2 статьи, если их хотя бы два */
+  if (prose) {
+    var heads = Array.prototype.slice.call(prose.querySelectorAll('h2'));
+    if (heads.length >= 2) {
+      var toc = doc.createElement('nav');
+      toc.className = 'med-toc';
+      toc.setAttribute('aria-label', 'Содержание');
+      var tocTitle = doc.createElement('p');
+      tocTitle.className = 'med-toc-title';
+      tocTitle.textContent = 'Содержание';
+      var tocList = doc.createElement('ol');
+      heads.forEach(function (heading, index) {
+        if (!heading.id) heading.id = 'section-' + (index + 1);
+        var item = doc.createElement('li');
+        var anchor = doc.createElement('a');
+        anchor.href = '#' + heading.id;
+        anchor.textContent = heading.textContent;
+        item.appendChild(anchor);
+        tocList.appendChild(item);
+      });
+      toc.appendChild(tocTitle);
+      toc.appendChild(tocList);
+      prose.parentNode.insertBefore(toc, prose);
+    }
+  }
+
+  /* прогресс чтения: тонкая полоса сверху, считается по высоте статьи */
+  if (article) {
+    var progress = doc.createElement('div');
+    progress.className = 'med-progress';
+    progress.setAttribute('aria-hidden', 'true');
+    var progressBar = doc.createElement('i');
+    progress.appendChild(progressBar);
+    doc.body.appendChild(progress);
+    var updateProgress = function () {
+      var rect = article.getBoundingClientRect();
+      var total = rect.height - window.innerHeight;
+      var done = total > 0 ? Math.min(1, Math.max(0, -rect.top / total)) : (rect.top < 0 ? 1 : 0);
+      progressBar.style.transform = 'scaleX(' + done.toFixed(3) + ')';
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    updateProgress();
+  }
+
+  /* «поделиться»: скопировать ссылку и быстрые ссылки в Telegram и VK */
+  if (article) {
+    var foot = article.querySelector('.med-art-foot');
+    if (foot) {
+      var share = doc.createElement('div');
+      share.className = 'med-share';
+      var shareTitle = doc.createElement('span');
+      shareTitle.className = 'med-share-title';
+      shareTitle.textContent = 'Поделиться';
+      share.appendChild(shareTitle);
+
+      var shareUrl = location.href.split('#')[0];
+      var copyBtn = doc.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'med-share-btn';
+      copyBtn.textContent = 'Скопировать ссылку';
+      var shareState = doc.createElement('span');
+      shareState.className = 'med-share-state';
+      shareState.setAttribute('role', 'status');
+      shareState.setAttribute('aria-live', 'polite');
+      copyBtn.addEventListener('click', function () {
+        var done = function () {
+          shareState.textContent = 'Ссылка скопирована';
+          window.setTimeout(function () { shareState.textContent = ''; }, 2500);
+        };
+        var fail = function () { shareState.textContent = 'Не удалось скопировать — скопируйте из адресной строки'; };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(done, fail);
+        } else { fail(); }
+      });
+      share.appendChild(copyBtn);
+
+      [['Telegram', 'https://t.me/share/url?url=' + encodeURIComponent(shareUrl) + '&text=' + encodeURIComponent(doc.title)],
+       ['VK', 'https://vk.com/share.php?url=' + encodeURIComponent(shareUrl)]].forEach(function (entry) {
+        var link = doc.createElement('a');
+        link.className = 'med-share-btn';
+        link.href = entry[1];
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = entry[0];
+        share.appendChild(link);
+      });
+      share.appendChild(shareState);
+      foot.parentNode.insertBefore(share, foot);
+    }
+  }
+
+  /* похожие материалы: из media/posts.json по общей рубрике, затем самые свежие */
+  if (article && typeof window.fetch === 'function') {
+    var TONES = { 'кино': 'orange', 'сериалы': 'cyan', 'игры': 'violet', 'аниме': 'pink', 'технологии': 'blue', 'интернет': 'mint' };
+    var here = decodeURIComponent(location.pathname).split('/').pop();
+    window.fetch('/media/posts.json').then(function (response) { return response.ok ? response.json() : []; }).then(function (posts) {
+      if (!Array.isArray(posts) || !posts.length) return;
+      var current = null;
+      posts.forEach(function (p) { if (p.file === here) current = p; });
+      var tags = (current && current.tags) || [];
+      if (!tags.length) {
+        var toneNode = article.querySelector('.med-badges .med-badge--tone');
+        if (toneNode) tags = [(toneNode.textContent || '').trim()];
+      }
+      var rest = posts.filter(function (p) { return p.file !== here && p.status !== 'draft'; });
+      var same = rest.filter(function (p) {
+        return (p.tags || []).some(function (t) { return tags.indexOf(t) !== -1; });
+      });
+      var others = rest.filter(function (p) { return same.indexOf(p) === -1; });
+      var picks = same.concat(others).slice(0, 3);
+      if (!picks.length) return;
+
+      var section = doc.createElement('section');
+      section.className = 'med-related';
+      section.setAttribute('aria-labelledby', 'med-related-title');
+      var title = doc.createElement('h2');
+      title.className = 'med-related-title';
+      title.id = 'med-related-title';
+      title.textContent = 'Читайте также';
+      var list = doc.createElement('div');
+      list.className = 'med-related-list';
+      picks.forEach(function (p) {
+        var card = doc.createElement('a');
+        var tag = (p.tags && p.tags[0]) || '';
+        card.className = 'med-related-item' + (TONES[tag] ? ' med-tone--' + TONES[tag] : '');
+        card.href = '/media/' + p.file;
+        var kicker = doc.createElement('span');
+        kicker.className = 'med-related-kicker';
+        kicker.textContent = tag || 'медиа';
+        var name = doc.createElement('span');
+        name.className = 'med-related-name';
+        name.textContent = p.title;
+        var text = doc.createElement('span');
+        text.className = 'med-related-text';
+        text.textContent = p.excerpt || '';
+        var meta = doc.createElement('span');
+        meta.className = 'med-related-meta';
+        meta.textContent = (p.date || '').split('-').reverse().join('.') + (p.readtime ? ' · ' + p.readtime : '');
+        card.appendChild(kicker); card.appendChild(name); card.appendChild(text); card.appendChild(meta);
+        list.appendChild(card);
+      });
+      section.appendChild(title);
+      section.appendChild(list);
+      article.parentNode.insertBefore(section, article.nextSibling);
+    }).catch(function () {});
+  }
+
+  /* кнопка «наверх»: появляется после прокрутки */
+  var topBtn = doc.createElement('button');
+  topBtn.type = 'button';
+  topBtn.className = 'med-top';
+  topBtn.setAttribute('aria-label', 'Наверх');
+  topBtn.textContent = '↑ Наверх';
+  doc.body.appendChild(topBtn);
+  topBtn.addEventListener('click', function () {
+    if (window.scrollTo) window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    else window.scrollTo(0, 0);
+  });
+  var toggleTop = function () {
+    var y = window.pageYOffset || doc.documentElement.scrollTop || 0;
+    topBtn.classList.toggle('is-on', y > 600);
+  };
+  window.addEventListener('scroll', toggleTop, { passive: true });
+  toggleTop();
 
   /* ── появление при прокрутке ── */
   var revealNodes = Array.prototype.slice.call(doc.querySelectorAll('.med-reveal'));

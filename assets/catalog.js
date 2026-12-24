@@ -43,6 +43,20 @@
 
   let active = 'all';
 
+  /* Лента «its» делится состоянием: /its.html?tag=кино&q=... открывает её уже отфильтрованной. */
+  const isMedPage = !!(document.body && document.body.classList.contains('med-page'));
+  let urlParams = null;
+  if (isMedPage && typeof URLSearchParams === 'function') {
+    try { urlParams = new URLSearchParams(window.location.search); } catch (e) { urlParams = null; }
+  }
+  if (urlParams) {
+    const tagParam = urlParams.get('tag');
+    if (tagParam && chipNodes().some(chip => (chip.dataset.catalogFilter || '') === tagParam)) active = tagParam;
+    const qParam = urlParams.get('q');
+    const firstInput = panelNode() && panelNode().querySelector('input');
+    if (qParam && firstInput) firstInput.value = qParam;
+  }
+
   function update() {
     const panel = panelNode();
     const input = panel ? panel.querySelector('input') : null;
@@ -89,6 +103,16 @@
           : 'Ничего не найдено. Попробуйте другой запрос.';
       /* Пишем только изменения: иначе правка текста сама будит наблюдатель. */
       if (status.textContent !== text) status.textContent = text;
+    }
+
+    /* Состояние ленты «its» живет в адресе: ?tag=...&q=... — ссылкой можно поделиться. */
+    if (isMedPage && urlParams && window.history && window.history.replaceState) {
+      const params = new URLSearchParams();
+      if (tag !== 'all') params.set('tag', tag);
+      if (input && input.value.trim()) params.set('q', input.value.trim());
+      const queryString = params.toString();
+      const nextUrl = window.location.pathname + (queryString ? '?' + queryString : '') + window.location.hash;
+      try { window.history.replaceState(null, '', nextUrl); } catch (e) {}
     }
   }
 
