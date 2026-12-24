@@ -149,9 +149,10 @@
       btn.className = 'site-search-open';
       btn.setAttribute('data-site-search-open', '');
       btn.setAttribute('aria-label', 'Поиск по сайту, Ctrl K');
+      btn.setAttribute('aria-keyshortcuts', 'Control+K');
       btn.setAttribute('aria-expanded', 'false');
       btn.title = 'Поиск по сайту (Ctrl+K)';
-      btn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg>';
+      btn.innerHTML = '<svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg>';
       host.insertBefore(btn, host.firstElementChild);
       btn.addEventListener('click', function () { openModal(btn); });
     }
