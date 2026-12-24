@@ -334,7 +334,8 @@
       }
 
       [['Telegram', 'https://t.me/share/url?url=' + encodeURIComponent(shareUrl) + '&text=' + encodeURIComponent(doc.title)],
-       ['VK', 'https://vk.com/share.php?url=' + encodeURIComponent(shareUrl)]].forEach(function (entry) {
+       ['VK', 'https://vk.com/share.php?url=' + encodeURIComponent(shareUrl)],
+       ['OK', 'https://connect.ok.ru/offer?url=' + encodeURIComponent(shareUrl) + '&title=' + encodeURIComponent(doc.title)]].forEach(function (entry) {
         var link = doc.createElement('a');
         link.className = 'med-share-btn';
         link.href = entry[1];
@@ -345,6 +346,20 @@
       });
       share.appendChild(shareState);
       foot.parentNode.insertBefore(share, foot);
+
+      /* сообщить об ошибке или опечатке: письмо с темой и ссылкой на материал */
+      var artHeading = article.querySelector('.med-art-title');
+      var artTitle = artHeading ? artHeading.textContent.trim() : doc.title;
+      var typo = doc.createElement('p');
+      typo.className = 'med-typo';
+      var typoText = doc.createElement('span');
+      typoText.textContent = 'Заметили ошибку или опечатку? ';
+      var typoLink = doc.createElement('a');
+      typoLink.href = 'mailto:livencev01@ya.ru?subject=' + encodeURIComponent('Опечатка в материале «' + artTitle + '»') + '&body=' + encodeURIComponent('\n\nСсылка: ' + shareUrl);
+      typoLink.textContent = 'Напишите нам';
+      typo.appendChild(typoText);
+      typo.appendChild(typoLink);
+      foot.parentNode.insertBefore(typo, foot);
     }
   }
 
