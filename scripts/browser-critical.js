@@ -66,26 +66,6 @@ function compare(before, after, label, viewportHeight) {
           console.log(`Critical CSS: ${viewport.width}px ${colorScheme}, hero before/after styles match`);
         } finally { release(); await context.close(); }
       }
-      for (const route of ['/blog/kn-dns.html', '/blog/kn-backups.html', '/blog/kn-troubleshoot.html']) {
-        for (const colorScheme of ['light', 'dark']) {
-          const context = await browser.newContext({ viewport, colorScheme, reducedMotion: 'reduce', serviceWorkers: 'block' });
-          let release;
-          const pending = new Promise(resolve => { release = resolve; });
-          try {
-            await context.route('**/assets/fonts/**', route => route.abort());
-            await context.route(/\/assets\/(?:tokens|pages|knowledge)\.css(?:\?.*)?$/, async route => { await pending; await route.continue(); });
-            const page = await context.newPage();
-            await page.goto(base + route, { waitUntil: 'domcontentloaded' });
-            await page.waitForSelector('body.ui-ready');
-            const before = await page.evaluate(captureNote);
-            release();
-            await page.waitForFunction(() => [...document.querySelectorAll('link[onload]')].every(link => link.media === 'all'));
-            const after = await page.evaluate(captureNote);
-            compare(before, after, `${viewport.width} ${colorScheme} ${route}`, viewport.height);
-            console.log(`Critical CSS: ${viewport.width}px ${colorScheme} ${route}, first screen matches`);
-          } finally { release(); await context.close(); }
-        }
-      }
       // The noscript stylesheets must restore the complete appearance without JS.
       const context = await browser.newContext({ viewport, javaScriptEnabled: false, serviceWorkers: 'block' });
       try {
@@ -96,9 +76,9 @@ function compare(before, after, label, viewportHeight) {
         assert.equal(await page.locator('.hn-proj-grid').evaluate(el => getComputedStyle(el).display), 'grid');
         assert.equal(await page.locator('.hn-hero').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(250, 250, 247)');
         assert.equal(await page.locator('.hn-panel').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(238, 240, 210)');
-        await page.goto(base + '/blog/kn-dns.html', { waitUntil: 'load' });
-        assert.equal(await page.locator('.kn-note-head').evaluate(el => getComputedStyle(el).display), 'grid');
-        assert.equal(await page.locator('.kn-note-body').evaluate(el => getComputedStyle(el).fontFamily.includes('Golos')), true);
+        await page.goto(base + '/faq.html', { waitUntil: 'load' });
+        assert(await page.locator('.hn-header').isVisible(), 'шапка справки видна без JS');
+        assert(await page.locator('.hn-faq details').count() > 0, 'вопросы и ответы читаются без JS');
       } finally { await context.close(); }
     }
   } finally { await browser.close(); }

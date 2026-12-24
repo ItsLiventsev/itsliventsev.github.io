@@ -7,7 +7,7 @@
  *
  * Что делает:
  *   1. обходит все контентные страницы (редиректы-заглушки пропускает);
- *   2. ждёт, пока оболочка и движки стендов дорисуют разметку (body.ui-ready);
+ *   2. дожидается загрузки DOM и рендера клиентских списков;
  *   3. прогоняет axe по WCAG 2.0/2.1/2.2 A и AA;
  *   4. повторяет прогон в тёмной теме на всех страницах — палитра вторая, и
  *      контраст в ней проверяется отдельно.
@@ -24,7 +24,7 @@
  *
  * Запуск: python3 -m http.server 8000 & затем
  *   NODE_PATH=/path/to/node_modules BROWSER_BIN=/path/to/chromium node scripts/browser-a11y.js
- * Флаги: --page=/blog/kn-vlan.html (одна страница), --limit=10, --json.
+ * Флаги: --page=/stands/league.html (одна страница), --limit=10, --json.
  */
 'use strict';
 const fs = require('fs');
@@ -67,7 +67,7 @@ function contentPages() {
 async function scan(page, path, theme) {
   await page.emulateMedia({ colorScheme: theme, reducedMotion: 'reduce' });
   await page.goto(base + path, { waitUntil: 'load' });
-  await page.waitForFunction(() => document.documentElement.dataset.uiReady === 'true', null, { timeout: 8000 }).catch(() => {});
+  await page.waitForTimeout(200);
   const result = await page.evaluate(async () => {
     const run = await window.axe.run(document, {
       runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
@@ -105,7 +105,7 @@ async function scanWithRetry(page, route, theme, report) {
   const list = limit ? pages.slice(0, limit) : pages;
   /* Гейт, который ничего не проверил, — хуже отсутствия гейта: молчаливое
      «0 страниц, 0 нарушений» выглядит как успех. */
-  if (!list.length || (!only && !limit && list.length < 100)) {
+  if (!list.length || (!only && !limit && list.length < 80)) {
     console.error('a11y: список страниц подозрительно мал (' + list.length + ') — проверьте ROOT и запуск');
     process.exit(1);
   }

@@ -32,56 +32,51 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
     await context.route('**/assets/data/activity.json', route => route.fulfill({ contentType: 'application/json', body: JSON.stringify(snapshot) }));
     const page = await context.newPage(), errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    /* Оболочка (поиск, шторка, таббар) живёт на внутренних страницах;
-       главная v19 «Графит и лайм» проверяется отдельно ниже. */
-    /* Оболочка shell.js проверяется на странице, которая её использует;
-       витрина проектов v24 — своя оболочка .prj-page, её проверки ниже. */
+    /* Шапка v19: поиск, мобильное меню и отсутствие сдвига страницы. */
     await page.goto(base + '/faq.html', { waitUntil: 'load' });
-    await page.waitForSelector('body.ui-ready');
+    await page.waitForSelector('body.hn');
+    await page.locator('.site-search-open').waitFor();
     assert(await noOverflow(page), overflowMsg('нет горизонтальной прокрутки на 390px'));
-    assert((await page.locator('.ui-masthead').boundingBox()).height < 120, 'шапка компактна на мобильном');
-    assert.equal(await page.locator('.ui-search-open').getAttribute('aria-label'), 'Поиск по материалам, Ctrl K');
+    assert((await page.locator('.hn-header').boundingBox()).height < 120, 'шапка компактна на мобильном');
+    assert.equal(await page.locator('.site-search-open').getAttribute('aria-label'), 'Поиск по сайту, Ctrl K');
 
-    await page.locator('.ui-search-open').click();
-    await page.locator('.ui-search-input').fill('сети');
-    await page.waitForSelector('.ui-search-result');
-    const before = page.url();
+    const beforeSearch = await page.evaluate(() => ({
+      width: Math.round(document.documentElement.getBoundingClientRect().width),
+      headerWidth: Math.round(document.querySelector('.hn-header').getBoundingClientRect().width),
+      scrollX: window.scrollX
+    }));
+    await page.locator('.site-search-open').click();
+    await page.waitForSelector('.site-search:not([hidden])');
+    await page.locator('#site-search-input').fill('сети');
+    await page.waitForSelector('.site-search-result');
+    const afterSearch = await page.evaluate(() => ({
+      width: Math.round(document.documentElement.getBoundingClientRect().width),
+      headerWidth: Math.round(document.querySelector('.hn-header').getBoundingClientRect().width),
+      scrollX: window.scrollX
+    }));
+    assert.deepEqual(afterSearch, beforeSearch, 'открытие поиска не сдвигает и не сжимает страницу');
+    const beforeClose = page.url();
     await page.keyboard.press('Escape');
-    await page.waitForFunction(() => !document.querySelector('dialog.ui-search')?.open);
-    assert.equal(page.url(), before, 'закрытие поиска не меняет адрес');
+    await page.waitForSelector('.site-search', { state: 'hidden' });
+    assert.equal(page.url(), beforeClose, 'закрытие поиска не меняет адрес');
 
-    await page.locator('.ui-menu-open').click();
-    await page.waitForSelector('.ui-drawer.is-open', { state: 'visible' }).catch(() => null);
-    const drawerLink = page.locator('.ui-drawer a', { hasText: 'Обучение' }).first();
-    await drawerLink.click();
+    await page.locator('[data-hn-menu-open]').click();
+    await page.waitForSelector('[data-hn-mobile]:not([hidden])');
+    assert.equal(await page.locator('[data-hn-menu-open]').getAttribute('aria-expanded'), 'true', 'меню сообщает об открытии');
+    await page.locator('[data-hn-mobile] a[href="/stands/index.html"]').click();
     await page.waitForURL('**/stands/index.html');
     assert(await noOverflow(page), overflowMsg('каталог пространств без прокрутки на 390px'));
 
-    /* Один сценарий навигации: на стендах тот же таббар, что и на всём сайте,
-       а собственная шапка раздела не добавляет вторую строку — её ссылки
-       приходят в меню группой «Раздел стендов». */
     await page.goto(base + '/stands/league.html', { waitUntil: 'load' });
-    assert(await page.locator('.ui-tabbar').isVisible(), 'на стендах должен быть общий таббар');
-    assert.equal(await page.locator('.ui-tabbar a').count(), 5, 'в таббаре пять пунктов и на стенде');
-    assert.equal((await page.locator('.ui-tabbar a[aria-current="page"]').innerText()).trim(), 'Обучение',
-      'на стенде активен пункт «Обучение»');
-    assert.equal(await page.locator('.ui-subbar').count(), 1, 'подбар раздела должен остаться в разметке');
-    assert(!(await page.locator('.ui-subbar').isVisible()), 'на телефоне подбар скрыт — навигация одна');
-    const tabbarBox = await page.locator('.ui-tabbar').boundingBox();
-    assert(tabbarBox.height >= 44, 'таббар должен быть не ниже 44px: ' + tabbarBox.height);
-    /* Таббар ведёт на четыре направления и обзор; полное меню открывает
-       кнопка шторки в шапке. */
-    await page.locator('.ui-menu-open').click();
-    await page.waitForFunction(() => document.querySelector('.ui-drawer')?.dataset.open === 'true');
-    assert.equal(await page.locator('.ui-drawer-caption', { hasText: 'Раздел стендов' }).count(), 1,
-      'в меню должна быть группа «Раздел стендов»');
-    assert(await page.locator('.ui-drawer a', { hasText: 'каталог' }).count() > 0,
-      'ссылки раздела должны быть доступны из меню');
+    await page.waitForSelector('body.hn');
+    assert(await page.locator('.hn-header').isVisible(), 'на стенде общая шапка v19');
+    assert.equal(await page.locator('.hn-mobile').count(), 1, 'мобильное меню одно');
+    await page.locator('[data-hn-menu-open]').click();
+    await page.waitForSelector('[data-hn-mobile]:not([hidden])');
     await page.keyboard.press('Escape');
-    await page.waitForFunction(() => document.querySelector('.ui-drawer')?.dataset.open === 'false');
+    await page.waitForSelector('[data-hn-mobile]', { state: 'hidden' });
     assert(await noOverflow(page), overflowMsg('стенд без прокрутки на 390px'));
 
-    await page.setViewportSize({ width: 1440, height: 900 });
     /* Главная v19: свой переключатель темы и общий ключ высоты цвета. */
     await page.goto(base + '/', { waitUntil: 'load' });
     const toggle = page.locator('[data-hn-theme]').first();
@@ -136,62 +131,22 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
     assert.equal(await page.locator('[data-catalog-list] [data-catalog-tags]:visible').count(), projectTotal, 'сброс возвращает все проекты');
     assert.equal(await page.locator('[data-catalog-group]:not([hidden])').count(), projectGroupsVisible, 'сброс возвращает все разделы');
 
-    /* Единая база знаний: wiki не перекрывает ленту и темы на десктопе,
-       на мобильном её можно раскрыть. Проверяем и старый адрес. */
-    for (const width of [1440, 1100]) {
-      await page.setViewportSize({ width, height: 900 });
-      for (const route of ['/blog.html', '/blog/materials/vlan-i-trunk.html']) {
-        await page.goto(base + route, { waitUntil: 'load' });
-        const nav = page.locator('.kn-wiki'), content = page.locator('.kn-wiki-doc').first();
-        assert(await nav.isVisible(), route + ': дерево видно');
-        assert(await page.locator('.kn-wiki-tree a').count() >= 20, route + ': дерево должно содержать все темы');
-        const left = await nav.boundingBox(), right = await content.boundingBox();
-        assert(left.x + left.width <= right.x + 1, width + ' ' + route + ': дерево не должно перекрывать контент');
-        assert(right.width >= 250 && await noOverflow(page), width + ' ' + route + ': контент не должен сжиматься или вылезать');
-      }
-    }
-    assert.equal(await page.locator('.kn-wiki-tree a[aria-current="page"]').count(), 1, 'в дереве ровно одна активная тема');
-    assert.equal(await page.locator('.kn-goal').count(), 1, 'у темы есть блок цели');
-    assert(await page.locator('.kn-code').count() > 0, 'у темы есть блок кода');
+    /* Материалы и заметки: единый хаб, старый адрес ведёт в него, без JS навигация и контент доступны. */
+    await page.goto(base + '/articles.html', { waitUntil: 'load' });
+    assert(await page.locator('#notes .art-note').count() >= 9, 'заметки из архива видны в хабе');
+    assert(await page.locator('#materials [data-store-item]').count() >= 24, 'учебные материалы видны в хабе');
+    assert.equal(await page.locator('#materials').isVisible(), true, 'блок учебных материалов виден');
     await page.goto(base + '/blog.html', { waitUntil: 'load' });
-    /* Числа берём из данных, а не из литералов: каждая новая тема ломала
-       проверку, хотя лента собиралась правильно. */
-    const materialTotal = await page.locator('[data-catalog-list] a[href^="/blog/materials/"]').count();
-    const noteTotal = await page.locator('[data-catalog-list] a[href^="/blog/kn-"]').count();
-    assert.equal(await page.locator('[data-catalog-list] .kn-card').count(), materialTotal + noteTotal,
-      'один список из заметок и материалов');
-    assert(materialTotal >= 24, 'в общей ленте все учебные темы: ' + materialTotal);
-    assert(noteTotal >= 43, 'в общей ленте все заметки: ' + noteTotal);
-    await page.locator('#note-query').fill('VLAN');
-    assert(await page.locator('[data-catalog-list] a[href^="/blog/materials/"]:visible').count() > 0, 'поиск находит материалы');
-    assert(await page.locator('[data-catalog-list] a[href^="/blog/kn-"]:visible').count() > 0, 'поиск находит заметки');
-    await page.locator('[data-catalog-filter="network"]').click();
-    assert(await page.locator('[data-catalog-list] a[href^="/blog/materials/"]:visible').count() > 0, 'фильтр и поиск работают вместе для материалов');
-    await page.locator('[data-catalog-filter="all"]').click();
-    await page.locator('[data-catalog-clear]').click();
-    await page.evaluate(() => window.scrollTo(0, document.querySelector('[data-catalog-list]').offsetTop + 800));
-    const pinned = await page.locator('.kn-wiki').boundingBox();
-    assert(pinned && pinned.y >= 0 && pinned.y < 220, 'дерево остаётся слева при прокрутке общей ленты');
-    await page.goto(base + '/blog/materials.html#networks', { waitUntil: 'domcontentloaded' });
-    await page.waitForURL('**/blog.html#networks');
-    await page.goto(base + '/blog/graph.html', { waitUntil: 'domcontentloaded' });
-    await page.waitForURL('**/blog.html#materials');
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(base + '/blog.html', { waitUntil: 'load' });
-    assert.equal(await page.locator('.kn-wiki-disclosure').getAttribute('open'), null, 'на телефоне меню изначально свёрнуто');
-    await page.locator('.kn-wiki-home').click();
-    assert.notEqual(await page.locator('.kn-wiki-disclosure').getAttribute('open'), null, 'дерево открывается на телефоне');
-    assert(await noOverflow(page), overflowMsg('дерево не вызывает горизонтальную прокрутку'));
+    await page.waitForURL('**/articles.html#notes');
+    assert(await page.locator('#notes').isVisible(), 'старый адрес ленты ведёт к заметкам');
 
     const noJs = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
     try {
       const plain = await noJs.newPage();
-      await plain.goto(base + '/blog.html', { waitUntil: 'load' });
-      assert(await plain.locator('.kn-wiki-tree a').count() >= 20, 'навигация существует без JS');
-      await plain.locator('.kn-wiki-home').click();
-      await plain.locator('.kn-wiki-home').click();
-      assert(await plain.locator('.kn-wiki-disclosure').evaluate(el => el.open), 'дерево открывается без JS');
-      assert(await noOverflow(plain), overflowMsg('без JS дерево не создаёт горизонтальную прокрутку'));
+      await plain.goto(base + '/articles.html', { waitUntil: 'load' });
+      assert(await plain.locator('.hn-nav a').count() >= 4, 'навигация существует без JS');
+      assert(await plain.locator('#materials [data-store-item]').count() >= 24, 'учебные материалы видны без JS');
+      assert(await noOverflow(plain), overflowMsg('без JS хаб не создаёт горизонтальную прокрутку'));
     } finally { await noJs.close(); }
 
     await page.goto(base + '/stands/setpolis.html', { waitUntil: 'load' });
@@ -214,7 +169,7 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
     assert(boxes.every(box => box && box.width > 150), 'карточки видимы и читаемы на десктопе');
     assert(boxes.every((box, i) => i === 0 || boxes[i - 1].x + boxes[i - 1].width <= box.x + 1), 'карточки не перекрываются');
 
-    for (const path of ['/', '/projects.html', '/blog.html', '/blog/materials/vlan-i-trunk.html', '/stands/setpolis.html', '/stands/glossary.html', '/stands/net/net-web.html', '/archive.html', '/faq.html', '/articles/praktiko-orientirovannoe-obuchenie-i-trudoustroystvo-vypusknikov.html', '/projects/esports.html']) {
+    for (const path of ['/', '/projects.html', '/articles.html', '/faq.html', '/about.html', '/explainers/index.html', '/stands/index.html', '/stands/league.html', '/stands/setpolis.html', '/stands/glossary.html', '/stands/lab-vlan-cisco.html', '/archive.html', '/articles/praktiko-orientirovannoe-obuchenie-i-trudoustroystvo-vypusknikov.html', '/projects/esports.html']) {
       await page.setViewportSize({ width: 360, height: 800 });
       await page.goto(base + path, { waitUntil: 'load' });
       if (!(await noOverflow(page))) {
@@ -228,36 +183,24 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
           const outliers = [...document.querySelectorAll('body *')]
             .filter(el => { const r = el.getBoundingClientRect(); return r.width && r.right > innerWidth + 1 && getComputedStyle(el).position !== 'fixed'; })
             .slice(0, 12).map(el => el.tagName + '.' + el.className + ' (' + Math.round(el.getBoundingClientRect().right) + ')');
-          const head = document.querySelector('.ui-section-head');
-          const section = head && head.closest('.ui-section');
+          const head = document.querySelector('.hn-head');
+          const section = head && head.closest('.hn-section');
           return {
             outliers,
             scrollW: document.documentElement.scrollWidth,
             html: fmt(document.documentElement), body: fmt(document.body), main: fmt(document.querySelector('main')),
             section: fmt(section), head: fmt(head),
-            mast: fmt(document.querySelector('.ui-masthead-inner')), brand: fmt(document.querySelector('.ui-brand'))
+            mast: fmt(document.querySelector('.hn-header-inner')), brand: fmt(document.querySelector('.hn-brand'))
           };
         });
         assert.fail('горизонтальная прокрутка на 360px: ' + path + ': ' + diag.outliers.join(' | ')
           + ' :: scrollW=' + diag.scrollW + ' html' + diag.html + ' body' + diag.body + ' main' + diag.main
           + ' section' + diag.section + ' head' + diag.head + ' mast' + diag.mast + ' brand' + diag.brand);
       }
-      const smallTargets = await page.evaluate(() => [...document.querySelectorAll('.ui-btn, button, .ui-navlink, .ui-tabbar a, .ui-search-open')]
+      const smallTargets = await page.evaluate(() => [...document.querySelectorAll('button, .hn-btn, .hn-nav a, .hn-mobile a, .site-search-open')]
         .filter(el => el.offsetParent && el.getBoundingClientRect().height < 27)
         .map(el => el.className || el.tagName));
       assert.deepEqual(smallTargets, [], 'слишком мелкие кнопки и навигационные цели на ' + path + ': ' + smallTargets.join(' | '));
-    }
-    await page.goto(base + '/blog.html', { waitUntil: 'load' });
-    const materialPaths = await page.locator('.kn-wiki-tree a').evaluateAll(links => [...new Set(links.map(a => new URL(a.href).pathname).filter(path => path.startsWith('/blog/materials/')))]);
-    assert(materialPaths.length >= 24, 'все учебные темы доступны через дерево: ' + materialPaths.length);
-    for (const path of materialPaths) {
-      await page.goto(base + path, { waitUntil: 'load' });
-      if (!(await noOverflow(page))) {
-        const outliers = await page.evaluate(() => [...document.querySelectorAll('body *')]
-          .filter(el => { const r = el.getBoundingClientRect(); return r.width && r.right > innerWidth + 1 && getComputedStyle(el).position !== 'fixed'; })
-          .slice(0, 12).map(el => el.tagName + '.' + el.className + ' (' + Math.round(el.getBoundingClientRect().right) + ')'));
-        assert.fail('горизонтальная прокрутка учебной темы на 360px: ' + path + ': ' + outliers.join(' | '));
-      }
     }
     /* Главная v19 «Графит и лайм»: квиз-тизер, фильтр проектов, тёмный герой
        и появление блоков — в отдельном контексте без reduced-motion. */
@@ -323,6 +266,6 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
 
     await page.setViewportSize({ width: 1440, height: 900 });
     assert.deepEqual(errors, []);
-    console.log('Browser smoke: 360/390 overflow, search dialog, drawer, theme persistence, home v19 quiz/filter and targets OK');
+    console.log('Browser smoke: 360/390 overflow, search without shift, mobile menu, theme persistence, materials hub, setpolis and home v19 OK');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

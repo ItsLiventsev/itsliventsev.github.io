@@ -1,54 +1,50 @@
 'use strict';
-// Проверка единого списка, дерева, поиска и совместимости старых адресов.
+// Проверка единого хаба «Статьи и материалы»: заметки, учебные материалы, поиск, раздел, сброс и старый адрес.
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { JSDOM } = require('jsdom');
-const { loadTree, wikiNav } = require('./build-materials');
 const root = path.resolve(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
-const { tree, notes } = loadTree();
-const blog = read('blog.html');
-assert(blog.includes(wikiNav(tree, '')), 'дерево заметок отстало от источника');
-assert(!blog.includes('href="/blog/materials.html"'), 'в ленте не должно быть отдельной вкладки материалов');
-const dom = new JSDOM(blog, { runScripts: 'outside-only', url: 'https://example.test/blog.html' });
+const html = read('articles.html');
+const dom = new JSDOM(html, { runScripts: 'outside-only', url: 'https://example.test/articles.html' });
 const { document, Event } = dom.window;
-const lists = document.querySelectorAll('[data-catalog-list]');
-assert.equal(lists.length, 1, 'все записи находятся в одном списке');
-const cards = [...lists[0].querySelectorAll('[data-catalog-tags]')];
-assert.equal(cards.length, notes.length + tree.order.length);
-for (const note of notes) {
-  assert.equal(lists[0].querySelectorAll('a[href="/blog/' + note.id + '.html"]').length, 1);
-  assert(document.querySelector('.kn-wiki-tree a[href="/blog/' + note.id + '.html"]'), note.id + ': нет в дереве');
-}
-for (const id of tree.order) {
-  assert.equal(lists[0].querySelectorAll('a[href="/blog/materials/' + id + '.html"]').length, 1);
-  const html = read('blog/materials/' + id + '.html');
-  assert(html.includes(wikiNav(tree, id)), id + ': дерево отстало от источника');
-  assert.match(html, /<main id="main-content">\s*<div class="kn-wiki-layout">/, id + ': дерево должно быть внутри сетки');
-  assert(html.includes('href="/blog.html#materials"'), id + ': нет возврата в общую базу');
-}
-for (const section of tree.sections) {
-  assert(document.getElementById(section.id), 'старый якорь раздела ' + section.id);
-  assert(document.getElementById('mat-' + section.id), 'старый якорь заголовка ' + section.id);
-}
-assert(document.getElementById('materials'));
-assert(!document.querySelector('.kn-materials-index'), 'не должно быть отдельного списка материалов');
-dom.window.eval(read('assets/catalog.js'));
-const query = document.getElementById('note-query');
-query.value = 'vlan'; query.dispatchEvent(new Event('input', { bubbles: true }));
-let visible = cards.filter(card => !card.hidden);
-assert(visible.some(card => card.getAttribute('href').startsWith('/blog/materials/')), 'поиск должен находить материал');
-assert(visible.some(card => card.getAttribute('href').startsWith('/blog/kn-')), 'поиск должен находить заметку');
-document.querySelector('[data-catalog-filter="network"]').click();
-visible = cards.filter(card => !card.hidden);
-assert(visible.some(card => card.getAttribute('href').startsWith('/blog/materials/')), 'фильтр работает по материалам');
-assert(visible.some(card => card.getAttribute('href').startsWith('/blog/kn-')), 'фильтр работает по заметкам');
-document.querySelector('[data-catalog-filter="all"]').click();
-document.querySelector('[data-catalog-clear]').click();
-assert.equal(cards.filter(card => !card.hidden).length, cards.length, 'сброс возвращает все записи');
+const notes = [...document.querySelectorAll('#notes .art-note')];
+assert(notes.length >= 9, 'в хабе должны быть заметки из архива');
+assert(notes.every(a => (a.getAttribute('href') || '').startsWith('/archive/')), 'заметки должны вести в архив');
+const store = document.querySelector('[data-store-root]');
+assert(store, 'блок учебных материалов отсутствует');
+const items = [...store.querySelectorAll('[data-store-item]')];
+assert(items.length >= 24, 'в хабе должны быть все учебные материалы');
+const q = store.querySelector('[data-store-search]');
+const sec = store.querySelector('[data-store-section]');
+const clear = store.querySelector('[data-store-clear]');
+const status = store.querySelector('[data-store-status]');
+assert(q && sec && clear && status, 'элементы фильтра материалов отсутствуют');
+dom.window.eval(read('assets/storage.js'));
+const visible = () => items.filter(item => !item.hasAttribute('hidden'));
+assert.equal(visible().length, items.length, 'по умолчанию показаны все материалы');
+assert.equal(status.textContent, 'Показано: ' + items.length + ' из ' + items.length);
+q.value = 'DNS';
+q.dispatchEvent(new Event('input', { bubbles: true }));
+assert(visible().length > 0 && visible().length < items.length, 'поиск по материалам сужает список');
+assert.match(status.textContent, /^Показано: \d+ из \d+$/);
+sec.value = '7';
+sec.dispatchEvent(new Event('change', { bubbles: true }));
+assert(visible().length > 0 && visible().length <= items.length, 'фильтр по разделу работает');
+assert.equal(clear.hidden, false, 'кнопка очистки появляется при фильтре');
+clear.click();
+assert.equal(q.value, '', 'очистка сбрасывает поиск');
+assert.equal(sec.value, 'all', 'очистка сбрасывает раздел');
+assert.equal(visible().length, items.length, 'очистка возвращает все материалы');
+assert.equal(clear.hidden, true, 'после сброса очистка скрыта');
+q.value = 'нет такого материала';
+q.dispatchEvent(new Event('input', { bubbles: true }));
+assert.equal(visible().length, 0, 'пустой поиск скрывает все материалы');
+const empty = store.querySelector('[data-store-empty]');
+if (empty) assert.equal(empty.hidden, false, 'заглушка видна при пустом результате');
 dom.window.close();
-const legacy = read('blog/materials.html');
-assert(legacy.includes('http-equiv="refresh"') && legacy.includes('url=/blog.html#materials'));
-assert(legacy.includes('location.hash') && legacy.includes('noindex, follow'));
-console.log('Unified materials: ' + notes.length + ' заметок и ' + tree.order.length + ' тем в одной ленте, фильтры и старые адреса работают');
+const legacy = read('blog.html');
+assert(legacy.includes('http-equiv="refresh"') && legacy.includes('/articles.html#notes'), 'старый адрес должен вести в хаб заметок');
+assert(legacy.includes('noindex, follow'), 'редирект должен быть noindex, follow');
+console.log('Unified hub: ' + notes.length + ' заметок и ' + items.length + ' материалов, поиск, раздел, сброс и старый адрес работают');

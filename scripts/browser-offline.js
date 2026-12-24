@@ -47,13 +47,14 @@ const server = http.createServer((req, res) => {
     await page.locator('[data-hn-filter="all"]').click();
     assert.equal(await page.locator('[data-hn-project]:visible').count(), cards, 'сброс возвращает все проекты');
     const assets = await page.evaluate(async () => ({
-      css: (await fetch('/assets/pages.css')).status,
-      home: (await fetch('/assets/home-v19.css')).status,
-      script: (await fetch('/assets/home-v19.js')).status,
-      publications: (await fetch('/blog/posts.json')).status,
+      homeCss: (await fetch('/assets/home-v19.css')).status,
+      homeJs: (await fetch('/assets/home-v19.js')).status,
+      searchCss: (await fetch('/assets/global-search.css')).status,
+      searchJs: (await fetch('/assets/global-search.js')).status,
+      icons: (await fetch('/assets/icons.svg')).status,
       missing: (await fetch('/assets/missing.js')).status
     }));
-    assert.deepEqual(assets, { css: 200, home: 200, script: 200, publications: 200, missing: 503 });
+    assert.deepEqual(assets, { homeCss: 200, homeJs: 200, searchCss: 200, searchJs: 200, icons: 200, missing: 503 });
     await page.evaluate(() => new Promise(resolve => {
       const channel = new MessageChannel();
       channel.port1.onmessage = resolve;
@@ -61,6 +62,6 @@ const server = http.createServer((req, res) => {
     }));
     await page.goto(base + '/not-cached.html', { waitUntil: 'load' });
     assert.equal(await page.locator('h1').textContent(), 'Нет соединения');
-    console.log('Browser offline: shell, versioned assets and fallback after cache clear OK');
+    console.log('Browser offline: v19 shell, cached assets and fallback after cache clear OK');
   } finally { server.close(); await browser.close(); }
 })().catch(error => { server.close(); console.error(error); process.exitCode = 1; });

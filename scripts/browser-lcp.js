@@ -43,7 +43,7 @@ const report = line => { console.log(line); if (process.env.GITHUB_ACTIONS === '
   try {
     for (const viewport of [{ width: 390, height: 844 }, { width: 1440, height: 900 }]) {
       // Alternate order to limit bias from a warming runner. No shared browser cache.
-      for (const measuredRoute of ['/', '/blog/kn-dns.html']) {
+      for (const measuredRoute of ['/', '/faq.html']) {
       if (baseline) {
         const before = [], after = [];
         for (let i = 0; i < 3; i++) {
