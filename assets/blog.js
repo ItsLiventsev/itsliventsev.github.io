@@ -17,6 +17,11 @@
 
   var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
+  /* ── конфиг раздела: ключи localStorage в одном месте ── */
+  var CONFIG = {
+    robotsOkKey: 'itsliventsev-robots-ok'
+  };
+
   /* ── логотип: перебор слов буквами ── */
   Array.prototype.forEach.call(doc.querySelectorAll('[data-med-logo]'), function (logo) {
     var words = String(logo.getAttribute('data-med-words') || '').split('|').map(function (w) { return w.trim(); }).filter(Boolean);
@@ -131,7 +136,7 @@
   if (robotsOk) {
     robotsOk.addEventListener('click', function () {
       root.classList.add('med-robots-dismissed');
-      try { window.localStorage.setItem('itsliventsev-robots-ok', '1'); } catch (e) {}
+      try { window.localStorage.setItem(CONFIG.robotsOkKey, '1'); } catch (e) {}
     });
   }
 

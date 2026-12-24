@@ -484,6 +484,12 @@ ok(!read('assets/knowledge.js').includes('data-kn-filters') && !read('assets/kno
     ok(blogJs.includes(hook), 'blog.js: отсутствует ' + hook);
   }
   ok(blogJs.includes('mailto:') && blogJs.includes('livencev01@ya.ru'), 'blog.js: форма «прислать своё» должна собирать письмо на почту редакции');
+  ok(page.includes('data-med-robots') && page.includes('data-med-robots-ok'), 'its: нет плашки «Тут используют роботов»');
+  ok(page.includes('class="med-alpha"') && page.includes('>альфа<'), 'its: нет бейджа «альфа»');
+  const noRobots = mediaPages.filter(file => !read(file).includes('data-med-robots') || !read(file).includes('data-med-robots-ok'));
+  ok(noRobots.length === 0, 'медиа: нет плашки «Тут используют роботов» — ' + noRobots.join(', '));
+  ok(blogJs.includes('data-med-robots-ok') && blogJs.includes('itsliventsev-robots-ok') && blogJs.includes('CONFIG.robotsOkKey'),
+    'blog.js: нет закрытия плашки «Тут используют роботов» или ключ localStorage не вынесен в CONFIG');
   const process = read('stands/setpolis.html');
   ok(process.includes('class="st-process"') && (process.match(/class="st-process-card"/g) || []).length === 4, 'СетьПолис: четыре этапа работы должны быть карточками');
 }
