@@ -391,6 +391,102 @@
     }
   }
 
+  /* «сохранено» (читать позже): кнопка в статье, метка и чип «Сохранённые» в ленте */
+  var SAVED_KEY = 'itsliventsev-saved';
+  function savedStored() {
+    try {
+      var raw = window.localStorage.getItem(SAVED_KEY);
+      var list = raw ? JSON.parse(raw) : [];
+      return Array.isArray(list) ? list : [];
+    } catch (e) { return []; }
+  }
+  function saveStored(list) {
+    try { window.localStorage.setItem(SAVED_KEY, JSON.stringify(list.slice(-60))); } catch (e) {}
+  }
+  if (article) {
+    if (/\.html$/.test(currentFile)) {
+      var savedList = savedStored();
+      var saveBtn = doc.createElement('button');
+      saveBtn.type = 'button';
+      saveBtn.className = 'med-btn med-btn--ghost med-btn--sm med-save-btn';
+      var syncSave = function () {
+        var on = savedList.indexOf(currentFile) !== -1;
+        saveBtn.textContent = on ? '★ Сохранено' : '☆ Сохранить на потом';
+        saveBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      };
+      syncSave();
+      saveBtn.addEventListener('click', function () {
+        var idx = savedList.indexOf(currentFile);
+        if (idx === -1) savedList.push(currentFile); else savedList.splice(idx, 1);
+        saveStored(savedList);
+        syncSave();
+      });
+      var artFoot = article.querySelector('.med-art-foot');
+      if (artFoot) artFoot.appendChild(saveBtn);
+    }
+  } else {
+    var savedFiles = savedStored();
+    var savedChip = doc.querySelector('[data-catalog-filter="saved"]');
+    if (savedChip) savedChip.hidden = savedFiles.length === 0;
+    if (savedFiles.length) {
+      Array.prototype.forEach.call(doc.querySelectorAll('a[href^="/media/"]'), function (link) {
+        var file = link.getAttribute('href').split('/').pop();
+        if (savedFiles.indexOf(file) === -1) return;
+        var card = link.closest ? link.closest('article') : null;
+        if (!card || card.classList.contains('is-saved')) return;
+        card.classList.add('is-saved');
+        card.dataset.catalogTags = (card.dataset.catalogTags || '') + ' saved';
+        var meta = card.querySelector('.med-meta');
+        if (meta && !meta.querySelector('.med-save-mark')) {
+          var saveMark = doc.createElement('span');
+          saveMark.className = 'med-save-mark';
+          saveMark.textContent = 'сохранено';
+          meta.appendChild(saveMark);
+        }
+      });
+    }
+  }
+
+  /* размер текста статьи: компактный / обычный / крупный */
+  if (article && prose) {
+    var SIZE_KEY = 'itsliventsev-textsize';
+    var currentSize = 'md';
+    try {
+      var storedSize = window.localStorage.getItem(SIZE_KEY);
+      if (storedSize === 'sm' || storedSize === 'md' || storedSize === 'lg') currentSize = storedSize;
+    } catch (e) {}
+    var sizeCtl = doc.createElement('span');
+    sizeCtl.className = 'med-fontctl';
+    sizeCtl.setAttribute('role', 'group');
+    sizeCtl.setAttribute('aria-label', 'Размер текста');
+    var sizeSmall = doc.createElement('button');
+    sizeSmall.type = 'button';
+    sizeSmall.className = 'med-fontctl-btn';
+    sizeSmall.textContent = 'A−';
+    sizeSmall.setAttribute('aria-label', 'Мельче');
+    var sizeLarge = doc.createElement('button');
+    sizeLarge.type = 'button';
+    sizeLarge.className = 'med-fontctl-btn';
+    sizeLarge.textContent = 'A+';
+    sizeLarge.setAttribute('aria-label', 'Крупнее');
+    var applySize = function (size) {
+      currentSize = size;
+      article.classList.remove('is-font-sm', 'is-font-lg');
+      if (size === 'sm') article.classList.add('is-font-sm');
+      if (size === 'lg') article.classList.add('is-font-lg');
+      sizeSmall.setAttribute('aria-pressed', size === 'sm' ? 'true' : 'false');
+      sizeLarge.setAttribute('aria-pressed', size === 'lg' ? 'true' : 'false');
+      try { window.localStorage.setItem(SIZE_KEY, size); } catch (e) {}
+    };
+    sizeSmall.addEventListener('click', function () { applySize(currentSize === 'lg' ? 'md' : 'sm'); });
+    sizeLarge.addEventListener('click', function () { applySize(currentSize === 'sm' ? 'md' : 'lg'); });
+    sizeCtl.appendChild(sizeSmall);
+    sizeCtl.appendChild(sizeLarge);
+    var artMeta = article.querySelector('.med-art-meta');
+    if (artMeta) artMeta.appendChild(sizeCtl);
+    applySize(currentSize);
+  }
+
   /* кнопка «наверх»: появляется после прокрутки */
   var topBtn = doc.createElement('button');
   topBtn.type = 'button';

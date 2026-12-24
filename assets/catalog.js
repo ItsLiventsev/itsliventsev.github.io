@@ -129,6 +129,14 @@
       if (field) { field.value = ''; update(); field.focus(); }
       return;
     }
+    const reset = target && target.closest('[data-catalog-reset]');
+    if (reset) {
+      active = 'all';
+      const field = panelNode() && panelNode().querySelector('input');
+      if (field) field.value = '';
+      update();
+      return;
+    }
     const chip = target && target.closest('[data-catalog-filter]');
     if (!chip) return;
     active = chip.dataset.catalogFilter || 'all';
