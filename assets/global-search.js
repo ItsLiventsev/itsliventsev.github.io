@@ -35,7 +35,8 @@
   function closeModal() {
     if (!modal || modal.hidden) return;
     modal.hidden = true;
-    doc.documentElement.classList.remove('site-search-open');
+    doc.documentElement.classList.remove('site-search-modal-open');
+    doc.documentElement.style.removeProperty('--site-search-scrollbar');
     triggers.forEach(function (btn) { btn.setAttribute('aria-expanded', 'false'); });
     if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
   }
@@ -132,7 +133,9 @@
     ensureModal();
     lastFocus = trigger || doc.activeElement;
     modal.hidden = false;
-    doc.documentElement.classList.add('site-search-open');
+    var scrollbarWidth = Math.max(0, window.innerWidth - doc.documentElement.clientWidth);
+    doc.documentElement.style.setProperty('--site-search-scrollbar', scrollbarWidth + 'px');
+    doc.documentElement.classList.add('site-search-modal-open');
     triggers.forEach(function (btn) { btn.setAttribute('aria-expanded', 'true'); });
     input.focus();
     input.select();
