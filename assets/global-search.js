@@ -142,7 +142,7 @@
     }).catch(function () { setStatus('Индекс недоступен — проверьте подключение и попробуйте ещё раз.'); });
   }
   function addTriggers() {
-    var host = doc.querySelector('.hn-tools, .med-tools');
+    var host = doc.querySelector('.hn-header-actions, .hn-tools, .med-tools');
     if (host && !host.querySelector('.site-search-open') && !host.querySelector('.med-search')) {
       var btn = doc.createElement('button');
       btn.type = 'button';

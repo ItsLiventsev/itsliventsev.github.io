@@ -52,6 +52,7 @@ function head({ title, description }) {
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/home-v19.css">
 <link rel="stylesheet" href="/assets/explainers.css">
+<link rel="stylesheet" href="/assets/global-search.css">
 <!-- SEO:AUTO:START --><!-- SEO:AUTO:END -->
 </head>`;
 }
@@ -155,6 +156,8 @@ ${headerBar()}
 </main>
 <script src="/assets/home-v19.js" defer></script>
 <script src="/assets/explainers.js" defer></script>
+<script src="/assets/sw-register.js" defer></script>
+<script src="/assets/global-search.js" defer></script>
 </body>
 </html>
 `;
@@ -516,6 +519,8 @@ ${cards}
   ${footer()}
 </main>
 <script src="/assets/home-v19.js" defer></script>
+<script src="/assets/sw-register.js" defer></script>
+<script src="/assets/global-search.js" defer></script>
 </body>
 </html>
 `;
