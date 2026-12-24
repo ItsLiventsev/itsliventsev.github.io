@@ -1064,3 +1064,17 @@ body.hn.art-page .art-title, body.hn.art-page .art-cover-title { font-size: clam
 .art-store-next .art-hero-actions { margin: 0; }
 @media (max-width: 760px) { .art-store-grid { grid-template-columns: 1fr; } }
 @media (max-width: 460px) { .art-store-card { grid-template-columns: 78px minmax(0, 1fr); gap: 11px; } .art-store-cover { width: 78px; height: 104px; } }
+
+
+/* ── Заметки из архива в хабе ── */
+.art-notes-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 6px 0 0; }
+.art-note { display: flex; flex-direction: column; gap: 7px; padding: 16px; border: 1px solid var(--hn-line); border-radius: 16px; background: var(--hn-surface); color: inherit; text-decoration: none; box-shadow: var(--hn-shadow-1); transition: transform .18s var(--hn-ease), border-color .18s var(--hn-ease), box-shadow .18s var(--hn-ease); }
+.art-note:hover { transform: translateY(-2px); border-color: var(--hn-tone); box-shadow: var(--hn-shadow-2); }
+.art-note-kicker { font-family: var(--hn-mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--hn-muted); }
+.art-note-title { font-size: 16px; font-weight: 700; line-height: 1.3; letter-spacing: -0.015em; color: var(--hn-ink); }
+.art-note-desc { font-size: 13.5px; line-height: 1.48; color: var(--hn-muted); }
+.art-note-more { margin-top: auto; padding-top: 4px; font-size: 13px; font-weight: 600; color: var(--hn-tone); }
+.art-note:hover .art-note-title { color: var(--hn-tone); }
+.art-notes-all { margin: 14px 0 0; }
+@media (max-width: 900px) { .art-notes-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .art-notes-list { grid-template-columns: 1fr; } }
