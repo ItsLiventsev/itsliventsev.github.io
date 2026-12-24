@@ -41,9 +41,9 @@ function head({ title, description }) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fafaf7">
+<meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light dark">
-<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#111111");}}catch(e){}})();</script>
+<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#000000");}}catch(e){}})();</script>
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
@@ -535,7 +535,7 @@ files.set('explainers.html', `<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#fafaf7">
+<meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light dark">
 <title>Интерактивные объяснения переехали · itsliventsev</title>
 <meta name="description" content="Каталог интерактивных объяснений переехал на страницу /explainers/index.html.">

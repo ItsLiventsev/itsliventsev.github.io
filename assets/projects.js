@@ -8,8 +8,8 @@
   var root = doc.documentElement;
   var body = doc.body;
   var THEME_KEY = 'itsliventsev-theme';
-  var LIGHT_META = '#fafaf7';
-  var DARK_META = '#111111';
+  var LIGHT_META = '#ffffff';
+  var DARK_META = '#000000';
   var meta = doc.querySelector('meta[name="theme-color"]');
 
   function paintTheme(theme) {

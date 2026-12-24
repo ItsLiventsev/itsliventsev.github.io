@@ -58,8 +58,8 @@
 
   /* ——— Тема: светлая / тёмная, ключ совпадает с остальным сайтом ——— */
   var THEME_KEY = 'itsliventsev-theme';
-  var LIGHT_META = '#fafaf7';
-  var DARK_META = '#111111';
+  var LIGHT_META = '#ffffff';
+  var DARK_META = '#000000';
   var themeMeta = doc.querySelector('meta[name="theme-color"]');
   function setThemeColor(theme) {
     if (themeMeta) themeMeta.setAttribute('content', theme === 'dark' ? DARK_META : LIGHT_META);
