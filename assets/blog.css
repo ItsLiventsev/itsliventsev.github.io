@@ -685,3 +685,31 @@ a.med-badge:hover { color: var(--med-on-accent); filter: brightness(1.1); }
 
 /* кнопка «Мне повезёт» в баре ленты */
 .med-lucky { margin-left: auto; }
+
+/* рубрики в облаке тегов — кликабельные кнопки-фильтры */
+.med-tagcloud .med-tag--btn { cursor: pointer; text-align: left; }
+.med-tagcloud .med-tag--btn:hover,
+.med-tagcloud .med-tag--btn:focus-visible,
+.med-tagcloud .med-tag--btn[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 3px; }
+.med-tagcloud .med-tag--btn:focus-visible { outline: 2px solid var(--med-lime); outline-offset: 2px; border-radius: 2px; }
+
+/* якорные ссылки у заголовков статьи */
+.med-prose h2[id] { scroll-margin-top: 92px; }
+.med-prose .med-anchor { margin-left: 8px; font-family: var(--med-mono); font-size: 0.68em; font-weight: 400; color: var(--med-muted); text-decoration: none; opacity: 0; transition: opacity 0.15s ease; }
+.med-prose h2:hover .med-anchor,
+.med-prose .med-anchor:focus-visible { opacity: 1; }
+.med-prose .med-anchor:hover { color: var(--med-lime); }
+@media (hover: none) { .med-prose .med-anchor { opacity: 0.55; } }
+
+/* печать статьи: белый фон, без служебных элементов */
+@media print {
+  .med-progress, .med-top, .med-toc, .med-share, .med-related, .med-pager,
+  .med-robots, .med-header, .med-footer, .med-art-crumbs, .med-art-foot,
+  .med-side, .med-submit, .med-feed, .med-lead, .med-mast { display: none !important; }
+  html, body.med-page { background: #fff !important; color: #111 !important; }
+  body.med-page .med-art, body.med-page .med-art * { color: #111 !important; }
+  .med-art-shell, .med-wrap { max-width: none !important; padding: 0 !important; }
+  .med-prose a { text-decoration: underline; }
+  .med-prose p, .med-prose li { orphans: 3; widows: 3; }
+  .med-prose h2, .med-prose h3 { break-after: avoid; }
+}

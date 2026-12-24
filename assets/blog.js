@@ -90,8 +90,8 @@
     });
   }
 
-  /* ── рубрика в шапке — прокрутка к ленте; фильтр применяет catalog.js ── */
-  Array.prototype.forEach.call(doc.querySelectorAll('.med-nav [data-catalog-filter]'), function (button) {
+  /* ── рубрика в шапке или в облаке тегов — прокрутка к ленте; фильтр применяет catalog.js ── */
+  Array.prototype.forEach.call(doc.querySelectorAll('.med-nav [data-catalog-filter], .med-tagcloud [data-catalog-filter]'), function (button) {
     button.addEventListener('click', function () {
       var feed = doc.getElementById('feed');
       if (feed && feed.scrollIntoView) feed.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
@@ -232,6 +232,18 @@
       window.addEventListener('scroll', tocTick, { passive: true });
       tocTick();
     }
+
+    /* якорные ссылки у заголовков: прямую ссылку на раздел можно скопировать */
+    heads.forEach(function (heading, index) {
+      if (!heading.id) heading.id = 'section-' + (index + 1);
+      if (heading.querySelector('.med-anchor')) return;
+      var headingAnchor = doc.createElement('a');
+      headingAnchor.className = 'med-anchor';
+      headingAnchor.href = '#' + heading.id;
+      headingAnchor.setAttribute('aria-label', 'Ссылка на раздел «' + heading.textContent.trim() + '»');
+      headingAnchor.textContent = '#';
+      heading.appendChild(headingAnchor);
+    });
   }
 
   /* прогресс чтения: тонкая полоса сверху, считается по высоте статьи */
