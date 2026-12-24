@@ -157,6 +157,21 @@
   updateBannerOffset();
   window.addEventListener('resize', updateBannerOffset);
 
+  /* ── «Мне повезёт»: открывает случайный материал из текущей выборки ленты ── */
+  var lucky = doc.querySelector('[data-med-lucky]');
+  if (lucky) {
+    lucky.addEventListener('click', function () {
+      var pool = [];
+      Array.prototype.forEach.call(doc.querySelectorAll('[data-catalog-tags]'), function (card) {
+        if (card.hidden) return;
+        var link = card.querySelector('a[href^="/media/"]');
+        if (link) pool.push(link.getAttribute('href'));
+      });
+      if (!pool.length) return;
+      window.location.href = pool[Math.floor(Math.random() * pool.length)];
+    });
+  }
+
   /* ── страница материала: рубрика-ссылка, содержание, прогресс чтения, «поделиться», похожие ── */
   var article = doc.querySelector('article.med-art');
   var prose = article ? article.querySelector('.med-prose') : null;
@@ -201,7 +216,11 @@
       /* подсветка текущего раздела в содержании при прокрутке */
       var tocLinks = Array.prototype.slice.call(tocList.querySelectorAll('a'));
       var markToc = function (id) {
-        tocLinks.forEach(function (a) { a.classList.toggle('is-current', a.getAttribute('href') === '#' + id); });
+        tocLinks.forEach(function (a) {
+          var on = a.getAttribute('href') === '#' + id;
+          a.classList.toggle('is-current', on);
+          if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        });
       };
       var tocTick = function () {
         var activeId = heads[0].id;
@@ -265,6 +284,17 @@
         } else { fail(); }
       });
       share.appendChild(copyBtn);
+
+      if (navigator.share) {
+        var nativeShare = doc.createElement('button');
+        nativeShare.type = 'button';
+        nativeShare.className = 'med-share-btn';
+        nativeShare.textContent = 'Поделиться…';
+        nativeShare.addEventListener('click', function () {
+          navigator.share({ title: doc.title, url: shareUrl }).catch(function () {});
+        });
+        share.appendChild(nativeShare);
+      }
 
       [['Telegram', 'https://t.me/share/url?url=' + encodeURIComponent(shareUrl) + '&text=' + encodeURIComponent(doc.title)],
        ['VK', 'https://vk.com/share.php?url=' + encodeURIComponent(shareUrl)]].forEach(function (entry) {
