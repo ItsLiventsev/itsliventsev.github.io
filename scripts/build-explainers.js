@@ -76,7 +76,7 @@ function footer() {
         <p class="hn-footer-caption">контент</p>
         <ul>
           <li><a href="/projects.html">Проекты</a></li>
-          <li><a href="/articles.html">Статьи и заметки</a></li>
+          <li><a href="/articles.html">Статьи и материалы</a></li>
           <li><a href="/about.html">О себе</a></li>
         </ul>
       </nav>
@@ -368,7 +368,7 @@ function modelPage(ex) {
 
 const CATALOG_NAV = [
   ['/', 'Главная'], ['/projects.html', 'Проекты'],
-  ['/articles.html', 'Статьи и заметки'], ['/explainers/index.html', 'Объяснения'], ['/stands/glossary.html', 'Словарь']
+  ['/articles.html', 'Статьи и материалы'], ['/explainers/index.html', 'Объяснения'], ['/stands/glossary.html', 'Словарь']
 ];
 const CATALOG_TONES = ['steel', 'clay', 'plum', 'olive', 'ochre'];
 const CATALOG_VISUALS = {
