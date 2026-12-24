@@ -80,7 +80,6 @@
     в меню-шторке. */
   const isStudy = p => p.startsWith('/stands/') || p === '/explainers/index.html' || p.startsWith('/explainers/');
   const isBlog = p => p === '/blog.html' || p.startsWith('/blog/');
-const isIts = p => p === '/its.html';
   const navItems = [
     { label: 'Обзор', href: '/', icon: 'home', test: p => p === '/' || p === '/index.html' },
     { label: 'Обучение', href: '/stands/index.html', icon: 'network', test: isStudy },
@@ -93,7 +92,6 @@ const isIts = p => p === '/its.html';
     { label: 'Обзор', href: '/', icon: 'home', test: p => p === '/' || p === '/index.html' },
     { label: 'Обучение', href: '/stands/index.html', icon: 'network', test: isStudy },
     { label: 'Проекты', href: '/projects.html', icon: 'projects', test: p => p === '/projects.html' || p.startsWith('/projects/') },
-    { label: 'its', href: '/its.html', icon: 'notes', test: isIts },
     { label: 'Статьи', href: '/articles.html', icon: 'document', test: p => p === '/articles.html' || p.startsWith('/articles/') },
     { label: 'Архив', href: '/archive.html', icon: 'archive', test: p => p === '/archive.html' || p.startsWith('/archive/') },
     { label: 'Справка', href: '/faq.html', icon: 'help', test: p => p === '/faq.html' },
@@ -246,7 +244,6 @@ const isIts = p => p === '/its.html';
     stands: ['Пространства', '/stands/index.html'],
     projects: ['Проекты', '/projects.html'],
     articles: ['Статьи', '/articles.html'],
-    its: ['its', '/its.html'],
     archive: ['Архив', '/archive.html'],
     explainers: ['Объяснения', '/explainers/index.html']
   };
@@ -410,7 +407,6 @@ const isIts = p => p === '/its.html';
     ['/', 'home', 'Обзор', p => p === '/' || p === '/index.html'],
     ['/stands/index.html', 'network', 'Обучение', isStudy],
     ['/projects.html', 'projects', 'Проекты', p => p === '/projects.html' || p.startsWith('/projects/')],
-    ['/its.html', 'notes', 'its', isIts],
     ['/articles.html', 'document', 'Статьи', p => p === '/articles.html' || p.startsWith('/articles/')]
   ];
   tabbar.innerHTML = tabs.map(([href, icon, label, test]) => '<a href="' + href + '"' + (isCurrent(test) ? ' aria-current="page"' : '') + '>' + svg(icon) + '<span>' + label + '</span></a>').join('');

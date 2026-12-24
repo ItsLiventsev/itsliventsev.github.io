@@ -129,7 +129,6 @@ function headerBar(current) {
     <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
     <a href="/articles.html">Материалы <span aria-hidden="true">→</span></a>
     <a href="/about.html">О себе <span aria-hidden="true">→</span></a>
-    <a href="/its.html">its</a>
     <a class="hn-btn hn-btn--accent" href="/stands/setpolis.html">Начать учиться</a>
   </nav>
 </header>`;

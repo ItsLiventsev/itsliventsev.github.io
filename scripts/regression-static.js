@@ -357,7 +357,7 @@ for (const behavior of ['search-index.json', "'Escape'", 'ui-search-input', 'В�
   ok(!navBlock.includes("'О себе'"), '«О себе» живёт на /about.html, а не в верхнем меню');
   ok(!navBlock.includes("'Заметки'") && !navBlock.includes("'Архив'") && !navBlock.includes("'Справка'"), 'меню в шапке должно остаться коротким');
   ok(shell.includes('class="ui-nav-cta"') && shell.includes('href="/#contact"'), 'в шапке нет действия «Связаться»');
-  ok(shell.includes("'Обучение'") && shell.includes("'its'") && shell.includes("'Статьи'"), 'таббар должен называть четыре направления: Обучение, Блог, Статьи');
+  ok(shell.includes("'Обучение'") && shell.includes("'Статьи'") && !shell.includes('/its.html'), 'в оболочке нет пункта «its» — медиараздел не афишируется с основного сайта');
   ok(shell.includes("'/explainers/index.html'"), 'оболочка не ссылается на каталог объяснений');
 }
 ok(!read('assets/shell.js').includes('ui-emoji'), 'в оболочке остались эмодзи-акценты');
@@ -648,10 +648,10 @@ for (const file of ['projects/esports.html', 'projects/navigation.html']) {
   const navShell = read('assets/shell.js');
   const navCourse = read('assets/course.css');
   ok(/const tabs = \[[\s\S]{0,500}('Обзор'|'Обучение')/.test(navShell), 'таббар должен собираться в shell.js');
-  ok((navShell.match(/\['[^']*', '[a-z]+', '[^']+', /g) || []).length === 5, 'в таббаре должно остаться ровно пять пунктов');
+  ok((navShell.match(/\['[^']*', '[a-z]+', '[^']+', /g) || []).length === 4, 'в таббаре должно остаться ровно четыре пункта');
   ok(navShell.includes("['/stands/index.html', 'network', 'Обучение'") && navShell.includes("['/projects.html', 'projects', 'Проекты'"), 'таббар должен вести на четыре направления и обзор');
   ok(!navShell.includes("'#ui-menu', 'menu', 'Ещё'"), 'таббар не должен содержать «Ещё» — все четыре направления видны');
-  ok(/const tabs = \[[\s\S]{0,800}\['\/its\.html'/.test(navShell), 'в таббаре есть пункт «its»');
+  ok(!/const tabs = \[[\s\S]{0,800}\['\/its\.html'/.test(navShell), 'в таббаре не должно быть пункта «its» — медиараздел не афишируется с основного сайта');
   ok(/const tabs = \[[\s\S]{0,800}\['\/articles\.html'/.test(navShell), 'в таббаре есть пункт «Статьи»');
   ok(navShell.includes("'Раздел стендов'"), 'ссылки собственной шапки стендов должны попадать в меню');
   ok(/legacyNav\.dataset\.uiSubbar = ''/.test(navShell), 'подбар раздела должен быть помечен data-ui-subbar');
@@ -866,6 +866,8 @@ for (const item of searchIndex) {
 const indexed = new Set(searchIndex.map(i => (i.url === '/' ? 'index.html' : i.url.replace(/^\//, ''))));
 for (const page of contentPages) {
   if (page === 'admin.html' || page === '404.html') continue;
+  /* Медиараздел не афишируется с основного сайта: в глобальный поиск его страницы не входят. */
+  if (page === 'its.html' || page.startsWith('media/')) continue;
   if (/http-equiv="refresh"/i.test(read(page))) continue;
   ok(indexed.has(page), 'страница отсутствует в поисковом индексе: ' + page);
 }

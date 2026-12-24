@@ -33,6 +33,10 @@ function isNoindex(html) {
   return /<meta\s+name="robots"\s+content="[^"]*noindex/i.test(html);
 }
 
+// Раздел «its — медиа» не афишируется с основного сайта: его страницы не попадают
+// в sitemap.xml и feed.xml (сами страницы остаются доступны по прямой ссылке).
+const isMediaSection = (rel) => rel === 'its.html' || rel.startsWith('media/');
+
 const read = (p) => readRepo(p);
 /* --check ничего не пишет: собирает результат в память и сравнивает с диском.
    Иначе sitemap.xml и feed.xml тихо отстают от контента — их никто не проверял. */
@@ -258,7 +262,7 @@ for (const rel of pages) {
     : !rel.includes('/') ? '0.8'
     : '0.7';
   const changefreq = !rel.includes('/') ? 'weekly' : 'yearly';
-  sitemapEntries.push({ rel, url: abs(rel), date: info.date, priority, changefreq });
+  if (!isMediaSection(rel)) sitemapEntries.push({ rel, url: abs(rel), date: info.date, priority, changefreq });
 }
 
 /* ---------- sitemap.xml ---------- */
@@ -305,7 +309,7 @@ function rfc822(d) {
   return `${days[dt.getUTCDay()]}, ${String(dt.getUTCDate()).padStart(2, '0')} ${months[dt.getUTCMonth()]} ${dt.getUTCFullYear()} 12:00:00 GMT`;
 }
 const feedItems = [];
-for (const idx of ['blog/posts.json', 'articles/posts.json', 'media/posts.json']) {
+for (const idx of ['blog/posts.json', 'articles/posts.json']) {
   const fp = path.join(ROOT, idx);
   if (!fs.existsSync(fp)) continue;
   const dir = idx.split('/')[0];
