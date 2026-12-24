@@ -23,10 +23,12 @@ function fileOf(url) {
 const humanMap = read('sitemap.html');
 const mapNav = (humanMap.match(/<nav class="map-grid"[\s\S]*?<\/nav>/) || [''])[0];
 const mapLinks = [...mapNav.matchAll(/<a\b/g)];
-assert.equal(mapLinks.length, 22, 'человеческая карта должна показывать 22 точки входа, получено ' + mapLinks.length);
+assert(mapLinks.length >= 90, 'человеческая карта должна вести на все содержательные страницы, получено ' + mapLinks.length);
 assert(mapNav.includes('https://itsliventsev.github.io/netsys_trainer/'), 'в карте нет netsys_trainer');
 assert(mapNav.includes('articles.html#materials'), 'в карте нет учебных материалов в хабе articles.html');
-assert(humanMap.includes('<span>22 ссылки</span>'), 'счётчик карты не совпадает с её содержимым');
+const counter = humanMap.match(/<span>(\d+) (?:ссылка|ссылки|ссылок)<\/span>/);
+assert(counter, 'счётчик ссылок карты не найден');
+assert.equal(Number(counter[1]), mapLinks.length, 'счётчик карты не совпадает с её содержимым');
 assert(!/runbo<|балл к четве|прогресс, т<|взаимные п<|OCR, базы,</.test(mapNav),
   'в карте сайта остался оборванный текст');
 
@@ -40,6 +42,20 @@ for (const url of locs) {
   if (!fs.existsSync(path.join(ROOT, rel))) missing.push(url + ' → ' + rel);
 }
 assert.deepEqual(missing, [], 'в карте сайта есть несуществующие страницы:\n  ' + missing.join('\n  '));
+
+/* Каждая страница из sitemap.xml должна быть достижима и с человеческой карты. */
+const mapPaths = new Set();
+for (const match of mapNav.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
+  const href = match[1];
+  if (/^(?:https?:|mailto:)/.test(href)) continue;
+  const clean = href.split('#')[0].split('?')[0];
+  if (!clean) continue;
+  let rel = clean.replace(/^\/+/, '');
+  if (!rel || rel.endsWith('/')) rel += 'index.html';
+  mapPaths.add(rel);
+}
+const missingOnMap = locs.map(fileOf).filter(rel => !mapPaths.has(rel));
+assert.deepEqual(missingOnMap, [], 'человеческая карта не ссылается на страницы из sitemap.xml:\n  ' + missingOnMap.join('\n  '));
 
 /* lastmod — только ISO-дата: «сегодня» из старой версии сборщика ломало сортировку
    и делало файл нестабильным. */
@@ -62,4 +78,4 @@ const dates = [...feed.matchAll(/<pubDate>([^<]+)<\/pubDate>/g)].map(match => ma
 const badPubDates = dates.filter(value => !/^[A-Z][a-z]{2}, \d{2} [A-Z][a-z]{2} \d{4} \d{2}:\d{2}:\d{2} GMT$/.test(value));
 assert.deepEqual(badPubDates, [], 'pubDate должен быть в формате RFC 822: ' + badPubDates.slice(0, 5).join(' | '));
 
-console.log('Sitemap: ' + locs.length + ' URL существуют, ' + links.length + ' материалов в ленте на месте');
+console.log('Sitemap: ' + locs.length + ' URL существуют и есть в человеческой карте (' + mapLinks.length + ' ссылок), ' + links.length + ' материалов в ленте');
