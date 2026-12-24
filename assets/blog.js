@@ -22,6 +22,23 @@
     robotsOkKey: 'itsliventsev-robots-ok'
   };
 
+  /* тост-подтверждение действий: «Ссылка на раздел скопирована» и т.п. */
+  var toastEl = null;
+  var toastTimer = 0;
+  var showToast = function (text) {
+    if (!toastEl) {
+      toastEl = doc.createElement('div');
+      toastEl.className = 'med-toast';
+      toastEl.setAttribute('role', 'status');
+      toastEl.setAttribute('aria-live', 'polite');
+      doc.body.appendChild(toastEl);
+    }
+    toastEl.textContent = text;
+    toastEl.classList.add('is-on');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function () { toastEl.classList.remove('is-on'); }, 2200);
+  };
+
   /* ── логотип: перебор слов буквами ── */
   Array.prototype.forEach.call(doc.querySelectorAll('[data-med-logo]'), function (logo) {
     var words = String(logo.getAttribute('data-med-words') || '').split('|').map(function (w) { return w.trim(); }).filter(Boolean);
@@ -242,6 +259,14 @@
       headingAnchor.href = '#' + heading.id;
       headingAnchor.setAttribute('aria-label', 'Ссылка на раздел «' + heading.textContent.trim() + '»');
       headingAnchor.textContent = '#';
+      headingAnchor.addEventListener('click', function () {
+        var sectionUrl = headingAnchor.href;
+        var notify = function () { showToast('Ссылка на раздел скопирована'); };
+        var skip = function () { showToast('Скопируйте ссылку из адресной строки'); };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(sectionUrl).then(notify, skip);
+        } else { skip(); }
+      });
       heading.appendChild(headingAnchor);
     });
   }
