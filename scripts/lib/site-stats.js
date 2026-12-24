@@ -25,7 +25,8 @@ const SERVICE_PAGES = new Set([
   'stands/office/rewards.html',
   'stands/ops/index.html',
   'stands/ops/rewards.html',
-  'stands/ops/crew-ops.html'
+  'stands/ops/crew-ops.html',
+  'stands/methodology.html'
 ]);
 
 const UNIVERSES = ['stands/setpolis.html', 'stands/office/index.html', 'stands/ops/index.html'];

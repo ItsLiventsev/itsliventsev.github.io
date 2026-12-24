@@ -1,7 +1,7 @@
 /* ==========================================================================
    OPS HUB · кабинет сервисного центра «ДатаПолис»
    Профиль-гейт, экипаж и ротация ролей, метрики SLA, доска тикетов,
-   роадмап спринтов с мастерством, лента событий, обмен кодами ITS-*.
+   роадмап фаз с мастерством, лента событий, обмен кодами ITS-*.
    ========================================================================== */
 (function () {
   'use strict';
@@ -24,14 +24,18 @@
     });
   }
 
-  /* Роадмап второй вселенной — синхронизирован с id страниц-лабораторных */
-  var SPRINTS = {
-    1: { title: 'Приёмка', note: 'установка ОС, сеть, инвентаризация и сервисный каталог' },
-    2: { title: 'Учёт', note: 'домен, учётные записи, группы и ввод станций' },
-    3: { title: 'Сервисы', note: 'DNS, время, файлы, веб и удалённый доступ' },
-    4: { title: 'Эксплуатация', note: 'мониторинг, дежурства, инциденты и резервные копии' },
-    5: { title: 'Изменения и релиз', note: 'безопасность, план отката и запуск сервиса под ключ' }
+  /* Роадмап второй вселенной — синхронизирован с id страниц-лабораторных.
+     Четыре фазы цикла «Понять → Сделать → Проверить → Разобрать»;
+     старое деление на пять спринтов схлопнуто, id и href работ не менялись. */
+  var PHASES = {
+    1: { title: 'Понять', note: 'коротко о сути работы и чек-лист: что должно получиться' },
+    2: { title: 'Сделать', note: 'практика руками: сервис, домен, файл — рабочий артефакт' },
+    3: { title: 'Проверить', note: 'мониторинг, резервные копии и аудит видят результат, а не самооценку' },
+    4: { title: 'Разобрать', note: 'разбор инцидента и рефлексия: что получилось, что нет, что повторить' }
   };
+  /* Маппинг старых спринтов (1–5) на фазы (1–4): 1→1, 2→2, 3→2, 4→3, 5→4 */
+  var SPRINT_TO_PHASE = { 1: 1, 2: 2, 3: 2, 4: 3, 5: 4 };
+  function phaseOf(sprint) { return SPRINT_TO_PHASE[sprint] || 1; }
   var QUESTS = [
     { id: 'ops-install-alt', sprint: 1, glyph: 'wolf', os: 'linux', title: 'Установка и база ALT Server', href: 'ops-install-alt.html', format: 'индивидуально' },
     { id: 'ops-install-win', sprint: 1, glyph: 'cat', os: 'windows', title: 'Установка Windows Server', href: 'ops-install-win.html', format: 'индивидуально' },
@@ -125,8 +129,8 @@
 
   function renderRoadmap(p) {
     var done = 0;
-    var groups = Object.keys(SPRINTS).map(Number).map(function (sp) {
-      var rows = QUESTS.filter(function (q) { return q.sprint === sp; }).map(function (q) {
+    var groups = Object.keys(PHASES).map(Number).sort().map(function (ph) {
+      var rows = QUESTS.filter(function (q) { return phaseOf(q.sprint) === ph; }).map(function (q) {
         var mst = mastery(p.id, q.id);
         if (mst.pct >= 95) done++;
         return '<a class="quest-card" href="' + q.href + '">' +
@@ -136,12 +140,12 @@
           '<div class="quest-side"><span class="flat-badge ' + mst.cls + '">' + mst.label + '</span>' +
           '<span class="flat-badge">' + esc(q.format) + '</span></div></a>';
       }).join('');
-      return '<div class="sprint-group"><div class="sprint-head"><h3>спринт ' + sp + ' · ' + esc(SPRINTS[sp].title) + '</h3>' +
-        '<span class="sprint-meta">' + esc(SPRINTS[sp].note) + '</span><span class="sprint-line"></span></div>' + rows + '</div>';
+      return '<div class="sprint-group"><div class="sprint-head"><h3>фаза ' + ph + ' · ' + esc(PHASES[ph].title) + '</h3>' +
+        '<span class="sprint-meta">' + esc(PHASES[ph].note) + '</span><span class="sprint-line"></span></div>' + rows + '</div>';
     }).join('');
     var overall = Math.round(done / QUESTS.length * 100);
     $('roadmap').innerHTML = '<div class="roadmap-overview"><div><strong>роадмап эксплуатации</strong>' +
-      '<p class="admin-hint">Пять спринтов от приёмки сервера до запуска сервиса с дежурством. ~70% ALT Linux, ~30% Windows.</p></div>' +
+      '<p class="admin-hint">Четыре фазы от приёмки сервера до запуска сервиса с дежурством: понять → сделать → проверить → разобрать. ~70% ALT Linux, ~30% Windows.</p></div>' +
       '<div class="roadmap-meter"><span class="xp-meta">' + done + ' из ' + QUESTS.length + ' · ' + overall + '%</span><div class="xp-bar"><i data-ws-value="' + overall + '"></i></div></div></div>' + groups;
   }
 

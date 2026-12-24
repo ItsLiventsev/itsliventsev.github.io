@@ -23,7 +23,7 @@ const UNIVERSES = [
     catalog: 'stands/setpolis.html',
     rootId: 'stand-catalog',
     sprintSource: 'stands.js',
-    sprintVar: 'SPRINT_STORY',
+    sprintVar: 'PHASE_STORY',
     title: 'Все работы СетьПолиса',
   },
   {
@@ -33,6 +33,7 @@ const UNIVERSES = [
     catalog: 'stands/ops/index.html',
     rootId: 'stand-catalog',
     sprintSource: 'ops-hub.js',
+    sprintVar: 'PHASES',
     title: 'Все работы ДатаПолиса',
   },
   {
@@ -42,6 +43,7 @@ const UNIVERSES = [
     catalog: 'stands/office/index.html',
     rootId: 'stand-catalog',
     sprintSource: 'office-hub.js',
+    sprintVar: 'PHASES',
     title: 'Все работы ОфисПолиса',
   },
 ];
@@ -49,6 +51,11 @@ const UNIVERSES = [
 /* QUESTS живёт внутри IIFE движка. Выполнять его целиком в Node нельзя,
    поэтому список достаётся разбором литерала: строки `{ id: '…', … }`
    до закрывающей `];`. Формат одинаковый во всех трёх файлах. */
+/* Четыре фазы цикла «Понять → Сделать → Проверить → Разобрать»;
+   старые спринты (1–5) схлопнуты в четыре фазы. id и href работ не менялись. */
+const SPRINT_TO_PHASE = { 1: 1, 2: 2, 3: 2, 4: 3, 5: 4 };
+const phaseOf = (sprint) => SPRINT_TO_PHASE[sprint] || 1;
+
 function readQuests(engineFile) {
   const source = readRepo('assets/' + engineFile);
   const start = source.indexOf('var QUESTS = [');
@@ -65,33 +72,33 @@ function readQuests(engineFile) {
     const title = (chunk.match(/title:\s*'([^']+)'/) || [])[1];
     const href = (chunk.match(/href:\s*'([^']+)'/) || [])[1];
     if (!id || !href) continue;
-    quests.push({ id, sprint, title: title || id, href });
+    quests.push({ id, sprint, phase: phaseOf(sprint), title: title || id, href });
   }
   if (!quests.length) throw new Error(engineFile + ': QUESTS не разобран');
   return quests;
 }
 
-/* Названия спринтов: `var SPRINTS = { 1: { title: '…' }, … }`. Нужны, чтобы
+/* Названия фаз: `var PHASES = { 1: { title: '…' }, … }`. Нужны, чтобы
    статический список группировался по смыслу, а не по номеру. */
-function readSprints(engineFile, variable = 'SPRINTS') {
+function readPhases(engineFile, variable = 'PHASES') {
   const source = readRepo('assets/' + engineFile);
   const start = source.indexOf('var ' + variable + ' = {');
   if (start === -1) return {};
   const block = source.slice(start, source.indexOf('\n  };', start));
-  const sprints = {};
+  const phases = {};
   for (const match of block.matchAll(/(\d+):\s*\{\s*title:\s*'([^']+)'/g)) {
-    sprints[Number(match[1])] = match[2];
+    phases[Number(match[1])] = match[2];
   }
-  return sprints;
+  return phases;
 }
 
-/* Плоский список работ по вселенной + спринты для подписей. */
+/* Плоский список работ по вселенной + фазы для подписей. */
 function catalog() {
   return UNIVERSES.map((universe) => ({
     ...universe,
     quests: readQuests(universe.engine),
-    sprints: readSprints(universe.sprintSource, universe.sprintVar || 'SPRINTS'),
+    phases: readPhases(universe.sprintSource, universe.sprintVar || 'PHASES'),
   }));
 }
 
-module.exports = { ROOT, UNIVERSES, catalog, readQuests, readSprints };
+module.exports = { ROOT, UNIVERSES, catalog, readQuests, readPhases };

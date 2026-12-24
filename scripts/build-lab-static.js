@@ -56,6 +56,12 @@ function rich(value) {
 const list = (value) => (Array.isArray(value) ? value : []);
 const text = (value) => (typeof value === 'string' ? value.trim() : '');
 
+/* Фазы цикла «Понять → Сделать → Проверить → Разобрать»: старые спринты (1–5)
+   схлопнуты в четыре фазы. id и href работ не менялись. */
+const SPRINT_TO_PHASE = { 1: 1, 2: 2, 3: 2, 4: 3, 5: 4 };
+const PHASE_TITLE = { 1: 'Понять', 2: 'Сделать', 3: 'Проверить', 4: 'Разобрать' };
+const phaseOf = (sprint) => SPRINT_TO_PHASE[sprint] || 1;
+
 function section(id, title, badge, body) {
   if (!body) return '';
   return '\n<section class="lab-panel lab-static-section" id="' + id + '">' +
@@ -184,7 +190,7 @@ function readOnlyNote(cfg, engine) {
 
 function articleRoot(cfg, engine) {
   const badge = [];
-  if (text(cfg.sprintTitle)) badge.push('спринт ' + esc(cfg.sprint) + ' · ' + esc(cfg.sprintTitle));
+  if (text(cfg.sprintTitle)) badge.push('фаза ' + phaseOf(cfg.sprint) + ' · ' + PHASE_TITLE[phaseOf(cfg.sprint)]);
   if (text(cfg.hours)) badge.push(esc(cfg.hours));
   if (text(cfg.coins)) badge.push(esc(cfg.coins) + ' неткоинов');
   const heading = '<header class="lab-static-head"><h2>О работе</h2>' +

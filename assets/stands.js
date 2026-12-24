@@ -606,15 +606,19 @@
   }
 
   /* ----------------------------- Кабинет (лендинг стендов) ----------------------------- */
-  /* Единая история практики ПМ.01: пять спринтов от игровых задач к реальной работе
-     сетевого администратора. Cisco-подобные и Linux-стенды чередуются ~50/50. */
-  var SPRINT_STORY = {
-    1: { title: 'Новобранец', note: 'игровой старт: база CLI, адресация и кабель — руками и на симуляторе' },
-    2: { title: 'Кадр', note: 'коммутация: VLAN, транки, STP и маршрутизация между сегментами' },
-    3: { title: 'Маршрут', note: 'маршрутизация и граница: статика, OSPF/FRR, NAT и firewall' },
-    4: { title: 'Защита', note: 'службы и доступ: DHCP, SSH-ключи, sudoers и AAA' },
-    5: { title: 'Проект', note: 'реальная работа: документация, бэклог, спринты и защита ЛВС под ключ' }
+  /* Единая история практики ПМ.01: четыре фазы цикла «Понять → Сделать → Проверить → Разобрать»,
+     прежнее деление на пять спринтов схлопнуто в четыре фазы. Cisco-подобные и Linux-стенды
+     чередуются ~50/50. URL и id работ не менялись. */
+  var PHASE_STORY = {
+    1: { title: 'Понять', note: 'коротко о сути работы и чек-лист: что должно получиться' },
+    2: { title: 'Сделать', note: 'практика руками: конфиг, документ, сервис или заявка' },
+    3: { title: 'Проверить', note: 'автотесты, тест и чек-лист видят результат, а не самооценку' },
+    4: { title: 'Разобрать', note: 'честный разбор и рефлексия: что получилось, что нет, что повторить' }
   };
+  /* Маппинг старых спринтов (1–5) на фазы (1–4): 1→1, 2→2, 3→2, 4→3, 5→4.
+     Структура фаз в agent-kit.js совпадает с ним — чтобы кабинет и агент показывали одну картину. */
+  var SPRINT_TO_PHASE = { 1: 1, 2: 2, 3: 2, 4: 3, 5: 4 };
+  function phaseOf(sprint) { return SPRINT_TO_PHASE[sprint] || 1; }
   var QUESTS = [
     { id: 'lab-ios-basics', sprint: 1, glyph: 'fox', href: 'lab-ios-basics.html', format: 'индивидуально',
       title: 'Cisco IOS · первая настройка', desc: 'Режимы CLI, hostname, интерфейсы и сохранение конфигурации' },
@@ -645,7 +649,7 @@
     { id: 'lab-netdoc', sprint: 5, glyph: 'otter', href: 'lab-netdoc.html', format: 'группа + ревью',
       title: 'Документирование сети', desc: 'Физ- и логсхемы, IP-план, ведомости и перекрёстное ревью' },
     { id: 'lab-final', sprint: 5, glyph: 'wolf', href: 'lab-final.html', format: 'командный проект',
-      title: 'Комплексный проект ЛВС', desc: 'Бэклог, три спринта, защита и авария на время — сеть под ключ' }
+      title: 'Комплексный проект ЛВС', desc: 'Бэклог, три фазы, защита и авария на время — сеть под ключ' }
   ];
 
   /* Паспорт работы: цель, время, инструменты и критерий сдачи — те же факты,
@@ -793,16 +797,16 @@
         var overall = Math.round(doneCount / QUESTS.length * 100);
         var head = '<div class="roadmap-overview">' +
           '<div>' +
-          '<p class="admin-hint">Пять спринтов ведут от базовых команд до проекта ЛВС под ключ. Порядок рекомендован, но не заперт: выбирайте свою траекторию.</p></div>' +
+          '<p class="admin-hint">Четыре фазы ведут от базовых команд до проекта ЛВС под ключ: понять → сделать → проверить → разобрать. Порядок рекомендован, но не заперт: выбирайте свою траекторию.</p></div>' +
           '<div class="roadmap-meter"><span class="xp-meta">' + doneCount + ' из ' + QUESTS.length + ' работ · ' + overall + '%</span>' +
           '<div class="xp-bar"><i data-ws-value="' + overall + '"></i></div></div></div>';
 
         var groups = '';
-        Object.keys(SPRINT_STORY).map(Number).sort().forEach(function (sp) {
-          var story = SPRINT_STORY[sp];
-          var rows = QUESTS.map(function (q, i) { return q.sprint === sp ? cards[i] : null; }).filter(Boolean).join('');
+        Object.keys(PHASE_STORY).map(Number).sort().forEach(function (ph) {
+          var story = PHASE_STORY[ph];
+          var rows = QUESTS.map(function (q, i) { return phaseOf(q.sprint) === ph ? cards[i] : null; }).filter(Boolean).join('');
           groups += '<div class="sprint-group">' +
-            '<div class="sprint-head"><h3>спринт ' + sp + ' · ' + esc(story.title) + '</h3>' +
+            '<div class="sprint-head"><h3>фаза ' + ph + ' · ' + esc(story.title) + '</h3>' +
             '<span class="sprint-meta">' + esc(story.note) + '</span><span class="sprint-line"></span></div>' +
             rows + '</div>';
         });

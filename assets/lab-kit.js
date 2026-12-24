@@ -55,6 +55,12 @@
     try { cfg = JSON.parse(node.textContent); }
     catch (e) { showBootError('данные лабораторной', e); return; }
 
+    /* Фазы цикла «Понять → Сделать → Проверить → Разобрать»: старые спринты (1–5)
+       схлопнуты в четыре фазы. id и href работ не менялись. */
+    var SPRINT_TO_PHASE = { 1: 1, 2: 2, 3: 2, 4: 3, 5: 4 };
+    var PHASE_TITLE = { 1: 'Понять', 2: 'Сделать', 3: 'Проверить', 4: 'Разобрать' };
+    function phaseOf(sprint) { return SPRINT_TO_PHASE[sprint] || 1; }
+
     /* Без профиля страница остаётся читаемой: текст работы уже свёрстан
        статически (scripts/build-lab-static.js), интерактив подключается после
        входа, а прогресс появляется в кабинете. Раньше здесь стоял location.href
@@ -102,7 +108,7 @@
       var label = $('lk-progress-label');
       if (label) label.textContent = done + ' из ' + total + ' задач · ' + pct + '%';
       var chip = $('lk-sprint-chip');
-      if (chip) chip.textContent = 'спринт ' + cfg.sprint + ' · ' + esc(cfg.sprintTitle || '');
+      if (chip) { var ph = phaseOf(cfg.sprint); chip.textContent = 'фаза ' + ph + ' · ' + PHASE_TITLE[ph]; }
       return { done: done, total: total, pct: pct };
     }
 

@@ -7,7 +7,8 @@
    страницы-сироты: у 17 работ не было ни одной входящей ссылки. Здесь тот же
    список (scripts/lib/stand-catalog.js читает движки, второй копии нет)
    вписывается между маркерами STAND:CATALOG:START / END как обычный <ul>
-   по спринтам. Интерактивные карточки остаются на месте — это дополнение,
+   по фазам цикла «Понять → Сделать → Проверить → Разобрать».
+   Интерактивные карточки остаются на месте — это дополнение,
    а не замена: студент видит привычный роадмап.
 
    --check (CI) падает, если список отстал от движка.
@@ -31,13 +32,13 @@ const esc = (value) => String(value)
 function render(universe) {
   const groups = new Map();
   for (const quest of universe.quests) {
-    if (!groups.has(quest.sprint)) groups.set(quest.sprint, []);
-    groups.get(quest.sprint).push(quest);
+    if (!groups.has(quest.phase)) groups.set(quest.phase, []);
+    groups.get(quest.phase).push(quest);
   }
-  const sections = [...groups.entries()].sort((a, b) => a[0] - b[0]).map(([sprint, quests]) => {
-    const name = universe.sprints[sprint] || ('спринт ' + sprint);
+  const sections = [...groups.entries()].sort((a, b) => a[0] - b[0]).map(([phase, quests]) => {
+    const name = universe.phases[phase] || ('фаза ' + phase);
     return '<section class="stand-catalog-group">' +
-      '<h3><span class="stand-catalog-num">' + String(sprint).padStart(2, '0') + '</span> ' +
+      '<h3><span class="stand-catalog-num">' + String(phase).padStart(2, '0') + '</span> ' +
       esc(name) + ' <span class="stand-catalog-count">' + quests.length + '</span></h3>' +
       '<ul class="stand-catalog-list">' +
       quests.map((quest) => '<li><a href="' + esc(quest.href) + '">' + esc(quest.title) + '</a></li>').join('') +
@@ -48,7 +49,7 @@ function render(universe) {
     '<details class="stand-catalog-fold">' +
     '<summary class="stand-catalog-summary">' +
     '<h2 id="' + universe.rootId + '-title">' + esc(universe.title) + '</h2>' +
-    '<span class="stand-catalog-meta">' + universe.quests.length + ' работ · по спринтам</span></summary>' +
+    '<span class="stand-catalog-meta">' + universe.quests.length + ' работ · по фазам</span></summary>' +
     '<div class="stand-catalog-groups">' + sections + '</div>' +
     '<p class="stand-catalog-note">Каждая работа открывается без входа в кабинет — прогресс и сдача включатся после получения пропуска.</p>' +
     '</details>' +

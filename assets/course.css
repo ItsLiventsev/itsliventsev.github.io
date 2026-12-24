@@ -5591,3 +5591,40 @@ body.hn.st-page .table-empty { padding: 12px; color: var(--hn-muted); font-size:
   body.hn.st-page .lg-pane.is-active { gap: 12px; }
   body.hn.st-page .skill-grid, body.hn.st-page .ach-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ——— Агентный слой: Tutor-navigator (agent-kit.js) ———
+   Панель агента в кабинетах: фазы цикла, прогресс, следующий шаг, формат, рефлексия.
+   Всё рендерится локально из localStorage; без JS — подпись-заглушка. */
+body.hn.hub-page .agent-slot { min-width: 0; }
+body.hn.hub-page .agent-panel { display: grid; gap: 12px; padding: clamp(16px, 2vw, 24px); border: 1px solid var(--hn-line); border-radius: var(--hn-r-lg); background: var(--hn-surface); color: var(--hn-ink); box-shadow: var(--hn-shadow-1); }
+body.hn.hub-page .agent-kicker { margin: 0; font-family: var(--hn-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--hn-muted); }
+body.hn.hub-page .agent-track { display: flex; flex-wrap: wrap; gap: 8px; }
+body.hn.hub-page .agent-track-pill { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border: 1px solid var(--hn-line-2); border-radius: var(--hn-r-pill); background: var(--hn-bg); color: var(--hn-muted); font-size: 12.5px; font-weight: 600; line-height: 1.25; }
+body.hn.hub-page .agent-track-num { display: inline-grid; place-items: center; min-width: 22px; height: 22px; border-radius: 999px; background: var(--hn-sunk); color: var(--hn-ink-2); font-family: var(--hn-mono); font-size: 11px; font-weight: 700; }
+body.hn.hub-page .agent-track-pill--current { border-color: var(--hn-tone); background: var(--hn-tone-soft); color: var(--hn-ink); box-shadow: 0 0 0 1px color-mix(in srgb, var(--hn-tone) 35%, transparent); }
+body.hn.hub-page .agent-track-pill--current .agent-track-num { background: var(--hn-tone); color: var(--hn-accent-ink); }
+body.hn.hub-page .agent-track-pill--done { border-color: color-mix(in srgb, var(--hn-green) 35%, var(--hn-line)); background: var(--hn-green-soft); color: var(--hn-green); }
+body.hn.hub-page .agent-track-pill--done .agent-track-num { background: var(--hn-green); color: var(--hn-accent-ink); }
+body.hn.hub-page .agent-phase-title { margin: 0; font-family: var(--hn-display); font-size: clamp(1.12rem, 1rem + .55vw, 1.5rem); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+body.hn.hub-page .agent-phase-note { margin: 0; font-size: 13.5px; color: var(--hn-muted); line-height: 1.55; }
+body.hn.hub-page .agent-progress { margin: 0; font-family: var(--hn-mono); font-size: 12.5px; color: var(--hn-ink-2); }
+body.hn.hub-page .agent-progress strong { color: var(--hn-tone); font-weight: 700; }
+body.hn.hub-page .agent-warn { margin: 0; padding: 10px 12px; border-radius: var(--hn-r-sm); font-size: 13.5px; line-height: 1.45; }
+body.hn.hub-page .agent-warn--warn { border: 1px solid color-mix(in srgb, var(--hn-ochre) 38%, var(--hn-line)); background: var(--hn-ochre-soft); color: var(--hn-ochre); }
+body.hn.hub-page .agent-warn--bad { border: 1px solid color-mix(in srgb, var(--hn-clay) 38%, var(--hn-line)); background: var(--hn-clay-soft); color: var(--hn-clay); }
+body.hn.hub-page .agent-warn--ok { border: 1px solid color-mix(in srgb, var(--hn-green) 38%, var(--hn-line)); background: var(--hn-green-soft); color: var(--hn-green); }
+body.hn.hub-page .agent-gate { font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+body.hn.hub-page .agent-rows { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+body.hn.hub-page .agent-block-row { display: grid; gap: 2px; padding: 9px 12px; border: 1px solid var(--hn-line); border-radius: var(--hn-r-sm); background: var(--hn-bg); font-size: 14px; line-height: 1.45; color: var(--hn-ink-2); }
+body.hn.hub-page .agent-block-row strong { font-family: var(--hn-mono); font-size: 10.5px; letter-spacing: .09em; text-transform: uppercase; color: var(--hn-muted); font-weight: 700; }
+body.hn.hub-page .agent-block-row a { color: var(--hn-tone); font-weight: 600; text-decoration: none; }
+body.hn.hub-page .agent-block-row a:hover { text-decoration: underline; text-underline-offset: 2px; }
+body.hn.hub-page .agent-foot { margin: 0; padding-top: 10px; border-top: 1px dashed var(--hn-line); color: var(--hn-muted); font-size: 12.5px; line-height: 1.45; }
+body.hn.hub-page .agent-slot[hidden] { display: none; }
+body.hn.hub-page .agent-panel:empty::before { content: 'Панель агента появится после скрипта — контент учебника читается без него.'; color: var(--hn-muted); font-size: 13px; font-style: italic; }
+
+@media (prefers-reduced-motion: no-preference) {
+  body.hn.hub-page .agent-panel { animation: agent-panel-in 320ms var(--hn-ease) both; }
+}
+
+@keyframes agent-panel-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
