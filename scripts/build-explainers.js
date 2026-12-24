@@ -99,14 +99,15 @@ function footer() {
 </footer>`;
 }
 
-function headerBar() {
+function headerBar(current) {
+  const currentAttr = current === 'page' ? ' aria-current="page"' : ' aria-current="true"';
   return `<header class="hn-header" data-hn-header>
   <div class="hn-wrap hn-header-inner">
     <a class="hn-brand" href="/">itsliventsev</a>
     <nav class="hn-nav" aria-label="Разделы сайта">
       <a href="/stands/index.html">Практика</a>
       <a href="/#how">Как учиться</a>
-      <a href="/explainers/index.html" aria-current="page">Объяснения</a>
+      <a href="/explainers/index.html"${currentAttr}>Объяснения</a>
       <a href="/projects.html">Проекты</a>
       <a href="/articles.html">Материалы</a>
     </nav>
@@ -124,7 +125,7 @@ function headerBar() {
   <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
     <a href="/stands/index.html">Практика <span aria-hidden="true">→</span></a>
     <a href="/#how">Как учиться <span aria-hidden="true">→</span></a>
-    <a href="/explainers/index.html" aria-current="page">Объяснения <span aria-hidden="true">→</span></a>
+    <a href="/explainers/index.html"${currentAttr}>Объяснения <span aria-hidden="true">→</span></a>
     <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
     <a href="/articles.html">Материалы <span aria-hidden="true">→</span></a>
     <a href="/about.html">О себе <span aria-hidden="true">→</span></a>
@@ -149,7 +150,7 @@ function shell({ title, description, bodyClass, content }) {
   return `${head({ title, description })}
 <body class="${bodyClass}">
 <a class="hn-skip" href="#content">перейти к содержанию</a>
-${headerBar()}
+${headerBar('true')}
 <main id="content">
   ${content}
   ${footer()}
@@ -487,7 +488,7 @@ function catalogPage(explainers) {
   })}
 <body class="hn ex-page ex-hub-page">
 <a class="hn-skip" href="#content">перейти к содержанию</a>
-${headerBar()}
+${headerBar('page')}
 <main id="content">
   <section class="hn-section hn-band--surface hn-tone--steel ex-hero" id="top" aria-labelledby="ex-title">
     <div class="hn-wrap">
@@ -539,7 +540,7 @@ files.set('explainers.html', `<!DOCTYPE html>
 <meta name="color-scheme" content="light dark">
 <title>Интерактивные объяснения переехали · itsliventsev</title>
 <meta name="description" content="Каталог интерактивных объяснений переехал на страницу /explainers/index.html.">
-<meta name="robots" content="noindex">
+<meta name="robots" content="noindex, follow">
 <link rel="canonical" href="https://itsliventsev.github.io/explainers/index.html">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
