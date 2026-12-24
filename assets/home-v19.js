@@ -49,6 +49,11 @@
     window.addEventListener('resize', function () {
       if (window.innerWidth > 1020 && !mobile.hidden) setMenu(false);
     });
+    doc.addEventListener('click', function (event) {
+      if (mobile.hidden) return;
+      if (menuBtn.contains(event.target) || mobile.contains(event.target)) return;
+      setMenu(false);
+    });
   }
 
   /* ——— Тема: светлая / тёмная, ключ совпадает с остальным сайтом ——— */
@@ -88,10 +93,7 @@
       var saved = null;
       try { saved = localStorage.getItem(THEME_KEY); } catch (error) { /* приватный режим */ }
       if (saved === 'dark' || saved === 'light') return;
-      var next = event.matches ? 'dark' : 'light';
-      if (next === 'dark') root.setAttribute('data-theme', 'dark');
-      else root.removeAttribute('data-theme');
-      setThemeColor(next);
+      paintTheme(event.matches ? 'dark' : 'light');
     };
     if (media.addEventListener) media.addEventListener('change', onSystemTheme);
     else if (media.addListener) media.addListener(onSystemTheme);

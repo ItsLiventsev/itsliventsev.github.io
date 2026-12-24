@@ -67,6 +67,19 @@
       }
     });
     modal.addEventListener('keydown', function (event) {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        var links = Array.prototype.slice.call(results.querySelectorAll('a'));
+        if (!links.length) return;
+        var idx = links.indexOf(doc.activeElement);
+        var step = event.key === 'ArrowDown' ? 1 : -1;
+        var next = idx === -1
+          ? links[event.key === 'ArrowDown' ? 0 : links.length - 1]
+          : links[(idx + step + links.length) % links.length];
+        event.preventDefault();
+        next.focus();
+        if (next.scrollIntoView) next.scrollIntoView({ block: 'nearest' });
+        return;
+      }
       if (event.key !== 'Tab') return;
       var focusable = Array.prototype.slice.call(modal.querySelectorAll('a[href],button:not([disabled]),input:not([disabled])'));
       if (!focusable.length) return;

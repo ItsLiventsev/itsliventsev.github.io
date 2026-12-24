@@ -105,6 +105,11 @@
     doc.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' && !mobile.hasAttribute('hidden')) { setMenu(false); menuOpen.focus(); }
     });
+    doc.addEventListener('click', function (event) {
+      if (mobile.hasAttribute('hidden')) return;
+      if (menuOpen.contains(event.target) || mobile.contains(event.target)) return;
+      setMenu(false);
+    });
   }
 
   /* ── рубрика в шапке или в облаке тегов — прокрутка к ленте; фильтр применяет catalog.js ── */

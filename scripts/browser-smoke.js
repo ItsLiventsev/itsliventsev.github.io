@@ -49,6 +49,13 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
     await page.waitForSelector('.site-search:not([hidden])');
     await page.locator('#site-search-input').fill('сети');
     await page.waitForSelector('.site-search-result');
+    const firstResultHref = await page.locator('.site-search-result a').first().getAttribute('href');
+    await page.keyboard.press('ArrowDown');
+    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('href')), firstResultHref, 'стрелка вниз переводит фокус на первый результат поиска');
+    await page.keyboard.press('ArrowDown');
+    assert.notEqual(await page.evaluate(() => document.activeElement?.getAttribute('href')), firstResultHref, 'повторная стрелка вниз переходит к следующему результату');
+    await page.keyboard.press('ArrowUp');
+    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('href')), firstResultHref, 'стрелка вверх возвращает фокус к первому результату');
     const afterSearch = await page.evaluate(() => ({
       width: Math.round(document.documentElement.getBoundingClientRect().width),
       headerWidth: Math.round(document.querySelector('.hn-header').getBoundingClientRect().width),
@@ -80,6 +87,13 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
     /* Главная v19: свой переключатель темы и общий ключ высоты цвета. */
     await page.goto(base + '/', { waitUntil: 'load' });
     const toggle = page.locator('[data-hn-theme]').first();
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
+    assert.equal(await toggle.getAttribute('aria-label'), 'Включить светлую тему', 'смена темы ОС обновляет подпись кнопки темы');
+    assert.equal(await toggle.getAttribute('aria-pressed'), 'true');
+    await page.emulateMedia({ colorScheme: 'light' });
+    await page.waitForFunction(() => document.documentElement.dataset.theme !== 'dark');
+    assert.equal(await toggle.getAttribute('aria-label'), 'Включить тёмную тему', 'возврат светлой темы ОС обновляет подпись кнопки темы');
     await toggle.click();
     assert.equal(await page.evaluate(() => document.documentElement.dataset.theme), 'dark');
     await page.reload({ waitUntil: 'load' });
