@@ -182,7 +182,7 @@
     }
     if (event.key === '/' && !isField(event.target) && !event.ctrlKey && !event.metaKey && !event.altKey) {
       event.preventDefault();
-      /* Если на странице есть свой поиск по ленте (витрина «its») — ведём в него, а не в общую палитру. */
+      /* Если на странице есть свой поиск по каталогу — ведём в него, а не в общую палитру. */
       var catalogInput = doc.querySelector('[data-catalog-search] input');
       if (catalogInput && !catalogInput.disabled && catalogInput.offsetParent !== null) {
         catalogInput.focus();

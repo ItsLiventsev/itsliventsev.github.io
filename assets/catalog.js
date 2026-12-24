@@ -43,7 +43,7 @@
 
   let active = 'all';
 
-  /* Лента «its» делится состоянием: /its.html?tag=кино&q=... открывает её уже отфильтрованной. */
+  /* Витрина с фильтром делится состоянием: ?tag=...&q=... открывает её уже отфильтрованной. */
   const isMedPage = !!(document.body && document.body.classList.contains('med-page'));
   let urlParams = null;
   if (isMedPage && typeof URLSearchParams === 'function') {
@@ -57,7 +57,7 @@
     if (qParam && firstInput) firstInput.value = qParam;
   }
 
-  /* Подсветка совпадений в карточках ленты «its»: <mark class="med-mark">. */
+  /* Подсветка совпадений в карточках ленты: <mark class="med-mark">. */
   let lastHighlight = null;
   const HIGHLIGHT_SELECTOR = '.med-card-title a, .med-story-title a, .med-mini-title a, .med-card-text, .med-story-text, .med-mini-text';
   function highlight(all, words) {
@@ -147,7 +147,7 @@
 
     highlight(all, words);
 
-    /* Состояние ленты «its» живет в адресе: ?tag=...&q=... — ссылкой можно поделиться. */
+    /* Состояние ленты живёт в адресе: ?tag=...&q=... — ссылкой можно поделиться. */
     if (isMedPage && urlParams && window.history && window.history.replaceState) {
       const params = new URLSearchParams();
       if (tag !== 'all') params.set('tag', tag);
