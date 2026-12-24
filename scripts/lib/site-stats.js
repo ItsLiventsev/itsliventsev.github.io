@@ -27,7 +27,16 @@ const SERVICE_PAGES = new Set([
   'stands/ops/rewards.html',
   'stands/ops/crew-ops.html',
   'stands/methodology.html',
-  'stands/ai/index.html'
+  'stands/ai/index.html',
+  /* трековые страницы ИИ-направления — обзоры МДК, а не отдельные работы */
+  'stands/ai/m01-01.html',
+  'stands/ai/m01-02.html',
+  'stands/ai/m01-03.html',
+  'stands/ai/m02-01.html',
+  'stands/ai/m02-02.html',
+  'stands/ai/m03-01.html',
+  'stands/ai/m03-02.html',
+  'stands/ai/m03-03.html'
 ]);
 
 const UNIVERSES = ['stands/setpolis.html', 'stands/office/index.html', 'stands/ops/index.html'];
