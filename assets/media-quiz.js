@@ -25,6 +25,7 @@
   var scoreNum = root.querySelector('.med-quiz-score-num');
   var scoreTier = root.querySelector('.med-quiz-score-tier');
   var scoreNote = root.querySelector('.med-quiz-score-note');
+  var bestEl = root.querySelector('[data-quiz-best]');
   var restart = root.querySelector('.med-quiz-restart');
 
   var tierFor = function (value) {
@@ -47,10 +48,20 @@
     if (scoreNote) scoreNote.textContent = tier[1];
     if (scoreCard) scoreCard.classList.add('is-shown');
     if (restart) restart.hidden = false;
+    var best = 0;
+    var hasBest = false;
     try {
-      var best = parseInt(window.localStorage.getItem('its-quiz-best') || '0', 10) || 0;
-      if (correct > best) window.localStorage.setItem('its-quiz-best', String(correct));
+      best = parseInt(window.localStorage.getItem('its-quiz-best') || '0', 10) || 0;
+      hasBest = true;
+      if (correct > best) {
+        best = correct;
+        window.localStorage.setItem('its-quiz-best', String(best));
+      }
     } catch (error) { /* приватный режим — рекорд не нужен */ }
+    if (bestEl && hasBest) {
+      bestEl.textContent = 'Лучший результат: ' + best + ' / ' + total;
+      bestEl.hidden = false;
+    }
   };
 
   var answer = function (question, button, index) {

@@ -96,11 +96,12 @@
     if (empty) empty.hidden = !(filtered && shown === 0 && all.length > 0);
 
     if (status) {
+      const queryRaw = input ? input.value.trim() : '';
       const text = !filtered || !all.length
         ? ''
         : shown
-          ? 'Найдено: ' + shown
-          : 'Ничего не найдено. Попробуйте другой запрос.';
+          ? (isMedPage && queryRaw ? 'Найдено: ' + shown + ' по запросу «' + queryRaw + '»' : 'Найдено: ' + shown)
+          : (isMedPage && queryRaw ? 'Ничего не найдено по запросу «' + queryRaw + '». Попробуйте другой запрос.' : 'Ничего не найдено. Попробуйте другой запрос.');
       /* Пишем только изменения: иначе правка текста сама будит наблюдатель. */
       if (status.textContent !== text) status.textContent = text;
     }

@@ -197,6 +197,21 @@
       toc.appendChild(tocTitle);
       toc.appendChild(tocList);
       prose.parentNode.insertBefore(toc, prose);
+
+      /* подсветка текущего раздела в содержании при прокрутке */
+      var tocLinks = Array.prototype.slice.call(tocList.querySelectorAll('a'));
+      var markToc = function (id) {
+        tocLinks.forEach(function (a) { a.classList.toggle('is-current', a.getAttribute('href') === '#' + id); });
+      };
+      var tocTick = function () {
+        var activeId = heads[0].id;
+        heads.forEach(function (heading) {
+          if (heading.getBoundingClientRect().top <= 140) activeId = heading.id;
+        });
+        markToc(activeId);
+      };
+      window.addEventListener('scroll', tocTick, { passive: true });
+      tocTick();
     }
   }
 
