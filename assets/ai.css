@@ -452,3 +452,122 @@
 .a-work-result { margin: 12px 0 0; font-size: 0.9rem; line-height: 1.5; color: var(--hn-ink-2, var(--u-ink-2)); }
 .a-link-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 18px; }
 .a-chip-link { text-decoration: none; }
+
+/* ---------- Практикум ----------
+   Интерактивный блок практики: шапка, как-работать, якорная навигация,
+   тест, задания, симулятор, проверка порядка, таблица SQL, схема поезда,
+   промпт-критерии и журнал симулятора. Токены — те же, что в теме лаборатории:
+   всё через var()/color-mix; новые hex не вводим (в файле они присутствуют
+   исторически — только тёмные панели, предупреждения и градиент шкалы). */
+
+/* Шапка блока и якорная навигация */
+.a-prac-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+.a-prac-kicker { font-family: var(--font-mono, "JetBrains Mono", monospace); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--hn-muted, var(--u-muted)); }
+.a-prac-goal { max-width: 72ch; color: var(--hn-ink-2, var(--u-ink-2)); line-height: 1.6; }
+.a-prac-meta { font-family: var(--font-mono, "JetBrains Mono", monospace); font-size: 11.5px; letter-spacing: 0.04em; color: var(--hn-muted, var(--u-muted)); line-height: 1.5; text-align: right; }
+.a-prac-progress { font-family: var(--font-mono, "JetBrains Mono", monospace); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: var(--hn-tone); line-height: 1.5; text-align: right; }
+.a-prac-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.a-prac-nav a { display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600; text-decoration: none; color: var(--hn-ink-2, var(--u-ink-2)); background: var(--hn-surface, var(--u-surface)); border: 1px solid var(--hn-line); transition: border-color 160ms var(--u-ease), background 160ms var(--u-ease), color 160ms var(--u-ease); }
+.a-prac-nav a:hover, .a-prac-nav a[aria-current="true"] { color: var(--hn-tone); border-color: var(--hn-tone); background: color-mix(in srgb, var(--hn-tone) 10%, var(--hn-surface, var(--u-surface))); }
+
+/* Как работает (список шагов) */
+.a-prac-how { margin-top: 12px; padding-left: 22px; line-height: 1.6; }
+
+/* Тест */
+.a-quiz { padding: 22px; border-radius: 18px; background: var(--hn-surface, var(--u-surface)); border: 1px solid var(--hn-line); }
+.a-quiz-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 14px; font-size: 14px; font-weight: 700; }
+.a-quiz-score { font-family: var(--font-mono, "JetBrains Mono", monospace); font-size: 12px; color: var(--hn-tone); }
+.a-q { margin-bottom: 18px; padding: 14px 16px; border: 1px solid var(--hn-line); border-radius: 14px; background: var(--hn-surface, var(--u-surface)); }
+.a-q:last-child { margin-bottom: 0; }
+.a-q-ko { font-family: var(--font-mono, "JetBrains Mono", monospace); font-size: 11px; letter-spacing: 0.12em; color: var(--hn-tone); }
+.a-q-text { font-weight: 600; color: var(--hn-ink); line-height: 1.45; margin-bottom: 10px; }
+.a-q-opts { display: grid; gap: 8px; }
+.a-opt { text-align: left; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--hn-line); background: var(--hn-surface, var(--u-surface)); font: inherit; color: var(--hn-ink); cursor: pointer; display: flex; gap: 10px; align-items: baseline; transition: border-color 160ms var(--u-ease), background 160ms var(--u-ease); }
+.a-opt:hover { border-color: var(--hn-tone); background: color-mix(in srgb, var(--hn-tone) 8%, var(--hn-surface, var(--u-surface))); }
+.a-opt--correct { border-color: var(--hn-tone); background: color-mix(in srgb, var(--hn-tone) 16%, var(--hn-surface, var(--u-surface))); color: var(--hn-ink); font-weight: 600; }
+.a-opt--wrong { border-color: color-mix(in srgb, var(--u-danger, #dc2626) 40%, var(--hn-line)); background: color-mix(in srgb, var(--u-danger, #dc2626) 14%, var(--hn-surface, var(--u-surface))); color: var(--hn-ink); }
+.a-q-feedback { margin-top: 8px; font-size: 13px; line-height: 1.55; color: var(--hn-ink-2, var(--u-ink-2)); }
+.a-q-feedback.ok { color: color-mix(in srgb, var(--hn-tone) 80%, var(--hn-ink)); }
+
+/* Задания */
+.a-prac-tasks { display: grid; gap: 12px; margin-top: 22px; }
+.a-task { border: 1px solid var(--hn-line); border-radius: 18px; background: var(--hn-surface, var(--u-surface)); padding: 18px; display: grid; gap: 12px; }
+.a-task-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; }
+.a-task-title { font-weight: 700; color: var(--hn-ink); font-size: 1.02rem; }
+.a-task-prompt { font-size: 0.92rem; line-height: 1.6; color: var(--hn-ink-2, var(--u-ink-2)); }
+.a-task-starter { font-family: var(--font-mono, "JetBrains Mono", monospace); font-size: 11.5px; color: var(--hn-muted, var(--u-muted)); }
+.a-prac-code { width: 100%; min-height: 140px; box-sizing: border-box; border-radius: 12px; border: 1px solid var(--hn-line-strong, var(--hn-line)); background: var(--hn-sunk); padding: 12px 14px; font-family: var(--font-mono, "JetBrains Mono", monospace); font-size: 12.5px; line-height: 1.6; resize: vertical; color: var(--hn-ink); }
+.a-prac-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.a-prac-btn { font: inherit; font-weight: 700; font-size: 13.5px; padding: 10px 18px; border-radius: 12px; border: 1px solid transparent; color: var(--hn-accent-ink, #0b0f1a); background: color-mix(in srgb, var(--hn-tone) 85%, #fff 15%); cursor: pointer; transition: transform 160ms var(--u-ease), filter 160ms var(--u-ease); }
+.a-prac-btn:hover { filter: brightness(0.95); transform: translateY(-1px); }
+.a-prac-checks { list-style: none; display: grid; gap: 6px; padding: 0; margin: 0; font-size: 13px; line-height: 1.5; color: var(--hn-ink-2, var(--u-ink-2)); }
+.a-prac-checks li::before { content: "— "; color: var(--hn-muted, var(--u-muted)); }
+.a-prac-checks li.ok::before { content: "✓ "; color: var(--hn-tone); }
+.a-prac-checks li.fail::before { content: "✕ "; color: color-mix(in srgb, #b91c1c 80%, var(--hn-ink)); }
+.a-prac-note { font-size: 12.5px; color: var(--hn-muted, var(--u-muted)); }
+.a-prac-example { border: 1px dashed var(--hn-line-2, var(--hn-line)); padding: 12px 14px; border-radius: 12px; background: var(--hn-sunk); font-family: var(--font-mono, "JetBrains Mono", monospace); font-size: 12px; white-space: pre-wrap; line-height: 1.55; color: var(--hn-ink-2, var(--u-ink-2)); }
+
+/* Симулятор */
+.a-sim { margin-top: 24px; padding: 18px; border-radius: 18px; border: 1px solid var(--hn-line); background: var(--hn-surface, var(--u-surface)); }
+.a-sim-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: baseline; margin-bottom: 12px; }
+.a-sim-title { font-family: var(--hn-font-display, "Unbounded", sans-serif); font-weight: 700; font-size: 1.05rem; color: var(--hn-ink); }
+.a-sim-intro { font-size: 0.93rem; color: var(--hn-ink-2, var(--u-ink-2)); line-height: 1.55; margin-bottom: 14px; }
+.a-sim-controls { display: grid; gap: 10px; margin-bottom: 12px; }
+.a-sim-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.a-sim-controls input[type="range"] { width: 100%; accent-color: var(--hn-tone); }
+.a-sim-controls select { padding: 8px 10px; border-radius: 10px; border: 1px solid var(--hn-line-strong, var(--hn-line)); background: var(--hn-surface, var(--u-surface)); color: var(--hn-ink); font: inherit; font-size: 13px; }
+.a-sim-out { padding: 12px 14px; border-radius: 12px; border: 1px solid var(--hn-line); background: var(--hn-sunk); font-family: var(--font-mono, "JetBrains Mono", monospace); font-size: 12px; line-height: 1.6; white-space: pre-wrap; }
+.a-sim-log { margin-top: 12px; display: grid; gap: 6px; padding: 12px 14px; border-radius: 12px; background: var(--hn-sunk); border: 1px solid var(--hn-line); font-family: var(--font-mono, "JetBrains Mono", monospace); font-size: 11.5px; line-height: 1.55; color: var(--hn-ink-2, var(--u-ink-2)); }
+
+/* Слежение за строками кода */
+.a-code-line { display: grid; grid-template-columns: 44px 1fr; gap: 10px; padding: 4px 8px; border-radius: 6px; font-family: var(--font-mono, "JetBrains Mono", monospace); font-size: 12.5px; line-height: 1.5; cursor: pointer; color: var(--hn-ink); white-space: pre; }
+.a-code-line:hover { background: color-mix(in srgb, var(--hn-tone) 10%, var(--hn-surface, var(--u-surface))); }
+.a-code-line--hit { background: color-mix(in srgb, var(--hn-tone) 22%, var(--hn-surface, var(--u-surface))); outline: 1px solid var(--hn-tone); }
+.a-code-line--bug { background: color-mix(in srgb, #b91c1c 18%, var(--hn-surface, var(--u-surface))); outline: 1px solid color-mix(in srgb, #b91c1c 50%, transparent); }
+
+/* Упорядочивание */
+.a-order-btn { width: 100%; text-align: left; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--hn-line); background: var(--hn-surface, var(--u-surface)); font: inherit; color: var(--hn-ink); cursor: pointer; display: flex; gap: 10px; align-items: baseline; line-height: 1.4; }
+.a-order-btn--done { background: color-mix(in srgb, var(--hn-tone) 16%, var(--hn-surface, var(--u-surface))); border-color: var(--hn-tone); }
+.a-order-btn--wrong { background: color-mix(in srgb, #b91c1c 18%, var(--hn-surface, var(--u-surface))); border-color: color-mix(in srgb, #b91c1c 50%, transparent); }
+
+/* SQL-таблица */
+.a-sql-table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-family: var(--font-mono, "JetBrains Mono", monospace); margin-top: 10px; }
+.a-sql-table th, .a-sql-table td { padding: 6px 10px; border: 1px solid var(--hn-line); text-align: left; white-space: nowrap; }
+.a-sql-table th { background: color-mix(in srgb, var(--hn-tone) 14%, var(--hn-surface, var(--u-surface))); color: var(--hn-ink); font-weight: 700; }
+
+/* Схема поезда */
+.a-train-svg { width: 100%; height: auto; background: #0d1220; border-radius: 14px; border: 1px solid var(--hn-line); padding: 0; display: block; margin-top: 10px; }
+.a-train-verdict { margin-top: 14px; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--hn-line); background: var(--hn-surface, var(--u-surface)); font-size: 13.5px; line-height: 1.5; color: var(--hn-ink-2, var(--u-ink-2)); }
+.a-train-verdict.ok { border-color: var(--hn-tone); background: color-mix(in srgb, var(--hn-tone) 12%, var(--hn-surface, var(--u-surface))); color: var(--hn-ink); }
+
+/* Пост-обработка договора */
+.a-contract-resp { margin-top: 10px; padding: 12px 14px; border-radius: 12px; background: #0d1220; color: #e8ecf8; font-family: var(--font-mono, "JetBrains Mono", monospace); font-size: 12px; white-space: pre-wrap; border: 1px solid rgba(255, 255, 255, 0.1); }
+
+/* Критерии промпта */
+.a-prompt-criteria { display: grid; gap: 8px; margin-top: 10px; }
+.a-criterion-row { display: flex; gap: 10px; align-items: baseline; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--hn-line); background: var(--hn-surface, var(--u-surface)); font-size: 13px; color: var(--hn-ink-2, var(--u-ink-2)); }
+.a-criterion-row .mark { width: 20px; text-align: center; font-weight: 700; }
+.a-criterion-row.ok .mark { color: var(--hn-tone); }
+.a-criterion-row.fail .mark { color: #b91c1c; }
+.a-prompt-meter { margin-top: 12px; height: 12px; border-radius: 999px; background: var(--hn-sunk); overflow: hidden; }
+.a-prompt-meter i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #7dd3fc, #c4b5fd, #fb923c); transition: width 400ms var(--u-ease); }
+
+@media (max-width: 560px) {
+  .a-prac-head { flex-direction: column; align-items: flex-start; gap: 10px; }
+  .a-prac-meta, .a-prac-progress { text-align: left; }
+  .a-quiz { padding: 16px; }
+  .a-q { display: grid; grid-template-columns: 1fr; padding: 12px 14px; margin-bottom: 14px; }
+  .a-task { display: grid; grid-template-columns: 1fr; padding: 14px; gap: 10px; }
+  .a-sim-controls { grid-template-columns: 1fr; }
+  .a-sim { padding: 14px; }
+  .a-prac-code { min-height: 120px; }
+}
+
+/* ---------- практикум: заголовки и вспомогательные классы ---------- */
+.a-prac-sec-title { font-family: var(--hn-font-display, sans-serif); font-size: 1.05rem; font-weight: 700; color: var(--hn-ink); letter-spacing: -0.02em; margin: 8px 0 10px; }
+.a-prac-btn--ghost { background: transparent; color: var(--hn-ink, var(--u-ink)); border-color: var(--hn-line-strong, var(--hn-line)); }
+.a-code-line--wrong { background: color-mix(in srgb, #b91c1c 16%, var(--hn-surface)); outline: 1px solid color-mix(in srgb, #b91c1c 45%, transparent); }
+.a-code-line-num { font-family: var(--font-mono, monospace); color: var(--hn-muted); text-align: right; padding-right: 6px; white-space: pre; }
+.a-code-line-src { white-space: pre-wrap; word-break: break-word; }
+.a-order-btn-id { font-family: var(--font-mono, monospace); font-size: 11px; flex: 0 0 auto; min-width: 22px; color: var(--hn-tone); }
+.a-order-btn-label { font-size: 13px; line-height: 1.45; }
