@@ -71,18 +71,6 @@ let PRJ_META = null;
   const darkMeta = pick(dark && dark[1]);
   if (lightMeta && darkMeta) PRJ_META = { light: lightMeta, dark: darkMeta };
 }
-/* Раздел «its — медиа» (blog.html) живёт на своём слое assets/blog.css:
-   оформление постоянное тёмное, поэтому theme-color — тёмный --med-bg из
-   единственного блока body.med-page. */
-let BLOG_META = null;
-{
-  const blogCss = fs.readFileSync(path.join(ROOT, 'assets/blog.css'), 'utf8');
-  const dark = blogCss.match(/body\.med-page \{([\s\S]*?)\n\}/);
-  const pick = src => (src && src.match(/--med-bg:\s*(#[0-9a-fA-F]{6})/) || [])[1];
-  const darkMeta = pick(dark && dark[1]);
-  if (darkMeta) BLOG_META = { light: darkMeta, dark: darkMeta };
-}
-
 const tokens = fs.readFileSync(path.join(ROOT, 'assets/tokens.css'), 'utf8');
 const lightBlock = tokens.match(/:root\[data-theme="light"\]\s*\{/);
 const darkBlock = tokens.match(/:root\[data-theme="dark"\]\s*\{/);
@@ -136,13 +124,12 @@ for (const file of pages()) {
   /* Справка faq.html переехала на палитру главной (home-v19.css + faq-v19.css):
      её theme-color тоже берётся из --hn-bg, а не из старой --u-paper. */
   const isHome = !!HOME_META && (file === 'index.html'
-  || (source.includes('/assets/home-v19.css') && !source.includes('/assets/projects.css') && !source.includes('/assets/articles.css') && !source.includes('/assets/blog.css')));
+  || (source.includes('/assets/home-v19.css') && !source.includes('/assets/projects.css') && !source.includes('/assets/articles.css')));
   const isArt = (file === 'articles.html' || file.startsWith('articles/')) && source.includes('/assets/articles.css') && !!ART_META;
   const isPrj = source.includes('/assets/projects.css') && !!PRJ_META;
-  const isBlog = (file === 'its.html' || file.startsWith('media/')) && source.includes('/assets/blog.css') && !!BLOG_META;
-  const expectedLight = isBlog ? BLOG_META.dark : isHome ? HOME_META.light : isArt ? ART_META.light : isPrj ? PRJ_META.light : LIGHT_PAPER;
-  const expectedDark = isBlog ? BLOG_META.dark : isHome ? HOME_META.dark : isArt ? ART_META.dark : isPrj ? PRJ_META.dark : DARK_PAPER;
-  const sourceNote = isBlog ? '--med-bg раздела «its — медиа» (тёмная база) ' : isHome ? '--hn-bg главной ' : isArt ? '--hn-bg раздела статей ' : isPrj ? '--hn-bg раздела проектов ' : '--u-paper ';
+  const expectedLight = isHome ? HOME_META.light : isArt ? ART_META.light : isPrj ? PRJ_META.light : LIGHT_PAPER;
+  const expectedDark = isHome ? HOME_META.dark : isArt ? ART_META.dark : isPrj ? PRJ_META.dark : DARK_PAPER;
+  const sourceNote = isHome ? '--hn-bg главной ' : isArt ? '--hn-bg раздела статей ' : isPrj ? '--hn-bg раздела проектов ' : '--u-paper ';
   const themeColor = headHtml.match(/name="theme-color" content="([^"]+)"/);
   if (themeColor && themeColor[1].toLowerCase() !== expectedLight.toLowerCase()) {
     problems.push(file + ': theme-color ' + themeColor[1] + ' не совпадает с ' + sourceNote + expectedLight);

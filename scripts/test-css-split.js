@@ -16,8 +16,7 @@ const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 const OPTIONAL = {
   'assets/knowledge.css': ['kn-'],
   'assets/articles.css': ['art-'],
-  'assets/projects.css': ['prj-'],
-  'assets/blog.css': ['med-']
+  'assets/projects.css': ['prj-']
 };
 
 /* Слои, которые обязаны остаться в общем файле: мост нужен и заметкам, и стендам. */

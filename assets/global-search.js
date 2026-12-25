@@ -160,8 +160,8 @@
     }).catch(function () { setStatus('Индекс недоступен — проверьте подключение и попробуйте ещё раз.'); });
   }
   function addTriggers() {
-    var host = doc.querySelector('.hn-header-actions, .hn-tools, .med-tools');
-    if (host && !host.querySelector('.site-search-open') && !host.querySelector('.med-search')) {
+    var host = doc.querySelector('.hn-header-actions, .hn-tools');
+    if (host && !host.querySelector('.site-search-open')) {
       var btn = doc.createElement('button');
       btn.type = 'button';
       btn.className = 'site-search-open';

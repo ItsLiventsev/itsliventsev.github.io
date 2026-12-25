@@ -29,7 +29,7 @@
 - `stands/` — СетьПолис (22 страницы), `stands/office/` — ОфисПолис (12), `stands/ops/` — ДатаПолис (19),
   `stands/ai/` — «Искусственный интеллект» (9 страниц: хаб и модули).
   Внутри — 15 + 10 + 16 работ (всего 41 работа), общий словарь `stands/glossary.html`, биржи привилегий, лига и трайбы.
-- `projects/`, `articles/`, `archive/`, `explainers/`, `media/`, `faq.html`, `sitemap.html`, `admin.html`, `docs/`.
+- `projects/`, `articles/`, `archive/`, `explainers/`, `faq.html`, `sitemap.html`, `admin.html`, `docs/`.
   `blog.html` — заглушка-редирект на «Статьи и материалы».
 
 **Данные**

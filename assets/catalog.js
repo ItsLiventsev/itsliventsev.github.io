@@ -43,59 +43,6 @@
 
   let active = 'all';
 
-  /* Витрина с фильтром делится состоянием: ?tag=...&q=... открывает её уже отфильтрованной. */
-  const isMedPage = !!(document.body && document.body.classList.contains('med-page'));
-  let urlParams = null;
-  if (isMedPage && typeof URLSearchParams === 'function') {
-    try { urlParams = new URLSearchParams(window.location.search); } catch (e) { urlParams = null; }
-  }
-  if (urlParams) {
-    const tagParam = urlParams.get('tag');
-    if (tagParam && chipNodes().some(chip => (chip.dataset.catalogFilter || '') === tagParam)) active = tagParam;
-    const qParam = urlParams.get('q');
-    const firstInput = panelNode() && panelNode().querySelector('input');
-    if (qParam && firstInput) firstInput.value = qParam;
-  }
-
-  /* Подсветка совпадений в карточках ленты: <mark class="med-mark">. */
-  let lastHighlight = null;
-  const HIGHLIGHT_SELECTOR = '.med-card-title a, .med-story-title a, .med-mini-title a, .med-card-text, .med-story-text, .med-mini-text';
-  function highlight(all, words) {
-    if (!isMedPage) return;
-    const key = words.join(' ');
-    if (key === lastHighlight) return;
-    lastHighlight = key;
-    const pattern = words
-      .map(w => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/е/g, '[её]'))
-      .filter(Boolean)
-      .join('|');
-    const re = pattern ? new RegExp('(' + pattern + ')', 'gi') : null;
-    for (const item of all) {
-      for (const el of item.querySelectorAll(HIGHLIGHT_SELECTOR)) {
-        if (el.dataset.medText === undefined) el.dataset.medText = el.textContent;
-        const original = el.dataset.medText;
-        if (!re) {
-          if (el.querySelector('.med-mark')) el.textContent = original;
-          continue;
-        }
-        el.textContent = '';
-        let last = 0;
-        let m;
-        re.lastIndex = 0;
-        while ((m = re.exec(original))) {
-          if (!m[0].length) { re.lastIndex += 1; continue; }
-          if (m.index > last) el.appendChild(document.createTextNode(original.slice(last, m.index)));
-          const mark = document.createElement('mark');
-          mark.className = 'med-mark';
-          mark.textContent = m[0];
-          el.appendChild(mark);
-          last = m.index + m[0].length;
-        }
-        if (last < original.length) el.appendChild(document.createTextNode(original.slice(last)));
-      }
-    }
-  }
-
   function update() {
     const panel = panelNode();
     const input = panel ? panel.querySelector('input') : null;
@@ -135,26 +82,13 @@
     if (empty) empty.hidden = !(filtered && shown === 0 && all.length > 0);
 
     if (status) {
-      const queryRaw = input ? input.value.trim() : '';
       const text = !filtered || !all.length
         ? ''
         : shown
-          ? (isMedPage && queryRaw ? 'Найдено: ' + shown + ' по запросу «' + queryRaw + '»' : 'Найдено: ' + shown)
-          : (isMedPage && queryRaw ? 'Ничего не найдено по запросу «' + queryRaw + '». Попробуйте другой запрос.' : 'Ничего не найдено. Попробуйте другой запрос.');
+          ? 'Найдено: ' + shown
+          : 'Ничего не найдено. Попробуйте другой запрос.';
       /* Пишем только изменения: иначе правка текста сама будит наблюдатель. */
       if (status.textContent !== text) status.textContent = text;
-    }
-
-    highlight(all, words);
-
-    /* Состояние ленты живёт в адресе: ?tag=...&q=... — ссылкой можно поделиться. */
-    if (isMedPage && urlParams && window.history && window.history.replaceState) {
-      const params = new URLSearchParams();
-      if (tag !== 'all') params.set('tag', tag);
-      if (input && input.value.trim()) params.set('q', input.value.trim());
-      const queryString = params.toString();
-      const nextUrl = window.location.pathname + (queryString ? '?' + queryString : '') + window.location.hash;
-      try { window.history.replaceState(null, '', nextUrl); } catch (e) {}
     }
   }
 

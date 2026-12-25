@@ -132,9 +132,6 @@ def build():
             continue
         if rel.as_posix() in SKIP:
             continue
-        # Раздел «its — медиа» не афишируется с основного сайта: в глобальный поиск не попадает.
-        if rel.as_posix() == 'its.html' or rel.parts[0] == 'media':
-            continue
         source = path.read_text(encoding='utf-8')
         # Страницы-редиректы (старые адреса) в поиске не нужны: они ведут туда же,
         # куда ведёт цель, и в выдаче дублируют её заголовок.

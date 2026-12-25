@@ -49,7 +49,7 @@ function sectionExpectation(file) {
 
 let checked = 0;
 for (const file of pages) {
-  if (file === 'its.html' || file === 'blog.html') continue; // медиа и его редирект не трогаем
+  if (file === 'blog.html') continue; // редирект-заглушка не трогаем
   const html = fs.readFileSync(path.join(ROOT, file), 'utf8');
   if (!html.includes('class="hn-header')) continue;
   const doc = new JSDOM(html).window.document;
