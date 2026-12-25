@@ -85,6 +85,7 @@ function footer() {
         <ul>
           <li><a href="/faq.html">Вопросы и ответы</a></li>
           <li><a href="/sitemap.html">Карта сайта</a></li>
+          <li><a href="/privacy.html">Политика ПДн</a></li>
           <li><a href="/admin.html" rel="nofollow">Панель преподавателя</a></li>
         </ul>
       </nav>
