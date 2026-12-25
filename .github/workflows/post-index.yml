@@ -64,15 +64,19 @@ jobs:
       # OG-карточки 1200×630: SVG и PNG собираются одним шаблоном, поэтому
       # картинки в соцсетях не отстают от заголовков и чисел на страницах.
       # Зависимости живут вне репозитория (.ogbuild/ в .gitignore).
+      # Генерация OG необязательна для публикации: её сбой не должен
+      # останавливать коммит индексов, sitemap и SEO-разметки (аудит G-005).
       - name: Install OG renderer outside the repository
+        continue-on-error: true
         run: |
           npm install --prefix "$RUNNER_TEMP/og" --no-audit --no-fund \
             @resvg/resvg-js@2.6.2 \
             @expo-google-fonts/golos-text@0.4.2 \
             @expo-google-fonts/unbounded@0.4.1 \
-            @expo-google-fonts/jetbrains-mono
+            @expo-google-fonts/jetbrains-mono@0.4.1
 
       - name: Build OG cards
+        continue-on-error: true
         env:
           OG_DEPS: ${{ runner.temp }}/og
           OG_FONTS: ${{ runner.temp }}/og/node_modules/@expo-google-fonts
@@ -82,12 +86,14 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add blog/posts.json articles/posts.json feed-counts.json sitemap.xml feed.xml assets/search-index.json
-          git add assets/data/knowledge/registry.json
+          # blog/ и assets/data/knowledge выведены (G-003/G-012): добавляем только существующие пути,
+          # иначе git add падает на несовпадающих pathspec.
+          git add articles/posts.json feed-counts.json sitemap.xml feed.xml assets/search-index.json
           git add assets/og.svg assets/og.png assets/og-notes.svg assets/og-notes.png
           git add assets/og-stands.svg assets/og-stands.png assets/og-ops.svg assets/og-ops.png
           git add assets/og-office.svg assets/og-office.png
-          git add '*.html' 'blog/*.html' 'blog/topics/*.html' 'articles/*.html' 'projects/*.html' 'archive/*.html'
+          git add '*.html' 'articles/*.html' 'projects/*.html' 'archive/*.html'
+          [ -d blog ] && git add 'blog/*.html' 'blog/topics/*.html' 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "Изменений для коммита нет"
             exit 0

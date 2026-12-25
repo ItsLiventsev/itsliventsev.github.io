@@ -67,14 +67,23 @@ const H = 630;
 const PAD = 72;
 const esc = (text) => String(text).replace(/[&<>"']/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
 
-/* Сколько чего на сайте — из самих данных. */
+/* Сколько чего на сайте — из самих данных.
+   База знаний и blog/ выведены (G-003/G-012): registry.json может отсутствовать.
+   Тогда карточки сохраняют последнее опубликованное число заметок (43), чтобы
+   post-index не падал на ENOENT и не переписывал OG-картинки дрейфом. */
+let registry = null;
+try {
+  registry = JSON.parse(read('assets/data/knowledge/registry.json'));
+} catch (error) {
+  registry = null;
+}
 function facts() {
-  const registry = JSON.parse(read('assets/data/knowledge/registry.json'));
   const topics = JSON.parse(read('assets/data/topics.json'));
   const sitemap = read('sitemap.xml');
+  const notes = registry && Number.isFinite(Number(registry.notes)) ? Number(registry.notes) : 43;
   return {
-    notes: registry.notes,
-    edges: registry.edges.length,
+    notes,
+    edges: registry && Array.isArray(registry.edges) ? registry.edges.length : 0,
     stands: new Set((topics.pairs || []).map((pair) => pair.practice)).size,
     bridges: (topics.pairs || []).length,
     pages: (sitemap.match(/<loc>/g) || []).length,
