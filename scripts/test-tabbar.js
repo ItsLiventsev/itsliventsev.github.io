@@ -31,7 +31,7 @@ function currentLinks(container) {
 
 function sectionExpectation(file) {
   if (file === 'stands/index.html') return { nav: null, mobile: { href: '/stands/index.html', value: 'page' } };
-  if (['stands/office/index.html', 'stands/ops/index.html', 'stands/setpolis.html'].includes(file)) {
+  if (['stands/office/index.html', 'stands/ops/index.html', 'stands/setpolis.html', 'stands/ai/index.html'].includes(file)) {
     const href = '/' + file;
     return { nav: { href, value: 'true' }, mobile: { href, value: 'true' } };
   }
