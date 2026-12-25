@@ -557,14 +557,16 @@ for (const ex of DATA.explainers) files.set(ex.path, modelPage(ex));
 /* SEO-блок между маркерами пишет build-seo уже после генератора —
    при сверке его содержимое не учитываем. */
 const stripSeo = (html) => {
+  /* Referrer и CSP пишет build-seo.js после генератора — при сверке не учитываем. */
+  let out = html.replace(/[ \t]*<meta name="referrer" content="strict-origin-when-cross-origin">\r?\n?[ \t]*<meta http-equiv="Content-Security-Policy" content="[^"]*">\r?\n?/g, '');
   const start = '<!-- SEO:AUTO:START -->';
   const end = '<!-- SEO:AUTO:END -->';
-  const from = html.indexOf(start);
-  const to = html.indexOf(end);
-  if (from < 0 || to < 0 || to < from) return html;
+  const from = out.indexOf(start);
+  const to = out.indexOf(end);
+  if (from < 0 || to < 0 || to < from) return out;
   let begin = from;
-  while (begin > 0 && ' \n\r'.indexOf(html[begin - 1]) >= 0) begin -= 1;
-  return html.slice(0, begin) + start + end + html.slice(to + end.length);
+  while (begin > 0 && ' \n\r'.indexOf(out[begin - 1]) >= 0) begin -= 1;
+  return out.slice(0, begin) + start + end + out.slice(to + end.length);
 };
 
 let problems = [];

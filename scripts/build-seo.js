@@ -197,6 +197,63 @@ function ogImage(rel, html = '') {
   return SITE_URL + '/assets/og.png';
 }
 
+/* ---------- Безопасность head (F-001) ----------
+   На GitHub Pages заголовки ответа не задать, поэтому referrer и CSP идут meta-тегами.
+   CSP считается на каждую страницу: sha256 всех исполняемых инлайн-скриптов и
+   inline-обработчиков событий (у них 'unsafe-hashes'). Блок всегда стоит сразу после
+   <meta charset>, до скриптов и стилей — иначе CSP не распространяется на них. */
+const crypto = require('node:crypto');
+const sha256 = (code) => "'sha256-" + crypto.createHash('sha256').update(code, 'utf8').digest('base64') + "'";
+
+function cspFor(html) {
+  const scripts = [];
+  const scriptRe = /<script\b([^>]*)>([\s\S]*?)<\/script>/gi;
+  let m;
+  while ((m = scriptRe.exec(html))) {
+    const attrs = m[1] || '';
+    if (/\bsrc\s*=/i.test(attrs)) continue;
+    const type = ((attrs.match(/\btype\s*=\s*"([^"]*)"/i) || [])[1] || '').trim().toLowerCase();
+    if (type && type !== 'text/javascript' && type !== 'application/javascript' && type !== 'module') continue;
+    if (!m[2].trim()) continue;
+    scripts.push(sha256(m[2]));
+  }
+  const handlers = [];
+  const markup = html.replace(/<script\b[\s\S]*?<\/script>/gi, '').replace(/<style\b[\s\S]*?<\/style>/gi, '');
+  const handlerRe = /\son[a-z]+\s*=\s*"([^"]*)"/gi;
+  while ((m = handlerRe.exec(markup))) {
+    if (m[1].trim()) handlers.push(sha256(m[1]));
+  }
+  const uniq = (arr) => [...new Set(arr)];
+  const scriptSrc = ["'self'", ...uniq(scripts), ...(handlers.length ? ["'unsafe-hashes'", ...uniq(handlers)] : [])].join(' ');
+  return [
+    "default-src 'self'",
+    'script-src ' + scriptSrc,
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: https://itsliventsev.github.io",
+    "font-src 'self'",
+    "connect-src 'self' https://api.github.com https://github.com https://raw.githubusercontent.com",
+    "manifest-src 'self'",
+    "worker-src 'self'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "object-src 'none'",
+  ].join('; ');
+}
+
+const SECURITY_LINE = /[ \t]*<meta name="referrer" content="strict-origin-when-cross-origin">\r?\n?[ \t]*<meta http-equiv="Content-Security-Policy" content="[^"]*">\r?\n?/g;
+function stripSecurity(html) {
+  return html.replace(SECURITY_LINE, '');
+}
+function injectSecurity(html) {
+  const csp = cspFor(html);
+  const block = '<meta name="referrer" content="strict-origin-when-cross-origin">\n' +
+    '<meta http-equiv="Content-Security-Policy" content="' + csp + '">';
+  const anchor = /<meta\s+charset="[^"]+"\s*>/i;
+  if (anchor.test(html)) return html.replace(anchor, (tag) => tag + '\n' + block);
+  if (html.includes('</head>')) return html.replace('</head>', block + '\n</head>');
+  return html;
+}
+
 function buildBlock(rel, info, html = '') {
   const url = abs(rel);
   const img = ogImage(rel, html);
@@ -254,16 +311,23 @@ for (const rel of pages) {
     if (clean !== html) write(rel, clean);
     continue;
   }
-  if (NOINDEX.has(rel) || isNoindex(html)) continue;
+  if (NOINDEX.has(rel) || isNoindex(html)) {
+    /* Служебные и noindex-страницы не получают SEO-блок, но referrer и CSP им нужны. */
+    const secured = injectSecurity(stripSecurity(html));
+    if (secured !== html) write(rel, secured);
+    continue;
+  }
 
   const info = pageInfo(rel, html);
   if (!info.description) {
     console.warn('! без description:', rel);
   }
   html = stripAutoAndSocial(html);
+  html = stripSecurity(html);
   const block = buildBlock(rel, info, html);
   if (!html.includes('</head>')) throw new Error('нет </head>: ' + rel);
   html = html.replace('</head>', '  ' + block + '\n</head>');
+  html = injectSecurity(html);
   write(rel, html);
 
   // Данные для sitemap: приоритет по типу страницы

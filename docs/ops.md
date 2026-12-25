@@ -11,11 +11,19 @@
   тянет новую версию сразу. Шрифты и изображения без `?v=` перепроверяются каждые 10 минут
   (ETag → 304).
 - **Сжатие:** только gzip, Brotli не поддерживается.
-- **Заголовки:** собственные заголовки безопасности (`CSP`, `X-Frame-Options`,
+- **Заголовки:** собственные HTTP-заголовки (`CSP`, `X-Frame-Options`,
   `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`) на Pages задать нельзя,
-  файл `_headers` Pages игнорирует. Частичная компенсация — `<meta name="referrer">`,
-  отсутствие сторонних скриптов и рантайм-зависимостей, санитайзинг пользовательских данных
-  в админке/стендах.
+  файл `_headers` Pages игнорирует. Компенсация в разметке: `<meta name="referrer"
+  content="strict-origin-when-cross-origin">` и `<meta http-equiv="Content-Security-Policy">`
+  на каждой странице (генерирует `scripts/build-seo.js` сразу после `<meta charset>`).
+  CSP считается на страницу: `script-src 'self'` + sha256 всех исполняемых инлайн-скриптов
+  (у inline-обработчиков — `'unsafe-hashes'`), `style-src 'self' 'unsafe-inline'`,
+  `img-src 'self' data: https://itsliventsev.github.io`, `connect-src 'self'
+  https://api.github.com https://github.com https://raw.githubusercontent.com`.
+  Через meta не работают `frame-ancestors` и `report-uri`; `X-Content-Type-Options`,
+  `Permissions-Policy` остаются недоступны до переезда на хостинг с заголовками. Сторонних
+  скриптов и рантайм-зависимостей нет, пользовательские данные в админке/стендах
+  санитайзятся.
 - **Редиректы:** серверных 301 нет; legacy-адреса (`blog.html`, `explainers.html`,
   `projects/glossary.html`) отдают 200 с `meta refresh`, `canonical` и `noindex, follow`.
 
