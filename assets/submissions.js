@@ -155,7 +155,7 @@
     var rows = filtered();
     if (!rows.length) {
       tbody.innerHTML = '<tr><td colspan="8" class="sub-empty">' +
-        (loadItems().length ? 'по фильтрам ничего не найдено' : 'работ пока нет — импорт JSON, приём по коду ITS-LAB1 или папка submissions/ репозитория') + '</td></tr>';
+        (loadItems().length ? 'по фильтрам ничего не найдено' : 'Журнал пуст. Примите работу по коду ITS-LAB1, импортируйте JSON или загрузите папку submissions — всё без токена') + '</td></tr>';
       return;
     }
     tbody.innerHTML = rows.map(function (s, i) {

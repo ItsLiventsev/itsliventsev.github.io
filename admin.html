@@ -25,7 +25,7 @@
 
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/home-v19.css?v=9cd03b86">
-<link rel="stylesheet" href="/assets/admin-v19.css?v=50698ceb">
+<link rel="stylesheet" href="/assets/admin-v19.css?v=8f7f7a1e">
 <link rel="stylesheet" href="/assets/global-search.css?v=e9754151">
 </head>
 <body class="hn admin-page">
@@ -76,6 +76,16 @@
 
     <!-- ============ СЕКЦИЯ 1 · ЖУРНАЛ РАБОТ ============ -->
     <section class="admin-section" id="panel-journal" role="tabpanel" aria-labelledby="seg-journal" data-section="journal">
+      <div id="journal-start" class="card admin-card">
+        <p class="section-label">с чего начать</p>
+        <h2 class="admin-card-title">Принять работу за минуту</h2>
+        <ol class="admin-steps">
+          <li>Вставьте код <code>ITS-LAB1</code> из модального окна стенда в поле ниже и нажмите «принять работу по коду» — <strong>без входа и токена</strong>.</li>
+          <li>Или нажмите <strong>«импорт JSON ↥»</strong> / <strong>«загрузить из репозитория»</strong>: файлы из папки <code>submissions/</code> читаются без токена.</li>
+          <li>Выгрузить журнал — кнопка <strong>«Выгрузить журнал (JSON)»</strong> в блоке «публикация и данные журнала». GitHub-токен нужен только для публикации в репозиторий (вкладка «публикация», по желанию).</li>
+        </ol>
+      </div>
+
       <div id="submissions-card" class="card admin-card">
         <div class="admin-card-head">
           <div>
@@ -109,7 +119,7 @@
             <button class="btn btn-sm" id="sub-publish" type="button" title="Выложить новые работы и рецензии в папки submissions/ и reviews/ репозитория (нужен вход токеном)">опубликовать в репозиторий ↥</button>
             <button class="btn btn-sm" id="standings-publish" type="button" title="Собрать обезличенный рейтинг (хэндлы, трайбы, ордера) и выложить в standings/standings.json — его видит вся группа без токена">опубликовать стенд лиги ↥</button>
             <button class="btn btn-sm" id="standings-download" type="button" title="Скачать standings.json, чтобы закоммитить вручную">скачать стенд</button>
-            <button class="btn btn-sm" id="sub-export" type="button">экспорт всех</button>
+            <button class="btn btn-sm" id="sub-export" type="button" title="Скачать все записи журнала одним JSON-файлом — вход и токен не нужны">Выгрузить журнал (JSON)</button>
             <button class="btn btn-sm btn-danger" id="sub-clear" type="button">очистить журнал</button>
           </div>
         </div>
@@ -220,8 +230,8 @@
 
       <!-- Вход -->
       <div id="auth-card" class="card admin-card is-narrow">
-        <p class="section-label">доступ к GitHub API</p>
-        <h2 class="admin-card-title">Вход для публикации</h2>
+        <p class="section-label">доступ к GitHub API · только для публикации в репозиторий</p>
+        <h2 class="admin-card-title">Вход по желанию: приём работ и выгрузка журнала работают без него</h2>
         <div class="admin-tabs" role="tablist">
           <button type="button" class="admin-tab is-active" data-tab="pat" role="tab">по токену (PAT)</button>
           <button type="button" class="admin-tab" data-tab="device" role="tab" id="device-tab" hidden>через GitHub (Device Flow)</button>
@@ -398,7 +408,7 @@
 <script defer src="/assets/office-engine.js?v=15bdee63"></script>
 <script defer src="/assets/admin.js?v=1b7cfc96"></script>
 <script defer src="/assets/dom-kit.js?v=e2471e3d"></script>
-<script defer src="/assets/submissions.js?v=6d8a538d"></script>
+<script defer src="/assets/submissions.js?v=f0866707"></script>
 
 
 <script>
