@@ -18,6 +18,43 @@ if (!axeSource) {
   try { axeSource = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8'); } catch (error) { axeSource = null; }
 }
 const serious = violations => violations.filter(v => ['serious', 'critical'].includes(v.impact));
+
+/* Клик по чипу фильтра и ожидание применённого состояния. В CI редкий
+   синтетический клик теряется до доставки обработчику, поэтому пробуем
+   повторить клик (до трёх раз), а при неудаче печатаем состояние страницы.
+   Итоговое состояние фильтра всё равно проверяется строгим assert ниже. */
+async function chooseFilter(page, value, errors, theme) {
+  const chip = page.locator('[data-hn-filter="' + value + '"]');
+  let lastError = null;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    await chip.click();
+    try {
+      await page.waitForFunction(val => {
+        const button = document.querySelector('[data-hn-filter="' + val + '"]');
+        if (!button || button.getAttribute('aria-pressed') !== 'true') return false;
+        const cards = Array.from(document.querySelectorAll('[data-hn-project]'));
+        const shown = cards.filter(card => !card.hidden && getComputedStyle(card).display !== 'none');
+        const expected = val === 'all' ? cards.length : cards.filter(card => (card.getAttribute('data-hn-project') || '').split(/\s+/).indexOf(val) !== -1).length;
+        return expected > 0 && shown.length === expected;
+      }, value, { timeout: 2000 });
+      return;
+    } catch (error) {
+      lastError = error;
+      if (attempt < 3) console.warn(' фильтр «' + value + '»: клик не применился, повтор ' + (attempt + 1));
+    }
+  }
+  const state = await page.evaluate(() => ({
+    theme: document.documentElement.getAttribute('data-theme'),
+    url: location.href,
+    readyState: document.readyState,
+    pressed: Array.from(document.querySelectorAll('[data-hn-filter]')).map(b => b.getAttribute('data-hn-filter') + '=' + b.getAttribute('aria-pressed')),
+    cards: Array.from(document.querySelectorAll('[data-hn-project]')).map(c => c.getAttribute('data-hn-project') + ':hidden=' + c.hidden + ':display=' + getComputedStyle(c).display),
+    scrollY: window.scrollY,
+    viewport: window.innerWidth + 'x' + window.innerHeight
+  }));
+  console.error('Фильтр «' + value + '» не применился (' + theme + '): ' + JSON.stringify(state) + ' · ошибки страницы: ' + JSON.stringify(errors));
+  throw lastError;
+}
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.BROWSER_BIN, args: browserArgs, headless: true });
   try {
@@ -30,6 +67,9 @@ const serious = violations => violations.filter(v => ['serious', 'critical'].inc
         await context.addInitScript({ content: axeSource });
       }
       const page = await context.newPage();
+      const errors = [];
+      page.on('pageerror', error => errors.push('pageerror: ' + error.message));
+      page.on('console', message => { if (message.type() === 'error') errors.push('console: ' + message.text()); });
       await page.goto(base + '/', { waitUntil: 'load' });
       await page.waitForSelector('.hn-hero');
       /* home-v19.css подключается асинхронно (media="print" → onload):
@@ -46,15 +86,9 @@ const serious = violations => violations.filter(v => ['serious', 'critical'].inc
       await page.waitForSelector('[data-quiz-result]:not([hidden])');
       assert.match(await page.locator('[data-quiz-title]').innerText(), /ОфисПолис/, 'подбор направления советует ОфисПолис');
       assert.equal(await page.locator('[data-quiz-link]').getAttribute('href'), 'stands/office/index.html');
-      await page.locator('[data-hn-filter="platform"]').click();
-      await page.waitForFunction(() => {
-        const chip = document.querySelector('[data-hn-filter="platform"]');
-        const shown = Array.from(document.querySelectorAll('[data-hn-project]'))
-          .filter(card => !card.hidden && getComputedStyle(card).display !== 'none');
-        return !!chip && chip.getAttribute('aria-pressed') === 'true' && shown.length === 2;
-      }, null, { timeout: 5000 });
+      await chooseFilter(page, 'platform', errors, theme);
       assert.equal(await page.locator('[data-hn-project]:visible').count(), 2, 'фильтр «платформа» оставляет два проекта');
-      await page.locator('[data-hn-filter="all"]').click();
+      await chooseFilter(page, 'all', errors, theme);
       assert((await page.locator('.hn-faq details').count()) >= 5, 'FAQ главной v19 на месте');
       await page.locator('.hn-faq details summary').first().click();
 

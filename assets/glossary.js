@@ -90,7 +90,10 @@
         var label = dt.cloneNode(true);
         Array.prototype.forEach.call(label.querySelectorAll('.gl-term-tag'), function (tag) { tag.remove(); });
         var term = clean(label.textContent);
-        var def = clean(dd.textContent);
+        /* Ссылки на работы лежат внутри <dd>, но в определение термина не входят. */
+        var defBox = dd.cloneNode(true);
+        Array.prototype.forEach.call(defBox.querySelectorAll('.gl-work'), function (link) { link.remove(); });
+        var def = clean(defBox.textContent);
         if (!term || !def) return;
         var tag = dt.querySelector('.gl-term-tag');
         items.push({
