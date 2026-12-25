@@ -38,8 +38,10 @@
   /* Кэшируем текст ответов: фильтр срабатывает на каждый ввод. */
   all.forEach(function (item) {
     item.dataset.faqText = normalize(item.textContent || '');
-    item.dataset.faqOpen = item.open ? '1' : '';
   });
+
+  /* Вопросы, открытые пользователем до поиска, возвращаем после очистки фильтра. */
+  var openBefore = null;
 
   var empty = document.createElement('p');
   empty.className = 'faq-empty';
@@ -65,11 +67,16 @@
     var query = normalize(raw);
     var shown = 0;
 
+    if (query && openBefore === null) openBefore = all.filter(function (item) { return item.open; });
+    if (!query && openBefore !== null) {
+      all.forEach(function (item) { item.open = openBefore.indexOf(item) !== -1; });
+      openBefore = null;
+    }
+
     all.forEach(function (item) {
       var match = !query || item.dataset.faqText.indexOf(query) !== -1;
       item.hidden = !match;
       if (match) shown += 1;
-      if (!query && item.dataset.faqOpen !== '1') item.open = false;
     });
 
     sections.forEach(function (section) {

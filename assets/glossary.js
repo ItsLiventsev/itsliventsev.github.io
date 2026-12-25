@@ -25,12 +25,12 @@
     var activeFilter = 'all';
 
     function render() {
-      var q = input.value.trim().toLocaleLowerCase('ru');
+      var q = input.value.trim().toLocaleLowerCase('ru').replace(/ё/g, 'е');
       var shown = 0;
       grids.forEach(function (dl, idx) {
         var sectionCount = 0;
         dl.querySelectorAll('.glossary-item').forEach(function (item) {
-          var text = item.textContent.toLocaleLowerCase('ru');
+          var text = item.textContent.toLocaleLowerCase('ru').replace(/ё/g, 'е');
           var universeMatch = activeFilter === 'all' || text.indexOf(activeFilter.toLocaleLowerCase('ru')) !== -1;
           var textMatch = !q || text.indexOf(q) !== -1;
           var hit = universeMatch && textMatch;

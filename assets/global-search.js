@@ -113,6 +113,7 @@
     var query = input.value.trim();
     if (!query) { results.textContent = ''; setStatus('Введите запрос — ищем по всем разделам сайта.'); return; }
     loadIndex().then(function (data) {
+      if (input.value.trim() !== query) return;
       var tokens = normalize(query).split(' ').filter(Boolean);
       if (!tokens.length) { setStatus('Введите запрос.'); return; }
       var found = [];
@@ -138,6 +139,7 @@
       render(found.map(function (x) { return x.item; }), query);
       if (found.length <= 10) setStatus('Найдено: ' + found.length + (found.length === 1 ? ' страница' : (found.length < 5 ? ' страницы' : ' страниц')));
     }).catch(function () {
+      if (input.value.trim() !== query) return;
       results.textContent = '';
       setStatus('Индекс недоступен — проверьте подключение и попробуйте ещё раз.');
     });
@@ -181,6 +183,7 @@
       return;
     }
     if (event.key === '/' && !isField(event.target) && !event.ctrlKey && !event.metaKey && !event.altKey) {
+      if (event.defaultPrevented) return;
       event.preventDefault();
       /* Если на странице есть свой поиск по каталогу — ведём в него, а не в общую палитру. */
       var catalogInput = doc.querySelector('[data-catalog-search] input');
