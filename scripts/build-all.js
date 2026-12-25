@@ -6,10 +6,24 @@
    после моста — и мост исчезнет (именно так однажды осталось 61 из 62 страниц).
    Штамп версий идёт последним, потому что меняет адреса в только что записанных
    файлах. */
-const { execFileSync } = require('node:child_process');
+const { execFileSync, spawnSync } = require('node:child_process');
 const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
+
+/* На Windows обычно есть только `python`, а в CI и на macOS/Linux — `python3`.
+   Выбираем первый рабочий интерпретатор и, если ни одного нет, говорим об этом
+   внятно, а не падаем с ENOENT посреди сборки. */
+function resolvePython() {
+  const candidates = process.platform === 'win32' ? ['python', 'python3'] : ['python3', 'python'];
+  for (const name of candidates) {
+    const probe = spawnSync(name, ['--version'], { encoding: 'utf8' });
+    if (!probe.error && probe.status === 0) return name;
+  }
+  throw new Error('Не найден Python: установите его (на Windows — `python`, в Linux/macOS — `python3`) и повторите сборку');
+}
+const python = resolvePython();
+
 const steps = [
   ['стили моста', ['scripts/build-related-css.js']],
   ['стенды ОфисПолис', ['scripts/build-office.js']],
@@ -29,7 +43,7 @@ const steps = [
 ];
 
 for (const [label, args] of steps) {
-  const interpreter = args[0].endsWith('.py') ? 'python3' : process.execPath;
+  const interpreter = args[0].endsWith('.py') ? python : process.execPath;
   execFileSync(interpreter, args, { cwd: ROOT, stdio: 'inherit' });
   console.log('✓ ' + label);
 }

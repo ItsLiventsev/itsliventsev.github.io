@@ -17,7 +17,7 @@
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 
-<link rel="stylesheet" href="/assets/home-v19.css?v=34c1191e">
+<link rel="stylesheet" href="/assets/home-v19.css?v=05bfb586">
 <link rel="stylesheet" href="/assets/articles.css?v=3fd4d9f2">
 <link rel="stylesheet" href="/assets/global-search.css?v=b257e517">
   <!-- SEO:AUTO:START -->
@@ -489,7 +489,7 @@
       var text = location.href;
       var done = function () { copyBtn.setAttribute('data-copied', 'true'); var label = copyBtn.querySelector('[data-art-copy-label]'); if (label) label.textContent = 'Ссылка скопирована'; window.setTimeout(function () { copyBtn.setAttribute('data-copied', 'false'); if (label) label.textContent = 'Скопировать ссылку'; }, 1800); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fallback); else fallback();
-      function fallback() { var ta = doc.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px'; doc.body.appendChild(ta); ta.select(); try { doc.execCommand('copy'); } catch (e) {} doc.body.removeChild(ta); done(); }
+      function fallback() { window.prompt('Скопируйте ссылку:', text); }
     });
   }
 })();

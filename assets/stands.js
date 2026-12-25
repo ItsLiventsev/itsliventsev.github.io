@@ -524,11 +524,11 @@
     $('rev-code-copy').onclick = function () {
       var ta = $('rev-code-text');
       ta.select();
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).catch(function () {});
-      else document.execCommand('copy');
-      this.textContent = 'скопировано ✓';
       var btn = this;
-      setTimeout(function () { btn.textContent = 'скопировать код'; }, 2000);
+      var ok = function () { btn.textContent = 'скопировано ✓'; setTimeout(function () { btn.textContent = 'скопировать код'; }, 2000); };
+      var manual = function () { btn.textContent = 'код выделен — нажмите Ctrl+C'; setTimeout(function () { btn.textContent = 'скопировать код'; }, 3000); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(ok, manual);
+      else manual();
     };
   }
 
@@ -564,11 +564,11 @@
     $('sub-code-copy').onclick = function () {
       var ta = $('sub-code-text');
       ta.select();
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).catch(function () {});
-      else document.execCommand('copy');
-      this.textContent = 'скопировано ✓';
       var btn = this;
-      setTimeout(function () { btn.textContent = 'скопировать код'; }, 2000);
+      var ok = function () { btn.textContent = 'скопировано ✓'; setTimeout(function () { btn.textContent = 'скопировать код'; }, 2000); };
+      var manual = function () { btn.textContent = 'код выделен — нажмите Ctrl+C'; setTimeout(function () { btn.textContent = 'скопировать код'; }, 3000); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ta.value).then(ok, manual);
+      else manual();
     };
   }
 

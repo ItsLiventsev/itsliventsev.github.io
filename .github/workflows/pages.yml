@@ -7,6 +7,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Коммиты ботов (activity, post-index) сделаны GITHUB_TOKEN и не запускают
+  # push-триггеры, поэтому деплой и проверки цепляются за завершение этих workflow.
+  workflow_run:
+    workflows: [activity, post-index]
+    types: [completed]
 
 permissions:
   contents: read
@@ -21,10 +26,12 @@ jobs:
   checks:
     # Гейт перед продом: деплой не стартует, пока site-checks не зелёный
     # (раньше site-checks падал на каждом push, а деплой всё равно уходил в прод).
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     uses: ./.github/workflows/site-checks.yml
 
   deploy:
     needs: checks
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

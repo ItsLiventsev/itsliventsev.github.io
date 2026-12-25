@@ -194,13 +194,8 @@
       btn.addEventListener('click', function () {
         var code = btn.dataset.code;
         var done = function () { btn.textContent = 'скопировано ✓'; setTimeout(function () { btn.textContent = 'код ↧'; }, 1600); };
-        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, done);
-        else {
-          var ta = document.createElement('textarea');
-          ta.value = code; document.body.appendChild(ta); ta.select();
-          try { document.execCommand('copy'); } catch (e) {}
-          ta.remove(); done();
-        }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(done, function () { window.prompt('Скопируйте код:', code); });
+        else window.prompt('Скопируйте код:', code);
       });
     });
   }
