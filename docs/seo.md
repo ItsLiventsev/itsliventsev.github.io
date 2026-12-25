@@ -12,12 +12,12 @@
 
 | Артефакт | Что внутри |
 | --- | --- |
-| SEO-блок `<!-- SEO:AUTO -->` в `<head>` всех 121 индексируемых страниц | canonical, полный Open Graph (включая og:image 1200×630), Twitter `summary_large_image`, JSON-LD |
-| `sitemap.xml` | 121 URL, приоритеты, changefreq, lastmod из дат постов |
-| `feed.xml` | RSS 2.0 по материалам `blog/posts.json` и `articles/posts.json` |
+| SEO-блок `<!-- SEO:AUTO -->` в `<head>` всех 87 индексируемых страниц | canonical, полный Open Graph (включая og:image 1200×630), Twitter `summary_large_image`, JSON-LD |
+| `sitemap.xml` | 87 URL, приоритеты, changefreq, lastmod из дат постов |
+| `feed.xml` | RSS 2.0 по материалам `articles/posts.json` |
 | `robots.txt` | закрыты admin-страницы, прописана директива `Sitemap` |
 | `site.webmanifest` + PNG-иконки 192/512, apple-touch-icon | PWA-минимум |
-| `assets/og*.png` | пять OG-карточек 1200×630 (сайт, заметки, три вселенной) по шаблону кейса: бумага, чернильный Golos, глиняный акцент, карточка фактов. Числа на карточках берутся из `registry.json` и `topics.json`, собирает `scripts/build-og.js` в CI (`post-index.yml`) |
+| `assets/og*.png` | пять OG-карточек 1200×630 (сайт, заметки, три вселенной) по шаблону кейса: бумага, чернильный Golos, глиняный акцент, карточка фактов. Числа на карточках берутся из `topics.json` и контента, собирает `scripts/build-og.js` в CI (`post-index.yml`) |
 
 JSON-LD по типам страниц:
 

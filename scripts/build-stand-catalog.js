@@ -46,7 +46,7 @@ function render(universe) {
   }).join('');
 
   return '<nav class="stand-catalog" id="' + universe.rootId + '" aria-labelledby="' + universe.rootId + '-title">' +
-    '<details class="stand-catalog-fold">' +
+    '<details class="stand-catalog-fold" open>' +
     '<summary class="stand-catalog-summary">' +
     '<h2 id="' + universe.rootId + '-title">' + esc(universe.title) + '</h2>' +
     '<span class="stand-catalog-meta">' + universe.quests.length + ' работ · по фазам</span></summary>' +
