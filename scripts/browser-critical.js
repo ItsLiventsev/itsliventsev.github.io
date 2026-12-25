@@ -72,9 +72,9 @@ function compare(before, after, label, viewportHeight) {
         const page = await context.newPage();
         await page.goto(base + '/', { waitUntil: 'load' });
         assert.equal(await page.locator('.hn-scroll').first().evaluate(el => getComputedStyle(el).display), 'inline-flex');
-        assert.equal(await page.locator('.hn-spaces').evaluate(el => getComputedStyle(el).display), 'grid');
+        assert.equal(await page.locator('.hn-dir-spaces').evaluate(el => getComputedStyle(el).display), 'grid');
         assert.equal(await page.locator('.hn-proj-grid').evaluate(el => getComputedStyle(el).display), 'grid');
-        assert.equal(await page.locator('.hn-hero').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(250, 250, 247)');
+        assert.equal(await page.locator('.hn-hero').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)');
         assert.equal(await page.locator('.hn-panel').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(238, 240, 210)');
         await page.goto(base + '/faq.html', { waitUntil: 'load' });
         assert(await page.locator('.hn-header').isVisible(), 'шапка справки видна без JS');
