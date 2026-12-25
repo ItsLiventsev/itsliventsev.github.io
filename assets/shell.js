@@ -383,7 +383,7 @@
     ['Разделы', allSections.map(item => [item.label, item.href, isCurrent(item.test)])],
     ['Практика', spaces.map(item => [item.label, item.href, path.startsWith(item.href.replace(/\/index\.html$/, ''))])],
     ['Сетевые ресурсы', networkResources.map(item => [item.label, item.href, false, true])],
-    ['Ещё', [['Карта сайта', '/sitemap.html', path === '/sitemap.html'], ['RSS-лента', '/feed.xml', false], ['Панель преподавателя', '/admin.html', path === '/admin.html']]]
+    ['Ещё', [['Карта сайта', '/sitemap.html', path === '/sitemap.html'], ['Панель преподавателя', '/admin.html', path === '/admin.html']]]
   ];
   drawer.innerHTML = '<div class="ui-drawer-head"><span class="ui-brand-word">itsliventsev</span>'
     + '<button class="ui-iconbtn" type="button" data-ui-drawer-close aria-label="Закрыть меню">' + svg('close') + '</button></div>'

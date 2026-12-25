@@ -85,7 +85,6 @@ function footer() {
         <ul>
           <li><a href="/faq.html">Вопросы и ответы</a></li>
           <li><a href="/sitemap.html">Карта сайта</a></li>
-          <li><a href="/feed.xml">RSS</a></li>
           <li><a href="/admin.html" rel="nofollow">Панель преподавателя</a></li>
         </ul>
       </nav>
@@ -446,7 +445,6 @@ function catalogFooter() {
           <li><a href="/about.html">О себе</a></li>
           <li><a href="/#contact">Контакты</a></li>
           <li><a href="/sitemap.html">Карта сайта</a></li>
-          <li><a href="/feed.xml">RSS</a></li>
         </ul>
       </nav>
       <nav aria-label="Служебное">

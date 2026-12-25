@@ -205,7 +205,6 @@ function buildBlock(rel, info, html = '') {
   lines.push('<link rel="icon" type="image/png" sizes="192x192" href="' + SITE_URL + '/assets/icon-192.png">');
   lines.push('<link rel="apple-touch-icon" href="' + SITE_URL + '/assets/apple-touch-icon.png">');
   lines.push('<link rel="manifest" href="' + SITE_URL + '/site.webmanifest">');
-  lines.push('<link rel="alternate" type="application/rss+xml" title="itsliventsev · заметки и статьи" href="' + SITE_URL + '/feed.xml">');
 
   // Open Graph
   lines.push(`<meta property="og:type" content="${info.type}">`);

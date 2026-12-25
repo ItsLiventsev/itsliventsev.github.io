@@ -162,7 +162,6 @@ ${bodyHtml}
       <a href="${prefix}index.html">Главная</a>
       <a href="${prefix}projects.html">Проекты</a>
       <a href="${prefix}sitemap.html">Карта сайта</a>
-      <a href="${prefix}feed.xml">RSS</a>
     </nav>
     <time data-footer-updated></time>
   </footer>
