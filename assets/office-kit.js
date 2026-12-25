@@ -51,6 +51,16 @@
   function revealReadOnly() {
     var note = document.querySelector('[data-lab-readonly-note]');
     if (note) note.hidden = false;
+    var actions = document.querySelector('.hn-hero-actions');
+    if (actions && !actions.querySelector('[data-lab-pass-cta]')) {
+      var file = location.pathname.split('/').pop() || '';
+      var a = document.createElement('a');
+      a.className = 'hn-btn hn-btn--accent hn-btn--lg';
+      a.setAttribute('data-lab-pass-cta', '');
+      a.href = 'index.html?return=' + encodeURIComponent(file);
+      a.textContent = 'Получить пропуск и пройти с проверкой';
+      actions.insertBefore(a, actions.firstChild);
+    }
   }
 
   /* Вошедшему студенту движок рисует интерактив — статический текст той же

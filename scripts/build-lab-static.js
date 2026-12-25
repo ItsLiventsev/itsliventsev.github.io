@@ -152,24 +152,24 @@ function runbook(cfg) {
     list(item.steps).map((step) => '<li>' + rich(step) + '</li>').join('') + '</ol>';
 }
 
-/* Тест в статике — раскрывающиеся блоки: вопрос виден, ответ по клику.
-   Так страница не «сдаёт» ответы в сниппете, но робот читает и вопрос,
-   и пояснение. */
-function quiz(cfg) {
+/* Тест в статике — только вопросы и варианты, без правильных ответов и
+   пояснений: проверить себя можно после получения пропуска (E-004). */
+function hubFor(engine) {
+  return engine === 'ops' || engine === 'office' ? 'index.html' : 'setpolis.html';
+}
+
+function quiz(cfg, engine) {
   const items = list(cfg.quiz);
   if (!items.length) return '';
-  return items.map((item, index) => {
-    const correct = Number(item.answer);
-    const answer = list(item.options)[correct];
-    return '<details class="lab-static-quiz"><summary>Вопрос ' + (index + 1) + '. ' +
+  const questions = items.map((item, index) =>
+    '<details class="lab-static-quiz"><summary>Вопрос ' + (index + 1) + '. ' +
       esc(text(item.q)) + '</summary>' +
-      (list(item.options).length ? '<ul>' + list(item.options).map((option, i) =>
-        '<li>' + rich(option) + (i === correct ? ' <span class="flat-badge is-run">верно</span>' : '') +
-        '</li>').join('') + '</ul>' : '') +
-      (answer ? '<p><strong>Ответ:</strong> ' + rich(answer) + '</p>' : '') +
-      (text(item.explain) ? '<p>' + rich(item.explain) + '</p>' : '') +
-      '</details>';
-  }).join('');
+      (list(item.options).length ? '<ul>' + list(item.options).map((option) =>
+        '<li>' + rich(option) + '</li>').join('') + '</ul>' : '') +
+      '</details>').join('');
+  const cta = '<p><a class="hn-btn hn-btn--accent" data-lab-pass-cta href="' + hubFor(engine) +
+    '?return=' + encodeURIComponent(cfg.id + '.html') + '">Получить пропуск и пройти с проверкой</a></p>';
+  return questions + cta;
 }
 
 function reflection(cfg) {
@@ -180,7 +180,7 @@ function reflection(cfg) {
 }
 
 function readOnlyNote(cfg, engine) {
-  const hub = engine === 'ops' ? 'index.html' : engine === 'office' ? 'index.html' : 'setpolis.html';
+  const hub = hubFor(engine);
   const label = engine === 'ops' ? 'консоль сервисного центра'
     : engine === 'office' ? 'кабинет бюро' : 'кабинет СетьПолиса';
   return '\n<p class="lab-static-note" data-lab-readonly-note hidden><strong>Режим чтения.</strong> ' +
@@ -205,7 +205,7 @@ function articleRoot(cfg, engine) {
     section('lab-static-situation', 'Ситуационная задача', '', situational(cfg)) +
     section('lab-static-ticket', 'Заявка', text(cfg.ticket && cfg.ticket.priority), ticket(cfg)) +
     section('lab-static-runbook', 'Runbook', '', runbook(cfg)) +
-    section('lab-static-quiz', 'Проверь себя', 'контрольный тест', quiz(cfg)) +
+    section('lab-static-quiz', 'Проверь себя', 'контрольный тест', quiz(cfg, engine)) +
     section('lab-static-reflection', 'Рефлексия', '', reflection(cfg)) +
     readOnlyNote(cfg, engine) +
     '</article>';
