@@ -815,6 +815,12 @@
           '<div class="roadmap-meter"><span class="xp-meta">' + doneCount + ' из ' + QUESTS.length + ' работ · ' + overall + '%</span>' +
           '<div class="xp-bar"><i data-ws-value="' + overall + '"></i></div></div></div>';
 
+        var lastEvent = L.ledger().filter(function (e) { return e.profileId === profile.id && e.standId; })
+          .sort(function (a, b) { return String(b.at || '').localeCompare(String(a.at || '')); })[0];
+        var lastQuest = lastEvent ? QUESTS.filter(function (q) { return q.id === lastEvent.standId; })[0] : null;
+        var continueCard = lastQuest ? '<div class="roadmap-overview quest-start"><div>' +
+          '<p class="admin-hint"><strong>Продолжить:</strong> ' + esc(lastQuest.title) + ' — ' + esc(lastQuest.desc) + '</p>' +
+          '<p><a class="hn-btn hn-btn--accent hn-btn--sm" href="' + lastQuest.href + '">Продолжить работу →</a></p></div></div>' : '';
         var firstOpen = QUESTS.filter(function (q) { return !L.bestSubmission(profile.id, q.id); })[0];
         var startCard = firstOpen ? '<div class="roadmap-overview quest-start"><div>' +
           '<p class="admin-hint"><strong>Начните с этой работы:</strong> ' + esc(firstOpen.title) + ' — ' + esc(firstOpen.desc) + '</p>' +
@@ -828,7 +834,7 @@
             '<span class="sprint-meta">' + esc(story.note) + '</span><span class="sprint-line"></span></div>' +
             rows + '</div>';
         });
-        $('cab-quests').innerHTML = startCard + head + groups;
+        $('cab-quests').innerHTML = continueCard + startCard + head + groups;
       })();
 
       var events = L.ledger().filter(function (e) { return e.profileId === profile.id; })
@@ -863,7 +869,14 @@
     var existing = Store.get(PROFILE_KEY);
     if (hasLeague() && existing && existing.name && existing.group) {
       var p = window.LEAGUE.getProfile();
-      if (p && p.name) renderDashboard(p);
+      if (p && p.name) {
+        renderDashboard(p);
+        /* С профилем кабинет виден сразу, без ручной прокрутки мимо героя;
+           при открытии по якорю (#cab-quests) не мешаем. */
+        if (!location.hash && dashboard && !dashboard.hidden && dashboard.scrollIntoView) {
+          try { dashboard.scrollIntoView({ block: 'start' }); } catch (e) { dashboard.scrollIntoView(); }
+        }
+      }
     }
 
     mountPicker(existing && existing.mascotId);

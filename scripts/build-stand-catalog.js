@@ -56,8 +56,10 @@ function render(universe) {
     '</nav>';
 }
 
+const universes = catalog();
 const pending = [];
-for (const universe of catalog()) {
+const works = {};
+for (const universe of universes) {
   let html = readRepo(universe.catalog);
   html = html.replace(new RegExp('[ \\t]*' + START + '[\\s\\S]*?' + END + '\\n?', 'g'), '');
 
@@ -69,7 +71,23 @@ for (const universe of catalog()) {
   html = html.slice(0, at) + START + render(universe) + '\n' + END + '\n  ' + html.slice(at);
   pending.push([universe.catalog, html]);
   if (!CHECK) fs.writeFileSync(path.join(ROOT, universe.catalog), html);
+
+  for (const quest of universe.quests) {
+    const prefix = universe.id === 'setpolis' ? '' : universe.id + '/';
+    works[quest.id] = {
+      title: quest.title,
+      href: '/stands/' + prefix + quest.href,
+      universe: universe.id,
+    };
+  }
 }
+/* Компактный указатель работ для персонального CTA «Продолжить» на главной и
+   в хабе (E-007): id работы → название и путь. Источник тот же — движки. */
+const worksFile = 'assets/data/works.json';
+const worksJson = JSON.stringify({ works }, null, 2) + '\n';
+const currentWorks = fs.existsSync(path.join(ROOT, worksFile)) ? readRepo(worksFile) : '';
+if (!CHECK) fs.writeFileSync(path.join(ROOT, worksFile), worksJson);
+else if (currentWorks !== worksJson) pending.push([worksFile, worksJson]);
 
 if (CHECK) {
   const stale = pending.filter(([rel, body]) => readRepo(rel) !== body)
@@ -79,8 +97,8 @@ if (CHECK) {
     console.error('Запустите: node scripts/build-stand-catalog.js');
     process.exit(1);
   }
-  console.log('stand-catalog --check: ' + pending.length + ' каталога совпадают с движками');
+  console.log('stand-catalog --check: ' + pending.length + ' файла совпадают с движками');
 } else {
-  console.log('stand-catalog: ' + pending.length + ' каталога, ' +
-    catalog().reduce((sum, u) => sum + u.quests.length, 0) + ' работ в статических списках');
+  console.log('stand-catalog: ' + universes.length + ' каталога, ' +
+    universes.reduce((sum, u) => sum + u.quests.length, 0) + ' работ в статических списках, works.json обновлён');
 }

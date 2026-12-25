@@ -100,6 +100,45 @@
   }
   paintTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
 
+  /* ——— Персональный CTA «Продолжить» (E-007) ———
+     Только на главной и в хабе практики: если в localStorage есть профиль,
+     основной CTA ведёт в последнюю работу из журнала начислений, а без работ —
+     в кабинет. ФИО на странице не показываем. */
+  (function personalizeHero() {
+    var path = location.pathname;
+    var isTarget = path === '/' || path === '/index.html' || path === '/stands/' || path === '/stands/index.html';
+    if (!isTarget) return;
+    var profile = null;
+    try { profile = JSON.parse(localStorage.getItem('stands-profile') || 'null'); } catch (e) { profile = null; }
+    if (!profile || !profile.id) return;
+    var actions = doc.querySelector('.hn-hero-actions');
+    if (!actions) return;
+    var cta = actions.querySelector('a.hn-btn--accent');
+    if (!cta) return;
+    var ledger = [];
+    try { ledger = JSON.parse(localStorage.getItem('league-ledger') || '[]'); } catch (e) { ledger = []; }
+    var last = null;
+    if (Array.isArray(ledger)) {
+      ledger.forEach(function (event) {
+        if (event && event.profileId === profile.id && event.standId && (!last || String(event.at || '') >= String(last.at || ''))) last = event;
+      });
+    }
+    function dashboard() {
+      cta.textContent = 'Мой кабинет';
+      cta.setAttribute('href', path.indexOf('/stands/') === 0 ? 'setpolis.html#cab-dashboard' : 'stands/setpolis.html#cab-dashboard');
+    }
+    if (!last) { dashboard(); return; }
+    fetch('/assets/data/works.json', { cache: 'no-cache' })
+      .then(function (response) { return response.ok ? response.json() : null; })
+      .then(function (data) {
+        var work = data && data.works && data.works[last.standId];
+        if (!work || !work.href || !work.title) { dashboard(); return; }
+        cta.textContent = 'Продолжить: ' + work.title;
+        cta.setAttribute('href', work.href);
+      })
+      .catch(dashboard);
+  })();
+
   /* ——— Подбор направления ——— */
   var quiz = doc.querySelector('[data-hn-quiz]');
   if (quiz) {
