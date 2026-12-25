@@ -247,39 +247,57 @@
     var btn = $('expert-save');
     if (!btn) return;
     btn.addEventListener('click', function () {
+      if (btn.disabled) return;
+      var exists = L().reviews().some(function (r) {
+        return r && r.kind === 'expert' && r.submissionId === s.id && r.reviewer && r.reviewer.id === 'teacher';
+      });
+      if (exists) { alert('Экспертная оценка по этой работе уже сохранена'); return; }
       var scores = {};
       document.querySelectorAll('.expert-score').forEach(function (sel) { scores[sel.dataset.crit] = Number(sel.value); });
       var comment = $('expert-comment').value.trim();
       if (comment.length < 10) { alert('Заключение короче 10 символов — добавьте развернутый комментарий'); return; }
-      L().addReview({
-        kind: 'expert', standId: s.standId, submissionId: s.id,
-        reviewer: { id: 'teacher', name: 'Преподаватель', group: '—' },
-        reviewee: { id: s.student.id || s.student.name, name: s.student.name, group: s.student.group },
-        scores: scores, comment: comment
-      });
-      if (s.student.id) L().award(s.student.id, 'expertReview', 'expert:' + s.id, { standId: s.standId });
-      status('Экспертная оценка сохранена');
-      render();
-      openDetail(s.id);
+      btn.disabled = true;
+      try {
+        L().addReview({
+          kind: 'expert', standId: s.standId, submissionId: s.id,
+          reviewer: { id: 'teacher', name: 'Преподаватель', group: '—' },
+          reviewee: { id: s.student.id || s.student.name, name: s.student.name, group: s.student.group },
+          scores: scores, comment: comment
+        });
+        if (s.student.id) L().award(s.student.id, 'expertReview', 'expert:' + s.id, { standId: s.standId });
+        status('Экспертная оценка сохранена');
+        render();
+        openDetail(s.id);
+      } finally {
+        btn.disabled = false;
+      }
     });
   }
 
   /* ----------------------------- Приём по коду ----------------------------- */
   function acceptCodes(text) {
-    if (!L()) { status('Модуль лиги не загружен', true); return; }
+    if (!L()) { status('Модуль лиги не загружен', true); return false; }
     var codes = text.split(/[\r\n]+/).map(function (x) { return x.trim(); }).filter(Boolean);
     var subs = 0, revs = 0;
     var errors = [];
     codes.forEach(function (code, i) {
       try {
-        if (code.indexOf('ITS-LAB1.') === 0) { L().addSubmission(L().decodeSubmission(code)); subs++; }
-        else if (code.indexOf('ITS-REV1.') === 0) { L().importReview(L().decodeReview(code)); revs++; }
-        else errors.push('строка ' + (i + 1) + ': неизвестный префикс кода');
+        if (code.indexOf('ITS-LAB1.') === 0) {
+          var before = L().submissions().length;
+          L().addSubmission(L().decodeSubmission(code));
+          if (L().submissions().length > before) subs++;
+        } else if (code.indexOf('ITS-REV1.') === 0) {
+          var revBefore = L().reviews().length;
+          L().importReview(L().decodeReview(code));
+          if (L().reviews().length > revBefore) revs++;
+        } else errors.push('строка ' + (i + 1) + ': неизвестный префикс кода');
       } catch (e) { errors.push('строка ' + (i + 1) + ': ' + e.message); }
     });
     render();
     if (subs || revs) status('Принято по кодам: работ ' + subs + ', рецензий ' + revs + (errors.length ? ', ошибок: ' + errors.length : ''));
-    else status('Не принято ничего: ' + errors.join('; '), true);
+    else if (errors.length) status('Не принято ничего: ' + errors.join('; '), true);
+    else status('Новых записей нет: такие коды уже импортированы ранее');
+    return errors.length === 0;
   }
 
   /* ----------------------------- Папки репозитория (чтение без токена для публичного репо) ----------------------------- */
@@ -563,8 +581,12 @@
 
     $('sub-import').addEventListener('change', function (e) {
       var files = [].slice.call(e.target.files || []);
+      var errors = [];
+      var parts = [];
       Promise.all(files.map(function (f) {
-        return f.text().then(function (txt) { try { return JSON.parse(txt); } catch (err) { status('Не удалось разобрать ' + f.name, true); return null; } });
+        return f.text().then(function (txt) {
+          try { return JSON.parse(txt); } catch (err) { errors.push('Не удалось разобрать ' + f.name); return null; }
+        }, function () { errors.push('Не удалось прочитать ' + f.name); return null; });
       })).then(function (parsed) {
         var bundles = [], opsBundles = [], officeBundles = [], submissions = [];
         parsed.filter(Boolean).forEach(function (item) {
@@ -575,58 +597,60 @@
           else submissions.push(item);
         });
         if (officeBundles.length) {
-          if (!F()) { status('Office-бандлы доступны после входа в бюро ОфисПолиса в этом браузере', true); }
+          if (!F()) { errors.push('Office-бандлы доступны после входа в бюро ОфисПолиса в этом браузере'); }
           else {
             var offReport = { ledger: 0, claims: 0 };
             officeBundles.forEach(function (b) {
               try {
                 var r = F().importBundle(b);
                 offReport.ledger += r.ledger; offReport.claims += r.claims;
-              } catch (err) { status('Office-бандл отклонён: ' + err.message, true); }
+              } catch (err) { errors.push('Office-бандл отклонён: ' + err.message); }
             });
             renderOfficeClaims();
-            status('Принято office-бандлов: ' + officeBundles.length + ' (событий: ' + offReport.ledger + ', ордеров: ' + offReport.claims + ')');
+            parts.push('Принято office-бандлов: ' + officeBundles.length + ' (событий: ' + offReport.ledger + ', ордеров: ' + offReport.claims + ')');
           }
         }
         if (opsBundles.length) {
-          if (!O()) { status('Ops-бандлы доступны после входа в кабинет ДатаПолиса в этом браузере', true); }
+          if (!O()) { errors.push('Ops-бандлы доступны после входа в кабинет ДатаПолиса в этом браузере'); }
           else {
             var opsReport = { ledger: 0, claims: 0 };
             opsBundles.forEach(function (b) {
               try {
                 var r = O().importBundle(b);
                 opsReport.ledger += r.ledger; opsReport.claims += r.claims;
-              } catch (err) { status('Ops-бандл отклонён: ' + err.message, true); }
+              } catch (err) { errors.push('Ops-бандл отклонён: ' + err.message); }
             });
             renderOpsClaims();
-            status('Принято ops-бандлов: ' + opsBundles.length + ' (событий: ' + opsReport.ledger + ', ордеров: ' + opsReport.claims + ')');
+            parts.push('Принято ops-бандлов: ' + opsBundles.length + ' (событий: ' + opsReport.ledger + ', ордеров: ' + opsReport.claims + ')');
           }
         }
         if (bundles.length) {
-          if (!L()) { status('Бандлы лиги доступны после создания профиля в этом браузере', true); }
+          if (!L()) { errors.push('Бандлы лиги доступны после создания профиля в этом браузере'); }
           else {
             var beforeSubs = L().submissions().length;
             bundles.forEach(function (b) {
-              try { L().importBundle(b); } catch (err) { status('Бандл отклонён: ' + err.message, true); }
+              try { L().importBundle(b); } catch (err) { errors.push('Бандл отклонён: ' + err.message); }
             });
             var newSubs = L().submissions().length - beforeSubs;
             render();
             renderPresence();
             renderClaims();
-            status('Принято бандлов: ' + bundles.length + ', новых работ: ' + newSubs +
+            parts.push('Принято бандлов: ' + bundles.length + ', новых работ: ' + newSubs +
               ', сессий в presence: ' + L().listPresence(45000).length + ' (включая неактивные за 7 дней — в журнале лиги)');
           }
         }
-        if (submissions.length) addItems(submissions);
-        if (!bundles.length && !submissions.length) status('В файлах не найдено ни работ, ни бандлов лиги', true);
+        if (submissions.length) { addItems(submissions); parts.push('Импортировано работ из JSON: ' + submissions.length); }
+        var summary = parts.join('; ');
+        if (errors.length) summary = (summary ? summary + '; ' : '') + 'Ошибки: ' + errors.join('; ');
+        if (!summary) status('В файлах не найдено ни работ, ни бандлов лиги', true);
+        else status(summary, !parts.length);
       });
       e.target.value = '';
     });
 
     $('sub-code-go').addEventListener('click', function () {
       var ta = $('sub-code');
-      acceptCodes(ta.value);
-      ta.value = '';
+      if (acceptCodes(ta.value)) ta.value = '';
     });
 
     $('sub-export').addEventListener('click', function () {

@@ -363,7 +363,16 @@
     btn.addEventListener('click', function () {
       if (!hasLeague()) { msg.className = 'exchange-msg is-bad'; msg.textContent = 'Модуль лиги не загружен'; return; }
       var r = processCodes(ta.value);
-      ta.value = '';
+      if (!r.errors.length) ta.value = '';
+      else {
+        var m = /строка (\d+)/.exec(r.errors[0]);
+        if (m && ta.setSelectionRange) {
+          var lines = ta.value.split(/\r?\n/);
+          var idx = Math.max(0, Math.min(lines.length - 1, Number(m[1]) - 1));
+          var start = lines.slice(0, idx).join('\n').length + (idx ? 1 : 0);
+          ta.focus(); ta.setSelectionRange(start, start + lines[idx].length);
+        }
+      }
       msg.className = 'exchange-msg ' + (r.errors.length && !r.subs && !r.reviews ? 'is-bad' : r.errors.length ? '' : 'is-ok');
       var parts = [];
       if (r.subs) parts.push('работ добавлено: ' + r.subs);
