@@ -1,0 +1,43 @@
+name: link-check
+
+# Еженедельная проверка доступности ключевых URL прода и внешних ссылок со страниц.
+# Отчёт кладётся артефактом; при поломке создаётся issue с меткой ops.
+on:
+  schedule:
+    - cron: '40 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Check key URLs and external links
+        id: check
+        run: node scripts/link-check.js --report link-check-report.json
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: link-check-report
+          path: link-check-report.json
+          if-no-files-found: warn
+      - name: Create or update issue on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create ops --color 0e8a16 --force >/dev/null 2>&1 || true
+          gh issue create \
+            --title "link-check: проблемные ссылки $(date -u +%F)" \
+            --label ops \
+            --body "Workflow link-check упал (${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}). Отчёт link-check-report.json — в артефактах запуска. Ключевые URL и внешние ссылки указаны в логе шага Check."

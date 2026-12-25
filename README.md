@@ -75,16 +75,18 @@ node scripts/test-sitemap.js
 ## Документация
 
 - [`AGENTS.md`](AGENTS.md) — правила работы, контракты, матрица проверок и карта ответственности.
-- [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md) — визуальный язык v18.2 «Импульс»; краткая карта — [`docs/design-system.md`](docs/design-system.md).
+- [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md) — визуальный язык v18.2 «Импульс» и главная v21 «Чёрно-белый класс», мост токенов, браузерная политика и план обновления Node; краткая карта — [`docs/design-system.md`](docs/design-system.md).
 - [`docs/motion.md`](docs/motion.md) — движение и тайминги.
 - [`docs/seo.md`](docs/seo.md) — SEO-инфраструктура; [`docs/seo/`](docs/seo/) — карта маршрутов и шаблоны JSON-LD.
 - [`docs/runbook-rollback.md`](docs/runbook-rollback.md) — откат сайта и восстановление из резервной копии.
+- [`docs/ops.md`](docs/ops.md) — ограничения GitHub Pages (кэш, заголовки, gzip), мониторинг и пороги роста.
+- [`CHANGELOG.md`](CHANGELOG.md) — история значимых версий.
 
 ## Проверки и CI
 
 Workflow `site-checks` запускается на каждый push и pull request, а также вызывается из `pages.yml` как job `checks`: статические проверки HTML, ссылок, SEO, sitemap, CSS-слоёв и service worker, затем браузерные проверки в Chromium с axe (доступность в светлой и тёмной темах, офлайн-режим, критический CSS и LCP). Красный `site-checks` блокирует деплой: job `deploy` в `pages.yml` стартует только после успешного `checks` (`needs: checks`).
 
-`post-index` автоматически пересобирает индексы, sitemap, feed и SEO-разметку после изменения HTML; `activity` раз в сутки обновляет снимок истории GitHub; `backup` раз в неделю складывает полную копию репозитория (`git bundle`) в артефакт workflow; `pages` публикует `_site/` на GitHub Pages.
+`post-index` автоматически пересобирает индексы, sitemap, feed и SEO-разметку после изменения HTML; `activity` раз в сутки обновляет снимок истории GitHub; `backup` раз в неделю складывает полную копию репозитория (`git bundle`) в артефакт workflow; `link-check` раз в неделю проверяет ключевые URL сайта и внешние ссылки; `pages` публикует `_site/` на GitHub Pages. Для крупных правок процесс — ветка → PR → зелёный `site-checks` → merge; локально перед пушем: `node scripts/build-site-artifact.js` и `npm run check` (см. `AGENTS.md` §6).
 
 ## Лицензия
 

@@ -29,6 +29,14 @@ Runbook для инцидентов на `itsliventsev.github.io`: неудач�
 
 `push --force` в `main` не использовать: он переписывает историю и не оставляет следа для отката.
 
+Если деплой сломан, а коммит уже в `main`: Actions → `Deploy static site to Pages` → откройте
+последний **успешный** запуск → `Re-run all jobs` (или `Settings → Pages → передеплой` после
+ручного запуска workflow). После этого проверьте прод по ключевым URL. Три шага отката:
+(1) `git revert <commit>` (или revert merge) → push → дождаться `pages.yml`;
+(2) сломанный деплой → Re-run последнего успешного `Deploy static site to Pages`;
+(3) контент — восстановить из бэкапа (`backup.yml`, `git bundle`), см. разделы ниже.
+Версия и история значимых изменений — в [`CHANGELOG.md`](../CHANGELOG.md).
+
 ## 2. Полное восстановление из резервной копии
 
 1. Скачайте артефакт `repo-bundle` последнего зелёного запуска `backup` (Actions → backup → Artifacts).
