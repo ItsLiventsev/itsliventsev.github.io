@@ -46,8 +46,8 @@ const mediaPages = contentPages.filter(file => file.startsWith('media/') && file
 const knowledgePages = contentPages.filter(file => (file === 'blog/topics.html'
   || /^blog\/topics\/[a-z-]+\.html$/.test(file) || /^blog\/[a-z0-9-]+\.html$/.test(file))
   && file !== 'blog/materials.html');
-ok(contentPages.length === 93 + knowledgePages.length + materialPages.length + mediaPages.length,
-  'ожидалось ' + (93 + knowledgePages.length + materialPages.length + mediaPages.length)
+ok(contentPages.length === 94 + knowledgePages.length + materialPages.length + mediaPages.length,
+  'ожидалось ' + (94 + knowledgePages.length + materialPages.length + mediaPages.length)
   + ' контентных HTML-страниц, получено ' + contentPages.length);
 ok(stands.length === 62, 'ожидалось 62 учебных маршрута, получено ' + stands.length);
 ok(exists('assets/offline.html'), 'нет автономной страницы для офлайн-перехода');
@@ -95,7 +95,7 @@ const isExplainersV19 = file.startsWith('explainers/') && source.includes('/asse
 const isFaqV19 = file === 'faq.html' && source.includes('/assets/home-v19.css') && source.includes('/assets/faq-v19.css');
 const isRedirectPage = ['blog.html', 'explainers.html'].includes(file) && /http-equiv="refresh"/i.test(source);
 const isStandV19 = ['stands/rewards.html', 'stands/teams.html', 'stands/league.html', 'stands/office/rewards.html', 'stands/ops/rewards.html', 'stands/ops/crew-ops.html'].includes(file) && source.includes('/assets/home-v19.css') && source.includes('/assets/course.css');
-const isServiceV19 = ['404.html', 'assets/offline.html', 'sitemap.html', 'projects/glossary.html'].includes(file) && source.includes('/assets/home-v19.css');
+const isServiceV19 = ['404.html', 'assets/offline.html', 'sitemap.html', 'privacy.html', 'projects/glossary.html'].includes(file) && source.includes('/assets/home-v19.css');
 const isArchiveV19 = file.startsWith('archive/') && source.includes('/assets/home-v19.css') && source.includes('/assets/about-v19.css');
 const isAdminV19 = file === 'admin.html' && source.includes('/assets/home-v19.css') && source.includes('/assets/admin-v19.css');
 /* «its — медиа» (blog.html) — четвёртый самостоятельный слой: тёмная база,
