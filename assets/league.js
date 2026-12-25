@@ -47,7 +47,10 @@
     try { var v = JSON.parse(storage.getItem(k)); return v == null ? fallback : v; }
     catch (e) { return fallback; }
   }
-  function write(k, v) { storage.setItem(k, JSON.stringify(v)); }
+  function write(k, v) {
+    try { storage.setItem(k, JSON.stringify(v)); return true; }
+    catch (e) { return false; }
+  }
   function uid(prefix) {
     return (prefix || 'id') + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
   }
@@ -172,7 +175,10 @@
   function totals(profileId) {
     var xp = 0, coins = 0;
     ledger().forEach(function (e) {
-      if (e.profileId === profileId) { xp += e.xp || 0; coins += e.coins || 0; }
+      if (e && e.profileId === profileId) {
+        xp += Number.isFinite(Number(e.xp)) ? Number(e.xp) : 0;
+        coins += Number.isFinite(Number(e.coins)) ? Number(e.coins) : 0;
+      }
     });
     return { xp: xp, coins: coins, level: levelOf(xp) };
   }
@@ -297,6 +303,15 @@
   }
 
   /* ----------------------------- Взаимные оценки ----------------------------- */
+  var REVIEW_CRITERIA = ['config', 'completeness', 'journal', 'communication'];
+  function isValidReview(r) {
+    if (!r || typeof r !== 'object') return false;
+    var s = r.scores;
+    if (!s || typeof s !== 'object' || Array.isArray(s)) return false;
+    return REVIEW_CRITERIA.every(function (k) {
+      return s[k] != null && typeof s[k] === 'number' && isFinite(s[k]) && s[k] >= 1 && s[k] <= 5;
+    });
+  }
   function reviews() { return read(KEYS.reviews, []); }
   function addReview(r) {
     if (isDemoRecord(r)) return reviews();
@@ -326,6 +341,7 @@
   /* Импорт уже готовой рецензии (из кода ITS-REV1 или файла): без начисления PRP,
      т.к. очки получает рецензент на своей машине в момент написания. */
   function importReview(r) {
+    if (!isValidReview(r)) throw new Error('рецензия не принята: нужны четыре числовые оценки 1–5');
     var list = reviews();
     if (r.id && list.some(function (x) { return x.id === r.id; })) return { duplicated: true };
     r.id = r.id || uid('rev');
@@ -346,6 +362,7 @@
         !obj.scores || !obj.comment) {
       throw new Error('структура кода не соответствует контракту league-review/1');
     }
+    if (!isValidReview(obj)) throw new Error('в коде рецензии неполные оценки: нужны четыре числа 1–5');
     return obj;
   }
 
@@ -700,7 +717,18 @@
     Object.keys(bundle.presence || {}).forEach(function (id) { if (!pm[id]) { pm[id] = bundle.presence[id]; report.presence++; } });
     write(KEYS.presence, pm);
     var lg = ledger();
-    (bundle.ledger || []).forEach(function (e) { if (!lg.some(function (x) { return x.id === e.id; })) { lg.push(e); report.ledger++; } });
+    (bundle.ledger || []).forEach(function (e) {
+      if (!e || typeof e !== 'object' || !e.id || typeof e.profileId !== 'string') return;
+      if (e.xp != null && !Number.isFinite(Number(e.xp))) return;
+      if (e.coins != null && !Number.isFinite(Number(e.coins))) return;
+      var xp = e.xp == null ? 0 : Number(e.xp);
+      var coins = e.coins == null ? 0 : Number(e.coins);
+      if (!Number.isFinite(xp) || !Number.isFinite(coins)) return;
+      if (!lg.some(function (x) { return x && x.id === e.id; })) {
+        lg.push(Object.assign({}, e, { xp: xp, coins: coins }));
+        report.ledger++;
+      }
+    });
     write(KEYS.ledger, lg);
     if (bundle.schema === 'league-bundle/2' && bundle.prp) {
       var m = prpMap();
@@ -760,6 +788,7 @@
     encodeSubmission: encodeSubmission,
     decodeSubmission: decodeSubmission,
     reviews: reviews,
+    isValidReview: isValidReview,
     addReview: addReview,
     importReview: importReview,
     encodeReview: encodeReview,

@@ -29,6 +29,10 @@
     var caption = $('[data-ex-caption]', root);
     var cfg = readConfig(root);
     if (!input || !bitsBox) return;
+    /* Диапазон ползунка задаёт конфиг страницы (min/max), а не только разметка:
+       так модель объяснения и подписи не расходятся. */
+    if (Number.isFinite(Number(cfg.min))) input.min = String(cfg.min);
+    if (Number.isFinite(Number(cfg.max))) input.max = String(cfg.max);
 
     var ipInt = String(cfg.ip || '0.0.0.0').split('.').reduce(function (sum, octet) {
       return sum * 256 + Number(octet);
@@ -43,7 +47,8 @@
       var mask = prefix === 0 ? 0 : (0xffffffff << (32 - prefix)) >>> 0;
       var network = (ipInt & mask) >>> 0;
       var broadcast = (network | (~mask >>> 0)) >>> 0;
-      var hosts = prefix >= 31 ? (prefix === 31 ? 2 : 0) : Math.pow(2, 32 - prefix) - 2;
+      // Диапазон UI ограничен cfg.min..cfg.max (8..30), где broadcast и два служебных адреса есть всегда
+      var hosts = Math.pow(2, 32 - prefix) - 2;
 
       var outs = {
         cidr: '/' + prefix,

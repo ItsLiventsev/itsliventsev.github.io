@@ -47,7 +47,11 @@
     }, options || {}));
     if (res.status === 204) return {};
     const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.message || ('HTTP ' + res.status));
+    if (!res.ok) {
+      const err = new Error(data.message || ('HTTP ' + res.status));
+      err.status = res.status;
+      throw err;
+    }
     return data;
   }
 
@@ -218,9 +222,14 @@ ${bodyHtml}
   }
 
   $('pat-login').addEventListener('click', async () => {
+    const btn = $('pat-login');
+    if (btn.disabled) return;
     const token = $('pat-input').value.trim();
     if (!token) { setMsg($('auth-msg'), 'вставьте токен', false); return; }
     setMsg($('auth-msg'), 'проверяю токен…', true);
+    const label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'проверяю…';
     try {
       const login = await verifyToken(token);
       setMsg($('auth-msg'), '');
@@ -228,6 +237,9 @@ ${bodyHtml}
     } catch (e) {
       sessionStorage.removeItem(TOKEN_KEY);
       setMsg($('auth-msg'), 'ошибка: ' + e.message, false);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = label;
     }
   });
 
@@ -311,6 +323,8 @@ ${bodyHtml}
   });
 
   $('publish').addEventListener('click', async () => {
+    const btn = $('publish');
+    if (btn.disabled) return;
     const d = readForm();
     if (!d.title) { setMsg($('pub-msg'), 'нужен заголовок', false); return; }
     if (!d.slug) { $('slug-gen').click(); d.slug = $('f-slug').value; }
@@ -318,31 +332,46 @@ ${bodyHtml}
 
     const path = d.section + '/' + d.slug + '.html';
     const html = buildPostHtml(d, markdown(d.body));
+    const label = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = 'отправляю…';
     setMsg($('pub-msg'), 'отправляю коммит…', true);
 
+    const put = async (sha) => gh('/repos/' + CFG.owner + '/' + CFG.repo + '/contents/' + path, {
+      method: 'PUT',
+      headers: {
+        Authorization: 'Bearer ' + sessionStorage.getItem(TOKEN_KEY),
+        Accept: 'application/vnd.github+json'
+      },
+      body: JSON.stringify({
+        message: (sha ? 'update: ' : 'post: ') + path,
+        content: b64encode(html),
+        branch: CFG.branch,
+        sha
+      })
+    });
     try {
       // Если файл уже есть — нужен sha для обновления
       let sha;
       try { sha = (await gh('/repos/' + CFG.owner + '/' + CFG.repo + '/contents/' + path)).sha; }
-      catch (e) { /* 404 — новый файл */ }
-
-      await gh('/repos/' + CFG.owner + '/' + CFG.repo + '/contents/' + path, {
-        method: 'PUT',
-        headers: {
-          Authorization: 'Bearer ' + sessionStorage.getItem(TOKEN_KEY),
-          Accept: 'application/vnd.github+json'
-        },
-        body: JSON.stringify({
-          message: (sha ? 'update: ' : 'post: ') + path,
-          content: b64encode(html),
-          branch: CFG.branch,
-          sha
-        })
-      });
+      catch (e) { if (e.status !== 404) throw e; }
+      try {
+        await put(sha);
+      } catch (e) {
+        // 409/422 — файл успели изменить: перечитываем sha и повторяем один раз
+        if (e.status !== 409 && e.status !== 422) throw e;
+        let fresh;
+        try { fresh = (await gh('/repos/' + CFG.owner + '/' + CFG.repo + '/contents/' + path)).sha; }
+        catch (e2) { throw e; }
+        await put(fresh);
+      }
       setMsg($('pub-msg'), 'готово ✓ коммит в ' + path + ' · индекс ленты обновит Action', true);
       loadPosts();
     } catch (e) {
-      setMsg($('pub-msg'), 'ошибка коммита: ' + e.message, false);
+      setMsg($('pub-msg'), 'ошибка коммита: ' + e.message + (e.status === 409 || e.status === 422 ? ' — файл изменился, повторите отправку' : ''), false);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = label;
     }
   });
 
@@ -351,14 +380,26 @@ ${bodyHtml}
     const box = $('post-list');
     box.innerHTML = '<p class="admin-hint">загрузка…</p>';
     const rows = [];
+    const errors = [];
     for (const section of ['blog', 'articles']) {
       try {
         const files = await gh('/repos/' + CFG.owner + '/' + CFG.repo + '/contents/' + section + '?ref=' + CFG.branch);
         files.filter((f) => f.name.endsWith('.html')).forEach((f) => rows.push(f));
-      } catch (e) { /* папка могла быть пустой */ }
+      } catch (e) {
+        // 404 — папки нет (раздел ещё пуст); остальные ошибки (401/403/сеть) показываем
+        if (e.status !== 404) errors.push(section + ': ' + e.message);
+      }
+    }
+    if (errors.length && !rows.length) {
+      box.innerHTML = '<p class="admin-hint">Не удалось загрузить список: ' + esc(errors.join('; ')) + '</p>'
+        + '<button class="btn btn-sm" type="button" id="post-retry">повторить</button>';
+      const retry = $('post-retry');
+      if (retry) retry.addEventListener('click', loadPosts);
+      return;
     }
     if (!rows.length) { box.innerHTML = '<p class="admin-hint">постов пока нет</p>'; return; }
-    box.innerHTML = rows.map((f) =>
+    const errNote = errors.length ? '<p class="admin-hint">Не удалось загрузить часть разделов: ' + esc(errors.join('; ')) + '</p>' : '';
+    box.innerHTML = errNote + rows.map((f) =>
       '<div class="admin-postrow">'
       + '<span class="mono-note mono-note--ink">' + esc(f.path) + '</span>'
       + '<button class="btn btn-sm admin-del" type="button" data-path="' + esc(f.path) + '" data-sha="' + esc(f.sha) + '">удалить</button>'
@@ -393,6 +434,9 @@ ${bodyHtml}
   const saved = sessionStorage.getItem(TOKEN_KEY);
   if (saved) {
     gh('/user').then((me) => showWorkspace(me.login))
-      .catch(() => sessionStorage.removeItem(TOKEN_KEY));
+      .catch(() => {
+        sessionStorage.removeItem(TOKEN_KEY);
+        setMsg($('auth-msg'), 'сессия истекла — введите токен заново', false);
+      });
   }
 })();

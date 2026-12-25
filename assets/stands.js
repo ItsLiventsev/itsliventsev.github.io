@@ -412,13 +412,16 @@
           if (L.submissions().length > before) subs++;
         }
       });
+      var skippedReviews = 0;
       revList.forEach(function (r) {
         if (r.schema === 'league-review/1' && r.submissionId && r.reviewer) {
-          if (!L.importReview(r).duplicated) revs++;
+          try { if (!L.importReview(r).duplicated) revs++; }
+          catch (e) { skippedReviews++; }
         }
       });
       msgEl.className = 'exchange-msg is-ok';
-      msgEl.textContent = 'Из репозитория: новых работ ' + subs + ', рецензий ' + revs;
+      msgEl.textContent = 'Из репозитория: новых работ ' + subs + ', рецензий ' + revs
+        + (skippedReviews ? ' · пропущено рецензий с неполными оценками: ' + skippedReviews : '');
       if (onDone) onDone({ subs: subs, reviews: revs });
     }).catch(function (err) {
       msgEl.className = 'exchange-msg is-bad';
@@ -459,7 +462,7 @@
         return '<div class="rv-card" data-sub="' + esc(s.id) + '">' +
           '<div class="rv-card-head"><div class="rv-who">' + who +
             '<small>' + esc(s.student.group || '—') + (s.student.name ? ' · ' + esc(s.student.name) : '') + '</small></div>' +
-          '<span class="rv-score-pill ' + ((s.result.score || 0) >= 85 ? 'is-ok' : '') + '">CI ' + (s.result.score != null ? s.result.score + '%' : '—') + '</span></div>' +
+          '<span class="rv-score-pill ' + ((Number(s.result && s.result.score) || 0) >= 85 ? 'is-ok' : '') + '">CI ' + (s.result && Number.isFinite(Number(s.result.score)) ? esc(Number(s.result.score)) + '%' : '—') + '</span></div>' +
           (reviewed
             ? '<p class="rv-empty">вы уже проверили эту работу</p>'
             : '<button class="flat-btn ghost rv-open" type="button" data-sub="' + esc(s.id) + '">оценить работу</button>') +
@@ -553,11 +556,13 @@
       return;
     }
     box.innerHTML = mine.map(function (r) {
-      var avg = Math.round(((r.scores.config + r.scores.completeness + r.scores.journal + r.scores.communication) / 4) * 10) / 10;
+      var sc = r.scores || {};
+      var vals = ['config', 'completeness', 'journal', 'communication'].map(function (k) { return Number(sc[k]); });
+      var avg = vals.every(function (n) { return Number.isFinite(n); }) ? Math.round((vals.reduce(function (a, b) { return a + b; }, 0) / 4) * 10) / 10 : null;
       var who = r.reviewer.handle ? esc(r.reviewer.handle) : esc(r.reviewer.name);
       return '<div class="rv-review ' + (r.kind === 'expert' ? 'is-expert' : '') + '">' +
         '<p class="rv-review-meta">' + (r.kind === 'expert' ? '★ экспертная оценка' : 'взаимная оценка') + ' · ' +
-        who + ' · средний балл ' + avg + '/5</p>' +
+        who + ' · средний балл ' + (avg != null ? avg + '/5' : '—') + '</p>' +
         '<p>' + esc(r.comment) + '</p></div>';
     }).join('');
   }
@@ -868,15 +873,22 @@
       var name = nameInput.value.trim().replace(/\s+/g, ' ');
       var group = groupInput.value.trim().replace(/\s+/g, ' ');
       if (name.length < 4) { msg.textContent = 'Укажите ФИО полностью (не короче 4 символов)'; return; }
+      if (name.length > 120) { msg.textContent = 'ФИО слишком длинное — сократите до 120 символов'; return; }
       if (!group) { msg.textContent = 'Укажите учебную группу'; return; }
+      if (group.length > 30) { msg.textContent = 'Название группы слишком длинное — сократите до 30 символов'; return; }
       var profile;
-      if (hasLeague()) {
-        var old = window.LEAGUE.getProfile();
-        profile = old ? window.LEAGUE.updateProfile({ name: name, group: group }) : window.LEAGUE.ensureProfile(name, group);
-        if (pickedMascot) profile = window.LEAGUE.setMascot(pickedMascot);
-      } else {
-        profile = { name: name, group: group, mascotId: pickedMascot, savedAt: nowISO() };
-        Store.set(PROFILE_KEY, profile);
+      try {
+        if (hasLeague()) {
+          var old = window.LEAGUE.getProfile();
+          profile = old ? window.LEAGUE.updateProfile({ name: name, group: group }) : window.LEAGUE.ensureProfile(name, group);
+          if (pickedMascot) profile = window.LEAGUE.setMascot(pickedMascot);
+        } else {
+          profile = { name: name, group: group, mascotId: pickedMascot, savedAt: nowISO() };
+          if (!Store.set(PROFILE_KEY, profile)) throw new Error('хранилище недоступно');
+        }
+      } catch (e) {
+        msg.textContent = 'Не удалось сохранить профиль: хранилище браузера недоступно (приватный режим или переполнено).';
+        return;
       }
       msg.textContent = '';
       var back = returnTarget();

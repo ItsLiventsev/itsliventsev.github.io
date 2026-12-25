@@ -9,6 +9,11 @@
 
   var $ = window.DOMKIT.$;  // общий хелпер: dom-kit.js
   var esc = window.DOMKIT.esc;  // единое экранирование: dom-kit.js
+  // Числа из импортированных бандлов/кодов: не даём им стать HTML и не ломаем вывод на мусоре
+  function num(v, fallback) {
+    var n = Number(v);
+    return Number.isFinite(n) ? n : (fallback === undefined ? 0 : fallback);
+  }
   function fmt(iso) {
     try { return new Date(iso).toLocaleString('ru-RU', { dateStyle: 'short', timeStyle: 'short' }); }
     catch (e) { return iso || '—'; }
@@ -56,13 +61,13 @@
           '<div><p class="flat-kicker">текущий уровень · ' + esc(handle.text) + '</p>' +
           '<p class="lg-level-title">L' + lv.level + ' · ' + esc(lv.title) + '</p></div></div>' +
         '<div class="lg-coins-row">' +
-          '<div class="lg-coins"><span class="lg-coins-num">' + t.coins + '</span><span class="lg-coins-cap">неткоинов</span></div>' +
-          '<div class="lg-coins"><span class="lg-coins-num">' + LEAGUE.prpBalance(profile.id) +
+          '<div class="lg-coins"><span class="lg-coins-num">' + num(t.coins) + '</span><span class="lg-coins-cap">неткоинов</span></div>' +
+          '<div class="lg-coins"><span class="lg-coins-num">' + num(LEAGUE.prpBalance(profile.id)) +
             '</span><span class="lg-coins-cap">PRP</span></div>' +
         '</div>' +
       '</div>' +
       bar(lv.progress, lv.next ? 'до L' + (lv.level + 1) + ' «' + lv.next + '» · ' + lv.into + '/' + lv.span + ' XP' : 'максимальный уровень') +
-      '<p class="admin-hint">всего опыта: <strong>' + t.xp + ' XP</strong>' +
+      '<p class="admin-hint">всего опыта: <strong>' + num(t.xp) + ' XP</strong>' +
       (lv.next ? ' · следующий уровень «' + esc(lv.next) + '»' : '') +
       ' · PRP тратятся при сдаче на взаимную проверку и возвращаются за проверку работ коллег' +
       ' · обменяй неткоины на <a href="rewards.html">бирже привилегий</a>' +
@@ -112,8 +117,8 @@
     };
     $('lg-awards').innerHTML = Object.keys(LEAGUE.AWARDS).map(function (k) {
       var a = LEAGUE.AWARDS[k];
-      return '<div class="lg-award"><strong>+' + a.xp + ' XP</strong>' +
-        '<span class="lg-award-coins">+' + a.coins + ' ◈</span>' +
+      return '<div class="lg-award"><strong>+' + num(a.xp) + ' XP</strong>' +
+        '<span class="lg-award-coins">+' + num(a.coins) + ' ◈</span>' +
         '<span class="lg-award-note">' + esc(awardNames[k] || a.note) + '</span></div>';
     }).join('');
     var rows = LEAGUE.ledger().filter(function (e) { return e.profileId === profile.id; })
@@ -121,8 +126,8 @@
     $('lg-ledger').innerHTML = rows.length ? rows.map(function (e) {
       return '<tr><td class="mono">' + fmt(e.at) + '</td><td>' + esc(awardNames[e.type] || e.note || e.type) + '</td>' +
         '<td class="mono">' + esc(e.standId ? standName(e.standId) : '—') + '</td>' +
-        '<td class="mono">+' + (e.xp || 0) + '</td><td class="mono">' +
-        ((e.coins || 0) >= 0 ? '+' : '') + (e.coins || 0) + ' ◈</td></tr>';
+        '<td class="mono">+' + num(e.xp) + '</td><td class="mono">' +
+        (num(e.coins) >= 0 ? '+' : '') + num(e.coins) + ' ◈</td></tr>';
     }).join('') : '<tr><td colspan="5" class="admin-hint table-empty">событий пока нет — выполните лабораторную на стенде</td></tr>';
   }
 
@@ -181,10 +186,11 @@
     $('lg-subs').innerHTML = rows.length ? rows.map(function (s) {
       var revs = LEAGUE.reviewsFor(s.id);
       var code = LEAGUE.encodeSubmission(s);
-      var auto = s.autotests ? s.autotests.passed + '/' + s.autotests.total : '—';
+      var auto = s.autotests ? num(s.autotests.passed) + '/' + num(s.autotests.total) : '—';
+      var score = s.result && s.result.score != null && Number.isFinite(Number(s.result.score)) ? Number(s.result.score) : null;
       return '<tr><td>' + esc(s.standTitle || standName(s.standId)) + '</td>' +
-        '<td class="mono">' + fmt(s.submittedAt) + '</td>' +
-        '<td class="mono">' + (s.result && s.result.score != null ? s.result.score + '%' : '—') + '</td>' +
+        '<td class="mono">' + esc(fmt(s.submittedAt)) + '</td>' +
+        '<td class="mono">' + (score != null ? score + '%' : '—') + '</td>' +
         '<td class="mono">' + auto + '</td>' +
         '<td class="mono">' + revs.length + '</td>' +
         '<td><button class="flat-btn ghost lg-copy" type="button" data-code="' + esc(code) + '">код ↧</button></td></tr>';
@@ -207,7 +213,7 @@
       return '<tr' + (mine ? ' class="lg-row-mine"' : '') + '><td class="mono">' + (i + 1) + '</td>' +
         '<td><span class="lg-glyph lg-glyph--' + esc(row.tribe.glyph.toLowerCase()) + '">' + row.tribe.glyph + '</span> ' +
         esc(row.tribe.name) + (mine ? ' <small class="lg-mine-note">(ваш трайб)</small>' : '') + '</td>' +
-        '<td class="mono">' + row.members + '</td><td class="mono"><strong>' + row.xp + ' XP</strong></td></tr>';
+        '<td class="mono">' + num(row.members) + '</td><td class="mono"><strong>' + num(row.xp) + ' XP</strong></td></tr>';
     }).join('');
   }
 

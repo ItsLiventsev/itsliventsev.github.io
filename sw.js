@@ -1,7 +1,15 @@
 // Offline cache for the site. Keep cache names scoped to this application.
-const CACHE = 'itsliventsev-v87';
+const CACHE = 'itsliventsev-v88';
 const RUNTIME_CACHE = CACHE + '-runtime';
 const MAX_RUNTIME_ENTRIES = 120;
+// Сеть может «зависнуть» без ошибки: через 4 с отдаём кэш или offline.html.
+const NETWORK_TIMEOUT_MS = 4000;
+function fetchWithTimeout(request) {
+  if (typeof AbortController !== 'function') return fetch(request);
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), NETWORK_TIMEOUT_MS);
+  return fetch(request, { signal: controller.signal }).finally(() => clearTimeout(timer));
+}
 // Минимальное ядро для офлайна: оболочка, шрифты и страница-заглушка.
 // Остальные страницы и ассеты попадают в рантайм-кэш после первого визита.
 const PRECACHE = [
@@ -31,7 +39,7 @@ self.addEventListener('fetch', event => {
   if (request.method !== 'GET' || url.origin !== location.origin) return;
   event.respondWith((async () => {
     try {
-      const response = await fetch(request);
+      const response = await fetchWithTimeout(request);
       if (response.ok) {
         const copy = response.clone();
         await caches.open(RUNTIME_CACHE).then(async cache => {

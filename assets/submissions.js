@@ -197,10 +197,12 @@
     var auto = s.autotests ? '<p class="sub-detail-meta">автотесты: ' + esc(s.autotests.passed + '/' + s.autotests.total) + ' (' + esc(s.autotests.score) + '%)</p>' : '';
     var revs = reviewsOf(s.id);
     var revHtml = revs.length ? revs.map(function (rv) {
-      var avg = Math.round(((rv.scores.config + rv.scores.completeness + rv.scores.journal + rv.scores.communication) / 4) * 10) / 10;
+      var sc = rv.scores || {};
+      var vals = ['config', 'completeness', 'journal', 'communication'].map(function (k) { return Number(sc[k]); });
+      var avg = vals.every(function (n) { return Number.isFinite(n); }) ? Math.round((vals.reduce(function (a, b) { return a + b; }, 0) / 4) * 10) / 10 : null;
       return '<div class="rv-review' + (rv.kind === 'expert' ? ' is-expert' : '') + '">' +
         '<p class="rv-review-meta">' +
-        (rv.kind === 'expert' ? '★ экспертная оценка' : 'взаимная оценка') + ' · ' + esc(rv.reviewer.name) + ' · ' + avg + '/5</p>' +
+        (rv.kind === 'expert' ? '★ экспертная оценка' : 'взаимная оценка') + ' · ' + esc(rv.reviewer && rv.reviewer.name) + ' · ' + (avg != null ? avg + '/5' : '—') + '</p>' +
         '<p class="rv-review-text">' + esc(rv.comment) + '</p></div>';
     }).join('') : '<p class="admin-hint">оценок пока нет</p>';
 
@@ -350,14 +352,17 @@
     btn.disabled = true;
     Promise.all([listJson(L().REPO_CONFIG.submissionsPath), listJson(L().REPO_CONFIG.reviewsPath)])
       .then(function (res) {
-        var before = loadItems().length, revs = 0;
+        var before = loadItems().length, revs = 0, skippedReviews = 0;
         addItems(res[0]);
         res[1].forEach(function (r) {
           if (r && r.schema === 'league-review/1' && r.submissionId && r.reviewer) {
-            if (!L().importReview(r).duplicated) revs++;
+            try {
+              if (!L().importReview(r).duplicated) revs++;
+            } catch (e) { skippedReviews++; }
           }
         });
-        status('Из репозитория: новых работ ' + (loadItems().length - before) + ', рецензий ' + revs);
+        status('Из репозитория: новых работ ' + (loadItems().length - before) + ', рецензий ' + revs
+          + (skippedReviews ? ' · пропущено рецензий с неполными оценками: ' + skippedReviews : ''));
         render();
       })
       .catch(function (err) { status(err.message, true); })

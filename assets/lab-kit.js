@@ -16,8 +16,21 @@
 
   var STORE = {
     get: function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   };
+
+  var storageWarned = false;
+  function warnStorage() {
+    if (storageWarned) return;
+    storageWarned = true;
+    var host = document.getElementById('main-content') || document.body;
+    if (!host) return;
+    var box = document.createElement('div');
+    box.className = 'st-init-error';
+    box.setAttribute('role', 'alert');
+    box.textContent = 'прогресс не сохраняется — хранилище недоступно (приватный режим или переполнено). Отметки и тест работают, но после перезагрузки могут пропасть.';
+    host.insertBefore(box, host.firstChild);
+  }
 
   function showBootError(name, err) {
     if (window && window.console) console.error('[lab-kit] ' + name + ':', err);
@@ -89,14 +102,13 @@
 
     try {
     var key = 'labkit:' + cfg.id;
-
-    var key = 'labkit:' + cfg.id;
     var state = STORE.get(key, { tasks: {}, quiz: { answers: {}, done: false, correct: 0 }, reflection: {}, finished: false });
     if (!state.tasks) state.tasks = {};
     if (!state.quiz) state.quiz = { answers: {}, done: false, correct: 0 };
     if (!state.reflection) state.reflection = {};
+    var submitting = false;
 
-    function save() { STORE.set(key, state); }
+    function save() { if (!STORE.set(key, state)) warnStorage(); }
 
     /* ----------------------------- Шапка-прогресс ----------------------------- */
     function renderProgress() {
@@ -240,11 +252,11 @@
         cfg.quiz.forEach(function (item, qi) { if (state.quiz.answers[qi] === item.answer) correct++; });
         state.quiz.correct = correct;
         state.quiz.done = true;
-        save(); renderQuiz(); setQuizScore();
+        save(); renderQuiz(); setQuizScore(); syncFinishBtn(computeScore(renderProgress()));
       });
       $('lk-quiz-reset').addEventListener('click', function () {
         state.quiz = { answers: {}, done: false, correct: 0 };
-        save(); renderQuiz(); setQuizScore();
+        save(); renderQuiz(); setQuizScore(); syncFinishBtn(computeScore(renderProgress()));
       });
       setQuizScore();
     }
@@ -312,51 +324,80 @@
     function syncFinishBtn(score) {
       var btn0 = $('lk-finish-btn');
       if (!btn0) return;
-      if (score >= 100) { btn0.disabled = true; btn0.textContent = 'сдано на 100% ✓'; }
+      if (submitting) { btn0.disabled = true; btn0.textContent = 'отправляю…'; return; }
+      if (score >= 100 && state.finished) { btn0.disabled = true; btn0.textContent = 'сдано на 100% ✓'; }
       else if (state.finished) { btn0.disabled = false; btn0.textContent = 'обновить сдачу ↻'; }
+      else { btn0.disabled = false; btn0.textContent = 'сдать лабораторную ↓'; }
+    }
+
+    function finishSignature(score) {
+      var rf = {};
+      Object.keys(state.reflection || {}).sort().forEach(function (k) { rf[k] = state.reflection[k]; });
+      return JSON.stringify([
+        score,
+        cfg.tasks.map(function (t) { return !!state.tasks[t.id]; }),
+        state.quiz.done ? state.quiz.correct : null,
+        state.quiz.answers || {},
+        state.solution || '',
+        rf
+      ]);
     }
 
     function bindFinish(progress) {
       var btn = $('lk-finish-btn');
       if (!btn) return;
       btn.addEventListener('click', function () {
+        if (submitting) return;
         var p = renderProgress();
         var missing = p.total - p.done;
         if (missing > 0) { $('lk-finish-msg').textContent = 'Осталось задач: ' + missing + ' — отметьте выполненные в бэклоге.'; return; }
         if (cfg.quiz && cfg.quiz.length && !state.quiz.done) { $('lk-finish-msg').textContent = 'Сначала пройдите контрольный тест.'; return; }
         var score = computeScore(p);
-        var checks = cfg.tasks.map(function (t) { return { id: t.id, ok: !!state.tasks[t.id], title: t.text, hint: t.hint || '' }; });
-        var submission = {
-          id: uid(),
-          schema: 'stands-submission/2',
-          standId: cfg.id,
-          standTitle: cfg.title,
-          student: LEAGUE.publicStudent(profile),
-          startedAt: state.startedAt || nowISO(),
-          updatedAt: nowISO(),
-          submittedAt: nowISO(),
-          result: { passed: p.done, total: p.total, score: score, ready: score >= 95 },
-          checks: checks,
-          config: state.solution || '',
-          terminalLog: [],
-          actionLog: [{ t: nowISO(), type: 'labkit', msg: 'лабораторная сдана через lab-kit, score ' + score }],
-          quiz: state.quiz.done ? { answers: state.quiz.answers, done: true, correct: state.quiz.correct } : null,
-          autotests: null,
-          skills: window.FGOS && FGOS.STANDS[cfg.id] ? { pk: FGOS.STANDS[cfg.id].pk, ok: FGOS.STANDS[cfg.id].ok } : null,
-          os: { historyCount: 0, leases: 0 },
-          reflection: state.reflection
-        };
-        LEAGUE.addSubmission(submission);
-        /* submit начисляется за каждую сдачу (итерации — тоже работа),
-           standReady и quizPerfect защищены дедуп-ключами внутри LEAGUE.award */
-        LEAGUE.award(profile.id, 'submit', 'submit:' + cfg.id + ':' + Date.now().toString(36), { standId: cfg.id });
-        if (submission.result.ready) LEAGUE.award(profile.id, 'standReady', 'ready:' + cfg.id, { standId: cfg.id });
-        if (cfg.quiz && state.quiz.correct === cfg.quiz.length) LEAGUE.award(profile.id, 'quizPerfect', 'quiz:' + cfg.id, { standId: cfg.id });
-        state.finished = true; state.lastScore = score; save();
-        $('lk-finish-msg').innerHTML = '✓ Работа сдана на <strong>' + score + '%</strong>. Запись появилась в лиге и в истории ваших работ. ' +
-          'Коллеги смогут проверить её по коду ITS-LAB1 в кабинете.';
+        var signature = finishSignature(score);
+        if (state.finished && state.lastSignature === signature) {
+          $('lk-finish-msg').textContent = 'С прошлой сдачи ничего не изменилось: отметки, тест и решение те же. Внесите изменения и отправьте доработку заново.';
+          return;
+        }
+        submitting = true;
         syncFinishBtn(score);
-        renderProgress();
+        try {
+          var checks = cfg.tasks.map(function (t) { return { id: t.id, ok: !!state.tasks[t.id], title: t.text, hint: t.hint || '' }; });
+          var submission = {
+            id: uid(),
+            schema: 'stands-submission/2',
+            standId: cfg.id,
+            standTitle: cfg.title,
+            student: LEAGUE.publicStudent(profile),
+            startedAt: state.startedAt || nowISO(),
+            updatedAt: nowISO(),
+            submittedAt: nowISO(),
+            result: { passed: p.done, total: p.total, score: score, ready: score >= 95 },
+            checks: checks,
+            config: state.solution || '',
+            terminalLog: [],
+            actionLog: [{ t: nowISO(), type: 'labkit', msg: 'лабораторная сдана через lab-kit, score ' + score }],
+            quiz: state.quiz.done ? { answers: state.quiz.answers, done: true, correct: state.quiz.correct } : null,
+            autotests: null,
+            skills: window.FGOS && FGOS.STANDS[cfg.id] ? { pk: FGOS.STANDS[cfg.id].pk, ok: FGOS.STANDS[cfg.id].ok } : null,
+            os: { historyCount: 0, leases: 0 },
+            reflection: state.reflection
+          };
+          LEAGUE.addSubmission(submission);
+          /* submit начисляется за каждую новую сдачу (итерации — тоже работа),
+             standReady и quizPerfect защищены дедуп-ключами внутри LEAGUE.award */
+          LEAGUE.award(profile.id, 'submit', 'submit:' + cfg.id + ':' + Date.now().toString(36), { standId: cfg.id });
+          if (submission.result.ready) LEAGUE.award(profile.id, 'standReady', 'ready:' + cfg.id, { standId: cfg.id });
+          if (cfg.quiz && state.quiz.correct === cfg.quiz.length) LEAGUE.award(profile.id, 'quizPerfect', 'quiz:' + cfg.id, { standId: cfg.id });
+          state.finished = true; state.lastScore = score; state.lastSignature = signature; save();
+          $('lk-finish-msg').innerHTML = '✓ Работа сдана на <strong>' + score + '%</strong>. Запись появилась в лиге и в истории ваших работ. ' +
+            'Коллеги смогут проверить её по коду ITS-LAB1 в кабинете.';
+        } catch (e) {
+          if (window && window.console) console.error('[lab-kit] submit:', e);
+          $('lk-finish-msg').textContent = 'Не удалось сохранить сдачу — попробуйте ещё раз.';
+        } finally {
+          submitting = false;
+          syncFinishBtn(computeScore(renderProgress()));
+        }
       });
     }
 
@@ -373,7 +414,7 @@
       cb.addEventListener('change', function () {
         state.tasks[cb.dataset.task] = cb.checked;
         cb.closest('.task-item').classList.toggle('is-done', cb.checked);
-        save(); renderProgress();
+        save(); syncFinishBtn(computeScore(renderProgress()));
       });
     });
     var solution = $('lk-solution');
@@ -386,8 +427,8 @@
     renderProgress();
     renderQuiz();
     bindFinish(renderProgress());
+    syncFinishBtn(computeScore(renderProgress()));
     if (state.finished) {
-      syncFinishBtn(state.lastScore || 0);
       if ($('lk-finish-msg')) $('lk-finish-msg').innerHTML = '✓ Работа уже сдана. Можете дополнить конспект и пройти тест заново — прогресс сохраняется, доработку можно отправить повторно.';
     }
     } catch (e) { showBootError('лабораторная «' + (cfg.title || cfg.id) + '»', e); }

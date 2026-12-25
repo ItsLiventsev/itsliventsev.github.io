@@ -16,8 +16,21 @@
   function uid() { return 'offlab-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8); }
   var STORE = {
     get: function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
   };
+
+  var storageWarned = false;
+  function warnStorage() {
+    if (storageWarned) return;
+    storageWarned = true;
+    var host = document.getElementById('main-content') || document.body;
+    if (!host) return;
+    var box = document.createElement('div');
+    box.className = 'st-init-error';
+    box.setAttribute('role', 'alert');
+    box.textContent = 'прогресс не сохраняется — хранилище недоступно (приватный режим или переполнено). Отметки и тест работают, но после перезагрузки могут пропасть.';
+    host.insertBefore(box, host.firstChild);
+  }
 
   function showBootError(name, err) {
     if (window && window.console) console.error('[office-kit] ' + name + ':', err);
@@ -89,7 +102,7 @@
       tasks: {}, quiz: { answers: {}, done: false, correct: 0 }, reflection: {},
       startedAt: null, finished: false, lastScore: 0
     });
-    function save() { STORE.set(key, state); }
+    function save() { if (!STORE.set(key, state)) warnStorage(); }
     if (!state.startedAt) { state.startedAt = nowISO(); save(); }
 
     function progress() {
