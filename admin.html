@@ -246,14 +246,14 @@
                  placeholder="github_pat_…">
           <p class="admin-hint">
             Права: только этот репозиторий · <strong>Contents: Read and write</strong> · срок 7–30 дней.
-            Токен хранится только в <strong>sessionStorage</strong> и исчезает при закрытии вкладки.
+            Токен хранится только в <strong>sessionStorage</strong> текущей вкладки (не в localStorage), исчезает при закрытии вкладки и стирается при ошибке или выходе. Не вставляйте токен на чужие устройства; при подозрении — отозвать в настройках GitHub.
           </p>
           <button class="btn btn-primary" id="pat-login" type="button">войти</button>
         </div>
 
         <!-- Device Flow -->
         <div class="admin-pane" data-pane="device" hidden>
-          <p class="admin-hint">Нажмите кнопку, затем введите показанный код на странице GitHub и подтвердите доступ.</p>
+          <p class="admin-hint">Нажмите кнопку, затем введите показанный код на странице <a href="https://github.com/login/device" target="_blank" rel="noopener">github.com/login/device</a> и подтвердите доступ. Запрашивается узкий scope <strong>public_repo</strong> (только этот репозиторий, Contents: read/write). Токен живёт только в сессии вкладки.</p>
           <button class="btn btn-primary" id="device-start" type="button">получить код</button>
           <div id="device-box" class="admin-device" hidden>
             <div class="admin-code mono" id="device-usercode">——————</div>
@@ -408,7 +408,7 @@
 <script defer src="/assets/league.js?v=c516542b"></script>
 <script defer src="/assets/ops-engine.js?v=ed50483d"></script>
 <script defer src="/assets/office-engine.js?v=15bdee63"></script>
-<script defer src="/assets/admin.js?v=f5ad7b1b"></script>
+<script defer src="/assets/admin.js?v=98331e7d"></script>
 <script defer src="/assets/dom-kit.js?v=e2471e3d"></script>
 <script defer src="/assets/submissions.js?v=f0866707"></script>
 
@@ -448,3 +448,4 @@
 <script src="/assets/global-search.js?v=64e28fbc" defer></script>
 </body>
 </html>
+

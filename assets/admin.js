@@ -269,7 +269,7 @@ ${bodyHtml}
         const fr = await fetch('https://github.com/login/device/code', {
           method: 'POST',
           headers: { Accept: 'application/json' },
-          body: new URLSearchParams({ client_id: CFG.oauthClientId, scope: 'repo' })
+          body: new URLSearchParams({ client_id: CFG.oauthClientId, scope: 'public_repo' })
         }).then((r) => r.json());
         if (fr.error) throw new Error(fr.error_description || fr.error);
 
@@ -439,3 +439,4 @@ ${bodyHtml}
       });
   }
 })();
+
