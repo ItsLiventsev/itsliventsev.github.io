@@ -1,0 +1,39 @@
+name: backup
+
+# Еженедельная полная копия репозитория: git bundle со всей историей и ветками.
+# Артефакт repo-bundle хранится 90 дней; владелец раз в неделю скачивает его
+# и хранит вне GitHub (см. docs/runbook-rollback.md, раздел 3).
+on:
+  schedule:
+    - cron: '15 4 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create and verify git bundle
+        run: |
+          set -euo pipefail
+          git bundle create repo.bundle --all
+          git bundle verify repo.bundle
+          mkdir -p "$RUNNER_TEMP/restore-check"
+          git clone repo.bundle "$RUNNER_TEMP/restore-check"
+          git -C "$RUNNER_TEMP/restore-check" log -1 --oneline
+
+      - name: Upload bundle artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: repo-bundle
+          path: repo.bundle
+          retention-days: 90
+          if-no-files-found: error

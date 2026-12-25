@@ -50,16 +50,16 @@ node scripts/test-sitemap.js
 .
 ├─ index.html, 404.html, robots.txt, sitemap.xml, feed.xml, site.webmanifest, sw.js
 ├─ yandex_*.html                 # служебные файлы подтверждения Яндекс.Вебмастера, не переименовывать
-├─ blog/ stands/ projects/ articles/ archive/ explainers/   # публичные разделы сайта
+├─ stands/ projects/ articles/ archive/ explainers/   # публичные разделы сайта
 ├─ about.html                   # страница «О себе»
 ├─ assets/                       # CSS, JS, шрифты, изображения, данные, офлайн-заглушка
-│  └─ data/knowledge/            # исходники заметок и материалов (.md) + собранные JSON
+│  └─ data/                      # activity.json, explainers.json, topics.json
 ├─ scripts/                      # сборка и проверки (не публикуются на сайте)
 ├─ docs/                         # актуальная документация (не публикуется на сайте)
-├─ .github/workflows/            # site-checks, pages, post-index, activity
+├─ .github/workflows/            # site-checks, pages, post-index, activity, backup
 ├─ README.md                     # этот файл
 ├─ AGENTS.md                     # контракты проекта для людей и агентов
-├─ DESIGN_SYSTEM.md              # дизайн-система v17 «Маршрутная карта»
+├─ DESIGN_SYSTEM.md              # дизайн-система v18.2 «Импульс»
 ├─ LICENSE                       # MIT для кода
 └─ LICENSE-CONTENT.md            # условия для текстов, курсов и изображений
 ```
@@ -68,24 +68,23 @@ node scripts/test-sitemap.js
 
 ## Как добавлять контент
 
-- **Заметка:** Markdown-файл в `assets/data/knowledge/notes/` с фронтматтером, затем `node scripts/build-all.js`. Контракт полей — в [`docs/notes.md`](docs/notes.md).
-- **Учебный материал:** `assets/data/knowledge/materials/*.md` и `materials.json`, контракт — в [`docs/materials.md`](docs/materials.md).
 - **Пост через панель:** `/admin.html` коммитит страницу через GitHub API; токен вводится в панели и хранится только в `sessionStorage`. Подробности — в [`docs/admin.md`](docs/admin.md).
-- **Обычная HTML-страница:** соблюдайте контракты из [`AGENTS.md`](AGENTS.md); SEO-блоки между `SEO:AUTO:START/END` и блоки `RELATED` генерируются скриптами.
+- **Обычная HTML-страница:** соблюдайте контракты из [`AGENTS.md`](AGENTS.md); SEO-блоки между `SEO:AUTO:START/END` и блоки `RELATED` генерируются скриптами (`node scripts/build-seo.js`, `node scripts/build-all.js`).
+- **Заметки и учебные материалы:** исходники базы знаний и генераторы `build-knowledge.js` / `build-materials.js` из main удалены (23.12.2026); материалы доступны в разделе `archive/`.
 
 ## Документация
 
 - [`AGENTS.md`](AGENTS.md) — правила работы, контракты, матрица проверок и карта ответственности.
-- [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md) — визуальный язык v16 «Станция»; краткая карта — [`docs/design-system.md`](docs/design-system.md).
+- [`DESIGN_SYSTEM.md`](DESIGN_SYSTEM.md) — визуальный язык v18.2 «Импульс»; краткая карта — [`docs/design-system.md`](docs/design-system.md).
 - [`docs/motion.md`](docs/motion.md) — движение и тайминги.
 - [`docs/seo.md`](docs/seo.md) — SEO-инфраструктура; [`docs/seo/`](docs/seo/) — карта маршрутов и шаблоны JSON-LD.
-- [`blog/README.md`](blog/README.md) — как устроена база знаний.
+- [`docs/runbook-rollback.md`](docs/runbook-rollback.md) — откат сайта и восстановление из резервной копии.
 
 ## Проверки и CI
 
-Workflow `site-checks` запускается на каждый push и pull request: статические проверки HTML, ссылок, SEO, sitemap, CSS-слоёв и service worker, затем браузерные проверки в Chromium с axe (доступность в светлой и тёмной темах, офлайн-режим, критический CSS и LCP). Красный `site-checks` блокирует изменения.
+Workflow `site-checks` запускается на каждый push и pull request, а также вызывается из `pages.yml` как job `checks`: статические проверки HTML, ссылок, SEO, sitemap, CSS-слоёв и service worker, затем браузерные проверки в Chromium с axe (доступность в светлой и тёмной темах, офлайн-режим, критический CSS и LCP). Красный `site-checks` блокирует деплой: job `deploy` в `pages.yml` стартует только после успешного `checks` (`needs: checks`).
 
-`post-index` автоматически пересобирает индексы, sitemap, feed и SEO-разметку после изменения HTML; `activity` раз в сутки обновляет снимок истории GitHub; `pages` публикует `_site/` на GitHub Pages.
+`post-index` автоматически пересобирает индексы, sitemap, feed и SEO-разметку после изменения HTML; `activity` раз в сутки обновляет снимок истории GitHub; `backup` раз в неделю складывает полную копию репозитория (`git bundle`) в артефакт workflow; `pages` публикует `_site/` на GitHub Pages.
 
 ## Лицензия
 

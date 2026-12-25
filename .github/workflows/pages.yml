@@ -18,7 +18,13 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  checks:
+    # Гейт перед продом: деплой не стартует, пока site-checks не зелёный
+    # (раньше site-checks падал на каждом push, а деплой всё равно уходил в прод).
+    uses: ./.github/workflows/site-checks.yml
+
   deploy:
+    needs: checks
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
