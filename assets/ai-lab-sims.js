@@ -144,6 +144,7 @@
       cell.appendChild(el('span', '', 'Кейс ' + (index + 1) + ': input = ' + kase.input + ' → actual = ' + kase.actual + ' · expected = ' + kase.expected));
       // заполняем textarea с ожидаемым выводом
       var ta = el('textarea', 'a-prac-code');
+      ta.setAttribute('aria-label', 'Ответ для кейса ' + (index + 1));
       ta.rows = 2;
       ta.spellcheck = false;
       ta.placeholder = 'expected = ' + kase.expected;

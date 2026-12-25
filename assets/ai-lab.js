@@ -123,6 +123,7 @@
         card.appendChild(sl);
       }
       var ta = makeEl('textarea', 'a-prac-code');
+      ta.setAttribute('aria-label', 'Код решения задания ' + (index + 1) + (task.title ? ': ' + task.title : ''));
       ta.rows = 8;
       ta.spellcheck = false;
       ta.value = (state.tasks[task.id || index] && state.tasks[task.id || index].text) || task.starter || '';

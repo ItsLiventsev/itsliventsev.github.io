@@ -49,6 +49,7 @@
     root.appendChild(stepList);
 
     var textarea = el('textarea', 'a-prac-code');
+    textarea.setAttribute('aria-label', 'SQL-запрос');
     textarea.rows = 5;
     textarea.spellcheck = false;
     var scn = scenarioList[currentIndex] || scenarioList[0];
@@ -687,6 +688,7 @@
 
     var starter = sim.starter || '{\n  "query": "",\n  "context": "",\n  "constraints": ""\n}';
     var textarea = el('textarea', 'a-prac-code');
+    textarea.setAttribute('aria-label', sim.title || 'JSON-контракт сервиса');
     textarea.rows = 8;
     textarea.spellcheck = false;
     textarea.value = st.draft != null ? st.draft : starter;
@@ -775,6 +777,7 @@
     if (sim.intro) root.appendChild(el('p', 'a-sim-intro', sim.intro));
 
     var textarea = el('textarea', 'a-prac-code');
+    textarea.setAttribute('aria-label', 'Текст промпта');
     textarea.rows = 7;
     textarea.spellcheck = false;
     textarea.value = st.draft != null ? st.draft : '';

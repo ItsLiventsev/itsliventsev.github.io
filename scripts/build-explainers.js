@@ -48,7 +48,6 @@ function head({ title, description }) {
 <meta name="description" content="${esc(description)}">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/unbounded-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/home-v19.css">
 <link rel="stylesheet" href="/assets/explainers.css">
@@ -112,7 +111,7 @@ function headerBar(current) {
       <a href="/articles.html">Материалы</a>
     </nav>
     <div class="hn-header-actions">
-      <a class="hn-btn hn-btn--accent hn-btn--sm hn-header-cta hn-tone--ink" href="/stands/setpolis.html">Начать учиться</a>
+      <a class="hn-btn hn-btn--accent hn-btn--sm hn-header-cta hn-tone--ink" href="/stands/index.html#universes">Начать учиться</a>
       <button class="hn-iconbtn hn-theme" type="button" data-hn-theme aria-pressed="false" aria-label="Включить тёмную тему">
         <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
         <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
@@ -129,7 +128,7 @@ function headerBar(current) {
     <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
     <a href="/articles.html">Материалы <span aria-hidden="true">→</span></a>
     <a href="/about.html">О себе <span aria-hidden="true">→</span></a>
-    <a class="hn-btn hn-btn--accent" href="/stands/setpolis.html">Начать учиться</a>
+    <a class="hn-btn hn-btn--accent" href="/stands/index.html#universes">Начать учиться</a>
   </nav>
 </header>`;
 }

@@ -2,7 +2,7 @@
 /* ==========================================================================
    SEO-сборщик статического сайта.
    Идемпотентно обогащает <head> всех индексируемых HTML и генерирует:
-     - sitemap.xml  (абсолютные URL, приоритеты, lastmod у всех страниц)
+     - sitemap.xml  (абсолютные URL, приоритеты; без lastmod — реальных дат нет)
      - feed.xml     (RSS 2.0: заметки + статьи)
    Встраиваемый блок помечен маркерами SEO:AUTO — повторный запуск
    заменяет блок, а не дублирует теги. Ручные og:/twitter: meta удаляются
@@ -276,31 +276,21 @@ for (const rel of pages) {
 }
 
 /* ---------- sitemap.xml ---------- */
-/* Последняя известная дата вместо «сегодня»: иначе sitemap менялся бы каждый
-   день сам по себе, а --check падал бы на ровном месте. */
-const newestDate = sitemapEntries.map((e) => e.date).filter(Boolean).sort().pop() || new Date().toISOString().slice(0, 10);
-// lastmod хаба = самая свежая дата среди его дочерних страниц
-const latestByDir = {};
-for (const e of sitemapEntries) {
-  if (!e.date) continue;
-  const d = e.rel.includes('/') ? e.rel.split('/')[0] : '';
-  if (d && (!latestByDir[d] || e.date > latestByDir[d])) latestByDir[d] = e.date;
-}
+/* lastmod не выводится: реальных дат изменения контента в репозитории нет,
+   а подставлять дату сборки или 2024-01-01 всем URL недостоверно (аудит F-010).
+   Когда появятся даты по разделам — вернуть построчно, только для страниц с датой. */
 const sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
   ...sitemapEntries
     .sort((a, b) => (a.rel === 'index.html' ? -1 : b.rel === 'index.html' ? 1 : a.rel.localeCompare(b.rel)))
     .map((e) => {
-      const dir = e.rel.includes('/') ? e.rel.split('/')[0] : '';
-      const lastmod = e.date || (dir ? (latestByDir[dir] || newestDate) : newestDate);
       return [
         '  <url>',
         `    <loc>${esc(e.url)}</loc>`,
-        lastmod ? `    <lastmod>${lastmod}</lastmod>` : '',
         `    <changefreq>${e.changefreq}</changefreq>`,
         `    <priority>${e.priority}</priority>`,
         '  </url>',
-      ].filter(Boolean).join('\n');
+      ].join('\n');
     }),
   '</urlset>', ''].join('\n');
 write('sitemap.xml', sitemap);
