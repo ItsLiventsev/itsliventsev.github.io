@@ -23,6 +23,12 @@ const serious = violations => violations.filter(v => ['serious', 'critical'].inc
   try {
     for (const theme of ['light', 'dark']) {
       const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, colorScheme: theme, reducedMotion: 'reduce' });
+      /* axe добавляем init-скриптом до навигации: инлайновый tag в DOM
+         запрещён CSP страницы (script-src без unsafe-inline), а init-скрипт
+         внедряется браузером и CSP не ограничивается. */
+      if (axeSource) {
+        await context.addInitScript({ content: axeSource });
+      }
       const page = await context.newPage();
       await page.goto(base + '/', { waitUntil: 'load' });
       await page.waitForSelector('.hn-hero');
@@ -37,7 +43,6 @@ const serious = violations => violations.filter(v => ['serious', 'critical'].inc
       await page.locator('.hn-faq details summary').first().click();
 
       if (axeSource) {
-        await page.addScriptTag({ content: axeSource });
         for (const selector of ['main', '.hn-header', '.hn-hero', '.hn-panel', '.hn-footer']) {
           const result = await page.evaluate(async sel => {
             const axe = window.axe;
