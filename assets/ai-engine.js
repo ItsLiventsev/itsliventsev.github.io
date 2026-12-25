@@ -94,7 +94,7 @@
       var threshold = parseFloat(card.getAttribute('data-ai-badge')) || 0;
       var on = pct >= threshold;
       card.classList.toggle('a-badge-card--on', on);
-      card.setAttribute('aria-pressed', String(on));
+      card.setAttribute('data-on', String(on));
     });
     var meter = $('[data-ai-badge-meter]');
     if (meter) {

@@ -507,22 +507,27 @@
     var controls = el('div', 'a-sim-controls');
 
     var rowEpochs = el('div', 'a-sim-row');
+    var epochsId = uniqueId();
     var labelEpochs = el('label', '', 'Эпохи: ');
-    labelEpochs.setAttribute('for', uniqueId());
+    labelEpochs.setAttribute('for', epochsId);
     var range = el('input');
     range.type = 'range';
     range.min = String(sim.epochsMin || 1);
     range.max = String(sim.epochsMax || 60);
     range.value = String(st.epochs);
-    range.setAttribute('id', uniqueId());
+    range.setAttribute('id', epochsId);
     var outVal = el('span', 'a-prac-note', String(st.epochs));
     range.setAttribute('data-val', String(st.epochs));
     rowEpochs.appendChild(labelEpochs); rowEpochs.appendChild(range); rowEpochs.appendChild(outVal);
     controls.appendChild(rowEpochs);
 
     var rowLr = el('div', 'a-sim-row');
-    rowLr.appendChild(el('label', '', 'Шаг обучения: '));
+    var lrId = uniqueId();
+    var lrLabel = el('label', '', 'Шаг обучения: ');
+    lrLabel.setAttribute('for', lrId);
+    rowLr.appendChild(lrLabel);
     var lrSel = el('select');
+    lrSel.setAttribute('id', lrId);
     (sim.lrChoices || [0.05, 0.2, 0.5, 1.0]).forEach(function (v) {
       var opt = el('option', '', String(v));
       opt.value = String(v);
@@ -533,8 +538,12 @@
     controls.appendChild(rowLr);
 
     var rowShare = el('div', 'a-sim-row');
-    rowShare.appendChild(el('label', '', 'Доля данных: '));
+    var shareId = uniqueId();
+    var shareLabel = el('label', '', 'Доля данных: ');
+    shareLabel.setAttribute('for', shareId);
+    rowShare.appendChild(shareLabel);
     var shareSel = el('select');
+    shareSel.setAttribute('id', shareId);
     (sim.shareChoices || [0.3, 0.6, 1.0]).forEach(function (v) {
       var opt = el('option', '', Math.round(v * 100) + '%');
       opt.value = String(v);

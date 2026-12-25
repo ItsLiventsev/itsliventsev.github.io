@@ -32,11 +32,27 @@ const serious = violations => violations.filter(v => ['serious', 'critical'].inc
       const page = await context.newPage();
       await page.goto(base + '/', { waitUntil: 'load' });
       await page.waitForSelector('.hn-hero');
+      /* home-v19.css подключается асинхронно (media="print" → onload):
+         дожидаемся его применения и загрузки шрифтов, иначе перестроение
+         макета между mousedown и mouseup теряет click по кнопке фильтра. */
+      await page.waitForFunction(() => {
+        const link = document.querySelector('link[href*="home-v19.css"]');
+        const grid = document.querySelector('.hn-proj-grid');
+        return !!link && link.media === 'all' && !!grid && getComputedStyle(grid).display === 'grid';
+      }, null, { timeout: 15000 });
+      await page.evaluate(() => (document.fonts && document.fonts.ready ? document.fonts.ready.then(() => true) : true));
       /* Главная v19: подбор направления, фильтр проектов и FAQ работают без ошибок. */
       await page.locator('.hn-quiz-opt[data-quiz-key="office"]').click();
+      await page.waitForSelector('[data-quiz-result]:not([hidden])');
       assert.match(await page.locator('[data-quiz-title]').innerText(), /ОфисПолис/, 'подбор направления советует ОфисПолис');
       assert.equal(await page.locator('[data-quiz-link]').getAttribute('href'), 'stands/office/index.html');
       await page.locator('[data-hn-filter="platform"]').click();
+      await page.waitForFunction(() => {
+        const chip = document.querySelector('[data-hn-filter="platform"]');
+        const shown = Array.from(document.querySelectorAll('[data-hn-project]'))
+          .filter(card => !card.hidden && getComputedStyle(card).display !== 'none');
+        return !!chip && chip.getAttribute('aria-pressed') === 'true' && shown.length === 2;
+      }, null, { timeout: 5000 });
       assert.equal(await page.locator('[data-hn-project]:visible').count(), 2, 'фильтр «платформа» оставляет два проекта');
       await page.locator('[data-hn-filter="all"]').click();
       assert((await page.locator('.hn-faq details').count()) >= 5, 'FAQ главной v19 на месте');
