@@ -70,8 +70,14 @@
   var state = { filterText: '', filterGroup: '', filterStand: '' };
 
   function validSubmission(o) {
-    return o && (o.schema === 'stands-submission/1' || o.schema === 'stands-submission/2') &&
-      o.student && o.standId && o.submittedAt;
+    if (!(o && (o.schema === 'stands-submission/1' || o.schema === 'stands-submission/2') &&
+      o.student && o.standId && o.submittedAt)) return false;
+    var res = o.result;
+    if (res == null) return true;
+    if (typeof res !== 'object' || Array.isArray(res)) return false;
+    return ['score', 'passed', 'total'].every(function (k) {
+      return res[k] == null || (typeof res[k] === 'number' && isFinite(res[k]));
+    });
   }
 
   function filtered() {
@@ -163,7 +169,7 @@
           (s.student.handle ? '<br><small class="mono-note">#' + esc(s.student.handle) + '</small>' : '') + '</td>' +
         '<td class="mono">' + esc(s.student.group || '—') + '</td>' +
         '<td>' + esc(s.standTitle || standLabel(s.standId)) + '</td>' +
-        '<td><span class="sub-score ' + scoreClass(r.score || 0) + '">' + (r.score != null ? r.score + '%' : '—') + '</span></td>' +
+        '<td><span class="sub-score ' + scoreClass(r.score || 0) + '">' + (r.score != null ? esc(String(r.score)) + '%' : '—') + '</span></td>' +
         '<td class="sub-meta-cell">' +
           (s.autotests ? 'АТ ' + esc(s.autotests.passed + '/' + s.autotests.total) + ' · ' : '') +
           (s.quiz && s.quiz.done ? 'тест ' + esc(s.quiz.correct) : 'тест —') +
@@ -203,10 +209,10 @@
         '<div><strong class="sub-detail-name">' + esc(s.student.name) + '</strong>' +
         '<div class="mono-note">' + esc(s.student.group || '—') + ' · ' + esc(s.standTitle || standLabel(s.standId)) +
         (s.student.handle ? ' · #' + esc(s.student.handle) : '') + '</div></div>' +
-        '<span class="sub-score sub-score--lg ' + scoreClass(r.score || 0) + '">' + (r.score != null ? r.score + '%' : '—') + '</span>' +
+        '<span class="sub-score sub-score--lg ' + scoreClass(r.score || 0) + '">' + (r.score != null ? esc(String(r.score)) + '%' : '—') + '</span>' +
       '</div>' +
       '<p class="mono-note sub-detail-line">начало: ' + fmtDate(s.startedAt) + ' · сдача: ' + fmtDate(s.submittedAt) +
-      ' · проверок: ' + (r.passed != null ? r.passed + '/' + r.total : '—') + '</p>' +
+      ' · проверок: ' + (r.passed != null ? esc(String(r.passed)) + '/' + esc(String(r.total)) : '—') + '</p>' +
       (s.skills ? '<p class="admin-hint sub-hint">навыки ФГОС: ' + esc((s.skills.pk || []).join(', ')) + '</p>' : '') +
       '<p class="section-label sub-section">результаты CI-проверок</p>' +
       '<div class="lab-checks">' + checks + '</div>' + auto +
@@ -282,10 +288,25 @@
     var cfg = L().REPO_CONFIG;
     var api = 'https://api.github.com/repos/' + cfg.owner + '/' + cfg.repo + '/contents/' + folder + '/' + name;
     var content = btoa(unescape(encodeURIComponent(JSON.stringify(obj, null, 2))));
-    return fetch(api, {
-      method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, apiHeaders()),
-      body: JSON.stringify({ message: message, content: content, branch: cfg.branch })
-    }).then(function (r) { if (!r.ok) throw new Error('PUT ' + name + ': ' + r.status); });
+    function existingSha() {
+      return fetch(api + '?ref=' + cfg.branch, { headers: apiHeaders() }).then(function (r) {
+        if (r.status === 404) return null;
+        if (!r.ok) throw new Error('GET ' + name + ': ' + r.status);
+        return r.json().then(function (j) { return j && j.sha ? j.sha : null; });
+      });
+    }
+    return existingSha().then(function (sha) {
+      var body = { message: message, content: content, branch: cfg.branch };
+      if (sha) body.sha = sha;
+      return fetch(api, {
+        method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, apiHeaders()),
+        body: JSON.stringify(body)
+      });
+    }).then(function (r) {
+      if (r.ok) return;
+      if (r.status === 409 || r.status === 422) throw new Error('PUT ' + name + ': файл успели изменить, повторите (' + r.status + ')');
+      throw new Error('PUT ' + name + ': ' + r.status);
+    });
   }
   function apiHeaders() {
     var headers = { Accept: 'application/vnd.github+json' };

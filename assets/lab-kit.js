@@ -273,11 +273,33 @@
     }
 
     /* ----------------------------- Сдача ----------------------------- */
+    var LAB_ORDER = ['lab-ios-basics', 'lab-alt-basics', 'lab-ip-subnet', 'lab-cabling', 'switch-ovs',
+      'lab-vlan-cisco', 'lab-intervlan', 'lab-static-cisco', 'lab-frr', 'lab-nat-firewall',
+      'dhcp-alt', 'lab-ssh-sudo', 'lab-dns-bind', 'lab-netdoc', 'lab-final'];
+    function labHref(id) {
+      return (id === 'switch-ovs' || id === 'dhcp-alt' ? id + '.html' : id + '.html');
+    }
+    function labNavHtml() {
+      var idx = LAB_ORDER.indexOf(cfg.id);
+      var prev = idx > 0 ? LAB_ORDER[idx - 1] : null;
+      var next = idx >= 0 && idx < LAB_ORDER.length - 1 ? LAB_ORDER[idx + 1] : null;
+      var out = '<nav class="lab-nav" aria-label="Соседние работы">';
+      if (prev) out += '<a class="flat-btn flat-btn--ghost" href="' + labHref(prev) + '">← Предыдущая работа</a>';
+      if (next) out += '<a class="flat-btn flat-btn--ghost" href="' + labHref(next) + '">Следующая работа →</a>';
+      out += '<a class="flat-btn flat-btn--ghost" href="setpolis.html#cab-quests">К роадмапу</a></nav>';
+      return out;
+    }
     function finishHtml() {
+      var idx = LAB_ORDER.indexOf(cfg.id);
+      var next = idx >= 0 && idx < LAB_ORDER.length - 1 ? LAB_ORDER[idx + 1] : null;
+      var links = next
+        ? '<a class="flat-btn" href="' + labHref(next) + '">Следующая работа →</a> <a class="flat-btn flat-btn--ghost" href="setpolis.html#cab-quests">Вернуться к роадмапу</a>'
+        : '<a class="flat-btn" href="setpolis.html#cab-quests">Вернуться к роадмапу</a> <a class="flat-btn flat-btn--ghost" href="league.html">Посмотреть лигу</a>';
       return '<section class="lab-panel lab-finish" id="lk-finish"><div class="lp-body finish-body">' +
         '<p class="admin-hint">Сдача засчитается, когда отмечены все задачи и пройден тест. Результат уйдёт в вашу историю и повлияет на уровень, неткоины и матрицу навыков.</p>' +
         '<button class="flat-btn" id="lk-finish-btn" type="button">сдать лабораторную ↓</button>' +
         '<p class="lab-finish-msg" id="lk-finish-msg" role="status"></p>' +
+        '<p class="lab-finish-next" id="lk-finish-next">' + links + '</p>' +
         '</div></section>';
     }
 
@@ -344,7 +366,7 @@
       '<div class="lk-progress-strip"><div class="xp-bar"><i id="lk-progress-bar" data-ws-value="0"></i></div>' +
         '<span class="xp-meta" id="lk-progress-label">—</span>' +
         '<span class="flat-badge is-run" id="lk-sprint-chip"></span></div>' +
-      briefHtml() + theoryHtml() + commandsHtml() + tasksHtml() + situationalHtml() + quizHtml() + reflectionHtml() + finishHtml();
+      briefHtml() + theoryHtml() + commandsHtml() + tasksHtml() + situationalHtml() + quizHtml() + reflectionHtml() + finishHtml() + labNavHtml();
     dropStatic();
 
     root.querySelectorAll('input[type="checkbox"][data-task]').forEach(function (cb) {

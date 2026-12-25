@@ -283,6 +283,16 @@
     if (!obj || obj.schema !== 'stands-submission/2' || !obj.student || !obj.standId || !obj.submittedAt) {
       throw new Error('структура кода не соответствует контракту stands-submission/2');
     }
+    if (obj.result != null) {
+      if (typeof obj.result !== 'object' || Array.isArray(obj.result)) {
+        throw new Error('поле result в коде работы должно быть объектом');
+      }
+      ['score', 'passed', 'total'].forEach(function (k) {
+        if (obj.result[k] != null && (typeof obj.result[k] !== 'number' || !isFinite(obj.result[k]))) {
+          throw new Error('поле result.' + k + ' в коде работы должно быть числом');
+        }
+      });
+    }
     return obj;
   }
 

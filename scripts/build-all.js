@@ -12,15 +12,12 @@ const path = require('node:path');
 const ROOT = path.resolve(__dirname, '..');
 const steps = [
   ['стили моста', ['scripts/build-related-css.js']],
-  ['учебные материалы', ['scripts/build-materials.js']],
-  ['заметки базы знаний', ['scripts/build-knowledge.js']],
   ['стенды ОфисПолис', ['scripts/build-office.js']],
   /* Статический текст работ идёт ДО моста «теория ↔ практика»: мост ищет
      якорь `#lab-root` и вставляет блок перед ним. Если статику добавить после,
      она окажется выше блока «Теория по теме», и `--check` обоих шагов начнёт
      расходиться при каждой сборке — разметка та же, порядок разный. */
   ['статический текст работ', ['scripts/build-lab-static.js']],
-  ['мост «теория ↔ практика»', ['scripts/build-related.js']],
   ['списки работ в каталогах', ['scripts/build-stand-catalog.js']],
   ['интерактивные объяснения', ['scripts/build-explainers.js']],
   /* SEO-блок между маркерами SEO:AUTO генерируется из разметки: без этого шага

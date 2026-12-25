@@ -801,6 +801,10 @@
           '<div class="roadmap-meter"><span class="xp-meta">' + doneCount + ' из ' + QUESTS.length + ' работ · ' + overall + '%</span>' +
           '<div class="xp-bar"><i data-ws-value="' + overall + '"></i></div></div></div>';
 
+        var firstOpen = QUESTS.filter(function (q) { return !L.bestSubmission(profile.id, q.id); })[0];
+        var startCard = firstOpen ? '<div class="roadmap-overview quest-start"><div>' +
+          '<p class="admin-hint"><strong>Начните с этой работы:</strong> ' + esc(firstOpen.title) + ' — ' + esc(firstOpen.desc) + '</p>' +
+          '<p><a class="hn-btn hn-btn--accent hn-btn--sm" href="' + firstOpen.href + '">Открыть работу →</a></p></div></div>' : '';
         var groups = '';
         Object.keys(PHASE_STORY).map(Number).sort().forEach(function (ph) {
           var story = PHASE_STORY[ph];
@@ -810,7 +814,7 @@
             '<span class="sprint-meta">' + esc(story.note) + '</span><span class="sprint-line"></span></div>' +
             rows + '</div>';
         });
-        $('cab-quests').innerHTML = head + groups;
+        $('cab-quests').innerHTML = startCard + head + groups;
       })();
 
       var events = L.ledger().filter(function (e) { return e.profileId === profile.id; })
