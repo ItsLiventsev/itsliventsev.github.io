@@ -270,7 +270,6 @@
     var left = makeEl('div');
     left.appendChild(makeEl('p', 'a-prac-kicker', 'Практикум трека'));
     left.appendChild(makeEl('h3', 'a-h2 a-mt-0', data.title || 'Практикум'));
-    left.appendChild(makeEl('p', 'a-prac-goal', data.goal || ''));
     header.appendChild(left);
     var meta = makeEl('div', 'a-prac-progress');
     meta.setAttribute('data-prac-progress', '');
@@ -281,7 +280,7 @@
     // навигация секций
     var nav = makeEl('nav', 'a-prac-nav');
     nav.setAttribute('aria-label', 'Секции практикума');
-    [['#prac-how', 'Как работать'], ['#prac-quiz', 'Проверь понимание'], ['#prac-tasks', 'Практика'], ['#prac-sim', 'Тренажёр']].forEach(function (pair) {
+    [['#prac-quiz', 'Проверь понимание'], ['#prac-tasks', 'Практика'], ['#prac-sim', 'Тренажёр']].forEach(function (pair) {
       var a = makeEl('a', '', pair[1]);
       a.href = pair[0];
       nav.appendChild(a);
@@ -326,20 +325,6 @@
 
       // шапка + навигация
       buildHeader(section, data, state);
-
-      // как работать (шаги)
-      var how = makeEl('section', 'a-section a-section--how');
-      how.id = 'prac-how';
-      how.setAttribute('aria-labelledby', 'prac-how-title');
-      var howHead = makeEl('h3', 'a-prac-sec-title', 'Как пройти практикум');
-      howHead.id = 'prac-how-title';
-      how.appendChild(howHead);
-      var steps = makeEl('ol', 'a-prac-how');
-      (data.how || []).forEach(function (step) {
-        steps.appendChild(makeEl('li', '', step));
-      });
-      how.appendChild(steps);
-      section.appendChild(how);
 
       // тест
       var quizSec = makeEl('section', 'a-section');

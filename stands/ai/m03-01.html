@@ -13,9 +13,9 @@
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/course.css?v=316234f6">
+<link rel="stylesheet" href="/assets/course.css?v=7a83b2f1">
 <link rel="stylesheet" href="/assets/home-v19.css?v=e2421685">
-<link rel="stylesheet" href="/assets/ai.css?v=29323696">
+<link rel="stylesheet" href="/assets/ai.css?v=de02efda">
 <link rel="stylesheet" href="/assets/global-search.css?v=af02c357">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/stands/ai/m03-01.html">
@@ -98,7 +98,6 @@
             <li><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#clock"></use></svg><span>2–3 часа на прохождение</span></li>
             <li><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg><span>108 ч по программе</span></li>
             <li><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#doc-check"></use></svg><span>4 критерия сдачи</span></li>
-            <li><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#robot"></use></svg><span>ИИ-помощник на каждом шаге</span></li>
           </ul>
           <a class="hn-scroll" href="#why">
             <span class="hn-scroll-dots" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -147,7 +146,6 @@
           </div>
         </div>
         <p class="hn-lede">Модель учится на примерах: чем больше и лучше данные, тем точнее ответы. Но легко получить идеальный результат на учебной выборке и полный провал на новых данных: модель просто запомнила примеры наизусть.</p>
-        <p class="hn-lede">Ты настраиваешь обучение в тренажёре, видишь, как параметры влияют на точность и разрыв между train и test, и оформляешь протокол эксперимента. Это навык, который отличает инженера от «крутильщика ползунков».</p>
         <div class="a-note a-mt-20">
           <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#flag"></use></svg>
           <p><strong>Результат трека:</strong> План эксперимента, зафиксированные наблюдения из тренажёра и протокол обучения в JSON с метриками и ограничениями.</p>
@@ -219,7 +217,6 @@
             <ul class="a-step-list">
               <li>Train — примеры, на которых модель учится.</li>
               <li>Validation — проверка во время подбора параметров.</li>
-              <li>Test — независимая финальная проверка, которую не трогают до конца.</li>
             </ul>
           </article>
           <article class="a-card">
@@ -229,7 +226,6 @@
             <ul class="a-step-list">
               <li>Метрика отвечает, насколько ответы близки к правильным.</li>
               <li>Порог — минимальное значение, при котором модель допускают к работе.</li>
-              <li>Метрика выбирается под задачу, а не «какая больше нравится».</li>
             </ul>
           </article>
           <article class="a-card">
@@ -239,7 +235,6 @@
             <ul class="a-step-list">
               <li>Переобучение: на train отлично, на test — заметно хуже.</li>
               <li>Недообучение: плохо и там, и там — не хватает данных или параметров.</li>
-              <li>Лекарства: больше данных, проще модель, подходящий шаг обучения, ранняя остановка.</li>
             </ul>
           </article>
         </div>
@@ -257,29 +252,19 @@
         <div class="hn-head">
           <div>
             <p class="hn-eyebrow">04 · ИИ-помощник</p>
-            <h2 class="hn-h2" id="assistant-title">Как пользоваться <span class="hn-mark">ИИ-помощником</span></h2>
-            <p class="hn-lede">Подойдёт любой доступный сервис — Алиса, DeepSeek, Qwen, Гигачат, ChatGPT и другие. Выбор за тобой; важнее, как ты ставишь задачу и проверяешь ответ.</p>
+            <h2 class="hn-h2" id="assistant-title">ИИ-помощник <span class="hn-mark">рядом</span></h2>
+            <p class="hn-lede">Подойдёт любой доступный сервис — Алиса, DeepSeek, Qwen, Гигачат и другие. Проси объяснить и проверить, а ответ проверяй сам.</p>
           </div>
           <span class="hub-chip">самостоятельность</span>
         </div>
-        <ul class="hub-rules">
-        <li><span class="hub-rule-mark">01</span><div><strong>Сначала сам</strong><p>Десять минут пробуй без ИИ и запиши, что именно непонятно. Вопрос по делу экономит и время, и деньги.</p></div></li>
-        <li><span class="hub-rule-mark">02</span><div><strong>Проси объяснить, а не сделать</strong><p>Спрашивай «почему так», «проверь моё решение», «задай мне вопросы». Готовый ответ без понимания не засчитывается.</p></div></li>
-        <li><span class="hub-rule-mark">03</span><div><strong>Проверяй факты и код</strong><p>Запусти пример, сверь с ТЗ и источником, проверь крайние случаи. ИИ может ошибаться уверенно.</p></div></li>
-        <li><span class="hub-rule-mark">04</span><div><strong>Не отправляй личное</strong><p>ФИО, пароли, чужие документы и персональные данные оставляй вне чата с моделью.</p></div></li>
-      </ul>
-        <div class="a-grid">
-          <article class="a-card">
-            <div class="a-card-topline"><span>пример запроса</span></div>
-            <h3 class="a-card-title">Проверить план эксперимента</h3>
-            <pre class="a-prac-example">Вот мой план эксперимента по обучению модели: &lt;вставь&gt;. Найди слабые места: хватает ли данных, правильно ли выбраны метрика и порог, что я забыл проверить?</pre>
-          </article>
-          <article class="a-card">
-            <div class="a-card-topline"><span>пример запроса</span></div>
-            <h3 class="a-card-title">Объяснить результат</h3>
-            <pre class="a-prac-example">На train точность 0,98, на test — 0,71. Объясни, что это значит, какие могут быть причины и какие 3 действия я могу попробовать. Не угадывай ответ, а предложи, как проверить гипотезы.</pre>
-          </article>
+        <div class="a-note">
+          <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#robot"></use></svg>
+          <p><strong>Как спрашивать.</strong> «Объясни, почему…», «проверь моё решение и задай вопросы», «найди ошибку, не переписывая код». Запусти пример, сверь с ТЗ, проверь крайние случаи. Полные правила и шаблон промпта — <a class="hn-link" href="index.html#method">на странице направления</a>.</p>
         </div>
+        <details class="a-fold">
+          <summary>Пример запроса к ИИ-помощнику</summary>
+          <p><strong>Проверить план эксперимента.</strong> Вот мой план эксперимента по обучению модели: &lt;вставь&gt;. Найди слабые места: хватает ли данных, правильно ли выбраны метрика и порог, что я забыл проверить?</p>
+        </details>
       </div>
     </div>
   </section>
@@ -421,7 +406,7 @@
 <script src="/assets/ai-labs-3.js?v=208f4c01" defer></script>
 <script src="/assets/ai-lab-sims.js?v=b0a5863f" defer></script>
 <script src="/assets/ai-lab-sims-2.js?v=e5b7c7cb" defer></script>
-<script src="/assets/ai-lab.js?v=0f170d14" defer></script>
+<script src="/assets/ai-lab.js?v=5a3b5384" defer></script>
 <script src="/assets/ai-engine.js?v=3dda212e" defer></script>
 <script src="/assets/global-search.js?v=3ec0a23c" defer></script>
 </body>

@@ -158,6 +158,41 @@ function hubFor(engine) {
   return engine === 'ops' || engine === 'office' ? 'index.html' : 'setpolis.html';
 }
 
+
+/* Навигация по курсу: порядок работ берём из каталога вселенной. */
+const NAV_PREFIX = { setpolis: 'stands/', ops: 'stands/ops/', office: 'stands/office/' };
+let NAV = {};
+try {
+  const { catalog } = require('./lib/stand-catalog');
+  for (const universe of catalog()) {
+    const prefix = NAV_PREFIX[universe.id] || '';
+    for (let i = 0; i < universe.quests.length; i += 1) {
+      const quest = universe.quests[i];
+      NAV[prefix + quest.href] = {
+        prev: universe.quests[i - 1] || null,
+        next: universe.quests[i + 1] || null,
+        num: i + 1,
+        total: universe.quests.length
+      };
+    }
+  }
+} catch (error) { NAV = {}; }
+
+function neighbours(rel, engine) {
+  const info = NAV[rel];
+  if (!info) return '';
+  const hub = hubFor(engine) + '#stand-catalog';
+  const prev = info.prev
+    ? '<a class="lab-next-link" href="' + esc(info.prev.href) + '"><span class="lab-next-kicker">← предыдущая</span><strong>' + esc(info.prev.title) + '</strong></a>'
+    : '';
+  const next = info.next
+    ? '<a class="lab-next-link" href="' + esc(info.next.href) + '"><span class="lab-next-kicker">следующая →</span><strong>' + esc(info.next.title) + '</strong></a>'
+    : '';
+  return '\n<nav class="lab-next" aria-label="Навигация по курсу">' + prev +
+    '<a class="lab-next-link" href="' + hub + '"><span class="lab-next-kicker">работа ' + info.num + ' из ' + info.total + '</span><strong>Все работы курса</strong></a>' +
+    next + '</nav>';
+}
+
 function quiz(cfg, engine) {
   const items = list(cfg.quiz);
   if (!items.length) return '';
@@ -188,7 +223,7 @@ function readOnlyNote(cfg, engine) {
     '<a href="' + hub + '?return=' + encodeURIComponent(cfg.id + '.html') + '">' + label + '</a>.</p>';
 }
 
-function articleRoot(cfg, engine) {
+function articleRoot(cfg, engine, rel) {
   const badge = [];
   if (text(cfg.sprintTitle)) badge.push('фаза ' + phaseOf(cfg.sprint) + ' · ' + PHASE_TITLE[phaseOf(cfg.sprint)]);
   if (text(cfg.hours)) badge.push(esc(cfg.hours));
@@ -197,18 +232,24 @@ function articleRoot(cfg, engine) {
     (badge.length ? '<p class="lab-static-meta">' + badge.join(' · ') + '</p>' : '') +
     (text(cfg.lead) ? '<p class="lab-static-lead">' + rich(cfg.lead) + '</p>' : '') +
     '</header>';
-  return '<article class="lab-static" data-lab-static>' + heading +
-    section('lab-static-brief', 'Бриф практики', '', brief(cfg)) +
-    section('lab-static-theory', 'Теория', 'опорный конспект', theory(cfg)) +
-    section('lab-static-commands', 'Шпаргалка', 'команды', commands(cfg, engine) + reference(cfg)) +
-    section('lab-static-tasks', 'Бэклог задач', 'чек-лист', tasks(cfg)) +
-    section('lab-static-situation', 'Ситуационная задача', '', situational(cfg)) +
-    section('lab-static-ticket', 'Заявка', text(cfg.ticket && cfg.ticket.priority), ticket(cfg)) +
-    section('lab-static-runbook', 'Runbook', '', runbook(cfg)) +
-    section('lab-static-quiz', 'Проверь себя', 'контрольный тест', quiz(cfg, engine)) +
-    section('lab-static-reflection', 'Рефлексия', '', reflection(cfg)) +
-    readOnlyNote(cfg, engine) +
-    '</article>';
+  const parts = [
+    { id: 'lab-static-brief', title: 'Бриф практики', toc: 'Бриф', badge: '', body: brief(cfg) },
+    { id: 'lab-static-theory', title: 'Теория', toc: 'Теория', badge: 'опорный конспект', body: theory(cfg) },
+    { id: 'lab-static-commands', title: 'Шпаргалка', toc: 'Шпаргалка', badge: 'команды', body: commands(cfg, engine) + reference(cfg) },
+    { id: 'lab-static-tasks', title: 'Бэклог задач', toc: 'Задачи', badge: 'чек-лист', body: tasks(cfg) },
+    { id: 'lab-static-situation', title: 'Ситуационная задача', toc: 'Ситуация', badge: '', body: situational(cfg) },
+    { id: 'lab-static-ticket', title: 'Заявка', toc: 'Заявка', badge: text(cfg.ticket && cfg.ticket.priority), body: ticket(cfg) },
+    { id: 'lab-static-runbook', title: 'Runbook', toc: 'Runbook', badge: '', body: runbook(cfg) },
+    { id: 'lab-static-quiz', title: 'Проверь себя', toc: 'Тест', badge: 'контрольный тест', body: quiz(cfg, engine) },
+    { id: 'lab-static-reflection', title: 'Рефлексия', toc: 'Рефлексия', badge: '', body: reflection(cfg) }
+  ];
+  const visible = parts.filter((part) => part.body);
+  const sections = visible.map((part) => section(part.id, part.title, part.badge, part.body)).join('');
+  const toc = visible.length > 2
+    ? '<nav class="lab-toc" aria-label="Разделы работы">' + visible.map((part) => '<a href="#' + part.id + '">' + esc(part.toc) + '</a>').join('') + '</nav>'
+    : '';
+  return '<article class="lab-static" data-lab-static>' + heading + toc + sections +
+    neighbours(rel, engine) + readOnlyNote(cfg, engine) + '</article>';
 }
 
 function pages() {
@@ -238,7 +279,7 @@ for (const rel of pages()) {
 
   /* Старый статический блок снимаем перед вставкой нового: сборка идемпотентна. */
   html = html.replace(new RegExp('[ \\t]*' + START + '[\\s\\S]*?' + END + '\\n?', 'g'), '');
-  const block = articleRoot(cfg, kit.engine);
+  const block = articleRoot(cfg, kit.engine, rel);
   const marker = '<div id="' + kit.root + '"></div>';
   if (!html.includes(marker)) {
     console.error('build-lab-static: нет контейнера #' + kit.root + ' в ' + rel);
