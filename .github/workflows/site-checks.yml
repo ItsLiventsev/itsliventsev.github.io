@@ -39,6 +39,8 @@ jobs:
           node scripts/test-seo.js
           node scripts/build-explainers.js --check
           node scripts/test-explainer.js
+          node scripts/build-feed.js --check
+          node scripts/build-materials-hub.js --check
           node scripts/build-lab-static.js --check
           node scripts/build-stand-catalog.js --check
           python3 scripts/seo-audit.py --quiet
@@ -54,6 +56,7 @@ jobs:
         run: |
           node scripts/test-activity.js
           node scripts/test-search.js
+          node scripts/test-feed.js
           node scripts/test-reading.js
           node scripts/test-catalog.js
           node scripts/test-materials-unified.js

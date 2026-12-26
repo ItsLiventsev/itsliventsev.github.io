@@ -33,11 +33,16 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/build-activity.js
 
+      - name: Rebuild feed and RSS from the new snapshot
+        run: |
+          node scripts/build-feed.js
+          node scripts/build-seo.js
+
       - name: Commit the snapshot
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/data/activity.json
+          git add assets/data/activity.json feed.html feed.xml
           if git diff --staged --quiet; then
             echo "Снимок не изменился"
             exit 0

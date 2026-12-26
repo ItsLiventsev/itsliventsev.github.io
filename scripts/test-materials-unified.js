@@ -1,83 +1,78 @@
 'use strict';
-// Проверка единого хаба «Статьи, заметки и учебные материалы»: вкладки разделов,
-// общий поиск, фильтр по разделу программы, сброс, пустой результат и старый адрес.
+// Проверка каталога «Материалы» (articles.html): 25 карточек, поиск, фильтр по
+// разделу программы, пустое состояние, сброс и якоря переезда заметок в «Ленту».
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { JSDOM } = require('jsdom');
 const root = path.resolve(__dirname, '..');
-const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const html = read('articles.html');
 const dom = new JSDOM(html, { runScripts: 'outside-only', url: 'https://example.test/articles.html' });
 const { document, Event } = dom.window;
 
-const notes = [...document.querySelectorAll('#notes .art-note')];
-assert.equal(notes.length, 3, 'в хабе должны быть три избранные заметки');
-assert(notes.every(a => (a.getAttribute('href') || '').startsWith('/archive/')), 'заметки должны вести в архив');
-assert(document.querySelector('#notes a[href="/archive.html"]'), 'из раздела заметок должна быть ссылка на весь архив');
+const items = [...document.querySelectorAll('[data-materials-item]')];
+assert.equal(items.length, 25, 'в каталоге материалов должно быть 25 карточек');
+const groups = [...document.querySelectorAll('[data-materials-group]')];
+assert.equal(groups.length, 15, 'должно быть 15 разделов программы');
+assert(items.every((item) => item.querySelector('a[target="_blank"][rel="noopener"]')), 'каждая карточка ведёт во внешний PDF в новой вкладке');
+assert(document.querySelector('#materials'), 'нет якоря #materials');
+assert(document.querySelector('#notes'), 'старый якорь #notes должен остаться');
+assert(document.querySelector('#publications'), 'старый якорь #publications должен остаться');
+assert(document.querySelector('a[href="/feed.html"]'), 'со страницы материалов должна быть ссылка на Ленту');
+assert(!document.querySelector('[data-hub-panel]'), 'вкладки старого хаба должны быть убраны');
+assert(document.querySelector('[data-materials-query]'), 'нет поиска');
+assert(document.querySelector('[data-materials-clear]'), 'нет кнопки очистки');
+assert(document.querySelector('[data-materials-section]'), 'нет фильтра по разделу');
+assert(document.querySelector('[data-materials-status]'), 'нет строки статуса');
+assert(document.querySelector('[data-materials-empty]'), 'нет заглушки пустого результата');
 
-const panels = [...document.querySelectorAll('[data-hub-panel]')];
-assert.deepEqual(panels.map(p => p.getAttribute('data-hub-panel')).sort(), ['materials', 'notes', 'publications']);
-const materials = [...document.querySelectorAll('#materials [data-hub-item]')];
-assert(materials.length >= 24, 'в хабе должны быть все учебные материалы');
-const allItems = [...document.querySelectorAll('[data-hub-item]')];
-assert.equal(allItems.length, materials.length + notes.length + document.querySelectorAll('#pub-list [data-catalog-tags]').length, 'учёт всех карточек хаба');
-assert(document.querySelectorAll('[data-hub-tab]').length === 3, 'три вкладки разделов');
-assert(document.querySelector('[data-hub-query]'), 'нет общего поиска');
-assert(document.querySelector('[data-hub-clear]'), 'нет кнопки очистки поиска');
-assert(document.querySelector('[data-hub-section]'), 'нет фильтра по разделу программы');
-assert(document.querySelector('[data-hub-status]'), 'нет общей строки статуса');
+dom.window.eval(read('assets/materials.js'));
+const visible = () => items.filter((item) => !item.hidden);
+const visibleGroups = () => groups.filter((group) => !group.hidden);
+const query = document.querySelector('[data-materials-query]');
+const section = document.querySelector('[data-materials-section]');
+const clear = document.querySelector('[data-materials-clear]');
+const status = document.querySelector('[data-materials-status]');
+const empty = document.querySelector('[data-materials-empty]');
 
-dom.window.eval(read('assets/articles.js'));
-const visible = () => allItems.filter(item => !item.hasAttribute('hidden'));
-const panelVisible = name => !document.querySelector(`[data-hub-panel="${name}"]`).hasAttribute('hidden');
-const q = document.querySelector('[data-hub-query]');
-const sec = document.querySelector('[data-hub-section]');
-const clear = document.querySelector('[data-hub-clear]');
-const status = document.querySelector('[data-hub-status]');
-const storeStatus = document.querySelector('[data-hub-store-status]');
+assert.equal(status.textContent, 'Показано: 25 из 25', 'в начале видны все материалы');
+assert.equal(visible().length, 25);
+assert.equal(visibleGroups().length, 15);
 
-assert(document.body.classList.contains('art-hub-js'), 'скрипт хаба должен включать режим вкладок');
-assert(panelVisible('notes') && !panelVisible('publications') && !panelVisible('materials'), 'по умолчанию открыт раздел заметок');
-assert.equal(visible().length, allItems.length, 'по умолчанию показаны все материалы');
-assert.equal(status.textContent, 'Показано: ' + allItems.length + ' из ' + allItems.length);
-assert.equal(storeStatus.textContent, 'Показано: ' + materials.length + ' из ' + materials.length);
+query.value = 'Zabbix';
+query.dispatchEvent(new Event('input', { bubbles: true }));
+assert(visible().length > 0 && visible().length < 25, 'поиск сужает список материалов');
+assert.match(status.textContent, /^Найдено: \d+ из 25$/, 'статус объясняет поиск');
+assert.equal(clear.hidden, false, 'кнопка очистки появляется при запросе');
 
-document.querySelector('[data-hub-tab="publications"]').dispatchEvent(new Event('click', { bubbles: true }));
-assert(panelVisible('publications') && !panelVisible('notes'), 'вкладка переключает раздел');
-assert.equal(document.querySelector('[data-hub-tab="publications"]').getAttribute('aria-selected'), 'true');
-assert.equal(document.querySelector('[data-hub-tab-link="publications"]').getAttribute('aria-current'), 'true');
+query.value = 'нет такого материала';
+query.dispatchEvent(new Event('input', { bubbles: true }));
+assert.equal(visible().length, 0, 'пустой поиск не оставляет карточек');
+assert.equal(empty.hidden, false, 'заглушка видна на пустом результате');
+assert.equal(status.textContent, 'Ничего не найдено', 'статус сообщает пустой результат');
 
-document.querySelector('[data-hub-tab="materials"]').dispatchEvent(new Event('click', { bubbles: true }));
-assert(panelVisible('materials'), 'вкладка материалов открывает раздел');
+clear.dispatchEvent(new Event('click', { bubbles: true }));
+assert.equal(query.value, '');
+assert.equal(section.value, 'all');
+assert.equal(visible().length, 25);
+assert.equal(empty.hidden, true);
+assert.equal(status.textContent, 'Показано: 25 из 25');
 
-q.value = 'DNS';
-q.dispatchEvent(new Event('input', { bubbles: true }));
-assert(visible().length > 0 && visible().length < allItems.length, 'общий поиск сужает список по всем разделам');
-assert.match(status.textContent, /^Найдено: \d+ из \d+$/);
-assert.equal(clear.hidden, false, 'кнопка очистки появляется при поиске');
-assert(visible().every(el => (el.textContent || '').toLowerCase().includes('dns')), 'поиск оставляет только совпадения');
+section.value = '10';
+section.dispatchEvent(new Event('change', { bubbles: true }));
+assert.equal(visible().length, 3, 'раздел «Мониторинг» содержит три материала');
+assert.match(status.textContent, /^Найдено: 3 из 25$/);
+assert.equal(visibleGroups().length, 1, 'при фильтре по разделу остаётся одна группа');
 
-sec.value = '7';
-sec.dispatchEvent(new Event('change', { bubbles: true }));
-assert.match(storeStatus.textContent, /^Показано: \d+ из \d+$/);
-assert(visible().length > 0 && visible().length <= materials.length, 'фильтр по разделу программы работает');
+query.value = 'zabbix-agent';
+query.dispatchEvent(new Event('input', { bubbles: true }));
+assert.equal(visible().length, 1, 'поиск и раздел работают вместе');
 
-clear.click();
-assert.equal(q.value, '', 'очистка сбрасывает поиск');
-assert.equal(sec.value, 'all', 'очистка сбрасывает раздел');
-assert.equal(visible().length, allItems.length, 'очистка возвращает все материалы');
-assert.equal(clear.hidden, true, 'после сброса очистка скрыта');
-assert.equal(status.textContent, 'Показано: ' + allItems.length + ' из ' + allItems.length);
+query.value = '';
+query.dispatchEvent(new Event('input', { bubbles: true }));
+section.value = 'all';
+section.dispatchEvent(new Event('change', { bubbles: true }));
+assert.equal(visible().length, 25);
 
-q.value = 'нет такого материала';
-q.dispatchEvent(new Event('input', { bubbles: true }));
-assert.equal(visible().length, 0, 'пустой поиск скрывает все материалы');
-assert.match(status.textContent, /Ничего не найдено/);
-assert.equal(document.querySelector('[data-hub-empty="materials"]').hidden, false, 'заглушка видна при пустом результате');
-dom.window.close();
-
-const legacy = read('blog.html');
-assert(legacy.includes('http-equiv="refresh"') && legacy.includes('/articles.html#notes'), 'старый адрес должен вести в хаб заметок');
-assert(legacy.includes('noindex, follow'), 'редирект должен быть noindex, follow');
-console.log('Unified hub: ' + notes.length + ' заметок и ' + materials.length + ' материалов, вкладки, общий поиск, раздел, сброс и старый адрес работают');
+console.log('Materials hub: 25 материалов, 15 разделов, поиск, фильтр, пустое состояние и якоря переезда OK');

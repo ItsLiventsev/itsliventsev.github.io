@@ -1,0 +1,159 @@
+/* ==========================================================================
+   Лента · страница feed.html. Токены и оболочка — из home-v19.css.
+   Одна колонка-таймлайн на ПК, стопка карточек на телефоне.
+   ========================================================================== */
+
+.fd-page { background: var(--hn-bg); color: var(--hn-ink); }
+.fd-sr {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ——— Герой ——— */
+.fd-hero { padding-block: clamp(26px, 4vw, 52px) clamp(20px, 3vw, 36px); }
+.fd-crumbs {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+  margin-bottom: 14px; font-family: var(--hn-mono, monospace); font-size: 11px;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--hn-muted);
+}
+.fd-crumbs a { color: var(--hn-ink-2); text-decoration: none; }
+.fd-crumbs a:hover { color: var(--hn-ink); text-decoration: underline; text-underline-offset: 3px; }
+.fd-title { margin: 8px 0 0; }
+.fd-lede { max-width: 66ch; margin: 12px 0 0; }
+.fd-link { color: var(--hn-ink); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.fd-link:hover { color: var(--hn-steel); }
+.fd-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; }
+.fd-rss {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 34px; padding: 5px 12px;
+  border: 1px solid var(--hn-control-line, var(--hn-line)); border-radius: 999px;
+  color: var(--hn-ink); font-size: 12.5px; font-weight: 600; text-decoration: none;
+  transition: border-color .15s var(--hn-ease), background-color .15s var(--hn-ease);
+}
+.fd-rss:hover { border-color: var(--hn-ink); background: var(--hn-sunk); }
+
+/* ——— Контейнер ——— */
+.fd-body { padding-block: clamp(20px, 3vw, 38px) clamp(40px, 6vw, 76px); }
+.fd-layout { display: grid; gap: clamp(20px, 3vw, 30px); max-width: 1000px; margin-inline: auto; }
+
+/* ——— Панель поиска и фильтров ——— */
+.fd-controls {
+  display: grid; gap: 14px; padding: clamp(16px, 2.2vw, 24px);
+  border: 1px solid var(--hn-line); border-radius: var(--hn-r-lg, 20px);
+  background: var(--hn-surface);
+}
+.fd-search-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.fd-search {
+  display: flex; align-items: center; gap: 10px; flex: 1 1 260px; min-width: 0;
+  min-height: 48px; padding: 0 14px;
+  border: 1px solid var(--hn-control-line, var(--hn-line)); border-radius: 14px;
+  background: var(--hn-bg); color: var(--hn-muted);
+  transition: border-color .15s var(--hn-ease), box-shadow .15s var(--hn-ease);
+}
+.fd-search:focus-within { border-color: var(--hn-ink); box-shadow: 0 0 0 3px var(--hn-tone-soft); }
+.fd-search .hn-icon { width: 18px; height: 18px; flex: none; }
+.fd-search input {
+  flex: 1; min-width: 0; border: 0; padding: 0; background: transparent;
+  color: var(--hn-ink); font: inherit; font-size: 15px;
+}
+.fd-search input::placeholder { color: var(--hn-muted); }
+.fd-search input:focus-visible { outline: none; }
+.fd-clear {
+  min-height: 44px; padding: 8px 14px; border: 1px solid var(--hn-control-line, var(--hn-line));
+  border-radius: 12px; background: var(--hn-surface); color: var(--hn-ink);
+  font: inherit; font-size: 13.5px; font-weight: 550; cursor: pointer;
+}
+.fd-clear:hover { border-color: var(--hn-ink); background: var(--hn-sunk); }
+.fd-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.fd-chip {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 7px 14px;
+  border: 1px solid var(--hn-control-line, var(--hn-line)); border-radius: 999px;
+  background: var(--hn-surface); color: var(--hn-ink);
+  font: inherit; font-size: 13.5px; font-weight: 550; line-height: 1.2; cursor: pointer;
+  transition: background-color .15s var(--hn-ease), color .15s var(--hn-ease), border-color .15s var(--hn-ease);
+}
+.fd-chip:hover { border-color: var(--hn-ink); }
+.fd-chip[aria-pressed="true"] { background: var(--hn-ink); border-color: var(--hn-ink); color: var(--hn-bg); }
+.fd-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.fd-tags-label { font-size: 12.5px; color: var(--hn-muted); }
+.fd-tag {
+  display: inline-flex; align-items: center; min-height: 32px; padding: 4px 10px;
+  border: 1px solid transparent; border-radius: 999px; background: var(--hn-sunk);
+  color: var(--hn-ink-2); font: inherit; font-size: 12.5px; font-weight: 500; cursor: pointer;
+}
+.fd-tag:hover { border-color: var(--hn-ink-2); color: var(--hn-ink); }
+.fd-tag[aria-pressed="true"] { background: var(--hn-tone-soft); border-color: var(--hn-tone); color: var(--hn-ink); font-weight: 650; }
+.fd-status { margin: 0; font-size: 13px; color: var(--hn-muted); }
+.fd-chip:focus-visible, .fd-tag:focus-visible, .fd-clear:focus-visible, .fd-rss:focus-visible, .fd-card-link:focus-visible,
+.fd-search:focus-within .hn-icon, .hn-btn:focus-visible { outline: 2.5px solid var(--hn-focus, currentColor); outline-offset: 2px; }
+
+/* ——— Поток по месяцам ——— */
+.fd-feed { display: grid; gap: clamp(24px, 3.2vw, 36px); }
+.fd-month { display: grid; gap: 12px; }
+.fd-month-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.fd-month-title {
+  margin: 0; font-family: var(--hn-display); font-size: clamp(1.05rem, .95rem + .5vw, 1.3rem);
+  font-weight: 650; letter-spacing: -.015em;
+}
+.fd-month-count {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 28px; height: 24px;
+  padding: 0 8px; border-radius: 999px; background: var(--hn-sunk); color: var(--hn-muted);
+  font-family: var(--hn-mono, monospace); font-size: 11.5px; font-variant-numeric: tabular-nums;
+}
+.fd-list {
+  display: grid; gap: 12px; margin: 0 0 0 7px; padding: 0 0 0 22px;
+  border-left: 2px solid var(--hn-line); list-style: none;
+}
+.fd-item { position: relative; }
+.fd-item::before {
+  content: ""; position: absolute; left: -29px; top: 20px; width: 10px; height: 10px;
+  border: 2px solid var(--hn-tone); border-radius: 50%; background: var(--hn-surface);
+}
+.fd-item[hidden], .fd-month[hidden], .fd-empty[hidden], .fd-more-wrap [hidden], .fd-clear[hidden] { display: none; }
+
+.fd-card {
+  display: grid; gap: 8px; padding: clamp(16px, 2vw, 22px);
+  border: 1px solid var(--hn-line); border-radius: var(--hn-r-lg, 20px);
+  background: var(--hn-surface); box-shadow: var(--hn-shadow-1, 0 1px 2px rgba(0, 0, 0, .04));
+}
+.fd-card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.fd-type {
+  display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px;
+  background: var(--hn-tone-soft); color: var(--hn-ink);
+  font-family: var(--hn-mono, monospace); font-size: 10.5px; font-weight: 600;
+  letter-spacing: .06em; text-transform: uppercase;
+}
+.fd-type--article { background: var(--hn-clay-soft, var(--hn-tone-soft)); }
+.fd-type--update { background: var(--hn-steel-soft, var(--hn-tone-soft)); }
+.fd-type--project { background: var(--hn-olive-soft, var(--hn-tone-soft)); }
+.fd-date { font-size: 12.5px; color: var(--hn-muted); font-variant-numeric: tabular-nums; }
+.fd-card-title {
+  margin: 0; font-family: var(--hn-display); font-size: clamp(1.1rem, 1rem + .55vw, 1.38rem);
+  font-weight: 650; line-height: 1.25; letter-spacing: -.02em; text-wrap: balance;
+}
+.fd-card-text { margin: 0; color: var(--hn-ink-2); font-size: 15px; line-height: 1.55; max-width: 72ch; }
+.fd-card-foot {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px;
+  margin-top: 2px; font-size: 12.5px; color: var(--hn-muted);
+}
+.fd-card-tags { font-family: var(--hn-mono, monospace); font-size: 11.5px; letter-spacing: .01em; }
+.fd-card-read { font-size: 12.5px; }
+.fd-card-link {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 4px; min-height: 36px;
+  color: var(--hn-ink); font-size: 14px; font-weight: 650; text-decoration: underline;
+  text-underline-offset: 4px; text-decoration-thickness: 1px; white-space: nowrap;
+}
+.fd-card-link:hover { color: var(--hn-steel); }
+
+.fd-empty {
+  margin: 0; padding: 18px 20px; border: 1px dashed var(--hn-line); border-radius: 16px;
+  background: var(--hn-surface); color: var(--hn-muted); font-size: 15px; line-height: 1.5;
+}
+.fd-more-wrap { display: flex; justify-content: center; }
+.fd-more { min-width: 200px; }
+
+@media (max-width: 640px) {
+  .fd-card-foot { align-items: flex-start; }
+  .fd-card-link { margin-left: 0; }
+  .fd-list { margin-left: 4px; padding-left: 16px; }
+  .fd-item::before { left: -23px; }
+}

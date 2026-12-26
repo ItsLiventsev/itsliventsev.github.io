@@ -5,7 +5,7 @@
 
 Что осталось от прежнего раздела:
 
-- `blog.html` — заглушка-редирект на «Статьи и материалы» (`articles.html#materials`) с `noindex, follow`.
+- `blog.html` — заглушка-редирект на «Ленту» (`feed.html`) с `noindex, follow`; заметки и статьи выходят в `feed.html`.
 - Материалы и заметки доступны в разделе `archive/`.
 - `assets/data/topics.json` — пустая заготовка связей заметка ↔ стенд (`pairs: []`).
 

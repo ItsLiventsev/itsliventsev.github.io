@@ -69,7 +69,10 @@ assert.deepEqual(noindexInSitemap, [], 'страницы с noindex попали
 
 /* Лента: ссылки на заметки и статьи должны существовать, дата — RFC 822. */
 const feed = read('feed.xml');
-const links = [...feed.matchAll(/<link>([^<]+)<\/link>/g)].map(match => match[1]).filter(url => url !== SITE + '/');
+const allLinks = [...feed.matchAll(/<link>([^<]+)<\/link>/g)].map(match => match[1]).filter(url => url !== SITE + '/');
+const externalLinks = allLinks.filter(url => !url.startsWith(SITE));
+assert(externalLinks.every(url => /^https:\/\//.test(url)), 'в ленте есть ссылки без https: ' + externalLinks.join(', '));
+const links = allLinks.filter(url => url.startsWith(SITE));
 const deadLinks = links.filter(url => !fs.existsSync(path.join(ROOT, fileOf(url))));
 assert.deepEqual(deadLinks, [], 'лента ссылается на удалённые страницы: ' + deadLinks.join(', '));
 assert(links.length >= 1, 'в ленте мало материалов: ' + links.length);

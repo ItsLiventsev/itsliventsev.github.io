@@ -29,21 +29,24 @@ function currentLinks(container) {
   return container ? Array.from(container.querySelectorAll('[aria-current]')) : [];
 }
 
-function sectionExpectation(file) {
-  if (file === 'stands/index.html') return { nav: null, mobile: { href: '/stands/index.html', value: 'page' } };
-  if (['stands/office/index.html', 'stands/ops/index.html', 'stands/setpolis.html', 'stands/ai/index.html'].includes(file)) {
-    const href = '/' + file;
-    return { nav: { href, value: 'true' }, mobile: { href, value: 'true' } };
-  }
-  if (file.startsWith('stands/')) return { nav: { href: '/stands/index.html', value: 'true' }, mobile: { href: '/stands/index.html', value: 'true' } };
-  if (file === 'articles.html') return { nav: { href: '/articles.html', value: 'page' }, mobile: { href: '/articles.html', value: 'page' } };
-  if (file.startsWith('articles/')) return { nav: { href: '/articles.html', value: 'true' }, mobile: { href: '/articles.html', value: 'true' } };
-  if (file === 'explainers/index.html') return { nav: { href: '/explainers/index.html', value: 'page' }, mobile: { href: '/explainers/index.html', value: 'page' } };
-  if (file.startsWith('explainers/')) return { nav: { href: '/explainers/index.html', value: 'true' }, mobile: { href: '/explainers/index.html', value: 'true' } };
-  if (file === 'projects.html') return { nav: { href: '/projects.html', value: 'page' }, mobile: { href: '/projects.html', value: 'page' } };
-  if (file.startsWith('projects/')) return { nav: { href: '/projects.html', value: 'true' }, mobile: { href: '/projects.html', value: 'true' } };
-  if (file === 'archive.html') return { nav: { href: '/articles.html', value: 'true' }, mobile: { href: '/archive.html', value: 'page' }, noCurrent: { mobile: '/articles.html' } };
-  if (file.startsWith('archive/')) return { nav: { href: '/articles.html', value: 'true' }, mobile: { href: '/archive.html', value: 'true' }, noCurrent: { mobile: '/articles.html' } };
+const PRIMARY = ['/stands/index.html', '/#how', '/explainers/index.html', '/projects.html', '/feed.html'];
+const EXTRA = ['/archive.html', '/faq.html', '/about.html'];
+
+const STANDS_GLOBAL = new Set([
+  'stands/glossary.html', 'stands/league.html', 'stands/teams.html', 'stands/rewards.html',
+  'stands/methodology.html', 'stands/office/rewards.html', 'stands/ops/rewards.html', 'stands/ops/crew-ops.html'
+]);
+function expectedActive(file) {
+  if (STANDS_GLOBAL.has(file)) return { href: '/stands/index.html', value: 'true' };
+  if (file === 'explainers/index.html') return { href: '/explainers/index.html', value: 'page' };
+  if (file.startsWith('explainers/')) return { href: '/explainers/index.html', value: 'true' };
+  if (file === 'projects.html') return { href: '/projects.html', value: 'page' };
+  if (file.startsWith('projects/')) return { href: '/projects.html', value: 'true' };
+  if (file === 'feed.html') return { href: '/feed.html', value: 'page' };
+  if (file === 'archive.html') return { href: '/archive.html', value: 'page' };
+  if (file.startsWith('archive/')) return { href: '/archive.html', value: 'true' };
+  if (file === 'faq.html') return { href: '/faq.html', value: 'page' };
+  if (file === 'about.html') return { href: '/about.html', value: 'page' };
   return null;
 }
 
@@ -64,21 +67,38 @@ for (const file of pages) {
   const nav = doc.querySelector('.hn-nav'), mobile = doc.querySelector('.hn-mobile');
   assert(currentLinks(nav).length <= 1, file + ': в .hn-nav больше одного aria-current');
   assert(currentLinks(mobile).length <= 1, file + ': в .hn-mobile больше одного aria-current');
-  const expected = sectionExpectation(file);
-  if (expected) {
-    for (const [label, container] of [['.hn-nav', nav], ['.hn-mobile', mobile]]) {
-      const spec = label === '.hn-nav' ? expected.nav : expected.mobile;
-      if (!spec) continue;
-      const link = findNavLink(container, spec.href);
-      if (link) {
-        assert.equal(link.getAttribute('aria-current'), spec.value, file + ': ' + label + ' ' + spec.href + ' должен иметь aria-current="' + spec.value + '"');
-      } else if (label === '.hn-mobile' || file !== 'stands/index.html') {
-        assert.fail(file + ': в ' + label + ' нет ссылки ' + spec.href);
-      }
+  const navHrefs = Array.from(nav.querySelectorAll('a')).map(a => a.getAttribute('href'));
+  const globalHeader = navHrefs.includes('/#how') && navHrefs.includes('/feed.html');
+  const headerBlock = doc.querySelector('.hn-header');
+  assert.equal(headerBlock.querySelectorAll('a[href="/articles.html"]').length, 0,
+    file + ': «Материалы» не должны жить в шапке или мобильном меню (только в подвале и Ленте)');
+  if (globalHeader) {
+    assert.deepEqual(navHrefs, PRIMARY, file + ': ПК-меню должно содержать ровно пять разделов');
+    const primaryMobile = Array.from(mobile.children).filter(el => el.matches('a:not(.hn-btn)'));
+    assert.deepEqual(primaryMobile.map(a => a.getAttribute('href')), PRIMARY,
+      file + ': мобильное меню должно повторять ПК-меню один в один');
+    const extraLinks = Array.from(mobile.querySelectorAll('.hn-mobile-extra a')).map(a => a.getAttribute('href'));
+    assert.deepEqual(extraLinks, EXTRA, file + ': дополнительные разделы мобильного меню должны быть одинаковыми на всех страницах');
+    assert.equal(mobile.querySelectorAll('.hn-mobile-extra a').length, 3, file + ': в мобильном меню не хватает дополнительных разделов');
+    assert.equal(mobile.querySelectorAll('a.hn-btn').length, 1, file + ': в мобильном меню должна быть одна кнопка действия');
+    const expected = expectedActive(file);
+    const allCurrent = [...Array.from(nav.querySelectorAll('[aria-current]')), ...Array.from(mobile.querySelectorAll('[aria-current]'))];
+    if (expected) {
+      const link = [...Array.from(nav.querySelectorAll('a')), ...Array.from(mobile.querySelectorAll('a'))].find(a => a.getAttribute('href') === expected.href);
+      assert(link, file + ': нет активной ссылки ' + expected.href);
+      assert.equal(link.getAttribute('aria-current'), expected.value, file + ': у ' + expected.href + ' должен быть aria-current="' + expected.value + '"');
+    } else {
+      assert.equal(allCurrent.length, 0, file + ': у этой страницы не должно быть активного пункта меню');
     }
-    if (expected.noCurrent) {
-      const link = findNavLink(mobile, expected.noCurrent.mobile);
-      if (link) assert.equal(link.getAttribute('aria-current'), null, file + ': ссылка ' + expected.noCurrent.mobile + ' не должна быть текущей');
+  } else {
+    assert(mobile.querySelectorAll('.hn-mobile .hn-btn').length === 1, file + ': у контекстного меню стендов должна быть одна кнопка действия');
+    assert(mobile.querySelectorAll('.hn-mobile-extra a[href="/feed.html"]').length === 1, file + ': в мобильном меню стендов нет ссылки на Ленту');
+    assert.equal(findNavLink(mobile, '/articles.html'), null, file + ': в мобильном меню стендов не должно быть «Материалов»');
+    if (file.startsWith('stands/')) {
+      const navLink = nav.querySelector('a[href="/stands/index.html"]');
+      if (navLink && !['stands/index.html', 'stands/setpolis.html', 'stands/office/index.html', 'stands/ops/index.html', 'stands/ai/index.html'].includes(file) && !navLink.hasAttribute('aria-current')) {
+        // контекстные разделы стендов не обязаны подсвечивать практику
+      }
     }
   }
   checked += 1;

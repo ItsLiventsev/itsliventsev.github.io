@@ -22,6 +22,7 @@
 const fs = require('fs');
 const path = require('path');
 const { stamp } = require('./lib/asset-version');
+const shellHn = require('./lib/shell-hn');
 
 const ROOT = process.cwd();
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/explainers.json'), 'utf8'));
@@ -57,80 +58,11 @@ function head({ title, description }) {
 }
 
 function footer() {
-  return `<footer class="hn-footer">
-  <div class="hn-wrap">
-    <div class="hn-footer-grid">
-      <div class="hn-footer-brand">
-        <a class="hn-brand" href="/">itsliventsev</a>
-        <p>Учебная платформа и портфолио: практика, объяснения, проекты и заметки в одном месте.</p>
-      </div>
-      <nav aria-label="Учёба">
-        <p class="hn-footer-caption">учёба</p>
-        <ul>
-          <li><a href="/stands/index.html">Практика</a></li>
-          <li><a href="/explainers/index.html">Объяснения</a></li>
-          <li><a href="/stands/glossary.html">Словарь</a></li>
-        </ul>
-      </nav>
-      <nav aria-label="Контент">
-        <p class="hn-footer-caption">контент</p>
-        <ul>
-          <li><a href="/projects.html">Проекты</a></li>
-          <li><a href="/articles.html">Статьи и материалы</a></li>
-          <li><a href="/about.html">О себе</a></li>
-        </ul>
-      </nav>
-      <nav aria-label="Служебные страницы">
-        <p class="hn-footer-caption">служебное</p>
-        <ul>
-          <li><a href="/faq.html">Вопросы и ответы</a></li>
-          <li><a href="/sitemap.html">Карта сайта</a></li>
-          <li><a href="/privacy.html">Политика ПДн</a></li>
-          <li><a href="/admin.html" rel="nofollow">Панель преподавателя</a></li>
-        </ul>
-      </nav>
-    </div>
-    <div class="hn-footer-bottom">
-      <span>© ${YEAR} itsliventsev · интерактивные объяснения</span>
-      <time data-footer-updated></time>
-    </div>
-  </div>
-</footer>`;
+  return shellHn.footerHtml({ bottom: `<span>© ${YEAR} itsliventsev · интерактивные объяснения</span>` });
 }
 
 function headerBar(current) {
-  const currentAttr = current === 'page' ? ' aria-current="page"' : ' aria-current="true"';
-  return `<header class="hn-header" data-hn-header>
-  <div class="hn-wrap hn-header-inner">
-    <a class="hn-brand" href="/">itsliventsev</a>
-    <nav class="hn-nav" aria-label="Разделы сайта">
-      <a href="/stands/index.html">Практика</a>
-      <a href="/#how">Как учиться</a>
-      <a href="/explainers/index.html"${currentAttr}>Объяснения</a>
-      <a href="/projects.html">Проекты</a>
-      <a href="/articles.html">Материалы</a>
-    </nav>
-    <div class="hn-header-actions">
-      <a class="hn-btn hn-btn--accent hn-btn--sm hn-header-cta hn-tone--ink" href="/stands/index.html#universes">Начать учиться</a>
-      <button class="hn-iconbtn hn-theme" type="button" data-hn-theme aria-pressed="false" aria-label="Включить тёмную тему">
-        <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
-        <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
-      </button>
-      <button class="hn-iconbtn hn-menu-btn" type="button" data-hn-menu-open aria-expanded="false" aria-controls="hn-mobile" aria-label="Открыть меню">
-        <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg>
-      </button>
-    </div>
-  </div>
-  <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
-    <a href="/stands/index.html">Практика <span aria-hidden="true">→</span></a>
-    <a href="/#how">Как учиться <span aria-hidden="true">→</span></a>
-    <a href="/explainers/index.html"${currentAttr}>Объяснения <span aria-hidden="true">→</span></a>
-    <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
-    <a href="/articles.html">Материалы <span aria-hidden="true">→</span></a>
-    <a href="/about.html">О себе <span aria-hidden="true">→</span></a>
-    <a class="hn-btn hn-btn--accent" href="/stands/index.html#universes">Начать учиться</a>
-  </nav>
-</header>`;
+  return shellHn.headerHtml({ href: '/explainers/index.html', value: current === 'page' ? 'page' : 'true' });
 }
 
 function pagehead(kicker, title, lede, emoji) {

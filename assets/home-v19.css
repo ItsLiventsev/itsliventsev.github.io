@@ -337,20 +337,41 @@ html[data-theme="dark"] .hn-theme .hn-icon-moon { display: none; }
 
 .hn-mobile {
   position: fixed; left: 0; right: 0; top: 60px; z-index: 55;
+  display: grid; gap: 6px;
   max-height: calc(100dvh - 60px); overflow: auto;
-  padding: 6px var(--hn-gutter) 22px;
+  padding: 10px var(--hn-gutter) 18px;
   background: var(--hn-surface); color: var(--hn-ink);
   border-bottom: 1px solid var(--hn-line);
   box-shadow: var(--hn-shadow-2);
 }
 .hn-mobile[hidden] { display: none; }
-.hn-mobile a:not(.hn-btn) {
+.hn-mobile > a:not(.hn-btn) {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
-  padding: 14px 2px; font-size: 16px; font-weight: 500;
-  border-bottom: 1px solid var(--hn-line);
+  min-height: 48px; padding: 10px 14px;
+  border: 1px solid var(--hn-line); border-radius: 12px;
+  background: var(--hn-surface); color: var(--hn-ink);
+  font-size: 16px; font-weight: 550; text-decoration: none;
+  transition: background-color 0.15s var(--hn-ease), border-color 0.15s var(--hn-ease);
 }
-.hn-mobile a:not(.hn-btn):hover { color: var(--hn-muted); }
-.hn-mobile .hn-btn { width: 100%; margin-top: 16px; }
+.hn-mobile > a:not(.hn-btn):hover { background: var(--hn-sunk); border-color: var(--hn-ink-2); }
+.hn-mobile > a[aria-current="page"], .hn-mobile > a[aria-current="true"] { background: var(--hn-sunk); border-color: var(--hn-ink); font-weight: 650; }
+.hn-mobile-extra {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;
+  margin-top: 6px; padding-top: 10px; border-top: 1px solid var(--hn-line);
+}
+.hn-mobile-extra a {
+  display: flex; align-items: center; justify-content: center; min-height: 44px;
+  padding: 8px 10px; border: 1px solid var(--hn-line); border-radius: 999px;
+  background: var(--hn-bg); color: var(--hn-ink-2);
+  font-size: 13.5px; font-weight: 500; line-height: 1.2; text-align: center; text-decoration: none;
+}
+.hn-mobile-extra a:hover { border-color: var(--hn-ink); color: var(--hn-ink); }
+.hn-mobile-extra a[aria-current="page"], .hn-mobile-extra a[aria-current="true"] { border-color: var(--hn-ink); background: var(--hn-sunk); color: var(--hn-ink); font-weight: 650; }
+.hn-mobile .hn-btn { width: 100%; margin-top: 4px; }
+.hn-mobile .hn-mobile-cta { width: 100%; margin-top: 4px; }
+.hn-nav a:focus-visible, .hn-mobile a:focus-visible, .hn-iconbtn:focus-visible, .hn-btn:focus-visible {
+  outline: 2.5px solid var(--hn-focus, currentColor); outline-offset: 2px;
+}
 
 /* ——— Первый экран: светлый, без фоновой сетки и свечения ——— */
 .hn-hero {
@@ -819,6 +840,7 @@ button.hn-chip[aria-pressed="true"] { background: var(--hn-ink); border-color: v
 @media (max-width: 1020px) {
   .hn-nav { display: none; }
   .hn-menu-btn { display: inline-flex; }
+  .hn-header .hn-header-cta { display: none; }
   .hn-hero-grid { grid-template-columns: minmax(0, 1fr); }
   .hn-quiz { max-width: 640px; }
   .hn-dirs { grid-template-columns: minmax(0, 1fr); }

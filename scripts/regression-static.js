@@ -44,7 +44,7 @@ const materialPages = contentPages.filter(file => file === 'blog/materials.html'
 const knowledgePages = contentPages.filter(file => (file === 'blog/topics.html'
   || /^blog\/topics\/[a-z-]+\.html$/.test(file) || /^blog\/[a-z0-9-]+\.html$/.test(file))
   && file !== 'blog/materials.html');
-ok(contentPages.length === 93 + knowledgePages.length + materialPages.length,
+ok(contentPages.length === 94 + knowledgePages.length + materialPages.length,
   'ожидалось ' + (93 + knowledgePages.length + materialPages.length)
   + ' контентных HTML-страниц, получено ' + contentPages.length);
 ok(stands.length === 62, 'ожидалось 62 учебных маршрута, получено ' + stands.length);
@@ -83,7 +83,9 @@ for (const file of contentPages) {
   /* Раздел статей (v23) — такой же самостоятельный слой, как главная: витрина
      /articles.html и страницы /articles/*.html живут на assets/articles.css,
      своих токенах и своей шапке; общий shell подключается только ради поиска. */
-  const isArtV23 = (file === 'articles.html' || file.startsWith('articles/')) && source.includes('/assets/articles.css');
+  const isArtV23 = file.startsWith('articles/') && source.includes('/assets/articles.css');
+  const isMaterialsV19 = file === 'articles.html' && source.includes('/assets/materials.css');
+  const isFeedV19 = file === 'feed.html' && source.includes('/assets/feed.css');
   /* Раздел проектов (v24) — третий самостоятельный слой после главной и статей:
      витрина проектов, кейсы, каталог объяснений, словарь и архив живут на
      assets/projects.css, со своей шапкой, темой, меню и подвалом. */
@@ -143,14 +145,28 @@ ok(source.includes('/assets/home-v19.css') && source.includes('/assets/admin-v19
 ok(source.includes('class="hn-header') && source.includes('class="hn-footer'), file + ': нет шапки или подвала главной');
 ok(!source.includes('/assets/tokens.css') && !source.includes('/assets/base.css') && !source.includes('/assets/pages.css'), file + ': админка тянет старые общие слои');
 ok(source.includes('<main id="content">') && source.includes('id="sub-modal"'), file + ': нет main или модального окна');
-} else if (isFaqV19) {
+} else if (isMaterialsV19) {
+    ok(source.includes('/assets/home-v19.css'), file + ': не подключён слой главной home-v19.css');
+    ok(source.includes('/assets/materials.css'), file + ': не подключён слой материалов materials.css');
+    ok(source.includes('class="hn-header') && source.includes('class="hn-footer'), file + ': нет шапки или подвала главной');
+    ok(source.includes('data-hn-theme') && source.includes('data-hn-menu-open'), file + ': нет переключателя темы или меню');
+    ok(!source.includes('/assets/tokens.css') && !source.includes('/assets/base.css') && !source.includes('/assets/pages.css'), file + ': страница материалов тянет чужие общие слои');
+    ok(source.includes('<main id="content">'), file + ': main без id="content"');
+  } else if (isFeedV19) {
+    ok(source.includes('/assets/home-v19.css'), file + ': не подключён слой главной home-v19.css');
+    ok(source.includes('/assets/feed.css'), file + ': не подключён слой ленты feed.css');
+    ok(source.includes('class="hn-header') && source.includes('class="hn-footer'), file + ': нет шапки или подвала главной');
+    ok(source.includes('data-hn-theme') && source.includes('data-hn-menu-open'), file + ': нет переключателя темы или меню');
+    ok(!source.includes('/assets/tokens.css') && !source.includes('/assets/base.css') && !source.includes('/assets/pages.css'), file + ': страница ленты тянет чужие общие слои');
+    ok(source.includes('<main id="content">'), file + ': main без id="content"');
+  } else if (isFaqV19) {
 ok(source.includes('/assets/home-v19.css'), file + ': не подключён слой главной home-v19.css');
 ok(source.includes('/assets/faq-v19.css'), file + ': не подключён слой справки faq-v19.css');
 ok(source.includes('class="hn-header'), file + ': нет шапки главной');
 ok(!source.includes('/assets/tokens.css') && !source.includes('/assets/base.css') && !source.includes('/assets/pages.css'), file + ': самостоятельная страница тянет чужие общие слои');
 ok(source.includes('<main id="content">'), file + ': main без id="content"');
 } else if (isRedirectPage) {
-ok(/http-equiv="refresh"/i.test(source) && (source.includes('url=/articles.html') || source.includes('url=/explainers/index.html')), file + ': редирект ведёт не туда');
+ok(/http-equiv="refresh"/i.test(source) && ((file === 'blog.html' && source.includes('url=/feed.html')) || (file === 'explainers.html' && source.includes('url=/explainers/index.html'))), file + ': редирект ведёт не туда');
 } else if (isAboutV19) {
     ok(source.includes('/assets/home-v19.css'), file + ': не подключён слой главной home-v19.css');
     ok(source.includes('/assets/about-v19.css'), file + ': не подключён слой страниц about-v19.css');
@@ -181,7 +197,7 @@ ok(/http-equiv="refresh"/i.test(source) && (source.includes('url=/articles.html'
   ok((source.match(/<h1\b/g) || []).length === 1, file + ': ожидался ровно один H1');
   ok(source.includes('lang="ru"'), file + ': не задан язык документа');
   if (isArtV23) ok(source.includes('class="art-skip"'), file + ': нет ссылки перехода к содержанию art-skip');
-  ok(source.includes('skip-link') || ((isHomeV19 || isHubV27 || isAboutV19) && source.includes('hn-skip')) || (isArtV23 && source.includes('art-skip')) || (isPrjV24 && source.includes('prj-skip')) || isExplainersV19 || isFaqV19 || isRedirectPage || isStandV19 || isServiceV19 || isArchiveV19 || isAdminV19,
+  ok(source.includes('skip-link') || ((isHomeV19 || isHubV27 || isAboutV19 || isMaterialsV19 || isFeedV19) && source.includes('hn-skip')) || (isArtV23 && source.includes('art-skip')) || (isPrjV24 && source.includes('prj-skip')) || isExplainersV19 || isFaqV19 || isRedirectPage || isStandV19 || isServiceV19 || isArchiveV19 || isAdminV19,
     file + ': нет ссылки перехода к содержимому');
   ok(/<nav\b/.test(source), file + ': нет семантической навигации');
   ok(!/\sstyle="/.test(source), file + ': остались inline-стили');
@@ -369,22 +385,27 @@ for (const hook of ['[data-catalog-search]', '[data-catalog-filter]', '[data-cat
    такие чипы мёртвыми, и это уже ломалось в CI. */
 ok(/addEventListener\('click'/.test(catalog) && catalog.includes('closest(\'[data-catalog-filter]\')'),
   'catalog.js: чипы должны обрабатываться делегированием, а не привязкой к найденным узлам');
-for (const file of ['projects.html', 'articles.html']) {
+for (const file of ['projects.html']) {
   const source = read(file);
   ok(source.includes('data-catalog-filter'), file + ': нет чипов фильтра каталога');
-  if (file !== 'articles.html') ok(source.includes('data-catalog-tags'), file + ': у элементов каталога нет тегов');
+  ok(source.includes('data-catalog-tags'), file + ': у элементов каталога нет тегов');
   ok(source.includes('data-catalog-list'), file + ': нет списка каталога');
   ok(source.includes('data-catalog-status'), file + ': нет области статуса фильтра');
   ok(source.includes('data-catalog-empty'), file + ': нет заглушки пустого результата');
 }
-/* Статьи v23: витрина сама рисует карточки из posts.json — теги data-catalog-tags
-   уходят в шаблон art-paper, а не в статическую разметку. */
+/* Материалы и Лента: свои страницы на языке главной. */
 {
+  const hubSource = read('articles.html');
+  ok(hubSource.includes('/assets/materials.css') && hubSource.includes('/assets/home-v19.css'), 'articles.html: каталог материалов должен жить на materials.css под оболочкой главной');
+  ok(hubSource.includes('data-materials-item') && hubSource.includes('data-materials-query') && hubSource.includes('data-materials-section') && hubSource.includes('data-materials-status') && hubSource.includes('data-materials-empty'), 'articles.html: нет контракта поиска и фильтра материалов');
+  ok(hubSource.includes('id="materials"') && hubSource.includes('id="notes"') && hubSource.includes('id="publications"') && hubSource.includes('href="/feed.html"'), 'articles.html: потеряны якоря переезда или ссылка на Ленту');
+  ok(exists('assets/materials.css') && exists('assets/materials.js'), 'нет слоя или скрипта материалов');
+  const feedPage = read('feed.html');
+  ok(feedPage.includes('/assets/feed.css') && feedPage.includes('/assets/feed-page.js'), 'feed.html: нет слоя или скрипта ленты');
+  ok(feedPage.includes('data-feed-list') && feedPage.includes('data-feed-filter') && feedPage.includes('data-feed-query') && feedPage.includes('data-feed-more'), 'feed.html: нет контракта фильтра, поиска и порций ленты');
+  ok(feedPage.includes('/feed.xml') || feedPage.includes('application/rss+xml'), 'feed.html: нет ссылки на RSS');
+  ok(!read('assets/home-v19.css').includes('.hn-mobile a:not(.hn-btn) {') || read('assets/home-v19.css').includes('.hn-mobile-extra'), 'home-v19.css: мобильное меню без группы дополнительных разделов');
   const feedSource = read('articles.html');
-  ok(/data-catalog-tags=/.test(feedSource), 'articles.html: шаблон карточки не отдаёт data-catalog-tags');
-  ok(!feedSource.includes('art-stage') && !feedSource.includes('data-art-scene'), 'articles.html: 3D-сцена должна быть убрана со страницы');
-  ok(feedSource.includes('class="art-hero') && feedSource.includes('art-scroll'), 'articles.html: потерян герой или зацепка прокрутки');
-  ok(/articles\.css/.test(feedSource) && /home-v19\.css/.test(feedSource), 'articles.html: витрина должна жить на своём слое articles.css под оболочкой главной');
   const articleSource = read('articles/praktiko-orientirovannoe-obuchenie-i-trudoustroystvo-vypusknikov.html');
   for (const cls of ['art-cover', 'art-abstract', 'art-toc', 'art-figure', 'art-idea', 'art-list', 'art-etap', 'art-note', 'art-progress']) {
     ok(articleSource.includes(cls), 'статья v23: потерян блок .' + cls);
@@ -717,7 +738,7 @@ for (const href of ['netsys_trainer', 'articles.html#materials', 'buildin.ai', '
 ok(home.includes('Студентам') && home.includes('Преподавателям'), 'главная: блок «Студентам и преподавателям» потерял одну из ролей');
 ok(read('stands/index.html').includes('<h1') && (read('stands/index.html').includes('Два направления') || read('stands/index.html').includes('Три самостоятельные практики')), 'каталог пространств потерял заголовок или вводную');
 ok(read('projects.html').includes('data-catalog-list'), 'projects.html: нет каталога карточек');
-ok(read('projects.html').includes('data-catalog-status') || read('articles.html').includes('data-catalog-status'), 'каталог без области статуса фильтра');
+ok(read('projects.html').includes('data-catalog-status') && read('feed.html').includes('data-feed-status'), 'каталог или лента без области статуса фильтра');
 ok(read('faq.html').includes('01 · С чего начать'), 'FAQ потерял нумерованные разделы');
 /* Справка: каждый <details> обязан иметь настоящий текст ответа и свой id для деплинка.
    Пустые аккордеоны уже случались — теперь это ловится тестом, а не глазами. */

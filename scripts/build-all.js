@@ -36,7 +36,9 @@ const steps = [
   ['интерактивные объяснения', ['scripts/build-explainers.js']],
   /* SEO-блок между маркерами SEO:AUTO генерируется из разметки: без этого шага
      свежесгенерированные страницы остаются с пустыми canonical/og/JSON-LD. */
-  ['SEO-блоки, sitemap и лента', ['scripts/build-seo.js']],
+  ['лента и материалы', ['scripts/build-feed.js']],
+  ['материалы', ['scripts/build-materials-hub.js']],
+  ['SEO-блоки, sitemap и RSS', ['scripts/build-seo.js']],
   ['критические стили главной', ['scripts/build-critical-css.js']],
   ['версии статики в разметке', ['scripts/build-asset-tokens.js', '--write']],
   ['поисковый индекс', ['scripts/build-search-index.py']]

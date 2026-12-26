@@ -11,7 +11,15 @@ on:
       - 'blog/**.html'
       - 'assets/data/knowledge/**'
       - 'scripts/build-knowledge.js'
+      - 'articles.html'
       - 'articles/**.html'
+      - 'feed.html'
+      - 'assets/data/feed.json'
+      - 'assets/data/materials.json'
+      - 'scripts/build-feed.js'
+      - 'scripts/build-materials-hub.js'
+      - 'scripts/lib/feed-data.js'
+      - 'scripts/lib/shell-hn.js'
       - 'projects/**.html'
       - 'archive/**.html'
       - 'stands/**.html'
@@ -48,8 +56,10 @@ jobs:
           node scripts/build-lab-static.js
           node scripts/build-stand-catalog.js
 
-      - name: Build post indexes, search index and feed counts
+      - name: Build feed, materials hub, post indexes and search index
         run: |
+          node scripts/build-feed.js
+          node scripts/build-materials-hub.js
           node scripts/build-post-index.js
           python3 scripts/build-search-index.py
 

@@ -101,38 +101,43 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
     await page.locator('[data-hn-theme]').first().click();
     assert.notEqual(await page.evaluate(() => document.documentElement.dataset.theme), 'dark');
 
-    /* Хаб статей: вкладки разделов, фильтр типа публикаций, общий поиск и сброс. */
+    /* Материалы: каталог PDF-инструкций, поиск, фильтр по разделу и сброс. */
     await page.goto(base + '/articles.html', { waitUntil: 'load' });
-    await page.waitForFunction(() => document.body.classList.contains('art-hub-js'));
-    assert.equal(await page.locator('#notes').isVisible(), true, 'по умолчанию виден раздел заметок');
-    assert.equal(await page.locator('#publications').isVisible(), false, 'другие разделы скрыты до переключения вкладки');
-    await page.locator('#tab-publications').click();
-    const articleRows = page.locator('#pub-list [data-catalog-tags]');
-    await articleRows.first().waitFor();
-    const articleTotal = await articleRows.count();
-    const articleChips = page.locator('#pub-filters [data-catalog-filter]');
-    const articleStatus = page.locator('[data-catalog-status]');
-    if (await articleChips.count() > 1) {
-      await articleChips.nth(1).click();
-      const narrowed = await page.locator('#pub-list [data-catalog-tags]:visible').count();
-      assert(narrowed >= 1 && narrowed <= articleTotal, 'фильтр статей сужает список');
-      assert.match(await articleStatus.innerText(), /Найдено: \d+/, 'чип обновляет статус публикаций');
-      assert.equal(await articleChips.nth(1).getAttribute('aria-pressed'), 'true', 'выбранный чип нажат');
-      assert.equal(await articleChips.first().getAttribute('aria-pressed'), 'false');
-      await articleChips.first().click();
-      assert.equal(await page.locator('#pub-list [data-catalog-tags]:visible').count(), articleTotal, 'сброс возвращает все статьи');
-      assert.equal(await articleStatus.innerText(), '', 'без фильтра статус пуст');
+    const matItems = page.locator('[data-materials-item]');
+    const matTotal = await matItems.count();
+    assert(matTotal >= 25, 'в каталоге материалов все карточки');
+    assert.equal(await page.locator('[data-materials-status]').innerText(), 'Показано: ' + matTotal + ' из ' + matTotal, 'статус материалов в начале');
+    await page.locator('[data-materials-query]').fill('нет такого материала');
+    assert.equal(await page.locator('[data-materials-item]:visible').count(), 0, 'поиск материалов находит пусто');
+    assert.match(await page.locator('[data-materials-status]').innerText(), /Ничего не найдено/, 'пустой результат материалов объяснён');
+    assert.equal(await page.locator('[data-materials-empty]').isVisible(), true, 'заглушка материалов видна');
+    await page.locator('[data-materials-clear]').click();
+    assert.equal(await page.locator('[data-materials-item]:visible').count(), matTotal, 'очистка возвращает материалы');
+    await page.locator('[data-materials-section]').selectOption('10');
+    assert.equal(await page.locator('[data-materials-item]:visible').count(), 3, 'раздел «Мониторинг» показывает три материала');
+    await page.locator('[data-materials-clear]').click();
+
+    /* Лента: порции по 12, фильтры типов и тегов, поиск и сброс. */
+    await page.goto(base + '/feed.html', { waitUntil: 'load' });
+    const feedItems = page.locator('[data-feed-item]');
+    const feedTotal = await feedItems.count();
+    assert(feedTotal >= 8, 'в ленте есть записи');
+    assert((await page.locator('[data-feed-item]:visible').count()) <= 12, 'первая порция ленты — не больше 12 записей');
+    if (await page.locator('[data-feed-more]').isVisible()) {
+      const before = await page.locator('[data-feed-item]:visible').count();
+      await page.locator('[data-feed-more]').click();
+      assert((await page.locator('[data-feed-item]:visible').count()) > before, 'кнопка «Показать ещё» открывает следующую порцию');
     }
-    await page.locator('[data-hub-query]').fill('нет такой статьи');
-    assert.equal(await page.locator('#pub-list [data-catalog-tags]:visible').count(), 0, 'общий поиск находит пусто');
-    assert.match(await page.locator('[data-hub-status]').innerText(), /Ничего не найдено/, 'пустой результат объяснён');
-    assert.match(await articleStatus.innerText(), /Ничего не найдено/, 'статус публикаций объясняет пустой результат');
-    assert.equal(await page.locator('[data-catalog-empty]').isVisible(), true, 'заглушка видна на пустом результате');
-    await page.locator('[data-hub-clear]').click();
-    assert.equal(await page.locator('#pub-list [data-catalog-tags]:visible').count(), articleTotal, 'очистка возвращает список');
-    assert.equal(await page.locator('[data-catalog-empty]').isVisible(), false, 'заглушка снова спрятана');
-    await page.locator('#tab-materials').click();
-    assert.equal(await page.locator('#materials').isVisible(), true, 'вкладка учебных материалов открывает раздел');
+    await page.locator('[data-feed-filter="note"]').click();
+    assert.equal(await page.locator('[data-feed-filter="note"]').getAttribute('aria-pressed'), 'true', 'чип заметок нажат');
+    const noteVisible = await page.locator('[data-feed-item]:visible').count();
+    assert(noteVisible > 0 && noteVisible < feedTotal, 'фильтр заметок сужает ленту');
+    await page.locator('[data-feed-filter="all"]').click();
+    await page.locator('[data-feed-query]').fill('нет такой записи');
+    assert.equal(await page.locator('[data-feed-item]:visible').count(), 0, 'поиск по ленте находит пусто');
+    assert.equal(await page.locator('[data-feed-empty]').isVisible(), true, 'заглушка ленты видна');
+    await page.locator('[data-feed-clear]').click();
+    assert((await page.locator('[data-feed-item]:visible').count()) > 0, 'очистка возвращает ленту');
 
     /* Проекты v24: три раздела, фильтр по типу, пустой раздел сворачивается.
        Карточки — на контракте data-catalog-tags, а не на старом классе. */
@@ -149,24 +154,29 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
     assert.equal(await page.locator('[data-catalog-list] [data-catalog-tags]:visible').count(), projectTotal, 'сброс возвращает все проекты');
     assert.equal(await page.locator('[data-catalog-group]:not([hidden])').count(), projectGroupsVisible, 'сброс возвращает все разделы');
 
-    /* Материалы и заметки: единый хаб, старый адрес ведёт в него, без JS навигация и контент доступны. */
-    await page.goto(base + '/articles.html', { waitUntil: 'load' });
-    await page.waitForFunction(() => document.body.classList.contains('art-hub-js'));
-    assert(await page.locator('#notes .art-note').count() >= 3, 'заметки из архива видны в хабе');
-    assert(await page.locator('#materials [data-hub-item]').count() >= 25, 'учебные материалы видны в хабе');
-    assert.equal(await page.locator('#notes').isVisible(), true, 'раздел заметок виден по умолчанию');
-    assert.equal(await page.locator('#materials').isVisible(), false, 'материалы скрыты до переключения вкладки');
+    /* Старые адреса, Лента без JS и доступность меню. */
     await page.goto(base + '/blog.html', { waitUntil: 'load' });
-    await page.waitForURL('**/articles.html#notes');
-    assert(await page.locator('#notes').isVisible(), 'старый адрес ленты ведёт к заметкам');
+    await page.waitForURL('**/feed.html');
+    assert(await page.locator('[data-feed-item]').first().isVisible(), 'старый адрес заметок ведёт в Ленту');
+    {
+      const headerCta = page.locator('.hn-header .hn-header-cta');
+      const ctaDisplay = await headerCta.evaluate((el) => getComputedStyle(el).display);
+      assert.equal(ctaDisplay, 'none', 'на телефоне дублирующая кнопка CTA в шапке скрыта');
+      await page.locator('[data-hn-menu-open]').click();
+      await page.waitForSelector('[data-hn-mobile]:not([hidden])');
+      assert(await page.locator('.hn-mobile .hn-mobile-cta').isVisible(), 'кнопка действия видна в мобильном меню');
+      assert.equal(await page.locator('.hn-mobile a[href="/articles.html"]').count(), 0, 'Материалы убраны из мобильного меню');
+    }
 
     const noJs = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
     try {
       const plain = await noJs.newPage();
       await plain.goto(base + '/articles.html', { waitUntil: 'load' });
       assert(await plain.locator('.hn-nav a').count() >= 4, 'навигация существует без JS');
-      assert(await plain.locator('#materials [data-hub-item]').count() >= 25, 'учебные материалы видны без JS');
-      assert(await noOverflow(plain), overflowMsg('без JS хаб не создаёт горизонтальную прокрутку'));
+      assert(await plain.locator('[data-materials-item]').count() >= 25, 'учебные материалы видны без JS');
+      await plain.goto(base + '/feed.html', { waitUntil: 'load' });
+      assert(await plain.locator('[data-feed-item]').count() >= 8, 'лента видна без JS');
+      assert(await noOverflow(plain), overflowMsg('без JS лента не создаёт горизонтальную прокрутку'));
     } finally { await noJs.close(); }
 
     await page.goto(base + '/stands/setpolis.html', { waitUntil: 'load' });
@@ -189,7 +199,7 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
     assert(boxes.every(box => box && box.width > 150), 'карточки видимы и читаемы на десктопе');
     assert(boxes.every((box, i) => i === 0 || boxes[i - 1].x + boxes[i - 1].width <= box.x + 1), 'карточки не перекрываются');
 
-    for (const path of ['/', '/projects.html', '/articles.html', '/faq.html', '/about.html', '/explainers/index.html', '/stands/index.html', '/stands/league.html', '/stands/setpolis.html', '/stands/glossary.html', '/stands/lab-vlan-cisco.html', '/archive.html', '/articles/praktiko-orientirovannoe-obuchenie-i-trudoustroystvo-vypusknikov.html', '/projects/esports.html']) {
+    for (const path of ['/', '/projects.html', '/articles.html', '/feed.html', '/faq.html', '/about.html', '/explainers/index.html', '/stands/index.html', '/stands/league.html', '/stands/setpolis.html', '/stands/glossary.html', '/stands/lab-vlan-cisco.html', '/archive.html', '/articles/praktiko-orientirovannoe-obuchenie-i-trudoustroystvo-vypusknikov.html', '/projects/esports.html']) {
       await page.setViewportSize({ width: 360, height: 800 });
       await page.goto(base + path, { waitUntil: 'load' });
       if (!(await noOverflow(page))) {

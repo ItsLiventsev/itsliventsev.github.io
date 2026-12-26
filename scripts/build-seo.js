@@ -70,6 +70,14 @@ function meta(html, name) {
 // Даты публикаций из posts.json (+ запасной разбор meta post-date)
 function loadPostDates() {
   const map = new Map();
+  const feedFile = path.join(ROOT, 'assets/data/feed.json');
+  if (fs.existsSync(feedFile)) {
+    for (const entry of JSON.parse(readRepo('assets/data/feed.json')).entries || []) {
+      if (!entry.url || !entry.url.startsWith('/') || !entry.date) continue;
+      const rel = entry.url.slice(1).replace(/[?#].*$/, '');
+      if (!map.has(rel)) map.set(rel, { date: String(entry.date), tags: entry.tags || [], type: entry.type || '' });
+    }
+  }
   for (const idx of ['blog/posts.json', 'articles/posts.json']) {
     const fp = path.join(ROOT, idx);
     if (!fs.existsSync(fp)) continue;
@@ -105,7 +113,9 @@ function pageInfo(rel, html) {
   const sectionUrls = { blog: '/blog.html', articles: '/articles.html', archive: '/archive.html', projects: '/projects.html' };
   const sectionNames = { blog: 'заметки', articles: 'статьи', archive: 'архив', projects: 'проекты' };
   const crumbs = [{ name: 'главная', url: SITE_URL + '/' }];
-  if (dir === 'stands') {
+  if (rel === 'feed.html') {
+    crumbs.push({ name: 'лента', url: abs(rel) });
+  } else if (dir === 'stands') {
     // раздел практик: главная → практика → пространство/направление → страница
     crumbs.push({ name: 'практика', url: SITE_URL + '/stands/index.html' });
     if (rel === 'stands/index.html') {
@@ -198,6 +208,7 @@ function ogImage(rel, html = '') {
    inline-обработчиков событий (у них 'unsafe-hashes'). Блок всегда стоит сразу после
    <meta charset>, до скриптов и стилей — иначе CSP не распространяется на них. */
 const crypto = require('node:crypto');
+const { loadFeed, rfc822: feedRfc822 } = require('./lib/feed-data');
 const sha256 = (code) => "'sha256-" + crypto.createHash('sha256').update(code, 'utf8').digest('base64') + "'";
 
 function cspFor(html) {
@@ -354,43 +365,20 @@ const sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
 write('sitemap.xml', sitemap);
 
 /* ---------- feed.xml (RSS 2.0) ---------- */
-function rfc822(d) {
-  const raw = String(d || '');
-  /* Служебные страницы (graph, topics) живут в манифесте без даты: пустая
-     строка давала в RSS «undefined, NaN undefined NaN». Для них дата не
-     печатается вовсе — элемент pubDate опускается. */
-  if (!/^\d{4}(-\d{2}(-\d{2})?)?$/.test(raw)) return '';
-  const dt = new Date(raw.length === 4 ? raw + '-01-01T00:00:00Z' : raw + 'T12:00:00Z');
-  if (Number.isNaN(dt.getTime())) return '';
-  const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  return `${days[dt.getUTCDay()]}, ${String(dt.getUTCDate()).padStart(2, '0')} ${months[dt.getUTCMonth()]} ${dt.getUTCFullYear()} 12:00:00 GMT`;
-}
-const feedItems = [];
-for (const idx of ['blog/posts.json', 'articles/posts.json']) {
-  const fp = path.join(ROOT, idx);
-  if (!fs.existsSync(fp)) continue;
-  const dir = idx.split('/')[0];
-  for (const p of JSON.parse(readRepo(idx))) {
-    if (p.status === 'draft') continue;
-    /* <category> — это рубрика заметки или тип статьи, а не имя папки:
-       читатель ленты фильтрует по смыслу. Для заметок рубрика лежит в
-       assets/data/knowledge/registry.json рядом с метаданными. */
-    feedItems.push({
-      title: p.title, desc: p.excerpt || '', date: String(p.date),
-      url: SITE_URL + '/' + dir + '/' + p.file, dir,
-      category: (p.tags && p.tags[0]) || (dir === 'blog' ? 'заметки' : 'статьи'),
-      categories: Array.isArray(p.tags) ? p.tags : [],
-    });
-  }
-}
-feedItems.sort((a, b) => b.date.localeCompare(a.date));
+const rfc822 = (d) => feedRfc822(d);
+const feedItems = loadFeed().entries.map((entry) => ({
+  title: entry.title,
+  desc: entry.excerpt || '',
+  date: entry.date.raw,
+  url: /^https?:\/\//i.test(entry.url) ? entry.url : SITE_URL + entry.url,
+  categories: entry.tags || [],
+}));
 const rss = ['<?xml version="1.0" encoding="UTF-8"?>',
   '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">',
   '  <channel>',
-  '    <title>itsliventsev — заметки и статьи</title>',
-  `    <link>${SITE_URL}/</link>`,
-  '    <description>Личные заметки и статьи об обучении, практике преподавания и методических подходах.</description>',
+  '    <title>itsliventsev — лента обновлений</title>',
+  `    <link>${SITE_URL}/feed.html</link>`,
+  '    <description>Обновления сайта и курсов, заметки, статьи и проекты.</description>',
   '    <language>ru-RU</language>',
   `    <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>`,
   ...feedItems.map((i) => [
