@@ -775,6 +775,9 @@ ok(!exists('agent-plan.html'), 'внутренняя служебная стра
 /* ── генераторы и SW должны ссылаться на новую систему ── */
 const admin = read('assets/admin.js');
 ok(admin.includes('assets/tokens.css') && admin.includes('assets/shell.js') && !admin.includes('workspace.css'), 'генератор постов не переведён на новую систему');
+const adminHtml = read('admin.html');
+ok(['feed-editor', 'feed-form', 'feed-preview', 'feed-import', 'feed-export', 'feed-save', 'feed-list'].every((id) => adminHtml.includes('id="' + id + '"')), 'admin.html: нет контейнеров редактора feed.json');
+ok(admin.includes('FEED_PATH') && admin.includes('assets/data/feed.json') && admin.includes('saveFeedRepo') && admin.includes('feed-export') && admin.includes('feed-import') && admin.includes('feed-preview'), 'admin.js: нет логики редактора feed.json');
 ok(admin.includes('prefers-color-scheme'), 'генератор постов: тема не наследует системную настройку');
 const office = read('scripts/build-office.js');
 ok(office.includes('assets/tokens.css') && office.includes('assets/shell.js') && !office.includes('workspace.css'), 'генератор ОфисПолиса не переведён на новую систему');

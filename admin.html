@@ -355,6 +355,74 @@
         </div>
       </section>
 
+      <!-- Редактор Ленты · feed.json -->
+      <section id="feed-editor" aria-labelledby="feed-editor-title">
+        <div class="card admin-card">
+          <div class="admin-card-head">
+            <div>
+              <p class="section-label">редактор ленты · feed.json</p>
+              <h2 class="admin-card-title" id="feed-editor-title">Редактор «Ленты»</h2>
+            </div>
+            <div class="admin-actions">
+              <button class="btn btn-sm" id="feed-new" type="button">новая запись</button>
+              <button class="btn btn-sm" id="feed-export" type="button">экспорт JSON</button>
+              <label class="btn btn-sm" for="feed-import">импорт JSON ↥
+                <input id="feed-import" type="file" accept="application/json,.json" hidden>
+              </label>
+              <button class="btn btn-primary btn-sm" id="feed-save" type="button">сохранить в репозиторий</button>
+            </div>
+          </div>
+          <p class="admin-hint">Список, правка, предпросмотр и экспорт работают без входа. Для сохранения в <code>feed.json</code> нужен GitHub-токен (войдите на этой вкладке). После коммита Action пересоберёт страницы ленты, RSS, sitemap и поиск. Черновики и записи с будущей датой <code>publishAt</code> на сайт не попадают.</p>
+          <p class="admin-msg" id="feed-msg" role="status"></p>
+          <div class="admin-work-grid">
+            <div class="card admin-card">
+              <p class="section-label">записи в feed.json</p>
+              <div id="feed-list" class="admin-postlist"><p class="admin-hint">загрузка…</p></div>
+              <form id="feed-form" class="admin-card">
+                <div class="admin-row">
+                  <div><label class="admin-label" for="fe-id">id (slug)</label><input id="fe-id" class="admin-input mono" type="text" spellcheck="false" placeholder="lenta-obnovlenie"></div>
+                  <div><label class="admin-label" for="fe-type">тип</label><select id="fe-type" class="admin-input"><option value="update">обновление</option><option value="note">заметка</option><option value="article">статья</option><option value="project">проект</option></select></div>
+                </div>
+                <div class="admin-row">
+                  <div><label class="admin-label" for="fe-rubric">рубрика</label><select id="fe-rubric" class="admin-input"><option value="updates">Обновления курсов</option><option value="notes">Заметки о практике</option><option value="reviews">Разборы</option><option value="projects">Проекты</option></select></div>
+                  <div><label class="admin-label" for="fe-cover">обложка</label><select id="fe-cover" class="admin-input"><option value="steel">steel · сталь</option><option value="clay">clay · глина</option><option value="plum">plum · слива</option><option value="olive">olive · олива</option><option value="ochre">ochre · охра</option></select></div>
+                  <div><label class="admin-label" for="fe-date">дата (YYYY или YYYY-MM-DD)</label><input id="fe-date" class="admin-input mono" type="text" placeholder="2026-12-26"></div>
+                </div>
+                <label class="admin-label" for="fe-title">заголовок</label>
+                <input id="fe-title" class="admin-input" type="text" placeholder="Заголовок записи">
+                <label class="admin-label" for="fe-excerpt">краткое описание</label>
+                <textarea id="fe-excerpt" class="admin-input" rows="2" placeholder="Одна-две фразы для карточки в ленте"></textarea>
+                <label class="admin-label" for="fe-body">текст: одна строка — один блок; «## » — подзаголовок; «> » — цитата</label>
+                <textarea id="fe-body" class="admin-input admin-md" rows="10" spellcheck="false"></textarea>
+                <label class="admin-label" for="fe-url">ссылка (url) — внутренняя или внешняя; пусто для записи на странице ленты</label>
+                <input id="fe-url" class="admin-input mono" type="text" placeholder="/archive/… или https://…">
+                <div class="admin-row">
+                  <div><label class="admin-label" for="fe-tags">теги через запятую</label><input id="fe-tags" class="admin-input" type="text"></div>
+                  <div><label class="admin-label" for="fe-readtime">время чтения</label><input id="fe-readtime" class="admin-input" type="text" placeholder="3 мин"></div>
+                </div>
+                <div class="admin-row">
+                  <div><label class="admin-label" for="fe-status">статус</label><select id="fe-status" class="admin-input"><option value="published">published</option><option value="draft">draft</option></select></div>
+                  <div><label class="admin-label" for="fe-publish-at">отложенная публикация (YYYY-MM-DD)</label><input id="fe-publish-at" class="admin-input mono" type="text" placeholder="пусто — сразу"></div>
+                </div>
+                <div class="admin-row">
+                  <div><label class="admin-label" for="fe-author">автор</label><input id="fe-author" class="admin-input" type="text" placeholder="itsliventsev · мастер производственного обучения"></div>
+                  <div><label class="admin-label" for="fe-origin">источник / origin</label><input id="fe-origin" class="admin-input" type="text"></div>
+                </div>
+                <label class="admin-label" for="fe-cta">подпись ссылки (cta)</label>
+                <input id="fe-cta" class="admin-input" type="text" placeholder="Читать / Открыть / Коммит на GitHub">
+                <label class="admin-label" for="fe-related">связанные разделы: по строке «href | название»</label>
+                <textarea id="fe-related" class="admin-input" rows="3" spellcheck="false" placeholder="/articles.html | Материалы"></textarea>
+                <label class="admin-check"><input type="checkbox" id="fe-long"> отдельная страница записи (long)</label>
+              </form>
+            </div>
+            <div class="card admin-card">
+              <p class="section-label">предпросмотр записи</p>
+              <article class="prose-measure admin-preview" id="feed-preview" aria-live="polite"><p class="admin-hint">выберите запись или создайте новую</p></article>
+            </div>
+          </div>
+        </div>
+      </section>
+
     </section>
   </div>
 </main>
@@ -413,7 +481,7 @@
 <script defer src="/assets/league.js?v=c516542b"></script>
 <script defer src="/assets/ops-engine.js?v=ed50483d"></script>
 <script defer src="/assets/office-engine.js?v=15bdee63"></script>
-<script defer src="/assets/admin.js?v=98331e7d"></script>
+<script defer src="/assets/admin.js?v=c6d21510"></script>
 <script defer src="/assets/dom-kit.js?v=e2471e3d"></script>
 <script defer src="/assets/submissions.js?v=f0866707"></script>
 
