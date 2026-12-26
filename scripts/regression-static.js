@@ -29,7 +29,8 @@ const verificationFiles = new Set([
   'yandex_74e6f2b7e422703c.html',
   'yandex_be1b9be51092fcd8.html'
 ]);
-const contentPages = html.filter(file => file !== 'assets/offline.html' && !verificationFiles.has(file));
+const internalDevPages = new Set(['components.html']);
+const contentPages = html.filter(file => file !== 'assets/offline.html' && !verificationFiles.has(file) && !internalDevPages.has(file));
 const stands = html.filter(file => file.startsWith('stands/'));
 
 /* 74 базовых маршрута + страницы базы знаний (заметки, указатель рубрик, сами
@@ -96,7 +97,7 @@ const isExplainersV19 = file.startsWith('explainers/') && source.includes('/asse
 const isFaqV19 = file === 'faq.html' && source.includes('/assets/home-v19.css') && source.includes('/assets/faq-v19.css');
 const isRedirectPage = ['blog.html', 'explainers.html'].includes(file) && /http-equiv="refresh"/i.test(source);
 const isStandV19 = ['stands/rewards.html', 'stands/teams.html', 'stands/league.html', 'stands/office/rewards.html', 'stands/ops/rewards.html', 'stands/ops/crew-ops.html'].includes(file) && source.includes('/assets/home-v19.css') && source.includes('/assets/course.css');
-const isServiceV19 = ['404.html', 'assets/offline.html', 'sitemap.html', 'privacy.html', 'terms.html', 'licenses.html', 'projects/glossary.html'].includes(file) && source.includes('/assets/home-v19.css');
+const isServiceV19 = ['404.html', 'assets/offline.html', 'sitemap.html', 'privacy.html', 'terms.html', 'licenses.html', 'projects/glossary.html', 'components.html'].includes(file) && source.includes('/assets/home-v19.css');
 const isArchiveV19 = file.startsWith('archive/') && source.includes('/assets/home-v19.css') && source.includes('/assets/about-v19.css');
 const isAdminV19 = file === 'admin.html' && source.includes('/assets/home-v19.css') && source.includes('/assets/admin-v19.css');
   /* «О себе» и «Архив» переехали на язык главной: home-v19.css + about-v19.css, своя шапка hn-header без shell.js. */
@@ -710,7 +711,7 @@ ok(searchIndex.some(i => i.kind === 'material' && i.url.startsWith('/articles.ht
 ok(searchIndex.some(i => i.kind === 'glossary' && i.url.startsWith('/stands/glossary.html#term-')), 'поисковый индекс: нет терминов словаря');
 ok(searchIndex.some(i => i.kind === 'explainer' && i.url.startsWith('/explainers/')), 'поисковый индекс: нет моделей объяснений');
 for (const page of contentPages) {
-  if (page === 'admin.html' || page === '404.html') continue;
+  if (page === 'admin.html' || page === '404.html' || internalDevPages.has(page)) continue;
   if (/http-equiv="refresh"/i.test(read(page))) continue;
   ok(indexed.has(page), 'страница отсутствует в поисковом индексе: ' + page);
 }

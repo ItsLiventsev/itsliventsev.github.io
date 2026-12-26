@@ -37,7 +37,17 @@ npm ci
 node scripts/build-all.js          # пересобрать зависимые HTML, SEO, CSS-токены, поиск
 node scripts/build-site-artifact.js # собрать чистый _site/ для хостинга
 node scripts/check-clean-build.js  # проверить чистый клон и воспроизводимость
+node scripts/test-global-search.js # DOM-тест поиска (нужен jsdom)
+node scripts/test-performance-budgets.js # бюджеты CSS/JS по типам страниц
+node scripts/test-base-path.js     # сборка и HTTP-раздача под /preview
 npm run check                      # базовые статические проверки
+```
+
+Сборка под подпапку (исходники не меняются, переписывается только артефакт):
+
+```bash
+BASE_PATH=/preview SITE_ORIGIN=https://example.test node scripts/build-site-artifact.js
+# PowerShell: $env:BASE_PATH='/preview'; $env:SITE_ORIGIN='https://example.test'; node scripts/build-site-artifact.js
 ```
 
 Отдельные браузерные тесты ждут сервер на `BASE_URL` (по умолчанию
@@ -71,9 +81,7 @@ node scripts/browser-layout-audit.js
 `_site/` — самодостаточный статический артефакт: его можно положить на nginx,
 Caddy, S3/Cloudflare или открыть локальным сервером. Основные ограничения:
 
-- внутренние ссылки в разметке сейчас корневые (`/assets/...`, `/index.html`),
-  поэтому для хостинга в подпапке нужен будущий режим `BASE_PATH`/`SITE_ORIGIN`
-  (см. `docs/roadmap.md`, §15);
+- внутренние ссылки, `site.webmanifest`, `sw.js`, поисковый индекс, данные ленты и `sitemap.xml` переписываются на этапе сборки артефакта. Задайте `BASE_PATH` (например `/preview`) и при необходимости `SITE_ORIGIN` (например `https://example.test`); исходники не меняются, а `canonical`, Open Graph и sitemap остаются абсолютными с новым origin и base-path. `node scripts/test-base-path.js` проверяет сборку и HTTP-раздачу под `/preview`;
 - на GitHub Pages нет серверных заголовков и редиректов — всё, что можно,
   генерируется статически; 404 оформлен файлом `404.html`;
 - сервис-воркер и офлайн работают на HTTPS и localhost, но не на `file://`.

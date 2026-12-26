@@ -30,6 +30,7 @@ jobs:
           node scripts/test-design-code.js
           node scripts/test-docs-tree.js
           node scripts/regression-static.js
+          node scripts/test-performance-budgets.js
           node scripts/runtime-smoke.js
           node scripts/test-service-worker.js
           node scripts/test-palette.js
@@ -52,6 +53,7 @@ jobs:
           python3 scripts/seo-audit.py --quiet
           node scripts/check-clean-build.js
           node scripts/build-site-artifact.js
+          node scripts/test-base-path.js
       - name: Install browser test dependencies outside the repository
         run: |
           mkdir -p "$RUNNER_TEMP/site-tests"

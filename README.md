@@ -82,7 +82,10 @@ node scripts/test-sitemap.js
 - [`docs/ops.md`](docs/ops.md) — ограничения GitHub Pages (кэш, заголовки, gzip), мониторинг и пороги роста.
 - [`design-code.json`](design-code.json) и [`docs/design-code.md`](docs/design-code.md) — единый дизайн-код для людей и ИИ: токены, базовые элементы, шкалы и рамки «что можно / что нельзя».
 - [`docs/design-audit.md`](docs/design-audit.md) — аудит дизайн-системы §4: фокус, 44 px, микроанимации, тёмная тема.
-- [`docs/performance-audit.md`](docs/performance-audit.md) — доступность, критический CSS, LCP, изображения, шрифты и офлайн §6.
+- [`docs/templates.md`](docs/templates.md) — канон шаблонов страниц и критерии готовности для новых страниц.
+- [`docs/editorial-calendar.md`](docs/editorial-calendar.md) и [`docs/editorial-standard.md`](docs/editorial-standard.md) — редакционный календарь и единый стандарт контента.
+- [`docs/accessibility-audit.md`](docs/accessibility-audit.md) — аудит доступности и UX: axe, live-browser smoke и что осталось проверить вручную.
+- [`docs/performance-audit.md`](docs/performance-audit.md) — доступность, критический CSS, LCP, бюджеты CSS/JS, изображения, шрифты и офлайн §6.
 - [`CHANGELOG.md`](CHANGELOG.md) — история значимых версий.
 
 ## Проверки и CI

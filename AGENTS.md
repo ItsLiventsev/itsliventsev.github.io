@@ -8,8 +8,8 @@
 
 ## 1. Что это за проект
 
-Статический сайт-портфолио и учебная платформа на GitHub Pages: **119 HTML-файлов**
-(113 контентных страниц, 3 редиректа-заглушки, 2 служебных `yandex_*.html` и `assets/offline.html`),
+Статический сайт-портфолио и учебная платформа на GitHub Pages: **120 HTML-файлов**
+(113 контентных страниц, 3 редиректа-заглушки, 2 служебных `yandex_*.html`, `assets/offline.html` и `components.html`),
 `sitemap.xml` — 111 URL, поисковый индекс — 210 записей (страницы, материалы, словарь и объяснения);
 ноль рантайм-зависимостей, весь интерактив — ванильный JS, состояние — `localStorage`.
 Числа сверяет `scripts/test-docs-tree.js`; аудиты §4 и §6 — в `docs/design-audit.md` и
@@ -258,6 +258,9 @@
 | `node scripts/test-tabbar.js` | таббар един на всех страницах: пять пунктов, ровно одна активная метка, ссылки подбара стендов приходят в меню группой «Раздел стендов» | `Tabbar: …` |
 | `node scripts/test-glossary.js` | словарь целиком на реальной странице в jsdom: раунд из десяти терминов, четыре варианта из словаря, разбор промаха, клавиши `1`–`4` и `Escape`, рекорд в `localStorage`, отказ от тренажёра на коротком словаре, живой фильтр терминов и вселенных | `Glossary: …` |
 | `node scripts/test-{activity,search,reading,catalog,glossary,theme}.js` | лента, поиск, полка, каталог (поиск, чипы, сочетание, пустой результат, сворачивание раздела, разметка после загрузки), тема от системы | `OK` |
+| `node scripts/test-performance-budgets.js` | сырой размер локальных CSS/JS по 9 типам страниц против `tests/performance-budgets.json`; внешние CDN запрещены | `Performance budgets OK` |
+| `node scripts/test-base-path.js` | сборка артефакта под `BASE_PATH=/preview` и `SITE_ORIGIN=https://example.test`, HTTP-раздача и ссылки под подпапкой | `Base path OK` |
+| `node scripts/test-global-search.js` | DOM-тест поиска: Ctrl+K, быстрые переходы, группы, стрелки, команды `>` и недавние запросы | `Global search: … OK` |
 | `node scripts/browser-a11y.js` | axe (WCAG 2.0/2.1/2.2 A+AA, включая контраст) на всех контентных страницах в обеих темах; блокирующее нарушение перепроверяется один раз (анимация входа), отчёт `a11y-report.json` уходит артефактом | 0 блокирующих |
 | `AUDIT_STRICT=1 node scripts/audit-classes.js` | классы в DOM vs CSS на 13 страницах стендов | без «сирот» |
 | `node scripts/build-{related-css,critical-css}.js --check` | генерация копий моста и критического каркаса из CSS-источников не отстаёт | без расхождений |

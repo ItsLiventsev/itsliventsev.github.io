@@ -213,6 +213,44 @@
         + '<button class="btn btn-sm admin-del" type="button" data-feed-del="' + index + '">удалить</button>'
         + '</span></div>';
     }).join('');
+    renderFeedArchive();
+  }
+
+  function renderFeedArchive() {
+    const box = $('feed-archive-body');
+    if (!box) return;
+    const entries = Array.isArray(feedDoc.entries) ? feedDoc.entries : [];
+    if (!entries.length) {
+      box.innerHTML = '<p class="admin-hint">в архиве нет записей</p>';
+      return;
+    }
+    const byYear = new Map();
+    entries.forEach((e, index) => {
+      const year = String(e.date || '').slice(0, 4) || 'без года';
+      const list = byYear.get(year) || new Map();
+      const rubric = e.rubric || 'without-rubric';
+      const items = list.get(rubric) || [];
+      items.push({ entry: e, index });
+      list.set(rubric, items);
+      byYear.set(year, list);
+    });
+    const years = [...byYear.keys()].sort((a, b) => String(b).localeCompare(String(a)));
+    const html = years.map((year) => {
+      const rubrics = byYear.get(year);
+      const count = [...rubrics.values()].reduce((sum, list) => sum + list.length, 0);
+      const rubricHtml = [...rubrics.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([rubric, items]) => {
+        const rows = items.map(({ entry, index }) => {
+          const title = entry.title || '(без заголовка)';
+          const status = entry.status === 'draft' ? 'черновик' : (entry.status === 'published' ? 'опубликовано' : (entry.status || '—'));
+          const date = entry.date || '—';
+          return '<li class="admin-postrow"><button class="btn btn-sm" type="button" data-feed-edit="' + index + '">' + esc(title) + '</button> <span class="mono-note">' + esc(date) + ' · ' + esc(status) + '</span></li>';
+        }).join('');
+        const rubricLabel = FEED_RUBRICS[rubric] || rubric;
+        return '<p class="admin-grouplabel">' + esc(rubricLabel) + ' · ' + items.length + '</p><ul class="admin-archive-list">' + rows + '</ul>';
+      }).join('');
+      return '<details class="admin-archive-year"><summary>' + esc(year) + ' · ' + count + ' записей</summary>' + rubricHtml + '</details>';
+    }).join('');
+    box.innerHTML = '<p class="admin-hint">архив: ' + entries.length + ' записей</p>' + html;
   }
 
   function renderFeedPreview() {
@@ -335,6 +373,14 @@
       renderFeedList();
       fillFeedForm(feedSelected >= 0 ? feedDoc.entries[feedSelected] : null);
     }
+  });
+  $('feed-archive-body').addEventListener('click', (event) => {
+    const edit = event.target.closest('[data-feed-edit]');
+    if (!edit) return;
+    syncFeedEntry();
+    feedSelected = Number(edit.getAttribute('data-feed-edit'));
+    renderFeedList();
+    fillFeedForm(feedDoc.entries[feedSelected]);
   });
   $('feed-new').addEventListener('click', () => {
     syncFeedEntry();
