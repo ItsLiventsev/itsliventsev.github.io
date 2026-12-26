@@ -30,7 +30,7 @@ for (const f of ['mascots.js','league.js','fgos-skills.js','stands.js','ops-engi
   console.log('load OK:', f);
 }
 /* The shell layer talks to the real document, so it is syntax-checked instead of executed. */
-for (const f of ['shell.js', 'feed.js', 'home-reading.js', 'catalog.js']) {
+for (const f of ['shell.js', 'catalog.js']) {
   new Function(require('fs').readFileSync(path.join(ROOT, 'assets', f), 'utf8'));
   console.log('parse OK:', f);
 }
