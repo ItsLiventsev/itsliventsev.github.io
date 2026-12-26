@@ -39,7 +39,7 @@
   function buildQuiz(section, data, state, id, refresh) {
     var root = section;
     var quiz = data.quiz || [];
-    root.appendChild(makeEl('h3', 'a-h2 a-mt-0', 'Тест · ' + quiz.length + ' вопросов'));
+    root.appendChild(makeEl('h3', 'a-h2 a-mt-0', 'Проверь понимание · ' + quiz.length + ' вопросов'));
 
     var answeredCount = 0;
     quiz.forEach(function (q, index) {
@@ -90,7 +90,7 @@
     });
 
     var head = makeEl('div', 'a-quiz-head');
-    head.appendChild(h3Text('Тест · ответы фиксируются в браузере'));
+    head.appendChild(h3Text('Проверь себя · ответы сохраняются в браузере'));
     var score = makeEl('span', 'a-quiz-score');
     var answeredNow = quiz.filter(function (_, k) { return state.quiz[k] !== undefined; }).length;
     score.textContent = answeredNow + ' / ' + quiz.length;
@@ -109,7 +109,7 @@
   function buildTasks(section, data, state, id, refresh) {
     var root = section;
     var tasks = data.tasks || [];
-    root.appendChild(makeEl('h3', 'a-h2 a-mt-30', 'Задания · ' + tasks.length));
+    root.appendChild(makeEl('h3', 'a-h2 a-mt-30', 'Практика · ' + tasks.length + ' задания'));
     tasks.forEach(function (task, index) {
       var card = makeEl('article', 'a-task');
       card.id = 'task-' + (task.id || index);
@@ -117,7 +117,25 @@
       head.appendChild(makeEl('span', 'a-prac-kicker', 'Задание ' + (index + 1) + (task.id ? ' · ' + task.id : '')));
       head.appendChild(makeEl('span', 'a-task-title', task.title || ''));
       card.appendChild(head);
+      if (task.goal) {
+        var goal = makeEl('p', 'a-task-goal');
+        goal.appendChild(makeEl('strong', '', 'Зачем: '));
+        goal.appendChild(document.createTextNode(task.goal));
+        card.appendChild(goal);
+      }
       if (task.prompt) card.appendChild(makeEl('p', 'a-task-prompt', task.prompt));
+      if (task.steps && task.steps.length) {
+        card.appendChild(makeEl('p', 'a-task-steps-title', 'Что сделать по шагам'));
+        var stepList = makeEl('ol', 'a-step-list a-task-steps');
+        task.steps.forEach(function (step) { stepList.appendChild(makeEl('li', '', step)); });
+        card.appendChild(stepList);
+      }
+      if (task.criteria && task.criteria.length) {
+        card.appendChild(makeEl('p', 'a-task-steps-title', 'Критерии зачёта'));
+        var critList = makeEl('ul', 'a-task-criteria');
+        task.criteria.forEach(function (criterion) { critList.appendChild(makeEl('li', '', criterion)); });
+        card.appendChild(critList);
+      }
       if (task.starter) {
         var sl = makeEl('p', 'a-task-starter', 'Стартовый код:');
         card.appendChild(sl);
@@ -136,8 +154,8 @@
       card.appendChild(ta);
 
       var actions = makeEl('div', 'a-prac-actions');
-      var checkBtn = makeEl('button', 'a-prac-btn', 'Проверить');
-      var exampleBtn = makeEl('button', 'a-prac-btn a-prac-btn--ghost', 'Показать пример');
+      var checkBtn = makeEl('button', 'a-prac-btn', 'Проверить работу');
+      var exampleBtn = makeEl('button', 'a-prac-btn a-prac-btn--ghost', 'Показать разбор');
       var hintBtn = makeEl('button', 'a-prac-btn a-prac-btn--ghost', 'Подсказка');
       actions.appendChild(checkBtn); actions.appendChild(exampleBtn); actions.appendChild(hintBtn);
       card.appendChild(actions);
@@ -234,7 +252,7 @@
     var root = section;
     var sim = data.sim || {};
     var simName = sim.type || 'none';
-    root.appendChild(makeEl('h3', 'a-h2', 'Симулятор · ' + simName));
+    root.appendChild(makeEl('h3', 'a-h2', sim.title || 'Тренажёр'));
     var wrap = makeEl('div', 'a-sim');
     wrap.setAttribute('data-sim', simName);
     var renderer = (window.AI_LAB_SIMS || {})[simName];
@@ -250,7 +268,7 @@
   function buildHeader(section, data, state) {
     var header = makeEl('div', 'a-prac-head');
     var left = makeEl('div');
-    left.appendChild(makeEl('p', 'a-prac-kicker', 'Практика · ' + (data.id || '').toUpperCase()));
+    left.appendChild(makeEl('p', 'a-prac-kicker', 'Практикум трека'));
     left.appendChild(makeEl('h3', 'a-h2 a-mt-0', data.title || 'Практикум'));
     left.appendChild(makeEl('p', 'a-prac-goal', data.goal || ''));
     header.appendChild(left);
@@ -263,7 +281,7 @@
     // навигация секций
     var nav = makeEl('nav', 'a-prac-nav');
     nav.setAttribute('aria-label', 'Секции практикума');
-    [['#prac-how', 'Как работать'], ['#prac-quiz', 'Тест'], ['#prac-tasks', 'Задания'], ['#prac-sim', 'Симулятор']].forEach(function (pair) {
+    [['#prac-how', 'Как работать'], ['#prac-quiz', 'Проверь понимание'], ['#prac-tasks', 'Практика'], ['#prac-sim', 'Тренажёр']].forEach(function (pair) {
       var a = makeEl('a', '', pair[1]);
       a.href = pair[0];
       nav.appendChild(a);
@@ -313,7 +331,7 @@
       var how = makeEl('section', 'a-section a-section--how');
       how.id = 'prac-how';
       how.setAttribute('aria-labelledby', 'prac-how-title');
-      var howHead = makeEl('h3', 'a-prac-sec-title', 'Как работать');
+      var howHead = makeEl('h3', 'a-prac-sec-title', 'Как пройти практикум');
       howHead.id = 'prac-how-title';
       how.appendChild(howHead);
       var steps = makeEl('ol', 'a-prac-how');
@@ -327,7 +345,7 @@
       var quizSec = makeEl('section', 'a-section');
       quizSec.id = 'prac-quiz';
       quizSec.setAttribute('aria-labelledby', 'prac-quiz-title');
-      var quizHead = makeEl('h3', 'a-prac-sec-title', 'Тест');
+      var quizHead = makeEl('h3', 'a-prac-sec-title', 'Проверь понимание');
       quizHead.id = 'prac-quiz-title';
       quizSec.appendChild(quizHead);
       buildQuiz(quizSec, data, state, id, refresh);
@@ -337,7 +355,7 @@
       var tasksSec = makeEl('section', 'a-section');
       tasksSec.id = 'prac-tasks';
       tasksSec.setAttribute('aria-labelledby', 'prac-tasks-title');
-      var tasksHead = makeEl('h3', 'a-prac-sec-title', 'Задания');
+      var tasksHead = makeEl('h3', 'a-prac-sec-title', 'Практика');
       tasksHead.id = 'prac-tasks-title';
       tasksSec.appendChild(tasksHead);
       buildTasks(tasksSec, data, state, id, refresh);
@@ -347,7 +365,7 @@
       var simSec = makeEl('section', 'a-section');
       simSec.id = 'prac-sim';
       simSec.setAttribute('aria-labelledby', 'prac-sim-title');
-      var simHead = makeEl('h3', 'a-prac-sec-title', 'Симулятор');
+      var simHead = makeEl('h3', 'a-prac-sec-title', 'Тренажёр');
       simHead.id = 'prac-sim-title';
       simSec.appendChild(simHead);
       buildSim(simSec, data, state, id, refresh);

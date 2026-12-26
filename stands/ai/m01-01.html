@@ -8,14 +8,14 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light dark">
 <script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#000000");}else{var c=document.querySelector("meta[name=theme-color]");if(c)c.setAttribute("content","#ffffff");}}catch(e){}})();</script>
-<title>МДК.01.01 · Программные модули для систем ИИ · itsliventsev</title>
-<meta name="description" content="Разработка программных модулей в системах искусственного интеллекта — трек МДК.01.01 (144 ч) направления ИИ: работы, ПК-трекер и парный протокол.">
+<title>Модуль для вызова модели · ИИ-лаборатория · itsliventsev</title>
+<meta name="description" content="Трек 1.1 курса «ИИ-лаборатория»: проектируем контракт функции, пишем call_model с заглушкой модели, обрабатываем ошибки и отлаживаем код по трассировке.">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/course.css?v=316234f6">
-<link rel="stylesheet" href="/assets/home-v19.css?v=9cd03b86">
-<link rel="stylesheet" href="/assets/ai.css?v=e609ba87">
+<link rel="stylesheet" href="/assets/home-v19.css?v=e2421685">
+<link rel="stylesheet" href="/assets/ai.css?v=29323696">
 <link rel="stylesheet" href="/assets/global-search.css?v=af02c357">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/stands/ai/m01-01.html">
@@ -25,19 +25,19 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="itsliventsev">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="МДК.01.01 · Программные модули для систем ИИ · itsliventsev">
-  <meta property="og:description" content="Разработка программных модулей в системах искусственного интеллекта — трек МДК.01.01 (144 ч) направления ИИ: работы, ПК-трекер и парный протокол.">
+  <meta property="og:title" content="Модуль для вызова модели · ИИ-лаборатория · itsliventsev">
+  <meta property="og:description" content="Трек 1.1 курса «ИИ-лаборатория»: проектируем контракт функции, пишем call_model с заглушкой модели, обрабатываем ошибки и отлаживаем код по трассировке.">
   <meta property="og:url" content="https://itsliventsev.github.io/stands/ai/m01-01.html">
   <meta property="og:image" content="https://itsliventsev.github.io/assets/og-stands.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="МДК.01.01 · Программные модули для систем ИИ · itsliventsev">
-  <meta name="twitter:description" content="Разработка программных модулей в системах искусственного интеллекта — трек МДК.01.01 (144 ч) направления ИИ: работы, ПК-трекер и парный протокол.">
+  <meta name="twitter:title" content="Модуль для вызова модели · ИИ-лаборатория · itsliventsev">
+  <meta name="twitter:description" content="Трек 1.1 курса «ИИ-лаборатория»: проектируем контракт функции, пишем call_model с заглушкой модели, обрабатываем ошибки и отлаживаем код по трассировке.">
   <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og-stands.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"МДК.01.01 · Программные модули для систем ИИ","description":"Разработка программных модулей в системах искусственного интеллекта — трек МДК.01.01 (144 ч) направления ИИ: работы, ПК-трекер и парный протокол.","url":"https://itsliventsev.github.io/stands/ai/m01-01.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://itsliventsev.github.io/stands/ai/m01-01.html"},"inLanguage":"ru-RU","author":{"@type":"Person","name":"itsliventsev","url":"https://itsliventsev.github.io/","sameAs":["https://github.com/ItsLiventsev"]},"publisher":{"@type":"Person","name":"itsliventsev"},"image":"https://itsliventsev.github.io/assets/og-stands.png"}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"практика","item":"https://itsliventsev.github.io/stands/index.html"},{"@type":"ListItem","position":3,"name":"Искусственный интеллект","item":"https://itsliventsev.github.io/stands/ai/index.html"},{"@type":"ListItem","position":4,"name":"МДК.01.01 · Программные модули для систем ИИ","item":"https://itsliventsev.github.io/stands/ai/m01-01.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Модуль для вызова модели · ИИ-лаборатория","description":"Трек 1.1 курса «ИИ-лаборатория»: проектируем контракт функции, пишем call_model с заглушкой модели, обрабатываем ошибки и отлаживаем код по трассировке.","url":"https://itsliventsev.github.io/stands/ai/m01-01.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://itsliventsev.github.io/stands/ai/m01-01.html"},"inLanguage":"ru-RU","author":{"@type":"Person","name":"itsliventsev","url":"https://itsliventsev.github.io/","sameAs":["https://github.com/ItsLiventsev"]},"publisher":{"@type":"Person","name":"itsliventsev"},"image":"https://itsliventsev.github.io/assets/og-stands.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"практика","item":"https://itsliventsev.github.io/stands/index.html"},{"@type":"ListItem","position":3,"name":"Искусственный интеллект","item":"https://itsliventsev.github.io/stands/ai/index.html"},{"@type":"ListItem","position":4,"name":"Модуль для вызова модели · ИИ-лаборатория","item":"https://itsliventsev.github.io/stands/ai/m01-01.html"}]}</script>
   <!-- SEO:AUTO:END -->
 </head>
 <body class="hn hub-page hn-tone--plum flat-scope">
@@ -55,22 +55,18 @@
       <a class="hn-header-all" href="/sitemap.html">Все разделы</a>
       <a class="hn-btn hn-btn--accent hn-btn--sm hn-header-cta" href="/stands/ai/index.html">Хаб направления</a>
       <button class="hn-iconbtn hn-theme" type="button" data-hn-theme aria-pressed="false" aria-label="Включить тёмную тему">
-        <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
-        <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
+        <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg><svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
       </button>
-      <button class="hn-iconbtn hn-menu-btn" type="button" data-hn-menu-open aria-expanded="false" aria-controls="hn-mobile" aria-label="Открыть меню">
-        <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg>
-      </button>
+      <button class="hn-iconbtn hn-menu-btn" type="button" data-hn-menu-open aria-expanded="false" aria-controls="hn-mobile" aria-label="Открыть меню"><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg></button>
     </div>
   </div>
-  <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы страницы" hidden>
+  <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
     <a href="/stands/index.html" aria-current="true">Вселенные <span aria-hidden="true">→</span></a>
     <a href="/stands/ai/index.html">ИИ-лаборатория <span aria-hidden="true">→</span></a>
     <a href="/stands/glossary.html">Словарь <span aria-hidden="true">→</span></a>
     <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
     <a class="hn-btn hn-btn--accent" href="/stands/ai/index.html">Хаб направления</a>
     <a href="/explainers/index.html">Объяснения <span aria-hidden="true">→</span></a>
-    <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
     <a href="/articles.html">Материалы <span aria-hidden="true">→</span></a>
     <a href="/about.html">О себе <span aria-hidden="true">→</span></a>
   </nav>
@@ -78,127 +74,305 @@
 
 <main id="main-content">
   <nav class="a-crumbs" aria-label="Хлебные крошки">
-    <a href="../../index.html">главная</a>
+    <a href="/">главная</a>
     <span aria-hidden="true">/</span>
-    <a href="../index.html">практика</a>
+    <a href="/stands/index.html">практика</a>
     <span aria-hidden="true">/</span>
     <a href="index.html">искусственный интеллект</a>
     <span aria-hidden="true">/</span>
-    <span aria-current="page">МДК.01.01 · Программные модули для систем ИИ</span>
+    <span aria-current="page">1.1 · Модуль для вызова модели</span>
   </nav>
-  <section class="a-section a-page-head" aria-labelledby="track-title">
-    <div class="a-wrap">
-      <p class="a-eyebrow">ПМ.01 · Код для ИИ · трек 01 из 08 · МДК.01.01</p>
-      <h1 class="a-page-title" id="track-title">Разработка программных модулей в системах искусственного интеллекта</h1>
-      <p class="a-lede">Первый трек направления: как из технического задания получается модуль ИИ-системы — от алгоритма и структуры данных до кода, отладки и передачи на тестирование.</p>
-      <div class="a-chips a-mt-20"><span class="a-chip a-chip--core">144 ч</span><span class="a-chip a-chip--core">ПК 1.1</span><span class="a-chip a-chip--core">ПК 1.2</span><span class="a-chip a-chip--core">ПК 1.3</span><span class="a-chip a-chip--core">ПК 1.5</span><a class="a-chip a-chip--core a-chip-link" href="#practice">Начать практикум →</a><a class="a-chip a-chip-link" href="/stands/ai/index.html">← Хаб направления</a></div>
-      <figure class="a-methodology-art a-mt-20"><picture><source srcset="/assets/ai/pm01-640.avif 640w, /assets/ai/pm01-1200.avif 1200w" type="image/avif"><source srcset="/assets/ai/pm01-640.webp 640w, /assets/ai/pm01-1200.webp 1200w" type="image/webp"><img src="/assets/ai/pm01.jpg" alt="Иллюстрация модуля кода для ИИ" width="2720" height="1536" loading="lazy" decoding="async"></picture></figure>
-    </div>
-  </section>
 
-  <section class="a-section" id="what" aria-labelledby="what-title">
-    <div class="a-wrap">
-      <p class="a-eyebrow">01 · что внутри</p>
-      <h2 class="a-h2" id="what-title">Три опоры <span class="a-mark">трека 01</span></h2>
-      <p class="a-lede">Короткие опоры, на которых держатся работы трека: теория, практика и то, что остаётся как результат.</p>
-      <div class="a-grid a-grid-3">
-          <article class="a-card">
-            <div class="a-card-topline"><span>карточка 01</span></div>
-            <h3 class="a-card-title">Алгоритм и ТЗ</h3>
-            <p class="a-card-lede">Читаем техническое задание, выделяем вход, выход, ограничения и записываем алгоритм до кода.</p>
-          </article>
-          <article class="a-card">
-            <div class="a-card-topline"><span>карточка 02</span></div>
-            <h3 class="a-card-title">Модуль и контракт</h3>
-            <p class="a-card-lede">Проектируем функцию или класс с понятным интерфейсом: что приходит, что возвращается и что происходит при ошибке.</p>
-          </article>
-          <article class="a-card">
-            <div class="a-card-topline"><span>карточка 03</span></div>
-            <h3 class="a-card-title">Оформление и отладка</h3>
-            <p class="a-card-lede">Приводим код к единому стилю, читаем трассировку стека и чиним ошибку по шагам.</p>
-          </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="a-section a-section--dark" id="works" aria-labelledby="works-title">
-    <div class="a-wrap">
-      <p class="a-eyebrow">02 · работы</p>
-      <h2 class="a-h2" id="works-title">Работы <span class="a-mark">трека</span></h2>
-      <p class="a-lede">Каждая работа — парная: один делает, второй проверяет по шагам и подписывает результат. Затем роли меняются.</p>
-      <div class="a-grid">
-          <article class="a-card">
-            <div class="a-card-topline"><span>работа 01</span><span class="a-card-hours">ПК 1.1 · 1.2 · 1.3</span></div>
-            <h3 class="a-card-title">Модуль-обёртка для вызова модели</h3>
-            <p class="a-card-lede">Собрать Python-модуль, который принимает запрос, обращается к модели через заглушку и возвращает структурированный ответ.</p>
-            <ol class="a-step-list"><li>Опиши вход, выход и ошибки в README.</li><li>Напиши функцию call_model(query) с заглушкой.</li><li>Добавь валидацию пустого запроса.</li><li>Прогони три примера и зафиксируй результат.</li></ol>
-            <p class="a-work-result"><strong>Результат:</strong> Модуль, README и три проверочных примера.</p>
-          </article>
-          <article class="a-card">
-            <div class="a-card-topline"><span>работа 02</span><span class="a-card-hours">ПК 1.5</span></div>
-            <h3 class="a-card-title">Отладка по трассировке</h3>
-            <p class="a-card-lede">Воспроизвести ошибку из журнала, определить строку-источник и исправить её.</p>
-            <ol class="a-step-list"><li>Прочитай traceback и выпиши последнюю строку.</li><li>Сформулируй гипотезу о причине.</li><li>Воспроизведи ошибку на минимальном примере.</li><li>Исправь и объясни напарнику изменение.</li></ol>
-            <p class="a-work-result"><strong>Результат:</strong> Исправленный модуль и короткий разбор: причина → правка → проверка.</p>
-          </article>
-          <article class="a-card">
-            <div class="a-card-topline"><span>работа 03</span><span class="a-card-hours">ПК 1.3</span></div>
-            <h3 class="a-card-title">Рефакторинг и стиль</h3>
-            <p class="a-card-lede">Привести модуль к единому стилю и переименовать сущности так, чтобы код читался без комментариев.</p>
-            <ol class="a-step-list"><li>Найди три неясных имени и переименуй.</li><li>Вынеси повторяющийся код в функцию.</li><li>Проверь оформление по чек-листу стиля.</li></ol>
-            <p class="a-work-result"><strong>Результат:</strong> Версия модуля до и после с перечнем изменений.</p>
-          </article>
-      </div>
-    </div>
-  </section>
-
-    <section class="a-section a-section--dark" id="practice" aria-labelledby="practice-title">
-    <div class="a-wrap">
-      <p class="a-eyebrow">03 · практикум</p>
-      <h2 class="a-h2" id="practice-title">Практикум <span class="a-mark">трека</span></h2>
-      <p class="a-lede">Тест вопросов · задания на код · симулятор. Всё сохраняется в браузере.</p>
-      <div class="a-prac-root" data-ai-lab="m01-01"></div>
-    </div>
-  </section>
-<section class="a-section" id="pk" aria-labelledby="pk-title">
-    <div class="a-wrap">
-      <p class="a-eyebrow">04 · компетенции</p>
-      <h2 class="a-h2" id="pk-title">ПК <span class="a-mark">трека</span></h2>
-      <p class="a-lede">Отмечайте освоенные компетенции — прогресс хранится в браузере и складывается с остальными треками направления.</p>
-      <div class="a-mt-20">
-        <div class="a-meter-head a-mt-0">
-          <span>Прогресс · ПК трека</span>
-          <strong data-ai-pk-percent>0%</strong>
+  <section class="hn-hero hn-tone--plum hn-has-next" id="top" aria-labelledby="track-title">
+    <div class="hn-wrap hn-hero-inner">
+      <div class="hn-hero-grid hub-hero-grid">
+        <div class="hn-hero-copy">
+          <p class="hn-badge"><i aria-hidden="true"></i>ПМ.01 · Код для ИИ · трек 1 из 8</p>
+          <h1 class="hn-hero-title" id="track-title">Модуль, который умеет говорить с моделью</h1>
+          <p class="hn-hero-lede">Первый шаг любого ИИ-продукта — научить программу обращаться к модели так, чтобы её код можно было вызывать откуда угодно: из бота, сайта и тестов. Собираем модуль call_model: контракт, заглушка, проверка входа и понятные ошибки.</p>
+          <div class="hn-hero-actions">
+            <a class="hn-btn hn-btn--accent hn-btn--lg" href="#practice">К практике <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-down"></use></svg></a>
+            <a class="hn-btn hn-btn--ghost hn-btn--lg" href="#route">Маршрут трека</a>
+          </div>
+          <ul class="hn-hero-points" aria-label="Коротко о треке">
+            <li><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#clock"></use></svg><span>2–3 часа на прохождение</span></li>
+            <li><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg><span>144 ч по программе</span></li>
+            <li><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#doc-check"></use></svg><span>4 критерия сдачи</span></li>
+            <li><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#robot"></use></svg><span>ИИ-помощник на каждом шаге</span></li>
+          </ul>
+          <a class="hn-scroll" href="#why">
+            <span class="hn-scroll-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>Дальше — зачем это нужно</span>
+            <svg class="hn-icon hn-scroll-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-down"></use></svg>
+          </a>
         </div>
-        <div class="a-meter" data-ai-pk-meter><i></i></div>
-        <p class="a-pk-list-line" data-ai-pk-list>0 из 4 ПК</p>
-      </div>
-      <div class="a-track" data-ai-pk-root>
-          <label class="a-track-item a-track-stack">
-            <span class="a-track-grid-head"><input type="checkbox" data-ai-pk="1.1"><span class="a-track-code">ПК 1.1</span><span class="a-track-title">Алгоритмы разработки программных модулей по ТЗ</span></span>
-          </label>
-          <label class="a-track-item a-track-stack">
-            <span class="a-track-grid-head"><input type="checkbox" data-ai-pk="1.2"><span class="a-track-code">ПК 1.2</span><span class="a-track-title">Разработка программных модулей по ТЗ</span></span>
-          </label>
-          <label class="a-track-item a-track-stack">
-            <span class="a-track-grid-head"><input type="checkbox" data-ai-pk="1.3"><span class="a-track-code">ПК 1.3</span><span class="a-track-title">Оформление программного кода по ТЗ</span></span>
-          </label>
-          <label class="a-track-item a-track-stack">
-            <span class="a-track-grid-head"><input type="checkbox" data-ai-pk="1.5"><span class="a-track-code">ПК 1.5</span><span class="a-track-title">Отладка модулей в специализированных средствах</span></span>
-          </label>
-      </div>
-      <div class="a-link-row">
-        <a class="hn-link" href="/stands/ai/index.html#methodology">Парный протокол <span aria-hidden="true">→</span></a>
-        <a class="hn-link" href="/stands/ai/index.html#engines">Движки направления <span aria-hidden="true">→</span></a>
+        <div class="hub-start" aria-labelledby="start-title">
+          <p class="hub-start-kicker">1.1 · 144 ч</p>
+          <h2 class="hub-start-title" id="start-title">После трека ты сможешь</h2>
+          <ul class="a-step-list">
+            <li>Читать ТЗ и выписывать вход, выход и возможные ошибки функции</li>
+            <li>Писать call_model с валидацией, заглушкой модели и обработкой ошибок</li>
+            <li>Читать трассировку стека и находить строку-источник ошибки</li>
+            <li>Оформлять код так, чтобы его понял напарник с первого раза</li>
+          </ul>
+          <div class="hub-start-route" data-ai-hero-route-wrap>
+            <span class="hub-start-route-label" data-ai-hero-route-label>0% компетенций</span>
+            <span class="hub-start-route-line"><i data-ai-hero-route></i></span>
+          </div>
+          <p class="hub-start-note">Отмечай освоенные компетенции в разделе «Чек-лист» — прогресс сохранится в этом браузере.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="a-section" id="other" aria-labelledby="other-title">
-    <div class="a-wrap">
-      <p class="a-eyebrow">05 · рядом</p>
-      <h2 class="a-h2" id="other-title">Другие <span class="a-mark">треки</span></h2>
-      <div class="a-chips a-mt-20"><a class="a-chip a-chip-link" href="/stands/ai/m01-02.html">МДК.01.02 · Мобильные приложения с ИИ</a><a class="a-chip a-chip-link" href="/stands/ai/m01-03.html">МДК.01.03 · Тестирование программных модулей</a><a class="a-chip a-chip-link" href="/stands/ai/m02-01.html">МДК.02.01 · Управление и автоматизация БД</a><a class="a-chip a-chip-link" href="/stands/ai/m02-02.html">МДК.02.02 · Разработка и защита БД</a><a class="a-chip a-chip-link" href="/stands/ai/m03-01.html">МДК.03.01 · Сценарии обучения готовых моделей</a><a class="a-chip a-chip-link" href="/stands/ai/m03-02.html">МДК.03.02 · Интеграция ИИ в информационные системы</a><a class="a-chip a-chip-link" href="/stands/ai/m03-03.html">МДК.03.03 · Разработка промптов для ИИ</a></div>
+  <div class="hn-wrap">
+    <nav class="a-prac-nav" aria-label="Разделы трека">
+      <a href="#why">Зачем</a>
+      <a href="#route">Маршрут</a>
+      <a href="#theory">Теория</a>
+      <a href="#assistant">ИИ-помощник</a>
+      <a href="#practice">Практика</a>
+      <a href="#check">Чек-лист</a>
+      <a href="#next">Другие треки</a>
+    </nav>
+  </div>
+
+  <section class="hn-section hn-tone--plum" id="why" aria-labelledby="why-title">
+    <div class="hn-wrap">
+      <div class="hn-panel">
+        <div class="hn-head">
+          <div>
+            <p class="hn-eyebrow">01 · зачем это нужно</p>
+            <h2 class="hn-h2" id="why-title">Зачем это <span class="hn-mark">в работе</span></h2>
+          </div>
+        </div>
+        <p class="hn-lede">Представь, что ты в команде делаешь учебного помощника для колледжа. Бот в мессенджере, сайт и автотесты должны уметь спрашивать у модели ответ — но писать обращение к модели заново в каждом месте никто не хочет. Твоя задача — сделать один модуль, через который это будут делать все.</p>
+        <p class="hn-lede">Пока настоящую модель заменяет заглушка. Зато контракт функции, проверка входа, обработка ошибок и оформление кода — настоящие. Именно с таким модулем потом работают тесты и ревьюер.</p>
+        <div class="a-note a-mt-20">
+          <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#flag"></use></svg>
+          <p><strong>Результат трека:</strong> Рабочий модуль call_model с README, проверочными примерами и разбором ошибки из тренажёра.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hn-section hn-tone--olive" id="route" aria-labelledby="route-title">
+    <div class="hn-wrap">
+      <div class="hn-panel">
+        <div class="hn-head">
+          <div>
+            <p class="hn-eyebrow">02 · маршрут</p>
+            <h2 class="hn-h2" id="route-title">Как пройти <span class="hn-mark">этот трек</span></h2>
+            <p class="hn-lede">Один трек — примерно 2–3 часа. Шаги можно проходить подряд или возвращаться к нужному разделу: всё сохраняется в браузере.</p>
+          </div>
+          <span class="hub-chip">ПМ.01 · Код для ИИ</span>
+        </div>
+        <ol class="hn-steps">
+                    <li class="hn-step">
+            <span class="hn-step-num">01</span>
+            <span class="hn-step-icon"><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#compass"></use></svg></span>
+            <h3>Понять задачу</h3>
+            <p><strong>15 минут.</strong> Прочитай сценарий и выпиши: что приходит в функцию, что она возвращает и что считается ошибкой.</p>
+          </li>
+          <li class="hn-step">
+            <span class="hn-step-num">02</span>
+            <span class="hn-step-icon"><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg></span>
+            <h3>Разобрать примеры</h3>
+            <p><strong>20 минут.</strong> Изучи карточки теории: контракт, заглушка модели, чтение трассировки. Выпиши одно правило, которое применишь.</p>
+          </li>
+          <li class="hn-step">
+            <span class="hn-step-num">03</span>
+            <span class="hn-step-icon"><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#bolt"></use></svg></span>
+            <h3>Собрать модуль</h3>
+            <p><strong>60–80 минут.</strong> Выполни три задания практикума: контракт и валидация, надёжность и логи, оформление для напарника.</p>
+          </li>
+          <li class="hn-step">
+            <span class="hn-step-num">04</span>
+            <span class="hn-step-icon"><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#doc-check"></use></svg></span>
+            <h3>Проверить и разобрать</h3>
+            <p><strong>15 минут.</strong> Пройди вопросы на понимание, найди ошибку в тренажёре и сверь результат с чек-листом сдачи.</p>
+          </li>
+        </ol>
+        <div class="hn-steps-foot">
+          <span class="hub-chip">работа в паре приветствуется</span>
+          <a class="hn-link" href="#practice">Перейти к практике <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-right"></use></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hn-section hn-tone--steel" id="theory" aria-labelledby="theory-title">
+    <div class="hn-wrap">
+      <div class="hn-panel">
+        <div class="hn-head">
+          <div>
+            <p class="hn-eyebrow">03 · коротко о главном</p>
+            <h2 class="hn-h2" id="theory-title">Теория <span class="hn-mark">малыми порциями</span></h2>
+            <p class="hn-lede">Три карточки — база, без которой практика превращается в перебор. Каждый пункт пригодится в заданиях и тренажёре.</p>
+          </div>
+        </div>
+        <div class="a-grid a-grid-3">
+          <article class="a-card">
+            <div class="a-card-topline"><span>01 · контракт</span></div>
+            <h3 class="a-card-title">Контракт важнее кода</h3>
+            <p class="a-card-lede">Сначала договорись с собой и напарником, что функция получает и что возвращает. Только потом пиши строки.</p>
+            <ul class="a-step-list">
+              <li>Вход: строка query — текст запроса пользователя.</li>
+              <li>Выход: JSON-строка с полями query и answer.</li>
+              <li>Ошибка: пустой запрос, сбой сети или ответ модели не по схеме.</li>
+            </ul>
+          </article>
+          <article class="a-card">
+            <div class="a-card-topline"><span>02 · заглушка</span></div>
+            <h3 class="a-card-title">Зачем нужна заглушка модели</h3>
+            <p class="a-card-lede">Mock или stub имитирует интерфейс модели: возвращает заранее заданный ответ и не ходит в сеть.</p>
+            <ul class="a-step-list">
+              <li>Модуль можно проверять без ключей, интернета и оплаты запросов.</li>
+              <li>Ответы повторяются — тест не мигает.</li>
+              <li>Заглушку легко заменить на настоящий вызов модели позже.</li>
+            </ul>
+          </article>
+          <article class="a-card">
+            <div class="a-card-topline"><span>03 · ошибки</span></div>
+            <h3 class="a-card-title">Ошибка — часть контракта</h3>
+            <p class="a-card-lede">Пустой запрос отсекается до вызова модели, а сбой сети не роняет программу.</p>
+            <ul class="a-step-list">
+              <li>Проверяй вход в начале функции.</li>
+              <li>Оборачивай вызов в try/except и пиши причину в лог через logging.</li>
+              <li>Трассировку читай снизу вверх: последняя строка в твоём коде — место сбоя.</li>
+            </ul>
+          </article>
+        </div>
+        <div class="a-note a-mt-20">
+          <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#info"></use></svg>
+          <p><strong>Частая ошибка.</strong> Сначала написать код, а потом думать, что он должен возвращать. Выпиши вход, выход и ошибки до первой строки кода — сэкономишь час отладки.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hn-section hn-tone--ochre" id="assistant" aria-labelledby="assistant-title">
+    <div class="hn-wrap">
+      <div class="hn-panel">
+        <div class="hn-head">
+          <div>
+            <p class="hn-eyebrow">04 · ИИ-помощник</p>
+            <h2 class="hn-h2" id="assistant-title">Как пользоваться <span class="hn-mark">ИИ-помощником</span></h2>
+            <p class="hn-lede">Подойдёт любой доступный сервис — Алиса, DeepSeek, Qwen, Гигачат, ChatGPT и другие. Выбор за тобой; важнее, как ты ставишь задачу и проверяешь ответ.</p>
+          </div>
+          <span class="hub-chip">самостоятельность</span>
+        </div>
+        <ul class="hub-rules">
+        <li><span class="hub-rule-mark">01</span><div><strong>Сначала сам</strong><p>Десять минут пробуй без ИИ и запиши, что именно непонятно. Вопрос по делу экономит и время, и деньги.</p></div></li>
+        <li><span class="hub-rule-mark">02</span><div><strong>Проси объяснить, а не сделать</strong><p>Спрашивай «почему так», «проверь моё решение», «задай мне вопросы». Готовый ответ без понимания не засчитывается.</p></div></li>
+        <li><span class="hub-rule-mark">03</span><div><strong>Проверяй факты и код</strong><p>Запусти пример, сверь с ТЗ и источником, проверь крайние случаи. ИИ может ошибаться уверенно.</p></div></li>
+        <li><span class="hub-rule-mark">04</span><div><strong>Не отправляй личное</strong><p>ФИО, пароли, чужие документы и персональные данные оставляй вне чата с моделью.</p></div></li>
+      </ul>
+        <div class="a-grid">
+          <article class="a-card">
+            <div class="a-card-topline"><span>пример запроса</span></div>
+            <h3 class="a-card-title">Объяснить решение</h3>
+            <pre class="a-prac-example">Объясни, зачем в модуле call_model проверять пустой запрос до вызова модели. Приведи короткий пример на Python и назови ошибку, которая будет, если проверку убрать.</pre>
+          </article>
+          <article class="a-card">
+            <div class="a-card-topline"><span>пример запроса</span></div>
+            <h3 class="a-card-title">Проверить мой код</h3>
+            <pre class="a-prac-example">Проверь мой код функции call_model по контракту: вход — строка, выход — JSON с query и answer, пустой запрос — ошибка. Не переписывай код, а задай мне 3 вопроса о слабых местах.</pre>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hn-section hn-tone--clay" id="practice" aria-labelledby="practice-title">
+    <div class="hn-wrap">
+      <div class="hn-panel">
+        <div class="hn-head">
+          <div>
+            <p class="hn-eyebrow">05 · практика</p>
+            <h2 class="hn-h2" id="practice-title">Практикум <span class="hn-mark">трека</span></h2>
+            <p class="hn-lede">Проверь понимание, выполни задания по шагам с автопроверкой и пройди тренажёр. Ответы и прогресс сохраняются в этом браузере.</p>
+          </div>
+        </div>
+        <div class="a-prac-root" data-ai-lab="m01-01"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hn-section hn-tone--plum" id="check" aria-labelledby="check-title">
+    <div class="hn-wrap">
+      <div class="hn-panel">
+        <div class="hn-head">
+          <div>
+            <p class="hn-eyebrow">06 · чек-лист</p>
+            <h2 class="hn-h2" id="check-title">Чек-лист <span class="hn-mark">сдачи</span></h2>
+            <p class="hn-lede">Проверь результат по критериям и отметь освоенные компетенции. Если пункт не выполняется — вернись к теории или заданию.</p>
+          </div>
+          <span class="hub-chip">готовность</span>
+        </div>
+        <ul class="hub-rules">
+          <li><span class="hub-rule-mark">01</span><div><strong>Контракт описан до кода</strong><p>В README или docstring есть вход, выход и два варианта ошибок.</p></div></li>
+          <li><span class="hub-rule-mark">02</span><div><strong>Пустой запрос не уходит в модель</strong><p>Проверка стоит первой строкой функции и даёт понятное сообщение.</p></div></li>
+          <li><span class="hub-rule-mark">03</span><div><strong>Сбой сети не роняет программу</strong><p>Вызов обёрнут в try/except, причина пишется в лог через logging.</p></div></li>
+          <li><span class="hub-rule-mark">04</span><div><strong>Код понятен напарнику</strong><p>Есть type hints, docstring и понятные имена; напарник объясняет, что делает каждая строка.</p></div></li>
+        </ul>
+        <div class="a-mt-24">
+          <div class="a-meter-head a-mt-0">
+            <span>Мои компетенции</span>
+            <strong data-ai-pk-percent>0%</strong>
+          </div>
+          <div class="a-meter" data-ai-pk-meter><i></i></div>
+          <p class="a-pk-list-line" data-ai-pk-list>0 из 4 ПК</p>
+        </div>
+        <div class="a-track" data-ai-pk-root>
+          <label class="a-track-item a-track-stack">
+            <span class="a-track-grid-head"><input type="checkbox" data-ai-pk="1.1"><span class="a-track-code">ПК 1.1</span><span class="a-track-title">Формировать алгоритмы разработки модулей</span></span>
+            <span class="a-track-hint a-track-hint-flush">Разбирать ТЗ и планировать шаги до кода</span>
+          </label>
+          <label class="a-track-item a-track-stack">
+            <span class="a-track-grid-head"><input type="checkbox" data-ai-pk="1.2"><span class="a-track-code">ПК 1.2</span><span class="a-track-title">Разрабатывать программные модули по ТЗ</span></span>
+            <span class="a-track-hint a-track-hint-flush">Писать call_model и заглушку модели</span>
+          </label>
+          <label class="a-track-item a-track-stack">
+            <span class="a-track-grid-head"><input type="checkbox" data-ai-pk="1.3"><span class="a-track-code">ПК 1.3</span><span class="a-track-title">Оформлять код по требованиям</span></span>
+            <span class="a-track-hint a-track-hint-flush">Type hints, docstring, читаемые имена</span>
+          </label>
+          <label class="a-track-item a-track-stack">
+            <span class="a-track-grid-head"><input type="checkbox" data-ai-pk="1.5"><span class="a-track-code">ПК 1.5</span><span class="a-track-title">Отлаживать модули по трассировке</span></span>
+            <span class="a-track-hint a-track-hint-flush">Найти строку-источник и объяснить причину</span>
+          </label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hn-section hn-tone--olive" id="next" aria-labelledby="next-title">
+    <div class="hn-wrap">
+      <div class="hn-panel">
+        <div class="hn-head">
+          <div>
+            <p class="hn-eyebrow">07 · дальше</p>
+            <h2 class="hn-h2" id="next-title">Куда двигаться <span class="hn-mark">дальше</span></h2>
+            <p class="hn-lede">Можно перейти к следующему треку или открыть тот, что нужен для текущей задачи. Все треки курса — ниже.</p>
+          </div>
+        </div>
+        <div class="a-link-row">
+          <a class="hn-btn hn-btn--ghost hn-btn--sm" href="index.html">← К направлению</a>
+          <a class="hn-btn hn-btn--accent hn-btn--sm" href="m01-02.html">1.2 · Экран приложения с ИИ <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-right"></use></svg></a>
+          <a class="hn-link" href="index.html#pm01">К модулю «Код для ИИ»</a>
+        </div>
+        <h3 class="a-prac-sec-title a-mt-24">Все треки курса</h3>
+        <div class="a-chips">
+          <span class="a-chip a-chip--core" aria-current="page">1.1 · Модуль для вызова модели</span>
+          <a class="a-chip a-chip-link" href="m01-02.html">1.2 · Экран приложения с ИИ</a>
+          <a class="a-chip a-chip-link" href="m01-03.html">1.3 · Тестирование ИИ-модуля</a>
+          <a class="a-chip a-chip-link" href="m02-01.html">2.1 · Данные для ИИ: база и доступ</a>
+          <a class="a-chip a-chip-link" href="m02-02.html">2.2 · База знаний и SQL-практика</a>
+          <a class="a-chip a-chip-link" href="m03-01.html">3.1 · Обучение и оценка модели</a>
+          <a class="a-chip a-chip-link" href="m03-02.html">3.2 · Интеграция модели в продукт</a>
+          <a class="a-chip a-chip-link" href="m03-03.html">3.3 · Промпты и визуализация</a>
+        </div>
+      </div>
     </div>
   </section>
 </main>
@@ -248,10 +422,10 @@
 
 <script src="/assets/home-v19.js?v=9c714839" defer></script>
 <script src="/assets/sw-register.js?v=2f0015de" defer></script>
-<script src="/assets/ai-labs-1.js?v=919d94b5" defer></script>
+<script src="/assets/ai-labs-1.js?v=5670fd19" defer></script>
 <script src="/assets/ai-lab-sims.js?v=b0a5863f" defer></script>
 <script src="/assets/ai-lab-sims-2.js?v=e5b7c7cb" defer></script>
-<script src="/assets/ai-lab.js?v=b141afc5" defer></script>
+<script src="/assets/ai-lab.js?v=0f170d14" defer></script>
 <script src="/assets/ai-engine.js?v=3dda212e" defer></script>
 <script src="/assets/global-search.js?v=3ec0a23c" defer></script>
 </body>
