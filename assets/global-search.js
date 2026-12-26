@@ -52,7 +52,11 @@
       '<input id="site-search-input" type="search" autocomplete="off" placeholder="Поиск по сайту…" aria-describedby="site-search-status">' +
       '<button class="site-search-close" type="button" aria-label="Закрыть поиск">×</button></div>' +
       '<p class="site-search-status" id="site-search-status" role="status" aria-live="polite">Введите запрос — ищем по всем разделам сайта.</p>' +
-      '<ul class="site-search-results" role="list"></ul></div>';
+      '<ul class="site-search-results" role="list"></ul>' +
+      '<nav class="site-search-links" aria-label="Разделы сайта">' +
+      '<a href="/stands/index.html">Практика</a><a href="/explainers/index.html">Объяснения</a>' +
+      '<a href="/stands/glossary.html">Словарь</a><a href="/articles.html">Материалы</a>' +
+      '<a href="/faq.html">Справка</a><a href="/sitemap.html">Карта сайта</a></nav></div>';
     doc.body.appendChild(modal);
     input = modal.querySelector('#site-search-input');
     results = modal.querySelector('.site-search-results');

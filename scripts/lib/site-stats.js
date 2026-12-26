@@ -28,7 +28,7 @@ const SERVICE_PAGES = new Set([
   'stands/ops/crew-ops.html',
   'stands/methodology.html',
   'stands/ai/index.html',
-  /* трековые страницы ИИ-направления — обзоры МДК, а не отдельные работы */
+  /* трековые страницы ИИ-направления — обзоры треков, а не отдельные работы */
   'stands/ai/m01-01.html',
   'stands/ai/m01-02.html',
   'stands/ai/m01-03.html',

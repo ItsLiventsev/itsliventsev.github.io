@@ -193,14 +193,26 @@ function relatedBlock(ex) {
     <h2 id="ex-related-title">Что дальше</h2>
     <ul class="ex-related-list">
       ${items}
-      <li>
-        <a href="/explainers/index.html">
-          <strong>Все объяснения</strong>
-          <small>каталог моделей: адресация, службы, маршрутизация</small>
-        </a>
-      </li>
     </ul>
   </section>`;
+}
+
+function pagerBlock(ex) {
+  const idx = DATA.explainers.findIndex((item) => item.id === ex.id);
+  const prev = idx > 0 ? DATA.explainers[idx - 1] : null;
+  const next = idx >= 0 && idx < DATA.explainers.length - 1 ? DATA.explainers[idx + 1] : null;
+  const prevHtml = prev
+    ? `<a class="ex-pager-link" href="/${esc(prev.path)}"><span class="ex-pager-k">← предыдущая модель</span><span class="ex-pager-t">${esc(prev.title)}</span></a>`
+    : '<span class="ex-pager-link ex-pager-empty" aria-hidden="true"></span>';
+  const nextHtml = next
+    ? `<a class="ex-pager-link ex-pager-next" href="/${esc(next.path)}"><span class="ex-pager-k">следующая модель →</span><span class="ex-pager-t">${esc(next.title)}</span></a>`
+    : '<span class="ex-pager-link ex-pager-empty" aria-hidden="true"></span>';
+  const count = idx >= 0 ? `<span class="ex-pager-num">модель ${idx + 1} из ${DATA.explainers.length}</span>` : '';
+  return `<nav class="ex-pager" aria-label="Переход между объяснениями">
+    ${prevHtml}
+    <a class="ex-pager-home" href="/explainers/index.html">${count}<span class="ex-pager-t">Все объяснения</span></a>
+    ${nextHtml}
+  </nav>`;
 }
 
 function configIsland(payload) {
@@ -360,6 +372,7 @@ function modelPage(ex) {
         ${render(ex)}
         ${quizBlock(ex)}
         ${relatedBlock(ex)}
+        ${pagerBlock(ex)}
       </div>
     </div>
   </section>`

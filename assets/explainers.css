@@ -359,6 +359,44 @@
 .ex-related-list strong { font-size: var(--u-fs-sm); }
 .ex-related-list small { color: var(--u-muted); font-size: var(--u-fs-xs); }
 
+/* ─── Пейджер между моделями ─── */
+
+.ex-pager {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: var(--u-s3);
+  align-items: stretch;
+  margin-block-start: var(--u-s5);
+  padding-block-start: var(--u-s4);
+  border-block-start: 1px solid var(--u-line);
+}
+.ex-pager-link, .ex-pager-home {
+  display: grid;
+  gap: 2px;
+  padding: var(--u-s3) 0;
+  color: var(--u-ink);
+  text-decoration: none;
+}
+.ex-pager-link:hover .ex-pager-t, .ex-pager-home:hover .ex-pager-t { color: var(--u-accent); }
+.ex-pager-next { text-align: end; }
+.ex-pager-home {
+  align-self: center;
+  justify-items: center;
+  padding: var(--u-s2) var(--u-s3);
+  border-radius: var(--u-r-md);
+  transition: background var(--u-dur-1) var(--u-ease);
+}
+.ex-pager-home:hover { background: color-mix(in srgb, var(--u-accent) 7%, transparent); }
+.ex-pager-k, .ex-pager-num {
+  font-family: var(--u-font-mono);
+  font-size: var(--u-fs-2xs);
+  letter-spacing: var(--u-ls-mono);
+  text-transform: uppercase;
+  color: var(--u-muted);
+}
+.ex-pager-t { font-size: var(--u-fs-sm); font-weight: 650; line-height: 1.35; transition: color var(--u-dur-1) var(--u-ease); }
+.ex-pager-empty { visibility: hidden; }
+
 /* ─── Каталог: «как устроено» ─── */
 
 .ex-how { padding: var(--u-card-pad); border: 1px solid var(--u-line); border-radius: var(--u-r-lg); background: var(--u-surface); }
@@ -399,6 +437,13 @@
 .ex-embed-note { color: var(--u-muted); font-size: var(--u-fs-xs); }
 
 /* ─── Адаптив ─── */
+
+@media (max-width: 640px) {
+  .ex-pager { grid-template-columns: minmax(0, 1fr); }
+  .ex-pager-next { text-align: start; }
+  .ex-pager-home { order: -1; justify-items: start; padding: 0; }
+  .ex-pager-empty { display: none; }
+}
 
 @media (max-width: 900px) {
   .ex-showcase { grid-template-columns: minmax(0, 1fr); }
