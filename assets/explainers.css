@@ -166,9 +166,9 @@
 }
 .ex-toc-link:hover { color: var(--ex-accent); }
 .ex-read-btn { width: 100%; }
-.ex-theory-main { display: grid; gap: var(--hn-sp-5); min-width: 0; max-width: 900px; }
+.ex-theory-main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--hn-sp-5); min-width: 0; max-width: 900px; }
 .ex-panel {
-  display: grid; gap: var(--hn-sp-3); padding: var(--hn-sp-5);
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--hn-sp-3); min-width: 0; width: 100%; padding: var(--hn-sp-5);
   border: 1px solid var(--hn-line); border-radius: var(--hn-r-lg);
   background: var(--hn-surface); color: var(--hn-ink);
   scroll-margin-top: 84px;
@@ -184,15 +184,15 @@
 .ex-subhead { margin: var(--hn-sp-2) 0 0; font-family: var(--hn-font); font-size: var(--hn-fs-h4); font-weight: 700; line-height: 1.3; }
 
 /* ─── Проза ─── */
-.ex-prose { max-width: 72ch; color: var(--hn-ink); font-size: 1rem; line-height: 1.66; overflow-wrap: anywhere; }
-.ex-prose > * { margin: 0; }
+.ex-prose { max-width: min(100%, 72ch); min-width: 0; color: var(--hn-ink); font-size: 1rem; line-height: 1.66; overflow-wrap: anywhere; }
+.ex-prose > * { margin: 0; min-width: 0; max-width: 100%; }
 .ex-prose > * + * { margin-top: var(--hn-sp-4); }
 .ex-prose p { color: var(--hn-ink); }
 .ex-prose a { color: var(--ex-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .ex-prose a:hover { color: var(--hn-ink); }
 .ex-prose strong { font-weight: 700; }
 .ex-prose code { padding: 2px 6px; border-radius: 6px; background: var(--hn-sunk); color: var(--hn-ink); font-family: var(--hn-mono); font-size: .9em; }
-.ex-prose pre.ex-code { overflow-x: auto; padding: var(--hn-sp-4); border: 1px solid var(--hn-line); border-radius: var(--hn-r-md); background: var(--hn-sunk); font-family: var(--hn-mono); font-size: 13px; line-height: 1.6; tab-size: 2; }
+.ex-prose pre.ex-code { max-width: 100%; min-width: 0; overflow-x: auto; padding: var(--hn-sp-4); border: 1px solid var(--hn-line); border-radius: var(--hn-r-md); background: var(--hn-sunk); font-family: var(--hn-mono); font-size: 13px; line-height: 1.6; tab-size: 2; }
 .ex-prose pre.ex-code code { display: block; padding: 0; border: 0; background: transparent; white-space: pre; font-size: inherit; }
 .ex-prose .ex-list { padding-left: var(--hn-sp-5); }
 .ex-prose .ex-list li + li { margin-top: var(--hn-sp-2); }
@@ -204,7 +204,7 @@
 .ex-quote > * { margin: 0; }
 .ex-quote > * + * { margin-top: var(--hn-sp-2); }
 .ex-mark { color: var(--hn-ink); font-weight: 600; border-bottom: 1px dashed color-mix(in srgb, var(--ex-accent) 60%, var(--hn-line)); }
-.ex-table-wrap { overflow-x: auto; border: 1px solid var(--hn-line); border-radius: var(--hn-r-md); background: var(--hn-bg); }
+.ex-table-wrap { max-width: 100%; min-width: 0; overflow-x: auto; border: 1px solid var(--hn-line); border-radius: var(--hn-r-md); background: var(--hn-bg); }
 .ex-table { width: 100%; border-collapse: collapse; font-size: 14px; }
 .ex-table th, .ex-table td { padding: var(--hn-sp-2) var(--hn-sp-3); border-bottom: 1px solid var(--hn-line); text-align: left; vertical-align: top; }
 .ex-table thead th { color: var(--hn-muted); font-family: var(--hn-mono); font-size: var(--hn-fs-caption); letter-spacing: .04em; text-transform: uppercase; font-weight: 600; }
