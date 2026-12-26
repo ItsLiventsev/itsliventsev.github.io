@@ -34,7 +34,6 @@ const withinLayoutTolerance = (expected, actual) => Math.abs(actual - expected) 
         await page.route('https://api.github.com/**', (r) => r.abort());
         const response = await page.goto(base + route, { waitUntil: 'load' });
         assert(response && response.ok(), route + ': navigation failed');
-        await page.evaluate(() => Promise.resolve(document.fonts && document.fonts.ready));
         await page.waitForTimeout(120);
         const metrics = await page.evaluate(() => {
           const box = (selector) => {
