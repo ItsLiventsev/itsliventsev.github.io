@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QDZAOj1RigshVNF+0yc8VzGi+5w174hZ4ECa+Zo0kS0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://itsliventsev.github.io; font-src 'self'; connect-src 'self' https://api.github.com https://github.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#000000");}}catch(e){}})();</script>
+<title>Сканированные документы и OCR — теория</title>
+<meta name="description" content="Превратить бумажные документы (договоры, сканы, чеки) в редактируемый текст/PDF, чтобы их можно было искать, цитировать и переиспользовать.">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/home-v19.css?v=6196bb78">
+<link rel="stylesheet" href="/assets/explainers.css?v=08ed2d0a">
+<link rel="stylesheet" href="/assets/global-search.css?v=b0953ed3">
+  <!-- SEO:AUTO:START -->
+  <link rel="canonical" href="https://itsliventsev.github.io/explainers/ofis/02-ocr.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="https://itsliventsev.github.io/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itsliventsev">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Сканированные документы и OCR — теория">
+  <meta property="og:description" content="Превратить бумажные документы (договоры, сканы, чеки) в редактируемый текст/PDF, чтобы их можно было искать, цитировать и переиспользовать.">
+  <meta property="og:url" content="https://itsliventsev.github.io/explainers/ofis/02-ocr.html">
+  <meta property="og:image" content="https://itsliventsev.github.io/assets/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Сканированные документы и OCR — теория">
+  <meta name="twitter:description" content="Превратить бумажные документы (договоры, сканы, чеки) в редактируемый текст/PDF, чтобы их можно было искать, цитировать и переиспользовать.">
+  <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Сканированные документы и OCR — теория","description":"Превратить бумажные документы (договоры, сканы, чеки) в редактируемый текст/PDF, чтобы их можно было искать, цитировать и переиспользовать.","url":"https://itsliventsev.github.io/explainers/ofis/02-ocr.html","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"itsliventsev","url":"https://itsliventsev.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"explainers","item":"https://itsliventsev.github.io/explainers.html"},{"@type":"ListItem","position":3,"name":"Сканированные документы и OCR — теория","item":"https://itsliventsev.github.io/explainers/ofis/02-ocr.html"}]}</script>
+  <!-- SEO:AUTO:END -->
+</head>
+<body class="hn ex-page ex-tone--clay">
+<a class="hn-skip" href="#content">перейти к содержанию</a>
+<header class="hn-header" data-hn-header>
+  <div class="hn-wrap hn-header-inner">
+    <a class="hn-brand" href="/">itsliventsev</a>
+    <nav class="hn-nav" aria-label="Разделы сайта">
+      <a href="/stands/index.html">Практика</a>
+      <a href="/#how">Как учиться</a>
+      <a href="/explainers/index.html" aria-current="true">Теория</a>
+      <a href="/projects.html">Проекты</a>
+      <a href="/feed.html">Лента</a>
+    </nav>
+    <div class="hn-header-actions">
+      <a class="hn-btn hn-btn--accent hn-btn--sm hn-header-cta hn-tone--ink" href="/stands/index.html#universes">Начать учиться</a>
+      <button class="hn-iconbtn hn-theme" type="button" data-hn-theme aria-pressed="false" aria-label="Включить тёмную тему">
+        <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
+        <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
+      </button>
+      <button class="hn-iconbtn hn-menu-btn" type="button" data-hn-menu-open aria-expanded="false" aria-controls="hn-mobile" aria-label="Открыть меню">
+        <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
+    <a href="/stands/index.html">Практика <span aria-hidden="true">→</span></a>
+    <a href="/#how">Как учиться <span aria-hidden="true">→</span></a>
+    <a href="/explainers/index.html" aria-current="true">Теория <span aria-hidden="true">→</span></a>
+    <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
+    <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
+      <a href="/archive.html">Архив</a>
+      <a href="/faq.html">Вопросы и ответы</a>
+      <a href="/about.html">О себе</a>
+    </div>
+    <a class="hn-btn hn-btn--accent hn-mobile-cta" href="/stands/index.html#universes">Начать учиться</a>
+  </nav>
+</header>
+<main id="content" data-ex-topic="ofis-02-ocr" data-ex-title="Сканированные документы и OCR">
+  <div class="ex-readbar" aria-hidden="true"><i data-ex-progress></i></div>
+  <section class="ex-hero ex-tone--clay hn-band--surface" id="top" aria-labelledby="ex-title">
+  <div class="hn-wrap">
+    <nav class="ex-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/ofis/index.html">ОфисПолис</a><span aria-hidden="true">/</span><span aria-current="page">Сканированные документы и OCR</span></nav>
+    <p class="hn-badge"><i aria-hidden="true"></i>теория · ОфисПолис · 01 Понять</p>
+    <h1 class="ex-title" id="ex-title">Сканированные документы и OCR</h1>
+    <p class="ex-lede">Превратить бумажные документы (договоры, сканы, чеки) в редактируемый текст/PDF, чтобы их можно было искать, цитировать и переиспользовать.</p>
+    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>2 ч по программе</li><li>≈ 10 мин чтения</li><li>8 источников</li></ul>
+  </div>
+</section>
+  <section class="ex-section" aria-label="Материал темы">
+    <div class="hn-wrap ex-theory-layout">
+      <aside class="ex-toc" aria-label="Содержание темы">
+        <p class="ex-eyebrow">содержание</p>
+        <p class="ex-toc-progress"><span data-ex-progress-label>0%</span> прочитано</p>
+        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#people">Ключевые люди / стандарты</a><a class="ex-toc-link" href="#how">Как работает</a><a class="ex-toc-link" href="#formulas">Формулы / числа</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#example">Worked example</a><a class="ex-toc-link" href="#sources">Источники</a><a class="ex-toc-link" href="#check-table">Проверочная таблица</a><a class="ex-toc-link" href="#practice">Практика и закрепление</a></nav>
+        <button class="hn-btn hn-btn--ghost hn-btn--sm ex-read-btn" type="button" data-ex-complete aria-pressed="false">Отметить изученной</button>
+      </aside>
+      <div class="ex-theory-main">
+<section class="hn-panel ex-panel ex-panel--goal" id="why" aria-labelledby="h-why">
+  <h2 class="ex-panel-title" id="h-why">Зачем</h2>
+  <div class="ex-prose"><p>Превратить бумажные документы (договоры, сканы, чеки) в редактируемый текст/PDF, чтобы их можно было искать, цитировать и переиспользовать.</p></div>
+</section>
+<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
+  <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
+  <div class="ex-prose"><p>Распознавание печатного текста машиной — задача старше персонального компьютера. Ранние оптические системы <span class="ex-mark">1950</span>–<span class="ex-mark">1960</span>‑х годов читали только шрифты специальной формы и работали с узким кругом символов (штрихкоды, банковские документы). Перелом наступил в <span class="ex-mark">1970</span>‑е: Рэймонд Курцвейл (Raymond Kurzweil) со своей компанией Kurzweil Computer Products в <span class="ex-mark">1974</span> году представил систему чтения текста с любым шрифтом, а в <span class="ex-mark">1976</span> году — «машину чтения для слепых» (Kurzweil Reading Machine), которая вслух читала печатные книги. Это показало, что OCR (optical character recognition, оптическое распознавание символов) может быть полезен не только узким ведомствам, но и людям.</p>
+<p>Открытым стандартом де‑факто для OCR стал <strong>Tesseract</strong>. Он был разработан в Hewlett‑Packard в <span class="ex-mark">1985</span>–<span class="ex-mark">1994</span> годах как внутренний движок для сканеров, а в <span class="ex-mark">2005</span> году HP открыла его исходный код под лицензией Apache 2.0. В <span class="ex-mark">2006</span> году проект взяла под крыло Google: появились поддержка множества языков, обучение на пользовательских данных, утилиты для тренировки. В версии 4.0 (октябрь <span class="ex-mark">2018</span>) к старому «символьному» движку добавился нейросетевой движок на основе рекуррентных сетей LSTM (long short‑term memory), распознающий сразу целые строки; это заметно повысило точность на неидеальных сканах. Ветка 5.x (актуальная на <span class="ex-mark">2024</span>–<span class="ex-mark">2026</span> годы) развивает LSTM‑движок и сохраняет старый как режим совместимости. Параллельно развивались коммерческие продукты (ABBYY FineReader, вышедший в <span class="ex-mark">1990</span>‑е) и облачные сервисы (Google Cloud Vision, Azure AI Vision).</p>
+<p>Метрики CER и WER пришли в OCR из распознавания речи и оценки машинного перевода: это нормированное расстояние редактирования (Levenshtein edit distance) — минимальное число вставок, замен и удалений символов/слов, чтобы превратить распознанный текст в эталон.</p></div>
+</section>
+<section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
+  <h2 class="ex-panel-title" id="h-definition">Определение</h2>
+  <div class="ex-prose"><p>OCR (Optical Character Recognition) — распознавание изображения текста машиной. Пайплайн: скан → предобработка (deskewing, шум, порог) → сегментация на символы → распознавание движком → постобработка. Точность измеряется двумя метриками: CER (character error rate) и WER (word error rate) — вставки/замены/удаления; обе вычисляются через стандартную формулу edit distance.</p>
+<p>Уточним границы. <strong>OCR в узком смысле</strong> превращает пиксели в символы. <strong>OCR в инженерном смысле</strong> — это ещё и анализ макета (layout analysis): поиск колонок, таблиц, заголовков, колонтитулов, определение порядка чтения. <strong>PDF с распознанным текстом</strong> (searchable PDF / PDF с текстовым слоем) — результат, где исходная картинка страницы сохранена, а поверх неё невидимо наложен текстовый слой (обычно со скрытым рендером в режиме invisible text, <code>Tr 3</code> в PDF), поэтому страница выглядит как скан, но по ней работает поиск и копирование. <strong>hOCR</strong> и <strong>ALTO XML</strong> — открытые форматы сохранения результата с координатами слов. Важное различие: OCR ≠ рукописный ввод (HTR, handwriting text recognition) — рукописный текст распознаётся заметно хуже печатного, и Tesseract для него не предназначен.</p></div>
+</section>
+<div class="ex-microcheck">
+  <p class="ex-eyebrow">микропроверка</p>
+  <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="Optical Character Recognition, распознавание изображения текста машиной" id="q-0">
+  <p class="ex-quiz-q">Что означает «OCR»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="Optical Character Recognition, распознавание изображения текста машиной">Optical Character Recognition, распознавание изображения текста машиной</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="выравнивание наклона сканированной страницы">выравнивание наклона сканированной страницы</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="Character Error Rate = (S+D+I)/N символов">Character Error Rate = (S+D+I)/N символов</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="скан + невидимый текстовый слой поверх">скан + невидимый текстовый слой поверх</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>Optical Character Recognition, распознавание изображения текста машиной</p></details>
+</div>
+</div>
+<section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
+  <h2 class="ex-panel-title" id="h-people">Ключевые люди / стандарты</h2>
+  <div class="ex-prose"><ul class="ex-list"><li><strong>Рэймонд Курцвейл (Raymond Kurzweil)</strong> — пионер omni‑font OCR (<span class="ex-mark">1974</span>) и машины чтения для слепых (<span class="ex-mark">1976</span>).</li><li><strong>Tesseract (HP Labs, <span class="ex-mark">1985</span>–<span class="ex-mark">1994</span>)</strong> — открыт в <span class="ex-mark">2005</span> году (Apache 2.0), развивается сообществом и Google с <span class="ex-mark">2006</span>; Tesseract 4.0 (<span class="ex-mark">2018</span>) — LSTM‑движок; 5.x — актуальная ветка.</li><li><strong>ABBYY FineReader</strong> — коммерческий лидер настольного OCR (с <span class="ex-mark">1990</span>‑х), известен качеством на русских документах.</li><li><strong>Google Docs OCR / Google Cloud Vision / Azure AI Vision</strong> — облачные сервисы с OCR‑API.</li><li><strong>PDF (<span class="ex-mark">ISO 32000</span>)</strong> — формат, в котором хранится текстовый слой; hOCR/ALTO — форматы разметки результата.</li><li><strong>Нормированное расстояние редактирования (Levenshtein distance, <span class="ex-mark">1965</span>)</strong> — математическая основа CER/WER; в OCR пришло из оценок ASR/MT.</li></ul></div>
+</section>
+<section class="hn-panel ex-panel" id="how" aria-labelledby="h-how">
+  <h2 class="ex-panel-title" id="h-how">Как работает</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li>Сканировать документ в PDF с разрешением ≥ 300 dpi, оттенки серого или 24-бит бит</li><li>Прогнать OCR (Tesseract rus + eng)</li><li>Проверить метрики CER/WER по сравнению с эталоном</li><li>Исправить «ошибочные» места (ё/е, 0/O, 1/l/I, цифры в номерах)</li><li>Сохранить результат (PDF с копируемым текстом + текст/.docx)</li></ol>
+<p><strong>Что реально происходит на каждом шаге и почему так.</strong></p>
+<ul class="ex-list"><li><strong>Разрешение (DPI).</strong> 300 dpi — практический минимум для мелкого печатного текста: при 300 dpi строка кегля 10 pt имеет высоту около 40 пикселей, и буквы различимы. При 150 dpi та же строка — около 20 пикселей, а тонкие штрихи «ё» и «е», «1» и «l» сливаются. Почему скан «в оттенках серого» часто лучше цветного: для текста важна яркость, а не цвет; цветной скан втрое тяжелее и не даёт выигрыша в точности. Бинаризация (порог) переводит серое в чёрное/белое: ошибка порога «съедает» тонкие штрихи, поэтому современные движки умеют работать и по серому, а адаптивный порог (метод Оцу) подбирает порог по гистограмме яркости.</li><li><strong>Предобработка.</strong> Deskew (выравнивание наклона) — если лист сдвинут на 2°, за 30 строк строки «уезжают» вниз на ~ (30 × высота строки × sin 2°) и сегментация сбивается; угол оценивают по проекциям или преобразованию Хафа. Удаление шума (медианный фильтр) убирает пылинки, не трогая буквы. Обрезка полей уменьшает лишнюю работу.</li><li><strong>Сегментация и распознавание.</strong> Tesseract 4/5 ищет строки (line finding), затем LSTM‑сеть читает изображение строки по пикселям последовательно слева направо, выдавая символы; языковая модель (словарь частот для <code>rus</code>) исправляет маловероятные сочетания. В режиме совместимости (legacy, <code>--oem 0</code>) работает старый конвейер: бинаризация → компоненты связности → кластеризация глифов → сопоставление с прототипами.</li><li><strong>Языковые данные.</strong> Русский требует <code>rus.traineddata</code>; для смешанного текста используют <code>-l rus+eng</code>. Если в одном файле несколько языков, движок может выбрать неверный язык для латинских слов и получить «кириллические» ошибки — отсюда правило <code>rus+eng</code>.</li><li><strong>Постобработка.</strong> Замена типичных пар (<code>0</code>↔<code>O</code>, <code>1</code>↔<code>l</code>↔<code>I</code>, <code>ё</code>↔<code>е</code>), словарная проверка, сверка чисел с контекстом (ИНН, БИК, даты). Здесь важен человеческий контроль: цифры в реквизитах и подписи нельзя принимать на веру.</li></ul>
+<pre class="ex-code" tabindex="0"><code># пример команды Tesseract с русским и английским
+tesseract scan.pdf out -l rus+eng --dpi 300 txt</code></pre></div>
+</section>
+<div class="ex-microcheck">
+  <p class="ex-eyebrow">микропроверка</p>
+  <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="Character Error Rate = (S+D+I)/N символов" id="q-1">
+  <p class="ex-quiz-q">Что означает «CER»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="Optical Character Recognition, распознавание изображения текста машиной">Optical Character Recognition, распознавание изображения текста машиной</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="Long Short-Term Memory — нейросеть, читающая строку в Tesseract 4/5">Long Short-Term Memory — нейросеть, читающая строку в Tesseract 4/5</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="скан + невидимый текстовый слой поверх">скан + невидимый текстовый слой поверх</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="Character Error Rate = (S+D+I)/N символов">Character Error Rate = (S+D+I)/N символов</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>Character Error Rate = (S+D+I)/N символов</p></details>
+</div>
+</div>
+<section class="hn-panel ex-panel" id="formulas" aria-labelledby="h-formulas">
+  <h2 class="ex-panel-title" id="h-formulas">Формулы / числа</h2>
+  <div class="ex-prose"><pre class="ex-code" tabindex="0"><code>WER = (S + D + I) / N_слов
+CER = (S + D + I) / N_символов
+Accuracy ≈ (1 − CER) × 100%</code></pre>
+<p>Где S (substitutions) — замены, D (deletions) — пропуски, I (insertions) — лишние символы/слова, N — число единиц в эталоне. Важно: ошибки считаются по оптимальному выравниванию (динамическое программирование, редакционное расстояние Левенштейна), а не «глазами». WER может превышать 100%, если вставок много, — это нормально для формулы.</p>
+<p><strong>Worked example:</strong> скан договора на 10 страниц ≈ 1 200 слов, ≈ 8 500 символов. Результат Tesseract: S=38, D=9, I=5. WER = 52/1200 ≈ 4.3%, CER = 52/8500 ≈ 0.61%, accuracy ≈ 99.4%.</p></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
+  <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li>Скан с разрешением &lt;150 dpi → движок путает символы</li><li>Неисправленный наклон листа → строки «улетают»</li><li>Доверить OCR без вычитки → ошибки в цифрах и подписях</li><li>Игнорирование ё/е, 1/l/I, 0/O/o</li><li>Не проверить результат по референсу</li></ol>
+<p class="ex-note"><strong>Как правильно:</strong></p>
+<ul class="ex-list"><li>150 dpi → пересканировать в 300 dpi (для мелкого шрифта — 400 dpi); не «апскейлить» картинку — растягивание пикселей не добавляет информации.</li><li>Наклон → включить оценку наклона (в Tesseract для этого есть утилита/параметры предобработки) или выровнять скан в редакторе; после выравнивания перепроверить границы строк.</li><li>Слепая вера → обязательно вычитывать хотя бы числа, имена, даты и суммы; сверять с оригиналом; для партий документов строить выборку и считать CER/WER по 10–20 страницам.</li><li>Похожие символы → задавать словари и списки ожидаемых сущностей (например, «ИНН — 10 цифр»), прогонять постобработку по регулярным выражениям и вручную подтверждать.</li><li>Нет референса → хранить эталонный вручную набранный фрагмент (golden set) из 1–2 страниц, по нему считать метрики до и после настройки.</li></ul></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--example" id="example" aria-labelledby="h-example">
+  <h2 class="ex-panel-title" id="h-example">Worked example</h2>
+  <div class="ex-prose"><p>Скан договора: 10 страниц, 1 200 слов, 8 500 символов. Результат Tesseract: S=38, D=9, I=5. WER ≈ 4.3%, CER ≈ 0.61%. Вычитываем цифры и подписи — ручная правка 5–10% слов.</p>
+<p>Дополним расчётом «сколько это в минутах». Пусть оператор вычитывает страницу за 3 минуты при сплошной проверке: 10 страниц = 30 минут. Если же проверить только критичные поля (реквизиты, суммы, даты, ФИО, подписи) — обычно 8–12 полей на договор, — это примерно 5–8 минут на документ. При CER 0.61% на 8 500 символах ожидается около 52 ошибочных знаков, но большая их часть приходится на длинные слова, которые читаются контекстом; критичны единичные ошибки в цифрах. Вывод: OCR не отменяет вычитку, а переносит её труд с набора текста на проверку фактов.</p>
+<p>Ещё пример — как выбрать порог приёмки: при CER ≤ 1% и WER ≤ 5% документ считается пригодным для поиска и цитирования; при CER 2–5% — только после вычитки; при CER &gt; 5% — пересканировать или сменить модель/язык. Это инженерная эвристика, а не норма стандарта.</p></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--sources" id="sources" aria-labelledby="h-sources">
+  <h2 class="ex-panel-title" id="h-sources">Источники</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li><a href="https://www.docsumo.com/blog/ocr-accuracy" target="_blank" rel="noopener noreferrer">OCR Accuracy: How to Measure (CER, WER) — Docsumo</a></li><li><a href="https://ai-manual.ru/article/sravnenie-open-source-ocr-dvizhkov-dlya-russkih-dokumentov-kak-myi-testirovali-tesseract-easyocr-i-drugie" target="_blank" rel="noopener noreferrer">OCR in <span class="ex-mark">2025</span>: Tesseract 5.5, CER/WER — AiManual (RU)</a></li><li><a href="https://www.researchgate.net/publication/310645810_OCR_as_a_Service_An_Experimental_Evaluation_of_Google_Docs_OCR_Tesseract_ABBYY_FineReader_and_Transym" target="_blank" rel="noopener noreferrer">OCR as a Service: Google Docs OCR, Tesseract, ABBYY FineReader — ResearchGate</a></li><li><a href="https://github.com/tesseract-ocr/tesseract" target="_blank" rel="noopener noreferrer">tesseract-ocr/tesseract — официальный репозиторий, README и история проекта</a></li><li><a href="https://tesseract-ocr.github.io/tessdoc/" target="_blank" rel="noopener noreferrer">Tesseract User Manual (tessdoc) — официальная документация</a></li><li><a href="https://en.wikipedia.org/wiki/Optical_character_recognition" target="_blank" rel="noopener noreferrer">Optical character recognition — Википедия (история OCR)</a></li><li><a href="https://en.wikipedia.org/wiki/Levenshtein_distance" target="_blank" rel="noopener noreferrer">Levenshtein distance — Википедия (основа CER/WER)</a></li><li><a href="https://www.docsumo.com/blog/optical-character-recognition-history" target="_blank" rel="noopener noreferrer">History of OCR Technology: From <span class="ex-mark">1914</span> to Document AI — Docsumo</a></li></ol></div>
+</section>
+<section class="hn-panel ex-panel" id="check-table" aria-labelledby="h-check-table">
+  <h2 class="ex-panel-title" id="h-check-table">Проверочная таблица</h2>
+  <div class="ex-prose"><div class="ex-table-wrap"><table class="ex-table"><thead><tr><th scope="col">Термин</th><th scope="col">Значение</th></tr></thead><tbody><tr><td>OCR</td><td>Optical Character Recognition, распознавание изображения текста машиной</td></tr><tr><td>CER</td><td>Character Error Rate = (S+D+I)/N символов</td></tr><tr><td>WER</td><td>Word Error Rate = (S+D+I)/N слов</td></tr><tr><td>LSTM</td><td>Long Short-Term Memory — нейросеть, читающая строку в Tesseract 4/5</td></tr><tr><td>Searchable PDF</td><td>скан + невидимый текстовый слой поверх</td></tr><tr><td>Deskew</td><td>выравнивание наклона сканированной страницы</td></tr></tbody></table></div></div>
+</section>
+<section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">
+  <p class="ex-eyebrow">закрепление</p>
+  <h2 class="ex-panel-title" id="h-practice">Практика и закрепление</h2>
+  <p class="ex-practice-lead">Проверьте понимание, объясните тему своими словами и запланируйте возврат к ней.</p>
+  <div class="ex-practice-block">
+  <h3 class="ex-subhead">Проверьте себя</h3>
+  <div class="ex-quiz"><div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="Word Error Rate = (S+D+I)/N слов" id="q-100">
+  <p class="ex-quiz-q">Что означает «WER»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="скан + невидимый текстовый слой поверх">скан + невидимый текстовый слой поверх</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="Character Error Rate = (S+D+I)/N символов">Character Error Rate = (S+D+I)/N символов</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="Word Error Rate = (S+D+I)/N слов">Word Error Rate = (S+D+I)/N слов</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="выравнивание наклона сканированной страницы">выравнивание наклона сканированной страницы</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>Word Error Rate = (S+D+I)/N слов</p></details>
+</div>
+<div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="Long Short-Term Memory — нейросеть, читающая строку в Tesseract 4/5" id="q-101">
+  <p class="ex-quiz-q">Что означает «LSTM»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="Word Error Rate = (S+D+I)/N слов">Word Error Rate = (S+D+I)/N слов</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="Long Short-Term Memory — нейросеть, читающая строку в Tesseract 4/5">Long Short-Term Memory — нейросеть, читающая строку в Tesseract 4/5</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="выравнивание наклона сканированной страницы">выравнивание наклона сканированной страницы</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="Character Error Rate = (S+D+I)/N символов">Character Error Rate = (S+D+I)/N символов</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>Long Short-Term Memory — нейросеть, читающая строку в Tesseract 4/5</p></details>
+</div></div>
+</div>
+<div class="ex-practice-block">
+  <h3 class="ex-subhead">Мини-игра: сопоставьте пары</h3>
+  <div class="ex-game" data-ex-game hidden>
+    <p class="ex-game-hint">Выберите термин, затем подходящее значение.</p>
+    <div class="ex-game-cols">
+      <div class="ex-game-col" data-ex-game-terms></div>
+      <div class="ex-game-col" data-ex-game-values></div>
+    </div>
+    <p class="ex-game-status" data-ex-game-status aria-live="polite"></p>
+  </div>
+  <div data-ex-pairs hidden><span data-term="OCR" data-value="Optical Character Recognition, распознавание изображения текста машиной"></span><span data-term="CER" data-value="Character Error Rate = (S+D+I)/N символов"></span><span data-term="WER" data-value="Word Error Rate = (S+D+I)/N слов"></span><span data-term="LSTM" data-value="Long Short-Term Memory — нейросеть, читающая строку в Tesseract 4/5"></span></div>
+</div>
+<div class="ex-practice-block ex-self">
+  <h3 class="ex-subhead">Объясни своими словами</h3>
+  <label class="ex-label" for="ex-self-ofis-02-ocr">Коротко объясните тему «Сканированные документы и OCR» в 3 предложениях — без подсказок.</label>
+  <textarea class="ex-textarea" id="ex-self-ofis-02-ocr" rows="4" data-ex-self placeholder="Своими словами: что это, как работает и где используется…"></textarea>
+  <p class="ex-save" data-ex-self-status aria-live="polite"></p>
+</div>
+<div class="ex-practice-block">
+  <h3 class="ex-subhead">Чек-лист самопроверки</h3>
+  <div class="ex-checklist" data-ex-checklist><label class="ex-check"><input type="checkbox" data-ex-check="0"><span>интерактивное задание «выдели ошибки OCR» — 10 строк, автоматическая проверка кликов и пояснение к каждой ошибке</span></label><label class="ex-check"><input type="checkbox" data-ex-check="1"><span>7 карточек-перевёртышей по OCR-терминам, отметки «знаю/повторить»</span></label><label class="ex-check"><input type="checkbox" data-ex-check="2"><span>разрешение ≥300 dpi</span></label><label class="ex-check"><input type="checkbox" data-ex-check="3"><span>CER &lt; 5%</span></label><label class="ex-check"><input type="checkbox" data-ex-check="4"><span>цифры/подписи проверены</span></label></div>
+</div>
+<div class="ex-practice-block ex-review" data-ex-review hidden>
+  <h3 class="ex-subhead">Вернуться к теме</h3>
+  <p class="ex-review-lead">Интервальное повторение: вернитесь к теме через 1, 3, 7 или 14 дней.</p>
+  <div class="ex-review-actions">
+    <button class="hn-btn hn-btn--ghost hn-btn--sm ex-review-btn" type="button" data-ex-review-step="again">Повторить через 1 день</button>
+    <button class="hn-btn hn-btn--ghost hn-btn--sm ex-review-btn" type="button" data-ex-review-step="good">Знаю — дальше</button>
+  </div>
+  <p class="ex-review-status" data-ex-review-status aria-live="polite"></p>
+</div>
+<details class="ex-details ex-ideas">
+  <summary>Дополнительные задания</summary>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li><strong>Калькулятор CER/WER</strong> с полем S/D/I/N и мгновенным пересчётом + цветовым порогом «пригодно / вычитать / пересканировать». ``</li><li><strong>«Симулятор скана»</strong>: слайдер DPI (100/150/300/400) и наклона (0°/2°/5°) поверх демо‑изображения — показывает, как деградируют буквы и растут ошибки. ``</li><li><strong>Тренажёр «найди ошибки OCR»</strong>: 10 строк распознанного договора, нужно кликнуть по ошибочным символам (0↔O, 1↔l, е↔ё, слипшиеся слова); проверка и разбор. ``</li><li><strong>Переключатель «скан / текстовый слой»</strong> для PDF: переключатель показывает, что поверх картинки лежит невидимый текст, и подсвечивает его при выделении. ``</li><li><strong>Карточки повторения</strong> терминов (CER, WER, deskew, бинаризация, LSTM, searchable PDF, hOCR/ALTO) в формате flip‑card с интервальным повторением. ``</li><li><strong>Мини‑квиз «что выбрать»</strong>: языки <code>rus+eng</code>, режимы <code>--oem</code>, разрешение — 5 сценариев. ``</li></ol></div>
+</details>
+</section>
+<nav class="ex-pager" aria-label="Переход между темами">
+  <a class="ex-pager-link" href="/explainers/ofis/01-dokumenty.html"><span class="ex-pager-k">← предыдущая тема</span><span class="ex-pager-t">Сложные текстовые документы</span></a>
+  <a class="ex-pager-home" href="/explainers/ofis/index.html"><span class="ex-pager-num">тема 2 из 10</span><span class="ex-pager-t">ОфисПолис</span></a>
+  <a class="ex-pager-link ex-pager-next" href="/explainers/ofis/03-tablitsy.html"><span class="ex-pager-k">следующая тема →</span><span class="ex-pager-t">Таблицы и вычисления</span></a>
+</nav>
+<p class="ex-practice-cta"><a class="hn-btn hn-btn--ghost hn-btn--sm" href="/stands/office/office-scan.html">Практика по теме <span aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="hn-footer">
+  <div class="hn-wrap">
+    <div class="hn-footer-grid">
+      <div class="hn-footer-brand">
+        <a class="hn-brand" href="/">itsliventsev</a>
+        <p>Учебная платформа и портфолио: практика, теория, заметки и проекты в одном месте.</p>
+      </div>
+      <nav aria-label="Учёба">
+        <p class="hn-footer-caption">учёба</p>
+        <ul>
+          <li><a href="/stands/index.html">Практика</a></li>
+          <li><a href="/explainers/index.html">Теория</a></li>
+          <li><a href="/stands/glossary.html">Словарь</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Контент">
+        <p class="hn-footer-caption">контент</p>
+        <ul>
+          <li><a href="/feed.html">Лента</a></li>
+          <li><a href="/articles.html">Материалы</a></li>
+          <li><a href="/archive.html">Архив</a></li>
+          <li><a href="/projects.html">Проекты</a></li>
+          <li><a href="/about.html">О себе</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Служебные страницы">
+        <p class="hn-footer-caption">служебное</p>
+        <ul>
+          <li><a href="/faq.html">Вопросы и ответы</a></li>
+          <li><a href="/sitemap.html">Карта сайта</a></li>
+          <li><a href="/terms.html">Условия</a></li>
+          <li><a href="/licenses.html">Лицензии</a></li>
+          <li><a href="/privacy.html">Политика ПДн</a></li>
+          <li><a href="/admin.html" rel="nofollow">Панель преподавателя</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hn-footer-bottom">
+      <span>© 2026 itsliventsev · теория</span>
+      <time data-footer-updated></time>
+    </div>
+  </div>
+</footer>
+<script src="/assets/home-v19.js?v=9c714839" defer></script>
+<script src="/assets/theory.js?v=e44b96e0" defer></script>
+<script src="/assets/sw-register.js?v=a03dd543" defer></script>
+<script src="/assets/global-search.js?v=eff88f52" defer></script>
+</body>
+</html>

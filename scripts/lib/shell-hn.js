@@ -6,7 +6,7 @@
 const PRIMARY_NAV = [
   ['/stands/index.html', 'Практика'],
   ['/#how', 'Как учиться'],
-  ['/explainers/index.html', 'Объяснения'],
+  ['/explainers/index.html', 'Теория'],
   ['/projects.html', 'Проекты'],
   ['/feed.html', 'Лента']
 ];
@@ -81,13 +81,13 @@ function footerHtml(options = {}) {
     <div class="hn-footer-grid">
       <div class="hn-footer-brand">
         <a class="hn-brand" href="/">itsliventsev</a>
-        <p>Учебная платформа и портфолио: практика, объяснения, заметки и проекты в одном месте.</p>
+        <p>Учебная платформа и портфолио: практика, теория, заметки и проекты в одном месте.</p>
       </div>
       <nav aria-label="Учёба">
         <p class="hn-footer-caption">учёба</p>
         <ul>
           <li><a href="/stands/index.html">Практика</a></li>
-          <li><a href="/explainers/index.html">Объяснения</a></li>
+          <li><a href="/explainers/index.html">Теория</a></li>
           <li><a href="/stands/glossary.html">Словарь</a></li>
         </ul>
       </nav>

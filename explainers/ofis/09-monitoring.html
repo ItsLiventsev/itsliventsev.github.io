@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QDZAOj1RigshVNF+0yc8VzGi+5w174hZ4ECa+Zo0kS0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://itsliventsev.github.io; font-src 'self'; connect-src 'self' https://api.github.com https://github.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#000000");}}catch(e){}})();</script>
+<title>Мониторинг сетевой инфраструктуры — теория</title>
+<meta name="description" content="Отслеживать доступность и производительность сети/серверов — прежде чем сервис упадёт.">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/home-v19.css?v=6196bb78">
+<link rel="stylesheet" href="/assets/explainers.css?v=08ed2d0a">
+<link rel="stylesheet" href="/assets/global-search.css?v=b0953ed3">
+  <!-- SEO:AUTO:START -->
+  <link rel="canonical" href="https://itsliventsev.github.io/explainers/ofis/09-monitoring.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="https://itsliventsev.github.io/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itsliventsev">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Мониторинг сетевой инфраструктуры — теория">
+  <meta property="og:description" content="Отслеживать доступность и производительность сети/серверов — прежде чем сервис упадёт.">
+  <meta property="og:url" content="https://itsliventsev.github.io/explainers/ofis/09-monitoring.html">
+  <meta property="og:image" content="https://itsliventsev.github.io/assets/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Мониторинг сетевой инфраструктуры — теория">
+  <meta name="twitter:description" content="Отслеживать доступность и производительность сети/серверов — прежде чем сервис упадёт.">
+  <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Мониторинг сетевой инфраструктуры — теория","description":"Отслеживать доступность и производительность сети/серверов — прежде чем сервис упадёт.","url":"https://itsliventsev.github.io/explainers/ofis/09-monitoring.html","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"itsliventsev","url":"https://itsliventsev.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"explainers","item":"https://itsliventsev.github.io/explainers.html"},{"@type":"ListItem","position":3,"name":"Мониторинг сетевой инфраструктуры — теория","item":"https://itsliventsev.github.io/explainers/ofis/09-monitoring.html"}]}</script>
+  <!-- SEO:AUTO:END -->
+</head>
+<body class="hn ex-page ex-tone--clay">
+<a class="hn-skip" href="#content">перейти к содержанию</a>
+<header class="hn-header" data-hn-header>
+  <div class="hn-wrap hn-header-inner">
+    <a class="hn-brand" href="/">itsliventsev</a>
+    <nav class="hn-nav" aria-label="Разделы сайта">
+      <a href="/stands/index.html">Практика</a>
+      <a href="/#how">Как учиться</a>
+      <a href="/explainers/index.html" aria-current="true">Теория</a>
+      <a href="/projects.html">Проекты</a>
+      <a href="/feed.html">Лента</a>
+    </nav>
+    <div class="hn-header-actions">
+      <a class="hn-btn hn-btn--accent hn-btn--sm hn-header-cta hn-tone--ink" href="/stands/index.html#universes">Начать учиться</a>
+      <button class="hn-iconbtn hn-theme" type="button" data-hn-theme aria-pressed="false" aria-label="Включить тёмную тему">
+        <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
+        <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
+      </button>
+      <button class="hn-iconbtn hn-menu-btn" type="button" data-hn-menu-open aria-expanded="false" aria-controls="hn-mobile" aria-label="Открыть меню">
+        <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
+    <a href="/stands/index.html">Практика <span aria-hidden="true">→</span></a>
+    <a href="/#how">Как учиться <span aria-hidden="true">→</span></a>
+    <a href="/explainers/index.html" aria-current="true">Теория <span aria-hidden="true">→</span></a>
+    <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
+    <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
+      <a href="/archive.html">Архив</a>
+      <a href="/faq.html">Вопросы и ответы</a>
+      <a href="/about.html">О себе</a>
+    </div>
+    <a class="hn-btn hn-btn--accent hn-mobile-cta" href="/stands/index.html#universes">Начать учиться</a>
+  </nav>
+</header>
+<main id="content" data-ex-topic="ofis-09-monitoring" data-ex-title="Мониторинг сетевой инфраструктуры">
+  <div class="ex-readbar" aria-hidden="true"><i data-ex-progress></i></div>
+  <section class="ex-hero ex-tone--clay hn-band--surface" id="top" aria-labelledby="ex-title">
+  <div class="hn-wrap">
+    <nav class="ex-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/ofis/index.html">ОфисПолис</a><span aria-hidden="true">/</span><span aria-current="page">Мониторинг сетевой инфраструктуры</span></nav>
+    <p class="hn-badge"><i aria-hidden="true"></i>теория · ОфисПолис · 04 Разобрать</p>
+    <h1 class="ex-title" id="ex-title">Мониторинг сетевой инфраструктуры</h1>
+    <p class="ex-lede">Отслеживать доступность и производительность сети/серверов — прежде чем сервис упадёт.</p>
+    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>3 ч по программе</li><li>≈ 11 мин чтения</li><li>8 источников</li></ul>
+  </div>
+</section>
+  <section class="ex-section" aria-label="Материал темы">
+    <div class="hn-wrap ex-theory-layout">
+      <aside class="ex-toc" aria-label="Содержание темы">
+        <p class="ex-eyebrow">содержание</p>
+        <p class="ex-toc-progress"><span data-ex-progress-label>0%</span> прочитано</p>
+        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#people">Ключевые люди / стандарты</a><a class="ex-toc-link" href="#how">Как работает</a><a class="ex-toc-link" href="#formulas">Формулы / числа</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#example">Worked example</a><a class="ex-toc-link" href="#sources">Источники</a><a class="ex-toc-link" href="#check-table">Проверочная таблица</a><a class="ex-toc-link" href="#practice">Практика и закрепление</a></nav>
+        <button class="hn-btn hn-btn--ghost hn-btn--sm ex-read-btn" type="button" data-ex-complete aria-pressed="false">Отметить изученной</button>
+      </aside>
+      <div class="ex-theory-main">
+<section class="hn-panel ex-panel ex-panel--goal" id="why" aria-labelledby="h-why">
+  <h2 class="ex-panel-title" id="h-why">Зачем</h2>
+  <div class="ex-prose"><p>Отслеживать доступность и производительность сети/серверов — прежде чем сервис упадёт.</p></div>
+</section>
+<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
+  <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
+  <div class="ex-prose"><p>Когда сети стали состоять из десятков разнородных устройств, ручной обход «жив ли маршрутизатор» перестал работать. В <span class="ex-mark">1987</span> году рабочая группа IETF начала разрабатывать простой протокол управления сетью; в <span class="ex-mark">1990</span>‑м вышел <strong>SNMPv1</strong> (<span class="ex-mark">RFC 1157</span>). Он предложил компактную модель: на устройстве работает <strong>агент</strong>, который хранит переменные в <strong>MIB</strong> (Management Information Base) с иерархическими идентификаторами <strong>OID</strong> (Object Identifier), а <strong>менеджер</strong> (станция мониторинга) периодически опрашивает агента запросами GET/GETNEXT и получает асинхронные <strong>аварийные уведомления</strong> TRAP. Это позволило мониторить «чёрные ящики» — коммутаторы, роутеры, принтеры — без установки на них стороннего ПО. В <span class="ex-mark">1996</span> году появился <strong>SNMPv2</strong> (<span class="ex-mark">RFC 1901</span>–<span class="ex-mark">1908</span>) с улучшенной производительностью (GETBULK) и дополнительными типами уведомлений, а в <span class="ex-mark">2002</span>‑м — <strong>SNMPv3</strong> (<span class="ex-mark">RFC 3411</span>–3418), впервые добавивший настоящую безопасность: аутентификацию и шифрование (модели noAuthNoPriv, authNoPriv, authPriv). Старые v1/v2c передают «community string» открытым текстом, поэтому в современной сети их либо избегают, либо ограничивают отдельной сетью управления.</p>
+<p>Параллельно развивались другие инструменты. <strong>ICMP</strong> (<span class="ex-mark">RFC 792</span>, <span class="ex-mark">1981</span>, описал Джон Постел) даёт самый простой тест доступности — эхо‑запрос (ping). В <span class="ex-mark">1996</span> году Cisco представила <strong>NetFlow</strong> — механизм учёта потоков, когда маршрутизатор пишет, кто с кем и сколько обменивался трафиком; на его основе был стандартизован <strong>IPFIX</strong> (<span class="ex-mark">RFC 7011</span>, <span class="ex-mark">2013</span>). В <span class="ex-mark">1999</span> году Итан Галстад (Ethan Galstad) выпустил <strong>Nagios</strong> (сначала NetSaint), в <span class="ex-mark">2001</span>‑м Алексей Владищев — <strong>Zabbix</strong>, в <span class="ex-mark">2012</span>‑м SoundCloud открыл <strong>Prometheus</strong> (метрики с временны́ми рядами), а в <span class="ex-mark">2014</span>‑м появилась <strong>Grafana</strong> для визуализации. Так сложилась тройка «сбор метрик → проверка порогов → дашборд и алерт».</p></div>
+</section>
+<section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
+  <h2 class="ex-panel-title" id="h-definition">Определение</h2>
+  <div class="ex-prose"><p>Мониторинг — постоянная проверка состояния сети. Протоколы: SNMP (сбор данных с устройств: трафик, ошибки, состояние портов), ICMP/ping (доступность, latency, packet loss), NetFlow/IPFIX (трафик детально). Метрики: availability (up/down), latency (мс), packet loss (%), jitter (мс), uptime (%).</p>
+<p>Раскроем смысл и границы. <strong>Мониторинг</strong> (monitoring) — наблюдение и измерение; <strong>управление инцидентами</strong> (incident management) — реакция на сбой; <strong>алертинг</strong> (alerting) — уведомление. Хороший мониторинг отвечает на три вопроса: <em>что случилось</em> (метрика), <em>где</em> (устройство/интерфейс), <em>насколько давно и как часто</em> (история). Различают <strong>pull</strong> (система мониторинга сама опрашивает устройство, как SNMP/ICMP) и <strong>push</strong> (устройство/приложение отправляет метрики, как в Prometheus push‑gateway или NetFlow). <strong>Метрика</strong> — числовое измерение во времени; <strong>порог</strong> (threshold) — правило, при котором значение считается опасным; <strong>SLA</strong> — обещание уровня сервиса, для которого uptime — ключевая величина (99,9% = «три девятки», 99,99% = «четыре», 99,999% = «пять»). Границы: SNMP видит состояние <strong>сетевых устройств</strong> и интерфейсов, но не «что видит пользователь в приложении»; NetFlow отвечает на вопрос «кто съел канал», но не показывает задержку отдельных запросов; для приложений нужны APM (Application Performance Monitoring) инструменты.</p></div>
+</section>
+<div class="ex-microcheck">
+  <p class="ex-eyebrow">микропроверка</p>
+  <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="Critical после 2–3 неудач подряд" id="q-0">
+  <p class="ex-quiz-q">Что означает «Availability»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="Warn &gt; 30 ms">Warn &gt; 30 ms</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="(общий − простои) / общий × 100%">(общий − простои) / общий × 100%</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="Warn при удвоении базового">Warn при удвоении базового</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="Critical после 2–3 неудач подряд">Critical после 2–3 неудач подряд</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>Critical после 2–3 неудач подряд</p></details>
+</div>
+</div>
+<section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
+  <h2 class="ex-panel-title" id="h-people">Ключевые люди / стандарты</h2>
+  <div class="ex-prose"><ul class="ex-list"><li><strong>SNMPv1</strong> — <span class="ex-mark">RFC 1157</span> (<span class="ex-mark">1990</span>); <strong>SNMPv2</strong> — <span class="ex-mark">RFC 1901</span>–<span class="ex-mark">1908</span> (<span class="ex-mark">1996</span>); <strong>SNMPv3</strong> — <span class="ex-mark">RFC 3411</span>–3418 (<span class="ex-mark">2002</span>, аутентификация/шифрование).</li><li><strong>ICMP</strong> — <span class="ex-mark">RFC 792</span> (<span class="ex-mark">1981</span>, Джон Постел); эхо‑запрос (type 8) и эхо‑ответ (type 0).</li><li><strong>NetFlow (Cisco, <span class="ex-mark">1996</span>)</strong> и <strong>IPFIX</strong> — <span class="ex-mark">RFC 7011</span> (<span class="ex-mark">2013</span>) — потоки и экспорт трафика.</li><li><strong>Nagios</strong> — Итан Галстад, <span class="ex-mark">1999</span> (изначально NetSaint); <strong>Zabbix</strong> — Алексей Владищев, <span class="ex-mark">2001</span>; <strong>Prometheus</strong> — SoundCloud, <span class="ex-mark">2012</span>; <strong>Grafana</strong> — <span class="ex-mark">2014</span>.</li><li><strong>UptimeRobot, ManageEngine OpManager, New Relic</strong> — коммерческие и облачные платформы мониторинга.</li><li><strong>IETF (Internet Engineering Task Force)</strong> — рабочая группа, развивающая SNMP/NetFlow/IPFIX.</li></ul></div>
+</section>
+<section class="hn-panel ex-panel" id="how" aria-labelledby="h-how">
+  <h2 class="ex-panel-title" id="h-how">Как работает</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li>Выбор протокола: SNMP (глубокие данные) + ICMP (доступность)</li><li>Polling: каждые 30 секунд; агенты или без них</li><li>Пороги: Availability — Critical после 2–3 неудачных проверок подряд; Latency — Warn при удвоении базового; Packet loss — 1%/5%; Jitter — Warn &gt; 30 ms</li><li>Алерт: Slack/email/SMS</li><li>Дашборд: истории 7/30/90 дней</li></ol>
+<p class="ex-note"><strong>Почему так и что реально происходит.</strong></p>
+<ul class="ex-list"><li><strong>SNMP: менеджер → агент.</strong> Менеджер отправляет UDP‑пакет (порт 161) с OID и community (в v1/v2c); агент ищет переменную в MIB и возвращает значение (например, <code>ifOperStatus.3 = up</code>, <code>ifInOctets.3</code> — счётчик байт на порту). <strong>GET</strong> — одна переменная, <strong>GETNEXT</strong> — следующая по дереву MIB, <strong>GETBULK</strong> (v2+) — пачкой, <strong>SET</strong> — записать значение. <strong>TRAP</strong> (порт 162) — агент сам шлёт уведомление о событии (linkDown, coldStart); <strong>INFORM</strong> (v2+) — уведомление с подтверждением. В SNMPv3 добавляются <code>msgSecurityModel</code>: пользователь, аутентификация (HMAC‑MD5/SHA), шифрование (DES/AES) — параметры <code>authNoPriv</code>/<code>authPriv</code>. Почему 30 секунд: чаще — лишняя нагрузка на устройства и «шум» графиков; реже — можно пропустить короткий (15–20 с) сбой. 30 с — компромисс: за сутки такой интервал даёт 2 880 точек на метрику.</li><li><strong>Счётчики и их дельты.</strong> <code>ifInOctets</code> — монотонно растущий счётчик; скорость = (новое − старое) / интервал. Если устройство перезагрузилось, счётчик сбросился, и дельта становится отрицательной — её надо трактовать как «сброс счётчика», а не «отрицательный трафик». Счётчик 32‑битный переполняется при высоких скоростях: на 1 Гбит/с 2³² бит «уходят» примерно за 34 секунды, поэтому нужны 64‑битные счётчики (HC, high capacity).</li><li><strong>ICMP/ping.</strong> Отправляется ICMP Echo Request, ждём Echo Reply с тем же идентификатором и последовательностью. Latency — время между отправкой и получением; jitter — вариация задержки (разброс между соседними пакетами); packet loss — доля неполученных ответов. Почему ping может «врать»: многие устройства ограничивают ответы (rate limit) или приоритизируют ICMP ниже трафика; тогда «потери ping» не равны потере сервиса. Поэтому ping — индикатор доступности, а не доказательство «всё хорошо».</li><li><strong>Пороги и гистерезис.</strong> Алерт «после 2–3 неудачных проверок подряд» защищает от одиночного пакета, потерянного в сети: одна потеря не должна поднимать тревогу. Для latency «удвоение базового» — относительный порог (база, скажем, 12 мс → тревога на 24 мс), он адаптируется к каналу. Гистерезис (поднять алерт при &gt;20%, снять только при &lt;15%) не даёт уведомлению «дребезжать» на границе. Порог packet loss 1% warn / 5% critical — инженерная эвристика: 1% потерь уже заметен для VoIP и TCP, 5% — деградация сервиса.</li><li><strong>Агрегация и история.</strong> 30‑секундные точки за 90 дней — это 259 200 точек на метрику; сырые данные быстро растут, поэтому системы мониторинга сворачивают старые точки (rollup): 30 с → 5 минут → 1 час. Дашборд показывает графики с разной гранулярностью, а «среднее за 5 минут» сглаживает всплески — важно помнить при разборе инцидента.</li><li><strong>Алертинг.</strong> Правило <code>if status = critical for 3m</code> сгруппирует серию событий в одно уведомление. Канал (Slack/email/SMS) выбирают по критичности; дежурному звонить/SMS только для critical, остальное — в почту/чат. Алерт без указания «что проверить» — плохой алерт: в сообщении нужны устройство, метрика, текущее значение, порог и ссылка на дашборд.</li></ul>
+<div class="ex-table-wrap"><table class="ex-table"><thead><tr><th scope="col">Метрика</th><th scope="col">Как измеряется</th><th scope="col">Порог (пример)</th><th scope="col">Что значит</th></tr></thead><tbody><tr><td>Availability</td><td>ICMP + SNMP <code>ifOperStatus</code></td><td>Critical после 2–3 неудач подряд</td><td>узел/сервис недоступен</td></tr><tr><td>Latency</td><td>ICMP round‑trip</td><td>Warn при удвоении базового</td><td>канал/маршрут стал медленнее</td></tr><tr><td>Packet loss</td><td>ICMP, счётчики ошибок</td><td>1% warn / 5% critical</td><td>потери пакетов, перегрузка</td></tr><tr><td>Jitter</td><td>вариация задержки</td><td>Warn &gt; 30 мс</td><td>нестабильность для голоса/видео</td></tr><tr><td>Uptime</td><td>(общее − простой)/общее</td><td>SLA: 99,9% / 99,99%</td><td>доступность за период</td></tr></tbody></table></div></div>
+</section>
+<div class="ex-microcheck">
+  <p class="ex-eyebrow">микропроверка</p>
+  <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="Warn при удвоении базового" id="q-1">
+  <p class="ex-quiz-q">Что означает «Latency»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="Critical после 2–3 неудач подряд">Critical после 2–3 неудач подряд</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="1% (warn) / 5% (critical)">1% (warn) / 5% (critical)</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="Warn при удвоении базового">Warn при удвоении базового</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="аутентификация + шифрование (authPriv)">аутентификация + шифрование (authPriv)</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>Warn при удвоении базового</p></details>
+</div>
+</div>
+<section class="hn-panel ex-panel" id="formulas" aria-labelledby="h-formulas">
+  <h2 class="ex-panel-title" id="h-formulas">Формулы / числа</h2>
+  <div class="ex-prose"><pre class="ex-code" tabindex="0"><code>Uptime % = (общее время − время простоя) / общее время × 100%
+30-дневный месяц = 43 200 минут
+При простое 43 минуты → uptime = (43 200 − 43) / 43 200 ≈ 99.90%</code></pre>
+<p>Таблица «девяток» для месяца (30 дней = 43 200 мин):</p>
+<pre class="ex-code" tabindex="0"><code>99%    → 432 мин (7 ч 12 мин) простоя в месяц
+99,9%  → 43,2 мин в месяц
+99,99% → 4,32 мин в месяц
+99,999% → 25,9 с в месяц</code></pre>
+<p>Скорость по счётчику: <code>rate_bps = (ΔOctets × 8) / Δt_сек</code>; 64‑битные счётчики обязательны на 1G/10G. Для jitter: <code>J = E[|D(i) − D(i−1)|]</code> — среднее абсолютное отклонение задержки от пакета к пакету (<span class="ex-mark">RFC 3550</span>); для VoIP ориентир ≤ 30 мс.</p></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
+  <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li>Только ping без SNMP → «сервис жив», но детали нет</li><li>Polling слишком часто → шум и нагрузка</li><li>Алерты без порогов → «кричит» о чуть ли не всякой проблеме</li><li>Игнорирование jitter — мельчайшие колебания</li><li>Нет исторических виджетов (отчётов) → нельзя регрессировать</li></ol>
+<p class="ex-note"><strong>Как правильно:</strong></p>
+<ul class="ex-list"><li>Только ping → добавьте SNMP‑опрос интерфейсов и ресурсов (CPU, память, ошибки CRC, состояние портов), а на серверах — агентов (node_exporter/серверный агент) для метрик ОС и сервисов.</li><li>Слишком частый polling → начните с 30–60 с по ключевым метрикам; интерфейсы — 30–60 с; детальный трафик — NetFlow/IPFIX вместо частого SNMP; для «глубоких» графиков — 15 с только там, где это оправдано.</li><li>Алерты без порогов → задайте baseline по истории (неделя/месяц) и относительные пороги; сначала «Warn» (в почту/чат), затем «Critical»; используйте <code>for</code>‑условие (несколько проверок подряд) и группировку.</li><li>Jitter → измеряйте отдельно (для VoIP/видео), ориентир Warn &gt; 30 мс и packet loss &gt; 1%; связывайте с загрузкой канала.</li><li>Нет истории → храните минимум 30–90 дней с роллапом; фиксируйте дашборды для каждого узла и регулярно смотрите «тренды» (рост ошибок, заполнение канала).</li></ul></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--example" id="example" aria-labelledby="h-example">
+  <h2 class="ex-panel-title" id="h-example">Worked example</h2>
+  <div class="ex-prose"><p>Интернет‑канал офиса: базовый ping 12 мс, polling 30 с. В 14:00–14:15 канал отказал: 30 проверок подряд без ответа → система подняла Critical на 14:00:30 (после 2‑3 неудач) и закрыла алерт в 14:15:00, когда ответы вернулись. Простой 15 минут. За 30‑дневный месяц (43 200 минут): <code>uptime = (43 200 − 15) / 43 200 × 100% = (43 185 / 43 200) × 100% = 99,965%</code>. Это лучше 99,9% (43,2 мин простоя) и хуже 99,99% (4,32 мин). В отчёте видно: канал держит уровень «три девятки с запасом», но до «четырёх девяток» нужен резервный канал (failover): 15 минут простоя за месяц уже съели порог 4,32 мин.</p>
+<p>Второй пример: порт коммутатора снят в 10:05:00, <code>ifOperStatus</code> стал down, SNMP‑менеджер опросил порт в 10:05:30 и отправил алерт; параллельно TRAP <code>linkDown</code> пришёл на порт 162 мгновенно — система получила событие раньше опроса. Вывод: TRAP (push) дополняет polling: быстрые события лучше получать push‑уведомлениями, а периодический опрос использовать для метрик и надёжности.</p></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--sources" id="sources" aria-labelledby="h-sources">
+  <h2 class="ex-panel-title" id="h-sources">Источники</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li><a href="https://uptimerobot.com/knowledge-hub/monitoring/what-is-network-monitoring" target="_blank" rel="noopener noreferrer">What is Network Monitoring? | UptimeRobot</a></li><li><a href="https://www.manageengine.com/network-monitoring/basics-of-network-monitoring.html" target="_blank" rel="noopener noreferrer">Network Monitoring Basics | OpManager</a></li><li><a href="https://docs.newrelic.com/docs/network-performance-monitoring/get-started/network-monitoring-best-practices" target="_blank" rel="noopener noreferrer">Network Monitoring Best Practices | New Relic</a></li><li><a href="https://freebsdsoftware.org/blog/best-monitoring-tools-freebsd.html" target="_blank" rel="noopener noreferrer">Best Monitoring Tools <span class="ex-mark">2026</span> | FreeBSD Software</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc792" target="_blank" rel="noopener noreferrer"><span class="ex-mark">RFC 792</span> — Internet Control Message Protocol (ICMP)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc3411" target="_blank" rel="noopener noreferrer"><span class="ex-mark">RFC 3411</span> — Architecture for SNMPv3</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc7011" target="_blank" rel="noopener noreferrer"><span class="ex-mark">RFC 7011</span> — IP Flow Information Export (IPFIX)</a></li><li><a href="https://en.wikipedia.org/wiki/Simple_Network_Monitoring_Protocol" target="_blank" rel="noopener noreferrer">Simple Network Management Protocol — Википедия (история, версии)</a></li></ol></div>
+</section>
+<section class="hn-panel ex-panel" id="check-table" aria-labelledby="h-check-table">
+  <h2 class="ex-panel-title" id="h-check-table">Проверочная таблица</h2>
+  <div class="ex-prose"><div class="ex-table-wrap"><table class="ex-table"><thead><tr><th scope="col">Метрика</th><th scope="col">Порог</th></tr></thead><tbody><tr><td>Availability</td><td>Critical после 2–3 неудач подряд</td></tr><tr><td>Latency</td><td>Warn при удвоении базового</td></tr><tr><td>Packet loss</td><td>1% (warn) / 5% (critical)</td></tr><tr><td>Jitter</td><td>Warn &gt; 30 ms</td></tr><tr><td>Uptime</td><td>(общий − простои) / общий × 100%</td></tr><tr><td>SNMPv3</td><td>аутентификация + шифрование (authPriv)</td></tr></tbody></table></div></div>
+</section>
+<section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">
+  <p class="ex-eyebrow">закрепление</p>
+  <h2 class="ex-panel-title" id="h-practice">Практика и закрепление</h2>
+  <p class="ex-practice-lead">Проверьте понимание, объясните тему своими словами и запланируйте возврат к ней.</p>
+  <div class="ex-practice-block">
+  <h3 class="ex-subhead">Проверьте себя</h3>
+  <div class="ex-quiz"><div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="1% (warn) / 5% (critical)" id="q-100">
+  <p class="ex-quiz-q">Что означает «Packet loss»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="Critical после 2–3 неудач подряд">Critical после 2–3 неудач подряд</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="1% (warn) / 5% (critical)">1% (warn) / 5% (critical)</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="аутентификация + шифрование (authPriv)">аутентификация + шифрование (authPriv)</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="Warn при удвоении базового">Warn при удвоении базового</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>1% (warn) / 5% (critical)</p></details>
+</div>
+<div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="Warn &gt; 30 ms" id="q-101">
+  <p class="ex-quiz-q">Что означает «Jitter»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="Warn &gt; 30 ms">Warn &gt; 30 ms</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="Warn при удвоении базового">Warn при удвоении базового</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="(общий − простои) / общий × 100%">(общий − простои) / общий × 100%</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="1% (warn) / 5% (critical)">1% (warn) / 5% (critical)</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>Warn &gt; 30 ms</p></details>
+</div></div>
+</div>
+<div class="ex-practice-block">
+  <h3 class="ex-subhead">Мини-игра: сопоставьте пары</h3>
+  <div class="ex-game" data-ex-game hidden>
+    <p class="ex-game-hint">Выберите термин, затем подходящее значение.</p>
+    <div class="ex-game-cols">
+      <div class="ex-game-col" data-ex-game-terms></div>
+      <div class="ex-game-col" data-ex-game-values></div>
+    </div>
+    <p class="ex-game-status" data-ex-game-status aria-live="polite"></p>
+  </div>
+  <div data-ex-pairs hidden><span data-term="Availability" data-value="Critical после 2–3 неудач подряд"></span><span data-term="Latency" data-value="Warn при удвоении базового"></span><span data-term="Packet loss" data-value="1% (warn) / 5% (critical)"></span><span data-term="Jitter" data-value="Warn &gt; 30 ms"></span></div>
+</div>
+<div class="ex-practice-block ex-self">
+  <h3 class="ex-subhead">Объясни своими словами</h3>
+  <label class="ex-label" for="ex-self-ofis-09-monitoring">Коротко объясните тему «Мониторинг сетевой инфраструктуры» в 3 предложениях — без подсказок.</label>
+  <textarea class="ex-textarea" id="ex-self-ofis-09-monitoring" rows="4" data-ex-self placeholder="Своими словами: что это, как работает и где используется…"></textarea>
+  <p class="ex-save" data-ex-self-status aria-live="polite"></p>
+</div>
+<div class="ex-practice-block">
+  <h3 class="ex-subhead">Чек-лист самопроверки</h3>
+  <div class="ex-checklist" data-ex-checklist><label class="ex-check"><input type="checkbox" data-ex-check="0"><span>тренажёр соответствия «задача → операция SNMP», 5 пар, с разбором</span></label><label class="ex-check"><input type="checkbox" data-ex-check="1"><span>4 кейс-вопроса с вариантами и пояснением</span></label><label class="ex-check"><input type="checkbox" data-ex-check="2"><span>8 flip-карточек с терминами</span></label><label class="ex-check"><input type="checkbox" data-ex-check="3"><span>агенты</span></label><label class="ex-check"><input type="checkbox" data-ex-check="4"><span>пороги</span></label><label class="ex-check"><input type="checkbox" data-ex-check="5"><span>алерты</span></label></div>
+</div>
+<div class="ex-practice-block ex-review" data-ex-review hidden>
+  <h3 class="ex-subhead">Вернуться к теме</h3>
+  <p class="ex-review-lead">Интервальное повторение: вернитесь к теме через 1, 3, 7 или 14 дней.</p>
+  <div class="ex-review-actions">
+    <button class="hn-btn hn-btn--ghost hn-btn--sm ex-review-btn" type="button" data-ex-review-step="again">Повторить через 1 день</button>
+    <button class="hn-btn hn-btn--ghost hn-btn--sm ex-review-btn" type="button" data-ex-review-step="good">Знаю — дальше</button>
+  </div>
+  <p class="ex-review-status" data-ex-review-status aria-live="polite"></p>
+</div>
+<details class="ex-details ex-ideas">
+  <summary>Дополнительные задания</summary>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li><strong>Калькулятор uptime</strong> с таблицей «девяток»: ввод минут простоя или процента — расчёт для месяца/года и наоборот. ``</li><li><strong>Симулятор порогов</strong>: график latency/loss за 24 часа со слайдером «warn/critical» и чекбоксом «2 проверки подряд» — видно, сколько алертов «сработало бы» и сколько ложных. ``</li><li><strong>SNMP-тренажёр</strong>: список OID/операций (GET, GETNEXT, TRAP, SET) и задач — сопоставить «что использовать» (опрос, массовая выгрузка, мгновенное событие, запись). ``</li><li><strong>Мини‑квиз «что сломалось»</strong>: сценарии (рост packet loss 5% → ?, jitter 45 мс для VoIP → ?, ping OK, но SNMP down → ?) с выбором действия. ``</li><li><strong>Схема «Device → Agent → Poller → Dashboard»</strong> в переключаемых слоях: показать путь GET‑ответа и путь TRAP. ``</li><li><strong>Карточки-словарь</strong>: MIB/OID, community string, SNMPv3 authPriv, ICMP echo type 8/0, jitter, NetFlow/IPFIX, «пять девяток». ``</li></ol></div>
+</details>
+</section>
+<nav class="ex-pager" aria-label="Переход между темами">
+  <a class="ex-pager-link" href="/explainers/ofis/08-baza-dannyh.html"><span class="ex-pager-k">← предыдущая тема</span><span class="ex-pager-t">Работа с базами данных</span></a>
+  <a class="ex-pager-home" href="/explainers/ofis/index.html"><span class="ex-pager-num">тема 9 из 10</span><span class="ex-pager-t">ОфисПолис</span></a>
+  <a class="ex-pager-link ex-pager-next" href="/explainers/ofis/10-sajt.html"><span class="ex-pager-k">следующая тема →</span><span class="ex-pager-t">Создание простого сайта</span></a>
+</nav>
+<p class="ex-practice-cta"><a class="hn-btn hn-btn--ghost hn-btn--sm" href="/stands/office/office-monitor.html">Практика по теме <span aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="hn-footer">
+  <div class="hn-wrap">
+    <div class="hn-footer-grid">
+      <div class="hn-footer-brand">
+        <a class="hn-brand" href="/">itsliventsev</a>
+        <p>Учебная платформа и портфолио: практика, теория, заметки и проекты в одном месте.</p>
+      </div>
+      <nav aria-label="Учёба">
+        <p class="hn-footer-caption">учёба</p>
+        <ul>
+          <li><a href="/stands/index.html">Практика</a></li>
+          <li><a href="/explainers/index.html">Теория</a></li>
+          <li><a href="/stands/glossary.html">Словарь</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Контент">
+        <p class="hn-footer-caption">контент</p>
+        <ul>
+          <li><a href="/feed.html">Лента</a></li>
+          <li><a href="/articles.html">Материалы</a></li>
+          <li><a href="/archive.html">Архив</a></li>
+          <li><a href="/projects.html">Проекты</a></li>
+          <li><a href="/about.html">О себе</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Служебные страницы">
+        <p class="hn-footer-caption">служебное</p>
+        <ul>
+          <li><a href="/faq.html">Вопросы и ответы</a></li>
+          <li><a href="/sitemap.html">Карта сайта</a></li>
+          <li><a href="/terms.html">Условия</a></li>
+          <li><a href="/licenses.html">Лицензии</a></li>
+          <li><a href="/privacy.html">Политика ПДн</a></li>
+          <li><a href="/admin.html" rel="nofollow">Панель преподавателя</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hn-footer-bottom">
+      <span>© 2026 itsliventsev · теория</span>
+      <time data-footer-updated></time>
+    </div>
+  </div>
+</footer>
+<script src="/assets/home-v19.js?v=9c714839" defer></script>
+<script src="/assets/theory.js?v=e44b96e0" defer></script>
+<script src="/assets/sw-register.js?v=a03dd543" defer></script>
+<script src="/assets/global-search.js?v=eff88f52" defer></script>
+</body>
+</html>

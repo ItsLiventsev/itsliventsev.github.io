@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QDZAOj1RigshVNF+0yc8VzGi+5w174hZ4ECa+Zo0kS0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://itsliventsev.github.io; font-src 'self'; connect-src 'self' https://api.github.com https://github.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#000000");}}catch(e){}})();</script>
+<title>Журналы, auditd и ротация — теория</title>
+<meta name="description" content="Фиксировать действия пользователей, защиту логов; доказуемость в инцидентах.">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/home-v19.css?v=6196bb78">
+<link rel="stylesheet" href="/assets/explainers.css?v=08ed2d0a">
+<link rel="stylesheet" href="/assets/global-search.css?v=b0953ed3">
+  <!-- SEO:AUTO:START -->
+  <link rel="canonical" href="https://itsliventsev.github.io/explainers/ops/13-auditd.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="https://itsliventsev.github.io/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itsliventsev">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Журналы, auditd и ротация — теория">
+  <meta property="og:description" content="Фиксировать действия пользователей, защиту логов; доказуемость в инцидентах.">
+  <meta property="og:url" content="https://itsliventsev.github.io/explainers/ops/13-auditd.html">
+  <meta property="og:image" content="https://itsliventsev.github.io/assets/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Журналы, auditd и ротация — теория">
+  <meta name="twitter:description" content="Фиксировать действия пользователей, защиту логов; доказуемость в инцидентах.">
+  <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Журналы, auditd и ротация — теория","description":"Фиксировать действия пользователей, защиту логов; доказуемость в инцидентах.","url":"https://itsliventsev.github.io/explainers/ops/13-auditd.html","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"itsliventsev","url":"https://itsliventsev.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"explainers","item":"https://itsliventsev.github.io/explainers.html"},{"@type":"ListItem","position":3,"name":"Журналы, auditd и ротация — теория","item":"https://itsliventsev.github.io/explainers/ops/13-auditd.html"}]}</script>
+  <!-- SEO:AUTO:END -->
+</head>
+<body class="hn ex-page ex-tone--plum">
+<a class="hn-skip" href="#content">перейти к содержанию</a>
+<header class="hn-header" data-hn-header>
+  <div class="hn-wrap hn-header-inner">
+    <a class="hn-brand" href="/">itsliventsev</a>
+    <nav class="hn-nav" aria-label="Разделы сайта">
+      <a href="/stands/index.html">Практика</a>
+      <a href="/#how">Как учиться</a>
+      <a href="/explainers/index.html" aria-current="true">Теория</a>
+      <a href="/projects.html">Проекты</a>
+      <a href="/feed.html">Лента</a>
+    </nav>
+    <div class="hn-header-actions">
+      <a class="hn-btn hn-btn--accent hn-btn--sm hn-header-cta hn-tone--ink" href="/stands/index.html#universes">Начать учиться</a>
+      <button class="hn-iconbtn hn-theme" type="button" data-hn-theme aria-pressed="false" aria-label="Включить тёмную тему">
+        <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
+        <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
+      </button>
+      <button class="hn-iconbtn hn-menu-btn" type="button" data-hn-menu-open aria-expanded="false" aria-controls="hn-mobile" aria-label="Открыть меню">
+        <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
+    <a href="/stands/index.html">Практика <span aria-hidden="true">→</span></a>
+    <a href="/#how">Как учиться <span aria-hidden="true">→</span></a>
+    <a href="/explainers/index.html" aria-current="true">Теория <span aria-hidden="true">→</span></a>
+    <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
+    <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
+      <a href="/archive.html">Архив</a>
+      <a href="/faq.html">Вопросы и ответы</a>
+      <a href="/about.html">О себе</a>
+    </div>
+    <a class="hn-btn hn-btn--accent hn-mobile-cta" href="/stands/index.html#universes">Начать учиться</a>
+  </nav>
+</header>
+<main id="content" data-ex-topic="ops-13-auditd" data-ex-title="Журналы, auditd и ротация">
+  <div class="ex-readbar" aria-hidden="true"><i data-ex-progress></i></div>
+  <section class="ex-hero ex-tone--plum hn-band--surface" id="top" aria-labelledby="ex-title">
+  <div class="hn-wrap">
+    <nav class="ex-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/ops/index.html">ДатаПолис</a><span aria-hidden="true">/</span><span aria-current="page">Журналы, auditd и ротация</span></nav>
+    <p class="hn-badge"><i aria-hidden="true"></i>теория · ДатаПолис · 03 Проверить</p>
+    <h1 class="ex-title" id="ex-title">Журналы, auditd и ротация</h1>
+    <p class="ex-lede">Фиксировать действия пользователей, защиту логов; доказуемость в инцидентах.</p>
+    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>2 ч по программе</li><li>≈ 7 мин чтения</li><li>8 источников</li></ul>
+  </div>
+</section>
+  <section class="ex-section" aria-label="Материал темы">
+    <div class="hn-wrap ex-theory-layout">
+      <aside class="ex-toc" aria-label="Содержание темы">
+        <p class="ex-eyebrow">содержание</p>
+        <p class="ex-toc-progress"><span data-ex-progress-label>0%</span> прочитано</p>
+        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#people">Ключевые люди / стандарты</a><a class="ex-toc-link" href="#how">Как работает</a><a class="ex-toc-link" href="#formulas">Формулы / числа</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#example">Worked example</a><a class="ex-toc-link" href="#sources">Источники</a><a class="ex-toc-link" href="#check-table">Проверочная таблица</a><a class="ex-toc-link" href="#practice">Практика и закрепление</a></nav>
+        <button class="hn-btn hn-btn--ghost hn-btn--sm ex-read-btn" type="button" data-ex-complete aria-pressed="false">Отметить изученной</button>
+      </aside>
+      <div class="ex-theory-main">
+<section class="hn-panel ex-panel ex-panel--goal" id="why" aria-labelledby="h-why">
+  <h2 class="ex-panel-title" id="h-why">Зачем</h2>
+  <div class="ex-prose"><p>Фиксировать действия пользователей, защиту логов; доказуемость в инцидентах.</p></div>
+</section>
+<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
+  <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
+  <div class="ex-prose"><p>Журналирование в Unix выросло из <strong>syslog</strong>: его написал Эрик Оллман (Eric Allman) в проекте Berkeley Software Distribution (BSD) в <span class="ex-mark">1980</span>-х годах, и он стал стандартом передачи сообщений о событиях системы. В <span class="ex-mark">2004</span> году Райнер Герхардс (Rainer Gerhards) создал <strong>rsyslog</strong> — расширение syslog с фильтрами, очередями и транспортом, которое заменило старый sysklogd в большинстве дистрибутивов Linux.</p>
+<p>Ядерный <strong>аудит Linux</strong> (audit subsystem) появился в <span class="ex-mark">2003</span>–<span class="ex-mark">2006</span> годах в рамках работ Red Hat по SELinux: требовалось фиксировать, кто и что делает с файлами, чтобы обеспечивать и проверять мандатный доступ. Пользовательскую часть — демон <strong>auditd</strong>, утилиты <code>auditctl</code>, <code>ausearch</code>, <code>aureport</code> — возглавил Стив Грабб (Steve Grubb) из Red Hat. Демон получает события от ядра через netlink-сокет и записывает их в <code>/var/log/audit/audit.log</code>. Правила задают, что именно перехватывать: изменения <code>/etc/passwd</code>, запуск процессов, обращения к файлам с правами аудита.</p>
+<p>Параллельно жила задача «логи растут». Утилита <strong>logrotate</strong> (Эрик Троан, Эрик <strong>Троан</strong> / Erik Troan, Red Hat, середина <span class="ex-mark">1990</span>-х) решает её просто: раз в неделю или по достижении размера сжимает старый файл, создаёт новый, удаляет самые старые копии. Стандарт PCI DSS и практики ИБ требуют хранить журналы от 3 месяцев до года, поэтому «один файл навсегда» — не вариант. С приходом systemd (<span class="ex-mark">2010</span>-е) появился <strong>journald</strong> — бинарные журналы, которые умеют читать <code>journalctl</code>; rsyslog и journald часто работают вместе.</p>
+<p>Проблема, которую решает связка auditd + logrotate + rsyslog: восстановить картину инцидента. «Кто удалил файл?», «кто менял пароль?», «когда был вход по SSH?» — ответы должны быть в неизменённых логах, а старые записи не должны теряться.</p></div>
+</section>
+<section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
+  <h2 class="ex-panel-title" id="h-definition">Определение</h2>
+  <div class="ex-prose"><p>auditd — системный аудитор Linux; правила <code>-w</code> (файл), <code>-k</code> (ключ), <code>-p</code> (permissions: <code>wa</code> — write+append). logrotate — ротация логов: по дате/размеру со сжатием, удалением старых копий. journald — централизованный сбор логов.</p>
+<p>Разберём механику. <strong>auditd</strong> — демон, который принимает от ядра события аудита и пишет их в журнал. Правила аудита задаются в <code>/etc/audit/rules.d/*.rules</code> и применяются утилитой <code>augenrules</code> (или динамически через <code>auditctl</code>). У правила есть:</p>
+<ul class="ex-list"><li><code>-a always,exit</code> — действие (список «always» и фильтр «exit»: проверять при выходе из системного вызова);</li><li><code>-F arch=b64</code> — только 64-битные вызовы (важно, иначе правила «разъедутся» между 32- и 64-битными процессами);</li><li><code>-S open</code> / <code>-S execve</code> — какой системный вызов перехватывать;</li><li><code>-w /etc/passwd</code> — «сторож» на файл (эквивалент <code>-F path=...</code>);</li><li><code>-p wa</code> — маска прав: <code>w</code> — запись, <code>a</code> — изменение атрибутов (chmod/chown);</li><li><code>-k passwd_changes</code> — ключ для последующего поиска (<code>ausearch -k passwd_changes</code>).</li></ul>
+<p>Событие в журнале — строка с полями <code>type=</code>, <code>pid=</code>, <code>uid=</code>, <code>auid=</code> (реальный UID пользователя, а не эффективный), <code>comm=</code>, <code>exe=</code>, <code>key=</code>. <strong>auid</strong> критичен: он показывает, кто реально запустил процесс, даже если тот сменил euid на root.</p>
+<p><strong>logrotate</strong> описывается в <code>/etc/logrotate.d/&lt;имя&gt;</code>: <code>daily/weekly/monthly</code> (период), <code>rotate N</code> (сколько старых хранить), <code>compress</code> (gzip), <code>delaycompress</code> (сжимать на следующем цикле, чтобы программа успела освободить файл), <code>missingok</code>, <code>notifempty</code>, <code>copytruncate</code> (копировать и обнулить вместо переименования — нужно программам, которые держат файл открытым), <code>postrotate</code>/<code>endscript</code> — команды после ротации (например, <code>systemctl reload nginx</code>). Состояние храниться в <code>/var/lib/logrotate/status</code>; проверка конфигурации — <code>logrotate -d</code>, принудительная ротация — <code>logrotate -f</code>.</p>
+<p><strong>journald</strong> — подсистема systemd, собирающая логи ядра, служб и stdout. Хранение настраивается в <code>/etc/systemd/journald.conf</code> (<code>Storage=persistent</code>, <code>SystemMaxUse=1G</code>), чтение — <code>journalctl -u ssh</code>, <code>journalctl --since &quot;1 hour ago&quot;</code>. При <code>Storage=persistent</code> журнал переживает перезагрузку в <code>/var/log/journal</code>.</p></div>
+</section>
+<div class="ex-microcheck">
+  <p class="ex-eyebrow">микропроверка</p>
+  <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="демон аудита Linux — auditctl -s, /var/log/audit/audit.log" id="q-0">
+  <p class="ex-quiz-q">Что означает «auditd»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="ротация и сжатие логов — logrotate -d, /var/lib/logrotate/status">ротация и сжатие логов — logrotate -d, /var/lib/logrotate/status</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="-w, -p, -k, -F arch — auditctl -l">-w, -p, -k, -F arch — auditctl -l</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="демон аудита Linux — auditctl -s, /var/log/audit/audit.log">демон аудита Linux — auditctl -s, /var/log/audit/audit.log</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="журналы systemd — journalctl -u ssh">журналы systemd — journalctl -u ssh</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>демон аудита Linux — auditctl -s, /var/log/audit/audit.log</p></details>
+</div>
+</div>
+<section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
+  <h2 class="ex-panel-title" id="h-people">Ключевые люди / стандарты</h2>
+  <div class="ex-prose"><ul class="ex-list"><li>Эрик Оллман (Eric Allman) — syslog (BSD, <span class="ex-mark">1980</span>-е); Райнер Герхардс (Rainer Gerhards) — rsyslog (<span class="ex-mark">2004</span>).</li><li>Стив Грабб (Steve Grubb, Red Hat) — auditd и пользовательские утилиты аудита; Linux kernel audit (<span class="ex-mark">2003</span>–<span class="ex-mark">2006</span>, в связке с SELinux).</li><li>Эрик Троан (Erik Troan, Red Hat) — logrotate (<span class="ex-mark">1990</span>-е); Леннарт Петерлинг (Lennart Poettering) — systemd/journald (<span class="ex-mark">2010</span>-е).</li><li>Стандарты: <span class="ex-mark">RFC 5424</span> (syslog, <span class="ex-mark">2009</span>), <span class="ex-mark">RFC 5425</span> (syslog over TLS, <span class="ex-mark">2009</span>); PCI DSS (требования к хранению журналов).</li></ul></div>
+</section>
+<section class="hn-panel ex-panel" id="how" aria-labelledby="h-how">
+  <h2 class="ex-panel-title" id="h-how">Как работает</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li><strong>Установить auditd</strong>: <code>apt install auditd audispd-plugins</code>; служба <code>systemctl enable --now auditd</code>.</li><li><strong>Список правил</strong>: <code>auditctl -l</code> — покажет активные правила; <code>auditctl -s</code> — состояние (enabled, backlog, lost).</li><li><strong>Добавить правило</strong>: <code>auditctl -a always,exit -F arch=b64 -S open -k passwd_changes -w /etc/passwd</code>. Пояснение: «на каждом выходе из <code>open</code> для <code>/etc/passwd</code> (64-бит) писать событие с ключом <code>passwd_changes</code>». Постоянные правила кладут в <code>/etc/audit/rules.d/passwd.rules</code> и применяют <code>augenrules --load</code>. Проверка: <code>auditctl -l | grep passwd</code>, затем попытка изменить файл и <code>ausearch -k passwd_changes -i</code>.</li><li><strong>logrotate</strong>: <code>/etc/logrotate.d/myapp</code>:</li></ol>
+<pre class="ex-code" tabindex="0"><code>/var/log/myapp/*.log {
+    weekly
+    rotate 4
+    compress
+    missingok
+    notifempty
+    copytruncate
+}</code></pre>
+<p>Проверка: <code>logrotate -d /etc/logrotate.d/myapp</code> (пробный прогон, ничего не меняет), <code>logrotate -vf</code> (принудительно, подробно). Почему <code>copytruncate</code>: приложение держит файл открытым; переименование без <code>postrotate</code> оставило бы его писать в старый дескриптор.</p>
+<ol class="ex-list ex-list--num"><li><strong>journald</strong>: ограничить размер (<code>SystemMaxUse=1G</code>), при необходимости <code>Storage=persistent</code>; системные логи также можно экспортировать в syslog.</li><li><strong>(Опционально) rsyslog + TLS: централизованный сбор</strong>: на сервере — приём на 514/TCP (или 6514/TLS, <span class="ex-mark">RFC 5425</span>), на клиентах — форвардинг с очередью на диске (чтобы не терять записи при обрыве). Аудит-логи дополнительно отправляют через <code>audisp-remote</code> (плагин <code>audispd-plugins</code>). Централизация защищает от того, что злоумышленник затрёт локальные логи.</li></ol>
+<p>Поясняющий пример: если <code>auditctl -l</code> пуст, а правила в файле есть — значит, не выполнен <code>augenrules --load</code> или <code>auditd</code> не перезапущен. Если <code>ausearch -k passwd_changes</code> не находит событий, проверьте <code>auid</code>: действие могло идти от непривилегированного пользователя через <code>sudo</code> — тогда событие будет с <code>auid=1000</code>, а не <code>auid=0</code>.</p></div>
+</section>
+<div class="ex-microcheck">
+  <p class="ex-eyebrow">микропроверка</p>
+  <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="-w, -p, -k, -F arch — auditctl -l" id="q-1">
+  <p class="ex-quiz-q">Что означает «аудит-правило»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="централизованная отправка — порт 6514/TCP">централизованная отправка — порт 6514/TCP</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="демон аудита Linux — auditctl -s, /var/log/audit/audit.log">демон аудита Linux — auditctl -s, /var/log/audit/audit.log</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="ротация и сжатие логов — logrotate -d, /var/lib/logrotate/status">ротация и сжатие логов — logrotate -d, /var/lib/logrotate/status</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="-w, -p, -k, -F arch — auditctl -l">-w, -p, -k, -F arch — auditctl -l</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>-w, -p, -k, -F arch — auditctl -l</p></details>
+</div>
+</div>
+<section class="hn-panel ex-panel" id="formulas" aria-labelledby="h-formulas">
+  <h2 class="ex-panel-title" id="h-formulas">Формулы / числа</h2>
+  <div class="ex-prose"><ul class="ex-list"><li><code>weekly</code> — раз в неделю; <code>rotate 4</code> — 4 старых файла; <code>compress</code> — сжатие</li><li>Port 514 (TCP/UDP) для rsyslog; 6514/TCP — syslog over TLS (<span class="ex-mark">RFC 5425</span>)</li><li>auditd.conf: <code>max_log_file = 8</code> (МБ), <code>num_logs = 5</code>, <code>max_log_file_action = ROTATE</code> — типовые значения (проверить в своей системе)</li><li><code>rotate 4</code> + <code>weekly</code> = ~1 месяц истории; для года нужно <code>rotate 52</code> или смена периода</li></ul></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
+  <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li>Не проверил правила через <code>auditctl -l</code></li><li>Жёсткая ссылка на лог-файл без <code>-k</code></li><li>logrotate без <code>compress</code> — росло бесконечно</li><li>Logs не shipped — локализованы, быстро перезаписываются</li><li>Ignoring <code>max_log_file_action</code> → не ротация</li></ol>
+<p>Дополнение: 6. <code>copytruncate</code> без <code>delaycompress</code> и с программами, пишущими очень быстро, теряет строки; 7. забыть <code>-F arch=b64</code> — на x86_64 правила не ловят 64-битные вызовы; 8. журнал аудита не защищён правами (должен быть 640, владелец root) — его может прочитать любой.</p></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--example" id="example" aria-labelledby="h-example">
+  <h2 class="ex-panel-title" id="h-example">Worked example</h2>
+  <div class="ex-prose"><p>Хосты 20. Правило <code>auditctl -a always,exit -F arch=b64 -S open -k passwd_changes -w /etc/passwd</code>. Журнал ротируется еженедельно, 4 файла, сжатие. Через 7 дней журнал <code>/var/log/audit.log</code> новая ротация 597 байт. 10 тестовых записей; rsyslog TLS порт 514 → коллектор.</p></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--sources" id="sources" aria-labelledby="h-sources">
+  <h2 class="ex-panel-title" id="h-sources">Источники</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li><a href="https://habr.com/ru/companies/pt/articles/925894" target="_blank" rel="noopener noreferrer">habr.com — auditd настройка</a></li><li><a href="https://kb.kuma-community.ru/books/podkliucenie-istocnikov/page/nastroika-auditd-na-unix-sistemax" target="_blank" rel="noopener noreferrer">kb.kuma-community.ru — auditd</a></li><li><a href="https://wiki.astralinux.ru/pages/viewpage.action?pageId=18874537" target="_blank" rel="noopener noreferrer">wiki.astralinux.ru — logrotate</a></li><li><a href="https://admin-wiki.ru/article/nastrojka-tsentralizovannogo-sbora-logov-audita-rsyslog--auditd-s-tls--prakticheskoe-rukovodstvo" target="_blank" rel="noopener noreferrer">admin-wiki.ru — централизованный сбор логов (rsyslog + auditd TLS)</a></li><li><a href="https://man7.org/linux/man-pages/man5/auditd.conf.5.html" target="_blank" rel="noopener noreferrer">man auditd.conf(5)</a></li><li><a href="https://man7.org/linux/man-pages/man8/auditctl.8.html" target="_blank" rel="noopener noreferrer">man auditctl(8)</a></li><li><a href="https://man7.org/linux/man-pages/man8/logrotate.8.html" target="_blank" rel="noopener noreferrer">man logrotate(8)</a></li><li><a href="https://man7.org/linux/man-pages/man7/audit.rules.7.html" target="_blank" rel="noopener noreferrer">man audit.rules(7)</a></li></ol></div>
+</section>
+<section class="hn-panel ex-panel" id="check-table" aria-labelledby="h-check-table">
+  <h2 class="ex-panel-title" id="h-check-table">Проверочная таблица</h2>
+  <div class="ex-prose"><div class="ex-table-wrap"><table class="ex-table"><thead><tr><th scope="col">Термин</th><th scope="col">Значение</th><th scope="col">Проверка</th></tr></thead><tbody><tr><td>auditd</td><td>демон аудита Linux</td><td><code>auditctl -s</code>, <code>/var/log/audit/audit.log</code></td></tr><tr><td>аудит-правило</td><td><code>-w</code>, <code>-p</code>, <code>-k</code>, <code>-F arch</code></td><td><code>auditctl -l</code></td></tr><tr><td>logrotate</td><td>ротация и сжатие логов</td><td><code>logrotate -d</code>, <code>/var/lib/logrotate/status</code></td></tr><tr><td>journald</td><td>журналы systemd</td><td><code>journalctl -u ssh</code></td></tr><tr><td>rsyslog TLS</td><td>централизованная отправка</td><td>порт 6514/TCP</td></tr></tbody></table></div></div>
+</section>
+<section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">
+  <p class="ex-eyebrow">закрепление</p>
+  <h2 class="ex-panel-title" id="h-practice">Практика и закрепление</h2>
+  <p class="ex-practice-lead">Проверьте понимание, объясните тему своими словами и запланируйте возврат к ней.</p>
+  <div class="ex-practice-block">
+  <h3 class="ex-subhead">Проверьте себя</h3>
+  <div class="ex-quiz"><div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="ротация и сжатие логов — logrotate -d, /var/lib/logrotate/status" id="q-100">
+  <p class="ex-quiz-q">Что означает «logrotate»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="ротация и сжатие логов — logrotate -d, /var/lib/logrotate/status">ротация и сжатие логов — logrotate -d, /var/lib/logrotate/status</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="централизованная отправка — порт 6514/TCP">централизованная отправка — порт 6514/TCP</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="демон аудита Linux — auditctl -s, /var/log/audit/audit.log">демон аудита Linux — auditctl -s, /var/log/audit/audit.log</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="журналы systemd — journalctl -u ssh">журналы systemd — journalctl -u ssh</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>ротация и сжатие логов — logrotate -d, /var/lib/logrotate/status</p></details>
+</div>
+<div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="журналы systemd — journalctl -u ssh" id="q-101">
+  <p class="ex-quiz-q">Что означает «journald»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="-w, -p, -k, -F arch — auditctl -l">-w, -p, -k, -F arch — auditctl -l</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="журналы systemd — journalctl -u ssh">журналы systemd — journalctl -u ssh</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="централизованная отправка — порт 6514/TCP">централизованная отправка — порт 6514/TCP</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="ротация и сжатие логов — logrotate -d, /var/lib/logrotate/status">ротация и сжатие логов — logrotate -d, /var/lib/logrotate/status</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>журналы systemd — journalctl -u ssh</p></details>
+</div></div>
+</div>
+<div class="ex-practice-block">
+  <h3 class="ex-subhead">Мини-игра: сопоставьте пары</h3>
+  <div class="ex-game" data-ex-game hidden>
+    <p class="ex-game-hint">Выберите термин, затем подходящее значение.</p>
+    <div class="ex-game-cols">
+      <div class="ex-game-col" data-ex-game-terms></div>
+      <div class="ex-game-col" data-ex-game-values></div>
+    </div>
+    <p class="ex-game-status" data-ex-game-status aria-live="polite"></p>
+  </div>
+  <div data-ex-pairs hidden><span data-term="auditd" data-value="демон аудита Linux — auditctl -s, /var/log/audit/audit.log"></span><span data-term="аудит-правило" data-value="-w, -p, -k, -F arch — auditctl -l"></span><span data-term="logrotate" data-value="ротация и сжатие логов — logrotate -d, /var/lib/logrotate/status"></span><span data-term="journald" data-value="журналы systemd — journalctl -u ssh"></span></div>
+</div>
+<div class="ex-practice-block ex-self">
+  <h3 class="ex-subhead">Объясни своими словами</h3>
+  <label class="ex-label" for="ex-self-ops-13-auditd">Коротко объясните тему «Журналы, auditd и ротация» в 3 предложениях — без подсказок.</label>
+  <textarea class="ex-textarea" id="ex-self-ops-13-auditd" rows="4" data-ex-self placeholder="Своими словами: что это, как работает и где используется…"></textarea>
+  <p class="ex-save" data-ex-self-status aria-live="polite"></p>
+</div>
+<div class="ex-practice-block">
+  <h3 class="ex-subhead">Чек-лист самопроверки</h3>
+  <div class="ex-checklist" data-ex-checklist><label class="ex-check"><input type="checkbox" data-ex-check="0"><span>чек-лист: правила в rules.d</span></label><label class="ex-check"><input type="checkbox" data-ex-check="1"><span>`auditctl -l` не пуст</span></label><label class="ex-check"><input type="checkbox" data-ex-check="2"><span>logrotate -d без ошибок</span></label><label class="ex-check"><input type="checkbox" data-ex-check="3"><span>compress</span></label><label class="ex-check"><input type="checkbox" data-ex-check="4"><span>отправка на коллектор</span></label><label class="ex-check"><input type="checkbox" data-ex-check="5"><span>правила проверены</span></label></div>
+</div>
+<div class="ex-practice-block ex-review" data-ex-review hidden>
+  <h3 class="ex-subhead">Вернуться к теме</h3>
+  <p class="ex-review-lead">Интервальное повторение: вернитесь к теме через 1, 3, 7 или 14 дней.</p>
+  <div class="ex-review-actions">
+    <button class="hn-btn hn-btn--ghost hn-btn--sm ex-review-btn" type="button" data-ex-review-step="again">Повторить через 1 день</button>
+    <button class="hn-btn hn-btn--ghost hn-btn--sm ex-review-btn" type="button" data-ex-review-step="good">Знаю — дальше</button>
+  </div>
+  <p class="ex-review-status" data-ex-review-status aria-live="polite"></p>
+</div>
+</section>
+<nav class="ex-pager" aria-label="Переход между темами">
+  <a class="ex-pager-link" href="/explainers/ops/12-rezerv.html"><span class="ex-pager-k">← предыдущая тема</span><span class="ex-pager-t">Резервное копирование</span></a>
+  <a class="ex-pager-home" href="/explainers/ops/index.html"><span class="ex-pager-num">тема 13 из 16</span><span class="ex-pager-t">ДатаПолис</span></a>
+  <a class="ex-pager-link ex-pager-next" href="/explainers/ops/14-diagnostika.html"><span class="ex-pager-k">следующая тема →</span><span class="ex-pager-t">Диагностика сети · парный инцидент</span></a>
+</nav>
+<p class="ex-practice-cta"><a class="hn-btn hn-btn--ghost hn-btn--sm" href="/stands/ops/ops-log-audit.html">Практика по теме <span aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="hn-footer">
+  <div class="hn-wrap">
+    <div class="hn-footer-grid">
+      <div class="hn-footer-brand">
+        <a class="hn-brand" href="/">itsliventsev</a>
+        <p>Учебная платформа и портфолио: практика, теория, заметки и проекты в одном месте.</p>
+      </div>
+      <nav aria-label="Учёба">
+        <p class="hn-footer-caption">учёба</p>
+        <ul>
+          <li><a href="/stands/index.html">Практика</a></li>
+          <li><a href="/explainers/index.html">Теория</a></li>
+          <li><a href="/stands/glossary.html">Словарь</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Контент">
+        <p class="hn-footer-caption">контент</p>
+        <ul>
+          <li><a href="/feed.html">Лента</a></li>
+          <li><a href="/articles.html">Материалы</a></li>
+          <li><a href="/archive.html">Архив</a></li>
+          <li><a href="/projects.html">Проекты</a></li>
+          <li><a href="/about.html">О себе</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Служебные страницы">
+        <p class="hn-footer-caption">служебное</p>
+        <ul>
+          <li><a href="/faq.html">Вопросы и ответы</a></li>
+          <li><a href="/sitemap.html">Карта сайта</a></li>
+          <li><a href="/terms.html">Условия</a></li>
+          <li><a href="/licenses.html">Лицензии</a></li>
+          <li><a href="/privacy.html">Политика ПДн</a></li>
+          <li><a href="/admin.html" rel="nofollow">Панель преподавателя</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hn-footer-bottom">
+      <span>© 2026 itsliventsev · теория</span>
+      <time data-footer-updated></time>
+    </div>
+  </div>
+</footer>
+<script src="/assets/home-v19.js?v=9c714839" defer></script>
+<script src="/assets/theory.js?v=e44b96e0" defer></script>
+<script src="/assets/sw-register.js?v=a03dd543" defer></script>
+<script src="/assets/global-search.js?v=eff88f52" defer></script>
+</body>
+</html>

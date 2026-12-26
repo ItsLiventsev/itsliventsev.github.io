@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QDZAOj1RigshVNF+0yc8VzGi+5w174hZ4ECa+Zo0kS0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://itsliventsev.github.io; font-src 'self'; connect-src 'self' https://api.github.com https://github.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#000000");}}catch(e){}})();</script>
+<title>Тестирование ИИ-модуля — теория</title>
+<meta name="description" content="Ответ модели меняется от запуска к запуску — тест «просто нажать кнопку» не работает. Раскладываем проверку на тест-кейсы, оцениваем ответ по критериям и…">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/home-v19.css?v=6196bb78">
+<link rel="stylesheet" href="/assets/explainers.css?v=08ed2d0a">
+<link rel="stylesheet" href="/assets/global-search.css?v=b0953ed3">
+  <!-- SEO:AUTO:START -->
+  <link rel="canonical" href="https://itsliventsev.github.io/explainers/ai/03-testing.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="https://itsliventsev.github.io/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itsliventsev">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Тестирование ИИ-модуля — теория">
+  <meta property="og:description" content="Ответ модели меняется от запуска к запуску — тест «просто нажать кнопку» не работает. Раскладываем проверку на тест-кейсы, оцениваем ответ по критериям и…">
+  <meta property="og:url" content="https://itsliventsev.github.io/explainers/ai/03-testing.html">
+  <meta property="og:image" content="https://itsliventsev.github.io/assets/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Тестирование ИИ-модуля — теория">
+  <meta name="twitter:description" content="Ответ модели меняется от запуска к запуску — тест «просто нажать кнопку» не работает. Раскладываем проверку на тест-кейсы, оцениваем ответ по критериям и…">
+  <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Тестирование ИИ-модуля — теория","description":"Ответ модели меняется от запуска к запуску — тест «просто нажать кнопку» не работает. Раскладываем проверку на тест-кейсы, оцениваем ответ по критериям и…","url":"https://itsliventsev.github.io/explainers/ai/03-testing.html","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"itsliventsev","url":"https://itsliventsev.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"explainers","item":"https://itsliventsev.github.io/explainers.html"},{"@type":"ListItem","position":3,"name":"Тестирование ИИ-модуля — теория","item":"https://itsliventsev.github.io/explainers/ai/03-testing.html"}]}</script>
+  <!-- SEO:AUTO:END -->
+</head>
+<body class="hn ex-page ex-tone--olive">
+<a class="hn-skip" href="#content">перейти к содержанию</a>
+<header class="hn-header" data-hn-header>
+  <div class="hn-wrap hn-header-inner">
+    <a class="hn-brand" href="/">itsliventsev</a>
+    <nav class="hn-nav" aria-label="Разделы сайта">
+      <a href="/stands/index.html">Практика</a>
+      <a href="/#how">Как учиться</a>
+      <a href="/explainers/index.html" aria-current="true">Теория</a>
+      <a href="/projects.html">Проекты</a>
+      <a href="/feed.html">Лента</a>
+    </nav>
+    <div class="hn-header-actions">
+      <a class="hn-btn hn-btn--accent hn-btn--sm hn-header-cta hn-tone--ink" href="/stands/index.html#universes">Начать учиться</a>
+      <button class="hn-iconbtn hn-theme" type="button" data-hn-theme aria-pressed="false" aria-label="Включить тёмную тему">
+        <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
+        <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
+      </button>
+      <button class="hn-iconbtn hn-menu-btn" type="button" data-hn-menu-open aria-expanded="false" aria-controls="hn-mobile" aria-label="Открыть меню">
+        <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
+    <a href="/stands/index.html">Практика <span aria-hidden="true">→</span></a>
+    <a href="/#how">Как учиться <span aria-hidden="true">→</span></a>
+    <a href="/explainers/index.html" aria-current="true">Теория <span aria-hidden="true">→</span></a>
+    <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
+    <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
+      <a href="/archive.html">Архив</a>
+      <a href="/faq.html">Вопросы и ответы</a>
+      <a href="/about.html">О себе</a>
+    </div>
+    <a class="hn-btn hn-btn--accent hn-mobile-cta" href="/stands/index.html#universes">Начать учиться</a>
+  </nav>
+</header>
+<main id="content" data-ex-topic="ai-03-testing" data-ex-title="Тестирование ИИ-модуля">
+  <div class="ex-readbar" aria-hidden="true"><i data-ex-progress></i></div>
+  <section class="ex-hero ex-tone--olive hn-band--surface" id="top" aria-labelledby="ex-title">
+  <div class="hn-wrap">
+    <nav class="ex-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/ai/index.html">ИИ-лаборатория</a><span aria-hidden="true">/</span><span aria-current="page">Тестирование ИИ-модуля</span></nav>
+    <p class="hn-badge"><i aria-hidden="true"></i>теория · ИИ-лаборатория · ПМ.01 · Код для ИИ</p>
+    <h1 class="ex-title" id="ex-title">Тестирование ИИ-модуля</h1>
+    <p class="ex-lede">Ответ модели меняется от запуска к запуску — тест «просто нажать кнопку» не работает. Раскладываем проверку на тест-кейсы, оцениваем ответ по критериям и пишем баг-репорт, по которому ошибку можно воспроизвести с первого раза.</p>
+    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>2–3 ч на прохождение по программе</li><li>≈ 3 мин чтения</li><li>5 источников</li></ul>
+  </div>
+</section>
+  <section class="ex-section" aria-label="Материал темы">
+    <div class="hn-wrap ex-theory-layout">
+      <aside class="ex-toc" aria-label="Содержание темы">
+        <p class="ex-eyebrow">содержание</p>
+        <p class="ex-toc-progress"><span data-ex-progress-label>0%</span> прочитано</p>
+        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#people">Ключевые люди / технологии</a><a class="ex-toc-link" href="#how">Как работает</a><a class="ex-toc-link" href="#formulas">Формулы / числа</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#example">Worked example</a><a class="ex-toc-link" href="#sources">Источники</a><a class="ex-toc-link" href="#check-table">Проверочная таблица</a><a class="ex-toc-link" href="#practice">Практика и закрепление</a></nav>
+        <button class="hn-btn hn-btn--ghost hn-btn--sm ex-read-btn" type="button" data-ex-complete aria-pressed="false">Отметить изученной</button>
+      </aside>
+      <div class="ex-theory-main">
+<section class="hn-panel ex-panel ex-panel--goal" id="why" aria-labelledby="h-why">
+  <h2 class="ex-panel-title" id="h-why">Зачем</h2>
+  <div class="ex-prose"><p>Ответ модели меняется от запуска к запуску — тест «просто нажать кнопку» не работает. Раскладываем проверку на тест-кейсы, оцениваем ответ по критериям и пишем баг-репорт, по которому ошибку можно воспроизвести с первого раза.</p></div>
+</section>
+<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
+  <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
+  <div class="ex-prose"><p>Систематическую теорию тестирования описал Гленфорд Майерс в книге «The Art of Software Testing» (<span class="ex-mark">1979</span>): тест — это проверка на наличие ошибок, а не доказательство их отсутствия; оттуда же пришли граничные значения и классы эквивалентности. ISTQB — международный совет по сертификации тестировщиков — основан в <span class="ex-mark">2002</span> году. Для ИИ к обычным кейсам добавляется недетерминированность: ответ нельзя сравнить строкой, поэтому проверка строится по прозрачной рубрике, а не по точному совпадению.</p></div>
+</section>
+<section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
+  <h2 class="ex-panel-title" id="h-definition">Определение</h2>
+  <div class="ex-prose"><p><strong>Тест-кейс</strong> — набор входных данных + ожидаемый результат + критерий прохода. <strong>Классы кейсов</strong>: позитивные (нормальный сценарий), негативные (ошибка должна обрабатываться), граничные (крайние значения: пустая строка, максимальная длина). <strong>Рубрика</strong> — прозрачная система критериев с весами (релевантность, точность, полнота, формат). <strong>Баг-репорт</strong> — структура: шаги воспроизведения, ожидаемый результат, фактический результат, важность.</p></div>
+</section>
+<div class="ex-microcheck">
+  <p class="ex-eyebrow">микропроверка</p>
+  <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="вход + ожидание + критерий прохода" id="q-0">
+  <p class="ex-quiz-q">Что означает «Тест-кейс»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="вход + ожидание + критерий прохода">вход + ожидание + критерий прохода</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="позитивный, негативный, граничный">позитивный, негативный, граничный</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="шаги, ожидал, факт, важность">шаги, ожидал, факт, важность</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="≥ 70% по рубрике">≥ 70% по рубрике</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>вход + ожидание + критерий прохода</p></details>
+</div>
+</div>
+<section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
+  <h2 class="ex-panel-title" id="h-people">Ключевые люди / технологии</h2>
+  <div class="ex-prose"><ul class="ex-list"><li>Гленфорд Майерс — «The Art of Software Testing» (<span class="ex-mark">1979</span>)</li><li>ISTQB — сертификация тестировщиков (<span class="ex-mark">2002</span>)</li><li>ИИ-специфика: недетерминированные ответы, рубрика, оценка по критериям</li></ul></div>
+</section>
+<section class="hn-panel ex-panel" id="how" aria-labelledby="h-how">
+  <h2 class="ex-panel-title" id="h-how">Как работает</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li>Классифицировать кейсы:</li></ol>
+<ul class="ex-list"><li>Позитивный: «запусти — ответ связан с query».</li><li>Негативный: «пустой query» — понятная ошибка, не traceback.</li><li>Граничный: «query на 10 000 символов» — таймаут или вежливый отказ.</li></ul>
+<ol class="ex-list ex-list--num"><li>Оценить ответ по рубрике: релевантность 30% / точность 40% / полнота 20% / формат 10%.</li><li>Посчитать взвешенный балл (0–100%) и сравнить с порогом сдачи.</li><li>Оформить баг-репорт: <code>&lt;шаги&gt; + &lt;ожидал&gt; + &lt;факт&gt; + &lt;важность&gt;</code> — без «не работает, помогите».</li><li>Повторить кейс после исправления — убедиться, что дефект закрыт и не сломалось остальное.</li></ol></div>
+</section>
+<div class="ex-microcheck">
+  <p class="ex-eyebrow">микропроверка</p>
+  <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="позитивный, негативный, граничный" id="q-1">
+  <p class="ex-quiz-q">Что означает «Классы кейсов»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="критерии с весами 30/40/20/10">критерии с весами 30/40/20/10</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="шаги, ожидал, факт, важность">шаги, ожидал, факт, важность</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="позитивный, негативный, граничный">позитивный, негативный, граничный</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="≥ 70% по рубрике">≥ 70% по рубрике</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>позитивный, негативный, граничный</p></details>
+</div>
+</div>
+<section class="hn-panel ex-panel" id="formulas" aria-labelledby="h-formulas">
+  <h2 class="ex-panel-title" id="h-formulas">Формулы / числа</h2>
+  <div class="ex-prose"><ul class="ex-list"><li>Взвешенный балл: <code>score = 0.30·релевантность + 0.40·точность + 0.20·полнота + 0.10·формат</code></li><li>Порог сдачи: ≥ 70% по рубрике</li><li>3 обязательных класса кейсов: позитивный, негативный, граничный</li></ul></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
+  <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li>Тест на конкретный текст ответа — модель ответит по-разному, и тест «ложно падает»</li><li>Без рубрики — «ответ нормальный» без прозрачной оценки</li><li>Баг-репорт без шагов воспроизведения — «не работает, помогите»</li><li>Дублировать тест на код и тест на промпт — непонятно, где искать причину</li><li>Нет граничных кейсов — 10 000 символов ломают модуль внезапно</li></ol></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--example" id="example" aria-labelledby="h-example">
+  <h2 class="ex-panel-title" id="h-example">Worked example</h2>
+  <div class="ex-prose"><p>Тест на m01-01 <code>call_model</code>:</p>
+<ul class="ex-list"><li>Кейс 1 (позитивный): «Сколько пультов у новой батареи?» → ответ на русском. Рубрика: релевантность 70%, точность 30% → взвешенный балл.</li><li>Кейс 2 (негативный): пустой query → ValueError, API не вызван.</li><li>Кейс 3 (граничный): запрос 10 000 символов → вежливый отказ или таймаут, не traceback.</li><li>Баг-репорт: шаг 1 → пустой query → ожидал ValueError → получил traceback → важность: средняя.</li></ul></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--sources" id="sources" aria-labelledby="h-sources">
+  <h2 class="ex-panel-title" id="h-sources">Источники</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li><a href="https://www.istqb.org/" target="_blank" rel="noopener noreferrer">ISTQB — официальный сайт</a></li><li><a href="https://en.wikipedia.org/wiki/The_Art_of_Software_Testing" target="_blank" rel="noopener noreferrer">The Art of Software Testing — Wikipedia</a></li><li><a href="https://glossary.istqb.org/" target="_blank" rel="noopener noreferrer">ISTQB Glossary — test case</a></li><li><a href="https://habr.com/ru/companies/harman/articles/630156" target="_blank" rel="noopener noreferrer">Habr — баг-репорты</a></li><li><a href="https://gbza.ru/article/bug-report" target="_blank" rel="noopener noreferrer">GBZA — баг-репорт</a></li></ol></div>
+</section>
+<section class="hn-panel ex-panel" id="check-table" aria-labelledby="h-check-table">
+  <h2 class="ex-panel-title" id="h-check-table">Проверочная таблица</h2>
+  <div class="ex-prose"><div class="ex-table-wrap"><table class="ex-table"><thead><tr><th scope="col">Термин</th><th scope="col">Значение</th></tr></thead><tbody><tr><td>Тест-кейс</td><td>вход + ожидание + критерий прохода</td></tr><tr><td>Классы кейсов</td><td>позитивный, негативный, граничный</td></tr><tr><td>Рубрика</td><td>критерии с весами 30/40/20/10</td></tr><tr><td>Баг-репорт</td><td>шаги, ожидал, факт, важность</td></tr><tr><td>Порог сдачи</td><td>≥ 70% по рубрике</td></tr></tbody></table></div></div>
+</section>
+<section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">
+  <p class="ex-eyebrow">закрепление</p>
+  <h2 class="ex-panel-title" id="h-practice">Практика и закрепление</h2>
+  <p class="ex-practice-lead">Проверьте понимание, объясните тему своими словами и запланируйте возврат к ней.</p>
+  <div class="ex-practice-block">
+  <h3 class="ex-subhead">Проверьте себя</h3>
+  <div class="ex-quiz"><div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="критерии с весами 30/40/20/10" id="q-100">
+  <p class="ex-quiz-q">Что означает «Рубрика»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="позитивный, негативный, граничный">позитивный, негативный, граничный</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="шаги, ожидал, факт, важность">шаги, ожидал, факт, важность</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="критерии с весами 30/40/20/10">критерии с весами 30/40/20/10</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="вход + ожидание + критерий прохода">вход + ожидание + критерий прохода</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>критерии с весами 30/40/20/10</p></details>
+</div>
+<div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="шаги, ожидал, факт, важность" id="q-101">
+  <p class="ex-quiz-q">Что означает «Баг-репорт»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="≥ 70% по рубрике">≥ 70% по рубрике</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="вход + ожидание + критерий прохода">вход + ожидание + критерий прохода</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="позитивный, негативный, граничный">позитивный, негативный, граничный</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="шаги, ожидал, факт, важность">шаги, ожидал, факт, важность</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>шаги, ожидал, факт, важность</p></details>
+</div></div>
+</div>
+<div class="ex-practice-block">
+  <h3 class="ex-subhead">Мини-игра: сопоставьте пары</h3>
+  <div class="ex-game" data-ex-game hidden>
+    <p class="ex-game-hint">Выберите термин, затем подходящее значение.</p>
+    <div class="ex-game-cols">
+      <div class="ex-game-col" data-ex-game-terms></div>
+      <div class="ex-game-col" data-ex-game-values></div>
+    </div>
+    <p class="ex-game-status" data-ex-game-status aria-live="polite"></p>
+  </div>
+  <div data-ex-pairs hidden><span data-term="Тест-кейс" data-value="вход + ожидание + критерий прохода"></span><span data-term="Классы кейсов" data-value="позитивный, негативный, граничный"></span><span data-term="Рубрика" data-value="критерии с весами 30/40/20/10"></span><span data-term="Баг-репорт" data-value="шаги, ожидал, факт, важность"></span></div>
+</div>
+<div class="ex-practice-block ex-self">
+  <h3 class="ex-subhead">Объясни своими словами</h3>
+  <label class="ex-label" for="ex-self-ai-03-testing">Коротко объясните тему «Тестирование ИИ-модуля» в 3 предложениях — без подсказок.</label>
+  <textarea class="ex-textarea" id="ex-self-ai-03-testing" rows="4" data-ex-self placeholder="Своими словами: что это, как работает и где используется…"></textarea>
+  <p class="ex-save" data-ex-self-status aria-live="polite"></p>
+</div>
+<div class="ex-practice-block">
+  <h3 class="ex-subhead">Чек-лист самопроверки</h3>
+  <div class="ex-checklist" data-ex-checklist><label class="ex-check"><input type="checkbox" data-ex-check="0"><span>мини-квиз «какой тип кейса перед тобой?»</span></label><label class="ex-check"><input type="checkbox" data-ex-check="1"><span>кейсы 3+</span></label><label class="ex-check"><input type="checkbox" data-ex-check="2"><span>рубрика</span></label><label class="ex-check"><input type="checkbox" data-ex-check="3"><span>баг-репорт</span></label></div>
+</div>
+<div class="ex-practice-block ex-review" data-ex-review hidden>
+  <h3 class="ex-subhead">Вернуться к теме</h3>
+  <p class="ex-review-lead">Интервальное повторение: вернитесь к теме через 1, 3, 7 или 14 дней.</p>
+  <div class="ex-review-actions">
+    <button class="hn-btn hn-btn--ghost hn-btn--sm ex-review-btn" type="button" data-ex-review-step="again">Повторить через 1 день</button>
+    <button class="hn-btn hn-btn--ghost hn-btn--sm ex-review-btn" type="button" data-ex-review-step="good">Знаю — дальше</button>
+  </div>
+  <p class="ex-review-status" data-ex-review-status aria-live="polite"></p>
+</div>
+</section>
+<nav class="ex-pager" aria-label="Переход между темами">
+  <a class="ex-pager-link" href="/explainers/ai/02-screen.html"><span class="ex-pager-k">← предыдущая тема</span><span class="ex-pager-t">Экран приложения с ИИ-подсказкой</span></a>
+  <a class="ex-pager-home" href="/explainers/ai/index.html"><span class="ex-pager-num">тема 3 из 8</span><span class="ex-pager-t">ИИ-лаборатория</span></a>
+  <a class="ex-pager-link ex-pager-next" href="/explainers/ai/04-baza-dannih.html"><span class="ex-pager-k">следующая тема →</span><span class="ex-pager-t">База данных для учебного помощника</span></a>
+</nav>
+<p class="ex-practice-cta"><a class="hn-btn hn-btn--ghost hn-btn--sm" href="/stands/ai/m01-03.html">Практика по теме <span aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="hn-footer">
+  <div class="hn-wrap">
+    <div class="hn-footer-grid">
+      <div class="hn-footer-brand">
+        <a class="hn-brand" href="/">itsliventsev</a>
+        <p>Учебная платформа и портфолио: практика, теория, заметки и проекты в одном месте.</p>
+      </div>
+      <nav aria-label="Учёба">
+        <p class="hn-footer-caption">учёба</p>
+        <ul>
+          <li><a href="/stands/index.html">Практика</a></li>
+          <li><a href="/explainers/index.html">Теория</a></li>
+          <li><a href="/stands/glossary.html">Словарь</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Контент">
+        <p class="hn-footer-caption">контент</p>
+        <ul>
+          <li><a href="/feed.html">Лента</a></li>
+          <li><a href="/articles.html">Материалы</a></li>
+          <li><a href="/archive.html">Архив</a></li>
+          <li><a href="/projects.html">Проекты</a></li>
+          <li><a href="/about.html">О себе</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Служебные страницы">
+        <p class="hn-footer-caption">служебное</p>
+        <ul>
+          <li><a href="/faq.html">Вопросы и ответы</a></li>
+          <li><a href="/sitemap.html">Карта сайта</a></li>
+          <li><a href="/terms.html">Условия</a></li>
+          <li><a href="/licenses.html">Лицензии</a></li>
+          <li><a href="/privacy.html">Политика ПДн</a></li>
+          <li><a href="/admin.html" rel="nofollow">Панель преподавателя</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hn-footer-bottom">
+      <span>© 2026 itsliventsev · теория</span>
+      <time data-footer-updated></time>
+    </div>
+  </div>
+</footer>
+<script src="/assets/home-v19.js?v=9c714839" defer></script>
+<script src="/assets/theory.js?v=e44b96e0" defer></script>
+<script src="/assets/sw-register.js?v=a03dd543" defer></script>
+<script src="/assets/global-search.js?v=eff88f52" defer></script>
+</body>
+</html>

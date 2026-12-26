@@ -457,7 +457,7 @@ function shell(cfg, n) {
     <a href="/stands/teams.html">Команды</a>
     <a href="/stands/glossary.html">Словарь</a>
     <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
-      <a href="/explainers/index.html">Объяснения</a>
+      <a href="/explainers/index.html">Теория</a>
       <a href="/projects.html">Проекты</a>
       <a href="/feed.html">Лента</a>
       <a href="/about.html">О себе</a>

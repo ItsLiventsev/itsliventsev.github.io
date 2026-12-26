@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QDZAOj1RigshVNF+0yc8VzGi+5w174hZ4ECa+Zo0kS0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://itsliventsev.github.io; font-src 'self'; connect-src 'self' https://api.github.com https://github.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#000000");}}catch(e){}})();</script>
+<title>Модуль для вызова модели — теория</title>
+<meta name="description" content="Первый шаг любого ИИ-продукта — научить программу обращаться к модели так, чтобы код можно было вызывать откуда угодно: из бота, сайта и тестов. Пока нет…">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/home-v19.css?v=6196bb78">
+<link rel="stylesheet" href="/assets/explainers.css?v=08ed2d0a">
+<link rel="stylesheet" href="/assets/global-search.css?v=b0953ed3">
+  <!-- SEO:AUTO:START -->
+  <link rel="canonical" href="https://itsliventsev.github.io/explainers/ai/01-call-model.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="https://itsliventsev.github.io/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itsliventsev">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Модуль для вызова модели — теория">
+  <meta property="og:description" content="Первый шаг любого ИИ-продукта — научить программу обращаться к модели так, чтобы код можно было вызывать откуда угодно: из бота, сайта и тестов. Пока нет…">
+  <meta property="og:url" content="https://itsliventsev.github.io/explainers/ai/01-call-model.html">
+  <meta property="og:image" content="https://itsliventsev.github.io/assets/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Модуль для вызова модели — теория">
+  <meta name="twitter:description" content="Первый шаг любого ИИ-продукта — научить программу обращаться к модели так, чтобы код можно было вызывать откуда угодно: из бота, сайта и тестов. Пока нет…">
+  <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Модуль для вызова модели — теория","description":"Первый шаг любого ИИ-продукта — научить программу обращаться к модели так, чтобы код можно было вызывать откуда угодно: из бота, сайта и тестов. Пока нет…","url":"https://itsliventsev.github.io/explainers/ai/01-call-model.html","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"itsliventsev","url":"https://itsliventsev.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"explainers","item":"https://itsliventsev.github.io/explainers.html"},{"@type":"ListItem","position":3,"name":"Модуль для вызова модели — теория","item":"https://itsliventsev.github.io/explainers/ai/01-call-model.html"}]}</script>
+  <!-- SEO:AUTO:END -->
+</head>
+<body class="hn ex-page ex-tone--olive">
+<a class="hn-skip" href="#content">перейти к содержанию</a>
+<header class="hn-header" data-hn-header>
+  <div class="hn-wrap hn-header-inner">
+    <a class="hn-brand" href="/">itsliventsev</a>
+    <nav class="hn-nav" aria-label="Разделы сайта">
+      <a href="/stands/index.html">Практика</a>
+      <a href="/#how">Как учиться</a>
+      <a href="/explainers/index.html" aria-current="true">Теория</a>
+      <a href="/projects.html">Проекты</a>
+      <a href="/feed.html">Лента</a>
+    </nav>
+    <div class="hn-header-actions">
+      <a class="hn-btn hn-btn--accent hn-btn--sm hn-header-cta hn-tone--ink" href="/stands/index.html#universes">Начать учиться</a>
+      <button class="hn-iconbtn hn-theme" type="button" data-hn-theme aria-pressed="false" aria-label="Включить тёмную тему">
+        <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
+        <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
+      </button>
+      <button class="hn-iconbtn hn-menu-btn" type="button" data-hn-menu-open aria-expanded="false" aria-controls="hn-mobile" aria-label="Открыть меню">
+        <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
+    <a href="/stands/index.html">Практика <span aria-hidden="true">→</span></a>
+    <a href="/#how">Как учиться <span aria-hidden="true">→</span></a>
+    <a href="/explainers/index.html" aria-current="true">Теория <span aria-hidden="true">→</span></a>
+    <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
+    <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
+      <a href="/archive.html">Архив</a>
+      <a href="/faq.html">Вопросы и ответы</a>
+      <a href="/about.html">О себе</a>
+    </div>
+    <a class="hn-btn hn-btn--accent hn-mobile-cta" href="/stands/index.html#universes">Начать учиться</a>
+  </nav>
+</header>
+<main id="content" data-ex-topic="ai-01-call-model" data-ex-title="Модуль для вызова модели">
+  <div class="ex-readbar" aria-hidden="true"><i data-ex-progress></i></div>
+  <section class="ex-hero ex-tone--olive hn-band--surface" id="top" aria-labelledby="ex-title">
+  <div class="hn-wrap">
+    <nav class="ex-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/ai/index.html">ИИ-лаборатория</a><span aria-hidden="true">/</span><span aria-current="page">Модуль для вызова модели</span></nav>
+    <p class="hn-badge"><i aria-hidden="true"></i>теория · ИИ-лаборатория · ПМ.01 · Код для ИИ</p>
+    <h1 class="ex-title" id="ex-title">Модуль для вызова модели</h1>
+    <p class="ex-lede">Первый шаг любого ИИ-продукта — научить программу обращаться к модели так, чтобы код можно было вызывать откуда угодно: из бота, сайта и тестов. Пока нет контракта, любой ответ модели превращается в «простыню» кода, которую нельзя проверить. Трек учит сначала договориться о…</p>
+    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>2–3 ч на прохождение по программе</li><li>≈ 4 мин чтения</li><li>7 источников</li></ul>
+  </div>
+</section>
+  <section class="ex-section" aria-label="Материал темы">
+    <div class="hn-wrap ex-theory-layout">
+      <aside class="ex-toc" aria-label="Содержание темы">
+        <p class="ex-eyebrow">содержание</p>
+        <p class="ex-toc-progress"><span data-ex-progress-label>0%</span> прочитано</p>
+        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#people">Ключевые люди / технологии</a><a class="ex-toc-link" href="#how">Как работает</a><a class="ex-toc-link" href="#formulas">Формулы / числа</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#example">Worked example</a><a class="ex-toc-link" href="#sources">Источники</a><a class="ex-toc-link" href="#check-table">Проверочная таблица</a><a class="ex-toc-link" href="#practice">Практика и закрепление</a></nav>
+        <button class="hn-btn hn-btn--ghost hn-btn--sm ex-read-btn" type="button" data-ex-complete aria-pressed="false">Отметить изученной</button>
+      </aside>
+      <div class="ex-theory-main">
+<section class="hn-panel ex-panel ex-panel--goal" id="why" aria-labelledby="h-why">
+  <h2 class="ex-panel-title" id="h-why">Зачем</h2>
+  <div class="ex-prose"><p>Первый шаг любого ИИ-продукта — научить программу обращаться к модели так, чтобы код можно было вызывать откуда угодно: из бота, сайта и тестов. Пока нет контракта, любой ответ модели превращается в «простыню» кода, которую нельзя проверить. Трек учит сначала договориться о входе, выходе и ошибках — и только потом писать вызов.</p></div>
+</section>
+<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
+  <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
+  <div class="ex-prose"><p>Термин API (Application Programming Interface) вошёл в обиход в <span class="ex-mark">1970</span>–<span class="ex-mark">1980</span>-х для описания контракта между программами; в вебе он закрепился после диссертации Роя Филдинга «Architectural Styles and the Design of Network-based Software Architectures» (<span class="ex-mark">2000</span>), где описан REST. Идея «договора» восходит к контрактному программированию: Бертран Мейер ввёл Design by Contract в <span class="ex-mark">1986</span> году в языке Eiffel. Заглушки пришли из модульного тестирования: моки и стабы систематизировал Мартин Фаулер в статье «Mocks Aren't Stubs» (<span class="ex-mark">2007</span>), а в Python <code>unittest.mock</code> встроили в стандартную библиотеку с версии 3.3 (<span class="ex-mark">2012</span>). Python создал Гвидо ван Россум в <span class="ex-mark">1991</span> году; type hints (PEP 484) появились в <span class="ex-mark">2014</span>-м.</p></div>
+</section>
+<section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
+  <h2 class="ex-panel-title" id="h-definition">Определение</h2>
+  <div class="ex-prose"><p><strong>Контракт</strong> — договор функции с внешним миром: что входит, что возвращает, какие ошибки возможны. Для <code>call_model(query) -&gt; JSON</code> контракт фиксирует три вещи: вход (непустая строка query), выход (JSON-объект с полями query, answer, status) и ошибки (ValueError на пустой запрос, RuntimeError на сетевой сбой). <strong>Заглушка (stub/mock)</strong> — подмена реального вызова модели: возвращает заранее заданный ответ и не ходит в сеть, поэтому тесты быстрые, детерминированные и бесплатные. <strong>Трассировка стека (traceback)</strong> — последовательный список кадров вызовов (frame by frame), показывающий, на какой строке и в какой функции возникла ошибка.</p></div>
+</section>
+<div class="ex-microcheck">
+  <p class="ex-eyebrow">микропроверка</p>
+  <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="вход, выход, ошибки функции" id="q-0">
+  <p class="ex-quiz-q">Что означает «Контракт»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="стек вызовов до строки ошибки">стек вызовов до строки ошибки</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="подмена вызова без сети">подмена вызова без сети</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="вход, выход, ошибки функции">вход, выход, ошибки функции</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="ошибка на пустой query">ошибка на пустой query</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>вход, выход, ошибки функции</p></details>
+</div>
+</div>
+<section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
+  <h2 class="ex-panel-title" id="h-people">Ключевые люди / технологии</h2>
+  <div class="ex-prose"><ul class="ex-list"><li>Python — Гвидо ван Россум (<span class="ex-mark">1991</span>); type hints — PEP 484 (<span class="ex-mark">2014</span>); docstring — PEP 257</li><li>unittest — стандартная библиотека Python; pytest — Хольгер Крекель (<span class="ex-mark">2004</span>); unittest.mock — версия 3.3 (<span class="ex-mark">2012</span>)</li><li>API/REST — Рой Филдинг, диссертация (<span class="ex-mark">2000</span>); моки — Мартин Фаулер, «Mocks Aren't Stubs» (<span class="ex-mark">2007</span>)</li><li>Design by Contract — Бертран Мейер (<span class="ex-mark">1986</span>, язык Eiffel)</li><li>ИИ-инструменты: Anthropic API, OpenAI API</li></ul></div>
+</section>
+<section class="hn-panel ex-panel" id="how" aria-labelledby="h-how">
+  <h2 class="ex-panel-title" id="h-how">Как работает</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li>Выписать контракт до кода: вход (строковый query), выход (JSON с query + answer), ошибки (пустой ввод → ValueError; сеть → RuntimeError + лог).</li><li>Валидация входа — первой строкой функции: <code>if not query or not query.strip(): raise ValueError(...)</code>. Это отсекает пустые запросы до вызова API и экономит квоты.</li><li>Заглушка модели для тестов: возвращает фиксированный ответ, не обращаясь к сети; так проверяем ветвление и формат, не тратя деньги.</li><li>Вызов реального API — за контрактом: try/except, запись причины в logging; наружу — контролируемое сообщение, не traceback.</li><li>Сериализация ответа: <code>json.dumps({...})</code> — строка, которую удобно отдать клиенту и проверить в тесте.</li><li>Тесты: позитивный кейс (нормальный query), негативный (пустой), ошибка сети (заглушка бросает исключение).</li></ol>
+<p>Почему именно так: функция без контракта превращается в «чёрный ящик» — вызывающий код не знает, что ждать, а тесты приходится переписывать при каждом изменении. Контракт и заглушка делают модуль проверяемым, а валидация на входе защищает и от лишних расходов, и от непонятных ошибок сервиса.</p></div>
+</section>
+<div class="ex-microcheck">
+  <p class="ex-eyebrow">микропроверка</p>
+  <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="подмена вызова без сети" id="q-1">
+  <p class="ex-quiz-q">Что означает «Заглушка (stub/mock)»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="стек вызовов до строки ошибки">стек вызовов до строки ошибки</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="поля query / answer / status">поля query / answer / status</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="вход, выход, ошибки функции">вход, выход, ошибки функции</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="подмена вызова без сети">подмена вызова без сети</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>подмена вызова без сети</p></details>
+</div>
+</div>
+<section class="hn-panel ex-panel" id="formulas" aria-labelledby="h-formulas">
+  <h2 class="ex-panel-title" id="h-formulas">Формулы / числа</h2>
+  <div class="ex-prose"><ul class="ex-list"><li>Валидация: <code>if not query or not query.strip(): raise ValueError(&quot;пустая строка&quot;)</code></li><li>Ответ: <code>json.dumps({&quot;query&quot;: query, &quot;answer&quot;: answer, &quot;status&quot;: &quot;ok&quot;})</code></li><li>Обработка сети: <code>try: ... except TimeoutError as e: logging.warning(&quot;timeout: %s&quot;, e)</code></li><li>3 обязательных тест-кейса: позитивный, негативный (пустой ввод), ошибка сети</li></ul></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
+  <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li>Сначала написать код, потом думать, что он возвращает — контракт нужен до кода</li><li>Не проверить вход — пустые строки уходят в API и портят квоты</li><li>Отдать traceback наружу — пользователь видит стек вместо понятного сообщения</li><li>Не зафиксировать контракт в docstring/README — напарник не поймёт, что возвращать</li><li>Заглушка обращается к сети — тест становится медленным и нестабильным</li></ol></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--example" id="example" aria-labelledby="h-example">
+  <h2 class="ex-panel-title" id="h-example">Worked example</h2>
+  <div class="ex-prose"><p>Собираем <code>call_model(query: str) -&gt; dict</code>:</p>
+<ul class="ex-list"><li>Вход: <code>query = &quot;Сколько узлов в /26?&quot;</code> — непустая строка.</li><li>Выход: <code>{&quot;query&quot;: &quot;Сколько узлов в /26?&quot;, &quot;answer&quot;: &quot;62&quot;, &quot;status&quot;: &quot;ok&quot;}</code>.</li><li>Ошибка 1: <code>query == &quot;&quot;</code> → <code>ValueError(&quot;пустая строка&quot;)</code>, API не вызывается.</li><li>Ошибка 2: сеть недоступна → <code>RuntimeError(&quot;timeout&quot;)</code>, причина записана через logging.</li><li>Тесты: 3 кейса (positive/negative/error) на заглушке — проходят за доли секунды.</li></ul></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--sources" id="sources" aria-labelledby="h-sources">
+  <h2 class="ex-panel-title" id="h-sources">Источники</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li><a href="https://docs.python.org/3/library/unittest.html" target="_blank" rel="noopener noreferrer">Python — unittest</a></li><li><a href="https://peps.python.org/pep-0484/" target="_blank" rel="noopener noreferrer">Python — PEP 484 (Type Hints)</a></li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/API_Security_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP — API Security Cheat Sheet</a></li><li><a href="https://docs.anthropic.com/" target="_blank" rel="noopener noreferrer">Anthropic — API docs</a></li><li><a href="https://platform.openai.com/docs" target="_blank" rel="noopener noreferrer">OpenAI — API reference</a></li><li><a href="https://martinfowler.com/articles/mocksArentStubs.html" target="_blank" rel="noopener noreferrer">Martin Fowler — Mocks Aren't Stubs</a></li><li><a href="https://en.wikipedia.org/wiki/Design_by_contract" target="_blank" rel="noopener noreferrer">Design by contract — Wikipedia</a></li></ol></div>
+</section>
+<section class="hn-panel ex-panel" id="check-table" aria-labelledby="h-check-table">
+  <h2 class="ex-panel-title" id="h-check-table">Проверочная таблица</h2>
+  <div class="ex-prose"><div class="ex-table-wrap"><table class="ex-table"><thead><tr><th scope="col">Термин</th><th scope="col">Значение</th></tr></thead><tbody><tr><td>Контракт</td><td>вход, выход, ошибки функции</td></tr><tr><td>Заглушка (stub/mock)</td><td>подмена вызова без сети</td></tr><tr><td>Traceback</td><td>стек вызовов до строки ошибки</td></tr><tr><td>ValueError</td><td>ошибка на пустой query</td></tr><tr><td>JSON-ответ</td><td>поля query / answer / status</td></tr></tbody></table></div></div>
+</section>
+<section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">
+  <p class="ex-eyebrow">закрепление</p>
+  <h2 class="ex-panel-title" id="h-practice">Практика и закрепление</h2>
+  <p class="ex-practice-lead">Проверьте понимание, объясните тему своими словами и запланируйте возврат к ней.</p>
+  <div class="ex-practice-block">
+  <h3 class="ex-subhead">Проверьте себя</h3>
+  <div class="ex-quiz"><div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="стек вызовов до строки ошибки" id="q-100">
+  <p class="ex-quiz-q">Что означает «Traceback»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="стек вызовов до строки ошибки">стек вызовов до строки ошибки</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="ошибка на пустой query">ошибка на пустой query</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="вход, выход, ошибки функции">вход, выход, ошибки функции</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="поля query / answer / status">поля query / answer / status</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>стек вызовов до строки ошибки</p></details>
+</div>
+<div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="ошибка на пустой query" id="q-101">
+  <p class="ex-quiz-q">Что означает «ValueError»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="подмена вызова без сети">подмена вызова без сети</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="ошибка на пустой query">ошибка на пустой query</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="стек вызовов до строки ошибки">стек вызовов до строки ошибки</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="поля query / answer / status">поля query / answer / status</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>ошибка на пустой query</p></details>
+</div></div>
+</div>
+<div class="ex-practice-block">
+  <h3 class="ex-subhead">Мини-игра: сопоставьте пары</h3>
+  <div class="ex-game" data-ex-game hidden>
+    <p class="ex-game-hint">Выберите термин, затем подходящее значение.</p>
+    <div class="ex-game-cols">
+      <div class="ex-game-col" data-ex-game-terms></div>
+      <div class="ex-game-col" data-ex-game-values></div>
+    </div>
+    <p class="ex-game-status" data-ex-game-status aria-live="polite"></p>
+  </div>
+  <div data-ex-pairs hidden><span data-term="Контракт" data-value="вход, выход, ошибки функции"></span><span data-term="Заглушка (stub/mock)" data-value="подмена вызова без сети"></span><span data-term="Traceback" data-value="стек вызовов до строки ошибки"></span><span data-term="ValueError" data-value="ошибка на пустой query"></span></div>
+</div>
+<div class="ex-practice-block ex-self">
+  <h3 class="ex-subhead">Объясни своими словами</h3>
+  <label class="ex-label" for="ex-self-ai-01-call-model">Коротко объясните тему «Модуль для вызова модели» в 3 предложениях — без подсказок.</label>
+  <textarea class="ex-textarea" id="ex-self-ai-01-call-model" rows="4" data-ex-self placeholder="Своими словами: что это, как работает и где используется…"></textarea>
+  <p class="ex-save" data-ex-self-status aria-live="polite"></p>
+</div>
+<div class="ex-practice-block">
+  <h3 class="ex-subhead">Чек-лист самопроверки</h3>
+  <div class="ex-checklist" data-ex-checklist><label class="ex-check"><input type="checkbox" data-ex-check="0"><span>мини-квиз по 4 критериям сдачи трека</span></label><label class="ex-check"><input type="checkbox" data-ex-check="1"><span>контракт в docstring</span></label><label class="ex-check"><input type="checkbox" data-ex-check="2"><span>валидация первой строкой</span></label><label class="ex-check"><input type="checkbox" data-ex-check="3"><span>try/except</span></label><label class="ex-check"><input type="checkbox" data-ex-check="4"><span>logging</span></label></div>
+</div>
+<div class="ex-practice-block ex-review" data-ex-review hidden>
+  <h3 class="ex-subhead">Вернуться к теме</h3>
+  <p class="ex-review-lead">Интервальное повторение: вернитесь к теме через 1, 3, 7 или 14 дней.</p>
+  <div class="ex-review-actions">
+    <button class="hn-btn hn-btn--ghost hn-btn--sm ex-review-btn" type="button" data-ex-review-step="again">Повторить через 1 день</button>
+    <button class="hn-btn hn-btn--ghost hn-btn--sm ex-review-btn" type="button" data-ex-review-step="good">Знаю — дальше</button>
+  </div>
+  <p class="ex-review-status" data-ex-review-status aria-live="polite"></p>
+</div>
+</section>
+<nav class="ex-pager" aria-label="Переход между темами">
+  <span class="ex-pager-link ex-pager-empty" aria-hidden="true"></span>
+  <a class="ex-pager-home" href="/explainers/ai/index.html"><span class="ex-pager-num">тема 1 из 8</span><span class="ex-pager-t">ИИ-лаборатория</span></a>
+  <a class="ex-pager-link ex-pager-next" href="/explainers/ai/02-screen.html"><span class="ex-pager-k">следующая тема →</span><span class="ex-pager-t">Экран приложения с ИИ-подсказкой</span></a>
+</nav>
+<p class="ex-practice-cta"><a class="hn-btn hn-btn--ghost hn-btn--sm" href="/stands/ai/m01-01.html">Практика по теме <span aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="hn-footer">
+  <div class="hn-wrap">
+    <div class="hn-footer-grid">
+      <div class="hn-footer-brand">
+        <a class="hn-brand" href="/">itsliventsev</a>
+        <p>Учебная платформа и портфолио: практика, теория, заметки и проекты в одном месте.</p>
+      </div>
+      <nav aria-label="Учёба">
+        <p class="hn-footer-caption">учёба</p>
+        <ul>
+          <li><a href="/stands/index.html">Практика</a></li>
+          <li><a href="/explainers/index.html">Теория</a></li>
+          <li><a href="/stands/glossary.html">Словарь</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Контент">
+        <p class="hn-footer-caption">контент</p>
+        <ul>
+          <li><a href="/feed.html">Лента</a></li>
+          <li><a href="/articles.html">Материалы</a></li>
+          <li><a href="/archive.html">Архив</a></li>
+          <li><a href="/projects.html">Проекты</a></li>
+          <li><a href="/about.html">О себе</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Служебные страницы">
+        <p class="hn-footer-caption">служебное</p>
+        <ul>
+          <li><a href="/faq.html">Вопросы и ответы</a></li>
+          <li><a href="/sitemap.html">Карта сайта</a></li>
+          <li><a href="/terms.html">Условия</a></li>
+          <li><a href="/licenses.html">Лицензии</a></li>
+          <li><a href="/privacy.html">Политика ПДн</a></li>
+          <li><a href="/admin.html" rel="nofollow">Панель преподавателя</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hn-footer-bottom">
+      <span>© 2026 itsliventsev · теория</span>
+      <time data-footer-updated></time>
+    </div>
+  </div>
+</footer>
+<script src="/assets/home-v19.js?v=9c714839" defer></script>
+<script src="/assets/theory.js?v=e44b96e0" defer></script>
+<script src="/assets/sw-register.js?v=a03dd543" defer></script>
+<script src="/assets/global-search.js?v=eff88f52" defer></script>
+</body>
+</html>

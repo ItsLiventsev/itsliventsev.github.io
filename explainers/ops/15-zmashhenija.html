@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QDZAOj1RigshVNF+0yc8VzGi+5w174hZ4ECa+Zo0kS0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://itsliventsev.github.io; font-src 'self'; connect-src 'self' https://api.github.com https://github.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#000000");}}catch(e){}})();</script>
+<title>Безопасность и управление изменениями — теория</title>
+<meta name="description" content="Контролировать риски изменений; никакое изменение не должно идти вслепую.">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/home-v19.css?v=6196bb78">
+<link rel="stylesheet" href="/assets/explainers.css?v=08ed2d0a">
+<link rel="stylesheet" href="/assets/global-search.css?v=b0953ed3">
+  <!-- SEO:AUTO:START -->
+  <link rel="canonical" href="https://itsliventsev.github.io/explainers/ops/15-zmashhenija.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="https://itsliventsev.github.io/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itsliventsev">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Безопасность и управление изменениями — теория">
+  <meta property="og:description" content="Контролировать риски изменений; никакое изменение не должно идти вслепую.">
+  <meta property="og:url" content="https://itsliventsev.github.io/explainers/ops/15-zmashhenija.html">
+  <meta property="og:image" content="https://itsliventsev.github.io/assets/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Безопасность и управление изменениями — теория">
+  <meta name="twitter:description" content="Контролировать риски изменений; никакое изменение не должно идти вслепую.">
+  <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Безопасность и управление изменениями — теория","description":"Контролировать риски изменений; никакое изменение не должно идти вслепую.","url":"https://itsliventsev.github.io/explainers/ops/15-zmashhenija.html","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"itsliventsev","url":"https://itsliventsev.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"explainers","item":"https://itsliventsev.github.io/explainers.html"},{"@type":"ListItem","position":3,"name":"Безопасность и управление изменениями — теория","item":"https://itsliventsev.github.io/explainers/ops/15-zmashhenija.html"}]}</script>
+  <!-- SEO:AUTO:END -->
+</head>
+<body class="hn ex-page ex-tone--plum">
+<a class="hn-skip" href="#content">перейти к содержанию</a>
+<header class="hn-header" data-hn-header>
+  <div class="hn-wrap hn-header-inner">
+    <a class="hn-brand" href="/">itsliventsev</a>
+    <nav class="hn-nav" aria-label="Разделы сайта">
+      <a href="/stands/index.html">Практика</a>
+      <a href="/#how">Как учиться</a>
+      <a href="/explainers/index.html" aria-current="true">Теория</a>
+      <a href="/projects.html">Проекты</a>
+      <a href="/feed.html">Лента</a>
+    </nav>
+    <div class="hn-header-actions">
+      <a class="hn-btn hn-btn--accent hn-btn--sm hn-header-cta hn-tone--ink" href="/stands/index.html#universes">Начать учиться</a>
+      <button class="hn-iconbtn hn-theme" type="button" data-hn-theme aria-pressed="false" aria-label="Включить тёмную тему">
+        <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
+        <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
+      </button>
+      <button class="hn-iconbtn hn-menu-btn" type="button" data-hn-menu-open aria-expanded="false" aria-controls="hn-mobile" aria-label="Открыть меню">
+        <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
+    <a href="/stands/index.html">Практика <span aria-hidden="true">→</span></a>
+    <a href="/#how">Как учиться <span aria-hidden="true">→</span></a>
+    <a href="/explainers/index.html" aria-current="true">Теория <span aria-hidden="true">→</span></a>
+    <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
+    <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
+      <a href="/archive.html">Архив</a>
+      <a href="/faq.html">Вопросы и ответы</a>
+      <a href="/about.html">О себе</a>
+    </div>
+    <a class="hn-btn hn-btn--accent hn-mobile-cta" href="/stands/index.html#universes">Начать учиться</a>
+  </nav>
+</header>
+<main id="content" data-ex-topic="ops-15-zmashhenija" data-ex-title="Безопасность и управление изменениями">
+  <div class="ex-readbar" aria-hidden="true"><i data-ex-progress></i></div>
+  <section class="ex-hero ex-tone--plum hn-band--surface" id="top" aria-labelledby="ex-title">
+  <div class="hn-wrap">
+    <nav class="ex-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/ops/index.html">ДатаПолис</a><span aria-hidden="true">/</span><span aria-current="page">Безопасность и управление изменениями</span></nav>
+    <p class="hn-badge"><i aria-hidden="true"></i>теория · ДатаПолис · 04 Разобрать</p>
+    <h1 class="ex-title" id="ex-title">Безопасность и управление изменениями</h1>
+    <p class="ex-lede">Контролировать риски изменений; никакое изменение не должно идти вслепую.</p>
+    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>3 ч по программе</li><li>≈ 7 мин чтения</li><li>8 источников</li></ul>
+  </div>
+</section>
+  <section class="ex-section" aria-label="Материал темы">
+    <div class="hn-wrap ex-theory-layout">
+      <aside class="ex-toc" aria-label="Содержание темы">
+        <p class="ex-eyebrow">содержание</p>
+        <p class="ex-toc-progress"><span data-ex-progress-label>0%</span> прочитано</p>
+        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#people">Ключевые люди / стандарты</a><a class="ex-toc-link" href="#how">Как работает</a><a class="ex-toc-link" href="#formulas">Формулы / числа</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#example">Worked example</a><a class="ex-toc-link" href="#sources">Источники</a><a class="ex-toc-link" href="#check-table">Проверочная таблица</a><a class="ex-toc-link" href="#practice">Практика и закрепление</a></nav>
+        <button class="hn-btn hn-btn--ghost hn-btn--sm ex-read-btn" type="button" data-ex-complete aria-pressed="false">Отметить изученной</button>
+      </aside>
+      <div class="ex-theory-main">
+<section class="hn-panel ex-panel ex-panel--goal" id="why" aria-labelledby="h-why">
+  <h2 class="ex-panel-title" id="h-why">Зачем</h2>
+  <div class="ex-prose"><p>Контролировать риски изменений; никакое изменение не должно идти вслепую.</p></div>
+</section>
+<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
+  <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
+  <div class="ex-prose"><p>Практика управления изменениями родилась из того же корня, что и ITIL: в конце <span class="ex-mark">1980</span>-х британское агентство CCTA описывало, как государственным ИТ-службам управлять эксплуатацией. Уже в первых версиях ITIL появился процесс «Управление изменениями» (Change Management): любое изменение ИТ-среды должно пройти через формальную заявку, оценку риска и одобрение, чтобы не «уронить» сервис. В ITIL v2 (<span class="ex-mark">2000</span>–<span class="ex-mark">2001</span>) процесс оформился в привычный цикл: <strong>RFC (Request for Change, запрос на изменение)</strong> → оценка и классификация → согласование коллегиальным органом <strong>CAB (Change Advisory Board, консультативный совет по изменениям)</strong> → внедрение → <strong>PIR (Post Implementation Review, разбор после внедрения)</strong>.</p>
+<p>В ITIL 3 (<span class="ex-mark">2007</span>) управление изменениями соседствовало с управлением релизами и развёртыванием, а в ITIL 4 (<span class="ex-mark">2019</span>) практика получила новое имя — <strong>change enablement (обеспечение изменений)</strong>. Смысл сместился: не «кабинет одобрений», а поток изменений по трём типам — <strong>стандартные</strong> (заранее одобренные, повторяющиеся), <strong>нормальные</strong> (плановые, требуют оценки и одобрения) и <strong>экстренные</strong> (внеплановые, для аварий, с разбором постфактум). Параллельно DevOps-движение предложило измерять изменения (метрики DORA из книги «Accelerate», <span class="ex-mark">2018</span>: частота развёртываний, время до изменения, доля неуспешных изменений, время восстановления), не отменяя, а дополняя контроль.</p>
+<p>Проблема, которую решает управление изменениями в ДатаПолисе: сервер, домен и сеть — общие для многих сервисов. Обновление nginx или смена DNS-записи может задеть десятки пользователей; необдуманное изменение ночью «на живую» оборачивается утренним инцидентом. RFC и план отката превращают риск в управляемый, а PIR — в урок на будущее.</p></div>
+</section>
+<section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
+  <h2 class="ex-panel-title" id="h-definition">Определение</h2>
+  <div class="ex-prose"><p>ITIL Change Management — процесс RFC → оценка риска → CAB (Change Advisory Board) → реализация → PIR (Post Implementation Review). 3 типа изменения: (1) Стандартные — routine (повторяющиеся); (2) Нормальные — плановые; (3) Экстренные — приоритетные. PIR обязательна для всех, кроме стандартных (минимальная). CMDB — базовая практика для связи изменений с конфигурациями.</p>
+<p>Уточним границы и соседние понятия. В ITIL 4 управление изменениями (change enablement) не равно управлению релизами (release management — что и когда выкатывается пользователям) и развёртыванием (deployment management — как технически доставляется). <strong>Изменение</strong> — добавление, модификация или удаление чего-либо, что влияет на сервисы: конфигурация, код, инфраструктура, документация. <strong>Стандартное изменение</strong> — предварительно одобренный тип работ с известным риском и понятной процедурой (например, еженедельное обновление пакетов ОС на тестовом стенде); его не нужно каждый раз проводить через CAB, но нужно фиксировать. <strong>Нормальное</strong> — требует оценки риска и одобрения CAB (для крупных — заседание, для мелких — уполномоченный менеджер изменений). <strong>Экстренное</strong> — проводится немедленно для устранения инцидента, а оценка, одобрение и разбор делаются после (post-factum).</p>
+<p><strong>Оценка риска</strong> — обычно матрица «вероятность × влияние» (3×3 или 5×5): например, обновление nginx с 1.22 до 1.24 на одном сервере — вероятность низкая, влияние среднее (локальный сервис), итог — низкий/средний риск; смена схемы DNS домена — вероятность средняя, влияние высокое. <strong>План отката (rollback plan)</strong> — обязательный элемент RFC: что именно вернуть (версия пакета, конфиг, снимок ВМ) и за какое время. <strong>PIR</strong> отвечает на вопросы: что прошло хорошо, что — нет, что исправить в процессе, достигнуты ли цели изменения. <strong>CMDB</strong> даёт список затронутых CI и владельцев — без него RFC неполный.</p></div>
+</section>
+<div class="ex-microcheck">
+  <p class="ex-eyebrow">микропроверка</p>
+  <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="запрос на изменение — номер CHG, поля заполнены" id="q-0">
+  <p class="ex-quiz-q">Что означает «RFC»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="предодобренное повторяющееся — шаблон в каталоге">предодобренное повторяющееся — шаблон в каталоге</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="план отката — время и способ отката">план отката — время и способ отката</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="консультативный совет — протокол заседания">консультативный совет — протокол заседания</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="запрос на изменение — номер CHG, поля заполнены">запрос на изменение — номер CHG, поля заполнены</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>запрос на изменение — номер CHG, поля заполнены</p></details>
+</div>
+</div>
+<section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
+  <h2 class="ex-panel-title" id="h-people">Ключевые люди / стандарты</h2>
+  <div class="ex-prose"><ul class="ex-list"><li>CCTA (Великобритания, конец <span class="ex-mark">1980</span>-х) — родоначальник ITIL; ITIL v2 (<span class="ex-mark">2000</span>–<span class="ex-mark">2001</span>) — оформление процесса изменений; ITIL v3 (<span class="ex-mark">2007</span>); ITIL 4 (<span class="ex-mark">2019</span>) — практика change enablement.</li><li>Axelos (с <span class="ex-mark">2021</span> года — в составе PeopleCert) — издатель ITIL; <span class="ex-mark">ISO/IEC 20000-1:2018</span> — требования к управлению услугами, включая изменения.</li><li>DORA / «Accelerate» (Николь Форсгрен, Джез Хамбл, Джин Ким, <span class="ex-mark">2018</span>) — метрики потока изменений; Agile/ITSM-практики (ServiceNow, Jira Service Management).</li><li>CAB (Change Advisory Board) — коллегиальный орган; roles: change manager, change authority, CAB, ECAB (экстренный CAB).</li></ul></div>
+</section>
+<section class="hn-panel ex-panel" id="how" aria-labelledby="h-how">
+  <h2 class="ex-panel-title" id="h-how">Как работает</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li><strong>Заполнить RFC (Change Request Form)</strong>: задача, причина, риск, кто, дата. Минимальный набор полей: идентификатор (CHG-…), описание изменения, обоснование (какую проблему решает), затронутые CI (из CMDB), окно работ, тестирование, план отката, ответственный, коммуникации.</li><li><strong>Оценка риска: P1/P2/P3 — за 1 час</strong>. Классификация по матрице «вероятность × влияние»; для нормальных изменений — оценка риска и назначение типа (стандартное/нормальное).</li><li><strong>Для P1/P2 — CAB-заседание (раз в неделю)</strong>: рассматривает заявки, задаёт вопросы, утверждает/отклоняет/откладывает. Результат фиксируется: одобрено, отклонено, требуется доработка. Для повторяющихся работ — утверждение шаблона «стандартного изменения».</li><li><strong>Реализация по плану — запись в CMDB</strong>: воспроизводимый шаг (команда/скрипт), сверка результата, обновление атрибутов CI и сервисного каталога.</li><li><strong>PIR — опрос: что пошло хорошо, что не так, уроки</strong>: проводится в течение 5 рабочих дней после реализации; для критичных изменений и всех инцидентов — обязательно. Результат — запись «уроков» и точечные правки процесса/документации.</li><li><strong>Документация — закрытие RFC</strong>: фиксируется фактическое время работ, кто выполнял, результат, ссылки на задачи и логи; статус — closed.</li></ol>
+<p>Поясняющий пример: обновление nginx 1.22 → 1.24 с планом отката «вернуть пакет 1.22-1 и предыдущий конфиг, 15 мин». Если после обновления <code>nginx -t</code> проходит, но сайт отдаёт 502 из-за несовместимости <code>proxy_pass</code> в конфиге — срабатывает откат в пределах окна работ, а PIR фиксирует «тестировать конфиг на стенде до продакшена». Это и есть ценность процесса: ошибка не превращается в аварию и не повторяется.</p></div>
+</section>
+<div class="ex-microcheck">
+  <p class="ex-eyebrow">микропроверка</p>
+  <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="консультативный совет — протокол заседания" id="q-1">
+  <p class="ex-quiz-q">Что означает «CAB»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="консультативный совет — протокол заседания">консультативный совет — протокол заседания</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="разбор после внедрения — срок 5 рабочих дней">разбор после внедрения — срок 5 рабочих дней</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="предодобренное повторяющееся — шаблон в каталоге">предодобренное повторяющееся — шаблон в каталоге</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="запрос на изменение — номер CHG, поля заполнены">запрос на изменение — номер CHG, поля заполнены</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>консультативный совет — протокол заседания</p></details>
+</div>
+</div>
+<section class="hn-panel ex-panel" id="formulas" aria-labelledby="h-formulas">
+  <h2 class="ex-panel-title" id="h-formulas">Формулы / числа</h2>
+  <div class="ex-prose"><ul class="ex-list"><li>PIR за 5 дней; CAB — раз в неделю</li><li>Матрица риска 3×3: риск = вероятность (низкая/средняя/высокая) × влияние (низкое/среднее/высокое)</li><li>Метрики DORA (ориентиры elite): частота развертываний — «по требованию» (несколько в день), lead time &lt; 1 дня, change failure rate 0–15%, MTTR &lt; 1 часа</li><li>Окно обслуживания: типовое 02:00–04:00 (2 ч); окно работ с откатом резервируется полностью</li></ul></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
+  <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li>Изменение без RFC — чёрный ящик</li><li>Без плана отката</li><li>Без PIR — нет усвоения уроков</li><li>Всё «стандартное» — нет отчётности</li><li>CAB не упоминает CMDB — забыли связи</li></ol>
+<p>Дополнение: 6. «экстренное» как способ обойти CAB для плановой задачи — экстренный канал только для аварии и всегда с последующим разбором; 7. RFC не содержит критериев успеха («как поймём, что всё ок») — нельзя определить, прошло ли изменение успешно; 8. правки «на живую» без фиксации: конфиг изменён, а CMDB и документация нет.</p></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--example" id="example" aria-labelledby="h-example">
+  <h2 class="ex-panel-title" id="h-example">Worked example</h2>
+  <div class="ex-prose"><p>Обновление nginx с 1.22 до 1.24 (риск 1.2%). RFC id=CRM-42. CAB-заседание <span class="ex-mark">2026</span>-12-22 → «yes». Реализация в 00:00 (окна обслуживания 02:00-04:00). PIR прошёл за 5 дней — lesson: документация. Результат: 1 change, 0 критических инцидентов.</p></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--sources" id="sources" aria-labelledby="h-sources">
+  <h2 class="ex-panel-title" id="h-sources">Источники</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li><a href="https://iklimarev.ru/itil4-change-control" target="_blank" rel="noopener noreferrer">iklimarev.ru — ITIL4 change control</a></li><li><a href="https://blog.naumen.ru/change-request-for-infrastructure" target="_blank" rel="noopener noreferrer">blog.naumen.ru — Change Request for infrastructure</a></li><li><a href="https://www.manageengine.com/ru/service-desk/itil-change-management/what-is-change-management.html" target="_blank" rel="noopener noreferrer">manageengine.com — what is change management</a></li><li><a href="https://www.axelos.com/best-practice-solutions/itil" target="_blank" rel="noopener noreferrer">Axelos — ITIL best practice solutions</a></li><li><a href="https://en.wikipedia.org/wiki/ITIL" target="_blank" rel="noopener noreferrer">Википедия — ITIL</a></li><li><a href="https://en.wikipedia.org/wiki/IT_service_management" target="_blank" rel="noopener noreferrer">Википедия — IT service management</a></li><li><a href="https://www.peoplecert.com/" target="_blank" rel="noopener noreferrer">PeopleCert</a> — владелец ITIL с <span class="ex-mark">2021</span> года</li><li><a href="https://sre.google/sre-book/table-of-contents/" target="_blank" rel="noopener noreferrer">Google SRE Book — оглавление</a> — SLO и управление изменениями</li></ol></div>
+</section>
+<section class="hn-panel ex-panel" id="check-table" aria-labelledby="h-check-table">
+  <h2 class="ex-panel-title" id="h-check-table">Проверочная таблица</h2>
+  <div class="ex-prose"><div class="ex-table-wrap"><table class="ex-table"><thead><tr><th scope="col">Термин</th><th scope="col">Значение</th><th scope="col">Проверка</th></tr></thead><tbody><tr><td>RFC</td><td>запрос на изменение</td><td>номер CHG, поля заполнены</td></tr><tr><td>CAB</td><td>консультативный совет</td><td>протокол заседания</td></tr><tr><td>Стандартное</td><td>предодобренное повторяющееся</td><td>шаблон в каталоге</td></tr><tr><td>PIR</td><td>разбор после внедрения</td><td>срок 5 рабочих дней</td></tr><tr><td>Rollback</td><td>план отката</td><td>время и способ отката</td></tr></tbody></table></div></div>
+</section>
+<section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">
+  <p class="ex-eyebrow">закрепление</p>
+  <h2 class="ex-panel-title" id="h-practice">Практика и закрепление</h2>
+  <p class="ex-practice-lead">Проверьте понимание, объясните тему своими словами и запланируйте возврат к ней.</p>
+  <div class="ex-practice-block">
+  <h3 class="ex-subhead">Проверьте себя</h3>
+  <div class="ex-quiz"><div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="предодобренное повторяющееся — шаблон в каталоге" id="q-100">
+  <p class="ex-quiz-q">Что означает «Стандартное»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="консультативный совет — протокол заседания">консультативный совет — протокол заседания</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="план отката — время и способ отката">план отката — время и способ отката</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="предодобренное повторяющееся — шаблон в каталоге">предодобренное повторяющееся — шаблон в каталоге</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="разбор после внедрения — срок 5 рабочих дней">разбор после внедрения — срок 5 рабочих дней</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>предодобренное повторяющееся — шаблон в каталоге</p></details>
+</div>
+<div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="разбор после внедрения — срок 5 рабочих дней" id="q-101">
+  <p class="ex-quiz-q">Что означает «PIR»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="разбор после внедрения — срок 5 рабочих дней">разбор после внедрения — срок 5 рабочих дней</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="запрос на изменение — номер CHG, поля заполнены">запрос на изменение — номер CHG, поля заполнены</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="план отката — время и способ отката">план отката — время и способ отката</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="предодобренное повторяющееся — шаблон в каталоге">предодобренное повторяющееся — шаблон в каталоге</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>разбор после внедрения — срок 5 рабочих дней</p></details>
+</div></div>
+</div>
+<div class="ex-practice-block">
+  <h3 class="ex-subhead">Мини-игра: сопоставьте пары</h3>
+  <div class="ex-game" data-ex-game hidden>
+    <p class="ex-game-hint">Выберите термин, затем подходящее значение.</p>
+    <div class="ex-game-cols">
+      <div class="ex-game-col" data-ex-game-terms></div>
+      <div class="ex-game-col" data-ex-game-values></div>
+    </div>
+    <p class="ex-game-status" data-ex-game-status aria-live="polite"></p>
+  </div>
+  <div data-ex-pairs hidden><span data-term="RFC" data-value="запрос на изменение — номер CHG, поля заполнены"></span><span data-term="CAB" data-value="консультативный совет — протокол заседания"></span><span data-term="Стандартное" data-value="предодобренное повторяющееся — шаблон в каталоге"></span><span data-term="PIR" data-value="разбор после внедрения — срок 5 рабочих дней"></span></div>
+</div>
+<div class="ex-practice-block ex-self">
+  <h3 class="ex-subhead">Объясни своими словами</h3>
+  <label class="ex-label" for="ex-self-ops-15-zmashhenija">Коротко объясните тему «Безопасность и управление изменениями» в 3 предложениях — без подсказок.</label>
+  <textarea class="ex-textarea" id="ex-self-ops-15-zmashhenija" rows="4" data-ex-self placeholder="Своими словами: что это, как работает и где используется…"></textarea>
+  <p class="ex-save" data-ex-self-status aria-live="polite"></p>
+</div>
+<div class="ex-practice-block">
+  <h3 class="ex-subhead">Чек-лист самопроверки</h3>
+  <div class="ex-checklist" data-ex-checklist><label class="ex-check"><input type="checkbox" data-ex-check="0"><span>чек-лист: RFC создан</span></label><label class="ex-check"><input type="checkbox" data-ex-check="1"><span>риск оценён</span></label><label class="ex-check"><input type="checkbox" data-ex-check="2"><span>CAB (если P1/P2)</span></label><label class="ex-check"><input type="checkbox" data-ex-check="3"><span>план отката</span></label><label class="ex-check"><input type="checkbox" data-ex-check="4"><span>критерии успеха</span></label><label class="ex-check"><input type="checkbox" data-ex-check="5"><span>PIR</span></label></div>
+</div>
+<div class="ex-practice-block ex-review" data-ex-review hidden>
+  <h3 class="ex-subhead">Вернуться к теме</h3>
+  <p class="ex-review-lead">Интервальное повторение: вернитесь к теме через 1, 3, 7 или 14 дней.</p>
+  <div class="ex-review-actions">
+    <button class="hn-btn hn-btn--ghost hn-btn--sm ex-review-btn" type="button" data-ex-review-step="again">Повторить через 1 день</button>
+    <button class="hn-btn hn-btn--ghost hn-btn--sm ex-review-btn" type="button" data-ex-review-step="good">Знаю — дальше</button>
+  </div>
+  <p class="ex-review-status" data-ex-review-status aria-live="polite"></p>
+</div>
+</section>
+<nav class="ex-pager" aria-label="Переход между темами">
+  <a class="ex-pager-link" href="/explainers/ops/14-diagnostika.html"><span class="ex-pager-k">← предыдущая тема</span><span class="ex-pager-t">Диагностика сети · парный инцидент</span></a>
+  <a class="ex-pager-home" href="/explainers/ops/index.html"><span class="ex-pager-num">тема 15 из 16</span><span class="ex-pager-t">ДатаПолис</span></a>
+  <a class="ex-pager-link ex-pager-next" href="/explainers/ops/16-launch.html"><span class="ex-pager-k">следующая тема →</span><span class="ex-pager-t">Запуск сервиса под ключ</span></a>
+</nav>
+<p class="ex-practice-cta"><a class="hn-btn hn-btn--ghost hn-btn--sm" href="/stands/ops/ops-security-change.html">Практика по теме <span aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="hn-footer">
+  <div class="hn-wrap">
+    <div class="hn-footer-grid">
+      <div class="hn-footer-brand">
+        <a class="hn-brand" href="/">itsliventsev</a>
+        <p>Учебная платформа и портфолио: практика, теория, заметки и проекты в одном месте.</p>
+      </div>
+      <nav aria-label="Учёба">
+        <p class="hn-footer-caption">учёба</p>
+        <ul>
+          <li><a href="/stands/index.html">Практика</a></li>
+          <li><a href="/explainers/index.html">Теория</a></li>
+          <li><a href="/stands/glossary.html">Словарь</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Контент">
+        <p class="hn-footer-caption">контент</p>
+        <ul>
+          <li><a href="/feed.html">Лента</a></li>
+          <li><a href="/articles.html">Материалы</a></li>
+          <li><a href="/archive.html">Архив</a></li>
+          <li><a href="/projects.html">Проекты</a></li>
+          <li><a href="/about.html">О себе</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Служебные страницы">
+        <p class="hn-footer-caption">служебное</p>
+        <ul>
+          <li><a href="/faq.html">Вопросы и ответы</a></li>
+          <li><a href="/sitemap.html">Карта сайта</a></li>
+          <li><a href="/terms.html">Условия</a></li>
+          <li><a href="/licenses.html">Лицензии</a></li>
+          <li><a href="/privacy.html">Политика ПДн</a></li>
+          <li><a href="/admin.html" rel="nofollow">Панель преподавателя</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hn-footer-bottom">
+      <span>© 2026 itsliventsev · теория</span>
+      <time data-footer-updated></time>
+    </div>
+  </div>
+</footer>
+<script src="/assets/home-v19.js?v=9c714839" defer></script>
+<script src="/assets/theory.js?v=e44b96e0" defer></script>
+<script src="/assets/sw-register.js?v=a03dd543" defer></script>
+<script src="/assets/global-search.js?v=eff88f52" defer></script>
+</body>
+</html>

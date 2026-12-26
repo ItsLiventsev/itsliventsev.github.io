@@ -104,6 +104,11 @@ class Extract(HTMLParser):
 
 def category_for(path):
     p = path.as_posix()
+    if p.startswith('explainers/seti/'): return 'Теория · СетьПолис'
+    if p.startswith('explainers/ofis/'): return 'Теория · ОфисПолис'
+    if p.startswith('explainers/ops/'): return 'Теория · ДатаПолис'
+    if p.startswith('explainers/ai/'): return 'Теория · ИИ-лаборатория'
+    if p in ('explainers/index.html', 'explainers.html'): return 'Теория'
     if p.startswith('stands/office/'): return 'ОфисПолис · учебная практика'
     if p.startswith('stands/ops/'): return 'ДатаПолис · учебная практика'
     if p.startswith('stands/'): return 'СетьПолис · учебная практика'
@@ -182,34 +187,6 @@ def granular_records(records):
                 'kind': 'glossary',
             })
 
-    ep = ROOT / 'assets/data/explainers.json'
-    if ep.exists():
-        data = json.loads(ep.read_text(encoding='utf-8'))
-        for ex in data.get('explainers', []):
-            href = ex.get('path') or ex.get('href') or ('explainers/' + str(ex.get('id', '')) + '.html')
-            title = ex.get('title', '')
-            if not title or not href:
-                continue
-            desc = ex.get('desc') or ex.get('card') or ex.get('lede') or ''
-            parts = [ex.get('kicker', ''), ex.get('card', ''), ex.get('goal', ''), ex.get('lede', ''), ex.get('desc', '')]
-            record = {
-                'title': title,
-                'url': '/' + str(href).lstrip('/'),
-                'category': 'Объяснения · ' + (ex.get('kicker') or 'интерактивная модель'),
-                'description': desc[:240],
-                'content': re.sub(r'\s+', ' ', ' '.join(str(p) for p in parts if p)).strip()[:900],
-                'kind': 'explainer',
-            }
-            existing = next((r for r in records if r['url'] == record['url']), None)
-            if existing is not None:
-                existing['kind'] = 'explainer'
-                existing['category'] = record['category']
-                if not existing.get('description'):
-                    existing['description'] = record['description']
-                if record['content'] and record['content'] not in existing.get('content', ''):
-                    existing['content'] = (existing.get('content', '') + ' ' + record['content']).strip()[:900]
-            else:
-                add(record)
     return records
 
 

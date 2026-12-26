@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QDZAOj1RigshVNF+0yc8VzGi+5w174hZ4ECa+Zo0kS0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://itsliventsev.github.io; font-src 'self'; connect-src 'self' https://api.github.com https://github.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#000000");}}catch(e){}})();</script>
+<title>ДатаПолис — теория · itsliventsev</title>
+<meta name="description" content="Шестнадцать тем об эксплуатации: ALT Server и Windows Server, домен и Samba, DNS и NTP, NFS, веб-стек, удалённый доступ, мониторинг, резервное…">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/home-v19.css?v=6196bb78">
+<link rel="stylesheet" href="/assets/explainers.css?v=08ed2d0a">
+<link rel="stylesheet" href="/assets/global-search.css?v=b0953ed3">
+  <!-- SEO:AUTO:START -->
+  <link rel="canonical" href="https://itsliventsev.github.io/explainers/ops/index.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="https://itsliventsev.github.io/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itsliventsev">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="ДатаПолис — теория · itsliventsev">
+  <meta property="og:description" content="Шестнадцать тем об эксплуатации: ALT Server и Windows Server, домен и Samba, DNS и NTP, NFS, веб-стек, удалённый доступ, мониторинг, резервное…">
+  <meta property="og:url" content="https://itsliventsev.github.io/explainers/ops/index.html">
+  <meta property="og:image" content="https://itsliventsev.github.io/assets/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ДатаПолис — теория · itsliventsev">
+  <meta name="twitter:description" content="Шестнадцать тем об эксплуатации: ALT Server и Windows Server, домен и Samba, DNS и NTP, NFS, веб-стек, удалённый доступ, мониторинг, резервное…">
+  <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"ДатаПолис — теория","description":"Шестнадцать тем об эксплуатации: ALT Server и Windows Server, домен и Samba, DNS и NTP, NFS, веб-стек, удалённый доступ, мониторинг, резервное…","url":"https://itsliventsev.github.io/explainers/ops/index.html","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"itsliventsev","url":"https://itsliventsev.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"explainers","item":"https://itsliventsev.github.io/explainers.html"},{"@type":"ListItem","position":3,"name":"ДатаПолис — теория","item":"https://itsliventsev.github.io/explainers/ops/index.html"}]}</script>
+  <!-- SEO:AUTO:END -->
+</head>
+<body class="hn ex-page ex-hub-page ex-tone--plum">
+<a class="hn-skip" href="#content">перейти к содержанию</a>
+<header class="hn-header" data-hn-header>
+  <div class="hn-wrap hn-header-inner">
+    <a class="hn-brand" href="/">itsliventsev</a>
+    <nav class="hn-nav" aria-label="Разделы сайта">
+      <a href="/stands/index.html">Практика</a>
+      <a href="/#how">Как учиться</a>
+      <a href="/explainers/index.html" aria-current="true">Теория</a>
+      <a href="/projects.html">Проекты</a>
+      <a href="/feed.html">Лента</a>
+    </nav>
+    <div class="hn-header-actions">
+      <a class="hn-btn hn-btn--accent hn-btn--sm hn-header-cta hn-tone--ink" href="/stands/index.html#universes">Начать учиться</a>
+      <button class="hn-iconbtn hn-theme" type="button" data-hn-theme aria-pressed="false" aria-label="Включить тёмную тему">
+        <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
+        <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
+      </button>
+      <button class="hn-iconbtn hn-menu-btn" type="button" data-hn-menu-open aria-expanded="false" aria-controls="hn-mobile" aria-label="Открыть меню">
+        <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
+    <a href="/stands/index.html">Практика <span aria-hidden="true">→</span></a>
+    <a href="/#how">Как учиться <span aria-hidden="true">→</span></a>
+    <a href="/explainers/index.html" aria-current="true">Теория <span aria-hidden="true">→</span></a>
+    <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
+    <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
+      <a href="/archive.html">Архив</a>
+      <a href="/faq.html">Вопросы и ответы</a>
+      <a href="/about.html">О себе</a>
+    </div>
+    <a class="hn-btn hn-btn--accent hn-mobile-cta" href="/stands/index.html#universes">Начать учиться</a>
+  </nav>
+</header>
+<main id="content" data-ex-hub="ops">
+  <section class="ex-hero ex-tone--plum hn-band--surface" id="top" aria-labelledby="ex-title">
+  <div class="hn-wrap">
+    <nav class="ex-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><span aria-current="page">ДатаПолис</span></nav>
+    <p class="hn-badge"><i aria-hidden="true"></i>теория · ДатаПолис · 16 тем</p>
+    <h1 class="ex-title" id="ex-title">ДатаПолис: Эксплуатация и дежурства</h1>
+    <p class="ex-lede">Шестнадцать тем об эксплуатации: ALT Server и Windows Server, домен и Samba, DNS и NTP, NFS, веб-стек, удалённый доступ, мониторинг, резервное копирование и запуск сервиса под ключ.</p>
+    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>16 тем</li><li>≈ 105 мин чтения</li><li>125 источников</li></ul>
+    <div class="ex-hero-actions"><a class="hn-btn hn-btn--accent hn-btn--sm" href="/stands/ops/index.html">Практика ДатаПолиса <span aria-hidden="true">→</span></a><a class="hn-btn hn-btn--ghost hn-btn--sm" href="/explainers/index.html">Все направления</a></div>
+  </div>
+</section>
+  <section class="ex-section" aria-labelledby="topics-title">
+    <div class="hn-wrap">
+      <div class="ex-head">
+        <div>
+          <p class="ex-eyebrow">направление</p>
+          <h2 class="ex-h2" id="topics-title">Темы направления</h2>
+        </div>
+        <a class="hn-btn hn-btn--ghost hn-btn--sm" href="/explainers/index.html">К теории <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="ex-toolbar" data-ex-filter>
+        <div class="ex-field">
+          <label class="ex-label" for="ex-filter-ops">Поиск по темам</label>
+          <input class="ex-input" id="ex-filter-ops" type="search" placeholder="Название или тема" autocomplete="off" data-ex-filter-input>
+        </div>
+        <div class="ex-chips" role="group" aria-label="Фильтр по фазе"><button class="hn-chip" type="button" data-ex-filter-chip="all" aria-pressed="true">Все</button><button class="hn-chip" type="button" data-ex-filter-chip="01 Понять" aria-pressed="false">01 Понять</button><button class="hn-chip" type="button" data-ex-filter-chip="02 Сделать" aria-pressed="false">02 Сделать</button><button class="hn-chip" type="button" data-ex-filter-chip="03 Проверить" aria-pressed="false">03 Проверить</button><button class="hn-chip" type="button" data-ex-filter-chip="04 Разобрать" aria-pressed="false">04 Разобрать</button></div>
+        <p class="ex-status" data-ex-filter-status role="status" aria-live="polite"></p>
+      </div>
+      <section class="ex-phase" data-ex-phase-group data-ex-phase="01 Понять" aria-labelledby="phase-ops-0">
+  <div class="ex-phase-head">
+    <p class="ex-eyebrow">01 Понять</p>
+    <h2 class="ex-phase-title" id="phase-ops-0">01 Понять</h2>
+    <span class="ex-phase-count">3 темы</span>
+  </div>
+  <div class="ex-topic-grid"><a class="ex-topic-card ex-tone--plum" href="/explainers/ops/01-alt-linux.html" data-ex-topic-card data-ex-topic="ops-01-alt-linux" data-ex-phase="01 Понять" data-ex-search="установка и база alt server понять, как поставить сервер на отечественной ос (alt server) и привести его в рабочее состояние. без этого — фундамент для всего датаполиса. 01 понять ">
+  <span class="ex-topic-head">
+    <span class="ex-topic-num" aria-hidden="true">01</span>
+    <span class="ex-topic-phase">01 Понять</span>
+    <span class="ex-topic-state" data-ex-status></span>
+  </span>
+  <strong class="ex-topic-title">Установка и база ALT Server</strong>
+  <span class="ex-topic-desc">Понять, как поставить сервер на отечественной ОС (ALT Server) и привести его в рабочее состояние. Без этого — фундамент для всего ДатаПолиса.</span>
+  <span class="ex-topic-meta"><span>≈ 6 мин чтения</span><span>6 ист.</span></span>
+  <span class="ex-topic-more">Открыть тему <span aria-hidden="true">→</span></span>
+</a>
+<a class="ex-topic-card ex-tone--plum" href="/explainers/ops/02-windows-server.html" data-ex-topic-card data-ex-topic="ops-02-windows-server" data-ex-phase="01 Понять" data-ex-search="установка windows server понять установку вендорной ос, на которой живут ad, файловые сервисы и терминалы. без этого доменная работа невозможна. 01 понять ">
+  <span class="ex-topic-head">
+    <span class="ex-topic-num" aria-hidden="true">02</span>
+    <span class="ex-topic-phase">01 Понять</span>
+    <span class="ex-topic-state" data-ex-status></span>
+  </span>
+  <strong class="ex-topic-title">Установка Windows Server</strong>
+  <span class="ex-topic-desc">Понять установку вендорной ОС, на которой живут AD, файловые сервисы и терминалы. Без этого доменная работа невозможна.</span>
+  <span class="ex-topic-meta"><span>≈ 6 мин чтения</span><span>7 ист.</span></span>
+  <span class="ex-topic-more">Открыть тему <span aria-hidden="true">→</span></span>
+</a>
+<a class="ex-topic-card ex-tone--plum" href="/explainers/ops/03-inventarizatsiya.html" data-ex-topic-card data-ex-topic="ops-03-inventarizatsiya" data-ex-phase="01 Понять" data-ex-search="инвентаризация и сервисный каталог знать, что есть в датацентре датаполиса (серверы, вм, сети, сервисы), кто владелец, какая критичность, и как сервисы связаны между собой. без этого… 01 понять ">
+  <span class="ex-topic-head">
+    <span class="ex-topic-num" aria-hidden="true">03</span>
+    <span class="ex-topic-phase">01 Понять</span>
+    <span class="ex-topic-state" data-ex-status></span>
+  </span>
+  <strong class="ex-topic-title">Инвентаризация и сервисный каталог</strong>
+  <span class="ex-topic-desc">Знать, что есть в датацентре ДатаПолиса (серверы, ВМ, сети, сервисы), кто владелец, какая критичность, и как сервисы связаны между собой. Без этого…</span>
+  <span class="ex-topic-meta"><span>≈ 6 мин чтения</span><span>8 ист.</span></span>
+  <span class="ex-topic-more">Открыть тему <span aria-hidden="true">→</span></span>
+</a></div>
+</section>
+<section class="ex-phase" data-ex-phase-group data-ex-phase="02 Сделать" aria-labelledby="phase-ops-1">
+  <div class="ex-phase-head">
+    <p class="ex-eyebrow">02 Сделать</p>
+    <h2 class="ex-phase-title" id="phase-ops-1">02 Сделать</h2>
+    <span class="ex-phase-count">7 тем</span>
+  </div>
+  <div class="ex-topic-grid"><a class="ex-topic-card ex-tone--plum" href="/explainers/ops/04-samba-dc.html" data-ex-topic-card data-ex-topic="ops-04-samba-dc" data-ex-phase="02 Сделать" data-ex-search="samba dc · домен и учётные записи разворачивать ad-совместимый домен на linux. это ядро доменной инфраструктуры — «альт домен». 02 сделать ">
+  <span class="ex-topic-head">
+    <span class="ex-topic-num" aria-hidden="true">04</span>
+    <span class="ex-topic-phase">02 Сделать</span>
+    <span class="ex-topic-state" data-ex-status></span>
+  </span>
+  <strong class="ex-topic-title">Samba DC · домен и учётные записи</strong>
+  <span class="ex-topic-desc">Разворачивать AD-совместимый домен на Linux. Это ядро доменной инфраструктуры — «Альт Домен».</span>
+  <span class="ex-topic-meta"><span>≈ 6 мин чтения</span><span>8 ист.</span></span>
+  <span class="ex-topic-more">Открыть тему <span aria-hidden="true">→</span></span>
+</a>
+<a class="ex-topic-card ex-tone--plum" href="/explainers/ops/05-windows-ad.html" data-ex-topic-card data-ex-topic="ops-05-windows-ad" data-ex-phase="02 Сделать" data-ex-search="windows ad · подразделения и политики управлять тысячами объектов и политиками через логические контейнеры (оу), а не вручную. 02 сделать ">
+  <span class="ex-topic-head">
+    <span class="ex-topic-num" aria-hidden="true">05</span>
+    <span class="ex-topic-phase">02 Сделать</span>
+    <span class="ex-topic-state" data-ex-status></span>
+  </span>
+  <strong class="ex-topic-title">Windows AD · подразделения и политики</strong>
+  <span class="ex-topic-desc">Управлять тысячами объектов и политиками через логические контейнеры (ОУ), а не вручную.</span>
+  <span class="ex-topic-meta"><span>≈ 7 мин чтения</span><span>8 ист.</span></span>
+  <span class="ex-topic-more">Открыть тему <span aria-hidden="true">→</span></span>
+</a>
+<a class="ex-topic-card ex-tone--plum" href="/explainers/ops/06-domain-join.html" data-ex-topic-card data-ex-topic="ops-06-domain-join" data-ex-phase="02 Сделать" data-ex-search="ввод рабочих станций в домен подключить рабочие станции/серверы в ad для единого учётного контура и политик. 02 сделать ">
+  <span class="ex-topic-head">
+    <span class="ex-topic-num" aria-hidden="true">06</span>
+    <span class="ex-topic-phase">02 Сделать</span>
+    <span class="ex-topic-state" data-ex-status></span>
+  </span>
+  <strong class="ex-topic-title">Ввод рабочих станций в домен</strong>
+  <span class="ex-topic-desc">Подключить рабочие станции/серверы в AD для единого учётного контура и политик.</span>
+  <span class="ex-topic-meta"><span>≈ 6 мин чтения</span><span>7 ист.</span></span>
+  <span class="ex-topic-more">Открыть тему <span aria-hidden="true">→</span></span>
+</a>
+<a class="ex-topic-card ex-tone--plum" href="/explainers/ops/07-dns-vremja.html" data-ex-topic-card data-ex-topic="ops-07-dns-vremja" data-ex-phase="02 Сделать" data-ex-search="dns и синхронизация времени точные имена и согласованные часы — фундаментальное предусловие ad, kerberos, сертификатов и аудит-логов. 02 сделать ">
+  <span class="ex-topic-head">
+    <span class="ex-topic-num" aria-hidden="true">07</span>
+    <span class="ex-topic-phase">02 Сделать</span>
+    <span class="ex-topic-state" data-ex-status></span>
+  </span>
+  <strong class="ex-topic-title">DNS и синхронизация времени</strong>
+  <span class="ex-topic-desc">Точные имена и согласованные часы — фундаментальное предусловие AD, Kerberos, сертификатов и аудит-логов.</span>
+  <span class="ex-topic-meta"><span>≈ 6 мин чтения</span><span>8 ист.</span></span>
+  <span class="ex-topic-more">Открыть тему <span aria-hidden="true">→</span></span>
+</a>
+<a class="ex-topic-card ex-tone--plum" href="/explainers/ops/08-nfs.html" data-ex-topic-card data-ex-topic="ops-08-nfs" data-ex-phase="02 Сделать" data-ex-search="файловые сервисы nfs и права общий файловый доступ между linux-серверами (настраивается как nas для соседей). 02 сделать ">
+  <span class="ex-topic-head">
+    <span class="ex-topic-num" aria-hidden="true">08</span>
+    <span class="ex-topic-phase">02 Сделать</span>
+    <span class="ex-topic-state" data-ex-status></span>
+  </span>
+  <strong class="ex-topic-title">Файловые сервисы NFS и права</strong>
+  <span class="ex-topic-desc">Общий файловый доступ между Linux-серверами (настраивается как NAS для соседей).</span>
+  <span class="ex-topic-meta"><span>≈ 6 мин чтения</span><span>8 ист.</span></span>
+  <span class="ex-topic-more">Открыть тему <span aria-hidden="true">→</span></span>
+</a>
+<a class="ex-topic-card ex-tone--plum" href="/explainers/ops/09-web-stack.html" data-ex-topic-card data-ex-topic="ops-09-web-stack" data-ex-phase="02 Сделать" data-ex-search="веб-стек, docker и reverse proxy упаковать приложение в контейнер и выставить его в интернет через reverse proxy (nginx). 02 сделать ">
+  <span class="ex-topic-head">
+    <span class="ex-topic-num" aria-hidden="true">09</span>
+    <span class="ex-topic-phase">02 Сделать</span>
+    <span class="ex-topic-state" data-ex-status></span>
+  </span>
+  <strong class="ex-topic-title">Веб-стек, Docker и reverse proxy</strong>
+  <span class="ex-topic-desc">Упаковать приложение в контейнер и выставить его в интернет через reverse proxy (nginx).</span>
+  <span class="ex-topic-meta"><span>≈ 7 мин чтения</span><span>9 ист.</span></span>
+  <span class="ex-topic-more">Открыть тему <span aria-hidden="true">→</span></span>
+</a>
+<a class="ex-topic-card ex-tone--plum" href="/explainers/ops/10-ssh-rdp.html" data-ex-topic-card data-ex-topic="ops-10-ssh-rdp" data-ex-phase="02 Сделать" data-ex-search="удалённый доступ ssh и rdp централизованное удалённое управление серверами и рабочей станцией. 02 сделать ">
+  <span class="ex-topic-head">
+    <span class="ex-topic-num" aria-hidden="true">10</span>
+    <span class="ex-topic-phase">02 Сделать</span>
+    <span class="ex-topic-state" data-ex-status></span>
+  </span>
+  <strong class="ex-topic-title">Удалённый доступ SSH и RDP</strong>
+  <span class="ex-topic-desc">Централизованное удалённое управление серверами и рабочей станцией.</span>
+  <span class="ex-topic-meta"><span>≈ 7 мин чтения</span><span>8 ист.</span></span>
+  <span class="ex-topic-more">Открыть тему <span aria-hidden="true">→</span></span>
+</a></div>
+</section>
+<section class="ex-phase" data-ex-phase-group data-ex-phase="03 Проверить" aria-labelledby="phase-ops-2">
+  <div class="ex-phase-head">
+    <p class="ex-eyebrow">03 Проверить</p>
+    <h2 class="ex-phase-title" id="phase-ops-2">03 Проверить</h2>
+    <span class="ex-phase-count">4 темы</span>
+  </div>
+  <div class="ex-topic-grid"><a class="ex-topic-card ex-tone--plum" href="/explainers/ops/11-monitoring.html" data-ex-topic-card data-ex-topic="ops-11-monitoring" data-ex-phase="03 Проверить" data-ex-search="мониторинг, алерты и логи видеть отказ до пользователя — оповещать, когда что-то упало. 03 проверить ">
+  <span class="ex-topic-head">
+    <span class="ex-topic-num" aria-hidden="true">11</span>
+    <span class="ex-topic-phase">03 Проверить</span>
+    <span class="ex-topic-state" data-ex-status></span>
+  </span>
+  <strong class="ex-topic-title">Мониторинг, алерты и логи</strong>
+  <span class="ex-topic-desc">Видеть отказ до пользователя — оповещать, когда что-то упало.</span>
+  <span class="ex-topic-meta"><span>≈ 7 мин чтения</span><span>8 ист.</span></span>
+  <span class="ex-topic-more">Открыть тему <span aria-hidden="true">→</span></span>
+</a>
+<a class="ex-topic-card ex-tone--plum" href="/explainers/ops/12-rezerv.html" data-ex-topic-card data-ex-topic="ops-12-rezerv" data-ex-phase="03 Проверить" data-ex-search="резервное копирование не потерять данные; любой сбой восстанавливается за rto. 03 проверить ">
+  <span class="ex-topic-head">
+    <span class="ex-topic-num" aria-hidden="true">12</span>
+    <span class="ex-topic-phase">03 Проверить</span>
+    <span class="ex-topic-state" data-ex-status></span>
+  </span>
+  <strong class="ex-topic-title">Резервное копирование</strong>
+  <span class="ex-topic-desc">Не потерять данные; любой сбой восстанавливается за RTO.</span>
+  <span class="ex-topic-meta"><span>≈ 7 мин чтения</span><span>8 ист.</span></span>
+  <span class="ex-topic-more">Открыть тему <span aria-hidden="true">→</span></span>
+</a>
+<a class="ex-topic-card ex-tone--plum" href="/explainers/ops/13-auditd.html" data-ex-topic-card data-ex-topic="ops-13-auditd" data-ex-phase="03 Проверить" data-ex-search="журналы, auditd и ротация фиксировать действия пользователей, защиту логов; доказуемость в инцидентах. 03 проверить ">
+  <span class="ex-topic-head">
+    <span class="ex-topic-num" aria-hidden="true">13</span>
+    <span class="ex-topic-phase">03 Проверить</span>
+    <span class="ex-topic-state" data-ex-status></span>
+  </span>
+  <strong class="ex-topic-title">Журналы, auditd и ротация</strong>
+  <span class="ex-topic-desc">Фиксировать действия пользователей, защиту логов; доказуемость в инцидентах.</span>
+  <span class="ex-topic-meta"><span>≈ 7 мин чтения</span><span>8 ист.</span></span>
+  <span class="ex-topic-more">Открыть тему <span aria-hidden="true">→</span></span>
+</a>
+<a class="ex-topic-card ex-tone--plum" href="/explainers/ops/14-diagnostika.html" data-ex-topic-card data-ex-topic="ops-14-diagnostika" data-ex-phase="03 Проверить" data-ex-search="диагностика сети · парный инцидент найти причину сбоя за минуты, не восстанавливая сервис слепо. 03 проверить ">
+  <span class="ex-topic-head">
+    <span class="ex-topic-num" aria-hidden="true">14</span>
+    <span class="ex-topic-phase">03 Проверить</span>
+    <span class="ex-topic-state" data-ex-status></span>
+  </span>
+  <strong class="ex-topic-title">Диагностика сети · парный инцидент</strong>
+  <span class="ex-topic-desc">Найти причину сбоя за минуты, не восстанавливая сервис слепо.</span>
+  <span class="ex-topic-meta"><span>≈ 7 мин чтения</span><span>8 ист.</span></span>
+  <span class="ex-topic-more">Открыть тему <span aria-hidden="true">→</span></span>
+</a></div>
+</section>
+<section class="ex-phase" data-ex-phase-group data-ex-phase="04 Разобрать" aria-labelledby="phase-ops-3">
+  <div class="ex-phase-head">
+    <p class="ex-eyebrow">04 Разобрать</p>
+    <h2 class="ex-phase-title" id="phase-ops-3">04 Разобрать</h2>
+    <span class="ex-phase-count">2 темы</span>
+  </div>
+  <div class="ex-topic-grid"><a class="ex-topic-card ex-tone--plum" href="/explainers/ops/15-zmashhenija.html" data-ex-topic-card data-ex-topic="ops-15-zmashhenija" data-ex-phase="04 Разобрать" data-ex-search="безопасность и управление изменениями контролировать риски изменений; никакое изменение не должно идти вслепую. 04 разобрать ">
+  <span class="ex-topic-head">
+    <span class="ex-topic-num" aria-hidden="true">15</span>
+    <span class="ex-topic-phase">04 Разобрать</span>
+    <span class="ex-topic-state" data-ex-status></span>
+  </span>
+  <strong class="ex-topic-title">Безопасность и управление изменениями</strong>
+  <span class="ex-topic-desc">Контролировать риски изменений; никакое изменение не должно идти вслепую.</span>
+  <span class="ex-topic-meta"><span>≈ 7 мин чтения</span><span>8 ист.</span></span>
+  <span class="ex-topic-more">Открыть тему <span aria-hidden="true">→</span></span>
+</a>
+<a class="ex-topic-card ex-tone--plum" href="/explainers/ops/16-launch.html" data-ex-topic-card data-ex-topic="ops-16-launch" data-ex-phase="04 Разобрать" data-ex-search="запуск сервиса под ключ запуск сервиса как «сделано» — приёмка, которая даёт потребителю готовый, проверенный сервис. 04 разобрать ">
+  <span class="ex-topic-head">
+    <span class="ex-topic-num" aria-hidden="true">16</span>
+    <span class="ex-topic-phase">04 Разобрать</span>
+    <span class="ex-topic-state" data-ex-status></span>
+  </span>
+  <strong class="ex-topic-title">Запуск сервиса под ключ</strong>
+  <span class="ex-topic-desc">Запуск сервиса как «сделано» — приёмка, которая даёт потребителю готовый, проверенный сервис.</span>
+  <span class="ex-topic-meta"><span>≈ 7 мин чтения</span><span>8 ист.</span></span>
+  <span class="ex-topic-more">Открыть тему <span aria-hidden="true">→</span></span>
+</a></div>
+</section>
+      <p class="ex-empty" data-ex-filter-empty hidden>По этому запросу тем нет. Очистите поиск или выберите «Все».</p>
+    </div>
+  </section>
+</main>
+<footer class="hn-footer">
+  <div class="hn-wrap">
+    <div class="hn-footer-grid">
+      <div class="hn-footer-brand">
+        <a class="hn-brand" href="/">itsliventsev</a>
+        <p>Учебная платформа и портфолио: практика, теория, заметки и проекты в одном месте.</p>
+      </div>
+      <nav aria-label="Учёба">
+        <p class="hn-footer-caption">учёба</p>
+        <ul>
+          <li><a href="/stands/index.html">Практика</a></li>
+          <li><a href="/explainers/index.html">Теория</a></li>
+          <li><a href="/stands/glossary.html">Словарь</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Контент">
+        <p class="hn-footer-caption">контент</p>
+        <ul>
+          <li><a href="/feed.html">Лента</a></li>
+          <li><a href="/articles.html">Материалы</a></li>
+          <li><a href="/archive.html">Архив</a></li>
+          <li><a href="/projects.html">Проекты</a></li>
+          <li><a href="/about.html">О себе</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Служебные страницы">
+        <p class="hn-footer-caption">служебное</p>
+        <ul>
+          <li><a href="/faq.html">Вопросы и ответы</a></li>
+          <li><a href="/sitemap.html">Карта сайта</a></li>
+          <li><a href="/terms.html">Условия</a></li>
+          <li><a href="/licenses.html">Лицензии</a></li>
+          <li><a href="/privacy.html">Политика ПДн</a></li>
+          <li><a href="/admin.html" rel="nofollow">Панель преподавателя</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hn-footer-bottom">
+      <span>© 2026 itsliventsev · теория</span>
+      <time data-footer-updated></time>
+    </div>
+  </div>
+</footer>
+<script src="/assets/home-v19.js?v=9c714839" defer></script>
+<script src="/assets/theory.js?v=e44b96e0" defer></script>
+<script src="/assets/sw-register.js?v=a03dd543" defer></script>
+<script src="/assets/global-search.js?v=eff88f52" defer></script>
+</body>
+</html>

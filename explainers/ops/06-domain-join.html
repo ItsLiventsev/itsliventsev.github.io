@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QDZAOj1RigshVNF+0yc8VzGi+5w174hZ4ECa+Zo0kS0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://itsliventsev.github.io; font-src 'self'; connect-src 'self' https://api.github.com https://github.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#000000");}}catch(e){}})();</script>
+<title>Ввод рабочих станций в домен — теория</title>
+<meta name="description" content="Подключить рабочие станции/серверы в AD для единого учётного контура и политик.">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/home-v19.css?v=6196bb78">
+<link rel="stylesheet" href="/assets/explainers.css?v=08ed2d0a">
+<link rel="stylesheet" href="/assets/global-search.css?v=b0953ed3">
+  <!-- SEO:AUTO:START -->
+  <link rel="canonical" href="https://itsliventsev.github.io/explainers/ops/06-domain-join.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="https://itsliventsev.github.io/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itsliventsev">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Ввод рабочих станций в домен — теория">
+  <meta property="og:description" content="Подключить рабочие станции/серверы в AD для единого учётного контура и политик.">
+  <meta property="og:url" content="https://itsliventsev.github.io/explainers/ops/06-domain-join.html">
+  <meta property="og:image" content="https://itsliventsev.github.io/assets/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ввод рабочих станций в домен — теория">
+  <meta name="twitter:description" content="Подключить рабочие станции/серверы в AD для единого учётного контура и политик.">
+  <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Ввод рабочих станций в домен — теория","description":"Подключить рабочие станции/серверы в AD для единого учётного контура и политик.","url":"https://itsliventsev.github.io/explainers/ops/06-domain-join.html","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"itsliventsev","url":"https://itsliventsev.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"explainers","item":"https://itsliventsev.github.io/explainers.html"},{"@type":"ListItem","position":3,"name":"Ввод рабочих станций в домен — теория","item":"https://itsliventsev.github.io/explainers/ops/06-domain-join.html"}]}</script>
+  <!-- SEO:AUTO:END -->
+</head>
+<body class="hn ex-page ex-tone--plum">
+<a class="hn-skip" href="#content">перейти к содержанию</a>
+<header class="hn-header" data-hn-header>
+  <div class="hn-wrap hn-header-inner">
+    <a class="hn-brand" href="/">itsliventsev</a>
+    <nav class="hn-nav" aria-label="Разделы сайта">
+      <a href="/stands/index.html">Практика</a>
+      <a href="/#how">Как учиться</a>
+      <a href="/explainers/index.html" aria-current="true">Теория</a>
+      <a href="/projects.html">Проекты</a>
+      <a href="/feed.html">Лента</a>
+    </nav>
+    <div class="hn-header-actions">
+      <a class="hn-btn hn-btn--accent hn-btn--sm hn-header-cta hn-tone--ink" href="/stands/index.html#universes">Начать учиться</a>
+      <button class="hn-iconbtn hn-theme" type="button" data-hn-theme aria-pressed="false" aria-label="Включить тёмную тему">
+        <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
+        <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
+      </button>
+      <button class="hn-iconbtn hn-menu-btn" type="button" data-hn-menu-open aria-expanded="false" aria-controls="hn-mobile" aria-label="Открыть меню">
+        <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
+    <a href="/stands/index.html">Практика <span aria-hidden="true">→</span></a>
+    <a href="/#how">Как учиться <span aria-hidden="true">→</span></a>
+    <a href="/explainers/index.html" aria-current="true">Теория <span aria-hidden="true">→</span></a>
+    <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
+    <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
+      <a href="/archive.html">Архив</a>
+      <a href="/faq.html">Вопросы и ответы</a>
+      <a href="/about.html">О себе</a>
+    </div>
+    <a class="hn-btn hn-btn--accent hn-mobile-cta" href="/stands/index.html#universes">Начать учиться</a>
+  </nav>
+</header>
+<main id="content" data-ex-topic="ops-06-domain-join" data-ex-title="Ввод рабочих станций в домен">
+  <div class="ex-readbar" aria-hidden="true"><i data-ex-progress></i></div>
+  <section class="ex-hero ex-tone--plum hn-band--surface" id="top" aria-labelledby="ex-title">
+  <div class="hn-wrap">
+    <nav class="ex-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/ops/index.html">ДатаПолис</a><span aria-hidden="true">/</span><span aria-current="page">Ввод рабочих станций в домен</span></nav>
+    <p class="hn-badge"><i aria-hidden="true"></i>теория · ДатаПолис · 02 Сделать</p>
+    <h1 class="ex-title" id="ex-title">Ввод рабочих станций в домен</h1>
+    <p class="ex-lede">Подключить рабочие станции/серверы в AD для единого учётного контура и политик.</p>
+    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>2 ч по программе</li><li>≈ 6 мин чтения</li><li>7 источников</li></ul>
+  </div>
+</section>
+  <section class="ex-section" aria-label="Материал темы">
+    <div class="hn-wrap ex-theory-layout">
+      <aside class="ex-toc" aria-label="Содержание темы">
+        <p class="ex-eyebrow">содержание</p>
+        <p class="ex-toc-progress"><span data-ex-progress-label>0%</span> прочитано</p>
+        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#people">Ключевые люди / стандарты</a><a class="ex-toc-link" href="#how">Как работает</a><a class="ex-toc-link" href="#formulas">Формулы / числа</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#example">Worked example</a><a class="ex-toc-link" href="#sources">Источники</a><a class="ex-toc-link" href="#check-table">Проверочная таблица</a><a class="ex-toc-link" href="#practice">Практика и закрепление</a></nav>
+        <button class="hn-btn hn-btn--ghost hn-btn--sm ex-read-btn" type="button" data-ex-complete aria-pressed="false">Отметить изученной</button>
+      </aside>
+      <div class="ex-theory-main">
+<section class="hn-panel ex-panel ex-panel--goal" id="why" aria-labelledby="h-why">
+  <h2 class="ex-panel-title" id="h-why">Зачем</h2>
+  <div class="ex-prose"><p>Подключить рабочие станции/серверы в AD для единого учётного контура и политик.</p></div>
+</section>
+<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
+  <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
+  <div class="ex-prose"><p>Ввод компьютеров в домен появился вместе с доменами Windows NT в <span class="ex-mark">1993</span>–<span class="ex-mark">1996</span> годах, но в привычном виде — с <strong>Active Directory в Windows <span class="ex-mark">2000</span></strong>: тогда компьютер стал полноценным объектом каталога, а не строкой в SAM. В Windows NT компьютер доверял домену через учётную запись <code>ИМЯ$</code> и защищённый канал с контроллером; этот механизм — <strong>Netlogon secure channel</strong> — сохранился до сих пор, только проверка подлинности теперь проходит по Kerberos.</p>
+<p>В Windows 7 / Server <span class="ex-mark">2008</span> R2 появился <strong>offline domain join</strong> (<code>djoin.exe</code>): компьютер можно «завести» в домен заранее, выгрузив файл с учётными данными, и присоединить без прямого доступа к контроллеру — полезно для филиалов и автоматизированной раскатки образов. В PowerShell (версия 2.0, <span class="ex-mark">2009</span>) появился командлет <code>Add-Computer</code>, который заменил часть ручной работы. В <span class="ex-mark">2010</span>-х к домену AD добавились Azure AD Join и гибридный вход, но классический доменный join остаётся базовым сценарием для корпоративных сетей.</p>
+<p>Проблема, которую решает доменный ввод: пользователь входит на рабочую станцию своим доменным логином, а не локальной учёткой; компьютер получает групповые политики, доступ к файловым ресурсам и централизованное обновление. Обратная сторона — без работающего DNS и доступного DC ввод в домен не проходит, поэтому join — это ещё и проверка готовности инфраструктуры.</p></div>
+</section>
+<section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
+  <h2 class="ex-panel-title" id="h-definition">Определение</h2>
+  <div class="ex-prose"><p>Domain join — процесс регистрации компьютера в домене; после join создается учетная запись компьютера в AD.</p>
+<p>Что происходит на уровне механизмов:</p>
+<ul class="ex-list"><li><strong>Учётная запись компьютера</strong> — объект AD с именем вида <code>WS-07$</code> (суффикс <code>$</code> — признак компьютера). У неё есть пароль (по умолчанию меняется автоматически каждые 30 дней) и права.</li><li><strong>Защищённый канал (secure channel)</strong> — доверительные отношения между компьютером и контроллером домена; их проверяет служба Netlogon, а для аутентификации используется Kerberos. Команда <code>nltest /sc_verify:corp.contoso.local</code> и <code>Test-ComputerSecureChannel</code> показывают состояние канала.</li><li><strong>Права на ввод</strong>: по умолчанию члены группы «Domain Admins» и «Enterprise Admins» могут добавлять компьютеры; обычные пользователи — не более 10 машин (атрибут <code>ms-DS-MachineAccountQuota</code>, по умолчанию 10). В организации квоту обычно обнуляют, а ввод доверяют учётной записи службы с минимальными правами.</li><li><strong>Где окажется объект</strong>: без явного указания — в контейнере <code>CN=Computers</code>. Чтобы компьютер сразу попал в нужное OU и получил политики, путь задаётся вручную (<code>-OUPath</code> / <code>netdom ... /OU:</code>).</li><li><strong>Требования к ОС</strong>: Windows Pro, Enterprise или Education; в Home Edition ввод в домен недоступен. Linux-клиенты вводятся в домен отдельно (через Samba winbind/SSSD), в этой работе речь о Windows-станциях.</li></ul></div>
+</section>
+<div class="ex-microcheck">
+  <p class="ex-eyebrow">микропроверка</p>
+  <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="объект AD WS-07$ — Get-ADComputer WS-07" id="q-0">
+  <p class="ex-quiz-q">Что означает «Учётная запись компьютера»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="объект AD WS-07$ — Get-ADComputer WS-07">объект AD WS-07$ — Get-ADComputer WS-07</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="доверие «компьютер ↔ DC» — nltest /sc_verify:&lt;домен&gt;">доверие «компьютер ↔ DC» — nltest /sc_verify:&lt;домен&gt;</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="квота ввода обычными пользователями — 10 по умолчанию">квота ввода обычными пользователями — 10 по умолчанию</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="offline domain join — djoin /provision">offline domain join — djoin /provision</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>объект AD WS-07$ — Get-ADComputer WS-07</p></details>
+</div>
+</div>
+<section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
+  <h2 class="ex-panel-title" id="h-people">Ключевые люди / стандарты</h2>
+  <div class="ex-prose"><ul class="ex-list"><li>Microsoft — разработчик доменов Windows NT (<span class="ex-mark">1993</span>–<span class="ex-mark">1996</span>) и Active Directory (Windows <span class="ex-mark">2000</span>, <span class="ex-mark">2000</span>); механизм Netlogon secure channel.</li><li>Offline domain join (<code>djoin.exe</code>) — Windows 7 / Server <span class="ex-mark">2008</span> R2 (<span class="ex-mark">2009</span>).</li><li>PowerShell (Джеффри Сновер, <span class="ex-mark">2006</span>) — <code>Add-Computer</code> (PowerShell 2.0, <span class="ex-mark">2009</span>); <code>netdom</code> — штатная утилита Windows Server.</li><li>Kerberos v5 (<span class="ex-mark">RFC 4120</span>) и DNS SRV-записи — то, на чём держится аутентификация и поиск контроллера.</li></ul></div>
+</section>
+<section class="hn-panel ex-panel" id="how" aria-labelledby="h-how">
+  <h2 class="ex-panel-title" id="h-how">Как работает</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li><strong>Проверить DNS</strong>: разрешает ли <code>corp.contoso.local</code> FQDN? На клиенте: <code>nslookup corp.contoso.local</code>, <code>Resolve-DnsName -Type SRV _kerberos._tcp.corp.contoso.local</code>. Почему первым шагом: Windows ищет DC по SRV-записям <code>_ldap._tcp.dc._msdcs.&lt;домен&gt;</code>; если DNS-сервером клиента указан роутер или провайдер, поиск DC молча не находит — ошибка будет выглядеть как «домен не найден».</li><li><strong>Убедиться, что локальная политика позволяет join, и что компьютер — Pro+ версия (не Home)</strong>. Проверка: <code>Get-ComputerInfo | Select WindowsProductName</code>; для ввода нужны права локального администратора, а после join — учётные данные домена.</li><li><strong>Join через один из способов</strong>:</li></ol>
+<ul class="ex-list"><li>PowerShell: <code>Add-Computer -DomainName &quot;corp.contoso.local&quot; -Credential (Get-Credential CONTOSO\Administrator) -OUPath &quot;OU=Workstations,OU=Buhgalteria,DC=corp,DC=contoso,DC=local&quot; -Restart</code></li><li>netdom: <code>netdom join WS-07 /domain:corp.contoso.local /userd:CONTOSO\Administrator /passwordD:'P@ssw0rd!' /ou:&quot;OU=Workstations,OU=Buhgalteria,DC=corp,DC=contoso,DC=local&quot; /reboot</code></li><li>GUI: System Properties → Computer Name → Change → Domain, ввод логина/пароля, перезагрузка.</li><li>Для филиалов без связи с DC: <code>djoin /provision /domain corp.contoso.local /machine WS-07 /savefile ws07.txt</code>, перенос файла на компьютер, <code>djoin /requestODJ /loadfile ws07.txt /windowspath C:\Windows /localos</code>.</li></ul>
+<ol class="ex-list ex-list--num"><li><strong>Перезагрузка → проверка</strong>: <code>whoami</code> → <code>CONTOSO\ws07$</code>; <code>netdom query</code> → домен работает. Дополнительно: <code>nltest /sc_verify:corp.contoso.local</code> (канал доверия OK), <code>klist</code> (билет получен), <code>gpupdate /force</code> + <code>gpresult /r</code> (политики применились).</li><li><strong>Зафиксировать в CMDB</strong>: имя компьютера, OU, кто вводил, дата, модель, серийный номер.</li></ol>
+<p>Поясняющий пример: если после перезагрузки <code>whoami</code> показывает локальную учётку <code>WS-07\User</code>, значит вход выполнен как локальный администратор, а не доменный пользователь. А если <code>nltest /sc_verify</code> говорит «status 5 (access denied)», чаще всего виноват сбитый пароль канала или недоступность DC по времени — проверяются <code>w32tm /query /status</code> и <code>Test-NetConnection &lt;dc&gt; -Port 389</code>.</p></div>
+</section>
+<div class="ex-microcheck">
+  <p class="ex-eyebrow">микропроверка</p>
+  <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="доверие «компьютер ↔ DC» — nltest /sc_verify:&lt;домен&gt;" id="q-1">
+  <p class="ex-quiz-q">Что означает «Secure channel»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="квота ввода обычными пользователями — 10 по умолчанию">квота ввода обычными пользователями — 10 по умолчанию</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="локатор DC в DNS — nslookup -type=SRV _ldap._tcp.dc._msdcs.&lt;домен&gt;">локатор DC в DNS — nslookup -type=SRV _ldap._tcp.dc._msdcs.&lt;домен&gt;</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="доверие «компьютер ↔ DC» — nltest /sc_verify:&lt;домен&gt;">доверие «компьютер ↔ DC» — nltest /sc_verify:&lt;домен&gt;</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="offline domain join — djoin /provision">offline domain join — djoin /provision</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>доверие «компьютер ↔ DC» — nltest /sc_verify:&lt;домен&gt;</p></details>
+</div>
+</div>
+<section class="hn-panel ex-panel" id="formulas" aria-labelledby="h-formulas">
+  <h2 class="ex-panel-title" id="h-formulas">Формулы / числа</h2>
+  <div class="ex-prose"><ul class="ex-list"><li>Время join: 1–3 мин + перезагрузка 5–10 мин</li><li>Требования: Pro/Enterprise/Education (не Home), рабочий DNS-разрешитель, доступ к DC, локальный администратор для join</li><li>Квота самозаписи компьютеров в AD: 10 (<code>ms-DS-MachineAccountQuota</code>), по умолчанию</li><li>Ротация пароля учётной записи компьютера: раз в 30 дней</li></ul></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
+  <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li>Попытка join на Home Edition — отказ</li><li>DNS не работает → join молча не проходит («unqualified name»)</li><li>Непредварительное создание учетной записи компьютера → <code>netdom</code> ругается</li><li>Join без WinRM/Kerberos → ошибка «access denied» (нужно <code>-Credential</code>)</li><li>Забыть <code>netdom query</code> — считать домен завершенным по факту перезагрузки</li></ol></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--example" id="example" aria-labelledby="h-example">
+  <h2 class="ex-panel-title" id="h-example">Worked example</h2>
+  <div class="ex-prose"><p>WS-07 (Windows 11 Pro), <code>netdom join</code> с учеткой <code>CONTOSO\Administrator</code>. Статус через 2 мин — «join complete». После перезагрузки: <code>whoami</code> = <code>CONTOSO\ws07$</code>. В ОУ <code>Workstations/Buhgalteria</code>. Результат: 1 заведённая рабочая станция.</p></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--sources" id="sources" aria-labelledby="h-sources">
+  <h2 class="ex-panel-title" id="h-sources">Источники</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li><a href="https://winitpro.ru/index.php/2022/10/06/dobavit-kompyuter-windows-v-domen-ad" target="_blank" rel="noopener noreferrer">winitpro.ru — добавить компьютер в домен AD</a></li><li><a href="https://learn.microsoft.com/ru-ru/windows-server/administration/windows-commands/netdom-join" target="_blank" rel="noopener noreferrer">learn.microsoft.com — netdom join</a></li><li><a href="https://servermon.ru/blog/pomoshch-v-active-directory/podrobnyy-gayd-prisoedinenie-ustroystva-k-domenu-active-directory.html" target="_blank" rel="noopener noreferrer">servermon.ru — присоединение к домену AD</a></li><li><a href="https://learn.microsoft.com/ru-ru/powershell/module/microsoft.powershell.management/add-computer" target="_blank" rel="noopener noreferrer">Microsoft Learn — Add-Computer</a></li><li><a href="https://learn.microsoft.com/ru-ru/windows-server/administration/windows-commands/djoin" target="_blank" rel="noopener noreferrer">Microsoft Learn — djoin</a> — автономный ввод в домен</li><li><a href="https://learn.microsoft.com/ru-ru/windows-server/administration/windows-commands/nltest" target="_blank" rel="noopener noreferrer">Microsoft Learn — nltest</a> — проверка канала доверия</li><li><a href="https://en.wikipedia.org/wiki/Active_Directory" target="_blank" rel="noopener noreferrer">Википедия — Active Directory</a></li></ol></div>
+</section>
+<section class="hn-panel ex-panel" id="check-table" aria-labelledby="h-check-table">
+  <h2 class="ex-panel-title" id="h-check-table">Проверочная таблица</h2>
+  <div class="ex-prose"><div class="ex-table-wrap"><table class="ex-table"><thead><tr><th scope="col">Термин</th><th scope="col">Значение</th><th scope="col">Проверка</th></tr></thead><tbody><tr><td>Учётная запись компьютера</td><td>объект AD <code>WS-07$</code></td><td><code>Get-ADComputer WS-07</code></td></tr><tr><td>Secure channel</td><td>доверие «компьютер ↔ DC»</td><td><code>nltest /sc_verify:&lt;домен&gt;</code></td></tr><tr><td>SRV-запись</td><td>локатор DC в DNS</td><td><code>nslookup -type=SRV _ldap._tcp.dc._msdcs.&lt;домен&gt;</code></td></tr><tr><td>ms-DS-MachineAccountQuota</td><td>квота ввода обычными пользователями</td><td>10 по умолчанию</td></tr><tr><td>djoin</td><td>offline domain join</td><td><code>djoin /provision</code></td></tr></tbody></table></div></div>
+</section>
+<section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">
+  <p class="ex-eyebrow">закрепление</p>
+  <h2 class="ex-panel-title" id="h-practice">Практика и закрепление</h2>
+  <p class="ex-practice-lead">Проверьте понимание, объясните тему своими словами и запланируйте возврат к ней.</p>
+  <div class="ex-practice-block">
+  <h3 class="ex-subhead">Проверьте себя</h3>
+  <div class="ex-quiz"><div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="локатор DC в DNS — nslookup -type=SRV _ldap._tcp.dc._msdcs.&lt;домен&gt;" id="q-100">
+  <p class="ex-quiz-q">Что означает «SRV-запись»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="локатор DC в DNS — nslookup -type=SRV _ldap._tcp.dc._msdcs.&lt;домен&gt;">локатор DC в DNS — nslookup -type=SRV _ldap._tcp.dc._msdcs.&lt;домен&gt;</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="доверие «компьютер ↔ DC» — nltest /sc_verify:&lt;домен&gt;">доверие «компьютер ↔ DC» — nltest /sc_verify:&lt;домен&gt;</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="квота ввода обычными пользователями — 10 по умолчанию">квота ввода обычными пользователями — 10 по умолчанию</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="объект AD WS-07$ — Get-ADComputer WS-07">объект AD WS-07$ — Get-ADComputer WS-07</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>локатор DC в DNS — nslookup -type=SRV _ldap._tcp.dc._msdcs.&lt;домен&gt;</p></details>
+</div>
+<div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="квота ввода обычными пользователями — 10 по умолчанию" id="q-101">
+  <p class="ex-quiz-q">Что означает «ms-DS-MachineAccountQuota»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="доверие «компьютер ↔ DC» — nltest /sc_verify:&lt;домен&gt;">доверие «компьютер ↔ DC» — nltest /sc_verify:&lt;домен&gt;</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="объект AD WS-07$ — Get-ADComputer WS-07">объект AD WS-07$ — Get-ADComputer WS-07</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="offline domain join — djoin /provision">offline domain join — djoin /provision</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="квота ввода обычными пользователями — 10 по умолчанию">квота ввода обычными пользователями — 10 по умолчанию</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>квота ввода обычными пользователями — 10 по умолчанию</p></details>
+</div></div>
+</div>
+<div class="ex-practice-block">
+  <h3 class="ex-subhead">Мини-игра: сопоставьте пары</h3>
+  <div class="ex-game" data-ex-game hidden>
+    <p class="ex-game-hint">Выберите термин, затем подходящее значение.</p>
+    <div class="ex-game-cols">
+      <div class="ex-game-col" data-ex-game-terms></div>
+      <div class="ex-game-col" data-ex-game-values></div>
+    </div>
+    <p class="ex-game-status" data-ex-game-status aria-live="polite"></p>
+  </div>
+  <div data-ex-pairs hidden><span data-term="Учётная запись компьютера" data-value="объект AD WS-07$ — Get-ADComputer WS-07"></span><span data-term="Secure channel" data-value="доверие «компьютер ↔ DC» — nltest /sc_verify:&lt;домен&gt;"></span><span data-term="SRV-запись" data-value="локатор DC в DNS — nslookup -type=SRV _ldap._tcp.dc._msdcs.&lt;домен&gt;"></span><span data-term="ms-DS-MachineAccountQuota" data-value="квота ввода обычными пользователями — 10 по умолчанию"></span></div>
+</div>
+<div class="ex-practice-block ex-self">
+  <h3 class="ex-subhead">Объясни своими словами</h3>
+  <label class="ex-label" for="ex-self-ops-06-domain-join">Коротко объясните тему «Ввод рабочих станций в домен» в 3 предложениях — без подсказок.</label>
+  <textarea class="ex-textarea" id="ex-self-ops-06-domain-join" rows="4" data-ex-self placeholder="Своими словами: что это, как работает и где используется…"></textarea>
+  <p class="ex-save" data-ex-self-status aria-live="polite"></p>
+</div>
+<div class="ex-practice-block">
+  <h3 class="ex-subhead">Чек-лист самопроверки</h3>
+  <div class="ex-checklist" data-ex-checklist><label class="ex-check"><input type="checkbox" data-ex-check="0"><span>чек-лист перед join и после join: версия ОС Pro+</span></label><label class="ex-check"><input type="checkbox" data-ex-check="1"><span>DNS FQDN</span></label><label class="ex-check"><input type="checkbox" data-ex-check="2"><span>учётная запись компьютера</span></label><label class="ex-check"><input type="checkbox" data-ex-check="3"><span>nltest /sc_verify</span></label><label class="ex-check"><input type="checkbox" data-ex-check="4"><span>перезагрузка</span></label><label class="ex-check"><input type="checkbox" data-ex-check="5"><span>версия ОС Pro+</span></label></div>
+</div>
+<div class="ex-practice-block ex-review" data-ex-review hidden>
+  <h3 class="ex-subhead">Вернуться к теме</h3>
+  <p class="ex-review-lead">Интервальное повторение: вернитесь к теме через 1, 3, 7 или 14 дней.</p>
+  <div class="ex-review-actions">
+    <button class="hn-btn hn-btn--ghost hn-btn--sm ex-review-btn" type="button" data-ex-review-step="again">Повторить через 1 день</button>
+    <button class="hn-btn hn-btn--ghost hn-btn--sm ex-review-btn" type="button" data-ex-review-step="good">Знаю — дальше</button>
+  </div>
+  <p class="ex-review-status" data-ex-review-status aria-live="polite"></p>
+</div>
+</section>
+<nav class="ex-pager" aria-label="Переход между темами">
+  <a class="ex-pager-link" href="/explainers/ops/05-windows-ad.html"><span class="ex-pager-k">← предыдущая тема</span><span class="ex-pager-t">Windows AD · подразделения и политики</span></a>
+  <a class="ex-pager-home" href="/explainers/ops/index.html"><span class="ex-pager-num">тема 6 из 16</span><span class="ex-pager-t">ДатаПолис</span></a>
+  <a class="ex-pager-link ex-pager-next" href="/explainers/ops/07-dns-vremja.html"><span class="ex-pager-k">следующая тема →</span><span class="ex-pager-t">DNS и синхронизация времени</span></a>
+</nav>
+<p class="ex-practice-cta"><a class="hn-btn hn-btn--ghost hn-btn--sm" href="/stands/ops/ops-domain-join.html">Практика по теме <span aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="hn-footer">
+  <div class="hn-wrap">
+    <div class="hn-footer-grid">
+      <div class="hn-footer-brand">
+        <a class="hn-brand" href="/">itsliventsev</a>
+        <p>Учебная платформа и портфолио: практика, теория, заметки и проекты в одном месте.</p>
+      </div>
+      <nav aria-label="Учёба">
+        <p class="hn-footer-caption">учёба</p>
+        <ul>
+          <li><a href="/stands/index.html">Практика</a></li>
+          <li><a href="/explainers/index.html">Теория</a></li>
+          <li><a href="/stands/glossary.html">Словарь</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Контент">
+        <p class="hn-footer-caption">контент</p>
+        <ul>
+          <li><a href="/feed.html">Лента</a></li>
+          <li><a href="/articles.html">Материалы</a></li>
+          <li><a href="/archive.html">Архив</a></li>
+          <li><a href="/projects.html">Проекты</a></li>
+          <li><a href="/about.html">О себе</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Служебные страницы">
+        <p class="hn-footer-caption">служебное</p>
+        <ul>
+          <li><a href="/faq.html">Вопросы и ответы</a></li>
+          <li><a href="/sitemap.html">Карта сайта</a></li>
+          <li><a href="/terms.html">Условия</a></li>
+          <li><a href="/licenses.html">Лицензии</a></li>
+          <li><a href="/privacy.html">Политика ПДн</a></li>
+          <li><a href="/admin.html" rel="nofollow">Панель преподавателя</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hn-footer-bottom">
+      <span>© 2026 itsliventsev · теория</span>
+      <time data-footer-updated></time>
+    </div>
+  </div>
+</footer>
+<script src="/assets/home-v19.js?v=9c714839" defer></script>
+<script src="/assets/theory.js?v=e44b96e0" defer></script>
+<script src="/assets/sw-register.js?v=a03dd543" defer></script>
+<script src="/assets/global-search.js?v=eff88f52" defer></script>
+</body>
+</html>

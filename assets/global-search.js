@@ -189,7 +189,7 @@
       '<ul class="site-search-results" role="list"></ul>' +
       '<p class="site-search-hint" id="site-search-hint">↑↓ выбрать · Enter открыть · Esc закрыть · &gt; команды</p>' +
       '<nav class="site-search-links" aria-label="Разделы сайта">' +
-      '<a href="/stands/index.html">Практика</a><a href="/explainers/index.html">Объяснения</a>' +
+      '<a href="/stands/index.html">Практика</a><a href="/explainers/index.html">Теория</a>' +
       '<a href="/stands/glossary.html">Словарь</a><a href="/articles.html">Материалы</a>' +
       '<a href="/faq.html">Справка</a><a href="/sitemap.html">Карта сайта</a></nav></div>';
     doc.body.appendChild(modal);

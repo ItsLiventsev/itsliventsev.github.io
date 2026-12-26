@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QDZAOj1RigshVNF+0yc8VzGi+5w174hZ4ECa+Zo0kS0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://itsliventsev.github.io; font-src 'self'; connect-src 'self' https://api.github.com https://github.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#000000");}}catch(e){}})();</script>
+<title>Мониторинг, алерты и логи — теория</title>
+<meta name="description" content="Видеть отказ до пользователя — оповещать, когда что-то упало.">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/home-v19.css?v=6196bb78">
+<link rel="stylesheet" href="/assets/explainers.css?v=08ed2d0a">
+<link rel="stylesheet" href="/assets/global-search.css?v=b0953ed3">
+  <!-- SEO:AUTO:START -->
+  <link rel="canonical" href="https://itsliventsev.github.io/explainers/ops/11-monitoring.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="https://itsliventsev.github.io/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itsliventsev">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Мониторинг, алерты и логи — теория">
+  <meta property="og:description" content="Видеть отказ до пользователя — оповещать, когда что-то упало.">
+  <meta property="og:url" content="https://itsliventsev.github.io/explainers/ops/11-monitoring.html">
+  <meta property="og:image" content="https://itsliventsev.github.io/assets/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Мониторинг, алерты и логи — теория">
+  <meta name="twitter:description" content="Видеть отказ до пользователя — оповещать, когда что-то упало.">
+  <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Мониторинг, алерты и логи — теория","description":"Видеть отказ до пользователя — оповещать, когда что-то упало.","url":"https://itsliventsev.github.io/explainers/ops/11-monitoring.html","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"itsliventsev","url":"https://itsliventsev.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"explainers","item":"https://itsliventsev.github.io/explainers.html"},{"@type":"ListItem","position":3,"name":"Мониторинг, алерты и логи — теория","item":"https://itsliventsev.github.io/explainers/ops/11-monitoring.html"}]}</script>
+  <!-- SEO:AUTO:END -->
+</head>
+<body class="hn ex-page ex-tone--plum">
+<a class="hn-skip" href="#content">перейти к содержанию</a>
+<header class="hn-header" data-hn-header>
+  <div class="hn-wrap hn-header-inner">
+    <a class="hn-brand" href="/">itsliventsev</a>
+    <nav class="hn-nav" aria-label="Разделы сайта">
+      <a href="/stands/index.html">Практика</a>
+      <a href="/#how">Как учиться</a>
+      <a href="/explainers/index.html" aria-current="true">Теория</a>
+      <a href="/projects.html">Проекты</a>
+      <a href="/feed.html">Лента</a>
+    </nav>
+    <div class="hn-header-actions">
+      <a class="hn-btn hn-btn--accent hn-btn--sm hn-header-cta hn-tone--ink" href="/stands/index.html#universes">Начать учиться</a>
+      <button class="hn-iconbtn hn-theme" type="button" data-hn-theme aria-pressed="false" aria-label="Включить тёмную тему">
+        <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
+        <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
+      </button>
+      <button class="hn-iconbtn hn-menu-btn" type="button" data-hn-menu-open aria-expanded="false" aria-controls="hn-mobile" aria-label="Открыть меню">
+        <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
+    <a href="/stands/index.html">Практика <span aria-hidden="true">→</span></a>
+    <a href="/#how">Как учиться <span aria-hidden="true">→</span></a>
+    <a href="/explainers/index.html" aria-current="true">Теория <span aria-hidden="true">→</span></a>
+    <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
+    <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
+      <a href="/archive.html">Архив</a>
+      <a href="/faq.html">Вопросы и ответы</a>
+      <a href="/about.html">О себе</a>
+    </div>
+    <a class="hn-btn hn-btn--accent hn-mobile-cta" href="/stands/index.html#universes">Начать учиться</a>
+  </nav>
+</header>
+<main id="content" data-ex-topic="ops-11-monitoring" data-ex-title="Мониторинг, алерты и логи">
+  <div class="ex-readbar" aria-hidden="true"><i data-ex-progress></i></div>
+  <section class="ex-hero ex-tone--plum hn-band--surface" id="top" aria-labelledby="ex-title">
+  <div class="hn-wrap">
+    <nav class="ex-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/ops/index.html">ДатаПолис</a><span aria-hidden="true">/</span><span aria-current="page">Мониторинг, алерты и логи</span></nav>
+    <p class="hn-badge"><i aria-hidden="true"></i>теория · ДатаПолис · 03 Проверить</p>
+    <h1 class="ex-title" id="ex-title">Мониторинг, алерты и логи</h1>
+    <p class="ex-lede">Видеть отказ до пользователя — оповещать, когда что-то упало.</p>
+    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>2 ч по программе</li><li>≈ 7 мин чтения</li><li>8 источников</li></ul>
+  </div>
+</section>
+  <section class="ex-section" aria-label="Материал темы">
+    <div class="hn-wrap ex-theory-layout">
+      <aside class="ex-toc" aria-label="Содержание темы">
+        <p class="ex-eyebrow">содержание</p>
+        <p class="ex-toc-progress"><span data-ex-progress-label>0%</span> прочитано</p>
+        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#people">Ключевые люди / стандарты</a><a class="ex-toc-link" href="#how">Как работает</a><a class="ex-toc-link" href="#formulas">Формулы / числа</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#example">Worked example</a><a class="ex-toc-link" href="#sources">Источники</a><a class="ex-toc-link" href="#check-table">Проверочная таблица</a><a class="ex-toc-link" href="#practice">Практика и закрепление</a></nav>
+        <button class="hn-btn hn-btn--ghost hn-btn--sm ex-read-btn" type="button" data-ex-complete aria-pressed="false">Отметить изученной</button>
+      </aside>
+      <div class="ex-theory-main">
+<section class="hn-panel ex-panel ex-panel--goal" id="why" aria-labelledby="h-why">
+  <h2 class="ex-panel-title" id="h-why">Зачем</h2>
+  <div class="ex-prose"><p>Видеть отказ до пользователя — оповещать, когда что-то упало.</p></div>
+</section>
+<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
+  <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
+  <div class="ex-prose"><p>Мониторинг инфраструктуры прошёл путь от «позвонить админу» до систем с миллионами метрик. В <span class="ex-mark">1999</span> году Итан Галстад (Ethan Galstad) выпустил <strong>Nagios</strong> — первый массовый open-source инструмент проверок доступности и алертов; в <span class="ex-mark">2005</span> году Алексей Владишев (Alexei Vladishev) создал <strong>Zabbix</strong>, добавивший агентский сбор метрик и базы данных. В <span class="ex-mark">2006</span>-м появился Graphite для временных рядов (TSDB). Все они хорошо отвечали на вопрос «жив ли сервер», но плохо хранили тысячи измерений с разными метками.</p>
+<p>Ответ на это дал <strong>Prometheus</strong>: его в <span class="ex-mark">2012</span> году начали делать в SoundCloud инженеры Юлиус Вольц (Julius Volz) и Бьёрн Рабенштайн (Björn Rabenstein), вдохновлённые системой Borgmon из Google. Prometheus предложил pull-модель (сервер сам опрашивает цели), многомерные метки (labels) и язык запросов PromQL. В <span class="ex-mark">2015</span> году проект открыли, в <span class="ex-mark">2016</span>-м он стал вторым проектом CNCF (после Kubernetes), а в августе <span class="ex-mark">2018</span> года — «выпускником» CNCF. Рядом выросли <strong>Alertmanager</strong> (маршрутизация и группировка алертов) и <strong>Node Exporter</strong> (системные метрики Linux). <strong>Grafana</strong> (Торкель Эдегор, Torkel Ödegaard, <span class="ex-mark">2014</span>) стала стандартом визуализации. Тогда же, в книге Google SRE (<span class="ex-mark">2016</span>), закрепились понятия SLI/SLO и «золотые сигналы» (задержка, трафик, ошибки, насыщение).</p>
+<p>Проблема, которую решает мониторинг в ДатаПолисе: обнаружить проблему раньше пользователя. Если диск заполнен на 95% или сервис не отвечает, нужно не «когда-нибудь», а за минуты получить алерт с понятным контекстом — и не утонуть в спаме ложных срабатываний.</p></div>
+</section>
+<section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
+  <h2 class="ex-panel-title" id="h-definition">Определение</h2>
+  <div class="ex-prose"><p>Prometheus — pull-модель метрик; Node Exporter — системные метрики (CPU, RAM, диск, сеть, systemd); Grafana — дашборд; Alertmanager — dedup/группировка/routing → Telegram/email. Alerting rules — firing alerts → Alertmanager → receiver → notification. SLA uptime 99.9% = 8 ч 45 мин 57 с/год (43 мин 50 с/месяц).</p>
+<p>Разберём механику. <strong>Метрика</strong> — числовой показатель с именем и набором меток: например, <code>node_cpu_seconds_total{mode=&quot;idle&quot;,instance=&quot;srv-01:9100&quot;}</code>. <strong>Pull-модель</strong> означает, что Prometheus сам ходит по списку целей (targets) на HTTP-эндпоинт <code>/metrics</code> каждые <code>scrape_interval</code>; если цель не отвечает, метрика <code>up == 0</code>. Это удобнее push: сервер знает о всех целях, а сеть в закрытом контуре не требует входящих соединений к экспортёрам. <strong>Exporter</strong> — агент, переводящий внутренние метрики (ядро Linux, nginx, PostgreSQL) в формат Prometheus; <strong>Node Exporter</strong> слушает порт 9100. <strong>TSDB</strong> (time series database) хранит семплы; по умолчанию retention 15 дней (<code>--storage.tsdb.retention.time=15d</code>). <strong>PromQL</strong> — язык запросов: <code>rate(node_cpu_seconds_total{mode=&quot;idle&quot;}[5m])</code> даёт среднюю загрузку CPU, <code>node_filesystem_avail_bytes</code> — свободное место.</p>
+<p><strong>Alerting</strong> устроен в два этапа: правило (alerting rule) в Prometheus вычисляется периодически (<code>evaluation_interval</code>, обычно 15 с) и, если условие держится дольше <code>for</code>, переходит из pending в firing; затем алерт уходит в Alertmanager. Alertmanager группирует однотипные алерты (<code>group_by</code>), подавляет дубли (<code>repeat_interval</code>), подавляет зависимые (<code>inhibition</code>, например, если упал весь узел — молчат алерты по его сервисам), поддерживает «тишину» (<code>silence</code>) и маршрутизирует по приоритету: critical → пейджер/телефон, warning → Telegram/почта.</p>
+<p>Отдельно — <strong>SLA/SLO/SLI</strong>: SLI — измеряемый показатель (доля успешных запросов), SLO — цель (99.9%), SLA — обещание с последствиями. Uptime-математика: 99.9% в среднем месяце (730.5 ч) = 43 мин 50 с простоя, в году (365.25 сут) — 8 ч 45 мин 57 с.</p></div>
+</section>
+<div class="ex-microcheck">
+  <p class="ex-eyebrow">микропроверка</p>
+  <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="метрики Linux, порт 9100 — curl localhost:9100/metrics" id="q-0">
+  <p class="ex-quiz-q">Что означает «Node Exporter»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="язык запросов — up, rate(...[5m])">язык запросов — up, rate(...[5m])</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="pull-сбор метрик, порт 9090 — promtool check config">pull-сбор метрик, порт 9090 — promtool check config</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="простой — 43 мин 50 с/мес, 8 ч 45 мин 57 с/год">простой — 43 мин 50 с/мес, 8 ч 45 мин 57 с/год</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="метрики Linux, порт 9100 — curl localhost:9100/metrics">метрики Linux, порт 9100 — curl localhost:9100/metrics</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>метрики Linux, порт 9100 — curl localhost:9100/metrics</p></details>
+</div>
+</div>
+<section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
+  <h2 class="ex-panel-title" id="h-people">Ключевые люди / стандарты</h2>
+  <div class="ex-prose"><ul class="ex-list"><li>Итан Галстад — Nagios (<span class="ex-mark">1999</span>); Алексей Владишев — Zabbix (<span class="ex-mark">2005</span>); Graphite (<span class="ex-mark">2006</span>, Крис Дэвис).</li><li>Юлиус Вольц и Бьёрн Рабенштайн — Prometheus (<span class="ex-mark">2012</span>, SoundCloud; открыт в <span class="ex-mark">2015</span>; CNCF с <span class="ex-mark">2016</span>, graduated <span class="ex-mark">2018</span>); Alertmanager и Node Exporter — часть экосистемы Prometheus.</li><li>Торкель Эдегор — Grafana (<span class="ex-mark">2014</span>); Google SRE (<span class="ex-mark">2016</span>) — SLO, «золотые сигналы»; OpenMetrics (<span class="ex-mark">2018</span>) — стандартизация формата метрик.</li></ul></div>
+</section>
+<section class="hn-panel ex-panel" id="how" aria-labelledby="h-how">
+  <h2 class="ex-panel-title" id="h-how">Как работает</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li><strong>Установить Node Exporter на все серверы (port 9100)</strong>: скачать бинарник или <code>apt install prometheus-node-exporter</code>; служба systemd, проверка <code>curl -s localhost:9100/metrics | head</code>, <code>ss -tlnp | grep 9100</code>.</li><li><strong>Prometheus — scrape interval 15s, retention 15 дней</strong>. Конфиг <code>prometheus.yml</code>:</li></ol>
+<pre class="ex-code" tabindex="0"><code>global: { scrape_interval: 15s, evaluation_interval: 15s }
+scrape_configs:
+  - job_name: node
+    static_configs:
+      - targets: ['srv-01:9100', 'srv-02:9100']
+rule_files: ['alerts.yml']</code></pre>
+<p>Запуск: <code>prometheus --config.file=prometheus.yml --storage.tsdb.retention.time=15d</code>; проверка синтаксиса — <code>promtool check config prometheus.yml</code> и <code>promtool check rules alerts.yml</code>. Почему 15 с: компромисс между детализацией (минута сглаживает пики) и объёмом: 15 с — 4 семпла в минуту на серию; 20 серверов × ~500 серий ≈ 10 000 серий → ~40 000 семплов/мин (~2–5 КБ на 1000 семплов в сжатом виде).</p>
+<ol class="ex-list ex-list--num"><li><strong>Grafana — 12 дашбордов</strong> (CPU, RAM, диск, сеть, systemd, etc.): добавить Prometheus как источник (URL <code>http://prometheus:9090</code>), импортировать дашборд Node Exporter Full (id 1860) или собрать свои панели с PromQL-запросами.</li><li><strong>Alertmanager — routing: critical → pager, warning → email; inhibition + grouping</strong>. Пример правила в <code>alerts.yml</code>: <code>alert: HostDown</code>, <code>expr: up == 0</code>, <code>for: 1m</code>, <code>labels: {severity: critical}</code>. В Alertmanager: <code>route: {group_by: [alertname], group_wait: 30s, group_interval: 5m, repeat_interval: 4h, receiver: telegram, routes: [{matchers: [severity=&quot;critical&quot;], receiver: pager}]}</code>; проверка конфига <code>amtool check-config alertmanager.yml</code>.</li><li><strong>Проверка — тестовый алерт, ack, resolve</strong>: временно погасите цель или выставьте <code>expr: vector(1)</code>; убедитесь, что уведомление пришло в нужный канал, что алерт можно «замолчать» (<code>silence</code>) и что после устранения он уходит в resolved.</li></ol>
+<p>Поясняющий пример: если алерт «диск заполнен» приходит каждые 5 минут — уменьшите частоту через <code>repeat_interval: 4h</code>; если при падении сервера приходит 30 алертов (по каждому сервису) — настройте <code>inhibition</code>: при <code>up == 0</code> подавлять алерты этого instance. Это отличает зрелый мониторинг от «спама».</p></div>
+</section>
+<div class="ex-microcheck">
+  <p class="ex-eyebrow">микропроверка</p>
+  <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="pull-сбор метрик, порт 9090 — promtool check config" id="q-1">
+  <p class="ex-quiz-q">Что означает «Prometheus»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="pull-сбор метрик, порт 9090 — promtool check config">pull-сбор метрик, порт 9090 — promtool check config</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="язык запросов — up, rate(...[5m])">язык запросов — up, rate(...[5m])</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="маршрутизация алертов, порт 9093 — amtool check-config">маршрутизация алертов, порт 9093 — amtool check-config</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="метрики Linux, порт 9100 — curl localhost:9100/metrics">метрики Linux, порт 9100 — curl localhost:9100/metrics</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>pull-сбор метрик, порт 9090 — promtool check config</p></details>
+</div>
+</div>
+<section class="hn-panel ex-panel" id="formulas" aria-labelledby="h-formulas">
+  <h2 class="ex-panel-title" id="h-formulas">Формулы / числа</h2>
+  <div class="ex-prose"><ul class="ex-list"><li>99.9% uptime = 0.001 × 8760 h = 8.76 h = 8 ч 45 мин 57 с/год</li><li>99.99% uptime = 52 мин 36 с/год (4 мин 23 с/месяц)</li><li>Scrape interval: <code>scrape_interval: 15s</code></li><li>Семплов в минуту на серию: 60 / 15 = 4; retention 15 дней ≈ 21 600 семплов на серию</li><li><code>group_wait</code> 30 с — первая задержка перед отправкой; <code>group_interval</code> 5 мин — интервал досылки изменений; <code>repeat_interval</code> 4 ч — напоминание</li></ul></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
+  <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li>Только ping — разрыв невидим</li><li>Алерты без ack — спам</li><li>Метрики не верифицированы (нет test-alert)</li><li>Retention too short — история &lt;7 дней</li><li>Нет проверки Alertmanager routing</li></ol>
+<p>Дополнение: 6. мониторинг без алертов на диск/сертификат (диск кончится ночью, а узнаем утром); 7. <code>for: 0s</code> на критичных правилах — ложные срабатывания при кратковременных всплесках.</p></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--example" id="example" aria-labelledby="h-example">
+  <h2 class="ex-panel-title" id="h-example">Worked example</h2>
+  <div class="ex-prose"><p>20 серверов. Scrape 15s. 14 алертов firing, routing: 3 critical (P1) → pager, 11 warning → Telegram. Ack через 12 мин. Результат: 100% uptime подтверждён за 30 дней, 0 false-positive за неделю.</p></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--sources" id="sources" aria-labelledby="h-sources">
+  <h2 class="ex-panel-title" id="h-sources">Источники</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li><a href="https://prometheus.io/docs/alerting/latest/alertmanager" target="_blank" rel="noopener noreferrer">prometheus.io — Alertmanager</a></li><li><a href="https://andko.ru/monitoring-metrik-linux-serverov-s-pomoshhyu-prometheus-and-grafana" target="_blank" rel="noopener noreferrer">andko.ru — Node Exporter + Grafana</a></li><li><a href="https://habr.com/ru/companies/selectel/articles/275803" target="_blank" rel="noopener noreferrer">selectel — мониторинг с Prometheus</a></li><li><a href="https://shootnick.ru/uptime" target="_blank" rel="noopener noreferrer">shootnick.ru/uptime — uptime math</a></li><li><a href="https://prometheus.io/docs/introduction/overview/" target="_blank" rel="noopener noreferrer">prometheus.io — Overview</a></li><li><a href="https://github.com/prometheus/node_exporter" target="_blank" rel="noopener noreferrer">github.com/prometheus/node_exporter</a></li><li><a href="https://grafana.com/docs/grafana/latest/" target="_blank" rel="noopener noreferrer">grafana.com — документация Grafana</a></li><li><a href="https://en.wikipedia.org/wiki/Prometheus_(software)" target="_blank" rel="noopener noreferrer">Википедия — Prometheus (software)</a></li></ol></div>
+</section>
+<section class="hn-panel ex-panel" id="check-table" aria-labelledby="h-check-table">
+  <h2 class="ex-panel-title" id="h-check-table">Проверочная таблица</h2>
+  <div class="ex-prose"><div class="ex-table-wrap"><table class="ex-table"><thead><tr><th scope="col">Термин</th><th scope="col">Значение</th><th scope="col">Проверка</th></tr></thead><tbody><tr><td>Node Exporter</td><td>метрики Linux, порт 9100</td><td><code>curl localhost:9100/metrics</code></td></tr><tr><td>Prometheus</td><td>pull-сбор метрик, порт 9090</td><td><code>promtool check config</code></td></tr><tr><td>PromQL</td><td>язык запросов</td><td><code>up</code>, <code>rate(...[5m])</code></td></tr><tr><td>Alertmanager</td><td>маршрутизация алертов, порт 9093</td><td><code>amtool check-config</code></td></tr><tr><td>SLA 99.9%</td><td>простой</td><td>43 мин 50 с/мес, 8 ч 45 мин 57 с/год</td></tr></tbody></table></div></div>
+</section>
+<section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">
+  <p class="ex-eyebrow">закрепление</p>
+  <h2 class="ex-panel-title" id="h-practice">Практика и закрепление</h2>
+  <p class="ex-practice-lead">Проверьте понимание, объясните тему своими словами и запланируйте возврат к ней.</p>
+  <div class="ex-practice-block">
+  <h3 class="ex-subhead">Проверьте себя</h3>
+  <div class="ex-quiz"><div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="язык запросов — up, rate(...[5m])" id="q-100">
+  <p class="ex-quiz-q">Что означает «PromQL»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="pull-сбор метрик, порт 9090 — promtool check config">pull-сбор метрик, порт 9090 — promtool check config</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="язык запросов — up, rate(...[5m])">язык запросов — up, rate(...[5m])</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="маршрутизация алертов, порт 9093 — amtool check-config">маршрутизация алертов, порт 9093 — amtool check-config</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="простой — 43 мин 50 с/мес, 8 ч 45 мин 57 с/год">простой — 43 мин 50 с/мес, 8 ч 45 мин 57 с/год</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>язык запросов — up, rate(...[5m])</p></details>
+</div>
+<div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="маршрутизация алертов, порт 9093 — amtool check-config" id="q-101">
+  <p class="ex-quiz-q">Что означает «Alertmanager»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="простой — 43 мин 50 с/мес, 8 ч 45 мин 57 с/год">простой — 43 мин 50 с/мес, 8 ч 45 мин 57 с/год</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="язык запросов — up, rate(...[5m])">язык запросов — up, rate(...[5m])</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="маршрутизация алертов, порт 9093 — amtool check-config">маршрутизация алертов, порт 9093 — amtool check-config</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="метрики Linux, порт 9100 — curl localhost:9100/metrics">метрики Linux, порт 9100 — curl localhost:9100/metrics</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>маршрутизация алертов, порт 9093 — amtool check-config</p></details>
+</div></div>
+</div>
+<div class="ex-practice-block">
+  <h3 class="ex-subhead">Мини-игра: сопоставьте пары</h3>
+  <div class="ex-game" data-ex-game hidden>
+    <p class="ex-game-hint">Выберите термин, затем подходящее значение.</p>
+    <div class="ex-game-cols">
+      <div class="ex-game-col" data-ex-game-terms></div>
+      <div class="ex-game-col" data-ex-game-values></div>
+    </div>
+    <p class="ex-game-status" data-ex-game-status aria-live="polite"></p>
+  </div>
+  <div data-ex-pairs hidden><span data-term="Node Exporter" data-value="метрики Linux, порт 9100 — curl localhost:9100/metrics"></span><span data-term="Prometheus" data-value="pull-сбор метрик, порт 9090 — promtool check config"></span><span data-term="PromQL" data-value="язык запросов — up, rate(...[5m])"></span><span data-term="Alertmanager" data-value="маршрутизация алертов, порт 9093 — amtool check-config"></span></div>
+</div>
+<div class="ex-practice-block ex-self">
+  <h3 class="ex-subhead">Объясни своими словами</h3>
+  <label class="ex-label" for="ex-self-ops-11-monitoring">Коротко объясните тему «Мониторинг, алерты и логи» в 3 предложениях — без подсказок.</label>
+  <textarea class="ex-textarea" id="ex-self-ops-11-monitoring" rows="4" data-ex-self placeholder="Своими словами: что это, как работает и где используется…"></textarea>
+  <p class="ex-save" data-ex-self-status aria-live="polite"></p>
+</div>
+<div class="ex-practice-block">
+  <h3 class="ex-subhead">Чек-лист самопроверки</h3>
+  <div class="ex-checklist" data-ex-checklist><label class="ex-check"><input type="checkbox" data-ex-check="0"><span>чек-лист мониторинга: 20 серверов scrape</span></label><label class="ex-check"><input type="checkbox" data-ex-check="1"><span>12 дашбордов</span></label><label class="ex-check"><input type="checkbox" data-ex-check="2"><span>тестовый алерт</span></label><label class="ex-check"><input type="checkbox" data-ex-check="3"><span>retention ≥15d</span></label><label class="ex-check"><input type="checkbox" data-ex-check="4"><span>маршрутизация проверена</span></label><label class="ex-check"><input type="checkbox" data-ex-check="5"><span>20 серверов scraпаем</span></label></div>
+</div>
+<div class="ex-practice-block ex-review" data-ex-review hidden>
+  <h3 class="ex-subhead">Вернуться к теме</h3>
+  <p class="ex-review-lead">Интервальное повторение: вернитесь к теме через 1, 3, 7 или 14 дней.</p>
+  <div class="ex-review-actions">
+    <button class="hn-btn hn-btn--ghost hn-btn--sm ex-review-btn" type="button" data-ex-review-step="again">Повторить через 1 день</button>
+    <button class="hn-btn hn-btn--ghost hn-btn--sm ex-review-btn" type="button" data-ex-review-step="good">Знаю — дальше</button>
+  </div>
+  <p class="ex-review-status" data-ex-review-status aria-live="polite"></p>
+</div>
+</section>
+<nav class="ex-pager" aria-label="Переход между темами">
+  <a class="ex-pager-link" href="/explainers/ops/10-ssh-rdp.html"><span class="ex-pager-k">← предыдущая тема</span><span class="ex-pager-t">Удалённый доступ SSH и RDP</span></a>
+  <a class="ex-pager-home" href="/explainers/ops/index.html"><span class="ex-pager-num">тема 11 из 16</span><span class="ex-pager-t">ДатаПолис</span></a>
+  <a class="ex-pager-link ex-pager-next" href="/explainers/ops/12-rezerv.html"><span class="ex-pager-k">следующая тема →</span><span class="ex-pager-t">Резервное копирование</span></a>
+</nav>
+<p class="ex-practice-cta"><a class="hn-btn hn-btn--ghost hn-btn--sm" href="/stands/ops/ops-monitor.html">Практика по теме <span aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="hn-footer">
+  <div class="hn-wrap">
+    <div class="hn-footer-grid">
+      <div class="hn-footer-brand">
+        <a class="hn-brand" href="/">itsliventsev</a>
+        <p>Учебная платформа и портфолио: практика, теория, заметки и проекты в одном месте.</p>
+      </div>
+      <nav aria-label="Учёба">
+        <p class="hn-footer-caption">учёба</p>
+        <ul>
+          <li><a href="/stands/index.html">Практика</a></li>
+          <li><a href="/explainers/index.html">Теория</a></li>
+          <li><a href="/stands/glossary.html">Словарь</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Контент">
+        <p class="hn-footer-caption">контент</p>
+        <ul>
+          <li><a href="/feed.html">Лента</a></li>
+          <li><a href="/articles.html">Материалы</a></li>
+          <li><a href="/archive.html">Архив</a></li>
+          <li><a href="/projects.html">Проекты</a></li>
+          <li><a href="/about.html">О себе</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Служебные страницы">
+        <p class="hn-footer-caption">служебное</p>
+        <ul>
+          <li><a href="/faq.html">Вопросы и ответы</a></li>
+          <li><a href="/sitemap.html">Карта сайта</a></li>
+          <li><a href="/terms.html">Условия</a></li>
+          <li><a href="/licenses.html">Лицензии</a></li>
+          <li><a href="/privacy.html">Политика ПДн</a></li>
+          <li><a href="/admin.html" rel="nofollow">Панель преподавателя</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hn-footer-bottom">
+      <span>© 2026 itsliventsev · теория</span>
+      <time data-footer-updated></time>
+    </div>
+  </div>
+</footer>
+<script src="/assets/home-v19.js?v=9c714839" defer></script>
+<script src="/assets/theory.js?v=e44b96e0" defer></script>
+<script src="/assets/sw-register.js?v=a03dd543" defer></script>
+<script src="/assets/global-search.js?v=eff88f52" defer></script>
+</body>
+</html>

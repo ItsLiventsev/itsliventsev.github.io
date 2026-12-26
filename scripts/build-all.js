@@ -33,7 +33,7 @@ const steps = [
      расходиться при каждой сборке — разметка та же, порядок разный. */
   ['статический текст работ', ['scripts/build-lab-static.js']],
   ['списки работ в каталогах', ['scripts/build-stand-catalog.js']],
-  ['интерактивные объяснения', ['scripts/build-explainers.js']],
+  ['теория', ['scripts/build-theory.js']],
   /* SEO-блок между маркерами SEO:AUTO генерируется из разметки: без этого шага
      свежесгенерированные страницы остаются с пустыми canonical/og/JSON-LD. */
   ['лента и материалы', ['scripts/build-feed.js']],

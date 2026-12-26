@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QDZAOj1RigshVNF+0yc8VzGi+5w174hZ4ECa+Zo0kS0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://itsliventsev.github.io; font-src 'self'; connect-src 'self' https://api.github.com https://github.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#000000");}}catch(e){}})();</script>
+<title>ИИ-лаборатория — теория · itsliventsev</title>
+<meta name="description" content="Восемь треков ИИ-лаборатории: контракт вызова модели, экран с состояниями, тестирование, база данных, SQL, обучение и оценка, интеграция и промпты с…">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/home-v19.css?v=6196bb78">
+<link rel="stylesheet" href="/assets/explainers.css?v=08ed2d0a">
+<link rel="stylesheet" href="/assets/global-search.css?v=b0953ed3">
+  <!-- SEO:AUTO:START -->
+  <link rel="canonical" href="https://itsliventsev.github.io/explainers/ai/index.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="https://itsliventsev.github.io/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itsliventsev">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="ИИ-лаборатория — теория · itsliventsev">
+  <meta property="og:description" content="Восемь треков ИИ-лаборатории: контракт вызова модели, экран с состояниями, тестирование, база данных, SQL, обучение и оценка, интеграция и промпты с…">
+  <meta property="og:url" content="https://itsliventsev.github.io/explainers/ai/index.html">
+  <meta property="og:image" content="https://itsliventsev.github.io/assets/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ИИ-лаборатория — теория · itsliventsev">
+  <meta name="twitter:description" content="Восемь треков ИИ-лаборатории: контракт вызова модели, экран с состояниями, тестирование, база данных, SQL, обучение и оценка, интеграция и промпты с…">
+  <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"ИИ-лаборатория — теория","description":"Восемь треков ИИ-лаборатории: контракт вызова модели, экран с состояниями, тестирование, база данных, SQL, обучение и оценка, интеграция и промпты с…","url":"https://itsliventsev.github.io/explainers/ai/index.html","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"itsliventsev","url":"https://itsliventsev.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"explainers","item":"https://itsliventsev.github.io/explainers.html"},{"@type":"ListItem","position":3,"name":"ИИ-лаборатория — теория","item":"https://itsliventsev.github.io/explainers/ai/index.html"}]}</script>
+  <!-- SEO:AUTO:END -->
+</head>
+<body class="hn ex-page ex-hub-page ex-tone--olive">
+<a class="hn-skip" href="#content">перейти к содержанию</a>
+<header class="hn-header" data-hn-header>
+  <div class="hn-wrap hn-header-inner">
+    <a class="hn-brand" href="/">itsliventsev</a>
+    <nav class="hn-nav" aria-label="Разделы сайта">
+      <a href="/stands/index.html">Практика</a>
+      <a href="/#how">Как учиться</a>
+      <a href="/explainers/index.html" aria-current="true">Теория</a>
+      <a href="/projects.html">Проекты</a>
+      <a href="/feed.html">Лента</a>
+    </nav>
+    <div class="hn-header-actions">
+      <a class="hn-btn hn-btn--accent hn-btn--sm hn-header-cta hn-tone--ink" href="/stands/index.html#universes">Начать учиться</a>
+      <button class="hn-iconbtn hn-theme" type="button" data-hn-theme aria-pressed="false" aria-label="Включить тёмную тему">
+        <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
+        <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
+      </button>
+      <button class="hn-iconbtn hn-menu-btn" type="button" data-hn-menu-open aria-expanded="false" aria-controls="hn-mobile" aria-label="Открыть меню">
+        <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
+    <a href="/stands/index.html">Практика <span aria-hidden="true">→</span></a>
+    <a href="/#how">Как учиться <span aria-hidden="true">→</span></a>
+    <a href="/explainers/index.html" aria-current="true">Теория <span aria-hidden="true">→</span></a>
+    <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
+    <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
+      <a href="/archive.html">Архив</a>
+      <a href="/faq.html">Вопросы и ответы</a>
+      <a href="/about.html">О себе</a>
+    </div>
+    <a class="hn-btn hn-btn--accent hn-mobile-cta" href="/stands/index.html#universes">Начать учиться</a>
+  </nav>
+</header>
+<main id="content" data-ex-hub="ai">
+  <section class="ex-hero ex-tone--olive hn-band--surface" id="top" aria-labelledby="ex-title">
+  <div class="hn-wrap">
+    <nav class="ex-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><span aria-current="page">ИИ-лаборатория</span></nav>
+    <p class="hn-badge"><i aria-hidden="true"></i>теория · ИИ-лаборатория · 8 тем</p>
+    <h1 class="ex-title" id="ex-title">ИИ-лаборатория: Код, данные и модели</h1>
+    <p class="ex-lede">Восемь треков ИИ-лаборатории: контракт вызова модели, экран с состояниями, тестирование, база данных, SQL, обучение и оценка, интеграция и промпты с визуализацией.</p>
+    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>8 тем</li><li>≈ 25 мин чтения</li><li>46 источников</li></ul>
+    <div class="ex-hero-actions"><a class="hn-btn hn-btn--accent hn-btn--sm" href="/stands/ai/index.html">Практика ИИ-лаборатории <span aria-hidden="true">→</span></a><a class="hn-btn hn-btn--ghost hn-btn--sm" href="/explainers/index.html">Все направления</a></div>
+  </div>
+</section>
+  <section class="ex-section" aria-labelledby="topics-title">
+    <div class="hn-wrap">
+      <div class="ex-head">
+        <div>
+          <p class="ex-eyebrow">направление</p>
+          <h2 class="ex-h2" id="topics-title">Темы направления</h2>
+        </div>
+        <a class="hn-btn hn-btn--ghost hn-btn--sm" href="/explainers/index.html">К теории <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="ex-toolbar" data-ex-filter>
+        <div class="ex-field">
+          <label class="ex-label" for="ex-filter-ai">Поиск по темам</label>
+          <input class="ex-input" id="ex-filter-ai" type="search" placeholder="Название или тема" autocomplete="off" data-ex-filter-input>
+        </div>
+        <div class="ex-chips" role="group" aria-label="Фильтр по фазе"><button class="hn-chip" type="button" data-ex-filter-chip="all" aria-pressed="true">Все</button><button class="hn-chip" type="button" data-ex-filter-chip="ПМ.01" aria-pressed="false">ПМ.01 · Код для ИИ</button><button class="hn-chip" type="button" data-ex-filter-chip="ПМ.02" aria-pressed="false">ПМ.02 · Данные и БД</button><button class="hn-chip" type="button" data-ex-filter-chip="ПМ.03" aria-pressed="false">ПМ.03 · Модели</button></div>
+        <p class="ex-status" data-ex-filter-status role="status" aria-live="polite"></p>
+      </div>
+      <section class="ex-phase" data-ex-phase-group data-ex-phase="ПМ.01" aria-labelledby="phase-ai-0">
+  <div class="ex-phase-head">
+    <p class="ex-eyebrow">ПМ.01 · Код для ИИ</p>
+    <h2 class="ex-phase-title" id="phase-ai-0">ПМ.01 · Код для ИИ</h2>
+    <span class="ex-phase-count">3 темы</span>
+  </div>
+  <div class="ex-topic-grid"><a class="ex-topic-card ex-tone--olive" href="/explainers/ai/01-call-model.html" data-ex-topic-card data-ex-topic="ai-01-call-model" data-ex-phase="ПМ.01" data-ex-search="модуль для вызова модели первый шаг любого ии-продукта — научить программу обращаться к модели так, чтобы код можно было вызывать откуда угодно: из бота, сайта и тестов… пм.01 код для ии">
+  <span class="ex-topic-head">
+    <span class="ex-topic-num" aria-hidden="true">01</span>
+    <span class="ex-topic-phase">ПМ.01 · Код для ИИ</span>
+    <span class="ex-topic-state" data-ex-status></span>
+  </span>
+  <strong class="ex-topic-title">Модуль для вызова модели</strong>
+  <span class="ex-topic-desc">Первый шаг любого ИИ-продукта — научить программу обращаться к модели так, чтобы код можно было вызывать откуда угодно: из бота, сайта и тестов…</span>
+  <span class="ex-topic-meta"><span>≈ 4 мин чтения</span><span>7 ист.</span></span>
+  <span class="ex-topic-more">Открыть тему <span aria-hidden="true">→</span></span>
+</a>
+<a class="ex-topic-card ex-tone--olive" href="/explainers/ai/02-screen.html" data-ex-topic-card data-ex-topic="ai-02-screen" data-ex-phase="ПМ.01" data-ex-search="экран приложения с ии-подсказкой пользователь открывает приложение и видит не только ответ, но и пустой экран, долгую загрузку или ошибку. экран с ии-подсказкой — это контракт из… пм.01 код для ии">
+  <span class="ex-topic-head">
+    <span class="ex-topic-num" aria-hidden="true">02</span>
+    <span class="ex-topic-phase">ПМ.01 · Код для ИИ</span>
+    <span class="ex-topic-state" data-ex-status></span>
+  </span>
+  <strong class="ex-topic-title">Экран приложения с ИИ-подсказкой</strong>
+  <span class="ex-topic-desc">Пользователь открывает приложение и видит не только ответ, но и пустой экран, долгую загрузку или ошибку. Экран с ИИ-подсказкой — это контракт из…</span>
+  <span class="ex-topic-meta"><span>≈ 3 мин чтения</span><span>5 ист.</span></span>
+  <span class="ex-topic-more">Открыть тему <span aria-hidden="true">→</span></span>
+</a>
+<a class="ex-topic-card ex-tone--olive" href="/explainers/ai/03-testing.html" data-ex-topic-card data-ex-topic="ai-03-testing" data-ex-phase="ПМ.01" data-ex-search="тестирование ии-модуля ответ модели меняется от запуска к запуску — тест «просто нажать кнопку» не работает. раскладываем проверку на тест-кейсы, оцениваем ответ по… пм.01 код для ии">
+  <span class="ex-topic-head">
+    <span class="ex-topic-num" aria-hidden="true">03</span>
+    <span class="ex-topic-phase">ПМ.01 · Код для ИИ</span>
+    <span class="ex-topic-state" data-ex-status></span>
+  </span>
+  <strong class="ex-topic-title">Тестирование ИИ-модуля</strong>
+  <span class="ex-topic-desc">Ответ модели меняется от запуска к запуску — тест «просто нажать кнопку» не работает. Раскладываем проверку на тест-кейсы, оцениваем ответ по…</span>
+  <span class="ex-topic-meta"><span>≈ 3 мин чтения</span><span>5 ист.</span></span>
+  <span class="ex-topic-more">Открыть тему <span aria-hidden="true">→</span></span>
+</a></div>
+</section>
+<section class="ex-phase" data-ex-phase-group data-ex-phase="ПМ.02" aria-labelledby="phase-ai-1">
+  <div class="ex-phase-head">
+    <p class="ex-eyebrow">ПМ.02 · Данные и БД</p>
+    <h2 class="ex-phase-title" id="phase-ai-1">ПМ.02 · Данные и БД</h2>
+    <span class="ex-phase-count">2 темы</span>
+  </div>
+  <div class="ex-topic-grid"><a class="ex-topic-card ex-tone--olive" href="/explainers/ai/04-baza-dannih.html" data-ex-topic-card data-ex-topic="ai-04-baza-dannih" data-ex-phase="ПМ.02" data-ex-search="база данных для учебного помощника ии-помощнику нужны данные: студенты, работы, оценки, материалы. их нельзя потерять, нельзя показать лишним и нужно уметь восстановить после сбоя… пм.02 данные и бд">
+  <span class="ex-topic-head">
+    <span class="ex-topic-num" aria-hidden="true">04</span>
+    <span class="ex-topic-phase">ПМ.02 · Данные и БД</span>
+    <span class="ex-topic-state" data-ex-status></span>
+  </span>
+  <strong class="ex-topic-title">База данных для учебного помощника</strong>
+  <span class="ex-topic-desc">ИИ-помощнику нужны данные: студенты, работы, оценки, материалы. Их нельзя потерять, нельзя показать лишним и нужно уметь восстановить после сбоя…</span>
+  <span class="ex-topic-meta"><span>≈ 3 мин чтения</span><span>6 ист.</span></span>
+  <span class="ex-topic-more">Открыть тему <span aria-hidden="true">→</span></span>
+</a>
+<a class="ex-topic-card ex-tone--olive" href="/explainers/ai/05-sql.html" data-ex-topic-card data-ex-topic="ai-05-sql" data-ex-phase="ПМ.02" data-ex-search="база знаний и sql-практика чтобы ии-помощник отвечал по твоим данным, их нужно достать из базы, очистить и защитить. пишем sql-запросы, готовим датасет для обучения и учимся… пм.02 данные и бд">
+  <span class="ex-topic-head">
+    <span class="ex-topic-num" aria-hidden="true">05</span>
+    <span class="ex-topic-phase">ПМ.02 · Данные и БД</span>
+    <span class="ex-topic-state" data-ex-status></span>
+  </span>
+  <strong class="ex-topic-title">База знаний и SQL-практика</strong>
+  <span class="ex-topic-desc">Чтобы ИИ-помощник отвечал по твоим данным, их нужно достать из базы, очистить и защитить. Пишем SQL-запросы, готовим датасет для обучения и учимся…</span>
+  <span class="ex-topic-meta"><span>≈ 3 мин чтения</span><span>5 ист.</span></span>
+  <span class="ex-topic-more">Открыть тему <span aria-hidden="true">→</span></span>
+</a></div>
+</section>
+<section class="ex-phase" data-ex-phase-group data-ex-phase="ПМ.03" aria-labelledby="phase-ai-2">
+  <div class="ex-phase-head">
+    <p class="ex-eyebrow">ПМ.03 · Модели</p>
+    <h2 class="ex-phase-title" id="phase-ai-2">ПМ.03 · Модели</h2>
+    <span class="ex-phase-count">3 темы</span>
+  </div>
+  <div class="ex-topic-grid"><a class="ex-topic-card ex-tone--olive" href="/explainers/ai/06-train.html" data-ex-topic-card data-ex-topic="ai-06-train" data-ex-phase="ПМ.03" data-ex-search="обучение и оценка модели обучить модель — полдела. важно доказать, что она работает не только на учебных примерах. учимся планировать эксперимент, выбирать метрику и порог… пм.03 модели">
+  <span class="ex-topic-head">
+    <span class="ex-topic-num" aria-hidden="true">06</span>
+    <span class="ex-topic-phase">ПМ.03 · Модели</span>
+    <span class="ex-topic-state" data-ex-status></span>
+  </span>
+  <strong class="ex-topic-title">Обучение и оценка модели</strong>
+  <span class="ex-topic-desc">Обучить модель — полдела. Важно доказать, что она работает не только на учебных примерах. Учимся планировать эксперимент, выбирать метрику и порог…</span>
+  <span class="ex-topic-meta"><span>≈ 3 мин чтения</span><span>6 ист.</span></span>
+  <span class="ex-topic-more">Открыть тему <span aria-hidden="true">→</span></span>
+</a>
+<a class="ex-topic-card ex-tone--olive" href="/explainers/ai/07-integration.html" data-ex-topic-card data-ex-topic="ai-07-integration" data-ex-phase="ПМ.03" data-ex-search="интеграция модели в продукт в лаборатории модель отвечает за секунду и никогда не падает. в продукте она сталкивается с сетью, нагрузкой и деньгами за каждый запрос. учимся… пм.03 модели">
+  <span class="ex-topic-head">
+    <span class="ex-topic-num" aria-hidden="true">07</span>
+    <span class="ex-topic-phase">ПМ.03 · Модели</span>
+    <span class="ex-topic-state" data-ex-status></span>
+  </span>
+  <strong class="ex-topic-title">Интеграция модели в продукт</strong>
+  <span class="ex-topic-desc">В лаборатории модель отвечает за секунду и никогда не падает. В продукте она сталкивается с сетью, нагрузкой и деньгами за каждый запрос. Учимся…</span>
+  <span class="ex-topic-meta"><span>≈ 3 мин чтения</span><span>5 ист.</span></span>
+  <span class="ex-topic-more">Открыть тему <span aria-hidden="true">→</span></span>
+</a>
+<a class="ex-topic-card ex-tone--olive" href="/explainers/ai/08-prompts.html" data-ex-topic-card data-ex-topic="ai-08-prompts" data-ex-phase="ПМ.03" data-ex-search="промпты и визуализация один и тот же вопрос модели может дать разные ответы. промпт — это рабочее задание для модели, а визуализация — способ показать результат и доказать… пм.03 модели">
+  <span class="ex-topic-head">
+    <span class="ex-topic-num" aria-hidden="true">08</span>
+    <span class="ex-topic-phase">ПМ.03 · Модели</span>
+    <span class="ex-topic-state" data-ex-status></span>
+  </span>
+  <strong class="ex-topic-title">Промпты и визуализация</strong>
+  <span class="ex-topic-desc">Один и тот же вопрос модели может дать разные ответы. Промпт — это рабочее задание для модели, а визуализация — способ показать результат и доказать…</span>
+  <span class="ex-topic-meta"><span>≈ 3 мин чтения</span><span>7 ист.</span></span>
+  <span class="ex-topic-more">Открыть тему <span aria-hidden="true">→</span></span>
+</a></div>
+</section>
+      <p class="ex-empty" data-ex-filter-empty hidden>По этому запросу тем нет. Очистите поиск или выберите «Все».</p>
+    </div>
+  </section>
+</main>
+<footer class="hn-footer">
+  <div class="hn-wrap">
+    <div class="hn-footer-grid">
+      <div class="hn-footer-brand">
+        <a class="hn-brand" href="/">itsliventsev</a>
+        <p>Учебная платформа и портфолио: практика, теория, заметки и проекты в одном месте.</p>
+      </div>
+      <nav aria-label="Учёба">
+        <p class="hn-footer-caption">учёба</p>
+        <ul>
+          <li><a href="/stands/index.html">Практика</a></li>
+          <li><a href="/explainers/index.html">Теория</a></li>
+          <li><a href="/stands/glossary.html">Словарь</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Контент">
+        <p class="hn-footer-caption">контент</p>
+        <ul>
+          <li><a href="/feed.html">Лента</a></li>
+          <li><a href="/articles.html">Материалы</a></li>
+          <li><a href="/archive.html">Архив</a></li>
+          <li><a href="/projects.html">Проекты</a></li>
+          <li><a href="/about.html">О себе</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Служебные страницы">
+        <p class="hn-footer-caption">служебное</p>
+        <ul>
+          <li><a href="/faq.html">Вопросы и ответы</a></li>
+          <li><a href="/sitemap.html">Карта сайта</a></li>
+          <li><a href="/terms.html">Условия</a></li>
+          <li><a href="/licenses.html">Лицензии</a></li>
+          <li><a href="/privacy.html">Политика ПДн</a></li>
+          <li><a href="/admin.html" rel="nofollow">Панель преподавателя</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hn-footer-bottom">
+      <span>© 2026 itsliventsev · теория</span>
+      <time data-footer-updated></time>
+    </div>
+  </div>
+</footer>
+<script src="/assets/home-v19.js?v=9c714839" defer></script>
+<script src="/assets/theory.js?v=e44b96e0" defer></script>
+<script src="/assets/sw-register.js?v=a03dd543" defer></script>
+<script src="/assets/global-search.js?v=eff88f52" defer></script>
+</body>
+</html>

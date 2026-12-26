@@ -46,8 +46,8 @@ const knowledgePages = contentPages.filter(file => (file === 'blog/topics.html'
   || /^blog\/topics\/[a-z-]+\.html$/.test(file) || /^blog\/[a-z0-9-]+\.html$/.test(file))
   && file !== 'blog/materials.html');
 const feedSubpages = contentPages.filter(file => file.startsWith('feed/'));
-ok(contentPages.length === 96 + feedSubpages.length + knowledgePages.length + materialPages.length,
-  'ожидалось ' + (96 + feedSubpages.length + knowledgePages.length + materialPages.length)
+ok(contentPages.length === 137 + feedSubpages.length + knowledgePages.length + materialPages.length,
+  'ожидалось ' + (137 + feedSubpages.length + knowledgePages.length + materialPages.length)
   + ' контентных HTML-страниц, получено ' + contentPages.length);
 ok(stands.length === 62, 'ожидалось 62 учебных маршрута, получено ' + stands.length);
 ok(exists('assets/offline.html'), 'нет автономной страницы для офлайн-перехода');
@@ -125,7 +125,7 @@ ok(source.includes('/assets/explainers.css'), file + ': не подключён 
 ok(source.includes('class="hn-header') && source.includes('class="hn-footer'), file + ': нет шапки или подвала главной');
 ok(source.includes('data-hn-theme') && source.includes('data-hn-menu-open'), file + ': нет переключателя темы или меню');
 ok(!source.includes('/assets/tokens.css') && !source.includes('/assets/base.css') && !source.includes('/assets/pages.css'), file + ': самостоятельная страница тянет чужие общие слои');
-ok(source.includes('<main id="content">'), file + ': main без id="content"');
+ok(/<main id="content"[ >]/.test(source), file + ': main без id="content"');
 } else if (isStandV19) {
 ok(source.includes('/assets/home-v19.css'), file + ': не подключён слой главной home-v19.css');
 ok(source.includes('/assets/course.css'), file + ': не подключён слой практики course.css');
@@ -380,7 +380,7 @@ ok((read('projects.html').match(/data-catalog-group/g) || []).length === 3, 'pro
   ok(read('stands/glossary.html').includes('data-ws-glossary-filter') && read('stands/glossary.html').includes('data-drill-zone'), 'словарь v24: потеряны хуки glossary.js');
   ok(read('stands/glossary.html').includes('class="glossary-grid"') && read('stands/glossary.html').includes('glossary-item'), 'словарь v24: потеряна сетка терминов');
   ok(read('archive.html').includes('class="ar-cat"') && (read('archive.html').match(/class="ar-cat"/g) || []).length === 5, 'архив v19: пять категорий должны остаться на месте');
-  ok(read('explainers/index.html').includes('href="/explainers/podseti.html"') && read('explainers/index.html').includes('ex-hub-card'), 'explainers/index.html: витрина моделей на карточках потеряна');
+  ok(read('explainers/index.html').includes('href="/explainers/seti/index.html"') && read('explainers/index.html').includes('ex-dir-card'), 'explainers/index.html: витрина направлений теории потеряна');
 }
 /* ── удалённая база знаний и медиараздел не должны вернуться ── */
 {
@@ -709,7 +709,7 @@ for (const item of searchIndex) {
 const indexed = new Set(searchIndex.map(i => (i.url === '/' ? 'index.html' : i.url.replace(/^\//, '').split('#')[0].split('?')[0])));
 ok(searchIndex.some(i => i.kind === 'material' && i.url.startsWith('/articles.html#material-')), 'поисковый индекс: нет отдельных материалов');
 ok(searchIndex.some(i => i.kind === 'glossary' && i.url.startsWith('/stands/glossary.html#term-')), 'поисковый индекс: нет терминов словаря');
-ok(searchIndex.some(i => i.kind === 'explainer' && i.url.startsWith('/explainers/')), 'поисковый индекс: нет моделей объяснений');
+ok(searchIndex.some(i => i.url === '/explainers/seti/01-adressirovanie.html'), 'поисковый индекс: нет страниц теории');
 for (const page of contentPages) {
   if (page === 'admin.html' || page === '404.html' || internalDevPages.has(page)) continue;
   if (/http-equiv="refresh"/i.test(read(page))) continue;

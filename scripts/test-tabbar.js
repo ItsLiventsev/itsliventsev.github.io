@@ -8,7 +8,7 @@ const path = require('node:path');
 const { JSDOM } = require('jsdom');
 
 const ROOT = path.resolve(__dirname, '..');
-const SKIP = new Set(['.git', 'node_modules', '_site', 'docs', 'assets']);
+const SKIP = new Set(['.git', 'node_modules', '_site', 'docs', 'assets', 'repo-site', 'site-audit', 'visual-report']);
 const pages = [];
 (function walk(dir) {
   for (const entry of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {

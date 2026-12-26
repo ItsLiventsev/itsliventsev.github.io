@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QDZAOj1RigshVNF+0yc8VzGi+5w174hZ4ECa+Zo0kS0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://itsliventsev.github.io; font-src 'self'; connect-src 'self' https://api.github.com https://github.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#000000");}}catch(e){}})();</script>
+<title>Промпты и визуализация — теория</title>
+<meta name="description" content="Один и тот же вопрос модели может дать разные ответы. Промпт — это рабочее задание для модели, а визуализация — способ показать результат и доказать его…">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/home-v19.css?v=6196bb78">
+<link rel="stylesheet" href="/assets/explainers.css?v=08ed2d0a">
+<link rel="stylesheet" href="/assets/global-search.css?v=b0953ed3">
+  <!-- SEO:AUTO:START -->
+  <link rel="canonical" href="https://itsliventsev.github.io/explainers/ai/08-prompts.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="https://itsliventsev.github.io/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itsliventsev">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Промпты и визуализация — теория">
+  <meta property="og:description" content="Один и тот же вопрос модели может дать разные ответы. Промпт — это рабочее задание для модели, а визуализация — способ показать результат и доказать его…">
+  <meta property="og:url" content="https://itsliventsev.github.io/explainers/ai/08-prompts.html">
+  <meta property="og:image" content="https://itsliventsev.github.io/assets/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Промпты и визуализация — теория">
+  <meta name="twitter:description" content="Один и тот же вопрос модели может дать разные ответы. Промпт — это рабочее задание для модели, а визуализация — способ показать результат и доказать его…">
+  <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Промпты и визуализация — теория","description":"Один и тот же вопрос модели может дать разные ответы. Промпт — это рабочее задание для модели, а визуализация — способ показать результат и доказать его…","url":"https://itsliventsev.github.io/explainers/ai/08-prompts.html","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"itsliventsev","url":"https://itsliventsev.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"explainers","item":"https://itsliventsev.github.io/explainers.html"},{"@type":"ListItem","position":3,"name":"Промпты и визуализация — теория","item":"https://itsliventsev.github.io/explainers/ai/08-prompts.html"}]}</script>
+  <!-- SEO:AUTO:END -->
+</head>
+<body class="hn ex-page ex-tone--olive">
+<a class="hn-skip" href="#content">перейти к содержанию</a>
+<header class="hn-header" data-hn-header>
+  <div class="hn-wrap hn-header-inner">
+    <a class="hn-brand" href="/">itsliventsev</a>
+    <nav class="hn-nav" aria-label="Разделы сайта">
+      <a href="/stands/index.html">Практика</a>
+      <a href="/#how">Как учиться</a>
+      <a href="/explainers/index.html" aria-current="true">Теория</a>
+      <a href="/projects.html">Проекты</a>
+      <a href="/feed.html">Лента</a>
+    </nav>
+    <div class="hn-header-actions">
+      <a class="hn-btn hn-btn--accent hn-btn--sm hn-header-cta hn-tone--ink" href="/stands/index.html#universes">Начать учиться</a>
+      <button class="hn-iconbtn hn-theme" type="button" data-hn-theme aria-pressed="false" aria-label="Включить тёмную тему">
+        <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
+        <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
+      </button>
+      <button class="hn-iconbtn hn-menu-btn" type="button" data-hn-menu-open aria-expanded="false" aria-controls="hn-mobile" aria-label="Открыть меню">
+        <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
+    <a href="/stands/index.html">Практика <span aria-hidden="true">→</span></a>
+    <a href="/#how">Как учиться <span aria-hidden="true">→</span></a>
+    <a href="/explainers/index.html" aria-current="true">Теория <span aria-hidden="true">→</span></a>
+    <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
+    <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
+      <a href="/archive.html">Архив</a>
+      <a href="/faq.html">Вопросы и ответы</a>
+      <a href="/about.html">О себе</a>
+    </div>
+    <a class="hn-btn hn-btn--accent hn-mobile-cta" href="/stands/index.html#universes">Начать учиться</a>
+  </nav>
+</header>
+<main id="content" data-ex-topic="ai-08-prompts" data-ex-title="Промпты и визуализация">
+  <div class="ex-readbar" aria-hidden="true"><i data-ex-progress></i></div>
+  <section class="ex-hero ex-tone--olive hn-band--surface" id="top" aria-labelledby="ex-title">
+  <div class="hn-wrap">
+    <nav class="ex-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/ai/index.html">ИИ-лаборатория</a><span aria-hidden="true">/</span><span aria-current="page">Промпты и визуализация</span></nav>
+    <p class="hn-badge"><i aria-hidden="true"></i>теория · ИИ-лаборатория · ПМ.03 · Модели</p>
+    <h1 class="ex-title" id="ex-title">Промпты и визуализация</h1>
+    <p class="ex-lede">Один и тот же вопрос модели может дать разные ответы. Промпт — это рабочее задание для модели, а визуализация — способ показать результат и доказать его. Учимся формулировать, оценивать и выбирать лучший вариант.</p>
+    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>2–3 ч на прохождение по программе</li><li>≈ 3 мин чтения</li><li>7 источников</li></ul>
+  </div>
+</section>
+  <section class="ex-section" aria-label="Материал темы">
+    <div class="hn-wrap ex-theory-layout">
+      <aside class="ex-toc" aria-label="Содержание темы">
+        <p class="ex-eyebrow">содержание</p>
+        <p class="ex-toc-progress"><span data-ex-progress-label>0%</span> прочитано</p>
+        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#people">Ключевые люди / технологии</a><a class="ex-toc-link" href="#how">Как работает</a><a class="ex-toc-link" href="#formulas">Формулы / числа</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#example">Worked example</a><a class="ex-toc-link" href="#sources">Источники</a><a class="ex-toc-link" href="#check-table">Проверочная таблица</a><a class="ex-toc-link" href="#practice">Практика и закрепление</a></nav>
+        <button class="hn-btn hn-btn--ghost hn-btn--sm ex-read-btn" type="button" data-ex-complete aria-pressed="false">Отметить изученной</button>
+      </aside>
+      <div class="ex-theory-main">
+<section class="hn-panel ex-panel ex-panel--goal" id="why" aria-labelledby="h-why">
+  <h2 class="ex-panel-title" id="h-why">Зачем</h2>
+  <div class="ex-prose"><p>Один и тот же вопрос модели может дать разные ответы. Промпт — это рабочее задание для модели, а визуализация — способ показать результат и доказать его. Учимся формулировать, оценивать и выбирать лучший вариант.</p></div>
+</section>
+<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
+  <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
+  <div class="ex-prose"><p>Промпт-инжиниринг стал отдельной практикой в <span class="ex-mark">2022</span> году с массовым приходом ChatGPT (ноябрь <span class="ex-mark">2022</span>). Раньше появились «цепочка рассуждений» (chain-of-thought, Wei et al., <span class="ex-mark">2022</span>, arXiv:2201.11903) и дообучение на инструкциях (InstructGPT / RLHF, Ouyang et al., <span class="ex-mark">2022</span>, arXiv:2203.02155). Основа — статья «Attention Is All You Need» (<span class="ex-mark">2017</span>), задавшая архитектуру Transformer. Компании Anthropic и OpenAI публикуют гайды по промптам, а NIST в <span class="ex-mark">2023</span> году выпустил AI Risk Management Framework.</p></div>
+</section>
+<section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
+  <h2 class="ex-panel-title" id="h-definition">Определение</h2>
+  <div class="ex-prose"><p><strong>Промпт</strong> — инструкция, описывающая роль, задачу, контекст, ограничения, формат и пример. <strong>Рубрика оценки</strong> — прозрачная система критериев с весами (понимание задачи, полнота, ясность, проверяемость). <strong>Визуализация</strong> — график/диаграмма, доказывающая вывод. <strong>Проверка фактов</strong> — сверка утверждений с источниками.</p></div>
+</section>
+<div class="ex-microcheck">
+  <p class="ex-eyebrow">микропроверка</p>
+  <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="роль, задача, контекст, ограничения, формат, пример" id="q-0">
+  <p class="ex-quiz-q">Что означает «Промпт»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="роль, задача, контекст, ограничения, формат, пример">роль, задача, контекст, ограничения, формат, пример</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="пошаговое рассуждение (Wei et al., 2022)">пошаговое рассуждение (Wei et al., 2022)</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="график под задачу (столбцы/линия/круг)">график под задачу (столбцы/линия/круг)</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="4 критерия с весами">4 критерия с весами</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>роль, задача, контекст, ограничения, формат, пример</p></details>
+</div>
+</div>
+<section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
+  <h2 class="ex-panel-title" id="h-people">Ключевые люди / технологии</h2>
+  <div class="ex-prose"><ul class="ex-list"><li>Vaswani et al. — «Attention Is All You Need» (<span class="ex-mark">2017</span>)</li><li>Wei et al. — chain-of-thought (<span class="ex-mark">2022</span>); Ouyang et al. — InstructGPT (<span class="ex-mark">2022</span>)</li><li>Anthropic / OpenAI — гайды по промптам; NIST — AI RMF (<span class="ex-mark">2023</span>); matplotlib — визуализация</li></ul></div>
+</section>
+<section class="hn-panel ex-panel" id="how" aria-labelledby="h-how">
+  <h2 class="ex-panel-title" id="h-how">Как работает</h2>
+  <div class="ex-prose"><h3 class="ex-h3">Структура промпта</h3>
+<pre class="ex-code" tabindex="0"><code>Role:      ты эксперт по X
+Task:      сделай Y
+Context:   ситуация Z
+Constraints: без аббревиатур, минимум 200 слов
+Format:    JSON / bullet points / markdown
+Example:   «вот хороший пример»</code></pre>
+<h3 class="ex-h3">Рубрика (пример)</h3>
+<div class="ex-table-wrap"><table class="ex-table"><thead><tr><th scope="col">Критерий</th><th scope="col">Вес</th></tr></thead><tbody><tr><td>Понимание задачи</td><td>20%</td></tr><tr><td>Полнота</td><td>30%</td></tr><tr><td>Ясность</td><td>25%</td></tr><tr><td>Проверяемость</td><td>25%</td></tr></tbody></table></div>
+<h3 class="ex-h3">Визуализация — выбор графика</h3>
+<ul class="ex-list"><li>Столбчатый — сравнение категорий</li><li>Линейный — тренд во времени</li><li>Круговой — доли от целого (≤ 6 категорий)</li><li>Heatmap — матрица корреляций</li></ul></div>
+</section>
+<div class="ex-microcheck">
+  <p class="ex-eyebrow">микропроверка</p>
+  <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="4 критерия с весами" id="q-1">
+  <p class="ex-quiz-q">Что означает «Рубрика»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="пошаговое рассуждение (Wei et al., 2022)">пошаговое рассуждение (Wei et al., 2022)</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="роль, задача, контекст, ограничения, формат, пример">роль, задача, контекст, ограничения, формат, пример</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="рамка управления рисками ИИ (2023)">рамка управления рисками ИИ (2023)</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="4 критерия с весами">4 критерия с весами</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>4 критерия с весами</p></details>
+</div>
+</div>
+<section class="hn-panel ex-panel" id="formulas" aria-labelledby="h-formulas">
+  <h2 class="ex-panel-title" id="h-formulas">Формулы / числа</h2>
+  <div class="ex-prose"><ul class="ex-list"><li>Взвешенный балл: <code>score = 0.20·понимание + 0.30·полнота + 0.25·ясность + 0.25·проверяемость</code></li><li>Пример: 4/5, 3/5, 5/5, 4/5 → 0.20·0.8 + 0.30·0.6 + 0.25·1.0 + 0.25·0.8 = 0.16 + 0.18 + 0.25 + 0.20 = 0.79 → 79%</li></ul></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
+  <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li>Не указать роль/контекст — модель уходит в фантазию</li><li>Задача без ограничений — ответ бесконечен</li><li>Не оценить по рубрике — непонятно, пригоден ли ответ</li><li>Визуализация без контекста — график не доказывает ничего</li><li>Не проверить факты — модель «галлюцинирует»</li></ol></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--example" id="example" aria-labelledby="h-example">
+  <h2 class="ex-panel-title" id="h-example">Worked example</h2>
+  <div class="ex-prose"><p>Задача: «Сравнить количество клиентов по регионам (A=40, B=25, C=20, D=10, E=5)».</p>
+<ul class="ex-list"><li>Промпт: Role = data analyst, Task = сравнить, Context = данные двух кварталов, Constraints = JSON, Format = таблица, Example = «A: 40».</li><li>Рубрика: полнота 3/5 → взвешенный балл 79%.</li><li>Визуализация: столбчатый график A/B/C/D/E — лучший выбор (сравнение категорий).</li></ul></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--sources" id="sources" aria-labelledby="h-sources">
+  <h2 class="ex-panel-title" id="h-sources">Источники</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li><a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener noreferrer">Anthropic — prompt engineering overview</a></li><li><a href="https://platform.openai.com/docs" target="_blank" rel="noopener noreferrer">OpenAI — API docs</a></li><li><a href="https://www.nist.gov/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST — AI RMF</a></li><li><a href="https://arxiv.org/abs/2201.11903" target="_blank" rel="noopener noreferrer">Chain-of-Thought Prompting (arXiv:2201.11903)</a></li><li><a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener noreferrer">InstructGPT (arXiv:2203.02155)</a></li><li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">Attention Is All You Need (arXiv:1706.03762)</a></li><li><a href="https://matplotlib.org/stable/tutorials/" target="_blank" rel="noopener noreferrer">matplotlib — tutorials</a></li></ol></div>
+</section>
+<section class="hn-panel ex-panel" id="check-table" aria-labelledby="h-check-table">
+  <h2 class="ex-panel-title" id="h-check-table">Проверочная таблица</h2>
+  <div class="ex-prose"><div class="ex-table-wrap"><table class="ex-table"><thead><tr><th scope="col">Термин</th><th scope="col">Значение</th></tr></thead><tbody><tr><td>Промпт</td><td>роль, задача, контекст, ограничения, формат, пример</td></tr><tr><td>Рубрика</td><td>4 критерия с весами</td></tr><tr><td>Chain-of-thought</td><td>пошаговое рассуждение (Wei et al., <span class="ex-mark">2022</span>)</td></tr><tr><td>Визуализация</td><td>график под задачу (столбцы/линия/круг)</td></tr><tr><td>NIST AI RMF</td><td>рамка управления рисками ИИ (<span class="ex-mark">2023</span>)</td></tr></tbody></table></div></div>
+</section>
+<section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">
+  <p class="ex-eyebrow">закрепление</p>
+  <h2 class="ex-panel-title" id="h-practice">Практика и закрепление</h2>
+  <p class="ex-practice-lead">Проверьте понимание, объясните тему своими словами и запланируйте возврат к ней.</p>
+  <div class="ex-practice-block">
+  <h3 class="ex-subhead">Проверьте себя</h3>
+  <div class="ex-quiz"><div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="пошаговое рассуждение (Wei et al., 2022)" id="q-100">
+  <p class="ex-quiz-q">Что означает «Chain-of-thought»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="пошаговое рассуждение (Wei et al., 2022)">пошаговое рассуждение (Wei et al., 2022)</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="график под задачу (столбцы/линия/круг)">график под задачу (столбцы/линия/круг)</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="рамка управления рисками ИИ (2023)">рамка управления рисками ИИ (2023)</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="роль, задача, контекст, ограничения, формат, пример">роль, задача, контекст, ограничения, формат, пример</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>пошаговое рассуждение (Wei et al., 2022)</p></details>
+</div>
+<div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="график под задачу (столбцы/линия/круг)" id="q-101">
+  <p class="ex-quiz-q">Что означает «Визуализация»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="пошаговое рассуждение (Wei et al., 2022)">пошаговое рассуждение (Wei et al., 2022)</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="4 критерия с весами">4 критерия с весами</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="график под задачу (столбцы/линия/круг)">график под задачу (столбцы/линия/круг)</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="рамка управления рисками ИИ (2023)">рамка управления рисками ИИ (2023)</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>график под задачу (столбцы/линия/круг)</p></details>
+</div></div>
+</div>
+<div class="ex-practice-block">
+  <h3 class="ex-subhead">Мини-игра: сопоставьте пары</h3>
+  <div class="ex-game" data-ex-game hidden>
+    <p class="ex-game-hint">Выберите термин, затем подходящее значение.</p>
+    <div class="ex-game-cols">
+      <div class="ex-game-col" data-ex-game-terms></div>
+      <div class="ex-game-col" data-ex-game-values></div>
+    </div>
+    <p class="ex-game-status" data-ex-game-status aria-live="polite"></p>
+  </div>
+  <div data-ex-pairs hidden><span data-term="Промпт" data-value="роль, задача, контекст, ограничения, формат, пример"></span><span data-term="Рубрика" data-value="4 критерия с весами"></span><span data-term="Chain-of-thought" data-value="пошаговое рассуждение (Wei et al., 2022)"></span><span data-term="Визуализация" data-value="график под задачу (столбцы/линия/круг)"></span></div>
+</div>
+<div class="ex-practice-block ex-self">
+  <h3 class="ex-subhead">Объясни своими словами</h3>
+  <label class="ex-label" for="ex-self-ai-08-prompts">Коротко объясните тему «Промпты и визуализация» в 3 предложениях — без подсказок.</label>
+  <textarea class="ex-textarea" id="ex-self-ai-08-prompts" rows="4" data-ex-self placeholder="Своими словами: что это, как работает и где используется…"></textarea>
+  <p class="ex-save" data-ex-self-status aria-live="polite"></p>
+</div>
+<div class="ex-practice-block">
+  <h3 class="ex-subhead">Чек-лист самопроверки</h3>
+  <div class="ex-checklist" data-ex-checklist><label class="ex-check"><input type="checkbox" data-ex-check="0"><span>мини-квиз «какой промпт лучше» — сравнение двух формулировок</span></label><label class="ex-check"><input type="checkbox" data-ex-check="1"><span>промпт 6 полей</span></label><label class="ex-check"><input type="checkbox" data-ex-check="2"><span>рубрика</span></label><label class="ex-check"><input type="checkbox" data-ex-check="3"><span>визуализация</span></label><label class="ex-check"><input type="checkbox" data-ex-check="4"><span>проверка фактов</span></label></div>
+</div>
+<div class="ex-practice-block ex-review" data-ex-review hidden>
+  <h3 class="ex-subhead">Вернуться к теме</h3>
+  <p class="ex-review-lead">Интервальное повторение: вернитесь к теме через 1, 3, 7 или 14 дней.</p>
+  <div class="ex-review-actions">
+    <button class="hn-btn hn-btn--ghost hn-btn--sm ex-review-btn" type="button" data-ex-review-step="again">Повторить через 1 день</button>
+    <button class="hn-btn hn-btn--ghost hn-btn--sm ex-review-btn" type="button" data-ex-review-step="good">Знаю — дальше</button>
+  </div>
+  <p class="ex-review-status" data-ex-review-status aria-live="polite"></p>
+</div>
+</section>
+<nav class="ex-pager" aria-label="Переход между темами">
+  <a class="ex-pager-link" href="/explainers/ai/07-integration.html"><span class="ex-pager-k">← предыдущая тема</span><span class="ex-pager-t">Интеграция модели в продукт</span></a>
+  <a class="ex-pager-home" href="/explainers/ai/index.html"><span class="ex-pager-num">тема 8 из 8</span><span class="ex-pager-t">ИИ-лаборатория</span></a>
+  <span class="ex-pager-link ex-pager-empty" aria-hidden="true"></span>
+</nav>
+<p class="ex-practice-cta"><a class="hn-btn hn-btn--ghost hn-btn--sm" href="/stands/ai/m03-03.html">Практика по теме <span aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="hn-footer">
+  <div class="hn-wrap">
+    <div class="hn-footer-grid">
+      <div class="hn-footer-brand">
+        <a class="hn-brand" href="/">itsliventsev</a>
+        <p>Учебная платформа и портфолио: практика, теория, заметки и проекты в одном месте.</p>
+      </div>
+      <nav aria-label="Учёба">
+        <p class="hn-footer-caption">учёба</p>
+        <ul>
+          <li><a href="/stands/index.html">Практика</a></li>
+          <li><a href="/explainers/index.html">Теория</a></li>
+          <li><a href="/stands/glossary.html">Словарь</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Контент">
+        <p class="hn-footer-caption">контент</p>
+        <ul>
+          <li><a href="/feed.html">Лента</a></li>
+          <li><a href="/articles.html">Материалы</a></li>
+          <li><a href="/archive.html">Архив</a></li>
+          <li><a href="/projects.html">Проекты</a></li>
+          <li><a href="/about.html">О себе</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Служебные страницы">
+        <p class="hn-footer-caption">служебное</p>
+        <ul>
+          <li><a href="/faq.html">Вопросы и ответы</a></li>
+          <li><a href="/sitemap.html">Карта сайта</a></li>
+          <li><a href="/terms.html">Условия</a></li>
+          <li><a href="/licenses.html">Лицензии</a></li>
+          <li><a href="/privacy.html">Политика ПДн</a></li>
+          <li><a href="/admin.html" rel="nofollow">Панель преподавателя</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hn-footer-bottom">
+      <span>© 2026 itsliventsev · теория</span>
+      <time data-footer-updated></time>
+    </div>
+  </div>
+</footer>
+<script src="/assets/home-v19.js?v=9c714839" defer></script>
+<script src="/assets/theory.js?v=e44b96e0" defer></script>
+<script src="/assets/sw-register.js?v=a03dd543" defer></script>
+<script src="/assets/global-search.js?v=eff88f52" defer></script>
+</body>
+</html>

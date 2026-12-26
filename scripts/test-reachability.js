@@ -45,7 +45,7 @@ const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].repla
 const htmlFiles = [];
 (function walk(dir) {
   for (const item of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (['.git', 'node_modules', '_site', 'admin', 'assets', 'scripts'].includes(item.name)) continue;
+    if (['.git', 'node_modules', '_site', 'admin', 'assets', 'scripts', 'repo-site', 'site-audit', 'visual-report'].includes(item.name)) continue;
     const full = path.join(dir, item.name);
     if (item.isDirectory()) walk(full);
     else if (item.name.endsWith('.html')) htmlFiles.push(path.relative(ROOT, full).replace(/\\/g, '/'));

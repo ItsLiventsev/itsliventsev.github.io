@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QDZAOj1RigshVNF+0yc8VzGi+5w174hZ4ECa+Zo0kS0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://itsliventsev.github.io; font-src 'self'; connect-src 'self' https://api.github.com https://github.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#000000");}}catch(e){}})();</script>
+<title>СетьПолис — теория · itsliventsev</title>
+<meta name="description" content="Восемь тем о сети изнутри: от 32 бит IPv4 и VLAN до маршрутизации, DHCP, DNS, SSH и проекта ЛВС. В каждой теме — определение, история, пример с числами…">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/home-v19.css?v=6196bb78">
+<link rel="stylesheet" href="/assets/explainers.css?v=08ed2d0a">
+<link rel="stylesheet" href="/assets/global-search.css?v=b0953ed3">
+  <!-- SEO:AUTO:START -->
+  <link rel="canonical" href="https://itsliventsev.github.io/explainers/seti/index.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="https://itsliventsev.github.io/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itsliventsev">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="СетьПолис — теория · itsliventsev">
+  <meta property="og:description" content="Восемь тем о сети изнутри: от 32 бит IPv4 и VLAN до маршрутизации, DHCP, DNS, SSH и проекта ЛВС. В каждой теме — определение, история, пример с числами…">
+  <meta property="og:url" content="https://itsliventsev.github.io/explainers/seti/index.html">
+  <meta property="og:image" content="https://itsliventsev.github.io/assets/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="СетьПолис — теория · itsliventsev">
+  <meta name="twitter:description" content="Восемь тем о сети изнутри: от 32 бит IPv4 и VLAN до маршрутизации, DHCP, DNS, SSH и проекта ЛВС. В каждой теме — определение, история, пример с числами…">
+  <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"СетьПолис — теория","description":"Восемь тем о сети изнутри: от 32 бит IPv4 и VLAN до маршрутизации, DHCP, DNS, SSH и проекта ЛВС. В каждой теме — определение, история, пример с числами…","url":"https://itsliventsev.github.io/explainers/seti/index.html","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"itsliventsev","url":"https://itsliventsev.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"explainers","item":"https://itsliventsev.github.io/explainers.html"},{"@type":"ListItem","position":3,"name":"СетьПолис — теория","item":"https://itsliventsev.github.io/explainers/seti/index.html"}]}</script>
+  <!-- SEO:AUTO:END -->
+</head>
+<body class="hn ex-page ex-hub-page ex-tone--steel">
+<a class="hn-skip" href="#content">перейти к содержанию</a>
+<header class="hn-header" data-hn-header>
+  <div class="hn-wrap hn-header-inner">
+    <a class="hn-brand" href="/">itsliventsev</a>
+    <nav class="hn-nav" aria-label="Разделы сайта">
+      <a href="/stands/index.html">Практика</a>
+      <a href="/#how">Как учиться</a>
+      <a href="/explainers/index.html" aria-current="true">Теория</a>
+      <a href="/projects.html">Проекты</a>
+      <a href="/feed.html">Лента</a>
+    </nav>
+    <div class="hn-header-actions">
+      <a class="hn-btn hn-btn--accent hn-btn--sm hn-header-cta hn-tone--ink" href="/stands/index.html#universes">Начать учиться</a>
+      <button class="hn-iconbtn hn-theme" type="button" data-hn-theme aria-pressed="false" aria-label="Включить тёмную тему">
+        <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
+        <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
+      </button>
+      <button class="hn-iconbtn hn-menu-btn" type="button" data-hn-menu-open aria-expanded="false" aria-controls="hn-mobile" aria-label="Открыть меню">
+        <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
+    <a href="/stands/index.html">Практика <span aria-hidden="true">→</span></a>
+    <a href="/#how">Как учиться <span aria-hidden="true">→</span></a>
+    <a href="/explainers/index.html" aria-current="true">Теория <span aria-hidden="true">→</span></a>
+    <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
+    <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
+      <a href="/archive.html">Архив</a>
+      <a href="/faq.html">Вопросы и ответы</a>
+      <a href="/about.html">О себе</a>
+    </div>
+    <a class="hn-btn hn-btn--accent hn-mobile-cta" href="/stands/index.html#universes">Начать учиться</a>
+  </nav>
+</header>
+<main id="content" data-ex-hub="seti">
+  <section class="ex-hero ex-tone--steel hn-band--surface" id="top" aria-labelledby="ex-title">
+  <div class="hn-wrap">
+    <nav class="ex-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><span aria-current="page">СетьПолис</span></nav>
+    <p class="hn-badge"><i aria-hidden="true"></i>теория · СетьПолис · 8 тем</p>
+    <h1 class="ex-title" id="ex-title">СетьПолис: Сеть изнутри</h1>
+    <p class="ex-lede">Восемь тем о сети изнутри: от 32 бит IPv4 и VLAN до маршрутизации, DHCP, DNS, SSH и проекта ЛВС. В каждой теме — определение, история, пример с числами, частые ошибки и источники.</p>
+    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>8 тем</li><li>≈ 62 мин чтения</li><li>64 источника</li></ul>
+    <div class="ex-hero-actions"><a class="hn-btn hn-btn--accent hn-btn--sm" href="/stands/setpolis.html">Практика СетьПолиса <span aria-hidden="true">→</span></a><a class="hn-btn hn-btn--ghost hn-btn--sm" href="/explainers/index.html">Все направления</a></div>
+  </div>
+</section>
+  <section class="ex-section" aria-labelledby="topics-title">
+    <div class="hn-wrap">
+      <div class="ex-head">
+        <div>
+          <p class="ex-eyebrow">направление</p>
+          <h2 class="ex-h2" id="topics-title">Темы направления</h2>
+        </div>
+        <a class="hn-btn hn-btn--ghost hn-btn--sm" href="/explainers/index.html">К теории <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="ex-toolbar" data-ex-filter>
+        <div class="ex-field">
+          <label class="ex-label" for="ex-filter-seti">Поиск по темам</label>
+          <input class="ex-input" id="ex-filter-seti" type="search" placeholder="Название или тема" autocomplete="off" data-ex-filter-input>
+        </div>
+        <div class="ex-chips" role="group" aria-label="Фильтр по фазе"><button class="hn-chip" type="button" data-ex-filter-chip="all" aria-pressed="true">Все</button><button class="hn-chip" type="button" data-ex-filter-chip="01 Понять" aria-pressed="false">01 Понять</button><button class="hn-chip" type="button" data-ex-filter-chip="02 Сделать" aria-pressed="false">02 Сделать</button><button class="hn-chip" type="button" data-ex-filter-chip="03 Проверить" aria-pressed="false">03 Проверить</button><button class="hn-chip" type="button" data-ex-filter-chip="04 Разобрать" aria-pressed="false">04 Разобрать</button></div>
+        <p class="ex-status" data-ex-filter-status role="status" aria-live="polite"></p>
+      </div>
+      <section class="ex-phase" data-ex-phase-group data-ex-phase="01 Понять" aria-labelledby="phase-seti-0">
+  <div class="ex-phase-head">
+    <p class="ex-eyebrow">01 Понять</p>
+    <h2 class="ex-phase-title" id="phase-seti-0">01 Понять</h2>
+    <span class="ex-phase-count">2 темы</span>
+  </div>
+  <div class="ex-topic-grid"><a class="ex-topic-card ex-tone--steel" href="/explainers/seti/01-adressirovanie.html" data-ex-topic-card data-ex-topic="seti-01-adressirovanie" data-ex-phase="01 Понять" data-ex-search="адресация и подсети навык расчёта подсетей и масок — без него не настраивается ни один интерфейс и ни одна сеть. 01 понять ">
+  <span class="ex-topic-head">
+    <span class="ex-topic-num" aria-hidden="true">01</span>
+    <span class="ex-topic-phase">01 Понять</span>
+    <span class="ex-topic-state" data-ex-status></span>
+  </span>
+  <strong class="ex-topic-title">Адресация и подсети</strong>
+  <span class="ex-topic-desc">Навык расчёта подсетей и масок — без него не настраивается ни один интерфейс и ни одна сеть.</span>
+  <span class="ex-topic-meta"><span>≈ 6 мин чтения</span><span>8 ист.</span></span>
+  <span class="ex-topic-more">Открыть тему <span aria-hidden="true">→</span></span>
+</a>
+<a class="ex-topic-card ex-tone--steel" href="/explainers/seti/08-kabely.html" data-ex-topic-card data-ex-topic="seti-08-kabely" data-ex-phase="01 Понять" data-ex-search="кабели, обжим и кабельный расчёт кабель — физический мост между устройствами. неправильно обжатая пара = невидимая потеря пакетов. 01 понять ">
+  <span class="ex-topic-head">
+    <span class="ex-topic-num" aria-hidden="true">08</span>
+    <span class="ex-topic-phase">01 Понять</span>
+    <span class="ex-topic-state" data-ex-status></span>
+  </span>
+  <strong class="ex-topic-title">Кабели, обжим и кабельный расчёт</strong>
+  <span class="ex-topic-desc">Кабель — физический мост между устройствами. Неправильно обжатая пара = невидимая потеря пакетов.</span>
+  <span class="ex-topic-meta"><span>≈ 8 мин чтения</span><span>8 ист.</span></span>
+  <span class="ex-topic-more">Открыть тему <span aria-hidden="true">→</span></span>
+</a></div>
+</section>
+<section class="ex-phase" data-ex-phase-group data-ex-phase="02 Сделать" aria-labelledby="phase-seti-1">
+  <div class="ex-phase-head">
+    <p class="ex-eyebrow">02 Сделать</p>
+    <h2 class="ex-phase-title" id="phase-seti-1">02 Сделать</h2>
+    <span class="ex-phase-count">2 темы</span>
+  </div>
+  <div class="ex-topic-grid"><a class="ex-topic-card ex-tone--steel" href="/explainers/seti/02-kommutatsiya.html" data-ex-topic-card data-ex-topic="seti-02-kommutatsiya" data-ex-phase="02 Сделать" data-ex-search="коммутация и vlan vlan позволяет логически разделить один физический сегмент на несколько изолированных сетей, управлять трафиком и безопасностью. 02 сделать ">
+  <span class="ex-topic-head">
+    <span class="ex-topic-num" aria-hidden="true">02</span>
+    <span class="ex-topic-phase">02 Сделать</span>
+    <span class="ex-topic-state" data-ex-status></span>
+  </span>
+  <strong class="ex-topic-title">Коммутация и VLAN</strong>
+  <span class="ex-topic-desc">VLAN позволяет логически разделить один физический сегмент на несколько изолированных сетей, управлять трафиком и безопасностью.</span>
+  <span class="ex-topic-meta"><span>≈ 8 мин чтения</span><span>8 ист.</span></span>
+  <span class="ex-topic-more">Открыть тему <span aria-hidden="true">→</span></span>
+</a>
+<a class="ex-topic-card ex-tone--steel" href="/explainers/seti/03-marshrutizasiya.html" data-ex-topic-card data-ex-topic="seti-03-marshrutizasiya" data-ex-phase="02 Сделать" data-ex-search="маршрутизация пакет должен попасть от источника к назначению — без таблицы маршрутов и протоколов маршрутизации сеть не работает. 02 сделать ">
+  <span class="ex-topic-head">
+    <span class="ex-topic-num" aria-hidden="true">03</span>
+    <span class="ex-topic-phase">02 Сделать</span>
+    <span class="ex-topic-state" data-ex-status></span>
+  </span>
+  <strong class="ex-topic-title">Маршрутизация</strong>
+  <span class="ex-topic-desc">Пакет должен попасть от источника к назначению — без таблицы маршрутов и протоколов маршрутизации сеть не работает.</span>
+  <span class="ex-topic-meta"><span>≈ 8 мин чтения</span><span>8 ист.</span></span>
+  <span class="ex-topic-more">Открыть тему <span aria-hidden="true">→</span></span>
+</a></div>
+</section>
+<section class="ex-phase" data-ex-phase-group data-ex-phase="03 Проверить" aria-labelledby="phase-seti-2">
+  <div class="ex-phase-head">
+    <p class="ex-eyebrow">03 Проверить</p>
+    <h2 class="ex-phase-title" id="phase-seti-2">03 Проверить</h2>
+    <span class="ex-phase-count">3 темы</span>
+  </div>
+  <div class="ex-topic-grid"><a class="ex-topic-card ex-tone--steel" href="/explainers/seti/04-dhcp-dns.html" data-ex-topic-card data-ex-topic="seti-04-dhcp-dns" data-ex-phase="03 Проверить" data-ex-search="dhcp и dns автоматическая выдача адресов и автоматическое разрешение имён — незаменимы в работе инженера. 03 проверить ">
+  <span class="ex-topic-head">
+    <span class="ex-topic-num" aria-hidden="true">04</span>
+    <span class="ex-topic-phase">03 Проверить</span>
+    <span class="ex-topic-state" data-ex-status></span>
+  </span>
+  <strong class="ex-topic-title">DHCP и DNS</strong>
+  <span class="ex-topic-desc">Автоматическая выдача адресов и автоматическое разрешение имён — незаменимы в работе инженера.</span>
+  <span class="ex-topic-meta"><span>≈ 9 мин чтения</span><span>8 ист.</span></span>
+  <span class="ex-topic-more">Открыть тему <span aria-hidden="true">→</span></span>
+</a>
+<a class="ex-topic-card ex-tone--steel" href="/explainers/seti/05-ssh-sudoers.html" data-ex-topic-card data-ex-topic="seti-05-ssh-sudoers" data-ex-phase="03 Проверить" data-ex-search="ssh, sudoers и aaa безопасный удалённый доступ к серверам — основа эксплуатации. без aaa — нет аудита. 03 проверить ">
+  <span class="ex-topic-head">
+    <span class="ex-topic-num" aria-hidden="true">05</span>
+    <span class="ex-topic-phase">03 Проверить</span>
+    <span class="ex-topic-state" data-ex-status></span>
+  </span>
+  <strong class="ex-topic-title">SSH, sudoers и AAA</strong>
+  <span class="ex-topic-desc">Безопасный удалённый доступ к серверам — основа эксплуатации. Без AAA — нет аудита.</span>
+  <span class="ex-topic-meta"><span>≈ 8 мин чтения</span><span>8 ист.</span></span>
+  <span class="ex-topic-more">Открыть тему <span aria-hidden="true">→</span></span>
+</a>
+<a class="ex-topic-card ex-tone--steel" href="/explainers/seti/06-nat-firewall.html" data-ex-topic-card data-ex-topic="seti-06-nat-firewall" data-ex-phase="03 Проверить" data-ex-search="nat и межсетевой экран граница сети: один внешний адрес — много внутренних; правила доступа вместо ручной проверки. 03 проверить ">
+  <span class="ex-topic-head">
+    <span class="ex-topic-num" aria-hidden="true">06</span>
+    <span class="ex-topic-phase">03 Проверить</span>
+    <span class="ex-topic-state" data-ex-status></span>
+  </span>
+  <strong class="ex-topic-title">NAT и межсетевой экран</strong>
+  <span class="ex-topic-desc">Граница сети: один внешний адрес — много внутренних; правила доступа вместо ручной проверки.</span>
+  <span class="ex-topic-meta"><span>≈ 8 мин чтения</span><span>8 ист.</span></span>
+  <span class="ex-topic-more">Открыть тему <span aria-hidden="true">→</span></span>
+</a></div>
+</section>
+<section class="ex-phase" data-ex-phase-group data-ex-phase="04 Разобрать" aria-labelledby="phase-seti-3">
+  <div class="ex-phase-head">
+    <p class="ex-eyebrow">04 Разобрать</p>
+    <h2 class="ex-phase-title" id="phase-seti-3">04 Разобрать</h2>
+    <span class="ex-phase-count">1 тема</span>
+  </div>
+  <div class="ex-topic-grid"><a class="ex-topic-card ex-tone--steel" href="/explainers/seti/07-dokumentirovanie.html" data-ex-topic-card data-ex-topic="seti-07-dokumentirovanie" data-ex-phase="04 Разобрать" data-ex-search="документирование сети и проект лвс сеть, которую нельзя документально описать, нельзя поддерживать и обновлять. 04 разобрать ">
+  <span class="ex-topic-head">
+    <span class="ex-topic-num" aria-hidden="true">07</span>
+    <span class="ex-topic-phase">04 Разобрать</span>
+    <span class="ex-topic-state" data-ex-status></span>
+  </span>
+  <strong class="ex-topic-title">Документирование сети и проект ЛВС</strong>
+  <span class="ex-topic-desc">Сеть, которую нельзя документально описать, нельзя поддерживать и обновлять.</span>
+  <span class="ex-topic-meta"><span>≈ 7 мин чтения</span><span>8 ист.</span></span>
+  <span class="ex-topic-more">Открыть тему <span aria-hidden="true">→</span></span>
+</a></div>
+</section>
+      <p class="ex-empty" data-ex-filter-empty hidden>По этому запросу тем нет. Очистите поиск или выберите «Все».</p>
+    </div>
+  </section>
+</main>
+<footer class="hn-footer">
+  <div class="hn-wrap">
+    <div class="hn-footer-grid">
+      <div class="hn-footer-brand">
+        <a class="hn-brand" href="/">itsliventsev</a>
+        <p>Учебная платформа и портфолио: практика, теория, заметки и проекты в одном месте.</p>
+      </div>
+      <nav aria-label="Учёба">
+        <p class="hn-footer-caption">учёба</p>
+        <ul>
+          <li><a href="/stands/index.html">Практика</a></li>
+          <li><a href="/explainers/index.html">Теория</a></li>
+          <li><a href="/stands/glossary.html">Словарь</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Контент">
+        <p class="hn-footer-caption">контент</p>
+        <ul>
+          <li><a href="/feed.html">Лента</a></li>
+          <li><a href="/articles.html">Материалы</a></li>
+          <li><a href="/archive.html">Архив</a></li>
+          <li><a href="/projects.html">Проекты</a></li>
+          <li><a href="/about.html">О себе</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Служебные страницы">
+        <p class="hn-footer-caption">служебное</p>
+        <ul>
+          <li><a href="/faq.html">Вопросы и ответы</a></li>
+          <li><a href="/sitemap.html">Карта сайта</a></li>
+          <li><a href="/terms.html">Условия</a></li>
+          <li><a href="/licenses.html">Лицензии</a></li>
+          <li><a href="/privacy.html">Политика ПДн</a></li>
+          <li><a href="/admin.html" rel="nofollow">Панель преподавателя</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hn-footer-bottom">
+      <span>© 2026 itsliventsev · теория</span>
+      <time data-footer-updated></time>
+    </div>
+  </div>
+</footer>
+<script src="/assets/home-v19.js?v=9c714839" defer></script>
+<script src="/assets/theory.js?v=e44b96e0" defer></script>
+<script src="/assets/sw-register.js?v=a03dd543" defer></script>
+<script src="/assets/global-search.js?v=eff88f52" defer></script>
+</body>
+</html>

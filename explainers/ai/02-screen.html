@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QDZAOj1RigshVNF+0yc8VzGi+5w174hZ4ECa+Zo0kS0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://itsliventsev.github.io; font-src 'self'; connect-src 'self' https://api.github.com https://github.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#000000");}}catch(e){}})();</script>
+<title>Экран приложения с ИИ-подсказкой — теория</title>
+<meta name="description" content="Пользователь открывает приложение и видит не только ответ, но и пустой экран, долгую загрузку или ошибку. Экран с ИИ-подсказкой — это контракт из четырёх…">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/home-v19.css?v=6196bb78">
+<link rel="stylesheet" href="/assets/explainers.css?v=08ed2d0a">
+<link rel="stylesheet" href="/assets/global-search.css?v=b0953ed3">
+  <!-- SEO:AUTO:START -->
+  <link rel="canonical" href="https://itsliventsev.github.io/explainers/ai/02-screen.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="https://itsliventsev.github.io/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itsliventsev">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Экран приложения с ИИ-подсказкой — теория">
+  <meta property="og:description" content="Пользователь открывает приложение и видит не только ответ, но и пустой экран, долгую загрузку или ошибку. Экран с ИИ-подсказкой — это контракт из четырёх…">
+  <meta property="og:url" content="https://itsliventsev.github.io/explainers/ai/02-screen.html">
+  <meta property="og:image" content="https://itsliventsev.github.io/assets/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Экран приложения с ИИ-подсказкой — теория">
+  <meta name="twitter:description" content="Пользователь открывает приложение и видит не только ответ, но и пустой экран, долгую загрузку или ошибку. Экран с ИИ-подсказкой — это контракт из четырёх…">
+  <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Экран приложения с ИИ-подсказкой — теория","description":"Пользователь открывает приложение и видит не только ответ, но и пустой экран, долгую загрузку или ошибку. Экран с ИИ-подсказкой — это контракт из четырёх…","url":"https://itsliventsev.github.io/explainers/ai/02-screen.html","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"itsliventsev","url":"https://itsliventsev.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"explainers","item":"https://itsliventsev.github.io/explainers.html"},{"@type":"ListItem","position":3,"name":"Экран приложения с ИИ-подсказкой — теория","item":"https://itsliventsev.github.io/explainers/ai/02-screen.html"}]}</script>
+  <!-- SEO:AUTO:END -->
+</head>
+<body class="hn ex-page ex-tone--olive">
+<a class="hn-skip" href="#content">перейти к содержанию</a>
+<header class="hn-header" data-hn-header>
+  <div class="hn-wrap hn-header-inner">
+    <a class="hn-brand" href="/">itsliventsev</a>
+    <nav class="hn-nav" aria-label="Разделы сайта">
+      <a href="/stands/index.html">Практика</a>
+      <a href="/#how">Как учиться</a>
+      <a href="/explainers/index.html" aria-current="true">Теория</a>
+      <a href="/projects.html">Проекты</a>
+      <a href="/feed.html">Лента</a>
+    </nav>
+    <div class="hn-header-actions">
+      <a class="hn-btn hn-btn--accent hn-btn--sm hn-header-cta hn-tone--ink" href="/stands/index.html#universes">Начать учиться</a>
+      <button class="hn-iconbtn hn-theme" type="button" data-hn-theme aria-pressed="false" aria-label="Включить тёмную тему">
+        <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
+        <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
+      </button>
+      <button class="hn-iconbtn hn-menu-btn" type="button" data-hn-menu-open aria-expanded="false" aria-controls="hn-mobile" aria-label="Открыть меню">
+        <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
+    <a href="/stands/index.html">Практика <span aria-hidden="true">→</span></a>
+    <a href="/#how">Как учиться <span aria-hidden="true">→</span></a>
+    <a href="/explainers/index.html" aria-current="true">Теория <span aria-hidden="true">→</span></a>
+    <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
+    <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
+      <a href="/archive.html">Архив</a>
+      <a href="/faq.html">Вопросы и ответы</a>
+      <a href="/about.html">О себе</a>
+    </div>
+    <a class="hn-btn hn-btn--accent hn-mobile-cta" href="/stands/index.html#universes">Начать учиться</a>
+  </nav>
+</header>
+<main id="content" data-ex-topic="ai-02-screen" data-ex-title="Экран приложения с ИИ-подсказкой">
+  <div class="ex-readbar" aria-hidden="true"><i data-ex-progress></i></div>
+  <section class="ex-hero ex-tone--olive hn-band--surface" id="top" aria-labelledby="ex-title">
+  <div class="hn-wrap">
+    <nav class="ex-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/ai/index.html">ИИ-лаборатория</a><span aria-hidden="true">/</span><span aria-current="page">Экран приложения с ИИ-подсказкой</span></nav>
+    <p class="hn-badge"><i aria-hidden="true"></i>теория · ИИ-лаборатория · ПМ.01 · Код для ИИ</p>
+    <h1 class="ex-title" id="ex-title">Экран приложения с ИИ-подсказкой</h1>
+    <p class="ex-lede">Пользователь открывает приложение и видит не только ответ, но и пустой экран, долгую загрузку или ошибку. Экран с ИИ-подсказкой — это контракт из четырёх состояний, честный оффлайн-режим и аккуратное изменение через ветку и ревью; без этого даже хороший модуль выглядит сломанным.</p>
+    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>2–3 ч на прохождение по программе</li><li>≈ 3 мин чтения</li><li>5 источников</li></ul>
+  </div>
+</section>
+  <section class="ex-section" aria-label="Материал темы">
+    <div class="hn-wrap ex-theory-layout">
+      <aside class="ex-toc" aria-label="Содержание темы">
+        <p class="ex-eyebrow">содержание</p>
+        <p class="ex-toc-progress"><span data-ex-progress-label>0%</span> прочитано</p>
+        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#people">Ключевые люди / технологии</a><a class="ex-toc-link" href="#how">Как работает</a><a class="ex-toc-link" href="#formulas">Формулы / числа</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#example">Worked example</a><a class="ex-toc-link" href="#sources">Источники</a><a class="ex-toc-link" href="#check-table">Проверочная таблица</a><a class="ex-toc-link" href="#practice">Практика и закрепление</a></nav>
+        <button class="hn-btn hn-btn--ghost hn-btn--sm ex-read-btn" type="button" data-ex-complete aria-pressed="false">Отметить изученной</button>
+      </aside>
+      <div class="ex-theory-main">
+<section class="hn-panel ex-panel ex-panel--goal" id="why" aria-labelledby="h-why">
+  <h2 class="ex-panel-title" id="h-why">Зачем</h2>
+  <div class="ex-prose"><p>Пользователь открывает приложение и видит не только ответ, но и пустой экран, долгую загрузку или ошибку. Экран с ИИ-подсказкой — это контракт из четырёх состояний, честный оффлайн-режим и аккуратное изменение через ветку и ревью; без этого даже хороший модуль выглядит сломанным.</p></div>
+</section>
+<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
+  <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
+  <div class="ex-prose"><p>Проектирование состояний интерфейса уходит корнями в первые графические системы: Xerox Alto (<span class="ex-mark">1973</span>) и Macintosh (<span class="ex-mark">1984</span>) ввели окно и ожидание операции. Шаблон «скелетон-экран» (skeleton screen) популяризовал Люк Вроблевски в <span class="ex-mark">2013</span> году. Git создал Линус Торвальдс в <span class="ex-mark">2005</span> году; практика «ветка → коммит → pull request → ревью → merge» (GitHub Flow) закрепилась в <span class="ex-mark">2010</span>-х. Доступность интерфейсов описана в WCAG (Web Content Accessibility Guidelines, W3C).</p></div>
+</section>
+<section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
+  <h2 class="ex-panel-title" id="h-definition">Определение</h2>
+  <div class="ex-prose"><p><strong>Экран с ИИ-подсказкой</strong> — состояние интерфейса в четырёх вариантах: пусто (объяснение + подсказка «задайте вопрос»), загрузка (spinner/скелетон), ответ (контент модели + ссылка на источник), ошибка (понятное сообщение + действие «повторить»). <strong>Оффлайн-заглушка</strong> — честное сообщение «нет сети» вместо ложного «ок». <strong>Git-ветка</strong> — изолированное изменение, которое проходит ревью и слияние, не ломая основную ветку.</p></div>
+</section>
+<div class="ex-microcheck">
+  <p class="ex-eyebrow">микропроверка</p>
+  <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="пусто, загрузка, ответ, ошибка" id="q-0">
+  <p class="ex-quiz-q">Что означает «Состояния экрана»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="изолированное изменение + PR">изолированное изменение + PR</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="пусто, загрузка, ответ, ошибка">пусто, загрузка, ответ, ошибка</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="ветка → PR → ревью → merge">ветка → PR → ревью → merge</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="скелетон вместо пустого окна">скелетон вместо пустого окна</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>пусто, загрузка, ответ, ошибка</p></details>
+</div>
+</div>
+<section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
+  <h2 class="ex-panel-title" id="h-people">Ключевые люди / технологии</h2>
+  <div class="ex-prose"><ul class="ex-list"><li>Xerox Alto (<span class="ex-mark">1973</span>), Apple Macintosh (<span class="ex-mark">1984</span>) — графика и окна; Люк Вроблевски — skeleton screens (<span class="ex-mark">2013</span>)</li><li>W3C WCAG — доступность; MDN — веб-документация</li><li>Git — Линус Торвальдс (<span class="ex-mark">2005</span>); GitHub Flow — ветка/PR/ревью</li></ul></div>
+</section>
+<section class="hn-panel ex-panel" id="how" aria-labelledby="h-how">
+  <h2 class="ex-panel-title" id="h-how">Как работает</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li>Спроектировать 4 состояния экрана:</li></ol>
+<ul class="ex-list"><li>Пусто: короткое описание + подсказка «задайте вопрос» — человек понимает, что делать.</li><li>Загрузка: spinner + скелетон, чтобы экран не выглядел «стеклом».</li><li>Ответ: контент модели + ссылка на источник/объяснение.</li><li>Ошибка: понятное сообщение + действие (повторить, вернуться).</li></ul>
+<ol class="ex-list ex-list--num"><li>Оффлайн-режим: показать cached-ответ или заранее заданный stub; никогда не показывать ложное «ок» без сети.</li><li>Доступность: у spinner есть текстовая альтернатива, у кнопок — понятные подписи (WCAG).</li><li>Git-flow: branch <code>feature/&lt;имя&gt;</code> → commit → pull request → ревью → merge.</li></ol></div>
+</section>
+<div class="ex-microcheck">
+  <p class="ex-eyebrow">микропроверка</p>
+  <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="честное «нет сети», не «ок»" id="q-1">
+  <p class="ex-quiz-q">Что означает «Оффлайн-заглушка»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="честное «нет сети», не «ок»">честное «нет сети», не «ок»</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="ветка → PR → ревью → merge">ветка → PR → ревью → merge</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="пусто, загрузка, ответ, ошибка">пусто, загрузка, ответ, ошибка</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="скелетон вместо пустого окна">скелетон вместо пустого окна</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>честное «нет сети», не «ок»</p></details>
+</div>
+</div>
+<section class="hn-panel ex-panel" id="formulas" aria-labelledby="h-formulas">
+  <h2 class="ex-panel-title" id="h-formulas">Формулы / числа</h2>
+  <div class="ex-prose"><ul class="ex-list"><li>4 состояния — 4 экранных варианта: пусто, загрузка, ответ, ошибка</li><li>Ориентир отзывчивости: анимация загрузки ≤ 60 fps; обратная связь пользователю — быстрее 1 с</li><li>Критерий: ни одно состояние не выглядит пустым без объяснения</li></ul></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
+  <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li>Пустое окно без пояснения — пользователь думает, что приложение зависло</li><li>Загрузка без скелетона — экран «мигает» и теряется</li><li>Ложное «ок» в оффлайне — обман пользователя</li><li>Правки прямо в main — нет ветки и ревью</li><li>Ошибка без действия — «попробуйте ещё раз» без кнопки</li></ol></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--example" id="example" aria-labelledby="h-example">
+  <h2 class="ex-panel-title" id="h-example">Worked example</h2>
+  <div class="ex-prose"><p>Экран «Спроси об учёбе» в 4 состояниях: пусто — «Задайте вопрос о работе»; загрузка — скелетон карточки + «Думаю…»; ответ — «62 узла» + ссылка на объяснение; ошибка — «Сеть недоступна» + кнопка «Повторить». Ветка <code>feature/ai-screen</code>, PR с 4 скриншотами, ревью 2 из 2, merge.</p></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--sources" id="sources" aria-labelledby="h-sources">
+  <h2 class="ex-panel-title" id="h-sources">Источники</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li><a href="https://www.w3.org/WAI/WCAG21/quickref/" target="_blank" rel="noopener noreferrer">W3C — WCAG Quick Reference</a></li><li><a href="https://developer.mozilla.org/en-US/docs/Web" target="_blank" rel="noopener noreferrer">MDN — Web Docs</a></li><li><a href="https://git-scm.com/docs/git-branch" target="_blank" rel="noopener noreferrer">git-scm.com — git-branch</a></li><li><a href="https://docs.github.com/en/get-started/using-github/github-flow" target="_blank" rel="noopener noreferrer">GitHub — GitHub Flow</a></li><li><a href="https://www.lukew.com/ff/entry.asp?1797" target="_blank" rel="noopener noreferrer">Luke Wroblewski — Skeleton screens</a></li></ol></div>
+</section>
+<section class="hn-panel ex-panel" id="check-table" aria-labelledby="h-check-table">
+  <h2 class="ex-panel-title" id="h-check-table">Проверочная таблица</h2>
+  <div class="ex-prose"><div class="ex-table-wrap"><table class="ex-table"><thead><tr><th scope="col">Термин</th><th scope="col">Значение</th></tr></thead><tbody><tr><td>Состояния экрана</td><td>пусто, загрузка, ответ, ошибка</td></tr><tr><td>Оффлайн-заглушка</td><td>честное «нет сети», не «ок»</td></tr><tr><td>Git-ветка</td><td>изолированное изменение + PR</td></tr><tr><td>Skeleton screen</td><td>скелетон вместо пустого окна</td></tr><tr><td>GitHub Flow</td><td>ветка → PR → ревью → merge</td></tr></tbody></table></div></div>
+</section>
+<section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">
+  <p class="ex-eyebrow">закрепление</p>
+  <h2 class="ex-panel-title" id="h-practice">Практика и закрепление</h2>
+  <p class="ex-practice-lead">Проверьте понимание, объясните тему своими словами и запланируйте возврат к ней.</p>
+  <div class="ex-practice-block">
+  <h3 class="ex-subhead">Проверьте себя</h3>
+  <div class="ex-quiz"><div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="изолированное изменение + PR" id="q-100">
+  <p class="ex-quiz-q">Что означает «Git-ветка»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="пусто, загрузка, ответ, ошибка">пусто, загрузка, ответ, ошибка</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="честное «нет сети», не «ок»">честное «нет сети», не «ок»</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="ветка → PR → ревью → merge">ветка → PR → ревью → merge</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="изолированное изменение + PR">изолированное изменение + PR</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>изолированное изменение + PR</p></details>
+</div>
+<div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="скелетон вместо пустого окна" id="q-101">
+  <p class="ex-quiz-q">Что означает «Skeleton screen»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="честное «нет сети», не «ок»">честное «нет сети», не «ок»</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="пусто, загрузка, ответ, ошибка">пусто, загрузка, ответ, ошибка</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="скелетон вместо пустого окна">скелетон вместо пустого окна</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="изолированное изменение + PR">изолированное изменение + PR</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>скелетон вместо пустого окна</p></details>
+</div></div>
+</div>
+<div class="ex-practice-block">
+  <h3 class="ex-subhead">Мини-игра: сопоставьте пары</h3>
+  <div class="ex-game" data-ex-game hidden>
+    <p class="ex-game-hint">Выберите термин, затем подходящее значение.</p>
+    <div class="ex-game-cols">
+      <div class="ex-game-col" data-ex-game-terms></div>
+      <div class="ex-game-col" data-ex-game-values></div>
+    </div>
+    <p class="ex-game-status" data-ex-game-status aria-live="polite"></p>
+  </div>
+  <div data-ex-pairs hidden><span data-term="Состояния экрана" data-value="пусто, загрузка, ответ, ошибка"></span><span data-term="Оффлайн-заглушка" data-value="честное «нет сети», не «ок»"></span><span data-term="Git-ветка" data-value="изолированное изменение + PR"></span><span data-term="Skeleton screen" data-value="скелетон вместо пустого окна"></span></div>
+</div>
+<div class="ex-practice-block ex-self">
+  <h3 class="ex-subhead">Объясни своими словами</h3>
+  <label class="ex-label" for="ex-self-ai-02-screen">Коротко объясните тему «Экран приложения с ИИ-подсказкой» в 3 предложениях — без подсказок.</label>
+  <textarea class="ex-textarea" id="ex-self-ai-02-screen" rows="4" data-ex-self placeholder="Своими словами: что это, как работает и где используется…"></textarea>
+  <p class="ex-save" data-ex-self-status aria-live="polite"></p>
+</div>
+<div class="ex-practice-block">
+  <h3 class="ex-subhead">Чек-лист самопроверки</h3>
+  <div class="ex-checklist" data-ex-checklist><label class="ex-check"><input type="checkbox" data-ex-check="0"><span>мини-квиз по 4 состояниям и поведению в оффлайне</span></label><label class="ex-check"><input type="checkbox" data-ex-check="1"><span>4 состояния</span></label><label class="ex-check"><input type="checkbox" data-ex-check="2"><span>оффлайн-заглушка</span></label><label class="ex-check"><input type="checkbox" data-ex-check="3"><span>Git-ветка</span></label></div>
+</div>
+<div class="ex-practice-block ex-review" data-ex-review hidden>
+  <h3 class="ex-subhead">Вернуться к теме</h3>
+  <p class="ex-review-lead">Интервальное повторение: вернитесь к теме через 1, 3, 7 или 14 дней.</p>
+  <div class="ex-review-actions">
+    <button class="hn-btn hn-btn--ghost hn-btn--sm ex-review-btn" type="button" data-ex-review-step="again">Повторить через 1 день</button>
+    <button class="hn-btn hn-btn--ghost hn-btn--sm ex-review-btn" type="button" data-ex-review-step="good">Знаю — дальше</button>
+  </div>
+  <p class="ex-review-status" data-ex-review-status aria-live="polite"></p>
+</div>
+</section>
+<nav class="ex-pager" aria-label="Переход между темами">
+  <a class="ex-pager-link" href="/explainers/ai/01-call-model.html"><span class="ex-pager-k">← предыдущая тема</span><span class="ex-pager-t">Модуль для вызова модели</span></a>
+  <a class="ex-pager-home" href="/explainers/ai/index.html"><span class="ex-pager-num">тема 2 из 8</span><span class="ex-pager-t">ИИ-лаборатория</span></a>
+  <a class="ex-pager-link ex-pager-next" href="/explainers/ai/03-testing.html"><span class="ex-pager-k">следующая тема →</span><span class="ex-pager-t">Тестирование ИИ-модуля</span></a>
+</nav>
+<p class="ex-practice-cta"><a class="hn-btn hn-btn--ghost hn-btn--sm" href="/stands/ai/m01-02.html">Практика по теме <span aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="hn-footer">
+  <div class="hn-wrap">
+    <div class="hn-footer-grid">
+      <div class="hn-footer-brand">
+        <a class="hn-brand" href="/">itsliventsev</a>
+        <p>Учебная платформа и портфолио: практика, теория, заметки и проекты в одном месте.</p>
+      </div>
+      <nav aria-label="Учёба">
+        <p class="hn-footer-caption">учёба</p>
+        <ul>
+          <li><a href="/stands/index.html">Практика</a></li>
+          <li><a href="/explainers/index.html">Теория</a></li>
+          <li><a href="/stands/glossary.html">Словарь</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Контент">
+        <p class="hn-footer-caption">контент</p>
+        <ul>
+          <li><a href="/feed.html">Лента</a></li>
+          <li><a href="/articles.html">Материалы</a></li>
+          <li><a href="/archive.html">Архив</a></li>
+          <li><a href="/projects.html">Проекты</a></li>
+          <li><a href="/about.html">О себе</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Служебные страницы">
+        <p class="hn-footer-caption">служебное</p>
+        <ul>
+          <li><a href="/faq.html">Вопросы и ответы</a></li>
+          <li><a href="/sitemap.html">Карта сайта</a></li>
+          <li><a href="/terms.html">Условия</a></li>
+          <li><a href="/licenses.html">Лицензии</a></li>
+          <li><a href="/privacy.html">Политика ПДн</a></li>
+          <li><a href="/admin.html" rel="nofollow">Панель преподавателя</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hn-footer-bottom">
+      <span>© 2026 itsliventsev · теория</span>
+      <time data-footer-updated></time>
+    </div>
+  </div>
+</footer>
+<script src="/assets/home-v19.js?v=9c714839" defer></script>
+<script src="/assets/theory.js?v=e44b96e0" defer></script>
+<script src="/assets/sw-register.js?v=a03dd543" defer></script>
+<script src="/assets/global-search.js?v=eff88f52" defer></script>
+</body>
+</html>

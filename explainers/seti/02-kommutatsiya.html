@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QDZAOj1RigshVNF+0yc8VzGi+5w174hZ4ECa+Zo0kS0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://itsliventsev.github.io; font-src 'self'; connect-src 'self' https://api.github.com https://github.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#000000");}}catch(e){}})();</script>
+<title>Коммутация и VLAN — теория</title>
+<meta name="description" content="VLAN позволяет логически разделить один физический сегмент на несколько изолированных сетей, управлять трафиком и безопасностью.">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/home-v19.css?v=6196bb78">
+<link rel="stylesheet" href="/assets/explainers.css?v=08ed2d0a">
+<link rel="stylesheet" href="/assets/global-search.css?v=b0953ed3">
+  <!-- SEO:AUTO:START -->
+  <link rel="canonical" href="https://itsliventsev.github.io/explainers/seti/02-kommutatsiya.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="https://itsliventsev.github.io/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itsliventsev">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Коммутация и VLAN — теория">
+  <meta property="og:description" content="VLAN позволяет логически разделить один физический сегмент на несколько изолированных сетей, управлять трафиком и безопасностью.">
+  <meta property="og:url" content="https://itsliventsev.github.io/explainers/seti/02-kommutatsiya.html">
+  <meta property="og:image" content="https://itsliventsev.github.io/assets/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Коммутация и VLAN — теория">
+  <meta name="twitter:description" content="VLAN позволяет логически разделить один физический сегмент на несколько изолированных сетей, управлять трафиком и безопасностью.">
+  <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Коммутация и VLAN — теория","description":"VLAN позволяет логически разделить один физический сегмент на несколько изолированных сетей, управлять трафиком и безопасностью.","url":"https://itsliventsev.github.io/explainers/seti/02-kommutatsiya.html","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"itsliventsev","url":"https://itsliventsev.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"explainers","item":"https://itsliventsev.github.io/explainers.html"},{"@type":"ListItem","position":3,"name":"Коммутация и VLAN — теория","item":"https://itsliventsev.github.io/explainers/seti/02-kommutatsiya.html"}]}</script>
+  <!-- SEO:AUTO:END -->
+</head>
+<body class="hn ex-page ex-tone--steel">
+<a class="hn-skip" href="#content">перейти к содержанию</a>
+<header class="hn-header" data-hn-header>
+  <div class="hn-wrap hn-header-inner">
+    <a class="hn-brand" href="/">itsliventsev</a>
+    <nav class="hn-nav" aria-label="Разделы сайта">
+      <a href="/stands/index.html">Практика</a>
+      <a href="/#how">Как учиться</a>
+      <a href="/explainers/index.html" aria-current="true">Теория</a>
+      <a href="/projects.html">Проекты</a>
+      <a href="/feed.html">Лента</a>
+    </nav>
+    <div class="hn-header-actions">
+      <a class="hn-btn hn-btn--accent hn-btn--sm hn-header-cta hn-tone--ink" href="/stands/index.html#universes">Начать учиться</a>
+      <button class="hn-iconbtn hn-theme" type="button" data-hn-theme aria-pressed="false" aria-label="Включить тёмную тему">
+        <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
+        <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
+      </button>
+      <button class="hn-iconbtn hn-menu-btn" type="button" data-hn-menu-open aria-expanded="false" aria-controls="hn-mobile" aria-label="Открыть меню">
+        <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
+    <a href="/stands/index.html">Практика <span aria-hidden="true">→</span></a>
+    <a href="/#how">Как учиться <span aria-hidden="true">→</span></a>
+    <a href="/explainers/index.html" aria-current="true">Теория <span aria-hidden="true">→</span></a>
+    <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
+    <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
+      <a href="/archive.html">Архив</a>
+      <a href="/faq.html">Вопросы и ответы</a>
+      <a href="/about.html">О себе</a>
+    </div>
+    <a class="hn-btn hn-btn--accent hn-mobile-cta" href="/stands/index.html#universes">Начать учиться</a>
+  </nav>
+</header>
+<main id="content" data-ex-topic="seti-02-kommutatsiya" data-ex-title="Коммутация и VLAN">
+  <div class="ex-readbar" aria-hidden="true"><i data-ex-progress></i></div>
+  <section class="ex-hero ex-tone--steel hn-band--surface" id="top" aria-labelledby="ex-title">
+  <div class="hn-wrap">
+    <nav class="ex-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/seti/index.html">СетьПолис</a><span aria-hidden="true">/</span><span aria-current="page">Коммутация и VLAN</span></nav>
+    <p class="hn-badge"><i aria-hidden="true"></i>теория · СетьПолис · 02 Сделать</p>
+    <h1 class="ex-title" id="ex-title">Коммутация и VLAN</h1>
+    <p class="ex-lede">VLAN позволяет логически разделить один физический сегмент на несколько изолированных сетей, управлять трафиком и безопасностью.</p>
+    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>3 ч по программе</li><li>≈ 8 мин чтения</li><li>8 источников</li></ul>
+  </div>
+</section>
+  <section class="ex-section" aria-label="Материал темы">
+    <div class="hn-wrap ex-theory-layout">
+      <aside class="ex-toc" aria-label="Содержание темы">
+        <p class="ex-eyebrow">содержание</p>
+        <p class="ex-toc-progress"><span data-ex-progress-label>0%</span> прочитано</p>
+        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#people">Ключевые люди / технологии</a><a class="ex-toc-link" href="#how">Как работает 802.1Q</a><a class="ex-toc-link" href="#section-6">STP (Spanning Tree Protocol)</a><a class="ex-toc-link" href="#section-7">EtherChannel</a><a class="ex-toc-link" href="#formulas">Формулы / числа</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#example">Worked example</a><a class="ex-toc-link" href="#sources">Источники</a><a class="ex-toc-link" href="#check-table">Проверочная таблица</a><a class="ex-toc-link" href="#practice">Практика и закрепление</a></nav>
+        <button class="hn-btn hn-btn--ghost hn-btn--sm ex-read-btn" type="button" data-ex-complete aria-pressed="false">Отметить изученной</button>
+      </aside>
+      <div class="ex-theory-main">
+<section class="hn-panel ex-panel ex-panel--goal" id="why" aria-labelledby="h-why">
+  <h2 class="ex-panel-title" id="h-why">Зачем</h2>
+  <div class="ex-prose"><p>VLAN позволяет логически разделить один физический сегмент на несколько изолированных сетей, управлять трафиком и безопасностью.</p></div>
+</section>
+<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
+  <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
+  <div class="ex-prose"><p>Ethernet придумали Роберт Меткалф (Robert Metcalfe) и Дэвид Боггс (David Boggs) в Xerox PARC в <span class="ex-mark">1973</span> году; в <span class="ex-mark">1980</span>-м появился стандарт DIX (10 Мбит/с), в <span class="ex-mark">1983</span>-м — <span class="ex-mark">IEEE 802.3</span>. Первые сети строились на хабах и общем коаксиале: все устройства в одном домене коллизий, до 1024 узлов. Мосты и коммутаторы (прозрачная коммутация по <span class="ex-mark">IEEE 802.1D</span>, <span class="ex-mark">1990</span>) выучивали MAC-адреса и делили среду на порты, но оставался общий широковещательный домен.</p>
+<p>Когда в здании понадобилось разнести бухгалтерию, серверную и гостевую сеть без прокладки отдельного кабеля на каждую, появились виртуальные сети. Ранние решения были вендорскими (Cisco ISL, 3Com); в <span class="ex-mark">1998</span> году IEEE утвердил <span class="ex-mark">802.1Q</span> — открытый 4-байтовый тег и 12-битный идентификатор VLAN. Позже стандарт вобрал RSTP/MSTP (изначально <span class="ex-mark">802.1w</span>/<span class="ex-mark">802.1s</span> <span class="ex-mark">2001</span>–<span class="ex-mark">2002</span>) и стал общим знаменателем корпоративных сетей. Механизм предотвращения петель STP предложила Радия Перлман (Radia Perlman) в Digital Equipment Corporation в <span class="ex-mark">1985</span> году; стандарт <span class="ex-mark">802.1D</span> вышел в <span class="ex-mark">1990</span>-м. Агрегация каналов стандартизирована в IEEE 802.3ad (<span class="ex-mark">2000</span>) на базе LACP, позже — 802.1AX.</p></div>
+</section>
+<section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
+  <h2 class="ex-panel-title" id="h-definition">Определение</h2>
+  <div class="ex-prose"><p>VLAN = виртуальная локальная сеть. Трафик с нетегированным портом нормально не уходит на другие VLAN; тег <span class="ex-mark">802.1Q</span> — 4-байтовое поле между Source MAC и EtherType, помещающее 12-битный VID.</p>
+<p>Коммутация (switching) — пересылка кадров на канальном уровне (L2) по таблице MAC-адресов: коммутатор запоминает «MAC → порт → VLAN» и пересылает кадр только в нужный порт (unicast), во все порты VLAN (broadcast/unknown unicast) или в порты этого VLAN на транке (flooding). Запись «стареет» за 300 секунд (по умолчанию у Cisco). VLAN — это отдельный широковещательный домен: широковещательные кадры ARP/DHCP одной VLAN не попадают в другую.</p>
+<p>Границы применимости: <span class="ex-mark">802.1Q</span> применяется на Ethernet-портах; один линк может нести множество VLAN (trunk). Порт access принадлежит одной VLAN, кадры на нём нетегированы. Транк принимает и тегированные кадры, и нетегированные — последние попадают в native VLAN (native VLAN по умолчанию — VLAN 1). Тег добавляет 4 байта, максимальный кадр растёт с 1518 до 1522 байт.</p></div>
+</section>
+<div class="ex-microcheck">
+  <p class="ex-eyebrow">микропроверка</p>
+  <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="стандарт тегирования VLAN, тег 4 байта" id="q-0">
+  <p class="ex-quiz-q">Что означает «802.1Q»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="стандарт тегирования VLAN, тег 4 байта">стандарт тегирования VLAN, тег 4 байта</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="стандарт объединения линков (802.3ad/802.1AX)">стандарт объединения линков (802.3ad/802.1AX)</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="0x8100 — идентификатор тега в кадре">0x8100 — идентификатор тега в кадре</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="VLAN нетегированных кадров на транке (по умолчанию 1)">VLAN нетегированных кадров на транке (по умолчанию 1)</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>стандарт тегирования VLAN, тег 4 байта</p></details>
+</div>
+</div>
+<section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
+  <h2 class="ex-panel-title" id="h-people">Ключевые люди / технологии</h2>
+  <div class="ex-prose"><ul class="ex-list"><li>Ethernet (Robert Metcalfe, David Boggs — Xerox PARC, <span class="ex-mark">1973</span>); <span class="ex-mark">IEEE 802.3</span> — <span class="ex-mark">1983</span>; 10BASE-T (витая пара) — <span class="ex-mark">1990</span></li><li><span class="ex-mark">IEEE 802.1D</span> (<span class="ex-mark">1990</span>) — STP; Radia Perlman (DEC, <span class="ex-mark">1985</span>) — алгоритм spanning tree</li><li><span class="ex-mark">IEEE 802.1Q</span> (<span class="ex-mark">1998</span>): 4-байтовый тег, VID 12 бит; <span class="ex-mark">802.1Q</span>-<span class="ex-mark">2018</span> — действующая на сегодня консолидированная редакция</li><li><span class="ex-mark">IEEE 802.1w</span> (<span class="ex-mark">2001</span>) — RSTP, <span class="ex-mark">802.1s</span> (<span class="ex-mark">2002</span>) — MSTP (быстрая и многодеревная сходимость)</li><li>IEEE 802.3ad (<span class="ex-mark">2000</span>) / 802.1AX — LACP; PAgP — проприетарный протокол Cisco</li><li>IEEE 802.1ad (<span class="ex-mark">2005</span>) — Q-in-Q, двойной тег для провайдерских сетей</li></ul></div>
+</section>
+<section class="hn-panel ex-panel" id="how" aria-labelledby="h-how">
+  <h2 class="ex-panel-title" id="h-how">Как работает 802.1Q</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li>Access порт: один VLAN на порту, кадры нетегированы</li><li>Trunk порт: множество VLAN на одном линке, кадры тегированы</li><li>Native VLAN: кадры идут НЕтегированными по трунку — по умолчанию VLAN 1</li><li>Тэг = TPID (2 байта, 0x8100) + TCI (2 байта): PCP 3 бита + DEI 1 бит + VID 12 бит</li><li>Тег вставляется между Source MAC и EtherType</li></ol>
+<p class="ex-note"><strong>Почему так.</strong> При приёме кадра на access-порт коммутатор «раскрашивает» его внутренним идентификатором VLAN, а при отправке в транк решает: если VLAN = native, тег не добавляется, иначе вставляются 4 байта. При приёме с транка тегированный кадр получает VID из TCI; нетегированный — попадает в native VLAN. Если native VLAN на двух концах разная, транзитный кадр «переедет» в чужую сеть — это и есть утечка VLAN (VLAN leaking).</p>
+<p>Поля тега: TPID = 0x8100 (EtherType-признак тега); PCP (Priority Code Point) — 3 бита качества обслуживания (0–7, голос = 5/6); DEI (Drop Eligible Indicator, раньше CFI) — 1 бит «можно отбросить при перегрузке»; VID — 12 бит, значения 0 и 4095 зарезервированы, рабочий диапазон 1–4094 (VLAN 1002–1005 исторически оставлены за FDDI/Token Ring на оборудовании Cisco). Пример: приоритет 0, DEI 0, VID 10 → TCI = 0x000A, тег = 0x8100 0x000A.</p></div>
+</section>
+<div class="ex-microcheck">
+  <p class="ex-eyebrow">микропроверка</p>
+  <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="0x8100 — идентификатор тега в кадре" id="q-1">
+  <p class="ex-quiz-q">Что означает «TPID»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="стандарт тегирования VLAN, тег 4 байта">стандарт тегирования VLAN, тег 4 байта</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="протокол дерева (802.1D), блокирует петли; RSTP — 802.1w">протокол дерева (802.1D), блокирует петли; RSTP — 802.1w</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="12-битный идентификатор, рабочий диапазон 1–4094">12-битный идентификатор, рабочий диапазон 1–4094</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="0x8100 — идентификатор тега в кадре">0x8100 — идентификатор тега в кадре</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>0x8100 — идентификатор тега в кадре</p></details>
+</div>
+</div>
+<section class="hn-panel ex-panel" id="section-6" aria-labelledby="h-section-6">
+  <h2 class="ex-panel-title" id="h-section-6">STP (Spanning Tree Protocol)</h2>
+  <div class="ex-prose"><ul class="ex-list"><li>root bridge — корневой коммутатор, выбранный по приоритету и MAC</li><li>BPDU — «heartbeat» от root</li><li>В каждой VLAN: designated port (к root), root port, blocking port</li></ul>
+<p>Как выбирается дерево: Bridge ID = приоритет (по умолчанию 32768, кратный 4096) + MAC; побеждает меньший. Корень шлёт BPDU (конфигурационные) каждые 2 секунды; сосед, получивший «лучший» BPDU, блокирует лишний порт. Таймеры <span class="ex-mark">802.1D</span>: Hello 2 с, Max Age 20 с, Forward Delay 15 с — отсюда сходимость 30–50 с. Состояния портов: Blocking → Listening → Learning → Forwarding (и Disabled). RSTP (<span class="ex-mark">802.1w</span>) сократил состояния до Discarding/Learning/Forwarding и сходится за доли секунды, используя запросы и согласования между соседями. На access-портах с одними хостами включают PortFast (сразу Forwarding) и BPDU Guard (защита от подключения коммутатора). Зачем это нужно: топология с резервным линком образует петлю, и кадр начинает размножаться бесконечно; STP математически «выключает» часть линков, оставляя дерево без петель.</p></div>
+</section>
+<section class="hn-panel ex-panel" id="section-7" aria-labelledby="h-section-7">
+  <h2 class="ex-panel-title" id="h-section-7">EtherChannel</h2>
+  <div class="ex-prose"><ul class="ex-list"><li>PAgP / LACP — объединение нескольких физических портов в один логический канал</li><li>Повышение пропускной способности + резервирование</li></ul>
+<p>Почему это работает: 4 линка по 1 Гбит/с дают до 4 Гбит/с, а при обрыве одного канала трафик перераспределяется по оставшимся. LACP (стандарт, 802.3ad/802.1AX) работает в режимах active (сам ищет партнёра) / passive (отвечает); PAgP — desirable/auto; статический режим — просто <code>channel-group N mode on</code> без переговоров. Ограничения: все порты должны иметь одинаковые скорость, дуплекс, trunks/native VLAN и совместимую настройку на обоих концах; несогласованные режимы (с одной стороны on, с другой active) дают «зависший» канал. Балансировка по умолчанию — по хэшу MAC/IP/портов источника и назначения (метод зависит от платформы), поэтому один поток редко занимает больше одного линка.</p></div>
+</section>
+<section class="hn-panel ex-panel" id="formulas" aria-labelledby="h-formulas">
+  <h2 class="ex-panel-title" id="h-formulas">Формулы / числа</h2>
+  <div class="ex-prose"><ul class="ex-list"><li>12-бит VID: 0–4095; VLAN 1 и VLAN 1002–1005 — зарезервированы (уточнение: 0 и 4095 зарезервированы стандартом; 1 — default VLAN; 1002–1005 — legacy-диапазон Cisco). Рабочих VLAN: 1–4094</li><li>Размер тега <span class="ex-mark">802.1Q</span> = 4 байта; поле VID = 12 бит (2^12 = 4096 значений); PCP = 3 бита; DEI = 1 бит</li><li>Кадр без тега до 1518 байт → с тегом до 1522 байт (1518 + 4)</li><li>/24: 254 узла; /26: 62 узла</li><li>Таймеры STP <span class="ex-mark">802.1D</span>: Hello 2 с, Max Age 20 с, Forward Delay 15 с; приоритет 32768 c шагом 4096</li><li>MAC-таблица хранит записи ~300 с</li></ul></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
+  <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li>Забыть тег между двумя VLANs на одном линке — трафик утечёт</li><li>Сбросить STP при добавлении порта → цикл</li><li>Не задать Native VLAN в обе стороны trunk'а — кадры &quot;съедутся&quot;</li><li>Объединить не те же скорости в EtherChannel — не работает</li><li>Отличия access/trunk на концах (один порт access, другой trunk) — один из VLAN не пройдёт</li><li>VLAN 1 как рабочая сеть: её трафик часто нетегирован и доступен с любого коммутатора, лучше убрать с транков</li></ol></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--example" id="example" aria-labelledby="h-example">
+  <h2 class="ex-panel-title" id="h-example">Worked example</h2>
+  <div class="ex-prose"><p>В офисе VLAN 10 (бухгалтерия, 192.168.10.0/26) и VLAN 20 (серверная, 192.168.10.64/26). ПК в VLAN 10 отправляет ARP-запрос «кто такой 192.168.10.65?» — кадр уходит только в порты VLAN 10, в порты VLAN 20 не попадает; ответить должен маршрутизатор через шлюз. Кадр с ПК до коммутатора доступа: DA 6 + SA 6 + EtherType 0x0806 + ARP 28 + FCS 4 = 46 байт полезной нагрузки + служебные. По транку к другому коммутатору уходит уже 64 байта: добавлен тег 0x8100 0x000A (VID 10). На дальнем коммутаторе тег снимается, и кадр попадает в access-порт VLAN 10. Если на одном конце trunk native VLAN 10, а на другом 20, нетегированный кадр с native-порта попадёт в VLAN другого конца — нарушение изоляции.</p>
+<p>access vs trunk vs hybrid: теги, число VLAN, native VLAN, типичное применение</p></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--sources" id="sources" aria-labelledby="h-sources">
+  <h2 class="ex-panel-title" id="h-sources">Источники</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li><a href="https://standards.ieee.org/standard/802_1Q-2018.html" target="_blank" rel="noopener noreferrer"><span class="ex-mark">IEEE 802.1Q</span>-<span class="ex-mark">2018</span> — Bridges and Bridged Networks</a></li><li><a href="https://standards.ieee.org/standard/802_1D-2004.html" target="_blank" rel="noopener noreferrer"><span class="ex-mark">IEEE 802.1D</span>-<span class="ex-mark">2004</span> — MAC Bridges</a></li><li><a href="https://standards.ieee.org/standard/802_3ad-2000.html" target="_blank" rel="noopener noreferrer">IEEE 802.3ad-<span class="ex-mark">2000</span> — Link Aggregation</a></li><li><a href="https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/5234-5.html" target="_blank" rel="noopener noreferrer">Cisco — Understanding and Troubleshooting Spanning Tree Protocol</a></li><li><a href="https://www.cisco.com/c/en/us/support/docs/lan-switching/etherchannel/12023-4.html" target="_blank" rel="noopener noreferrer">Cisco — EtherChannel Technology FAQ</a></li><li><a href="https://ru.wikipedia.org/wiki/VLAN" target="_blank" rel="noopener noreferrer">ru.wikipedia.org/wiki/VLAN</a></li><li><a href="https://en.wikipedia.org/wiki/IEEE_802.1Q" target="_blank" rel="noopener noreferrer">en.wikipedia.org/wiki/IEEE_802.1Q</a></li><li><a href="https://arny.ru/education/new-ccna/native-vlan" target="_blank" rel="noopener noreferrer">ARNY.ru — Native VLAN</a></li></ol></div>
+</section>
+<section class="hn-panel ex-panel" id="check-table" aria-labelledby="h-check-table">
+  <h2 class="ex-panel-title" id="h-check-table">Проверочная таблица</h2>
+  <div class="ex-prose"><div class="ex-table-wrap"><table class="ex-table"><thead><tr><th scope="col">Термин</th><th scope="col">Значение</th></tr></thead><tbody><tr><td><span class="ex-mark">802.1Q</span></td><td>стандарт тегирования VLAN, тег 4 байта</td></tr><tr><td>TPID</td><td>0x8100 — идентификатор тега в кадре</td></tr><tr><td>Native VLAN</td><td>VLAN нетегированных кадров на транке (по умолчанию 1)</td></tr><tr><td>VID</td><td>12-битный идентификатор, рабочий диапазон 1–4094</td></tr><tr><td>STP</td><td>протокол дерева (<span class="ex-mark">802.1D</span>), блокирует петли; RSTP — <span class="ex-mark">802.1w</span></td></tr><tr><td>LACP</td><td>стандарт объединения линков (802.3ad/802.1AX)</td></tr></tbody></table></div></div>
+</section>
+<section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">
+  <p class="ex-eyebrow">закрепление</p>
+  <h2 class="ex-panel-title" id="h-practice">Практика и закрепление</h2>
+  <p class="ex-practice-lead">Проверьте понимание, объясните тему своими словами и запланируйте возврат к ней.</p>
+  <div class="ex-practice-block">
+  <h3 class="ex-subhead">Проверьте себя</h3>
+  <div class="ex-quiz"><div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="VLAN нетегированных кадров на транке (по умолчанию 1)" id="q-100">
+  <p class="ex-quiz-q">Что означает «Native VLAN»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="VLAN нетегированных кадров на транке (по умолчанию 1)">VLAN нетегированных кадров на транке (по умолчанию 1)</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="12-битный идентификатор, рабочий диапазон 1–4094">12-битный идентификатор, рабочий диапазон 1–4094</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="0x8100 — идентификатор тега в кадре">0x8100 — идентификатор тега в кадре</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="протокол дерева (802.1D), блокирует петли; RSTP — 802.1w">протокол дерева (802.1D), блокирует петли; RSTP — 802.1w</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>VLAN нетегированных кадров на транке (по умолчанию 1)</p></details>
+</div>
+<div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="12-битный идентификатор, рабочий диапазон 1–4094" id="q-101">
+  <p class="ex-quiz-q">Что означает «VID»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="стандарт объединения линков (802.3ad/802.1AX)">стандарт объединения линков (802.3ad/802.1AX)</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="12-битный идентификатор, рабочий диапазон 1–4094">12-битный идентификатор, рабочий диапазон 1–4094</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="стандарт тегирования VLAN, тег 4 байта">стандарт тегирования VLAN, тег 4 байта</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="0x8100 — идентификатор тега в кадре">0x8100 — идентификатор тега в кадре</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>12-битный идентификатор, рабочий диапазон 1–4094</p></details>
+</div></div>
+</div>
+<div class="ex-practice-block">
+  <h3 class="ex-subhead">Мини-игра: сопоставьте пары</h3>
+  <div class="ex-game" data-ex-game hidden>
+    <p class="ex-game-hint">Выберите термин, затем подходящее значение.</p>
+    <div class="ex-game-cols">
+      <div class="ex-game-col" data-ex-game-terms></div>
+      <div class="ex-game-col" data-ex-game-values></div>
+    </div>
+    <p class="ex-game-status" data-ex-game-status aria-live="polite"></p>
+  </div>
+  <div data-ex-pairs hidden><span data-term="802.1Q" data-value="стандарт тегирования VLAN, тег 4 байта"></span><span data-term="TPID" data-value="0x8100 — идентификатор тега в кадре"></span><span data-term="Native VLAN" data-value="VLAN нетегированных кадров на транке (по умолчанию 1)"></span><span data-term="VID" data-value="12-битный идентификатор, рабочий диапазон 1–4094"></span></div>
+</div>
+<div class="ex-practice-block ex-self">
+  <h3 class="ex-subhead">Объясни своими словами</h3>
+  <label class="ex-label" for="ex-self-seti-02-kommutatsiya">Коротко объясните тему «Коммутация и VLAN» в 3 предложениях — без подсказок.</label>
+  <textarea class="ex-textarea" id="ex-self-seti-02-kommutatsiya" rows="4" data-ex-self placeholder="Своими словами: что это, как работает и где используется…"></textarea>
+  <p class="ex-save" data-ex-self-status aria-live="polite"></p>
+</div>
+<div class="ex-practice-block">
+  <h3 class="ex-subhead">Чек-лист самопроверки</h3>
+  <div class="ex-checklist" data-ex-checklist><label class="ex-check"><input type="checkbox" data-ex-check="0"><span>access/trunk настроены</span></label><label class="ex-check"><input type="checkbox" data-ex-check="1"><span>Native VLAN единый</span></label><label class="ex-check"><input type="checkbox" data-ex-check="2"><span>STP активен</span></label><label class="ex-check"><input type="checkbox" data-ex-check="3"><span>EtherChannel жив</span></label></div>
+</div>
+<div class="ex-practice-block ex-review" data-ex-review hidden>
+  <h3 class="ex-subhead">Вернуться к теме</h3>
+  <p class="ex-review-lead">Интервальное повторение: вернитесь к теме через 1, 3, 7 или 14 дней.</p>
+  <div class="ex-review-actions">
+    <button class="hn-btn hn-btn--ghost hn-btn--sm ex-review-btn" type="button" data-ex-review-step="again">Повторить через 1 день</button>
+    <button class="hn-btn hn-btn--ghost hn-btn--sm ex-review-btn" type="button" data-ex-review-step="good">Знаю — дальше</button>
+  </div>
+  <p class="ex-review-status" data-ex-review-status aria-live="polite"></p>
+</div>
+</section>
+<nav class="ex-pager" aria-label="Переход между темами">
+  <a class="ex-pager-link" href="/explainers/seti/01-adressirovanie.html"><span class="ex-pager-k">← предыдущая тема</span><span class="ex-pager-t">Адресация и подсети</span></a>
+  <a class="ex-pager-home" href="/explainers/seti/index.html"><span class="ex-pager-num">тема 2 из 8</span><span class="ex-pager-t">СетьПолис</span></a>
+  <a class="ex-pager-link ex-pager-next" href="/explainers/seti/03-marshrutizasiya.html"><span class="ex-pager-k">следующая тема →</span><span class="ex-pager-t">Маршрутизация</span></a>
+</nav>
+<p class="ex-practice-cta"><a class="hn-btn hn-btn--ghost hn-btn--sm" href="/stands/lab-vlan-cisco.html">Практика по теме <span aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="hn-footer">
+  <div class="hn-wrap">
+    <div class="hn-footer-grid">
+      <div class="hn-footer-brand">
+        <a class="hn-brand" href="/">itsliventsev</a>
+        <p>Учебная платформа и портфолио: практика, теория, заметки и проекты в одном месте.</p>
+      </div>
+      <nav aria-label="Учёба">
+        <p class="hn-footer-caption">учёба</p>
+        <ul>
+          <li><a href="/stands/index.html">Практика</a></li>
+          <li><a href="/explainers/index.html">Теория</a></li>
+          <li><a href="/stands/glossary.html">Словарь</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Контент">
+        <p class="hn-footer-caption">контент</p>
+        <ul>
+          <li><a href="/feed.html">Лента</a></li>
+          <li><a href="/articles.html">Материалы</a></li>
+          <li><a href="/archive.html">Архив</a></li>
+          <li><a href="/projects.html">Проекты</a></li>
+          <li><a href="/about.html">О себе</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Служебные страницы">
+        <p class="hn-footer-caption">служебное</p>
+        <ul>
+          <li><a href="/faq.html">Вопросы и ответы</a></li>
+          <li><a href="/sitemap.html">Карта сайта</a></li>
+          <li><a href="/terms.html">Условия</a></li>
+          <li><a href="/licenses.html">Лицензии</a></li>
+          <li><a href="/privacy.html">Политика ПДн</a></li>
+          <li><a href="/admin.html" rel="nofollow">Панель преподавателя</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hn-footer-bottom">
+      <span>© 2026 itsliventsev · теория</span>
+      <time data-footer-updated></time>
+    </div>
+  </div>
+</footer>
+<script src="/assets/home-v19.js?v=9c714839" defer></script>
+<script src="/assets/theory.js?v=e44b96e0" defer></script>
+<script src="/assets/sw-register.js?v=a03dd543" defer></script>
+<script src="/assets/global-search.js?v=eff88f52" defer></script>
+</body>
+</html>

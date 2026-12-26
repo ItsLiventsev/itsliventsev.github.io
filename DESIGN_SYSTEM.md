@@ -16,7 +16,7 @@
 | Проекты | `assets/projects.css` |
 | Лента | `assets/feed.css` |
 | Практика и стенды | `assets/course.css` |
-| Объяснения | `assets/explainers.css` |
+| Теория | `assets/explainers.css` |
 | ИИ-лаборатория | `assets/ai.css` |
 | Панель преподавателя | `assets/admin-v19.css` |
 

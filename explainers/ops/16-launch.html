@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QDZAOj1RigshVNF+0yc8VzGi+5w174hZ4ECa+Zo0kS0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://itsliventsev.github.io; font-src 'self'; connect-src 'self' https://api.github.com https://github.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#000000");}}catch(e){}})();</script>
+<title>Запуск сервиса под ключ — теория</title>
+<meta name="description" content="Запуск сервиса как «сделано» — приёмка, которая даёт потребителю готовый, проверенный сервис.">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/home-v19.css?v=6196bb78">
+<link rel="stylesheet" href="/assets/explainers.css?v=08ed2d0a">
+<link rel="stylesheet" href="/assets/global-search.css?v=b0953ed3">
+  <!-- SEO:AUTO:START -->
+  <link rel="canonical" href="https://itsliventsev.github.io/explainers/ops/16-launch.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="https://itsliventsev.github.io/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itsliventsev">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Запуск сервиса под ключ — теория">
+  <meta property="og:description" content="Запуск сервиса как «сделано» — приёмка, которая даёт потребителю готовый, проверенный сервис.">
+  <meta property="og:url" content="https://itsliventsev.github.io/explainers/ops/16-launch.html">
+  <meta property="og:image" content="https://itsliventsev.github.io/assets/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Запуск сервиса под ключ — теория">
+  <meta name="twitter:description" content="Запуск сервиса как «сделано» — приёмка, которая даёт потребителю готовый, проверенный сервис.">
+  <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Запуск сервиса под ключ — теория","description":"Запуск сервиса как «сделано» — приёмка, которая даёт потребителю готовый, проверенный сервис.","url":"https://itsliventsev.github.io/explainers/ops/16-launch.html","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"itsliventsev","url":"https://itsliventsev.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"explainers","item":"https://itsliventsev.github.io/explainers.html"},{"@type":"ListItem","position":3,"name":"Запуск сервиса под ключ — теория","item":"https://itsliventsev.github.io/explainers/ops/16-launch.html"}]}</script>
+  <!-- SEO:AUTO:END -->
+</head>
+<body class="hn ex-page ex-tone--plum">
+<a class="hn-skip" href="#content">перейти к содержанию</a>
+<header class="hn-header" data-hn-header>
+  <div class="hn-wrap hn-header-inner">
+    <a class="hn-brand" href="/">itsliventsev</a>
+    <nav class="hn-nav" aria-label="Разделы сайта">
+      <a href="/stands/index.html">Практика</a>
+      <a href="/#how">Как учиться</a>
+      <a href="/explainers/index.html" aria-current="true">Теория</a>
+      <a href="/projects.html">Проекты</a>
+      <a href="/feed.html">Лента</a>
+    </nav>
+    <div class="hn-header-actions">
+      <a class="hn-btn hn-btn--accent hn-btn--sm hn-header-cta hn-tone--ink" href="/stands/index.html#universes">Начать учиться</a>
+      <button class="hn-iconbtn hn-theme" type="button" data-hn-theme aria-pressed="false" aria-label="Включить тёмную тему">
+        <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
+        <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
+      </button>
+      <button class="hn-iconbtn hn-menu-btn" type="button" data-hn-menu-open aria-expanded="false" aria-controls="hn-mobile" aria-label="Открыть меню">
+        <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
+    <a href="/stands/index.html">Практика <span aria-hidden="true">→</span></a>
+    <a href="/#how">Как учиться <span aria-hidden="true">→</span></a>
+    <a href="/explainers/index.html" aria-current="true">Теория <span aria-hidden="true">→</span></a>
+    <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
+    <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
+      <a href="/archive.html">Архив</a>
+      <a href="/faq.html">Вопросы и ответы</a>
+      <a href="/about.html">О себе</a>
+    </div>
+    <a class="hn-btn hn-btn--accent hn-mobile-cta" href="/stands/index.html#universes">Начать учиться</a>
+  </nav>
+</header>
+<main id="content" data-ex-topic="ops-16-launch" data-ex-title="Запуск сервиса под ключ">
+  <div class="ex-readbar" aria-hidden="true"><i data-ex-progress></i></div>
+  <section class="ex-hero ex-tone--plum hn-band--surface" id="top" aria-labelledby="ex-title">
+  <div class="hn-wrap">
+    <nav class="ex-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/ops/index.html">ДатаПолис</a><span aria-hidden="true">/</span><span aria-current="page">Запуск сервиса под ключ</span></nav>
+    <p class="hn-badge"><i aria-hidden="true"></i>теория · ДатаПолис · 04 Разобрать</p>
+    <h1 class="ex-title" id="ex-title">Запуск сервиса под ключ</h1>
+    <p class="ex-lede">Запуск сервиса как «сделано» — приёмка, которая даёт потребителю готовый, проверенный сервис.</p>
+    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>3 ч по программе</li><li>≈ 7 мин чтения</li><li>8 источников</li></ul>
+  </div>
+</section>
+  <section class="ex-section" aria-label="Материал темы">
+    <div class="hn-wrap ex-theory-layout">
+      <aside class="ex-toc" aria-label="Содержание темы">
+        <p class="ex-eyebrow">содержание</p>
+        <p class="ex-toc-progress"><span data-ex-progress-label>0%</span> прочитано</p>
+        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#people">Ключевые люди / стандарты</a><a class="ex-toc-link" href="#how">Как работает</a><a class="ex-toc-link" href="#formulas">Формулы / числа</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#example">Worked example</a><a class="ex-toc-link" href="#sources">Источники</a><a class="ex-toc-link" href="#check-table">Проверочная таблица</a><a class="ex-toc-link" href="#practice">Практика и закрепление</a></nav>
+        <button class="hn-btn hn-btn--ghost hn-btn--sm ex-read-btn" type="button" data-ex-complete aria-pressed="false">Отметить изученной</button>
+      </aside>
+      <div class="ex-theory-main">
+<section class="hn-panel ex-panel ex-panel--goal" id="why" aria-labelledby="h-why">
+  <h2 class="ex-panel-title" id="h-why">Зачем</h2>
+  <div class="ex-prose"><p>Запуск сервиса как «сделано» — приёмка, которая даёт потребителю готовый, проверенный сервис.</p></div>
+</section>
+<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
+  <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
+  <div class="ex-prose"><p>Понятие уровня обслуживания появилось в телекоммуникациях и ИТ-аутсорсинге в конце <span class="ex-mark">1980</span>-х: заказчику нужно было не «железо», а измеримое обещание — доступность, время реакции, окно поддержки. Примерно тогда же в ITIL (конец <span class="ex-mark">1980</span>-х, CCTA) появилось управление уровнем сервиса (Service Level Management): согласовать требования с потребителем, зафиксировать их в SLA, измерять и регулярно пересматривать. В ITIL 4 (<span class="ex-mark">2019</span>) эту роль выполняет практика «управление уровнем сервиса», а вместе с ней — управление каталогом услуг и приёмка сервисов.</p>
+<p>Практика «запуска под ключ» (сервис как готовый продукт) выросла из двух традиций. Первая — эксплуатационная: ещё на мейнфреймах в <span class="ex-mark">1960</span>-е годы операции выполнялись по <strong>runbook</strong> — подробным инструкциям, чтобы смена могла повторить шаги без автора. Вторая — проектная и процессная: передача результата заказчику (handover) с актом приёмки, критериями и обучением. В IT-индустрии это оформилось в «приёмку сервиса» (service acceptance), где кроме технической работы есть документация, план отката, обучение пользователей и пост-запусковой разбор (post-launch review).</p>
+<p>Проблема, которую решает «запуск под ключ» в ДатаПолисе: сервис считается сделанным не тогда, когда «админ говорит, что работает», а когда потребитель может им пользоваться, знает, как получить помощь, а команда готова его поддерживать и знает, что делать при сбое. Это разница между «работает у меня на ноутбуке» и «работает как услуга».</p></div>
+</section>
+<section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
+  <h2 class="ex-panel-title" id="h-definition">Определение</h2>
+  <div class="ex-prose"><p>Запуск под ключ — полная поставка сервиса «как есть клиенту»: инфраструктура + сервис + SLA + документация + обучение + handover + план отката. SLA (Service Level Agreement) — соглашение об уровне сервиса; метрики SLA — uptime (99.9% = 43 мин 50 с/месяц), response time, availability, support hours. Criteria of acceptance — функциональные, инфраструктурные, документированные. Post-launch review — постзапусковой анализ.</p>
+<p>Разберём ключевые термины и границы. <strong>Сервис</strong> — это не сервер и не приложение, а результат, который получает потребитель: «внутренний портал», «файловый доступ», «почта». <strong>Каталог услуг</strong> перечисляет сервисы и их владельцев. В <strong>SLA</strong> фиксируются: доступность (uptime), время реакции на обращение (response time), время восстановления (RTO), часы поддержки (support hours), порядок эскалации. Рядом живут <strong>OLA (Operational Level Agreement)</strong> — договорённости между внутренними командами (например, сеть обязуется дать порт за 2 часа) и <strong>UC (Underpinning Contract)</strong> — договор с внешним поставщиком. Для мониторинга этого используют <strong>SLI</strong> (измеряемый показатель) и <strong>SLO</strong> (внутренняя цель); SLA — внешнее обещание с последствиями.</p>
+<p><strong>Критерии приёмки (acceptance criteria)</strong> — проверяемый список условий: функциональные (сценарии пользователя работают), инфраструктурные (резервирование, бэкап, мониторинг), документационные (runbook, схема, контакты). <strong>Runbook</strong> — пошаговая инструкция эксплуатации: как проверить, как перезапустить, что делать при типовых ошибках, кого звать. <strong>Handover</strong> — формальная передача: акт приёмки с подписями, обучение, контакты, план отката. <strong>Post-launch review</strong> — разбор через 1–2 недели после запуска: сколько инцидентов, как сработали SLA/мониторинг, что улучшить. <strong>Гарантийный период</strong> — время после сдачи, когда команда сопровождения ещё может оперативно обратиться к проектной команде.</p></div>
+</section>
+<div class="ex-microcheck">
+  <p class="ex-eyebrow">микропроверка</p>
+  <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="соглашение об уровне сервиса — 99.9% uptime, часы поддержки" id="q-0">
+  <p class="ex-quiz-q">Что означает «SLA»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="инструкция эксплуатации — есть у сопровождения">инструкция эксплуатации — есть у сопровождения</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="соглашение об уровне сервиса — 99.9% uptime, часы поддержки">соглашение об уровне сервиса — 99.9% uptime, часы поддержки</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="передача сервиса — подписанный акт">передача сервиса — подписанный акт</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="разбор после запуска — через 14 дней, отчёт">разбор после запуска — через 14 дней, отчёт</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>соглашение об уровне сервиса — 99.9% uptime, часы поддержки</p></details>
+</div>
+</div>
+<section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
+  <h2 class="ex-panel-title" id="h-people">Ключевые люди / стандарты</h2>
+  <div class="ex-prose"><ul class="ex-list"><li>CCTA / ITIL (конец <span class="ex-mark">1980</span>-х; ITIL v3 — <span class="ex-mark">2007</span>; ITIL 4 — <span class="ex-mark">2019</span>) — управление уровнем сервиса и приёмка сервисов; <span class="ex-mark">ISO/IEC 20000-1:2018</span> — стандарт управления ИТ-услугами.</li><li>Axelos (с <span class="ex-mark">2021</span> года — PeopleCert) — издатель ITIL; практические руководства по SLA/SLO.</li><li>ITU-T E.800 (<span class="ex-mark">1984</span> и последующие редакции) — терминология надёжности и доступности услуг; Google SRE (<span class="ex-mark">2016</span>) — SLI/SLO и «бюджет ошибок».</li><li>Runbook как практика эксплуатации — мейнфреймы <span class="ex-mark">1960</span>-х; облачные и DevOps-команды сделали runbook частью сервисной документации (SRE, Atlassian).</li></ul></div>
+</section>
+<section class="hn-panel ex-panel" id="how" aria-labelledby="h-how">
+  <h2 class="ex-panel-title" id="h-how">Как работает</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li><strong>Бриф заказчика → план запуска → 6 фаз: бриф → инфраструктура → сервис → тесты → документация → handover</strong>. Для каждой фазы — критерий выхода (definition of done), иначе легко застрять в «почти готово».</li><li><strong>Функциональные тесты — проверка сценариев пользователя</strong>: smoke (система поднялась), функциональные (все пользовательские сценарии, включая негативные — неверный пароль, нехватка прав), нагрузочные (пиковая нагрузка), проверка восстановления (бэкап → откат), отказоустойчивость (выключили узел). Целевой ориентир — ≥95% покрытия функциональных тестов, для критичных сервисов — 100%.</li><li><strong>Документация — чеклист, runbook, SLA</strong>: схема сервиса (из CMDB), инструкция по проверке (<code>curl /health</code>, метрики), типовые операции (рестарт, обновление, бэкап), аварийные сценарии (кто звонит, что делает), контакты и матрица эскалации.</li><li><strong>Обучение конечного пользователя — demo</strong>: демонстрация, короткая инструкция (1–2 страницы), ответы на вопросы; обучение считается завершённым, когда пользователь сам выполняет ключевой сценарий. Для внутренних служб поддержки — обучение первому уровню (как диагностировать и когда эскалировать).</li><li><strong>Handover — акт приёмки, подписи, план отката</strong>: фиксация состава сервиса, SLA, ответственных, даты конца гарантийного периода, номера договоров (OLA/UC), порядка эскалации.</li><li><strong>Post-launch review — 14 дней после сдачи, анализ инцидентов</strong>: метрики (фактический uptime, время реакции, число обращений), обратная связь пользователей, список улучшений; решение — принять, принять с замечаниями или откатить.</li><li><strong>Мониторинг и бэкап включены до сдачи</strong>: сервис без алертов и резервных копий нельзя считать запущенным (см. Работы 11 и 12).</li></ol>
+<p>Поясняющий пример: сервис «База данных внутренних WG». Инфраструктура готова (сервер, диск, бэкап). Функциональные тесты: 10 из 10. При приёмке выясняется, что мониторинг не шлёт алерты на заполнение диска — это «инфраструктурный» критерий, без него акт не подписывается. Такой формальный, но полезный отказ от приёмки — главная ценность процесса.</p></div>
+</section>
+<div class="ex-microcheck">
+  <p class="ex-eyebrow">микропроверка</p>
+  <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="показатель / внутренняя цель — дашборд мониторинга" id="q-1">
+  <p class="ex-quiz-q">Что означает «SLI/SLO»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="показатель / внутренняя цель — дашборд мониторинга">показатель / внутренняя цель — дашборд мониторинга</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="разбор после запуска — через 14 дней, отчёт">разбор после запуска — через 14 дней, отчёт</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="соглашение об уровне сервиса — 99.9% uptime, часы поддержки">соглашение об уровне сервиса — 99.9% uptime, часы поддержки</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="передача сервиса — подписанный акт">передача сервиса — подписанный акт</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>показатель / внутренняя цель — дашборд мониторинга</p></details>
+</div>
+</div>
+<section class="hn-panel ex-panel" id="formulas" aria-labelledby="h-formulas">
+  <h2 class="ex-panel-title" id="h-formulas">Формулы / числа</h2>
+  <div class="ex-prose"><ul class="ex-list"><li>SLA uptime 99.9% = 43 мин 50 с/месяц = 8 ч 45 мин 57 с/год</li><li>Фактор приёмки ≥95% покрытия функциональных тестов</li><li>Пост-запусковой период (hypercare): 14 дней; PIR/уроки — в течение 5 рабочих дней</li><li>Время реакции: P1 — 15–30 мин, P2 — 2 ч, P3 — 1 рабочий день (ориентир; фиксируется в SLA)</li><li>Простой 99.99% = 4 мин 23 с/месяц, 52 мин 36 с/год</li></ul></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
+  <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li>Сдача без проверки — «если работает»</li><li>Нет документации — новый пользователь не знает, как запустить</li><li>Нет плана отката — поломка в первый же день</li><li>Нет обучения — замена потом занимает ~2 дня</li><li>SLA без мониторинга — невозможно доказать выполнение</li></ol>
+<p>Дополнение: 6. приёмка без теста восстановления из бэкапа (бэкап есть, а восстановить не проверили); 7. SLA включает дни, когда нет поддержки — тогда «доступность» нечестная; 8. нет владельца сервиса — не у кого спросить и некому позвонить.</p></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--example" id="example" aria-labelledby="h-example">
+  <h2 class="ex-panel-title" id="h-example">Worked example</h2>
+  <div class="ex-prose"><p>Сервис «База данных внутренних WG». План запуска в 6 фаз, 2 недели. Функционал: 10 тестов из 10 (100%). SLA 99.9% зафиксировано в 30-дневном окне. Документация: 12 страниц runbook + SLA. Handover-акт подписан клиентом. Обучение: 8 сотрудников, 4×2 ч. Post-launch: 2 инцидента (зафиксированы), 0 в критичных. Результат: сервис принят, handover выполнен.</p></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--sources" id="sources" aria-labelledby="h-sources">
+  <h2 class="ex-panel-title" id="h-sources">Источники</h2>
+  <div class="ex-prose"><ol class="ex-list ex-list--num"><li><a href="https://mwi.me/marketing-guides/sla-podderzhka" target="_blank" rel="noopener noreferrer">mwi.me — SLA поддержка</a></li><li><a href="https://surf.ru/sla-podderzhka" target="_blank" rel="noopener noreferrer">surf.ru — SLA</a></li><li><a href="https://shootnick.ru/uptime" target="_blank" rel="noopener noreferrer">shootnick.ru/uptime — uptime math</a></li><li><a href="https://jecheck.io/templates/quality-control" target="_blank" rel="noopener noreferrer">jecheck.io — чеклисты приёмки</a></li><li><a href="https://www.axelos.com/best-practice-solutions/itil" target="_blank" rel="noopener noreferrer">Axelos — ITIL best practice solutions</a></li><li><a href="https://en.wikipedia.org/wiki/Service-level_agreement" target="_blank" rel="noopener noreferrer">Википедия — Service-level agreement</a></li><li><a href="https://sre.google/workbook/implementing-slos/" target="_blank" rel="noopener noreferrer">Google SRE Workbook — Implementing SLOs</a></li><li><a href="https://en.wikipedia.org/wiki/ITIL" target="_blank" rel="noopener noreferrer">Википедия — ITIL</a></li></ol></div>
+</section>
+<section class="hn-panel ex-panel" id="check-table" aria-labelledby="h-check-table">
+  <h2 class="ex-panel-title" id="h-check-table">Проверочная таблица</h2>
+  <div class="ex-prose"><div class="ex-table-wrap"><table class="ex-table"><thead><tr><th scope="col">Термин</th><th scope="col">Значение</th><th scope="col">Проверка</th></tr></thead><tbody><tr><td>SLA</td><td>соглашение об уровне сервиса</td><td>99.9% uptime, часы поддержки</td></tr><tr><td>SLI/SLO</td><td>показатель / внутренняя цель</td><td>дашборд мониторинга</td></tr><tr><td>Runbook</td><td>инструкция эксплуатации</td><td>есть у сопровождения</td></tr><tr><td>Handover</td><td>передача сервиса</td><td>подписанный акт</td></tr><tr><td>Post-launch review</td><td>разбор после запуска</td><td>через 14 дней, отчёт</td></tr></tbody></table></div></div>
+</section>
+<section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">
+  <p class="ex-eyebrow">закрепление</p>
+  <h2 class="ex-panel-title" id="h-practice">Практика и закрепление</h2>
+  <p class="ex-practice-lead">Проверьте понимание, объясните тему своими словами и запланируйте возврат к ней.</p>
+  <div class="ex-practice-block">
+  <h3 class="ex-subhead">Проверьте себя</h3>
+  <div class="ex-quiz"><div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="инструкция эксплуатации — есть у сопровождения" id="q-100">
+  <p class="ex-quiz-q">Что означает «Runbook»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="соглашение об уровне сервиса — 99.9% uptime, часы поддержки">соглашение об уровне сервиса — 99.9% uptime, часы поддержки</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="показатель / внутренняя цель — дашборд мониторинга">показатель / внутренняя цель — дашборд мониторинга</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="разбор после запуска — через 14 дней, отчёт">разбор после запуска — через 14 дней, отчёт</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="инструкция эксплуатации — есть у сопровождения">инструкция эксплуатации — есть у сопровождения</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>инструкция эксплуатации — есть у сопровождения</p></details>
+</div>
+<div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="передача сервиса — подписанный акт" id="q-101">
+  <p class="ex-quiz-q">Что означает «Handover»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="показатель / внутренняя цель — дашборд мониторинга">показатель / внутренняя цель — дашборд мониторинга</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="соглашение об уровне сервиса — 99.9% uptime, часы поддержки">соглашение об уровне сервиса — 99.9% uptime, часы поддержки</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="передача сервиса — подписанный акт">передача сервиса — подписанный акт</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="инструкция эксплуатации — есть у сопровождения">инструкция эксплуатации — есть у сопровождения</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>передача сервиса — подписанный акт</p></details>
+</div></div>
+</div>
+<div class="ex-practice-block">
+  <h3 class="ex-subhead">Мини-игра: сопоставьте пары</h3>
+  <div class="ex-game" data-ex-game hidden>
+    <p class="ex-game-hint">Выберите термин, затем подходящее значение.</p>
+    <div class="ex-game-cols">
+      <div class="ex-game-col" data-ex-game-terms></div>
+      <div class="ex-game-col" data-ex-game-values></div>
+    </div>
+    <p class="ex-game-status" data-ex-game-status aria-live="polite"></p>
+  </div>
+  <div data-ex-pairs hidden><span data-term="SLA" data-value="соглашение об уровне сервиса — 99.9% uptime, часы поддержки"></span><span data-term="SLI/SLO" data-value="показатель / внутренняя цель — дашборд мониторинга"></span><span data-term="Runbook" data-value="инструкция эксплуатации — есть у сопровождения"></span><span data-term="Handover" data-value="передача сервиса — подписанный акт"></span></div>
+</div>
+<div class="ex-practice-block ex-self">
+  <h3 class="ex-subhead">Объясни своими словами</h3>
+  <label class="ex-label" for="ex-self-ops-16-launch">Коротко объясните тему «Запуск сервиса под ключ» в 3 предложениях — без подсказок.</label>
+  <textarea class="ex-textarea" id="ex-self-ops-16-launch" rows="4" data-ex-self placeholder="Своими словами: что это, как работает и где используется…"></textarea>
+  <p class="ex-save" data-ex-self-status aria-live="polite"></p>
+</div>
+<div class="ex-practice-block">
+  <h3 class="ex-subhead">Чек-лист самопроверки</h3>
+  <div class="ex-checklist" data-ex-checklist><label class="ex-check"><input type="checkbox" data-ex-check="0"><span>чек-лист приёмки: функционал проверен</span></label><label class="ex-check"><input type="checkbox" data-ex-check="1"><span>SLA измерен</span></label><label class="ex-check"><input type="checkbox" data-ex-check="2"><span>документация</span></label><label class="ex-check"><input type="checkbox" data-ex-check="3"><span>handover акт</span></label><label class="ex-check"><input type="checkbox" data-ex-check="4"><span>post-launch review</span></label><label class="ex-check"><input type="checkbox" data-ex-check="5"><span>функционал проверен</span></label></div>
+</div>
+<div class="ex-practice-block ex-review" data-ex-review hidden>
+  <h3 class="ex-subhead">Вернуться к теме</h3>
+  <p class="ex-review-lead">Интервальное повторение: вернитесь к теме через 1, 3, 7 или 14 дней.</p>
+  <div class="ex-review-actions">
+    <button class="hn-btn hn-btn--ghost hn-btn--sm ex-review-btn" type="button" data-ex-review-step="again">Повторить через 1 день</button>
+    <button class="hn-btn hn-btn--ghost hn-btn--sm ex-review-btn" type="button" data-ex-review-step="good">Знаю — дальше</button>
+  </div>
+  <p class="ex-review-status" data-ex-review-status aria-live="polite"></p>
+</div>
+</section>
+<nav class="ex-pager" aria-label="Переход между темами">
+  <a class="ex-pager-link" href="/explainers/ops/15-zmashhenija.html"><span class="ex-pager-k">← предыдущая тема</span><span class="ex-pager-t">Безопасность и управление изменениями</span></a>
+  <a class="ex-pager-home" href="/explainers/ops/index.html"><span class="ex-pager-num">тема 16 из 16</span><span class="ex-pager-t">ДатаПолис</span></a>
+  <span class="ex-pager-link ex-pager-empty" aria-hidden="true"></span>
+</nav>
+<p class="ex-practice-cta"><a class="hn-btn hn-btn--ghost hn-btn--sm" href="/stands/ops/ops-final.html">Практика по теме <span aria-hidden="true">→</span></a></p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="hn-footer">
+  <div class="hn-wrap">
+    <div class="hn-footer-grid">
+      <div class="hn-footer-brand">
+        <a class="hn-brand" href="/">itsliventsev</a>
+        <p>Учебная платформа и портфолио: практика, теория, заметки и проекты в одном месте.</p>
+      </div>
+      <nav aria-label="Учёба">
+        <p class="hn-footer-caption">учёба</p>
+        <ul>
+          <li><a href="/stands/index.html">Практика</a></li>
+          <li><a href="/explainers/index.html">Теория</a></li>
+          <li><a href="/stands/glossary.html">Словарь</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Контент">
+        <p class="hn-footer-caption">контент</p>
+        <ul>
+          <li><a href="/feed.html">Лента</a></li>
+          <li><a href="/articles.html">Материалы</a></li>
+          <li><a href="/archive.html">Архив</a></li>
+          <li><a href="/projects.html">Проекты</a></li>
+          <li><a href="/about.html">О себе</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Служебные страницы">
+        <p class="hn-footer-caption">служебное</p>
+        <ul>
+          <li><a href="/faq.html">Вопросы и ответы</a></li>
+          <li><a href="/sitemap.html">Карта сайта</a></li>
+          <li><a href="/terms.html">Условия</a></li>
+          <li><a href="/licenses.html">Лицензии</a></li>
+          <li><a href="/privacy.html">Политика ПДн</a></li>
+          <li><a href="/admin.html" rel="nofollow">Панель преподавателя</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hn-footer-bottom">
+      <span>© 2026 itsliventsev · теория</span>
+      <time data-footer-updated></time>
+    </div>
+  </div>
+</footer>
+<script src="/assets/home-v19.js?v=9c714839" defer></script>
+<script src="/assets/theory.js?v=e44b96e0" defer></script>
+<script src="/assets/sw-register.js?v=a03dd543" defer></script>
+<script src="/assets/global-search.js?v=eff88f52" defer></script>
+</body>
+</html>
