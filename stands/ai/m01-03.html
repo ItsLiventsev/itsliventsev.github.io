@@ -15,7 +15,7 @@
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/course.css?v=0bf188e1">
 <link rel="stylesheet" href="/assets/home-v19.css?v=6196bb78">
-<link rel="stylesheet" href="/assets/ai.css?v=cbb311d7">
+<link rel="stylesheet" href="/assets/ai.css?v=4f8bc881">
 <link rel="stylesheet" href="/assets/global-search.css?v=b0953ed3">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/stands/ai/m01-03.html">
@@ -131,6 +131,7 @@
       <a href="#why">Зачем</a>
       <a href="#route">Маршрут</a>
       <a href="#theory">Теория</a>
+      <a href="#stand">Стенд</a>
       <a href="#assistant">ИИ-помощник</a>
       <a href="#practice">Практика</a>
       <a href="#check">Чек-лист</a>
@@ -248,12 +249,74 @@
     </div>
   </section>
 
+  <section class="hn-section hn-tone--olive ai-stand-sec" id="stand" aria-labelledby="stand-title">
+    <div class="hn-wrap">
+      <div class="hn-panel">
+        <div class="hn-head">
+          <div>
+            <p class="hn-eyebrow">04 · интерактивный стенд</p>
+            <h2 class="hn-h2" id="stand-title">Стенд: <span class="hn-mark">тесты и покрытие</span></h2>
+            <p class="hn-lede">Запусти тесты модуля в терминале, найди упавший граничный случай и посмотри отчёт о покрытии кода. Матрица ниже показывает, что именно проверяет каждый тест.</p>
+          </div>
+          <span class="hub-chip">живой стенд · демо</span>
+        </div>
+        <div class="ai-stand" data-ai-stand="m01-03">
+          <figure class="ai-stand-media">
+            <img src="/assets/ai/ai-terminal-lab.png" alt="Терминал с запуском тестов и отчётом" width="1024" height="1024" loading="lazy" decoding="async">
+            <figcaption>Запуск тестов и отчёт о покрытии модуля call_model.</figcaption>
+          </figure>
+          <div class="ai-stand-main">
+<p class="ai-stand-sub"><strong>Сценарий.</strong> Три теста проходят, один падает на граничном случае — запрос длиннее 1000 символов. Разберись, какой строки не хватает в модуле, и посмотри, какие строки кода ещё не покрыты тестами.</p>
+            <div class="ai-term" data-ai-term="m01-03">
+              <div class="ai-term-bar">
+                <span class="ai-term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="ai-term-title">bash · pytest</span>
+                <button class="ai-term-reset" type="button" data-ai-term-reset>Сбросить</button>
+              </div>
+              <div class="ai-term-out" data-ai-term-out role="log" aria-live="polite" aria-label="Вывод терминала — учебная симуляция">
+            <p class="ai-term-line is-mut"># Проверяем модуль тестами. Начни с pytest -v — один тест упадёт.</p>
+            <p class="ai-term-line ai-term-cmd">student@lab:~/call_model$ pytest -v</p>
+              </div>
+              <form class="ai-term-form" data-ai-term-form>
+                <label class="ai-sr" for="ai-term-m01-03">Команда терминала</label>
+                <span class="ai-term-ps1" aria-hidden="true">$</span>
+                <input id="ai-term-m01-03" class="ai-term-input" data-ai-term-input type="text" autocomplete="off" spellcheck="false" placeholder="Введи команду, например: pytest -v">
+                <button class="ai-term-run" type="submit">Выполнить</button>
+              </form>
+              <div class="ai-term-chips" role="group" aria-label="Быстрые команды">
+            <button type="button" class="ai-term-chip" data-ai-cmd="help">help</button>
+            <button type="button" class="ai-term-chip" data-ai-cmd="pytest -v">pytest -v</button>
+            <button type="button" class="ai-term-chip" data-ai-cmd="pytest --cov=call_model">pytest --cov=call_model</button>
+            <button type="button" class="ai-term-chip" data-ai-cmd="pytest -k long -q">pytest -k long -q</button>
+            <button type="button" class="ai-term-chip" data-ai-cmd="cat tests/test_call_model.py">cat tests/test_call_model.py</button>
+              </div>
+            </div>
+            <div class="ai-cov">
+              <span>Покрытие call_model.py (демо-отчёт)</span><b>83%</b>
+              <i data-ai-cov="83" aria-hidden="true"></i>
+            </div>
+            <ul class="ai-checks" data-ai-widget="tests-matrix" aria-label="Матрица тестов модуля">
+              <li class="is-ok"><b>test_normal_response</b><em>PASSED · 12 мс</em><span>обычный запрос возвращает JSON с полями query и answer</span></li>
+              <li class="is-ok"><b>test_empty_query</b><em>PASSED · 4 мс</em><span>пустой запрос отклоняется с понятной ошибкой ValueError</span></li>
+              <li class="is-ok"><b>test_network_error</b><em>PASSED · 6 мс</em><span>сбой модели ловится в try/except и пишется в лог</span></li>
+              <li class="is-fail" data-ai-edge><b>test_long_query</b><em>FAILED · граничный случай</em><span>запрос длиннее 1000 символов должен отклоняться валидацией</span>
+                <button type="button" class="ai-checks-fix" data-ai-fix-edge>Показать причину</button>
+                <p class="ai-edge-out" data-ai-edge-out hidden>Тест ждёт <code>ValueError</code> для строки из 1500 символов, но <code>call_model</code> проверяет только пустоту. Добавь в начало функции проверку длины: <code>if len(query) &gt; 1000: raise ValueError("запрос слишком длинный")</code> — и тест станет зелёным.</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <p class="ai-stand-note">Отчёт pytest и покрытие — учебная симуляция реального вывода. Хороший тест проверяет не только счастливый путь, но и границы: пустой ввод, длину, сбой сети.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="hn-section hn-tone--ochre" id="assistant" aria-labelledby="assistant-title">
     <div class="hn-wrap">
       <div class="hn-panel">
         <div class="hn-head">
           <div>
-            <p class="hn-eyebrow">04 · ИИ-помощник</p>
+            <p class="hn-eyebrow">05 · ИИ-помощник</p>
             <h2 class="hn-h2" id="assistant-title">ИИ-помощник <span class="hn-mark">рядом</span></h2>
             <p class="hn-lede">Подойдёт любой доступный сервис — Алиса, DeepSeek, Qwen, Гигачат и другие. Проси объяснить и проверить, а ответ проверяй сам.</p>
           </div>
@@ -276,7 +339,7 @@
       <div class="hn-panel">
         <div class="hn-head">
           <div>
-            <p class="hn-eyebrow">05 · практика</p>
+            <p class="hn-eyebrow">06 · практика</p>
             <h2 class="hn-h2" id="practice-title">Практикум <span class="hn-mark">трека</span></h2>
             <p class="hn-lede">Проверь понимание, выполни задания по шагам с автопроверкой и пройди тренажёр. Ответы и прогресс сохраняются в этом браузере.</p>
           </div>
@@ -291,7 +354,7 @@
       <div class="hn-panel">
         <div class="hn-head">
           <div>
-            <p class="hn-eyebrow">06 · чек-лист</p>
+            <p class="hn-eyebrow">07 · чек-лист</p>
             <h2 class="hn-h2" id="check-title">Чек-лист <span class="hn-mark">сдачи</span></h2>
             <p class="hn-lede">Проверь результат по критериям и отметь освоенные компетенции. Если пункт не выполняется — вернись к теории или заданию.</p>
           </div>
@@ -330,7 +393,7 @@
       <div class="hn-panel">
         <div class="hn-head">
           <div>
-            <p class="hn-eyebrow">07 · дальше</p>
+            <p class="hn-eyebrow">08 · дальше</p>
             <h2 class="hn-h2" id="next-title">Куда двигаться <span class="hn-mark">дальше</span></h2>
             <p class="hn-lede">Можно перейти к следующему треку или открыть тот, что нужен для текущей задачи. Все треки курса — ниже.</p>
           </div>
@@ -412,5 +475,6 @@
 <script src="/assets/ai-lab.js?v=5a3b5384" defer></script>
 <script src="/assets/ai-engine.js?v=3dda212e" defer></script>
 <script src="/assets/global-search.js?v=eff88f52" defer></script>
+<script src="/assets/ai-stands.js?v=d7d0a26b" defer></script>
 </body>
 </html>

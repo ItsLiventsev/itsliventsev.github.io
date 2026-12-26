@@ -15,7 +15,7 @@
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/course.css?v=0bf188e1">
 <link rel="stylesheet" href="/assets/home-v19.css?v=6196bb78">
-<link rel="stylesheet" href="/assets/ai.css?v=cbb311d7">
+<link rel="stylesheet" href="/assets/ai.css?v=4f8bc881">
 <link rel="stylesheet" href="/assets/global-search.css?v=b0953ed3">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/stands/ai/m03-03.html">
@@ -131,6 +131,7 @@
       <a href="#why">Зачем</a>
       <a href="#route">Маршрут</a>
       <a href="#theory">Теория</a>
+      <a href="#stand">Стенд</a>
       <a href="#assistant">ИИ-помощник</a>
       <a href="#practice">Практика</a>
       <a href="#check">Чек-лист</a>
@@ -248,12 +249,85 @@
     </div>
   </section>
 
+  <section class="hn-section hn-tone--olive ai-stand-sec" id="stand" aria-labelledby="stand-title">
+    <div class="hn-wrap">
+      <div class="hn-panel">
+        <div class="hn-head">
+          <div>
+            <p class="hn-eyebrow">04 · интерактивный стенд</p>
+            <h2 class="hn-h2" id="stand-title">Стенд: <span class="hn-mark">сборка промпта и рубрика</span></h2>
+            <p class="hn-lede">Отмечай блоки промпта — текст собирается сразу, а рубрика показывает, каких блоков не хватает. Затем сравни версии A и B в терминале.</p>
+          </div>
+          <span class="hub-chip">живой стенд · демо</span>
+        </div>
+        <div class="ai-stand" data-ai-stand="m03-03">
+          <figure class="ai-stand-media">
+            <img src="/assets/ai/ai-prompt-studio.png" alt="Карточки промптов и оценка по рубрике" width="1024" height="1024" loading="lazy" decoding="async">
+            <figcaption>Сборка промпта из блоков и оценка по рубрике.</figcaption>
+          </figure>
+          <div class="ai-stand-main">
+<div class="ai-prompt-compare" data-ai-widget="prompt-compare">
+              <div class="ai-prompt-checks" role="group" aria-label="Блоки промпта">
+                <label><input type="checkbox" data-ai-pblock="role" checked> Роль</label>
+                <label><input type="checkbox" data-ai-pblock="context" checked> Контекст</label>
+                <label><input type="checkbox" data-ai-pblock="task" checked> Задача</label>
+                <label><input type="checkbox" data-ai-pblock="limits"> Ограничения</label>
+                <label><input type="checkbox" data-ai-pblock="format" checked> Формат</label>
+                <label><input type="checkbox" data-ai-pblock="example"> Пример</label>
+              </div>
+              <div class="ai-prompt-preview">
+                <p class="ai-preview-kicker">собранный промпт · демо</p>
+                <pre data-ai-prompt-out></pre>
+              </div>
+              <div class="ai-rubric" aria-live="polite">
+                <div><span>Полнота</span><i data-ai-r="completeness" aria-hidden="true"></i><b>—</b></div>
+                <div><span>Точность</span><i data-ai-r="accuracy" aria-hidden="true"></i><b>—</b></div>
+                <div><span>Формат</span><i data-ai-r="format" aria-hidden="true"></i><b>—</b></div>
+                <div><span>Понятность</span><i data-ai-r="clarity" aria-hidden="true"></i><b>—</b></div>
+                <div class="ai-rubric-total"><span>Итого по рубрике</span><b data-ai-r="total">—</b></div>
+              </div>
+              <div class="ai-prompt-actions">
+                <button type="button" class="hn-btn hn-btn--ghost hn-btn--sm" data-ai-p-all>Включить все блоки</button>
+                <button type="button" class="hn-btn hn-btn--ghost hn-btn--sm" data-ai-p-min>Только задача</button>
+              </div>
+            </div>
+            <div class="ai-term" data-ai-term="m03-03">
+              <div class="ai-term-bar">
+                <span class="ai-term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="ai-term-title">bash · eval</span>
+                <button class="ai-term-reset" type="button" data-ai-term-reset>Сбросить</button>
+              </div>
+              <div class="ai-term-out" data-ai-term-out role="log" aria-live="polite" aria-label="Вывод терминала — учебная симуляция">
+            <p class="ai-term-line is-mut"># Оценка двух версий промпта по рубрике. Попробуй: python eval.py --prompt A</p>
+            <p class="ai-term-line ai-term-cmd">student@lab:~/prompts$ help</p>
+            <p class="ai-term-line">help — список команд стенда</p>
+              </div>
+              <form class="ai-term-form" data-ai-term-form>
+                <label class="ai-sr" for="ai-term-m03-03">Команда терминала</label>
+                <span class="ai-term-ps1" aria-hidden="true">$</span>
+                <input id="ai-term-m03-03" class="ai-term-input" data-ai-term-input type="text" autocomplete="off" spellcheck="false" placeholder="Введи команду, например: python eval.py --prompt B">
+                <button class="ai-term-run" type="submit">Выполнить</button>
+              </form>
+              <div class="ai-term-chips" role="group" aria-label="Быстрые команды">
+            <button type="button" class="ai-term-chip" data-ai-cmd="help">help</button>
+            <button type="button" class="ai-term-chip" data-ai-cmd="python eval.py --prompt A">python eval.py --prompt A</button>
+            <button type="button" class="ai-term-chip" data-ai-cmd="python eval.py --prompt B">python eval.py --prompt B</button>
+            <button type="button" class="ai-term-chip" data-ai-cmd="python eval.py --diff">python eval.py --diff</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="ai-stand-note">Рубрика и оценки в терминале — учебная демонстрация метода: критерии задаются до сравнения, а каждую оценку подкрепляют цитатой из ответа модели.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="hn-section hn-tone--ochre" id="assistant" aria-labelledby="assistant-title">
     <div class="hn-wrap">
       <div class="hn-panel">
         <div class="hn-head">
           <div>
-            <p class="hn-eyebrow">04 · ИИ-помощник</p>
+            <p class="hn-eyebrow">05 · ИИ-помощник</p>
             <h2 class="hn-h2" id="assistant-title">ИИ-помощник <span class="hn-mark">рядом</span></h2>
             <p class="hn-lede">Подойдёт любой доступный сервис — Алиса, DeepSeek, Qwen, Гигачат и другие. Проси объяснить и проверить, а ответ проверяй сам.</p>
           </div>
@@ -276,7 +350,7 @@
       <div class="hn-panel">
         <div class="hn-head">
           <div>
-            <p class="hn-eyebrow">05 · практика</p>
+            <p class="hn-eyebrow">06 · практика</p>
             <h2 class="hn-h2" id="practice-title">Практикум <span class="hn-mark">трека</span></h2>
             <p class="hn-lede">Проверь понимание, выполни задания по шагам с автопроверкой и пройди тренажёр. Ответы и прогресс сохраняются в этом браузере.</p>
           </div>
@@ -291,7 +365,7 @@
       <div class="hn-panel">
         <div class="hn-head">
           <div>
-            <p class="hn-eyebrow">06 · чек-лист</p>
+            <p class="hn-eyebrow">07 · чек-лист</p>
             <h2 class="hn-h2" id="check-title">Чек-лист <span class="hn-mark">сдачи</span></h2>
             <p class="hn-lede">Проверь результат по критериям и отметь освоенные компетенции. Если пункт не выполняется — вернись к теории или заданию.</p>
           </div>
@@ -326,7 +400,7 @@
       <div class="hn-panel">
         <div class="hn-head">
           <div>
-            <p class="hn-eyebrow">07 · дальше</p>
+            <p class="hn-eyebrow">08 · дальше</p>
             <h2 class="hn-h2" id="next-title">Куда двигаться <span class="hn-mark">дальше</span></h2>
             <p class="hn-lede">Можно перейти к следующему треку или открыть тот, что нужен для текущей задачи. Все треки курса — ниже.</p>
           </div>
@@ -408,5 +482,6 @@
 <script src="/assets/ai-lab.js?v=5a3b5384" defer></script>
 <script src="/assets/ai-engine.js?v=3dda212e" defer></script>
 <script src="/assets/global-search.js?v=eff88f52" defer></script>
+<script src="/assets/ai-stands.js?v=d7d0a26b" defer></script>
 </body>
 </html>

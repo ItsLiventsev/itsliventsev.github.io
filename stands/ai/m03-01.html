@@ -15,7 +15,7 @@
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/course.css?v=0bf188e1">
 <link rel="stylesheet" href="/assets/home-v19.css?v=6196bb78">
-<link rel="stylesheet" href="/assets/ai.css?v=cbb311d7">
+<link rel="stylesheet" href="/assets/ai.css?v=4f8bc881">
 <link rel="stylesheet" href="/assets/global-search.css?v=b0953ed3">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/stands/ai/m03-01.html">
@@ -131,6 +131,7 @@
       <a href="#why">Зачем</a>
       <a href="#route">Маршрут</a>
       <a href="#theory">Теория</a>
+      <a href="#stand">Стенд</a>
       <a href="#assistant">ИИ-помощник</a>
       <a href="#practice">Практика</a>
       <a href="#check">Чек-лист</a>
@@ -248,12 +249,77 @@
     </div>
   </section>
 
+  <section class="hn-section hn-tone--olive ai-stand-sec" id="stand" aria-labelledby="stand-title">
+    <div class="hn-wrap">
+      <div class="hn-panel">
+        <div class="hn-head">
+          <div>
+            <p class="hn-eyebrow">04 · интерактивный стенд</p>
+            <h2 class="hn-h2" id="stand-title">Стенд: <span class="hn-mark">порог решения и метрики</span></h2>
+            <p class="hn-lede">Потяни ползунок порога: матрица ошибок, precision, recall и F1 пересчитаются на учебной выборке из 20 примеров. Слева — кривые ошибки и точности по пяти эпохам обучения.</p>
+          </div>
+          <span class="hub-chip">живой стенд · демо</span>
+        </div>
+        <div class="ai-stand" data-ai-stand="m03-01">
+          <figure class="ai-stand-media">
+            <img src="/assets/ai/ai-model-training.jpg" alt="Кривые обучения модели и матрица ошибок" width="1024" height="1024" loading="lazy" decoding="async">
+            <figcaption>Кривые обучения, порог решения и матрица ошибок.</figcaption>
+          </figure>
+          <div class="ai-stand-main">
+<div class="ai-charts">
+              <div class="ai-chart">
+                <h3>Ошибка (loss) по эпохам</h3>
+                <svg viewBox="0 0 320 150" role="img" aria-label="График ошибки: 1.20, 0.82, 0.55, 0.38, 0.31 по эпохам 1–5">
+                  <line class="ai-chart-grid" x1="36" y1="124" x2="308" y2="124"></line>
+                  <line class="ai-chart-grid" x1="36" y1="16" x2="36" y2="124"></line>
+                  <text class="ai-chart-axis" x="4" y="30">1,2</text>
+                  <text class="ai-chart-axis" x="4" y="126">0</text>
+                  <text class="ai-chart-axis" x="34" y="143">1</text><text class="ai-chart-axis" x="102" y="143">2</text><text class="ai-chart-axis" x="170" y="143">3</text><text class="ai-chart-axis" x="238" y="143">4</text><text class="ai-chart-axis" x="306" y="143">5</text>
+                  <polyline class="ai-chart-line" points="36,28 104,58 172,80 240,94 308,99"></polyline>
+                </svg>
+                <div class="ai-legend"><span><i></i>loss · 1,20 → 0,31</span></div>
+              </div>
+              <div class="ai-chart">
+                <h3>Точность (accuracy) по эпохам</h3>
+                <svg viewBox="0 0 320 150" role="img" aria-label="График точности: 0.62, 0.74, 0.82, 0.87, 0.89 по эпохам 1–5">
+                  <line class="ai-chart-grid" x1="36" y1="124" x2="308" y2="124"></line>
+                  <line class="ai-chart-grid" x1="36" y1="16" x2="36" y2="124"></line>
+                  <text class="ai-chart-axis" x="10" y="22">1</text>
+                  <text class="ai-chart-axis" x="4" y="126">0</text>
+                  <text class="ai-chart-axis" x="34" y="143">1</text><text class="ai-chart-axis" x="102" y="143">2</text><text class="ai-chart-axis" x="170" y="143">3</text><text class="ai-chart-axis" x="238" y="143">4</text><text class="ai-chart-axis" x="306" y="143">5</text>
+                  <polyline class="ai-chart-line is-2" points="36,60 104,47 172,39 240,34 308,31"></polyline>
+                </svg>
+                <div class="ai-legend"><span><i class="is-2"></i>accuracy · 0,62 → 0,89</span></div>
+              </div>
+            </div>
+            <div class="ai-thresh" data-ai-widget="threshold">
+              <label for="ai-thr-m0301">Порог решения (вероятность «да»): <output data-ai-thr-out for="ai-thr-m0301">0,50</output></label>
+              <input id="ai-thr-m0301" type="range" min="10" max="90" step="5" value="50" data-ai-thr>
+              <div class="ai-metrics" aria-live="polite">
+                <div><span>Precision</span><b data-ai-m="precision">0,78</b></div>
+                <div><span>Recall</span><b data-ai-m="recall">0,70</b></div>
+                <div><span>F1</span><b data-ai-m="f1">0,74</b></div>
+              </div>
+              <table class="ai-conf">
+                <caption class="ai-sr">Матрица ошибок на учебной выборке из 20 примеров</caption>
+                <tr><th scope="col">Факт / прогноз</th><th scope="col">Модель: да</th><th scope="col">Модель: нет</th></tr>
+                <tr><th scope="row">На самом деле да</th><td data-ai-c="tp">7</td><td data-ai-c="fn">3</td></tr>
+                <tr><th scope="row">На самом деле нет</th><td data-ai-c="fp">2</td><td data-ai-c="tn">8</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p class="ai-stand-note">Кривые обучения и 20 примеров — учебный демонстрационный набор. Метрики precision, recall и F1 считаются по-настоящему: двигай порог и смотри, как меняется баланс ошибок.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="hn-section hn-tone--ochre" id="assistant" aria-labelledby="assistant-title">
     <div class="hn-wrap">
       <div class="hn-panel">
         <div class="hn-head">
           <div>
-            <p class="hn-eyebrow">04 · ИИ-помощник</p>
+            <p class="hn-eyebrow">05 · ИИ-помощник</p>
             <h2 class="hn-h2" id="assistant-title">ИИ-помощник <span class="hn-mark">рядом</span></h2>
             <p class="hn-lede">Подойдёт любой доступный сервис — Алиса, DeepSeek, Qwen, Гигачат и другие. Проси объяснить и проверить, а ответ проверяй сам.</p>
           </div>
@@ -276,7 +342,7 @@
       <div class="hn-panel">
         <div class="hn-head">
           <div>
-            <p class="hn-eyebrow">05 · практика</p>
+            <p class="hn-eyebrow">06 · практика</p>
             <h2 class="hn-h2" id="practice-title">Практикум <span class="hn-mark">трека</span></h2>
             <p class="hn-lede">Проверь понимание, выполни задания по шагам с автопроверкой и пройди тренажёр. Ответы и прогресс сохраняются в этом браузере.</p>
           </div>
@@ -291,7 +357,7 @@
       <div class="hn-panel">
         <div class="hn-head">
           <div>
-            <p class="hn-eyebrow">06 · чек-лист</p>
+            <p class="hn-eyebrow">07 · чек-лист</p>
             <h2 class="hn-h2" id="check-title">Чек-лист <span class="hn-mark">сдачи</span></h2>
             <p class="hn-lede">Проверь результат по критериям и отметь освоенные компетенции. Если пункт не выполняется — вернись к теории или заданию.</p>
           </div>
@@ -334,7 +400,7 @@
       <div class="hn-panel">
         <div class="hn-head">
           <div>
-            <p class="hn-eyebrow">07 · дальше</p>
+            <p class="hn-eyebrow">08 · дальше</p>
             <h2 class="hn-h2" id="next-title">Куда двигаться <span class="hn-mark">дальше</span></h2>
             <p class="hn-lede">Можно перейти к следующему треку или открыть тот, что нужен для текущей задачи. Все треки курса — ниже.</p>
           </div>
@@ -416,5 +482,6 @@
 <script src="/assets/ai-lab.js?v=5a3b5384" defer></script>
 <script src="/assets/ai-engine.js?v=3dda212e" defer></script>
 <script src="/assets/global-search.js?v=eff88f52" defer></script>
+<script src="/assets/ai-stands.js?v=d7d0a26b" defer></script>
 </body>
 </html>
