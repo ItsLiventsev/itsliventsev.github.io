@@ -34,6 +34,7 @@ function activeFor(rel) {
   if (rel === 'projects.html') return { href: '/projects.html', value: 'page' };
   if (rel.startsWith('projects/')) return { href: '/projects.html', value: 'true' };
   if (rel === 'feed.html') return { href: '/feed.html', value: 'page' };
+  if (rel.startsWith('feed/')) return { href: '/feed.html', value: 'true' };
   if (rel === 'archive.html') return { href: '/archive.html', value: 'page' };
   if (rel.startsWith('archive/')) return { href: '/archive.html', value: 'true' };
   if (rel === 'faq.html') return { href: '/faq.html', value: 'page' };

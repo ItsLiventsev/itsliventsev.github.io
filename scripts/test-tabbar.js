@@ -43,6 +43,7 @@ function expectedActive(file) {
   if (file === 'projects.html') return { href: '/projects.html', value: 'page' };
   if (file.startsWith('projects/')) return { href: '/projects.html', value: 'true' };
   if (file === 'feed.html') return { href: '/feed.html', value: 'page' };
+  if (file.startsWith('feed/')) return { href: '/feed.html', value: 'true' };
   if (file === 'archive.html') return { href: '/archive.html', value: 'page' };
   if (file.startsWith('archive/')) return { href: '/archive.html', value: 'true' };
   if (file === 'faq.html') return { href: '/faq.html', value: 'page' };

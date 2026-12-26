@@ -54,8 +54,12 @@ for (const match of mapNav.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
   if (!rel || rel.endsWith('/')) rel += 'index.html';
   mapPaths.add(rel);
 }
-const missingOnMap = locs.map(fileOf).filter(rel => !mapPaths.has(rel));
+const missingOnMap = locs.map(fileOf).filter(rel => !rel.startsWith('feed/') && !mapPaths.has(rel));
 assert.deepEqual(missingOnMap, [], 'человеческая карта не ссылается на страницы из sitemap.xml:\n  ' + missingOnMap.join('\n  '));
+const feedSubpages = locs.map(fileOf).filter(rel => rel.startsWith('feed/'));
+assert(feedSubpages.length >= 8, 'в sitemap должны попасть страницы ленты (пагинация, рубрики, теги, годы, записи), найдено ' + feedSubpages.length);
+const feedHub = read('feed.html');
+assert(feedHub.includes('/feed/page/2.html') && feedHub.includes('/feed/year/2026.html') && /\/feed\/tag\//.test(feedHub) && feedHub.includes('/feed/rubric/notes.html') && feedHub.includes('/feed/lenta-kak-ustroena.html'), 'feed.html: потеряны ссылки на пагинацию, теги, годы, рубрики или страницу записи');
 
 /* lastmod — только ISO-дата: «сегодня» из старой версии сборщика ломало сортировку
    и делало файл нестабильным. */
@@ -73,7 +77,7 @@ const allLinks = [...feed.matchAll(/<link>([^<]+)<\/link>/g)].map(match => match
 const externalLinks = allLinks.filter(url => !url.startsWith(SITE));
 assert(externalLinks.every(url => /^https:\/\//.test(url)), 'в ленте есть ссылки без https: ' + externalLinks.join(', '));
 const links = allLinks.filter(url => url.startsWith(SITE));
-const deadLinks = links.filter(url => !fs.existsSync(path.join(ROOT, fileOf(url))));
+const deadLinks = links.filter(url => !fs.existsSync(path.join(ROOT, fileOf(url.split('#')[0]))));
 assert.deepEqual(deadLinks, [], 'лента ссылается на удалённые страницы: ' + deadLinks.join(', '));
 assert(links.length >= 1, 'в ленте мало материалов: ' + links.length);
 

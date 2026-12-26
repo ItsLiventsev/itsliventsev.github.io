@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QDZAOj1RigshVNF+0yc8VzGi+5w174hZ4ECa+Zo0kS0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://itsliventsev.github.io; font-src 'self'; connect-src 'self' https://api.github.com https://github.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#000000");}}catch(e){}})();</script>
+<title>Как устроена «Лента»: рубрики и архивы · itsliventsev</title>
+<meta name="description" content="Разбор формата «Ленты»: зачем рубрики, как устроены страницы записей, теги, архив по годам и единый RSS.">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/home-v19.css?v=cf945b01">
+<link rel="stylesheet" href="/assets/feed.css?v=f7951f99">
+<link rel="stylesheet" href="/assets/global-search.css?v=6034332b">
+<link rel="alternate" type="application/rss+xml" title="Лента itsliventsev" href="/feed.xml">
+  <!-- SEO:AUTO:START -->
+  <link rel="canonical" href="https://itsliventsev.github.io/feed/lenta-kak-ustroena.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="https://itsliventsev.github.io/assets/apple-touch-icon.png">
+  <link rel="manifest" href="https://itsliventsev.github.io/site.webmanifest">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="itsliventsev">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Как устроена «Лента»: рубрики и архивы · itsliventsev">
+  <meta property="og:description" content="Разбор формата «Ленты»: зачем рубрики, как устроены страницы записей, теги, архив по годам и единый RSS.">
+  <meta property="og:url" content="https://itsliventsev.github.io/feed/lenta-kak-ustroena.html">
+  <meta property="og:image" content="https://itsliventsev.github.io/assets/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Как устроена «Лента»: рубрики и архивы · itsliventsev">
+  <meta name="twitter:description" content="Разбор формата «Ленты»: зачем рубрики, как устроены страницы записей, теги, архив по годам и единый RSS.">
+  <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Как устроена «Лента»: рубрики и архивы","description":"Разбор формата «Ленты»: зачем рубрики, как устроены страницы записей, теги, архив по годам и единый RSS.","url":"https://itsliventsev.github.io/feed/lenta-kak-ustroena.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://itsliventsev.github.io/feed/lenta-kak-ustroena.html"},"inLanguage":"ru-RU","author":{"@type":"Person","name":"itsliventsev","url":"https://itsliventsev.github.io/","sameAs":["https://github.com/ItsLiventsev"]},"publisher":{"@type":"Person","name":"itsliventsev"},"image":"https://itsliventsev.github.io/assets/og.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"лента","item":"https://itsliventsev.github.io/feed.html"},{"@type":"ListItem","position":3,"name":"Как устроена «Лента»: рубрики и архивы","item":"https://itsliventsev.github.io/feed/lenta-kak-ustroena.html"}]}</script>
+  <!-- SEO:AUTO:END -->
+</head>
+<body class="hn fd-page">
+<a class="hn-skip" href="#content">перейти к содержанию</a>
+<header class="hn-header" data-hn-header>
+  <div class="hn-wrap hn-header-inner">
+    <a class="hn-brand" href="/">itsliventsev</a>
+    <nav class="hn-nav" aria-label="Разделы сайта">
+      <a href="/stands/index.html">Практика</a>
+      <a href="/#how">Как учиться</a>
+      <a href="/explainers/index.html">Объяснения</a>
+      <a href="/projects.html">Проекты</a>
+      <a href="/feed.html" aria-current="true">Лента</a>
+    </nav>
+    <div class="hn-header-actions">
+      <a class="hn-btn hn-btn--accent hn-btn--sm hn-header-cta hn-tone--ink" href="/stands/index.html#universes">Начать учиться</a>
+      <button class="hn-iconbtn hn-theme" type="button" data-hn-theme aria-pressed="false" aria-label="Включить тёмную тему">
+        <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
+        <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
+      </button>
+      <button class="hn-iconbtn hn-menu-btn" type="button" data-hn-menu-open aria-expanded="false" aria-controls="hn-mobile" aria-label="Открыть меню">
+        <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
+    <a href="/stands/index.html">Практика <span aria-hidden="true">→</span></a>
+    <a href="/#how">Как учиться <span aria-hidden="true">→</span></a>
+    <a href="/explainers/index.html">Объяснения <span aria-hidden="true">→</span></a>
+    <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
+    <a href="/feed.html" aria-current="true">Лента <span aria-hidden="true">→</span></a>
+    <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
+      <a href="/archive.html">Архив</a>
+      <a href="/faq.html">Вопросы и ответы</a>
+      <a href="/about.html">О себе</a>
+    </div>
+    <a class="hn-btn hn-btn--accent hn-mobile-cta" href="/stands/index.html#universes">Начать учиться</a>
+  </nav>
+</header>
+    <main id="content">
+      <article class="fd-entry">
+        <header class="hn-section hn-band--surface hn-tone--steel fd-entry-hero">
+          <div class="hn-wrap">
+            <nav class="fd-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/feed.html">Лента</a><span aria-hidden="true">/</span><span aria-current="page">Как устроена «Лента»: рубрики и архивы</span></nav>
+            <p class="hn-eyebrow">Разборы</p>
+            <h1 class="hn-h2 fd-entry-title">Как устроена «Лента»: рубрики и архивы</h1>
+            <p class="hn-lede fd-lede">Разбор формата «Ленты»: зачем рубрики, как устроены страницы записей, теги, архив по годам и единый RSS.</p>
+            <p class="fd-entry-meta"><span>itsliventsev · мастер производственного обучения</span> · <a class="fd-link" href="/feed/year/2026.html"><time datetime="2026-12-26">26 декабря 2026</time></a> · <span>3 мин</span></p>
+            <div class="fd-entry-tags"><a class="fd-tag-link" href="/feed/tag/lenta.html">#лента</a> <a class="fd-tag-link" href="/feed/tag/sayt.html">#сайт</a> <a class="fd-tag-link" href="/feed/tag/razbor.html">#разбор</a></div>
+          </div>
+        </header>
+        <div class="hn-section fd-body">
+          <div class="hn-wrap fd-entry-layout">
+            <div class="fd-entry-cover fd-cover--steel" aria-hidden="true"><span class="fd-entry-cover-mark">РЗ</span></div>
+            <div class="fd-entry-body">
+<p>«Лента» — это хронология изменений учебной платформы и практики: обновления курсов и стендов, заметки о практике, разборы и проекты. Она не заменяет каталог «Материалов», а показывает, что изменилось и когда.</p>
+<h2 class="fd-entry-h2">Рубрики и теги</h2>
+<p>Четыре рубрики отвечают на вопрос «что это за запись»: обновление курса, заметка из практики, разбор или проект. Свободные теги уточняют тему: сети, ИИ, методика, инфраструктура. Каждый тег ведёт на отдельную страницу со всеми записями по теме.</p>
+<h2 class="fd-entry-h2">Страницы записей и архив</h2>
+<p>Короткие обновления раскрываются прямо в ленте — для них не нужна отдельная страница. Длинные материалы получают собственную страницу с якорем, обложкой, автором и временем чтения. Лента разбита на адресуемые страницы по 12 записей, а годовые страницы собирают всё за календарный год.</p>
+<h2 class="fd-entry-h2">Черновики, отложенная публикация и RSS</h2>
+<p>Записи ведутся в JSON-файле: у каждой есть статус и дата публикации. Черновики не попадают на сайт, а отложенные записи выходят в свой день после ежедневной пересборки. Единый RSS обновляется из того же источника, что и страница ленты.</p>
+<p>Связанные разделы: каталог PDF-инструкций, интерактивные объяснения и практика со стендами доступны из шапки и подвала сайта.</p>
+            </div>
+            <section class="fd-entry-related" aria-labelledby="fd-related-title"><h2 class="fd-entry-related-title" id="fd-related-title">Связанные разделы</h2><ul class="fd-related-list"><li><a class="fd-link" href="/articles.html">Материалы — каталог PDF-инструкций <span aria-hidden="true">→</span></a></li><li><a class="fd-link" href="/explainers/index.html">Объяснения — интерактивные модели <span aria-hidden="true">→</span></a></li></ul></section>
+            <p class="fd-entry-back"><a class="fd-link" href="/feed.html">← Вся лента</a></p>
+          </div>
+        </div>
+      </article>
+    </main>
+<footer class="hn-footer">
+  <div class="hn-wrap">
+    <div class="hn-footer-grid">
+      <div class="hn-footer-brand">
+        <a class="hn-brand" href="/">itsliventsev</a>
+        <p>Учебная платформа и портфолио: практика, объяснения, заметки и проекты в одном месте.</p>
+      </div>
+      <nav aria-label="Учёба">
+        <p class="hn-footer-caption">учёба</p>
+        <ul>
+          <li><a href="/stands/index.html">Практика</a></li>
+          <li><a href="/explainers/index.html">Объяснения</a></li>
+          <li><a href="/stands/glossary.html">Словарь</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Контент">
+        <p class="hn-footer-caption">контент</p>
+        <ul>
+          <li><a href="/feed.html">Лента</a></li>
+          <li><a href="/articles.html">Материалы</a></li>
+          <li><a href="/archive.html">Архив</a></li>
+          <li><a href="/projects.html">Проекты</a></li>
+          <li><a href="/about.html">О себе</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Служебные страницы">
+        <p class="hn-footer-caption">служебное</p>
+        <ul>
+          <li><a href="/faq.html">Вопросы и ответы</a></li>
+          <li><a href="/sitemap.html">Карта сайта</a></li>
+          <li><a href="/privacy.html">Политика ПДн</a></li>
+          <li><a href="/admin.html" rel="nofollow">Панель преподавателя</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hn-footer-bottom">
+      <span>© 2026 itsliventsev — мастер производственного обучения</span>
+      <time data-footer-updated></time>
+    </div>
+  </div>
+</footer>
+<script src="/assets/home-v19.js?v=9c714839" defer></script>
+<script src="/assets/sw-register.js?v=2f0015de" defer></script>
+<script src="/assets/global-search.js?v=eb198c57" defer></script>
+</body>
+</html>

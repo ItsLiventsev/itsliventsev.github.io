@@ -73,6 +73,7 @@ function loadPostDates() {
   const feedFile = path.join(ROOT, 'assets/data/feed.json');
   if (fs.existsSync(feedFile)) {
     for (const entry of JSON.parse(readRepo('assets/data/feed.json')).entries || []) {
+      if (entry.status === 'draft' || (entry.publishAt && Date.parse(entry.publishAt) > Date.now())) continue;
       if (!entry.url || !entry.url.startsWith('/') || !entry.date) continue;
       const rel = entry.url.slice(1).replace(/[?#].*$/, '');
       if (!map.has(rel)) map.set(rel, { date: String(entry.date), tags: entry.tags || [], type: entry.type || '' });
@@ -105,13 +106,15 @@ function pageInfo(rel, html) {
   if (dir === 'blog') { type = 'article'; schema = 'BlogPosting'; }
   else if (dir === 'articles' || dir === 'archive' || rel.startsWith('projects/')) {
     type = 'article'; schema = 'Article';
+  } else if (dir === 'feed' && /^feed\/[a-z0-9-]+\.html$/.test(rel)) {
+    type = 'article'; schema = 'Article';
   } else if (dir === 'stands' && rel !== 'stands/index.html') {
     type = 'article'; schema = 'Article'; // лабораторный стенд — материал-инструкция
   } else if (rel === 'index.html') { schema = 'Home'; }
 
   // Хлебные крошки
-  const sectionUrls = { blog: '/blog.html', articles: '/articles.html', archive: '/archive.html', projects: '/projects.html' };
-  const sectionNames = { blog: 'заметки', articles: 'статьи', archive: 'архив', projects: 'проекты' };
+  const sectionUrls = { blog: '/blog.html', articles: '/articles.html', archive: '/archive.html', projects: '/projects.html', feed: '/feed.html' };
+  const sectionNames = { blog: 'заметки', articles: 'статьи', archive: 'архив', projects: 'проекты', feed: 'лента' };
   const crumbs = [{ name: 'главная', url: SITE_URL + '/' }];
   if (rel === 'feed.html') {
     crumbs.push({ name: 'лента', url: abs(rel) });
@@ -370,7 +373,9 @@ const feedItems = loadFeed().entries.map((entry) => ({
   title: entry.title,
   desc: entry.excerpt || '',
   date: entry.date.raw,
-  url: /^https?:\/\//i.test(entry.url) ? entry.url : SITE_URL + entry.url,
+  url: entry.external || /^https?:\/\//i.test(entry.url)
+    ? entry.url
+    : SITE_URL + (entry.url || entry.pageUrl || (entry.page === 1 ? '/feed.html#' + entry.id : '/feed/page/' + entry.page + '.html#' + entry.id)),
   categories: entry.tags || [],
 }));
 const rss = ['<?xml version="1.0" encoding="UTF-8"?>',

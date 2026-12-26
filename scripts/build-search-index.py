@@ -108,6 +108,7 @@ def category_for(path):
     if p.startswith('stands/ops/'): return 'ДатаПолис · учебная практика'
     if p.startswith('stands/'): return 'СетьПолис · учебная практика'
     if p.startswith('archive/'): return 'База знаний · архив'
+    if p.startswith('feed/'): return 'Лента'
     if p.startswith('articles/'): return 'Статьи'
     if p.startswith('blog/'): return 'Заметки'
     if p.startswith('projects/'): return 'Проекты'

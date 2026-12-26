@@ -44,8 +44,9 @@ const materialPages = contentPages.filter(file => file === 'blog/materials.html'
 const knowledgePages = contentPages.filter(file => (file === 'blog/topics.html'
   || /^blog\/topics\/[a-z-]+\.html$/.test(file) || /^blog\/[a-z0-9-]+\.html$/.test(file))
   && file !== 'blog/materials.html');
-ok(contentPages.length === 94 + knowledgePages.length + materialPages.length,
-  'ожидалось ' + (93 + knowledgePages.length + materialPages.length)
+const feedSubpages = contentPages.filter(file => file.startsWith('feed/'));
+ok(contentPages.length === 94 + feedSubpages.length + knowledgePages.length + materialPages.length,
+  'ожидалось ' + (94 + feedSubpages.length + knowledgePages.length + materialPages.length)
   + ' контентных HTML-страниц, получено ' + contentPages.length);
 ok(stands.length === 62, 'ожидалось 62 учебных маршрута, получено ' + stands.length);
 ok(exists('assets/offline.html'), 'нет автономной страницы для офлайн-перехода');
@@ -85,7 +86,7 @@ for (const file of contentPages) {
      своих токенах и своей шапке; общий shell подключается только ради поиска. */
   const isArtV23 = file.startsWith('articles/') && source.includes('/assets/articles.css');
   const isMaterialsV19 = file === 'articles.html' && source.includes('/assets/materials.css');
-  const isFeedV19 = file === 'feed.html' && source.includes('/assets/feed.css');
+  const isFeedV19 = (file === 'feed.html' || file.startsWith('feed/')) && source.includes('/assets/feed.css');
   /* Раздел проектов (v24) — третий самостоятельный слой после главной и статей:
      витрина проектов, кейсы, каталог объяснений, словарь и архив живут на
      assets/projects.css, со своей шапкой, темой, меню и подвалом. */
@@ -402,7 +403,9 @@ for (const file of ['projects.html']) {
   ok(exists('assets/materials.css') && exists('assets/materials.js'), 'нет слоя или скрипта материалов');
   const feedPage = read('feed.html');
   ok(feedPage.includes('/assets/feed.css') && feedPage.includes('/assets/feed-page.js'), 'feed.html: нет слоя или скрипта ленты');
-  ok(feedPage.includes('data-feed-list') && feedPage.includes('data-feed-filter') && feedPage.includes('data-feed-query') && feedPage.includes('data-feed-more'), 'feed.html: нет контракта фильтра, поиска и порций ленты');
+  ok(feedPage.includes('data-feed-list') && feedPage.includes('data-feed-filter') && feedPage.includes('data-feed-query') && feedPage.includes('data-feed-pager'), 'feed.html: нет контракта фильтра, поиска и пагинации ленты');
+  ok(exists('feed/page/2.html') && exists('feed/lenta-kak-ustroena.html') && exists('feed/tag/seti.html') && exists('feed/year/2024.html') && exists('feed/rubric/notes.html'), 'лента: нет статических страниц пагинации, записей, рубрик, тегов или годов');
+  ok(feedPage.includes('href="/feed/page/2.html"') && feedPage.includes('href="/feed/year/2026.html"') && feedPage.includes('href="/feed/tag/sayt.html"') && feedPage.includes('href="/feed/rubric/notes.html"'), 'feed.html: потеряны ссылки на пагинацию, годы, теги или рубрики');
   ok(feedPage.includes('/feed.xml') || feedPage.includes('application/rss+xml'), 'feed.html: нет ссылки на RSS');
   ok(!read('assets/home-v19.css').includes('.hn-mobile a:not(.hn-btn) {') || read('assets/home-v19.css').includes('.hn-mobile-extra'), 'home-v19.css: мобильное меню без группы дополнительных разделов');
   const feedSource = read('articles.html');

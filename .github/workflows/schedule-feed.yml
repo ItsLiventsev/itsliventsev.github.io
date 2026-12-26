@@ -1,0 +1,59 @@
+name: schedule-feed
+
+# Пересобирает «Ленту» по расписанию: отложенные записи (publishAt) выходят
+# в назначенный день, а страницы рубрик, тегов, годов и RSS остаются актуальными.
+on:
+  schedule:
+    - cron: '15 0 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: main-commits
+  cancel-in-progress: false
+
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+
+      - name: Setup Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405 # v6.2.0
+        with:
+          python-version: '3.12'
+
+      - name: Rebuild feed pages, SEO, search index and RSS
+        run: |
+          node scripts/build-feed.js
+          node scripts/build-seo.js
+          node scripts/build-asset-tokens.js --write
+          node scripts/build-search-index.py --check >/dev/null 2>&1 || python scripts/build-search-index.py
+
+      - name: Commit the update
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --staged --quiet; then
+            echo "Лента не изменилась"
+            exit 0
+          fi
+          git commit -m "chore(feed): плановая пересборка ленты"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "Лента обновлена (попытка $attempt)"
+              exit 0
+            fi
+            echo "push отклонён, перебазируемся (попытка $attempt)"
+            git pull --rebase origin main
+          done
+          echo "::error::не удалось отправить обновление ленты после трёх попыток"
+          exit 1

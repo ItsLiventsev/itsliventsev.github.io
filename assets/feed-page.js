@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Лента · поиск, фильтры по типу и тегам, порции по 12 записей.
-   Без JS страница показывает все записи: скрипт только улучшает просмотр.
+   Лента · поиск и фильтры по рубрикам и тегам на текущей странице.
+   Без JS страница показывает все записи своей порции: скрипт только улучшает просмотр.
    ========================================================================== */
 (function () {
   'use strict';
@@ -19,17 +19,14 @@
   var clear = doc.querySelector('[data-feed-clear]');
   var status = doc.querySelector('[data-feed-status]');
   var empty = doc.querySelector('[data-feed-empty]');
-  var more = doc.querySelector('[data-feed-more]');
-  var PAGE_SIZE = 12;
-
-  var state = { type: 'all', tag: 'all', query: '', shown: PAGE_SIZE };
+  var state = { rubric: 'all', tag: 'all', query: '' };
 
   function norm(value) {
     return String(value || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
   }
 
   function matches(item, q) {
-    if (state.type !== 'all' && item.getAttribute('data-feed-type') !== state.type) return false;
+    if (state.rubric !== 'all' && item.getAttribute('data-feed-rubric') !== state.rubric) return false;
     if (state.tag !== 'all') {
       var itemTags = (item.getAttribute('data-feed-tags') || '').split('|');
       if (itemTags.indexOf(state.tag) === -1) return false;
@@ -40,85 +37,63 @@
 
   function syncPressed() {
     chips.forEach(function (chip) {
-      chip.setAttribute('aria-pressed', chip.getAttribute('data-feed-filter') === state.type ? 'true' : 'false');
+      chip.setAttribute('aria-pressed', chip.getAttribute('data-feed-filter') === state.rubric ? 'true' : 'false');
     });
     tags.forEach(function (tag) {
       tag.setAttribute('aria-pressed', tag.getAttribute('data-feed-tag') === state.tag ? 'true' : 'false');
     });
   }
 
-  function render(resetPagination) {
-    if (resetPagination) state.shown = PAGE_SIZE;
+  function render() {
     var q = norm(query ? query.value : '');
     state.query = q;
     var matched = 0;
-    var matchedSet = new Set();
     items.forEach(function (item) {
-      if (matches(item, q)) {
-        matched += 1;
-        matchedSet.add(item);
-      }
-    });
-
-    var visibleInPage = 0;
-    items.forEach(function (item) {
-      var ok = matchedSet.has(item);
-      if (ok && visibleInPage < state.shown) {
-        visibleInPage += 1;
-        item.hidden = false;
-      } else {
-        item.hidden = true;
-      }
+      var ok = matches(item, q);
+      item.hidden = !ok;
+      if (ok) matched += 1;
     });
 
     months.forEach(function (month) {
-      var monthItems = Array.prototype.slice.call(month.querySelectorAll('[data-feed-item]'));
-      var visible = monthItems.filter(function (item) { return !item.hidden; }).length;
+      var visible = Array.prototype.slice.call(month.querySelectorAll('[data-feed-item]')).filter(function (item) {
+        return !item.hidden;
+      }).length;
       month.hidden = visible === 0;
       var count = month.querySelector('[data-feed-month-count]');
       if (count) count.textContent = String(visible);
     });
 
-    var filtered = q !== '' || state.type !== 'all' || state.tag !== 'all';
+    var filtered = q !== '' || state.rubric !== 'all' || state.tag !== 'all';
     if (status) {
-      if (!matched) {
-        status.textContent = filtered ? 'Ничего не найдено' : 'Всего записей: ' + items.length;
-      } else if (filtered) {
-        status.textContent = 'Найдено: ' + matched + ' из ' + items.length + (matched > visibleInPage ? ' · показано: ' + visibleInPage : '');
-      } else {
-        status.textContent = 'Показано: ' + visibleInPage + ' из ' + items.length;
-      }
+      if (!matched) status.textContent = filtered ? 'Ничего не найдено' : 'Всего записей: ' + items.length;
+      else if (filtered) status.textContent = 'Найдено: ' + matched + ' из ' + items.length;
+      else status.textContent = 'Показано: ' + items.length + ' из ' + items.length;
     }
     if (empty) empty.hidden = matched !== 0;
     if (clear) clear.hidden = q === '';
-    if (more) {
-      var remaining = matched - visibleInPage;
-      more.hidden = remaining <= 0;
-      if (remaining > 0) more.textContent = 'Показать ещё (' + remaining + ')';
-    }
   }
 
   if (query) {
-    query.addEventListener('input', function () { render(true); });
+    query.addEventListener('input', render);
     query.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' && query.value) {
         query.value = '';
-        render(true);
+        render();
       }
     });
   }
   if (clear) {
     clear.addEventListener('click', function () {
       if (query) query.value = '';
-      render(true);
+      render();
       if (query) query.focus();
     });
   }
   chips.forEach(function (chip) {
     chip.addEventListener('click', function () {
-      state.type = chip.getAttribute('data-feed-filter') || 'all';
+      state.rubric = chip.getAttribute('data-feed-filter') || 'all';
       syncPressed();
-      render(true);
+      render();
     });
   });
   tags.forEach(function (tag) {
@@ -126,17 +101,10 @@
       var value = tag.getAttribute('data-feed-tag') || 'all';
       state.tag = state.tag === value ? 'all' : value;
       syncPressed();
-      render(true);
+      render();
     });
   });
-  if (more) {
-    more.addEventListener('click', function () {
-      state.shown += PAGE_SIZE;
-      render(false);
-      if (!more.hidden) more.focus();
-    });
-  }
 
   syncPressed();
-  render(true);
+  render();
 })();

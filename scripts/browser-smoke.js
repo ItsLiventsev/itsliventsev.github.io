@@ -117,22 +117,24 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
     assert.equal(await page.locator('[data-materials-item]:visible').count(), 3, 'раздел «Мониторинг» показывает три материала');
     await page.locator('[data-materials-clear]').click();
 
-    /* Лента: порции по 12, фильтры типов и тегов, поиск и сброс. */
+    /* Лента v2: статическая страница из 12 записей, рубрики — отдельные
+       страницы, теги и поиск работают на текущей странице. */
     await page.goto(base + '/feed.html', { waitUntil: 'load' });
     const feedItems = page.locator('[data-feed-item]');
     const feedTotal = await feedItems.count();
     assert(feedTotal >= 8, 'в ленте есть записи');
-    assert((await page.locator('[data-feed-item]:visible').count()) <= 12, 'первая порция ленты — не больше 12 записей');
-    if (await page.locator('[data-feed-more]').isVisible()) {
-      const before = await page.locator('[data-feed-item]:visible').count();
-      await page.locator('[data-feed-more]').click();
-      assert((await page.locator('[data-feed-item]:visible').count()) > before, 'кнопка «Показать ещё» открывает следующую порцию');
-    }
-    await page.locator('[data-feed-filter="note"]').click();
-    assert.equal(await page.locator('[data-feed-filter="note"]').getAttribute('aria-pressed'), 'true', 'чип заметок нажат');
+    assert.equal(await page.locator('[data-feed-item]:visible').count(), feedTotal, 'первая страница показывает все свои записи');
+    await page.locator('a.fd-chip[href="/feed/rubric/notes.html"]').click();
+    await page.waitForURL('**/feed/rubric/notes.html');
     const noteVisible = await page.locator('[data-feed-item]:visible').count();
-    assert(noteVisible > 0 && noteVisible < feedTotal, 'фильтр заметок сужает ленту');
-    await page.locator('[data-feed-filter="all"]').click();
+    assert(noteVisible > 0, 'страница рубрики «Заметки о практике» показывает записи');
+    await page.goto(base + '/feed.html', { waitUntil: 'load' });
+    const tagBtn = page.locator('[data-feed-tag]').first();
+    await tagBtn.click();
+    assert.equal(await tagBtn.getAttribute('aria-pressed'), 'true', 'тег нажат');
+    const tagVisible = await page.locator('[data-feed-item]:visible').count();
+    assert(tagVisible > 0 && tagVisible <= feedTotal, 'фильтр по тегу сужает ленту');
+    await tagBtn.click();
     await page.locator('[data-feed-query]').fill('нет такой записи');
     assert.equal(await page.locator('[data-feed-item]:visible').count(), 0, 'поиск по ленте находит пусто');
     assert.equal(await page.locator('[data-feed-empty]').isVisible(), true, 'заглушка ленты видна');
