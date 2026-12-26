@@ -25,6 +25,8 @@ const WINDOW_DAYS = 30;
 const MAX_PAGES = 4;
 const PER_PAGE = 100;
 const COMMITS_KEPT = 60;
+const RELEASES_KEPT = 20;
+const TAGS_KEPT = 20;
 // Содержательные коммиты: merge-ветки и служебные сборки индексов не считаем,
 // иначе график показывает работу бота, а не правки сайта.
 const BOT_LOGINS = ['github-actions[bot]', 'dependabot[bot]'];
@@ -119,14 +121,56 @@ function buildDays(commits) {
   return days;
 }
 
+async function collectReleases() {
+  const batch = await getJson('https://api.github.com/repos/' + OWNER + '/' + REPO + '/releases?per_page=' + RELEASES_KEPT);
+  if (!Array.isArray(batch)) throw new Error('неожиданный ответ API releases');
+  return batch.filter(release => release && !release.draft).map(release => ({
+    tag: String(release.tag_name || '').trim(),
+    name: String(release.name || '').trim(),
+    date: String(release.published_at || release.created_at || '').slice(0, 10),
+    url: String(release.html_url || ''),
+    body: String(release.body || '').replace(/\s+/g, ' ').trim().slice(0, 280),
+    prerelease: release.prerelease === true
+  })).filter(release => release.tag && /^\d{4}-\d{2}-\d{2}$/.test(release.date) && /^https:\/\/github\.com\//.test(release.url));
+}
+
+async function collectTags() {
+  const batch = await getJson('https://api.github.com/repos/' + OWNER + '/' + REPO + '/tags?per_page=' + TAGS_KEPT);
+  if (!Array.isArray(batch)) throw new Error('неожиданный ответ API tags');
+  return batch.map(tag => ({
+    tag: String(tag && tag.name || '').trim(),
+    sha: String(tag && tag.commit && tag.commit.sha || '')
+  })).filter(tag => tag.tag && tag.sha);
+}
+
 (async () => {
   try {
+    const previous = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
+    const previousData = previous ? JSON.parse(previous) : null;
     const { commits, truncated } = await collect();
     const items = commits
       .filter(commit => isWork(commit, String(commit.commit?.message || '').split('\n')[0].trim()))
       .map(normalize)
       .filter(item => item.date);
     const days = buildDays(items);
+    let releases = Array.isArray(previousData && previousData.releases) ? previousData.releases : [];
+    try { releases = await collectReleases(); } catch (error) { console.error('activity: релизы недоступны — ' + error.message); }
+    let tagsRaw = null;
+    try { tagsRaw = await collectTags(); } catch (error) { console.error('activity: теги недоступны — ' + error.message); }
+    let tags = Array.isArray(previousData && previousData.tags) ? previousData.tags : [];
+    if (tagsRaw) {
+      const byFull = new Map(items.map(item => [item.full, item]));
+      tags = tagsRaw.map(tag => {
+        const item = byFull.get(tag.sha) || items.find(entry => entry.full.startsWith(tag.sha) || tag.sha.startsWith(entry.full));
+        if (!item) return null;
+        return {
+          tag: tag.tag,
+          sha: item.sha,
+          date: item.date.slice(0, 10),
+          url: 'https://github.com/' + OWNER + '/' + REPO + '/tree/' + encodeURIComponent(tag.tag)
+        };
+      }).filter(Boolean).slice(0, TAGS_KEPT);
+    }
     const payload = {
       generated: new Date().toISOString(),
       repo: OWNER + '/' + REPO,
@@ -135,15 +179,17 @@ function buildDays(commits) {
       total: items.length,
       truncated,
       days,
+      releases,
+      tags,
       commits: items.slice(0, COMMITS_KEPT).map(({ full, ...rest }) => rest),
     };
     fs.mkdirSync(path.dirname(OUT), { recursive: true });
     const next = JSON.stringify(payload, null, 2) + '\n';
-    const previous = fs.existsSync(OUT) ? fs.readFileSync(OUT, 'utf8') : '';
-    const previousData = previous ? JSON.parse(previous) : null;
     const sameCommits = previousData
       && JSON.stringify(previousData.commits) === JSON.stringify(payload.commits)
-      && JSON.stringify(previousData.days) === JSON.stringify(payload.days);
+      && JSON.stringify(previousData.days) === JSON.stringify(payload.days)
+      && JSON.stringify(previousData.releases || []) === JSON.stringify(payload.releases)
+      && JSON.stringify(previousData.tags || []) === JSON.stringify(payload.tags);
     if (sameCommits) {
       // Освежаем только отметку времени, чтобы файл не шумел в диффе.
       payload.generated = previousData.generated;
@@ -152,7 +198,7 @@ function buildDays(commits) {
       return;
     }
     fs.writeFileSync(OUT, next);
-    console.log('activity: ' + payload.total + ' коммитов за ' + WINDOW_DAYS + ' дней, файл ' + path.relative(process.cwd(), OUT));
+    console.log('activity: ' + payload.total + ' коммитов, ' + releases.length + ' релизов, ' + tags.length + ' тегов за ' + WINDOW_DAYS + ' дней, файл ' + path.relative(process.cwd(), OUT));
   } catch (error) {
     console.error('activity: ' + error.message);
     if (fs.existsSync(OUT)) {

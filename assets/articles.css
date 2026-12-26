@@ -132,7 +132,7 @@ body.hn *::after { box-sizing: border-box; }
 :where(body.hn) :where(a) { color: inherit; text-decoration: none; }
 :where(body.hn) :where(button) { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 :where(body.hn) :where(input) { font: inherit; color: inherit; }
-body.hn :focus-visible { outline: 2.5px solid var(--hn-focus); outline-offset: 3px; border-radius: 6px; }
+body.hn :focus-visible { outline: 2.5px solid var(--hn-focus, currentColor); outline-offset: 2px; }
 body.hn ::selection { background: var(--hn-ink); color: var(--hn-bg); }
 body.hn section[id], body.hn [id="contact"] { scroll-margin-top: 84px; }
 
@@ -211,7 +211,7 @@ body.hn section[id], body.hn [id="contact"] { scroll-margin-top: 84px; }
 .art-btn--ghost { border-color: var(--hn-line-2); color: var(--hn-ink); background: var(--hn-surface); }
 .art-btn--ghost:hover { border-color: var(--hn-ink); background: var(--hn-bg); }
 .art-btn--lg { min-height: 56px; padding: 14px 28px; font-size: 1.0625rem; border-radius: 16px; }
-.art-btn--sm { min-height: 40px; padding: 8px 16px; font-size: 14px; border-radius: 12px; }
+.art-btn--sm { min-height: 44px; padding: 8px 16px; font-size: 14px; border-radius: 12px; }
 
 /* ——— Шапка раздела: своя, как у главной — липкая, светлая, стеклянная ——— */
 .art-header {
@@ -660,10 +660,17 @@ html[data-theme="dark"] body.hn {
 }
 
 /* ——— Навигационная цепочка ——— */
-.art-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 13px; color: var(--hn-muted); }
-.art-crumbs a { display: inline-flex; align-items: center; min-height: 28px; padding: 2px 6px; margin: -2px -6px; border-radius: 8px; color: var(--hn-ink-2); font-weight: 500; }
+.art-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; font-family: var(--hn-mono, monospace); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--hn-muted); }
+.art-crumbs a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; color: var(--hn-ink-2); text-decoration: none; }
 .art-crumbs a:hover { color: var(--hn-ink); text-decoration: underline; text-underline-offset: 3px; }
 .art-crumbs span[aria-hidden="true"] { color: var(--hn-line-2); }
+.art-prevnext { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--hn-line); }
+.art-prevnext-link { display: grid; gap: 4px; min-height: 44px; padding: 12px 14px; border: 1px solid var(--hn-line); border-radius: 14px; background: var(--hn-surface); color: var(--hn-ink); text-decoration: none; transition: border-color .15s var(--hn-ease), transform .15s var(--hn-ease); }
+.art-prevnext-link:hover { border-color: var(--hn-ink); }
+.art-prevnext-link:active { transform: translateY(1px); }
+.art-prevnext-link--next { text-align: right; grid-column: 2; }
+.art-prevnext-label { font-family: var(--hn-mono, monospace); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--hn-muted); }
+.art-prevnext-title { font-family: var(--hn-display); font-size: 15px; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
 
 /* ——— Обложка статьи: заголовок и паспорт в правой колонке ——— */
 .art-cover { background: transparent; }
@@ -992,6 +999,8 @@ html[data-theme="dark"] body.hn {
   .art-section-label { flex-wrap: wrap; }
   .art-idea { grid-template-columns: minmax(0, 1fr); }
   .art-note { font-size: 14px; }
+  .art-prevnext { grid-template-columns: 1fr; }
+  .art-prevnext-link--next { grid-column: auto; text-align: left; }
 }
 
 /* ——— 3D на десктопе: наклон сцены за указателем ——— */
@@ -1036,7 +1045,7 @@ body.hn.art-page .art-title, body.hn.art-page .art-cover-title { font-size: clam
 .art-store-link { color: inherit; text-decoration: none; }
 .art-store-link::after { content: ""; position: absolute; inset: 0; border-radius: 18px; }
 .art-store-link:focus-visible { outline: none; }
-.art-store-link:focus-visible::after { outline: 2.5px solid var(--hn-focus); outline-offset: 3px; }
+.art-store-link:focus-visible::after { outline: 2.5px solid var(--hn-focus); outline-offset: 2px; }
 .art-store-card:hover .art-store-title { color: var(--hn-tone); }
 .art-store-desc { margin: 0; font-size: 13.5px; line-height: 1.48; color: var(--hn-muted); }
 .art-store-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 9px; margin: 2px 0 0; font-size: 12px; color: var(--hn-ink-2); }

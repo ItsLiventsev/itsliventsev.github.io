@@ -1,0 +1,65 @@
+name: notify
+
+# Уведомления о сбоях деплоя/сборки (issue в репозитории) и еженедельный дайджест изменений.
+on:
+  workflow_run:
+    workflows:
+      - site-checks
+      - Deploy static site to Pages
+      - activity
+      - post-index
+      - schedule-feed
+    types: [completed]
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: notify
+  cancel-in-progress: false
+
+jobs:
+  incident:
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.head_branch == 'main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open or update failure issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          WF_NAME: ${{ github.event.workflow_run.name }}
+          RUN_URL: ${{ github.event.workflow_run.html_url }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          title="Сбой: $WF_NAME"
+          existing=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')
+          body=$(printf 'Workflow: %s\nКоммит: %s\nRun: %s\nID запуска: %s\nВремя: %s UTC' "$WF_NAME" "$SHA" "$RUN_URL" "$RUN_ID" "$(date -u +%FT%TZ)")
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "$title" --body "$body"
+          fi
+
+  digest:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Build weekly digest
+        run: node scripts/build-digest.js --days 7 --out "$RUNNER_TEMP/digest.md"
+      - name: Summarize in Actions
+        run: cat "$RUNNER_TEMP/digest.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish digest issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          title="Дайджест изменений: $(date -u +%F)"
+          gh issue create --title "$title" --body-file "$RUNNER_TEMP/digest.md"

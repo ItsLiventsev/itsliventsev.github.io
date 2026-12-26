@@ -359,6 +359,23 @@ ${feedListHtml(entries, tagMap)}
   return pageShell({ title, description, main, active: { href: '/feed.html', value: 'true' } });
 }
 
+function entryHref(entry, feed) {
+  if (entry.pageUrl) return entry.pageUrl;
+  const index = feed.entries.findIndex((item) => item.id === entry.id);
+  const page = index >= 0 ? Math.floor(index / PAGE_SIZE) + 1 : 1;
+  return (page > 1 ? `/feed/page/${page}.html` : '/feed.html') + '#' + entry.id;
+}
+
+function prevNextHtml(entry, feed) {
+  const index = feed.entries.findIndex((item) => item.id === entry.id);
+  if (index < 0) return '';
+  const older = feed.entries[index + 1] || null;
+  const newer = feed.entries[index - 1] || null;
+  if (!older && !newer) return '';
+  const item = (target, dir, rel, label) => `<a class="fd-prevnext-link fd-prevnext-link--${dir}" href="${attr(entryHref(target, feed))}" rel="${rel}"><span class="fd-prevnext-label">${label}</span><span class="fd-prevnext-title">${esc(target.title)}</span></a>`;
+  return `<nav class="fd-prevnext" aria-label="Соседние записи">${older ? item(older, 'prev', 'prev', '← Предыдущая запись') : '<span></span>'}${newer ? item(newer, 'next', 'next', 'Следующая запись →') : ''}</nav>`;
+}
+
 function entryPage(entry, feed, tagMap) {
   const title = `${entry.title} · itsliventsev`;
   const description = entry.excerpt;
@@ -390,6 +407,7 @@ function entryPage(entry, feed, tagMap) {
 ${entry.body.map(blockHtml).join('\n')}
             </div>
             ${related}
+            ${prevNextHtml(entry, feed)}
             <p class="fd-entry-back"><a class="fd-link" href="/feed.html">← Вся лента</a></p>
           </div>
         </div>

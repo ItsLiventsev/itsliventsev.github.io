@@ -24,6 +24,10 @@ jobs:
           python3 scripts/build-search-index.py --check
           node scripts/build-related-css.js --check
           node scripts/build-critical-css.js --check
+          node scripts/build-article-nav.js --check
+          node scripts/test-releases.js
+          node scripts/test-reachability.js
+          node scripts/test-docs-tree.js
           node scripts/regression-static.js
           node scripts/runtime-smoke.js
           node scripts/test-service-worker.js
@@ -56,6 +60,7 @@ jobs:
         run: |
           node scripts/test-activity.js
           node scripts/test-search.js
+          node scripts/test-global-search.js
           node scripts/test-feed.js
           node scripts/test-reading.js
           node scripts/test-catalog.js
@@ -84,7 +89,7 @@ jobs:
             if curl -fsS http://127.0.0.1:8000/ > /dev/null; then break; fi
             sleep 1
           done
-          for test in browser-critical browser-lcp browser-smoke browser-reading browser-faq; do
+          for test in browser-critical browser-lcp browser-smoke browser-reading browser-faq browser-design-audit browser-visual; do
             if node "scripts/$test.js" > "$RUNNER_TEMP/$test.log" 2>&1; then
               cat "$RUNNER_TEMP/$test.log"
             else

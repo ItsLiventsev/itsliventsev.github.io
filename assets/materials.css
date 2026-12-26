@@ -17,7 +17,7 @@
   margin-bottom: 14px; font-family: var(--hn-mono, monospace); font-size: 11px;
   letter-spacing: .06em; text-transform: uppercase; color: var(--hn-muted);
 }
-.mt-crumbs a { color: var(--hn-ink-2); text-decoration: none; }
+.mt-crumbs a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; color: var(--hn-ink-2); text-decoration: none; }
 .mt-crumbs a:hover { color: var(--hn-ink); text-decoration: underline; text-underline-offset: 3px; }
 .mt-title { margin: 8px 0 0; }
 .mt-lede { max-width: 64ch; margin: 12px 0 0; }
@@ -142,13 +142,14 @@
 .mt-card-meta span:last-child { background: var(--hn-tone-soft); color: var(--hn-tone); }
 .mt-item-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px 4px 0; font-size: 12px; color: var(--hn-muted); }
 .mt-updated { font-family: var(--hn-mono, monospace); font-size: 10.5px; line-height: 1.4; }
-.mt-save { min-height: 44px; padding: 6px 10px; border: 1px solid var(--hn-line); border-radius: 10px; background: var(--hn-surface); color: var(--hn-ink); font: inherit; font-size: 12.5px; font-weight: 550; cursor: pointer; }
+.mt-save { min-height: 44px; padding: 6px 10px; border: 1px solid var(--hn-line); border-radius: 10px; background: var(--hn-surface); color: var(--hn-ink); font: inherit; font-size: 12.5px; font-weight: 550; cursor: pointer; transition: background-color .15s var(--hn-ease), border-color .15s var(--hn-ease), color .15s var(--hn-ease), transform .15s var(--hn-ease); }
 .mt-save:hover { border-color: var(--hn-ink); background: var(--hn-sunk); }
+.mt-save:active, .mt-unified:active, .mt-work-link:active { transform: translateY(1px); }
 .mt-save[aria-pressed="true"] { border-color: var(--hn-tone); background: var(--hn-tone-soft); color: var(--hn-tone); }
 .mt-save:focus-visible, .mt-unified:focus-visible, .mt-work-link:focus-visible, .mt-history > summary:focus-visible { outline: 2.5px solid var(--hn-focus, currentColor); outline-offset: 2px; }
 .mt-save-status { font-size: 12px; color: var(--hn-muted); }
 .mt-history { margin-top: 6px; border: 1px solid var(--hn-line); border-radius: 12px; background: var(--hn-surface); }
-.mt-history > summary { min-height: 44px; display: flex; align-items: center; padding: 8px 12px; cursor: pointer; font-size: 13px; font-weight: 550; color: var(--hn-ink-2); }
+.mt-history > summary { min-height: 44px; display: flex; align-items: center; padding: 8px 12px; cursor: pointer; font-size: 13px; font-weight: 550; color: var(--hn-ink-2); transition: color .15s var(--hn-ease), background-color .15s var(--hn-ease); }
 .mt-history > summary:hover { color: var(--hn-ink); background: var(--hn-sunk); border-radius: 12px; }
 .mt-history-body { display: grid; gap: 8px; padding: 10px 12px 12px; border-top: 1px solid var(--hn-line); font-size: 13px; line-height: 1.5; color: var(--hn-ink-2); }
 .mt-history-body p { margin: 0; }
@@ -157,9 +158,9 @@
 .mt-changelog-ver { font-family: var(--hn-mono, monospace); font-size: 11px; color: var(--hn-tone); }
 .mt-changelog-date { font-family: var(--hn-mono, monospace); font-size: 10.5px; color: var(--hn-muted); }
 .mt-works { display: flex; flex-wrap: wrap; gap: 5px 8px; align-items: baseline; }
-.mt-work-link { display: inline-flex; min-height: 44px; align-items: center; padding: 0 8px; border: 1px solid var(--hn-line); border-radius: 9px; color: var(--hn-ink); text-decoration: none; font-size: 12.5px; }
+.mt-work-link { display: inline-flex; min-height: 44px; align-items: center; padding: 0 8px; border: 1px solid var(--hn-line); border-radius: 9px; color: var(--hn-ink); text-decoration: none; font-size: 12.5px; transition: border-color .15s var(--hn-ease), transform .15s var(--hn-ease); }
 .mt-work-link:hover { border-color: var(--hn-ink); }
 .mt-unified-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-.mt-unified { min-height: 44px; padding: 8px 14px; border: 1px solid var(--hn-control-line, var(--hn-line)); border-radius: 12px; background: var(--hn-surface); color: var(--hn-ink); font: inherit; font-size: 13.5px; font-weight: 550; cursor: pointer; }
+.mt-unified { min-height: 44px; padding: 8px 14px; border: 1px solid var(--hn-control-line, var(--hn-line)); border-radius: 12px; background: var(--hn-surface); color: var(--hn-ink); font: inherit; font-size: 13.5px; font-weight: 550; cursor: pointer; transition: background-color .15s var(--hn-ease), border-color .15s var(--hn-ease), color .15s var(--hn-ease), transform .15s var(--hn-ease); }
 .mt-unified:hover { border-color: var(--hn-ink); background: var(--hn-sunk); }
 .mt-unified-hint { font-size: 12px; color: var(--hn-muted); }

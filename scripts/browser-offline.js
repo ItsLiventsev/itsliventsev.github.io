@@ -29,6 +29,9 @@ const server = http.createServer((req, res) => {
     await page.route('https://api.github.com/**', route => route.abort());
     await page.goto(base + '/projects.html', { waitUntil: 'load' });
     await page.evaluate(() => navigator.serviceWorker.ready);
+    await page.waitForFunction(() => !!window.__offlinePrefetchReady, null, { timeout: 15000 });
+    const prefetch = await page.evaluate(() => window.__offlinePrefetchReady);
+    assert(prefetch && prefetch.ok, 'Лента и Материалы должны предзагрузиться после первого визита');
     await page.reload({ waitUntil: 'load' });
     assert(await page.evaluate(() => !!navigator.serviceWorker.controller));
     await new Promise(resolve => server.close(resolve)); // no network, not merely a mocked fetch
@@ -55,6 +58,14 @@ const server = http.createServer((req, res) => {
       missing: (await fetch('/assets/missing.js')).status
     }));
     assert.deepEqual(assets, { homeCss: 200, homeJs: 200, searchCss: 200, searchJs: 200, icons: 200, missing: 503 });
+    const feedOffline = await page.goto(base + '/feed.html', { waitUntil: 'load' });
+    assert.equal(feedOffline.status(), 200);
+    await page.waitForSelector('.fd-feed');
+    assert((await page.locator('.fd-item').count()) > 0, 'Лента открывается офлайн после предзагрузки');
+    const materialsOffline = await page.goto(base + '/articles.html', { waitUntil: 'load' });
+    assert.equal(materialsOffline.status(), 200);
+    await page.waitForSelector('.mt-list');
+    assert((await page.locator('.mt-item').count()) > 0, 'Материалы открываются офлайн после предзагрузки');
     await page.evaluate(() => new Promise(resolve => {
       const channel = new MessageChannel();
       channel.port1.onmessage = resolve;

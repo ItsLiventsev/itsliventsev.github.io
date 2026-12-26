@@ -185,7 +185,7 @@ body.hn *::after { box-sizing: border-box; }
 :where(body.hn) :where(a) { color: inherit; text-decoration: none; }
 :where(body.hn) :where(button) { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
 :where(body.hn) [hidden] { display: none !important; }
-body.hn :focus-visible { outline: 2.5px solid var(--hn-focus); outline-offset: 3px; border-radius: 6px; }
+body.hn :focus-visible { outline: 2.5px solid var(--hn-focus, currentColor); outline-offset: 2px; }
 body.hn ::selection { background: var(--hn-ink); color: var(--hn-bg); }
 body.hn section[id], body.hn [id="main-content"] { scroll-margin-top: 78px; }
 
@@ -262,7 +262,7 @@ body.hn section[id], body.hn [id="main-content"] { scroll-margin-top: 78px; }
 .prj-btn--ghost { border-color: var(--hn-line-2); color: var(--hn-ink); background: var(--hn-surface); }
 .prj-btn--ghost:hover { border-color: var(--hn-ink); background: var(--hn-bg); }
 .prj-btn--lg { min-height: 56px; padding: 14px 28px; font-size: 1.0625rem; border-radius: 16px; }
-.prj-btn--sm { min-height: 40px; padding: 8px 16px; font-size: 14px; border-radius: 12px; }
+.prj-btn--sm { min-height: 44px; padding: 8px 16px; font-size: 14px; border-radius: 12px; }
 
 /* ——— Шапка раздела: своя, как у главной — липкая, светлая, стеклянная ——— */
 .prj-header {
@@ -290,7 +290,7 @@ body.hn section[id], body.hn [id="main-content"] { scroll-margin-top: 78px; }
 .prj-header-actions { margin-left: auto; display: flex; align-items: center; gap: 6px; }
 .prj-iconbtn {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 40px; height: 40px; border-radius: 12px; color: var(--hn-ink-2);
+  width: 44px; height: 44px; border-radius: 12px; color: var(--hn-ink-2);
   background: var(--hn-surface); border: 1px solid var(--hn-line);
   transition: color 0.15s var(--hn-ease), background-color 0.15s var(--hn-ease), border-color 0.15s var(--hn-ease);
 }
@@ -517,13 +517,15 @@ html[data-theme="dark"] .prj-stage { background: #0b0b0b; border-color: #2c2c2c;
 .prj-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .prj-chips-label { font-size: 13px; color: var(--hn-muted); margin-right: 2px; }
 .prj-chip {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 8px 16px;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 16px;
   border-radius: var(--hn-r-pill); border: 1px solid var(--hn-line-2);
   background: var(--hn-surface); color: var(--hn-ink-2);
   font-size: 14px; font-weight: 500; line-height: 1.2; white-space: nowrap;
-  transition: border-color 0.15s var(--hn-ease), color 0.15s var(--hn-ease), background-color 0.15s var(--hn-ease);
+  transition: border-color 0.15s var(--hn-ease), color 0.15s var(--hn-ease),
+    background-color 0.15s var(--hn-ease), transform 0.15s var(--hn-ease);
 }
 .prj-chip:hover { border-color: var(--hn-ink); color: var(--hn-ink); }
+.prj-chip:active { transform: translateY(1px); }
 .prj-chip[aria-pressed="true"] { background: var(--hn-ink); border-color: var(--hn-ink); color: var(--hn-bg); }
 .prj-chip i { font-style: normal; font-family: var(--hn-mono); font-size: 11.5px; opacity: 0.75; }
 .prj-status { font-size: 13.5px; line-height: 1.55; color: var(--hn-muted); min-height: 1.2em; }
@@ -1077,6 +1079,9 @@ html[data-theme="dark"] .prj-stage { background: #0b0b0b; border-color: #2c2c2c;
 
 /* ——— Отключаем движение при reduced-motion ——— */
 @media (prefers-reduced-motion: reduce) {
+  body.hn *, body.hn *::before, body.hn *::after {
+    transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important;
+  }
   .prj-slab { animation: none !important; }
   .prj-scroll-dots i, .prj-scroll-arrow { animation: none; }
   .prj-scroll-dots i { opacity: 0.6; }

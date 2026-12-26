@@ -1,5 +1,5 @@
 // Offline cache for the site. Keep cache names scoped to this application.
-const CACHE = 'itsliventsev-v89';
+const CACHE = 'itsliventsev-v90';
 const RUNTIME_CACHE = CACHE + '-runtime';
 const MATERIALS_CACHE = CACHE + '-materials';
 const MAX_RUNTIME_ENTRIES = 120;
@@ -20,6 +20,11 @@ const PRECACHE = [
   '/assets/fonts/golos-text-cyrillic-wght-normal.woff2', '/assets/fonts/golos-text-latin-wght-normal.woff2',
   '/assets/fonts/unbounded-cyrillic-wght.woff2', '/assets/fonts/unbounded-latin-wght.woff2',
   '/assets/icons.svg', '/assets/favicon.svg', '/favicon.ico', '/site.webmanifest'
+];
+// После первого визита подгружаем основные разделы, чтобы они открывались офлайн.
+const OFFLINE_PREFETCH = [
+  '/feed.html', '/feed/page/2.html', '/assets/feed.css', '/assets/feed-page.js',
+  '/articles.html', '/assets/materials.css', '/assets/materials.js'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache =>
@@ -96,6 +101,23 @@ self.addEventListener('message', event => {
         }
       }
       event.ports[0].postMessage({ ok: failed.length === 0, saved, failed });
+    })());
+  }
+  if (event.data && event.data.type === 'PREFETCH_OFFLINE') {
+    event.waitUntil((async () => {
+      const cache = await caches.open(RUNTIME_CACHE);
+      const cached = [], failed = [];
+      await Promise.all(OFFLINE_PREFETCH.map(async raw => {
+        try {
+          const url = new URL(raw, location.origin).href;
+          if (await cache.match(url)) { cached.push(url); return; }
+          const res = await fetch(url, { credentials: 'same-origin' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          await cache.put(url, res.clone());
+          cached.push(url);
+        } catch (error) { failed.push(raw); }
+      }));
+      if (event.ports[0]) event.ports[0].postMessage({ ok: failed.length === 0, cached, failed });
     })());
   }
   if (event.data && event.data.type === 'GET_SAVED_MATERIALS' && event.ports[0]) {

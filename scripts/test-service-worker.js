@@ -102,6 +102,19 @@ async function request(url, mode = 'cors') {
   assert((await message('CLEAR_CACHE')).cleared);
   response = await request('https://site.test/unknown', 'navigate'); assert.equal(await response.text(), '/assets/offline.html');
   response = await request('https://site.test/test-129.js'); assert.equal(response.status, 503);
+  /* Предзагрузка Ленты и Материалов после первого визита. */
+  network = async (url) => new Response('prefetch:' + String(url).split('/').pop());
+  const prefetched = await message('PREFETCH_OFFLINE');
+  assert.equal(prefetched.ok, true, 'PREFETCH_OFFLINE должен сохранить разделы');
+  assert(prefetched.cached.some(url => url.endsWith('/feed.html')), 'Лента должна попасть в офлайн-кэш');
+  assert(prefetched.cached.some(url => url.endsWith('/articles.html')), 'Материалы должны попасть в офлайн-кэш');
+  assert(stores.get(RUNTIME_CACHE).has(normalize('/feed.html')));
+  assert(stores.get(RUNTIME_CACHE).has(normalize('/assets/feed.css')));
+  assert(stores.get(RUNTIME_CACHE).has(normalize('/articles.html')));
+  assert(stores.get(RUNTIME_CACHE).has(normalize('/assets/materials.js')));
+  network = async () => { throw Error('offline'); };
+  response = await request('https://site.test/feed.html', 'navigate'); assert.equal(await response.text(), 'prefetch:feed.html');
+  response = await request('https://site.test/articles.html', 'navigate'); assert.equal(await response.text(), 'prefetch:articles.html');
   /* Номер кэша живёт в одном файле. Документация не должна фиксировать версию. */
   const docFiles = new Set(fs.readdirSync(ROOT).filter(file => file.endsWith('.md')).map(file => path.join(ROOT, file)));
   const collectDocs = dir => {

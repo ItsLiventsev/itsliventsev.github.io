@@ -142,7 +142,45 @@ function normalizeEntry(raw, source) {
 
 function autoEntries(activity) {
   const commits = Array.isArray(activity && activity.commits) ? activity.commits : [];
+  const releases = Array.isArray(activity && activity.releases) ? activity.releases : [];
+  const tags = Array.isArray(activity && activity.tags) ? activity.tags : [];
   const out = [];
+  const releaseTags = new Set();
+  for (const release of releases) {
+    if (!release || !release.tag) continue;
+    const title = String(release.name || release.tag).trim();
+    const entry = normalizeEntry({
+      id: 'release-' + slugify(release.tag),
+      type: 'update',
+      rubric: 'updates',
+      date: String(release.date || '').slice(0, 10),
+      title,
+      excerpt: String(release.body || ('Релиз ' + release.tag + ' на GitHub.')).trim(),
+      url: release.url || '',
+      external: true,
+      tags: ['релиз', 'обновления'],
+      cta: 'Открыть релиз',
+      cover: 'steel'
+    }, 'auto');
+    if (entry) { out.push(entry); releaseTags.add(release.tag); }
+  }
+  for (const tag of tags) {
+    if (!tag || !tag.tag || releaseTags.has(tag.tag)) continue;
+    const entry = normalizeEntry({
+      id: 'tag-' + slugify(tag.tag),
+      type: 'update',
+      rubric: 'updates',
+      date: String(tag.date || '').slice(0, 10),
+      title: 'Тег ' + tag.tag,
+      excerpt: 'Метка репозитория ' + tag.tag + ' на GitHub.',
+      url: tag.url || '',
+      external: true,
+      tags: ['тег', 'обновления'],
+      cta: 'Открыть тег',
+      cover: 'steel'
+    }, 'auto');
+    if (entry) out.push(entry);
+  }
   for (const commit of commits) {
     if (!isNotableCommit(commit.title)) continue;
     const rawTitle = String(commit.title || '').trim().replace(/^(?:feat|fix|chore|docs|test|refactor|style|build|ci)(?:\([^)]*\))?:\s*/i, '');
@@ -235,4 +273,4 @@ function rfc822(d) {
   return `${days[dt.getUTCDay()]}, ${String(dt.getUTCDate()).padStart(2, '0')} ${months[dt.getUTCMonth()]} ${dt.getUTCFullYear()} 12:00:00 GMT`;
 }
 
-module.exports = { PAGE_SIZE, DEFAULT_AUTHOR, RUBRIC_LABELS, RUBRIC_MARKS, TYPE_LABELS, FEED_FILTERS, isNotableCommit, normalizeBody, loadFeed, rfc822, normDate, slugify };
+module.exports = { PAGE_SIZE, DEFAULT_AUTHOR, RUBRIC_LABELS, RUBRIC_MARKS, TYPE_LABELS, FEED_FILTERS, isNotableCommit, normalizeBody, autoEntries, loadFeed, rfc822, normDate, slugify };

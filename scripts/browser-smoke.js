@@ -48,14 +48,16 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
     await page.locator('.site-search-open').click();
     await page.waitForSelector('.site-search:not([hidden])');
     await page.locator('#site-search-input').fill('сети');
-    await page.waitForSelector('.site-search-result');
+    await page.waitForSelector('.site-search-result a.is-active');
     const firstResultHref = await page.locator('.site-search-result a').first().getAttribute('href');
+    const activeResultHref = () => page.evaluate(() => document.querySelector('.site-search-result a.is-active')?.getAttribute('href'));
+    assert.equal(await activeResultHref(), firstResultHref, 'первый результат подсвечен после ввода запроса');
+    assert.equal(await page.evaluate(() => document.activeElement?.id), 'site-search-input', 'фокус остаётся в поле поиска');
     await page.keyboard.press('ArrowDown');
-    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('href')), firstResultHref, 'стрелка вниз переводит фокус на первый результат поиска');
-    await page.keyboard.press('ArrowDown');
-    assert.notEqual(await page.evaluate(() => document.activeElement?.getAttribute('href')), firstResultHref, 'повторная стрелка вниз переходит к следующему результату');
+    assert.notEqual(await activeResultHref(), firstResultHref, 'стрелка вниз выделяет следующий результат');
     await page.keyboard.press('ArrowUp');
-    assert.equal(await page.evaluate(() => document.activeElement?.getAttribute('href')), firstResultHref, 'стрелка вверх возвращает фокус к первому результату');
+    assert.equal(await activeResultHref(), firstResultHref, 'стрелка вверх возвращает выделение к первому результату');
+    assert.equal(await page.evaluate(() => document.activeElement?.id), 'site-search-input', 'стрелки не уводят фокус из поля ввода');
     const afterSearch = await page.evaluate(() => ({
       width: Math.round(document.documentElement.getBoundingClientRect().width),
       headerWidth: Math.round(document.querySelector('.hn-header').getBoundingClientRect().width),
