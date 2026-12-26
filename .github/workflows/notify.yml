@@ -36,12 +36,12 @@ jobs:
           SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           title="Сбой: $WF_NAME"
-          existing=$(gh issue list --state open --search "$title in:title" --json number --jq '.[0].number // empty')
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "$title in:title" --json number --jq '.[0].number // empty')
           body=$(printf 'Workflow: %s\nКоммит: %s\nRun: %s\nID запуска: %s\nВремя: %s UTC' "$WF_NAME" "$SHA" "$RUN_URL" "$RUN_ID" "$(date -u +%FT%TZ)")
           if [ -n "$existing" ]; then
-            gh issue comment "$existing" --body "$body"
+            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body "$body"
           else
-            gh issue create --title "$title" --body "$body"
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body "$body"
           fi
 
   digest:
@@ -62,4 +62,4 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           title="Дайджест изменений: $(date -u +%F)"
-          gh issue create --title "$title" --body-file "$RUNNER_TEMP/digest.md"
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$RUNNER_TEMP/digest.md"

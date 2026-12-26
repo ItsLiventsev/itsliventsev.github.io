@@ -18,6 +18,9 @@ const pages = ['/', '/articles.html', '/feed.html', '/projects.html', '/articles
 const viewports = [{ width: 390, height: 844 }, { width: 1440, height: 900 }];
 const slug = (route) => (route === '/' ? 'home' : route.replace(/^\//, '').replace(/\/index\.html$/, '').replace(/\.html$/, '').replace(/[^a-z0-9]+/gi, '-'));
 const TOLERANCE = 24;
+/* Высота документа и координата подвала зависят от рендера шрифтов ОС:
+   допускаем небольшую относительную разницу (до 6%), но ловим обвалы макета. */
+const withinLayoutTolerance = (expected, actual) => Math.abs(actual - expected) <= Math.max(TOLERANCE, Math.round(Math.abs(expected) * 0.06));
 
 (async () => {
   const browser = await chromium.launch({ executablePath: browserPath, args, headless: true });
@@ -116,12 +119,12 @@ const TOLERANCE = 24;
     if (!actual) { failures.push(key + ': view missing'); continue; }
     if (actual.title !== expected.title) failures.push(key + ': title changed');
     if (JSON.stringify(actual.counts) !== JSON.stringify(expected.counts)) failures.push(key + ': counts ' + JSON.stringify(expected.counts) + ' → ' + JSON.stringify(actual.counts));
-    if (Math.abs(actual.scrollHeight - expected.scrollHeight) > TOLERANCE) failures.push(key + ': scrollHeight ' + expected.scrollHeight + ' → ' + actual.scrollHeight);
+    if (!withinLayoutTolerance(expected.scrollHeight, actual.scrollHeight)) failures.push(key + ': scrollHeight ' + expected.scrollHeight + ' → ' + actual.scrollHeight);
     for (const name of Object.keys(expected.boxes || {})) {
       const a = actual.boxes && actual.boxes[name], e = expected.boxes[name];
       if (e === null && a === null) continue;
       if (!a || !e) { failures.push(key + ': box ' + name + ' missing'); continue; }
-      if (a.some((value, i) => Math.abs(value - e[i]) > TOLERANCE)) failures.push(key + ': box ' + name + ' ' + JSON.stringify(e) + ' → ' + JSON.stringify(a));
+      if (a.some((value, i) => !withinLayoutTolerance(e[i], value))) failures.push(key + ': box ' + name + ' ' + JSON.stringify(e) + ' → ' + JSON.stringify(a));
     }
   }
   if (failures.length) { console.error('Visual regression failed:\n- ' + failures.join('\n- ')); process.exit(1); }
