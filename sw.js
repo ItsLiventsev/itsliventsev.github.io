@@ -1,6 +1,7 @@
 // Offline cache for the site. Keep cache names scoped to this application.
-const CACHE = 'itsliventsev-v88';
+const CACHE = 'itsliventsev-v89';
 const RUNTIME_CACHE = CACHE + '-runtime';
+const MATERIALS_CACHE = CACHE + '-materials';
 const MAX_RUNTIME_ENTRIES = 120;
 // Сеть может «зависнуть» без ошибки: через 4 с отдаём кэш или offline.html.
 const NETWORK_TIMEOUT_MS = 4000;
@@ -27,7 +28,7 @@ self.addEventListener('install', event => {
 });
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys().then(keys => Promise.all(
-    keys.filter(key => key.startsWith('itsliventsev-v') && key !== CACHE && key !== RUNTIME_CACHE).map(key => caches.delete(key))
+    keys.filter(key => key.startsWith('itsliventsev-v') && key !== CACHE && key !== RUNTIME_CACHE && key !== MATERIALS_CACHE).map(key => caches.delete(key))
   )).then(() => self.clients.claim()));
 });
 
@@ -52,7 +53,8 @@ self.addEventListener('fetch', event => {
     } catch (_) {
       const cache = await caches.open(CACHE);
       const runtime = await caches.open(RUNTIME_CACHE);
-      let cached = await runtime.match(request) || await cache.match(request);
+      const materials = await caches.open(MATERIALS_CACHE);
+      let cached = await runtime.match(request) || await cache.match(request) || await materials.match(request);
       if (!cached && request.mode === 'navigate' && url.pathname === '/index.html') cached = await cache.match('/');
       if (!cached) {
         // HTML uses ?v= cache busters while the installation cache uses clean paths.
@@ -72,11 +74,35 @@ self.addEventListener('fetch', event => {
 });
 self.addEventListener('message', event => {
   if (event.data && event.data.type === 'GET_CACHE_SIZE' && event.ports[0]) {
-    event.waitUntil(Promise.all([caches.open(CACHE), caches.open(RUNTIME_CACHE)]).then(cs => Promise.all(cs.map(cache => cache.keys()))).then(keys => event.ports[0].postMessage({count: keys[0].length + keys[1].length})));
+    event.waitUntil(Promise.all([caches.open(CACHE), caches.open(RUNTIME_CACHE), caches.open(MATERIALS_CACHE)]).then(cs => Promise.all(cs.map(cache => cache.keys()))).then(keys => event.ports[0].postMessage({count: keys[0].length + keys[1].length + keys[2].length})));
 
   }
   if (event.data && event.data.type === 'CLEAR_CACHE' && event.ports[0]) {
     event.waitUntil(caches.delete(RUNTIME_CACHE).then(() => event.ports[0].postMessage({cleared: true}))); // Keep the offline shell available.
+  }
+  if (event.data && event.data.type === 'SAVE_MATERIAL' && Array.isArray(event.data.urls) && event.ports[0]) {
+    event.waitUntil((async () => {
+      const cache = await caches.open(MATERIALS_CACHE);
+      const saved = [], failed = [];
+      for (const raw of event.data.urls) {
+        try {
+          const url = new URL(raw, location.origin).href;
+          const res = await fetch(url, { credentials: 'same-origin' });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          await cache.put(url, res.clone());
+          saved.push(url);
+        } catch (error) {
+          failed.push(raw);
+        }
+      }
+      event.ports[0].postMessage({ ok: failed.length === 0, saved, failed });
+    })());
+  }
+  if (event.data && event.data.type === 'GET_SAVED_MATERIALS' && event.ports[0]) {
+    event.waitUntil(caches.open(MATERIALS_CACHE).then(cache => cache.keys()).then(keys => event.ports[0].postMessage({ ok: true, saved: keys.map(key => key.url) })));
+  }
+  if (event.data && event.data.type === 'REMOVE_MATERIAL' && event.data.url && event.ports[0]) {
+    event.waitUntil(caches.open(MATERIALS_CACHE).then(cache => cache.delete(new URL(event.data.url, location.origin).href)).then(() => event.ports[0].postMessage({ ok: true })));
   }
   if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });

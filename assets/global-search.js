@@ -49,9 +49,9 @@
     modal.innerHTML = '<div class="site-search-panel" role="dialog" aria-modal="true" aria-labelledby="site-search-title">' +
       '<h2 id="site-search-title" class="site-search-sr">Поиск по сайту</h2>' +
       '<div class="site-search-head"><label class="site-search-sr" for="site-search-input">Поиск по сайту</label>' +
-      '<input id="site-search-input" type="search" autocomplete="off" placeholder="Поиск по сайту…" aria-describedby="site-search-status">' +
+      '<input id="site-search-input" type="search" autocomplete="off" placeholder="Поиск: материалы, словарь, объяснения…" aria-describedby="site-search-status">' +
       '<button class="site-search-close" type="button" aria-label="Закрыть поиск">×</button></div>' +
-      '<p class="site-search-status" id="site-search-status" role="status" aria-live="polite">Введите запрос — ищем по всем разделам сайта.</p>' +
+      '<p class="site-search-status" id="site-search-status" role="status" aria-live="polite">Введите запрос — ищем по страницам, материалам, словарю и объяснениям.</p>' +
       '<ul class="site-search-results" role="list"></ul>' +
       '<nav class="site-search-links" aria-label="Разделы сайта">' +
       '<a href="/stands/index.html">Практика</a><a href="/explainers/index.html">Объяснения</a>' +
@@ -115,7 +115,7 @@
   function runSearch() {
     if (!input) return;
     var query = input.value.trim();
-    if (!query) { results.textContent = ''; setStatus('Введите запрос — ищем по всем разделам сайта.'); return; }
+    if (!query) { results.textContent = ''; setStatus('Введите запрос — ищем по страницам, материалам, словарю и объяснениям.'); return; }
     loadIndex().then(function (data) {
       if (input.value.trim() !== query) return;
       var tokens = normalize(query).split(' ').filter(Boolean);
@@ -176,9 +176,13 @@
       btn.title = 'Поиск по сайту (Ctrl+K)';
       btn.innerHTML = '<svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg>';
       host.insertBefore(btn, host.firstElementChild);
-      btn.addEventListener('click', function () { openModal(btn); });
     }
-    triggers = Array.prototype.slice.call(doc.querySelectorAll('.site-search-open'));
+    triggers = Array.prototype.slice.call(doc.querySelectorAll('.site-search-open, [data-site-search-open]'));
+    triggers.forEach(function (trigger) {
+      if (trigger.dataset.searchBound) return;
+      trigger.dataset.searchBound = '1';
+      trigger.addEventListener('click', function () { openModal(trigger); });
+    });
   }
   doc.addEventListener('keydown', function (event) {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {

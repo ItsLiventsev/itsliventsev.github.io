@@ -72,5 +72,74 @@
     });
   }
 
+  /* Офлайн-сохранение материала через service worker (явное действие «Сохранить»). */
+  var saveButtons = Array.prototype.slice.call(doc.querySelectorAll('[data-materials-save]'));
+  var sw = 'serviceWorker' in navigator ? navigator.serviceWorker : null;
+
+  function swRequest(message) {
+    if (!sw) return Promise.resolve({ ok: false, error: 'не поддерживается' });
+    return sw.ready.then(function (reg) {
+      var worker = reg.active || sw.controller;
+      if (!worker) return { ok: false, error: 'service worker ещё не готов' };
+      return new Promise(function (resolve) {
+        var channel = new MessageChannel();
+        channel.port1.onmessage = function (event) { resolve(event.data || { ok: false }); };
+        worker.postMessage(message, [channel.port2]);
+      });
+    }).catch(function (error) {
+      return { ok: false, error: (error && error.message) || String(error) };
+    });
+  }
+
+  function markSaved(urls) {
+    var saved = {};
+    (urls || []).forEach(function (url) {
+      try { saved[new URL(url, location.href).href] = true; } catch (_) {}
+    });
+    saveButtons.forEach(function (btn) {
+      var url = btn.getAttribute('data-save-url');
+      var isSaved = false;
+      try { isSaved = !!saved[new URL(url, location.href).href]; } catch (_) {}
+      btn.setAttribute('aria-pressed', isSaved ? 'true' : 'false');
+      btn.textContent = isSaved ? 'Сохранено ✓' : 'Сохранить офлайн';
+    });
+  }
+
+  function saveMaterial(btn) {
+    var item = btn.closest ? btn.closest('[data-materials-item]') : null;
+    var status = item ? item.querySelector('[data-save-status]') : null;
+    var urls = [btn.getAttribute('data-save-url')];
+    var extra = btn.getAttribute('data-save-extra');
+    if (extra) {
+      try {
+        var parsed = JSON.parse(decodeURIComponent(extra));
+        if (Array.isArray(parsed)) urls = urls.concat(parsed);
+      } catch (_) {}
+    }
+    btn.disabled = true;
+    if (status) status.textContent = 'сохраняю…';
+    swRequest({ type: 'SAVE_MATERIAL', urls: urls }).then(function (res) {
+      btn.disabled = false;
+      if (res && res.ok) {
+        btn.setAttribute('aria-pressed', 'true');
+        btn.textContent = 'Сохранено ✓';
+        if (status) status.textContent = 'доступно офлайн';
+      } else {
+        if (status) status.textContent = 'не удалось сохранить' + (res && res.error ? ': ' + res.error : '');
+      }
+    });
+  }
+
+  if (saveButtons.length) {
+    saveButtons.forEach(function (btn) {
+      btn.addEventListener('click', function () { saveMaterial(btn); });
+    });
+    if (sw) {
+      swRequest({ type: 'GET_SAVED_MATERIALS' }).then(function (res) {
+        if (res && res.ok) markSaved(res.saved);
+      });
+    }
+  }
+
   apply();
 })();

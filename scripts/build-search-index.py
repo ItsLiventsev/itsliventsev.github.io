@@ -126,6 +126,93 @@ def is_redirect(source):
     return bool(re.search(r'http-equiv="refresh"', source, re.I))
 
 
+def strip_tags(value):
+    return re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', value)).strip()
+
+
+def granular_records(records):
+    """Добавляет в индекс отдельные материалы, термины словаря и модели объяснений."""
+    seen = {item['url'] for item in records}
+
+    def add(record):
+        if not record['title'] or record['url'] in seen:
+            return
+        seen.add(record['url'])
+        records.append(record)
+
+    mp = ROOT / 'assets/data/materials.json'
+    if mp.exists():
+        data = json.loads(mp.read_text(encoding='utf-8'))
+        sections = {str(s.get('id')): s.get('title', '') for s in data.get('sections', [])}
+        works = {}
+        wp = ROOT / 'assets/data/works.json'
+        if wp.exists():
+            works = json.loads(wp.read_text(encoding='utf-8')).get('works', {})
+        for idx, item in enumerate(data.get('items', []), 1):
+            item_id = item.get('id') or ('material-%02d' % idx)
+            work_titles = [works[w].get('title', '') for w in item.get('works', []) if w in works]
+            changelog = ' '.join(str(c.get('note', '')) for c in item.get('changelog', []) if isinstance(c, dict))
+            desc = item.get('desc', '')
+            add({
+                'title': item.get('title', ''),
+                'url': '/articles.html#' + item_id,
+                'category': 'Материал · ' + sections.get(str(item.get('section', '')), 'каталог'),
+                'description': (desc + ' · v' + str(item.get('version', '1.0')) + ' · обновлено ' + str(item.get('updated', '')))[:240],
+                'content': re.sub(r'\s+', ' ', ' '.join([desc, ' '.join(item.get('meta', [])), changelog, ' '.join(work_titles), 'материал pdf v' + str(item.get('version', '1.0'))])).strip()[:900],
+                'kind': 'material',
+            })
+
+    gp = ROOT / 'stands/glossary.html'
+    if gp.exists():
+        src = gp.read_text(encoding='utf-8')
+        for m in re.finditer(r'<div class="glossary-item" id="([^"]+)">\s*<dt>(.*?)</dt>\s*<dd>(.*?)</dd>', src, re.S):
+            term_html, dd_html = m.group(2), m.group(3)
+            term = strip_tags(term_html)
+            if not term:
+                continue
+            tag_match = re.search(r'class="gl-term-tag[^"]*">([^<]+)', term_html)
+            tag = tag_match.group(1) if tag_match else 'термин'
+            dd = strip_tags(dd_html)
+            add({
+                'title': term,
+                'url': '/stands/glossary.html#' + m.group(1),
+                'category': 'Словарь · ' + tag,
+                'description': (dd[:240] if dd else 'Термин словаря практик'),
+                'content': re.sub(r'\s+', ' ', (term + ' ' + dd)).strip()[:900],
+                'kind': 'glossary',
+            })
+
+    ep = ROOT / 'assets/data/explainers.json'
+    if ep.exists():
+        data = json.loads(ep.read_text(encoding='utf-8'))
+        for ex in data.get('explainers', []):
+            href = ex.get('path') or ex.get('href') or ('explainers/' + str(ex.get('id', '')) + '.html')
+            title = ex.get('title', '')
+            if not title or not href:
+                continue
+            desc = ex.get('desc') or ex.get('card') or ex.get('lede') or ''
+            parts = [ex.get('kicker', ''), ex.get('card', ''), ex.get('goal', ''), ex.get('lede', ''), ex.get('desc', '')]
+            record = {
+                'title': title,
+                'url': '/' + str(href).lstrip('/'),
+                'category': 'Объяснения · ' + (ex.get('kicker') or 'интерактивная модель'),
+                'description': desc[:240],
+                'content': re.sub(r'\s+', ' ', ' '.join(str(p) for p in parts if p)).strip()[:900],
+                'kind': 'explainer',
+            }
+            existing = next((r for r in records if r['url'] == record['url']), None)
+            if existing is not None:
+                existing['kind'] = 'explainer'
+                existing['category'] = record['category']
+                if not existing.get('description'):
+                    existing['description'] = record['description']
+                if record['content'] and record['content'] not in existing.get('content', ''):
+                    existing['content'] = (existing.get('content', '') + ' ' + record['content']).strip()[:900]
+            else:
+                add(record)
+    return records
+
+
 def build():
     records = []
     for path in sorted(ROOT.rglob('*.html')):
@@ -154,7 +241,7 @@ def build():
             'description': ' '.join(parser.description.split())[:240],
             'content': content,
         })
-    return records
+    return granular_records(records)
 
 
 def main():

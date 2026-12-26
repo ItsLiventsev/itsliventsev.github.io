@@ -17,6 +17,7 @@ const ROOT = process.cwd();
 const CHECK = process.argv.includes('--check');
 const FILE = 'articles.html';
 const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/materials.json'), 'utf8'));
+const WORKS = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/works.json'), 'utf8')).works || {};
 
 const esc = (value) => String(value == null ? '' : value)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -36,18 +37,43 @@ function buildPage() {
     const title = /^guide$/.test(sec.id) ? sec.title : `${info.order}. ${sec.title}`;
     const cards = groupItems.map((item) => {
       const index = items.indexOf(item) + 1;
+      const id = item.id || ('material-' + String(index).padStart(2, '0'));
       const isPdf = (item.meta || []).some((m) => /pdf/i.test(m));
-      const search = [item.title, item.desc, title, ...(item.meta || [])].join(' ');
-      return `            <li class="mt-item" data-materials-item data-materials-part="${attr(sec.id)}" data-materials-search="${attr(search)}">
+      const version = item.version || '1.0';
+      const updated = item.updated || '';
+      const worksList = (item.works || []).map((wid) => WORKS[wid]).filter(Boolean);
+      const changelog = Array.isArray(item.changelog) ? item.changelog : [];
+      const search = [item.title, item.desc, title, ...(item.meta || []), ...worksList.map((w) => w.title), 'v' + version, updated, 'обновлено'].join(' ');
+      const worksHtml = worksList.length
+        ? `<p class="mt-works"><strong>Нужен в работах:</strong> ${worksList.map((w) => `<a class="mt-work-link" href="${attr(w.href)}">${esc(w.title)}</a>`).join(' ')}</p>`
+        : '';
+      const historyHtml = changelog.length
+        ? `<ul class="mt-changelog">${changelog.map((c) => `<li><span class="mt-changelog-ver">v${esc(c.version || version)}</span><span class="mt-changelog-date">${esc(c.date || updated)}</span><span>${esc(c.note || '')}</span></li>`).join('')}</ul>`
+        : '';
+      const extras = item.offlineExtra && item.offlineExtra.length ? ` data-save-extra="${attr(encodeURIComponent(JSON.stringify(item.offlineExtra)))}"` : '';
+      return `            <li class="mt-item" id="${attr(id)}" data-materials-item data-materials-id="${attr(id)}" data-materials-part="${attr(sec.id)}" data-materials-search="${attr(search)}">
               <a class="mt-card" href="${attr(item.href)}" target="_blank" rel="noopener">
                 <span class="mt-card-num" aria-hidden="true">${String(index).padStart(2, '0')}</span>
                 <span class="mt-card-body">
                   <span class="mt-card-title">${esc(item.title)}<span class="mt-sr"> (${isPdf ? 'PDF, ' : ''}откроется в новой вкладке)</span></span>
                   <span class="mt-card-desc">${esc(item.desc)}</span>
-                  <span class="mt-card-meta">${(item.meta || []).map((m) => `<span>${esc(m)}</span>`).join('')}</span>
+                  <span class="mt-card-meta">${(item.meta || []).map((m) => `<span>${esc(m)}</span>`).join('')}<span>v${esc(version)}</span><span>обновлено ${esc(updated)}</span></span>
                 </span>
                 <span class="mt-card-arrow" aria-hidden="true">↗</span>
               </a>
+              <div class="mt-item-bar">
+                <span class="mt-updated">обновлено ${esc(updated)} · ${isPdf ? 'PDF' : 'руководство'} v${esc(version)}</span>
+                <button class="mt-save" type="button" data-materials-save data-save-url="${attr(item.href)}"${extras} aria-pressed="false">Сохранить офлайн</button>
+                <span class="mt-save-status" data-save-status role="status" aria-live="polite"></span>
+              </div>
+              <details class="mt-history">
+                <summary>Версия, история и работы</summary>
+                <div class="mt-history-body">
+                  <p><strong>Версия:</strong> ${esc(version)} · <strong>обновлено:</strong> ${esc(updated)}</p>
+                  ${historyHtml}
+                  ${worksHtml}
+                </div>
+              </details>
             </li>`;
     }).join('\n');
     return `        <section class="mt-group" data-materials-group data-materials-group-id="${attr(sec.id)}">
@@ -70,7 +96,7 @@ ${cards}
           <nav class="mt-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Материалы</span></nav>
           <p class="hn-eyebrow">материалы · PDF-инструкции</p>
           <h1 class="hn-h2 mt-title" id="mt-title">Материалы</h1>
-          <p class="hn-lede mt-lede">25 учебных материалов по сборке стенда «Альт Виртуализация» и оформлению отчёта. Ищите по названию, теме или выберите раздел программы.</p>
+          <p class="hn-lede mt-lede">25 учебных материалов по сборке стенда «Альт Виртуализация» и оформлению отчёта. У каждого — версия, история обновлений, связь с работами стендов и сохранение для офлайна.</p>
           <p class="mt-moved"><span id="notes"></span><span id="publications"></span>Заметки и статьи теперь выходят в <a class="mt-link" href="/feed.html">Ленте</a> <span aria-hidden="true">→</span></p>
           <div class="mt-meta">
             <span class="hn-chip">25 материалов</span>
@@ -97,6 +123,10 @@ ${cards}
               </select>
             </div>
             <p class="mt-status" data-materials-status role="status" aria-live="polite">Показано: ${items.length} из ${items.length}</p>
+            <div class="mt-unified-row">
+              <button class="mt-unified" type="button" data-site-search-open>Искать по материалам, словарю и объяснениям</button>
+              <span class="mt-unified-hint">Ctrl + K — сквозной поиск по сайту</span>
+            </div>
           </div>
           <div class="mt-groups" data-materials-list>
 ${groupsHtml}

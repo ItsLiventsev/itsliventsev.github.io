@@ -829,12 +829,17 @@ ok(new Set(searchIndex.map(i => i.url)).size === searchIndex.length, 'поиск
 for (const item of searchIndex) {
   ok(!!item.title && !!item.description && !!item.category, 'поисковый индекс: пустые поля у ' + item.url);
   /* Каталоги (articles.html) собирают список скриптом, поэтому у них самый
-     короткий текст — 150 символов хватает, чтобы отличить страницу от пустой. */
-  ok(!!item.content && item.content.length > 150, 'поисковый индекс: слишком короткий текст у ' + item.url);
-  const target = item.url === '/' ? 'index.html' : item.url.replace(/^\//, '');
+     короткий текст — 150 символов хватает, чтобы отличить страницу от пустой.
+     Гранулярные записи (материал/термин/модель) могут быть короче. */
+  if (item.kind) ok(!!item.content && item.content.length > 20, 'поисковый индекс: слишком короткий текст у ' + item.url);
+  else ok(!!item.content && item.content.length > 150, 'поисковый индекс: слишком короткий текст у ' + item.url);
+  const target = item.url === '/' ? 'index.html' : item.url.replace(/^\//, '').split('#')[0].split('?')[0];
   ok(exists(target), 'поисковый индекс ведёт на несуществующую страницу: ' + item.url);
 }
-const indexed = new Set(searchIndex.map(i => (i.url === '/' ? 'index.html' : i.url.replace(/^\//, ''))));
+const indexed = new Set(searchIndex.map(i => (i.url === '/' ? 'index.html' : i.url.replace(/^\//, '').split('#')[0].split('?')[0])));
+ok(searchIndex.some(i => i.kind === 'material' && i.url.startsWith('/articles.html#material-')), 'поисковый индекс: нет отдельных материалов');
+ok(searchIndex.some(i => i.kind === 'glossary' && i.url.startsWith('/stands/glossary.html#term-')), 'поисковый индекс: нет терминов словаря');
+ok(searchIndex.some(i => i.kind === 'explainer' && i.url.startsWith('/explainers/')), 'поисковый индекс: нет моделей объяснений');
 for (const page of contentPages) {
   if (page === 'admin.html' || page === '404.html') continue;
   if (/http-equiv="refresh"/i.test(read(page))) continue;

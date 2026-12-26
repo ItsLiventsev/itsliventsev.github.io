@@ -26,6 +26,10 @@ assert(document.querySelector('[data-materials-clear]'), 'нет кнопки о
 assert(document.querySelector('[data-materials-section]'), 'нет фильтра по разделу');
 assert(document.querySelector('[data-materials-status]'), 'нет строки статуса');
 assert(document.querySelector('[data-materials-empty]'), 'нет заглушки пустого результата');
+assert(document.querySelectorAll('[data-materials-save]').length === 25, 'у каждого материала должна быть кнопка «Сохранить офлайн»');
+assert(items.every((item) => item.querySelector('.mt-history summary') && /обновлено 2026-12-26/.test(item.textContent)), 'у карточек нет отметки «обновлено» и истории');
+assert(document.querySelector('[data-materials-id="material-01"] .mt-work-link'), 'у материала нет связи с работами стендов');
+assert(document.querySelector('[data-site-search-open]'), 'нет кнопки единого поиска по материалам, словарю и объяснениям');
 
 dom.window.eval(read('assets/materials.js'));
 const visible = () => items.filter((item) => !item.hidden);

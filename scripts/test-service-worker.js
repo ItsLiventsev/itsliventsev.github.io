@@ -44,9 +44,9 @@ let skipped = false, claimed = false;
 const self = { addEventListener(type, fn) { listeners[type] = fn; }, skipWaiting() { skipped = true; }, clients: { claim() { claimed = true; } } };
 vm.runInNewContext(fs.readFileSync('sw.js', 'utf8'), { self, caches, URL, Response, location: { origin: 'https://site.test' }, fetch: (...args) => network(...args), Promise, AbortController, setTimeout, clearTimeout });
 async function lifecycle(type) { let wait; listeners[type]({ waitUntil(p) { wait = p; } }); await wait; }
-async function message(type) {
+async function message(type, extra) {
   let wait, reply;
-  listeners.message({ data: {type}, ports: [{postMessage(value) {reply = value;}}], waitUntil(p) {wait = p;} });
+  listeners.message({ data: Object.assign({type}, extra || {}), ports: [{postMessage(value) {reply = value;}}], waitUntil(p) {wait = p;} });
   await wait;
   return reply;
 }
@@ -84,6 +84,21 @@ async function request(url, mode = 'cors') {
   response = await request('https://site.test/assets/shell.js?v=new'); assert.equal(response.status, 503);
   response = await request('https://site.test/articles/posts.json'); assert.equal(response.status, 503);
   assert((await message('GET_CACHE_SIZE')).count > 120);
+  /* Явное сохранение материала в отдельный кэш и выдача его офлайн. */
+  network = async (url) => new Response('material:' + String(url).split('/').pop());
+  const savedMaterial = await message('SAVE_MATERIAL', { urls: ['/files/demo.pdf'] });
+  assert.equal(savedMaterial.ok, true, 'SAVE_MATERIAL должен сохранить файл');
+  assert(savedMaterial.saved[0].endsWith('/files/demo.pdf'));
+  const materialStore = stores.get(CURRENT_CACHE + '-materials');
+  assert(materialStore && materialStore.has(normalize('/files/demo.pdf')), 'материал должен лежать в кэше материалов');
+  const savedList = await message('GET_SAVED_MATERIALS');
+  assert(savedList.ok && savedList.saved.includes('https://site.test/files/demo.pdf'), 'GET_SAVED_MATERIALS должен вернуть сохранённый файл');
+  network = async () => { throw Error('offline'); };
+  const offlineMaterial = await request('https://site.test/files/demo.pdf');
+  assert.equal(await offlineMaterial.text(), 'material:demo.pdf', 'сохранённый материал доступен офлайн');
+  const removed = await message('REMOVE_MATERIAL', { url: '/files/demo.pdf' });
+  assert(removed.ok);
+  assert(!stores.get(CURRENT_CACHE + '-materials').has(normalize('/files/demo.pdf')));
   assert((await message('CLEAR_CACHE')).cleared);
   response = await request('https://site.test/unknown', 'navigate'); assert.equal(await response.text(), '/assets/offline.html');
   response = await request('https://site.test/test-129.js'); assert.equal(response.status, 503);
