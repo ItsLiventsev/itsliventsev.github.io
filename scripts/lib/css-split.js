@@ -15,7 +15,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const SKIP_DIRS = new Set(['.git', 'node_modules', '__pycache__', '.arena', 'docs', '_site']);
+const SKIP_DIRS = new Set(['.git', 'node_modules', '__pycache__', '.arena', 'docs', '_site', 'repo-site', 'site-audit']);
 
 /* ——— Разбор ——— */
 

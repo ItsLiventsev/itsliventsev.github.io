@@ -17,7 +17,7 @@ function walk(dir, pattern) {
   for (const item of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
     const relative = path.join(dir, item.name);
     if (item.isDirectory()) {
-      if (!['.git', 'node_modules', '__pycache__', '.arena', '_site'].includes(item.name)) output.push(...walk(relative, pattern));
+      if (!['.git', 'node_modules', '__pycache__', '.arena', '_site', 'repo-site', 'site-audit'].includes(item.name)) output.push(...walk(relative, pattern));
     } else if (pattern.test(item.name)) output.push(relative.replace(/\\/g, '/'));
   }
   return output;
@@ -45,8 +45,8 @@ const knowledgePages = contentPages.filter(file => (file === 'blog/topics.html'
   || /^blog\/topics\/[a-z-]+\.html$/.test(file) || /^blog\/[a-z0-9-]+\.html$/.test(file))
   && file !== 'blog/materials.html');
 const feedSubpages = contentPages.filter(file => file.startsWith('feed/'));
-ok(contentPages.length === 94 + feedSubpages.length + knowledgePages.length + materialPages.length,
-  'ожидалось ' + (94 + feedSubpages.length + knowledgePages.length + materialPages.length)
+ok(contentPages.length === 96 + feedSubpages.length + knowledgePages.length + materialPages.length,
+  'ожидалось ' + (96 + feedSubpages.length + knowledgePages.length + materialPages.length)
   + ' контентных HTML-страниц, получено ' + contentPages.length);
 ok(stands.length === 62, 'ожидалось 62 учебных маршрута, получено ' + stands.length);
 ok(exists('assets/offline.html'), 'нет автономной страницы для офлайн-перехода');
@@ -96,7 +96,7 @@ const isExplainersV19 = file.startsWith('explainers/') && source.includes('/asse
 const isFaqV19 = file === 'faq.html' && source.includes('/assets/home-v19.css') && source.includes('/assets/faq-v19.css');
 const isRedirectPage = ['blog.html', 'explainers.html'].includes(file) && /http-equiv="refresh"/i.test(source);
 const isStandV19 = ['stands/rewards.html', 'stands/teams.html', 'stands/league.html', 'stands/office/rewards.html', 'stands/ops/rewards.html', 'stands/ops/crew-ops.html'].includes(file) && source.includes('/assets/home-v19.css') && source.includes('/assets/course.css');
-const isServiceV19 = ['404.html', 'assets/offline.html', 'sitemap.html', 'privacy.html', 'projects/glossary.html'].includes(file) && source.includes('/assets/home-v19.css');
+const isServiceV19 = ['404.html', 'assets/offline.html', 'sitemap.html', 'privacy.html', 'terms.html', 'licenses.html', 'projects/glossary.html'].includes(file) && source.includes('/assets/home-v19.css');
 const isArchiveV19 = file.startsWith('archive/') && source.includes('/assets/home-v19.css') && source.includes('/assets/about-v19.css');
 const isAdminV19 = file === 'admin.html' && source.includes('/assets/home-v19.css') && source.includes('/assets/admin-v19.css');
   /* «О себе» и «Архив» переехали на язык главной: home-v19.css + about-v19.css, своя шапка hn-header без shell.js. */
