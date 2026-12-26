@@ -38,6 +38,7 @@ jobs:
           node scripts/test-css-layers.js
           node scripts/test-css-split.js
           node scripts/test-head.js
+          node scripts/test-csp.js
           node scripts/build-asset-tokens.js --check
           node scripts/build-seo.js --check
           node scripts/test-sitemap.js
@@ -49,13 +50,14 @@ jobs:
           node scripts/build-lab-static.js --check
           node scripts/build-stand-catalog.js --check
           python3 scripts/seo-audit.py --quiet
+          node scripts/check-clean-build.js
           node scripts/build-site-artifact.js
       - name: Install browser test dependencies outside the repository
         run: |
           mkdir -p "$RUNNER_TEMP/site-tests"
           cp package.json package-lock.json "$RUNNER_TEMP/site-tests/"
           npm ci --prefix "$RUNNER_TEMP/site-tests" --no-audit --no-fund
-          "$RUNNER_TEMP/site-tests/node_modules/.bin/playwright" install --with-deps chromium
+          "$RUNNER_TEMP/site-tests/node_modules/.bin/playwright" install --with-deps chromium firefox webkit
           echo "NODE_PATH=$RUNNER_TEMP/site-tests/node_modules" >> "$GITHUB_ENV"
       - name: Activity and real offline checks
         run: |
@@ -87,7 +89,7 @@ jobs:
             if curl -fsS http://127.0.0.1:8000/ > /dev/null; then break; fi
             sleep 1
           done
-          for test in browser-critical browser-lcp browser-smoke browser-reading browser-faq browser-design-audit browser-visual browser-layout-audit; do
+          for test in browser-critical browser-lcp browser-smoke browser-crossbrowser browser-reading browser-faq browser-design-audit browser-visual browser-layout-audit; do
             if node "scripts/$test.js" > "$RUNNER_TEMP/$test.log" 2>&1; then
               cat "$RUNNER_TEMP/$test.log"
             else

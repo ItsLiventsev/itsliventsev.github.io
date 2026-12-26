@@ -81,7 +81,7 @@ async function request(url, mode = 'cors') {
   network = async () => { throw Error('offline'); };
   response = await request('https://site.test/test-129.js'); assert.equal(await response.text(), 'fresh');
   response = await request('https://site.test/assets/home-v19.js?v=new'); assert.equal(await response.text(), '/assets/home-v19.js');
-  response = await request('https://site.test/assets/shell.js?v=new'); assert.equal(response.status, 503);
+  response = await request('https://site.test/assets/removed-layer.js?v=new'); assert.equal(response.status, 503);
   response = await request('https://site.test/articles/posts.json'); assert.equal(response.status, 503);
   assert((await message('GET_CACHE_SIZE')).count > 120);
   /* Явное сохранение материала в отдельный кэш и выдача его офлайн. */

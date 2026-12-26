@@ -2,13 +2,12 @@
    Конфигурация админ-панели (публичные, не секретные данные).
    Секретов здесь нет и быть не должно: токен вводится в самой панели
    и живёт только в sessionStorage текущей вкладки.
+   Device Flow с OAuth App удалён: scope public_repo даёт доступ ко всем
+   публичным репозиториям пользователя. Используйте fine-grained PAT,
+   ограниченный только этим репозиторием и правом Contents: Read and write.
    ========================================================================== */
 window.ADMIN_CONFIG = {
   owner: 'ItsLiventsev',
   repo: 'itsliventsev.github.io',
-  branch: 'main',
-  /* Необязательно. Впишите client_id OAuth App (Settings → Developer settings
-     → OAuth Apps), чтобы включить вход через GitHub Device Flow без PAT.
-     client_id — публичный идентификатор, это не секрет. */
-  oauthClientId: ''
+  branch: 'main'
 };

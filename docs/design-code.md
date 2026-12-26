@@ -12,7 +12,7 @@
 | Поиск | `assets/global-search.css` | модальная палитра, использует `--hn-*` |
 | Страницы | `feed.css`, `materials.css`, `articles.css`, `projects.css`, `explainers.css`, `course.css`, `ai.css`, `faq-v19.css`, `about-v19.css`, `admin-v19.css` | только свои компоненты и сетки, без новых шрифтов/палитр |
 
-Старые общие слои (`tokens.css`, `base.css`, `pages.css` и т.п.) активными страницами не подключаются — в новых работах их использовать нельзя.
+Старые общие слои (`tokens.css`, `base.css`, `pages.css`, `home.css`, `cases.css`, `knowledge.css`) и скрипты `shell.js`, `search.js`, `knowledge.js` удалены из репозитория — в новых работах их использовать нельзя.
 
 ## 2. Шрифты — ровно три
 
@@ -86,7 +86,7 @@
 - Новый цветовой акцент, градиентная заливка фона, более одного акцента на блок.
 - Кнопка/чип ниже 44 px, снятый `focus-visible`, анимация без `prefers-reduced-motion`.
 - Новый базовый класс кнопки/панели/чипа в страничном слое — используйте `.hn-btn`, `.hn-chip`, `.hn-panel`, `.hn-iconbtn`.
-- Подключение старых слоёв `tokens.css`, `base.css`, `pages.css`, `shell.js` на новых страницах.
+- Подключение удалённых слоёв `tokens.css`, `base.css`, `pages.css`, `home.css`, `cases.css`, `knowledge.css`, `shell.js`, `search.js`, `knowledge.js`.
 
 ## 8. Как добавить страницу или компонент
 

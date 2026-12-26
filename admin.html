@@ -239,7 +239,6 @@
         <h2 class="admin-card-title">Вход по желанию: приём работ и выгрузка журнала работают без него</h2>
         <div class="admin-tabs" role="tablist">
           <button type="button" class="admin-tab is-active" data-tab="pat" role="tab">по токену (PAT)</button>
-          <button type="button" class="admin-tab" data-tab="device" role="tab" id="device-tab" hidden>через GitHub (Device Flow)</button>
         </div>
 
         <!-- PAT -->
@@ -254,17 +253,6 @@
           <button class="btn btn-primary" id="pat-login" type="button">войти</button>
         </div>
 
-        <!-- Device Flow -->
-        <div class="admin-pane" data-pane="device" hidden>
-          <p class="admin-hint">Нажмите кнопку, затем введите показанный код на странице <a href="https://github.com/login/device" target="_blank" rel="noopener">github.com/login/device</a> и подтвердите доступ. Запрашивается узкий scope <strong>public_repo</strong> (только этот репозиторий, Contents: read/write). Токен живёт только в сессии вкладки.</p>
-          <button class="btn btn-primary" id="device-start" type="button">получить код</button>
-          <div id="device-box" class="admin-device" hidden>
-            <div class="admin-code mono" id="device-usercode">——————</div>
-            <a class="btn" id="device-link" href="https://github.com/login/device" target="_blank" rel="noopener">открыть github.com/login/device →</a>
-            <p class="admin-hint" id="device-status">ожидаю подтверждения…</p>
-          </div>
-        </div>
-
         <p class="admin-msg" id="auth-msg" role="status"></p>
       </div>
 
@@ -275,84 +263,7 @@
           <button class="btn btn-sm" id="logout" type="button">выйти</button>
         </div>
 
-        <div class="admin-work-grid">
-          <!-- Форма -->
-          <form class="card admin-card" id="post-form">
-            <p class="section-label">новый пост</p>
-
-            <div class="admin-row">
-              <div>
-                <label class="admin-label" for="f-section">раздел</label>
-                <select id="f-section" class="admin-input">
-                  <option value="blog">заметки — короткая запись</option>
-                  <option value="articles">статьи — завершённый текст</option>
-                </select>
-              </div>
-              <div>
-                <label class="admin-label" for="f-type">тип</label>
-                <select id="f-type" class="admin-input"></select>
-              </div>
-            </div>
-
-            <div class="admin-row">
-              <div>
-                <label class="admin-label" for="f-date">дата</label>
-                <input id="f-date" class="admin-input" type="date">
-              </div>
-              <div>
-                <label class="admin-label" for="f-readtime">время чтения</label>
-                <input id="f-readtime" class="admin-input" type="text" placeholder="2 мин">
-              </div>
-            </div>
-
-            <label class="admin-label" for="f-title">заголовок</label>
-            <input id="f-title" class="admin-input" type="text" placeholder="Заголовок поста" required>
-
-            <div class="admin-slug">
-              <div>
-                <label class="admin-label" for="f-slug">slug (имя файла)</label>
-                <input id="f-slug" class="admin-input mono" type="text" spellcheck="false">
-              </div>
-              <button class="btn btn-sm" id="slug-gen" type="button">сгенерировать</button>
-            </div>
-
-            <label class="admin-label" for="f-desc">описание / аннотация</label>
-            <textarea id="f-desc" class="admin-input" rows="2" placeholder="Одна-две фразы для карточки в ленте"></textarea>
-
-            <label class="admin-label" for="f-tags">теги через запятую</label>
-            <input id="f-tags" class="admin-input" type="text" placeholder="пары, сети, практика">
-
-            <div id="source-wrap" hidden>
-              <label class="admin-label" for="f-source">источник публикации</label>
-              <input id="f-source" class="admin-input" type="text" placeholder="сборник «Актуальные вопросы образования»">
-            </div>
-
-            <label class="admin-label" for="f-body">текст (Markdown)</label>
-            <textarea id="f-body" class="admin-input admin-md" rows="12" spellcheck="false"
-              placeholder="## Подзаголовок&#10;&#10;Обычный абзац. **Жирный**, *курсив*, `код`.&#10;&#10;- пункт списка&#10;- ещё пункт&#10;&#10;[ссылка](https://example.com)"></textarea>
-
-            <label class="admin-check"><input type="checkbox" id="f-draft"> черновик (в ленте не показывается)</label>
-
-            <div class="admin-actions">
-              <button class="btn btn-primary" id="publish" type="button">опубликовать в репозиторий</button>
-              <span class="admin-msg" id="pub-msg" role="status"></span>
-            </div>
-          </form>
-
-          <!-- Превью -->
-          <div class="card admin-card">
-            <p class="section-label">превью</p>
-            <article class="prose-measure admin-preview" id="preview">
-              <p class="admin-hint">начните писать — здесь появится вёрстка</p>
-            </article>
-          </div>
-        </div>
-
-        <!-- Существующие посты -->
-        <div class="card admin-card">
-          <p class="section-label">файлы в репозитории</p>
-          <div id="post-list" class="admin-postlist"><p class="admin-hint">загрузка…</p></div>
-        </div>
+        <!-- Старая форма постов удалена: публикация ведётся через редактор feed.json. -->
       </section>
 
       <!-- Редактор Ленты · feed.json -->
@@ -477,11 +388,11 @@
     </div>
   </div>
 </footer>
-<script defer src="/assets/admin-config.js?v=8e2b8f81"></script>
+<script defer src="/assets/admin-config.js?v=d1f0ec7a"></script>
 <script defer src="/assets/league.js?v=c516542b"></script>
 <script defer src="/assets/ops-engine.js?v=ed50483d"></script>
 <script defer src="/assets/office-engine.js?v=15bdee63"></script>
-<script defer src="/assets/admin.js?v=c6d21510"></script>
+<script defer src="/assets/admin.js?v=a349530b"></script>
 <script defer src="/assets/dom-kit.js?v=e2471e3d"></script>
 <script defer src="/assets/submissions.js?v=f0866707"></script>
 

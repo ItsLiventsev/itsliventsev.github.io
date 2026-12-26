@@ -3,17 +3,25 @@
 
    Правило: пока пользователь не выбрал тему сам, сайт следует системной
    настройке (prefers-color-scheme). Как только в localStorage лежит выбор,
-   он главнее системы — и при загрузке, и при живом переключении ОС. */
+   он главнее системы — и при загрузке, и при живом переключении ОС.
+   Тестируется активный home-v19.js и инлайн-скрипт темы в <head>. */
 'use strict';
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { JSDOM } = require('jsdom');
 
 const KEY = 'itsliventsev-theme';
-const shell = fs.readFileSync('assets/shell.js', 'utf8');
 const page = fs.readFileSync('index.html', 'utf8');
+const homeCss = fs.readFileSync('assets/home-v19.css', 'utf8');
+const homeJs = fs.readFileSync('assets/home-v19.js', 'utf8');
 const headScript = page.match(/<script>\(function\(\)\{try\{var s=localStorage\.getItem\("itsliventsev-theme"\)[\s\S]*?<\/script>/);
 assert(headScript, 'в <head> главной нет инлайн-скрипта темы');
+
+const pickBg = (block) => { const m = block.match(/--hn-bg:\s*(#[0-9a-fA-F]{6})/); return m ? m[1].toLowerCase() : null; };
+const lightBlock = homeCss.match(/body\.hn \{([\s\S]*?)\n\}/);
+const darkBlock = homeCss.match(/html\[data-theme="dark"\] body\.hn \{([\s\S]*?)\n\}/);
+const LIGHT_PAPER = pickBg(lightBlock && lightBlock[1]) || '#ffffff';
+const DARK_PAPER = pickBg(darkBlock && darkBlock[1]) || '#000000';
 
 function media({ dark, onChange }) {
   return query => ({
@@ -24,26 +32,6 @@ function media({ dark, onChange }) {
 }
 
 /* ——— 1. первый заход: системная тема становится темой сайта ——— */
-/* Значения theme-color берём из токенов: раньше в тесте жили литералы #f6f2e9
-   и #131210, которые разъехались с палитрой (--u-paper #efeee9 / #121109). */
-const { toHex } = require('./lib/color');
-const tokens = require('node:fs').readFileSync('assets/tokens.css', 'utf8');
-const lightBlock = tokens.match(/:root\[data-theme="light"\]\s*\{/);
-const darkBlock = tokens.match(/:root\[data-theme="dark"\]\s*\{/);
-const paper = block => { const m = block.match(/--u-paper:\s*([^;]+);/); return m ? toHex(m[1].trim()) : null; };
-let LIGHT_PAPER = lightBlock && darkBlock ? paper(tokens.slice(lightBlock.index, darkBlock.index)) : null;
-let DARK_PAPER = darkBlock ? paper(tokens.slice(darkBlock.index)) : null;
-/* Главная и раздел статей берут theme-color из своего токена --hn-bg:
-   фон страницы, а не бумага старой темы. */
-if (page.includes('home-v19.css') || page.includes('articles.css')) {
-  const homeCss = fs.readFileSync(page.includes('articles.css') ? 'assets/articles.css' : 'assets/home-v19.css', 'utf8');
-  const light = homeCss.match(/body\.hn \{([\s\S]*?)\n\}/);
-  const dark = homeCss.match(/html\[data-theme="dark"\] body\.hn \{([\s\S]*?)\n\}/);
-  const pick = src => (src && src.match(/--hn-bg:\s*(#[0-9a-fA-F]{6})/) || [])[1];
-  const lightMeta = pick(light && light[1]);
-  const darkMeta = pick(dark && dark[1]);
-  if (lightMeta && darkMeta) { LIGHT_PAPER = lightMeta; DARK_PAPER = darkMeta; }
-}
 for (const [dark, expected] of [[true, 'dark'], [false, undefined]]) {
   const dom = new JSDOM(
     `<!doctype html><html lang="ru"><head><meta name="theme-color" content="${LIGHT_PAPER}">${headScript[0]}</head><body></body></html>`,
@@ -71,36 +59,40 @@ for (const [stored, systemDark, expected] of [['light', true, undefined], ['dark
   dom.window.close();
 }
 
-/* ——— 3. живое переключение ОС: следуем, пока выбора нет, и молчим, когда он есть ——— */
-function shellDom(stored) {
+/* ——— 3. живое переключение ОС в home-v19.js: следуем, пока выбора нет ——— */
+function homeDom(stored) {
   const handlers = [];
-  const dom = new JSDOM('<!doctype html><html lang="ru"><head><title>Тест темы</title></head><body><main id="main-content"><h1>Тест</h1></main></body></html>',
-    { url: 'https://site.test/', runScripts: 'outside-only', pretendToBeVisual: true });
+  const dom = new JSDOM(
+    '<!doctype html><html lang="ru"><head><meta name="theme-color" content="#ffffff"></head>' +
+    '<body class="hn"><header data-hn-header></header>' +
+    '<button data-hn-theme type="button"></button>' +
+    '<div data-hn-mobile hidden></div><main><h1>Тест</h1></main></body></html>',
+    { url: 'https://site.test/', runScripts: 'outside-only', pretendToBeVisual: true }
+  );
   const w = dom.window;
   w.matchMedia = media({ dark: false, onChange: handlers });
-  w.HTMLElement.prototype.scrollIntoView = function () {};
-  w.requestAnimationFrame = cb => setTimeout(cb, 0);
-  w.fetch = async () => ({ ok: false, json: async () => [] });
+  w.scrollY = 0;
+  w.innerWidth = 1440;
   if (stored) w.localStorage.setItem(KEY, stored);
-  w.eval(shell);
+  w.eval(homeJs);
   return { dom, w, handlers };
 }
 
 {
-  const { dom, w, handlers } = shellDom(null);
-  assert(handlers.length, 'shell.js не слушает prefers-color-scheme');
-  assert.notEqual(w.document.documentElement.dataset.theme, 'dark', 'без выбора и без системы тема должна быть светлой');
+  const { dom, w, handlers } = homeDom(null);
+  assert(handlers.length, 'home-v19.js не слушает prefers-color-scheme');
+  assert.notEqual(w.document.documentElement.getAttribute('data-theme'), 'dark', 'без выбора и без системы тема должна быть светлой');
   handlers.forEach(handler => handler({ matches: true }));
-  assert.equal(w.document.documentElement.dataset.theme, 'dark', 'система переключилась в тёмную — сайт не последовал');
+  assert.equal(w.document.documentElement.getAttribute('data-theme'), 'dark', 'система переключилась в тёмную — сайт не последовал');
   handlers.forEach(handler => handler({ matches: false }));
-  assert.notEqual(w.document.documentElement.dataset.theme, 'dark', 'система вернулась в светлую — сайт остался тёмным');
+  assert.notEqual(w.document.documentElement.getAttribute('data-theme'), 'dark', 'система вернулась в светлую — сайт остался тёмным');
   dom.window.close();
 }
 {
-  const { dom, w, handlers } = shellDom('light');
+  const { dom, w, handlers } = homeDom('light');
   handlers.forEach(handler => handler({ matches: true }));
-  assert.notEqual(w.document.documentElement.dataset.theme, 'dark', 'сохранённый светлый выбор перебит системной темой');
+  assert.notEqual(w.document.documentElement.getAttribute('data-theme'), 'dark', 'сохранённый светлый выбор перебит системной темой');
   dom.window.close();
 }
 
-console.log('Theme: system preference is the default, explicit choice wins, live OS switch is followed');
+console.log('Theme: system preference is the default, explicit choice wins, live OS switch is followed by home-v19.js');

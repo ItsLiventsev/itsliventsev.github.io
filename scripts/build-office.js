@@ -408,94 +408,154 @@ function shell(cfg, n) {
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#eceff2">
+<meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light dark">
-<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#050810");}}catch(e){}})();</script>
+<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#000000");}}catch(e){}})();</script>
 <title>${cfg.seoTitle || cfg.title} · ОфисПолис · itsliventsev</title>
 <meta name="description" content="${cfg.seoDesc || cfg.lead}">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/tokens.css">
-<link rel="stylesheet" href="../../assets/base.css">
-<link rel="stylesheet" href="../../assets/pages.css">
-<link rel="stylesheet" href="../../assets/course.css">
+<link rel="stylesheet" href="/assets/course.css">
+<link rel="stylesheet" href="/assets/home-v19.css">
+<link rel="stylesheet" href="/assets/global-search.css">
   <!-- SEO:AUTO:START -->
   <!-- SEO:AUTO:END -->
 </head>
-<body class="flat-scope office-scope">
-<a class="skip-link" href="#main-content">перейти к содержанию</a>
+<body class="hn lab-page hn-tone--steel flat-scope office-scope">
+<a class="hn-skip" href="#main-content">перейти к содержанию</a>
 <noscript><div class="noscript-bar">JavaScript отключён: практическая работа бюро работает только с включённым JavaScript.</div></noscript>
 
-<header class="st-topbar">
-  <div class="st-topbar-in">
-    <a class="st-brand" href="../index.html">
-      <span class="st-brand-mark">←</span>
-      <span>itsliventsev</span>
-      <span class="st-brand-sep">/</span>
-      <span class="st-brand-sub">ОфисПолис · бюро</span>
-    </a>
-    <nav class="st-topnav" aria-label="Навигация раздела стендов">
-      <a href="../index.html">вселенные</a>
-      <a href="index.html">бюро</a>
-      <a href="../teams.html">команды</a>
-      <a href="../glossary.html">словарь</a>
-      <a href="../../projects.html">проекты</a>
-
-      <a class="st-nav-admin" href="../../admin.html" rel="nofollow">преподавателю</a>
-
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="переключить тему">
-        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      </button>
+<header class="hn-header" data-hn-header>
+  <div class="hn-wrap hn-header-inner">
+    <a class="hn-brand" href="/">itsliventsev</a>
+    <nav class="hn-nav" aria-label="Разделы практики">
+      <a href="/stands/index.html" aria-current="true">Вселенные</a>
+      <a href="/stands/office/index.html">Бюро</a>
+      <a href="/stands/office/rewards.html">Биржа</a>
+      <a href="/stands/teams.html">Команды</a>
+      <a href="/stands/glossary.html">Словарь</a>
     </nav>
+    <div class="hn-header-actions">
+      <a class="hn-header-all" href="/sitemap.html">Все разделы</a>
+      <a class="hn-btn hn-btn--accent hn-btn--sm hn-header-cta" href="/stands/office/index.html">К каталогу бюро</a>
+      <button class="hn-iconbtn hn-theme" type="button" data-hn-theme aria-pressed="false" aria-label="Включить тёмную тему">
+        <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="hn-iconbtn hn-menu-btn" type="button" data-hn-menu-open aria-expanded="false" aria-controls="hn-mobile" aria-label="Открыть меню">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
   </div>
+  <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы практики" hidden>
+    <a href="/stands/index.html" aria-current="true">Вселенные</a>
+    <a href="/stands/office/index.html">Бюро</a>
+    <a href="/stands/office/rewards.html">Биржа</a>
+    <a href="/stands/teams.html">Команды</a>
+    <a href="/stands/glossary.html">Словарь</a>
+    <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
+      <a href="/explainers/index.html">Объяснения</a>
+      <a href="/projects.html">Проекты</a>
+      <a href="/feed.html">Лента</a>
+      <a href="/about.html">О себе</a>
+    </div>
+    <a class="hn-btn hn-btn--accent hn-btn--sm" href="/stands/office/index.html">К каталогу бюро</a>
+  </nav>
 </header>
 
-<div class="st-wrap">
-  <main id="main-content">
-    <nav class="st-crumbs" aria-label="Хлебные крошки">
-      <a href="../index.html">вселенные</a><span aria-hidden="true">/</span>
-      <a href="index.html">ОфисПолис</a><span aria-hidden="true">/</span>
-      <span aria-current="page">${cfg.title}</span>
-    </nav>
-
-    <div class="flat-profile" id="lab-profile">
-      <span class="fp-name" id="fp-name">—</span>
-      <span class="fp-group" id="fp-group">—</span>
-      <span class="fp-spacer"></span>
-      <a class="flat-btn ghost" href="index.html">к бюро</a>
-    </div>
-
-    <div class="st-hero">
-      <span class="st-hero-index">${String(n).padStart(2, '0')}</span>
-      <div>
-        <p class="ops-kicker">спринт ${cfg.sprint} · ${cfg.sprintTitle}</p>
-        <h1>${cfg.title}</h1>
-        <p class="st-hero-lead">${cfg.lead}</p>
-        <div class="st-hero-meta">
-          <span>формат: <strong>практическая работа оператора ЭВМ</strong></span>
-          <span>примерно <strong>${cfg.hours}</strong></span>
-          <span>начисление: <strong>${cfg.coins} неткоинов</strong></span>
+<main id="main-content">
+  <section class="hn-hero hn-tone--steel lab-hero" id="top" aria-labelledby="page-title">
+    <div class="hn-wrap hn-hero-inner">
+      <div class="lab-hero-grid">
+        <div class="lab-hero-copy">
+          <p class="hn-badge"><i aria-hidden="true"></i>${String(n).padStart(2, '0')} · спринт ${cfg.sprint} · ${cfg.sprintTitle}</p>
+          <h1 class="hn-hero-title" id="page-title">${cfg.title}</h1>
+          <p class="hn-hero-lede">${cfg.lead}</p>
+          <ul class="hn-hero-points" aria-label="Коротко о работе">
+            <li><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg><span>формат: <strong>практическая работа оператора ЭВМ</strong></span></li>
+            <li><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg><span>примерно <strong>${cfg.hours}</strong></span></li>
+            <li><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg><span>начисление: <strong>${cfg.coins} неткоинов</strong></span></li>
+          </ul>
+          <div class="hn-hero-actions">
+            <a class="hn-btn hn-btn--accent hn-btn--lg" href="#lab-start">читать работу <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-down"></use></svg></a>
+            <a class="hn-btn hn-btn--ghost hn-btn--lg" href="index.html">К каталогу бюро</a>
+          </div>
+        </div>
+        <div class="lab-hero-aside">
+          <div class="lab-profile" id="lab-profile">
+            <span class="fp-name" id="fp-name">—</span>
+            <span class="fp-group" id="fp-group">—</span>
+          </div>
+          <p class="lab-hero-note">Профиль и прогресс сохраняются в этом браузере. Текст работы открыт и без входа — интерактив включится после получения пропуска.</p>
         </div>
       </div>
     </div>
-
+  </section>
+  <div class="hn-wrap lab-shell" id="lab-start">
+    <nav class="lab-crumbs" aria-label="Хлебные крошки">
+      <a href="../../index.html">главная</a><span aria-hidden="true">/</span>
+      <a href="../index.html">практика</a><span aria-hidden="true">/</span>
+      <a href="index.html">ОфисПолис</a><span aria-hidden="true">/</span>
+      <span aria-current="page">${cfg.title}</span>
+    </nav>
     <div id="office-root"></div>
-  </main>
-  <footer class="st-footer"><span>// © 2026 itsliventsev · ОфисПолис</span><span>lab: ${cfg.id} · autosave: on · storage: localStorage (office-*)</span>
-    <time class="st-footer-updated" data-footer-updated></time>
-  </footer>
-</div>
-
-<script src="/assets/mascots.js"></script>
-<script src="/assets/office-engine.js"></script>
-<script src="/assets/dom-kit.js"></script>
-<script src="/assets/stands.js"></script>
+  </div>
+</main>
+  <footer class="hn-footer">
+  <div class="hn-wrap">
+    <div class="hn-footer-grid">
+      <div class="hn-footer-brand">
+        <a class="hn-brand" href="/">itsliventsev</a>
+        <p>Учебная практика по сетям, офисным системам и эксплуатации сервисов. Профиль и прогресс хранятся в браузере.</p>
+      </div>
+      <nav aria-label="Учёба">
+        <p class="hn-footer-caption">учёба</p>
+        <ul>
+          <li><a href="/feed.html">Лента</a></li>
+          <li><a href="/articles.html">Материалы</a></li>
+          <li><a href="/stands/index.html">Вселенные</a></li>
+          <li><a href="/stands/setpolis.html">СетьПолис</a></li>
+          <li><a href="/stands/office/index.html">ОфисПолис</a></li>
+          <li><a href="/stands/ops/index.html">ДатаПолис</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Практика">
+        <p class="hn-footer-caption">практика</p>
+        <ul>
+          <li><a href="/stands/league.html">Лига</a></li>
+          <li><a href="/stands/teams.html">Команды</a></li>
+          <li><a href="/stands/glossary.html">Словарь</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Служебное">
+        <p class="hn-footer-caption">служебное</p>
+        <ul>
+          <li><a href="/faq.html">Вопросы и ответы</a></li>
+          <li><a href="/sitemap.html">Карта сайта</a></li>
+          <li><a href="/privacy.html">Политика ПДн</a></li>
+          <li><a href="/about.html">О себе</a></li>
+          <li><a href="/projects.html">Проекты</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hn-footer-bottom">
+      <span>© 2026 itsliventsev · ОфисПолис</span>
+      <time data-footer-updated></time>
+    </div>
+  </div>
+</footer>
+<script defer src="/assets/mascots.js"></script>
+<script defer src="/assets/office-engine.js"></script>
+<script defer src="/assets/dom-kit.js"></script>
+<script defer src="/assets/stands.js"></script>
 <script type="application/json" id="office-data">${json}</script>
-<script src="/assets/office-kit.js"></script>
-<script src="../../assets/shell.js" defer></script>
+<script defer src="/assets/office-kit.js"></script>
+<script src="/assets/home-v19.js" defer></script>
+<script src="/assets/sw-register.js" defer></script>
+<script src="/assets/global-search.js" defer></script>
 </body>
 </html>
 `;

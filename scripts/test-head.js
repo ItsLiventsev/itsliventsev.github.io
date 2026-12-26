@@ -71,14 +71,7 @@ let PRJ_META = null;
   const darkMeta = pick(dark && dark[1]);
   if (lightMeta && darkMeta) PRJ_META = { light: lightMeta, dark: darkMeta };
 }
-const tokens = fs.readFileSync(path.join(ROOT, 'assets/tokens.css'), 'utf8');
-const lightBlock = tokens.match(/:root\[data-theme="light"\]\s*\{/);
-const darkBlock = tokens.match(/:root\[data-theme="dark"\]\s*\{/);
-assert(lightBlock && darkBlock && lightBlock.index < darkBlock.index, 'в tokens.css нет блоков :root[data-theme="light"] и :root[data-theme="dark"]');
-const paperOf = (block) => { const m = block.match(/--u-paper:\s*([^;]+);/); return m ? toHex(m[1].trim()) : null; };
-const LIGHT_PAPER = paperOf(tokens.slice(lightBlock.index, darkBlock.index));
-const DARK_PAPER = paperOf(tokens.slice(darkBlock.index));
-assert(LIGHT_PAPER && DARK_PAPER, 'в tokens.css должны быть --u-paper для светлой и тёмной темы');
+assert(HOME_META && ART_META && PRJ_META, 'не удалось прочитать --hn-bg из активных слоёв home-v19/articles/projects');
 
 const problems = [];
 let checked = 0;
@@ -127,9 +120,9 @@ for (const file of pages()) {
   || (source.includes('/assets/home-v19.css') && !source.includes('/assets/projects.css') && !source.includes('/assets/articles.css')));
   const isArt = (file === 'articles.html' || file.startsWith('articles/')) && source.includes('/assets/articles.css') && !!ART_META;
   const isPrj = source.includes('/assets/projects.css') && !!PRJ_META;
-  const expectedLight = isHome ? HOME_META.light : isArt ? ART_META.light : isPrj ? PRJ_META.light : LIGHT_PAPER;
-  const expectedDark = isHome ? HOME_META.dark : isArt ? ART_META.dark : isPrj ? PRJ_META.dark : DARK_PAPER;
-  const sourceNote = isHome ? '--hn-bg главной ' : isArt ? '--hn-bg раздела статей ' : isPrj ? '--hn-bg раздела проектов ' : '--u-paper ';
+  const expectedLight = isHome ? HOME_META.light : isArt ? ART_META.light : isPrj ? PRJ_META.light : HOME_META.light;
+  const expectedDark = isHome ? HOME_META.dark : isArt ? ART_META.dark : isPrj ? PRJ_META.dark : HOME_META.dark;
+  const sourceNote = isHome ? '--hn-bg главной ' : isArt ? '--hn-bg раздела статей ' : isPrj ? '--hn-bg раздела проектов ' : '--hn-bg ';
   const themeColor = headHtml.match(/name="theme-color" content="([^"]+)"/);
   if (themeColor && themeColor[1].toLowerCase() !== expectedLight.toLowerCase()) {
     problems.push(file + ': theme-color ' + themeColor[1] + ' не совпадает с ' + sourceNote + expectedLight);

@@ -18,7 +18,7 @@ const SKIP_DIRS = new Set(['.git', 'node_modules', '__pycache__', '.arena', '_si
 
 /* Только статика сайта: внешние адреса, картинки и JSON не версионируем —
    у них своя жизнь (изображения редко меняются, JSON обновляют сборщики). */
-const ASSET = /((?:\.\.\/)*\/?assets\/[\w./-]+\.(?:js|css))(\?v=[^"'\s>]*)?/g;
+const ASSET = /((?:\.\.\/)*\/?assets\/[\w./-]+\.(?:js|css))(?![A-Za-z0-9_.])(\?v=[^"'\s>]*)?/g;
 
 function pages(dir = '.', acc = []) {
   for (const item of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
@@ -62,7 +62,7 @@ if (check) {
   console.log('Asset tokens: обновлено файлов ' + rewritten + ', ссылок ' + references);
 } else {
   console.log('Asset tokens: ссылок ' + references + ', отстают ' + stale.length + (stale.length ? ' — запустите --write' : ''));
-  for (const file of ['assets/shell.js', ...LAYERS]) {
+  for (const file of LAYERS) {
     console.log('  ' + file + ' → ' + version(file));
   }
 }

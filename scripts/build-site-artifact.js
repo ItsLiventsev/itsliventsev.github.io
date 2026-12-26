@@ -11,7 +11,7 @@ const EXCLUDED_DIRS = new Set(['.git', '.github', '.gigatool', 'scripts', 'docs'
 const EXCLUDED_FILES = new Set(['.gitignore', '.gitattributes', '.editorconfig', '.nvmrc', 'package.json', 'package-lock.json', 'LICENSE', 'LICENSE-CONTENT.md']);
 const REQUIRED = [
   'index.html', '404.html', 'robots.txt', 'sitemap.xml', 'feed.xml', 'site.webmanifest', 'sw.js',
-  'assets/tokens.css', 'assets/shell.js', 'assets/offline.html'
+  'assets/home-v19.css', 'assets/global-search.css', 'assets/home-v19.js', 'assets/global-search.js', 'assets/offline.html'
 ];
 
 function filter(src) {
