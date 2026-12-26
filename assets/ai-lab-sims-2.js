@@ -620,7 +620,7 @@
         var lbl = document.createElementNS(ns, 'text');
         lbl.setAttribute('x', 2); lbl.setAttribute('y', yy + 4);
         lbl.setAttribute('fill', '#e8ecf8'); lbl.setAttribute('fill-opacity', '0.55');
-        lbl.setAttribute('font-size', '9');
+        lbl.setAttribute('font-size', '11');
         lbl.setAttribute('font-family', 'var(--font-mono)');
         lbl.textContent = Math.round(g * 100) + '%';
         svg.appendChild(lbl);
@@ -672,7 +672,7 @@
       var xl = document.createElementNS(ns, 'text');
       xl.setAttribute('x', W - padR); xl.setAttribute('y', H - 6);
       xl.setAttribute('text-anchor', 'end'); xl.setAttribute('fill', '#e8ecf8'); xl.setAttribute('fill-opacity', '0.6');
-      xl.setAttribute('font-size', '10'); xl.setAttribute('font-family', 'var(--font-mono)');
+      xl.setAttribute('font-size', '11'); xl.setAttribute('font-family', 'JetBrains Mono, monospace');
       xl.textContent = 'эпоха ' + st.epochs;
       svg.appendChild(xl);
 

@@ -1,5 +1,5 @@
 // Offline cache for the site. Keep cache names scoped to this application.
-const CACHE = 'itsliventsev-v90';
+const CACHE = 'itsliventsev-v91';
 const RUNTIME_CACHE = CACHE + '-runtime';
 const MATERIALS_CACHE = CACHE + '-materials';
 const MAX_RUNTIME_ENTRIES = 120;

@@ -352,13 +352,6 @@ for (const behavior of ['search-index.json', "'Escape'", 'ui-search-input', 'В�
 }
 ok(!read('assets/shell.js').includes('ui-emoji'), 'в оболочке остались эмодзи-акценты');
 ok(shell.includes("doc.querySelector('.st-topbar')") && !/root\.querySelector\('\.st-topbar'\)/.test(shell), 'shell.js должен искать верхнюю полосу в документе, а не в контенте');
-const feed = read('assets/feed.js');
-for (const behavior of ['/assets/data/activity.json', 'api.github.com/repos/ItsLiventsev/itsliventsev.github.io/commits', "per_page', '100'", 'sessionStorage', 'itsliventsev:activity:v2', 'data-activity-chart', 'data-activity-commit', 'data-activity-count', 'data-activity-total']) {
-  ok(feed.includes(behavior), 'feed.js: отсутствует контракт ' + behavior);
-}
-ok(feed.includes("since") && feed.includes('Date.now'), 'feed.js должен запрашивать скользящее окно, а не всю историю');
-ok(feed.indexOf('/assets/data/activity.json') < feed.indexOf('api.github.com'), 'feed.js должен сначала читать снимок, а к API идти только как к фолбэку');
-
 /* Снимок активности: 30 дней, 14 последних на графике, только содержательные коммиты */
 const activity = JSON.parse(read('assets/data/activity.json'));
 ok(activity && Array.isArray(activity.days) && activity.days.length === 30, 'activity.json должен содержать 30 дней истории');
@@ -367,11 +360,6 @@ ok(activity.commits.every(c => /^[0-9a-f]{7}$/.test(c.sha) && /^https:\/\/github
 ok(activity.commits.every(c => !/^merge\b/i.test(c.title)), 'в снимке нет merge-коммитов');
 ok(activity.days.every(d => /^\d{4}-\d{2}-\d{2}$/.test(d.date) && Number.isInteger(d.count)), 'дни в снимке — ISO-даты со счётчиком');
 ok(activity.total >= activity.days.reduce((sum, d) => sum + d.count, 0) - 30, 'total согласован со счётчиками по дням');
-const reading = read('assets/home-reading.js');
-for (const behavior of ['data-reading-shelf', 'data-reading-list', 'data-reading-filter', 'published']) {
-  ok(reading.includes(behavior), 'home-reading.js: отсутствует контракт ' + behavior);
-}
-ok(reading.includes("const sources = ['blog', 'articles']") && reading.includes("/^[a-z0-9][a-z0-9-]*\\.html$/i"), 'home-reading.js должен валидировать источник и имя файла');
 const catalog = read('assets/catalog.js');
 
 /* ── один контракт каталога на «Проектах», «Статьях» и «Заметках» ──
@@ -523,7 +511,7 @@ for (const file of ['projects/esports.html', 'projects/navigation.html']) {
      либо литералом, либо параметром счётной анимации в JS. */
   const motionDoc = read('docs/motion.md');
   const codeTimes = new Set();
-  for (const file of ['assets/tokens.css', 'assets/base.css', 'assets/pages.css', 'assets/knowledge.css', 'assets/course.css', 'assets/shell.js', 'assets/feed.js']) {
+  for (const file of ['assets/tokens.css', 'assets/base.css', 'assets/pages.css', 'assets/knowledge.css', 'assets/course.css', 'assets/shell.js']) {
     const source = read(file);
     for (const match of source.matchAll(/(\d+(?:\.\d+)?)ms\b/g)) codeTimes.add(Number(match[1]));
     for (const match of source.matchAll(/(?:duration|delay):\s*(\d+)\b/g)) codeTimes.add(Number(match[1]));

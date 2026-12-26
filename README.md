@@ -80,6 +80,7 @@ node scripts/test-sitemap.js
 - [`docs/seo.md`](docs/seo.md) — SEO-инфраструктура; [`docs/seo/`](docs/seo/) — карта маршрутов и шаблоны JSON-LD.
 - [`docs/runbook-rollback.md`](docs/runbook-rollback.md) — откат сайта и восстановление из резервной копии.
 - [`docs/ops.md`](docs/ops.md) — ограничения GitHub Pages (кэш, заголовки, gzip), мониторинг и пороги роста.
+- [`design-code.json`](design-code.json) и [`docs/design-code.md`](docs/design-code.md) — единый дизайн-код для людей и ИИ: токены, базовые элементы, шкалы и рамки «что можно / что нельзя».
 - [`docs/design-audit.md`](docs/design-audit.md) — аудит дизайн-системы §4: фокус, 44 px, микроанимации, тёмная тема.
 - [`docs/performance-audit.md`](docs/performance-audit.md) — доступность, критический CSS, LCP, изображения, шрифты и офлайн §6.
 - [`CHANGELOG.md`](CHANGELOG.md) — история значимых версий.

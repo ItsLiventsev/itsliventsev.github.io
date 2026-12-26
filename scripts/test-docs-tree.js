@@ -31,15 +31,16 @@ assert(!/173 HTML|151 URL|151 запись/.test(agents), 'AGENTS.md: остал
 const design = read('DESIGN_SYSTEM.md');
 assert(design.includes('outline-offset: 2px') && design.includes('44 px'), 'DESIGN_SYSTEM.md: нет обновлённого фокус-ринга/порога 44 px');
 assert(design.includes('global-search.js'), 'DESIGN_SYSTEM.md: опишите глобальную палитру');
-assert(design.includes('19.3.0'), 'DESIGN_SYSTEM.md: версия пакета должна быть 19.3.0');
+const pkg = JSON.parse(read('package.json'));
+assert(design.includes(pkg.version), 'DESIGN_SYSTEM.md: версия пакета должна быть ' + pkg.version);
+assert(design.includes('design-code.json') && design.includes('docs/design-code.md'), 'DESIGN_SYSTEM.md: нет ссылки на дизайн-код');
 assert(!design.includes('/blog/materials/'), 'DESIGN_SYSTEM.md: устаревший путь /blog/materials/');
 
-for (const doc of ['docs/design-audit.md', 'docs/performance-audit.md', 'docs/roadmap.md', 'docs/admin.md', 'docs/seo.md', 'docs/motion.md', 'docs/design-system.md']) {
+for (const doc of ['docs/design-audit.md', 'docs/performance-audit.md', 'docs/design-code.md', 'docs/roadmap.md', 'docs/admin.md', 'docs/seo.md', 'docs/motion.md', 'docs/design-system.md']) {
   assert(fs.existsSync(path.join(ROOT, doc)), 'нет документа ' + doc);
   assert(read(doc).trim().length > 80, 'пустой документ ' + doc);
 }
 const readme = read('README.md');
-for (const doc of ['docs/design-audit.md', 'docs/performance-audit.md']) assert(readme.includes(doc), 'README.md: нет ссылки на ' + doc);
-const pkg = JSON.parse(read('package.json'));
-assert.equal(pkg.version, '19.3.0', 'package.json: версия 19.3.0');
+for (const doc of ['docs/design-audit.md', 'docs/performance-audit.md', 'docs/design-code.md', 'design-code.json']) assert(readme.includes(doc), 'README.md: нет ссылки на ' + doc);
+assert.equal(pkg.version, '19.4.0', 'package.json: версия 19.4.0');
 console.log(`Docs tree OK: ${htmlFiles.length} HTML (${content} контент, ${redirects.length} редиректа), sitemap ${sitemap}, поиск ${search}`);

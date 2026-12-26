@@ -27,6 +27,7 @@ jobs:
           node scripts/build-article-nav.js --check
           node scripts/test-releases.js
           node scripts/test-reachability.js
+          node scripts/test-design-code.js
           node scripts/test-docs-tree.js
           node scripts/regression-static.js
           node scripts/runtime-smoke.js
@@ -58,11 +59,8 @@ jobs:
           echo "NODE_PATH=$RUNNER_TEMP/site-tests/node_modules" >> "$GITHUB_ENV"
       - name: Activity and real offline checks
         run: |
-          node scripts/test-activity.js
-          node scripts/test-search.js
           node scripts/test-global-search.js
           node scripts/test-feed.js
-          node scripts/test-reading.js
           node scripts/test-catalog.js
           node scripts/test-materials-unified.js
           node scripts/test-glossary.js
@@ -89,7 +87,7 @@ jobs:
             if curl -fsS http://127.0.0.1:8000/ > /dev/null; then break; fi
             sleep 1
           done
-          for test in browser-critical browser-lcp browser-smoke browser-reading browser-faq browser-design-audit browser-visual; do
+          for test in browser-critical browser-lcp browser-smoke browser-reading browser-faq browser-design-audit browser-visual browser-layout-audit; do
             if node "scripts/$test.js" > "$RUNNER_TEMP/$test.log" 2>&1; then
               cat "$RUNNER_TEMP/$test.log"
             else

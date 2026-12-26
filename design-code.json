@@ -1,0 +1,164 @@
+{
+  "name": "itsliventsev design code",
+  "version": "1.1.0",
+  "description": "Единый контракт дизайна для людей и ИИ: айдентика, токены, базовые элементы, шкалы, правила и запреты. Активные страницы используют только эти значения и классы.",
+  "canonicalCss": "assets/home-v19.css",
+  "docs": "docs/design-code.md",
+  "identity": {
+    "concept": "Графит и бумага: нейтральная чёрно-белая основа, один смысловой акцент на блок через пару tone/tone-soft",
+    "fonts": {
+      "ui": "Golos Text",
+      "display": "Unbounded",
+      "mono": "JetBrains Mono"
+    },
+    "accentPairs": [
+      { "name": "clay", "solid": "--hn-clay", "soft": "--hn-clay-soft" },
+      { "name": "olive", "solid": "--hn-olive", "soft": "--hn-olive-soft" },
+      { "name": "steel", "solid": "--hn-steel", "soft": "--hn-steel-soft" },
+      { "name": "plum", "solid": "--hn-plum", "soft": "--hn-plum-soft" },
+      { "name": "ochre", "solid": "--hn-ochre", "soft": "--hn-ochre-soft" },
+      { "name": "violet", "solid": "--hn-violet", "soft": "--hn-violet-soft" },
+      { "name": "green", "solid": "--hn-green", "soft": "--hn-green-soft" }
+    ],
+    "baseTokens": ["--hn-bg", "--hn-surface", "--hn-sunk", "--hn-paper", "--hn-panel", "--hn-ink", "--hn-ink-2", "--hn-muted", "--hn-line", "--hn-line-2", "--hn-control-line", "--hn-focus"]
+  },
+  "fonts": {
+    "ui": "Golos Text",
+    "display": "Unbounded",
+    "mono": "JetBrains Mono"
+  },
+  "tokens": {
+    "font": {
+      "ui": "--hn-font",
+      "display": "--hn-display",
+      "mono": "--hn-mono"
+    },
+    "size": {
+      "hero": "--hn-fs-hero",
+      "h2": "--hn-fs-h2",
+      "h3": "--hn-fs-h3",
+      "h4": "--hn-fs-h4",
+      "eyebrow": "--hn-fs-eyebrow",
+      "caption": "--hn-fs-caption"
+    },
+    "space": {
+      "1": "--hn-sp-1",
+      "2": "--hn-sp-2",
+      "3": "--hn-sp-3",
+      "4": "--hn-sp-4",
+      "5": "--hn-sp-5",
+      "6": "--hn-sp-6",
+      "7": "--hn-sp-7",
+      "8": "--hn-sp-8"
+    },
+    "layout": {
+      "max": "--hn-max",
+      "gutter": "--hn-gutter",
+      "section": "--hn-section"
+    },
+    "radius": {
+      "sm": "--hn-r-sm",
+      "md": "--hn-r-md",
+      "lg": "--hn-r-lg",
+      "xl": "--hn-r-xl",
+      "2xl": "--hn-r-2xl",
+      "pill": "--hn-r-pill"
+    }
+  },
+  "rules": {
+    "maxFontFamilies": 3,
+    "minTextPx": 11,
+    "maxHeroPx": 56,
+    "maxH2Px": 36,
+    "maxH3Px": 24,
+    "spacingScalePx": [4, 8, 12, 16, 20, 24, 32, 40],
+    "readableLineCh": [62, 72],
+    "maxContentWidthPx": 1240,
+    "headings": {
+      "h1": "var(--hn-fs-hero), line-height 1.06, weight 700",
+      "h2": "var(--hn-fs-h2), line-height 1.07, weight 700",
+      "h3": "var(--hn-fs-h3), line-height 1.15, weight 700",
+      "h4": "var(--hn-fs-h4), line-height 1.3, weight 700",
+      "eyebrow": "var(--hn-fs-eyebrow) — только для служебных надзаголовков"
+    },
+    "controlsMinHeightPx": 44,
+    "focus": "2.5px solid var(--hn-focus, currentColor), outline-offset: 2px, без подмены border-radius",
+    "motion": "transform/opacity и цвет, 120–320 ms; prefers-reduced-motion отключает движение",
+    "surfaces": "фон/поверхности/линии только через --hn-bg, --hn-surface, --hn-sunk, --hn-panel, --hn-line"
+  },
+  "limits": {
+    "allowed": [
+      "Только три семейства: Golos Text, Unbounded, JetBrains Mono; @font-face только в assets/home-v19.css.",
+      "Кегли из шкалы: 11 / 12.5 / 14 / 16–18 / H3 19.2–24 / H2 25.6–36 / H1 32–56 px.",
+      "Отступы только из шкалы 4 / 8 / 12 / 16 / 20 / 24 / 32 / 40 px; секции — var(--hn-section), поля — var(--hn-gutter).",
+      "Радиусы только из шкалы 10 / 16 / 20 / 24 / 28 / 999 px; кнопки 12–16 px, панели 20–28 px, плашки 999 px.",
+      "Цвета только через --hn-*: база (bg/surface/sunk/panel/ink/muted/line) и пары accent + accent-soft.",
+      "Интерактивные элементы — не ниже 44 px по высоте; фокус-ринг 2.5px, offset 2px; выбранное состояние aria-pressed/aria-current.",
+      "Движение — только transform, opacity и цвет; длительность 120–320 ms; prefers-reduced-motion отключает переходы."
+    ],
+    "forbidden": [
+      "Четвёртый шрифт, внешние шрифты, новый @font-face вне assets/home-v19.css.",
+      "Текст меньше 11 px, H1 больше 3.5rem, H2 больше 2.25rem, H3 больше 1.5rem.",
+      "Отступы и радиусы вне шкалы в новых компонентах; произвольные margin/padding «на глаз».",
+      "Литералы hex/rgb/oklch в компонентах вместо --hn-* (исключение — объявления токенов в ядре).",
+      "Новый цветовой акцент или градиентная заливка фона; более одного акцента на блок.",
+      "Кнопка/чип ниже 44 px, снятый focus-visible, анимация без prefers-reduced-motion.",
+      "Новый базовый класс кнопки/панели/чипа в страничном слое — используйте .hn-btn, .hn-chip, .hn-panel, .hn-iconbtn.",
+      "Подключение устаревших слоёв tokens.css/base.css/pages.css/shell.js на новых страницах — активные страницы используют home-v19.css."
+    ]
+  },
+  "classes": {
+    "container": ".hn-wrap",
+    "section": ".hn-section",
+    "panel": ".hn-panel",
+    "eyebrow": ".hn-eyebrow",
+    "heading": ".hn-h2",
+    "lead": ".hn-lede",
+    "button": ".hn-btn",
+    "chip": ".hn-chip",
+    "badge": ".hn-badge",
+    "iconButton": ".hn-iconbtn",
+    "header": ".hn-header",
+    "footer": ".hn-footer"
+  },
+  "components": {
+    "actions": {
+      "button": [".hn-btn", ".hn-btn--accent", ".hn-btn--ghost", ".hn-btn--sm", ".hn-btn--lg"],
+      "iconButton": [".hn-iconbtn"],
+      "chip": [".hn-chip"],
+      "badge": [".hn-badge"]
+    },
+    "surfaces": {
+      "panel": [".hn-panel"],
+      "iconTile": [".hn-step-icon", ".hn-ex-art"],
+      "card": [".fd-card", ".mt-card", ".prj-card", ".hub-card"],
+      "note": [".art-note", ".a-note", ".a-fold"]
+    },
+    "formsAndLists": {
+      "input": [".flat-input"],
+      "chipFilter": [".fd-chip", ".prj-chip"],
+      "details": [".fd-details", ".mt-history"],
+      "tracker": [".a-track-item"]
+    },
+    "overlaysAndTables": {
+      "modal": [".site-search-panel", ".sub-modal"],
+      "tableScroll": [".ex-table-wrap", ".lab-static-tablewrap"],
+      "panelStand": [".lab-panel"],
+      "quiz": [".ex-quiz"]
+    }
+  },
+  "pageLayers": {
+    "core": "assets/home-v19.css",
+    "search": "assets/global-search.css",
+    "faq": "assets/faq-v19.css",
+    "about": "assets/about-v19.css",
+    "articles": "assets/articles.css",
+    "projects": "assets/projects.css",
+    "feed": "assets/feed.css",
+    "materials": "assets/materials.css",
+    "explainers": "assets/explainers.css",
+    "stands": "assets/course.css",
+    "ai": "assets/ai.css",
+    "admin": "assets/admin-v19.css"
+  }
+}
