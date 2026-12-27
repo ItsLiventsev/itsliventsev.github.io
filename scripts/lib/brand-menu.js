@@ -45,8 +45,12 @@ function patchHeader(html) {
       }
     }
   }
-  if (!next.includes('hn-mobile-extra') || next.includes('href="/formulyar/"')) return next;
-  return next.replace(/(<div class="hn-mobile-extra"[^>]*>)\s*\n?/, '$1\n      ' + MOBILE_LINK + '\n      ');
+  /* Проверяем именно блок .hn-mobile-extra: на части страниц ссылка
+     /formulyar/ уже есть в теле, и общая проверка по всему HTML пропускала
+     мобильную шторку (404.html и другие). */
+  const extra = next.match(/(<div class="hn-mobile-extra"[^>]*>)([\s\S]*?)(<\/div>)/);
+  if (!extra || extra[2].includes('/formulyar/')) return next;
+  return next.slice(0, extra.index) + extra[1] + '\n      ' + MOBILE_LINK + '\n      ' + extra[2].trim() + '\n    ' + extra[3] + next.slice(extra.index + extra[0].length);
 }
 
 module.exports = { BRAND_LINK, BRAND_MENU, MOBILE_LINK, patchHeader };
