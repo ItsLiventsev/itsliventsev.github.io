@@ -23,6 +23,7 @@
 | Сетевая студия (3D-конструктор) | `assets/netlab.css` |
 | Мост «теория ↔ практика» | `assets/related.css` |
 | Уведомления и счётчики (toast, анимированное число) | `assets/ui-kit.css` |
+| Лендинг itsformulyar (`/formulyar/`) | `assets/formulyar.css`, `assets/formulyar.js` |
 
 Старые общие слои `tokens.css`, `base.css`, `pages.css`, `home.css`, `cases.css`,
 `knowledge.css`, а также `shell.js`, `search.js`, `knowledge.js` удалены из

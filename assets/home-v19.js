@@ -139,6 +139,71 @@
       .catch(dashboard);
   })();
 
+  /* ——— Меню логотипа: проекты itsliventsev ———
+     Раскрывается при наведении (с задержкой, чтобы не мерцало), по кнопке-
+     стрелке, с клавиатуры (фокус внутри и стрелки) и закрывается по Escape
+     или клику вне меню. Без JS меню показывает CSS на :hover / :focus-within. */
+  var brandWrap = doc.querySelector('[data-hn-brand]');
+  if (brandWrap) {
+    var brandToggle = brandWrap.querySelector('[data-hn-brand-toggle]');
+    var brandMenu = brandWrap.querySelector('[data-hn-brand-menu]');
+    var brandTimer = null;
+    var setBrand = function (open) {
+      if (!brandToggle || !brandMenu) return;
+      brandWrap.setAttribute('data-open', open ? 'true' : 'false');
+      brandToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    var brandItems = function () {
+      return brandMenu ? Array.prototype.slice.call(brandMenu.querySelectorAll('a')) : [];
+    };
+    if (brandToggle && brandMenu) {
+      setBrand(false);
+      brandWrap.addEventListener('mouseenter', function () {
+        window.clearTimeout(brandTimer);
+        brandTimer = window.setTimeout(function () { setBrand(true); }, 120);
+      });
+      brandWrap.addEventListener('mouseleave', function () {
+        window.clearTimeout(brandTimer);
+        brandTimer = window.setTimeout(function () { setBrand(false); }, 180);
+      });
+      brandToggle.addEventListener('click', function () {
+        window.clearTimeout(brandTimer);
+        setBrand(brandWrap.getAttribute('data-open') !== 'true');
+      });
+      brandWrap.addEventListener('focusin', function () {
+        window.clearTimeout(brandTimer);
+        setBrand(true);
+      });
+      brandWrap.addEventListener('focusout', function (event) {
+        if (!brandWrap.contains(event.relatedTarget)) {
+          window.clearTimeout(brandTimer);
+          setBrand(false);
+        }
+      });
+      brandWrap.addEventListener('keydown', function (event) {
+        var open = brandWrap.getAttribute('data-open') === 'true';
+        if (event.key === 'Escape' && open) {
+          setBrand(false);
+          brandToggle.focus();
+          return;
+        }
+        if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+        if (!open) { setBrand(true); }
+        var items = brandItems();
+        if (!items.length) return;
+        event.preventDefault();
+        var at = items.indexOf(doc.activeElement);
+        var next = event.key === 'ArrowDown'
+          ? (at < 0 ? 0 : (at + 1) % items.length)
+          : (at <= 0 ? items.length - 1 : at - 1);
+        items[next].focus();
+      });
+      doc.addEventListener('click', function (event) {
+        if (!brandWrap.contains(event.target)) setBrand(false);
+      });
+    }
+  }
+
   /* ——— Подбор направления ——— */
   var quiz = doc.querySelector('[data-hn-quiz]');
   if (quiz) {

@@ -942,3 +942,30 @@ body.hn h1.hn-h2 { font-size: clamp(1.9rem, 1.35rem + 2vw, 2.75rem); line-height
 @supports (content-visibility: auto) {
   body.hn:has(.hn-hero) main > section:not(.hn-hero) { content-visibility: auto; contain-intrinsic-size: auto 640px; }
 }
+
+/* ── Меню логотипа itsliventsev: проекты, раскрывается по наведению и с клавиатуры ── */
+.hn-brand-wrap { position: relative; display: inline-flex; align-items: center; }
+.hn-brand-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px; color: var(--hn-muted); transition: color 0.15s var(--hn-ease), background-color 0.15s var(--hn-ease); }
+.hn-brand-toggle:hover, .hn-brand-wrap[data-open="true"] .hn-brand-toggle { color: var(--hn-ink); background: var(--hn-sunk); }
+.hn-brand-toggle .hn-icon { width: 16px; height: 16px; transition: transform 0.2s var(--hn-ease); }
+.hn-brand-wrap[data-open="true"] .hn-brand-toggle .hn-icon { transform: rotate(180deg); }
+.hn-brand-menu { position: absolute; top: calc(100% + 4px); left: -12px; z-index: 70; width: min(340px, calc(100vw - 32px)); padding: 12px; border-radius: var(--hn-r-lg); border: 1px solid var(--hn-line); background: var(--hn-surface); color: var(--hn-ink); box-shadow: var(--hn-shadow-2); display: none; }
+.hn-brand-menu::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
+.hn-brand-wrap[data-open="true"] .hn-brand-menu { display: grid; gap: 8px; }
+html:not(.hn-js) .hn-brand-wrap:hover .hn-brand-menu, html:not(.hn-js) .hn-brand-wrap:focus-within .hn-brand-menu { display: grid; gap: 8px; }
+.hn-brand-menu-caption { padding: 0 4px; font-family: var(--hn-font); font-size: 12.5px; line-height: 1.4; color: var(--hn-muted); }
+.hn-brand-feature { display: grid; gap: 6px; padding: 12px; border-radius: var(--hn-r-md); border: 1px solid var(--hn-line); background: var(--hn-sunk); color: var(--hn-ink); transition: border-color 0.15s var(--hn-ease), background-color 0.15s var(--hn-ease); }
+.hn-brand-feature:hover { border-color: var(--hn-clay); background: var(--hn-clay-soft); }
+.hn-brand-feature-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.hn-brand-logo { display: inline-flex; align-items: flex-start; font-family: var(--hn-display); font-size: 18px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
+.hn-brand-logo-its { margin-right: 2px; margin-top: -2px; font-size: 11px; font-weight: 600; letter-spacing: 0.02em; line-height: 1; color: var(--hn-clay); }
+.hn-new { display: inline-flex; align-items: center; padding: 4px 8px; border-radius: var(--hn-r-pill); background: var(--hn-clay); color: var(--hn-accent-ink); font-family: var(--hn-font); font-size: 11px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.hn-brand-feature-text { font-size: 13px; line-height: 1.45; color: var(--hn-ink-2); }
+.hn-brand-links { display: flex; flex-wrap: wrap; gap: 4px; }
+.hn-brand-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 10px; border-radius: 10px; font-size: 13.5px; font-weight: 500; color: var(--hn-muted); transition: color 0.15s var(--hn-ease), background-color 0.15s var(--hn-ease); }
+.hn-brand-links a:hover { color: var(--hn-ink); background: var(--hn-sunk); }
+.hn-brand-toggle:focus-visible, .hn-brand-feature:focus-visible, .hn-brand-links a:focus-visible { outline: 2.5px solid var(--hn-focus); outline-offset: 2px; }
+.hn-mobile-extra a .hn-new { margin-left: 6px; }
+@media (max-width: 640px) {
+  .hn-brand-menu { left: -8px; }
+}

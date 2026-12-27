@@ -30,7 +30,7 @@ function currentLinks(container) {
 }
 
 const PRIMARY = ['/stands/index.html', '/#how', '/explainers/index.html', '/projects.html', '/feed.html'];
-const EXTRA = ['/archive.html', '/faq.html', '/about.html'];
+const EXTRA = ['/formulyar/', '/archive.html', '/faq.html', '/about.html'];
 
 const STANDS_GLOBAL = new Set([
   'stands/glossary.html', 'stands/league.html', 'stands/teams.html', 'stands/rewards.html',
@@ -80,7 +80,8 @@ for (const file of pages) {
       file + ': мобильное меню должно повторять ПК-меню один в один');
     const extraLinks = Array.from(mobile.querySelectorAll('.hn-mobile-extra a')).map(a => a.getAttribute('href'));
     assert.deepEqual(extraLinks, EXTRA, file + ': дополнительные разделы мобильного меню должны быть одинаковыми на всех страницах');
-    assert.equal(mobile.querySelectorAll('.hn-mobile-extra a').length, 3, file + ': в мобильном меню не хватает дополнительных разделов');
+    assert.equal(mobile.querySelectorAll('.hn-mobile-extra a').length, 4, file + ': в мобильном меню не хватает дополнительных разделов');
+    assert.equal(mobile.querySelectorAll('.hn-mobile-extra a .hn-new').length, 1, file + ': у ссылки itsformulyar в мобильном меню нет плашки «новое»');
     assert.equal(mobile.querySelectorAll('a.hn-btn').length, 1, file + ': в мобильном меню должна быть одна кнопка действия');
     const expected = expectedActive(file);
     const allCurrent = [...Array.from(nav.querySelectorAll('[aria-current]')), ...Array.from(mobile.querySelectorAll('[aria-current]'))];

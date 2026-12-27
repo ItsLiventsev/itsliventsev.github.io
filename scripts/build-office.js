@@ -431,7 +431,7 @@ function shell(cfg, n) {
 
 <header class="hn-header" data-hn-header>
   <div class="hn-wrap hn-header-inner">
-    <a class="hn-brand" href="/">itsliventsev</a>
+    ${require('./lib/brand-menu').BRAND_MENU}
     <nav class="hn-nav" aria-label="Разделы практики">
       <a href="/stands/index.html" aria-current="true">Направления</a>
       <a href="/stands/office/index.html">Бюро</a>
@@ -458,6 +458,7 @@ function shell(cfg, n) {
     <a href="/stands/teams.html">Команды</a>
     <a href="/stands/glossary.html">Словарь</a>
     <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
+      ${require('./lib/brand-menu').MOBILE_LINK}
       <a href="/explainers/index.html">Теория</a>
       <a href="/projects.html">Проекты</a>
       <a href="/feed.html">Лента</a>

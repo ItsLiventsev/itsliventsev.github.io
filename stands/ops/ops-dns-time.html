@@ -15,7 +15,7 @@
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/course.css?v=cb4cd17f">
 <link rel="stylesheet" href="/assets/course-app.css?v=aa3bbb82">
-<link rel="stylesheet" href="/assets/home-v19.css?v=90ea514f">
+<link rel="stylesheet" href="/assets/home-v19.css?v=07801b07">
 <link rel="stylesheet" href="/assets/global-search.css?v=b0953ed3">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/stands/ops/ops-dns-time.html">
@@ -46,7 +46,27 @@
 
 <header class="hn-header" data-hn-header>
   <div class="hn-wrap hn-header-inner">
-    <a class="hn-brand" href="/">itsliventsev</a>
+    <div class="hn-brand-wrap" data-hn-brand>
+  <a class="hn-brand" href="/">itsliventsev</a>
+  <button class="hn-brand-toggle" type="button" aria-expanded="false" aria-controls="hn-brand-menu" aria-label="Меню проектов" data-hn-brand-toggle>
+    <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg>
+  </button>
+  <div class="hn-brand-menu" id="hn-brand-menu" data-hn-brand-menu>
+    <p class="hn-brand-menu-caption">проекты itsliventsev</p>
+    <a class="hn-brand-feature" href="/formulyar/">
+      <span class="hn-brand-feature-top">
+        <span class="hn-brand-logo" aria-hidden="true"><span class="hn-brand-logo-its">its</span><span class="hn-brand-logo-word">formulyar</span></span>
+        <span class="hn-new">новое</span>
+      </span>
+      <span class="hn-brand-feature-text">Документы практики в одном HTML-файле — офлайн, без регистрации.</span>
+    </a>
+    <div class="hn-brand-links">
+      <a href="/projects.html">Все проекты</a>
+      <a href="/stands/index.html">Практика</a>
+      <a href="/explainers/index.html">Теория</a>
+    </div>
+  </div>
+</div>
     <nav class="hn-nav" aria-label="Разделы практики">
         <a href="/stands/index.html" aria-current="true">Направления</a>
         <a href="/stands/ops/index.html">Консоль</a>
@@ -193,7 +213,7 @@ server ntp.datapolis.local iburst
 <script type="application/json" id="ops-data">{"id": "ops-dns-time", "sprint": 3, "hours": "5 ч", "coins": "85", "mascot": "owl", "who": "сова Агата — координатор разрешения имён и времени", "title": "DNS и синхронизация времени", "lead": "BIND, прямые и обратные зоны, chrony/NTP и разбор инцидента «не резолвится имя».", "story": "Утром в Service Desk посыпались заявки: внутренние сайты открываются по IP, но не по имени, а Kerberos то и дело отказывает в билетах. Два связанных корня — сломанная зона DNS и разъехавшееся время на контроллерах. Вы поднимете BIND, опишете прямую и обратную зоны, настроите chrony и проведёте полный разбор инцидента без поиска виноватого.", "theory": [{"h": "Зоны прямого и обратного просмотра", "p": "DNS переводит имена в адреса (A) и обратно (PTR). Зона — файл записей с серийным номером SOA; при каждом изменении серийник увеличивается, иначе вторичные серверы не подхватят правку.", "code": "# apt-get install bind bind-utils\n# mcedit /var/lib/bind/etc/zone/datapolis.local\n$ORIGIN datapolis.local.\nsrv-hq  IN A 10.20.30.11\n# systemctl reload named"}, {"h": "Синхронизация времени", "p": "Kerberos, TLS и журналирование критичны к точному времени. chrony синхронизирует узлы с NTP-источниками; расхождение более пяти минут ломает аутентификацию домена.", "code": "# mcedit /etc/chrony.conf\nserver ntp.datapolis.local iburst\n# systemctl enable --now chronyd\n# chronyc tracking"}, {"h": "Диагностика по слоям", "p": "Инцидент с именами разбирают последовательно: доступен ли DNS-сервер, отвечает ли он по нужной зоне, верна ли запись, сходится ли обратная зона. Инструменты: dig, host, nslookup, journalctl.", "note": "Типовая ловушка: забытый серийник зоны или обратная запись с адресом справа налево."}], "commands": [{"linux": "dig srv-hq.datapolis.local", "windows": "nslookup srv-hq.datapolis.local", "what": "проверка прямой записи"}, {"linux": "dig -x 10.20.30.11", "windows": "nslookup 10.20.30.11", "what": "обратный просмотр PTR"}, {"linux": "systemctl reload named", "windows": "Restart-Service DNS", "what": "применение изменений зоны"}, {"linux": "chronyc sources", "windows": "w32tm /query /status", "what": "источники времени"}, {"linux": "timedatectl", "windows": "Get-Date ; w32tm /tz", "what": "текущие часы и зона"}, {"linux": "journalctl -u named -n 50", "windows": "Get-EventLog \"DNS Server\"", "what": "журнал службы именования"}], "tasks": [{"id": "t1", "text": "Установите BIND и создайте прямую зону с записями A для трёх сервисов"}, {"id": "t2", "text": "Создайте обратную зону и записи PTR, проверьте dig в обе стороны"}, {"id": "t3", "text": "Настройте форвардер на внешний DNS и проверьте резолв внешних имён"}, {"id": "t4", "text": "Разверните chrony, выведите chronyc tracking и добейтесь синхронизации"}, {"id": "t5", "text": "Воспроизведите инцидент: уменьшите серийник зоны и опишите симптом"}, {"id": "t6", "text": "Устраните причину и зафиксируйте время реакции и восстановления"}, {"id": "t7", "text": "Заполните blameless postmortem: влияние, root cause, меры"}], "ticket": {"type": "incident", "priority": "P2", "title": "Не разрешаются внутренние имена, сбоит Kerberos", "text": "Пользователи жалуются, что внутренние ресурсы доступны только по IP, доменный вход периодически отваливается. Подтвердите гипотезу DNS+время, устраните причину и проведите postmortem. SLA-окно — 60 минут.", "deliverables": ["Рабочие прямая и обратная зоны с проверкой dig", "Вывод chronyc tracking по всем узлам", "Postmortem с корневой причиной и мерами"]}, "runbook": {"title": "Восстановление разрешения имён", "steps": ["Проверить доступность DNS и порт 53", "Сверить серийник SOA и синтаксис зоны", "Перезагрузить named и проверить A/PTR", "Сверить время через chrony", "Закрыть инцидент и записать разбор"]}, "rca": true, "quiz": [{"q": "Запись какого типа возвращает имя по IP-адресу?", "options": ["A", "CNAME", "PTR", "MX"], "answer": 2, "explain": "PTR — обратная запись, зона in-addr.arpa."}, {"q": "Что произойдёт, если не увеличить серийный номер зоны?", "options": ["Ничего", "Вторичные серверы не подтянут изменения", "DNS удалит зону", "Выключится сервер"], "answer": 1, "explain": "По серийному номеру SOA определяется, есть ли новая версия зоны."}, {"q": "Почему рассинхрон часов ломает Kerberos?", "options": ["Это миф", "Тикеты имеют ограниченный срок, время проверяется строго", "Kerberos не использует время", "Ломается только DNS"], "answer": 1, "explain": "Срок действия тикета проверяется по часам; расхождение делает билет недействительным."}, {"q": "Какой инструмент на ALT покажет состояние синхронизации?", "options": ["dig time", "chronyc tracking", "ntpq -clock", "timectl status"], "answer": 1, "explain": "chronyc tracking показывает источник, смещение и точность."}], "reflection": ["Какая гипотеза пришла первой и подтвердилась ли она?", "Почему разбор без вины эффективнее наказания дежурного?", "Какой мониторинг предупредил бы этот инцидент заранее?"], "sprintTitle": "Сервисы"}</script>
 <script defer src="/assets/ops-kit.js?v=c550ff20"></script>
 
-<script src="/assets/home-v19.js?v=9c714839" defer></script>
+<script src="/assets/home-v19.js?v=249c519e" defer></script>
 <script src="/assets/sw-register.js?v=8d40356e" defer></script>
 <script src="/assets/global-search.js?v=4a312cee" defer></script>
 </body>

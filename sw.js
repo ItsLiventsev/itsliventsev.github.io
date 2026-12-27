@@ -1,5 +1,5 @@
 // Offline cache for the site. Keep cache names scoped to this application.
-const CACHE = 'itsliventsev-v93';
+const CACHE = 'itsliventsev-v94';
 const RUNTIME_CACHE = CACHE + '-runtime';
 const MATERIALS_CACHE = CACHE + '-materials';
 const MAX_RUNTIME_ENTRIES = 120;
@@ -36,6 +36,7 @@ const OFFLINE_PREFETCH = [
   '/assets/course.css', '/assets/course-app.css',
   '/assets/glossary.js', '/assets/explainers.css', '/assets/theory.js',
   '/assets/projects.css', '/assets/projects.js', '/assets/dom-kit.js', '/assets/stands.js',
+  '/formulyar/', '/assets/formulyar.css', '/assets/formulyar.js',
   '/assets/search-index.json', '/assets/search/manifest.json'
 ];
 self.addEventListener('install', event => {
