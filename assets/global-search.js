@@ -402,8 +402,9 @@
     });
   }
   function addTriggers() {
-    var host = doc.querySelector('.hn-header-actions, .hn-tools');
-    if (host && !host.querySelector('.site-search-open')) {
+    var home = doc.querySelector('.hn-header .hn-home');
+    var host = home && home.parentNode ? home.parentNode : doc.querySelector('.hn-header-actions, .hn-tools');
+    if (host && !doc.querySelector('.site-search-open')) {
       var btn = doc.createElement('button');
       btn.type = 'button';
       btn.className = 'site-search-open';
@@ -413,7 +414,8 @@
       btn.setAttribute('aria-expanded', 'false');
       btn.title = 'Поиск по сайту (Ctrl+K)';
       btn.innerHTML = '<svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg>';
-      host.insertBefore(btn, host.firstElementChild);
+      if (home && home.parentNode === host) host.insertBefore(btn, home.nextSibling);
+      else host.insertBefore(btn, host.firstElementChild);
     }
     triggers = Array.prototype.slice.call(doc.querySelectorAll('.site-search-open, [data-site-search-open]'));
     triggers.forEach(function (trigger) {

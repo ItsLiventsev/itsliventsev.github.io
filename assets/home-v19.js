@@ -24,33 +24,45 @@
   var menuBtn = doc.querySelector('[data-hn-menu-open]');
   var mobile = doc.querySelector('[data-hn-mobile]');
   if (menuBtn && mobile) {
+    var menuOpen = false;
+    var menuTimer = 0;
+    var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var setMenu = function (open) {
-      mobile.hidden = !open;
+      window.clearTimeout(menuTimer);
+      menuOpen = open;
       menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
       menuBtn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
       if (open) {
+        mobile.classList.remove('is-closing');
+        mobile.hidden = false;
         var firstItem = mobile.querySelector('a, button');
         if (firstItem) firstItem.focus();
+      } else if (!mobile.hidden) {
+        mobile.classList.add('is-closing');
+        menuTimer = window.setTimeout(function () {
+          mobile.hidden = true;
+          mobile.classList.remove('is-closing');
+        }, prefersReduced ? 0 : 160);
       }
     };
     menuBtn.addEventListener('click', function () {
-      setMenu(mobile.hidden);
+      setMenu(!menuOpen);
     });
     mobile.addEventListener('click', function (event) {
       var target = event.target;
       if (target && target.closest && target.closest('a')) setMenu(false);
     });
     doc.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && !mobile.hidden) {
+      if (event.key === 'Escape' && menuOpen) {
         setMenu(false);
         menuBtn.focus();
       }
     });
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 1020 && !mobile.hidden) setMenu(false);
+      if (window.innerWidth > 1020 && menuOpen) setMenu(false);
     });
     doc.addEventListener('click', function (event) {
-      if (mobile.hidden) return;
+      if (!menuOpen) return;
       if (menuBtn.contains(event.target) || mobile.contains(event.target)) return;
       setMenu(false);
     });
@@ -60,31 +72,40 @@
   var brandBtn = doc.querySelector('[data-hn-brand-menu]');
   var brandPanel = doc.querySelector('[data-hn-brand-panel]');
   if (brandBtn && brandPanel) {
+    var brandOpen = false;
+    var brandTimer = 0;
+    var brandReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var setBrandMenu = function (open) {
-      brandPanel.hidden = !open;
+      window.clearTimeout(brandTimer);
+      brandOpen = open;
       brandBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
       brandBtn.setAttribute('aria-label', open ? 'Закрыть проекты' : 'itsliventsev — проекты и разделы');
       if (open) {
+        brandPanel.hidden = false;
+        window.requestAnimationFrame(function () { brandPanel.classList.add('is-open'); });
         var firstLink = brandPanel.querySelector('a');
         if (firstLink) firstLink.focus();
+      } else if (!brandPanel.hidden) {
+        brandPanel.classList.remove('is-open');
+        brandTimer = window.setTimeout(function () { brandPanel.hidden = true; }, brandReduced ? 0 : 180);
       }
     };
     brandBtn.addEventListener('click', function (event) {
       event.stopPropagation();
-      setBrandMenu(brandPanel.hidden);
+      setBrandMenu(!brandOpen);
     });
     brandPanel.addEventListener('click', function (event) {
       var target = event.target;
       if (target && target.closest && target.closest('a')) setBrandMenu(false);
     });
     doc.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && !brandPanel.hidden) {
+      if (event.key === 'Escape' && brandOpen) {
         setBrandMenu(false);
         brandBtn.focus();
       }
     });
     doc.addEventListener('click', function (event) {
-      if (brandPanel.hidden) return;
+      if (!brandOpen) return;
       if (brandBtn.contains(event.target) || brandPanel.contains(event.target)) return;
       setBrandMenu(false);
     });
