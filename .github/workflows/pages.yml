@@ -24,11 +24,20 @@ concurrency:
 
 jobs:
   checks:
-    # Гейт перед продом: деплой не стартует, пока site-checks не зелёный
+    # Быстрый гейт перед продом: деплой не стартует, пока site-checks.fast не зелёный
     # (раньше site-checks падал на каждом push, а деплой всё равно уходил в прод).
+    # Полный гейт (full) НЕ блокирует деплой — идёт по расписанию/вручную.
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     uses: ./.github/workflows/site-checks.yml
-
+    with:
+      fast-only: true
+  full:
+    # Полный гейт: все 120+ страниц (a11y), LCP, layout-audit, crossbrowser, offline.
+    # Не блокирует деплой: по расписанию 06:00 UTC, вручную, или после activity/post-index.
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
+    uses: ./.github/workflows/site-checks.yml
+    with:
+      full-only: true
   deploy:
     needs: checks
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
