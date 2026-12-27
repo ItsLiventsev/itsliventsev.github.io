@@ -609,7 +609,7 @@ for (const href of ['netsys_trainer', 'articles.html#materials', 'buildin.ai', '
   ok(home.includes(href), 'главная: потеряна ссылка ' + href);
 }
 ok(home.includes('Студентам') && home.includes('Преподавателям'), 'главная: блок «Студентам и преподавателям» потерял одну из ролей');
-ok(read('stands/index.html').includes('<h1') && (read('stands/index.html').includes('Три направления') || read('stands/index.html').includes('Три самостоятельные практики')), 'каталог пространств потерял заголовок или вводную');
+ok(read('stands/index.html').includes('<h1') && (read('stands/index.html').includes('Направления и сервисы') || read('stands/index.html').includes('Три самостоятельные практики')), 'каталог пространств потерял заголовок или вводную');
 ok(read('projects.html').includes('data-catalog-list'), 'projects.html: нет каталога карточек');
 ok(read('projects.html').includes('data-catalog-status') && read('feed.html').includes('data-feed-status'), 'каталог или лента без области статуса фильтра');
 ok(read('faq.html').includes('01 · С чего начать'), 'FAQ потерял нумерованные разделы');
