@@ -38,7 +38,18 @@ const withinLayoutTolerance = (expected, actual) => Math.abs(actual - expected) 
            применения, иначе замер ловит промежуточный макет без основных стилей. */
         await page.waitForFunction(() => Array.from(document.querySelectorAll('link[rel="stylesheet"]'))
           .every((link) => !link.hasAttribute('onload') || link.media !== 'print'));
-        await page.evaluate(() => Promise.resolve(document.fonts && document.fonts.ready));
+        /* Секции главной используют content-visibility:auto: пока блок ниже
+           экрана не отрендерен, его высота берётся из contain-intrinsic-size
+           и «плавает» между прогонами. Делаем все секции видимыми до замера
+           и дожидаемся загрузки всех шрифтов, включая нижние секции. */
+        await page.evaluate(async () => {
+          document.querySelectorAll('main > section').forEach((el) => { el.style.contentVisibility = 'visible'; });
+          if (document.fonts) {
+            await document.fonts.ready;
+            await Promise.all(Array.from(document.fonts).map((f) => f.load().catch(() => null)));
+            await document.fonts.ready;
+          }
+        });
         await page.waitForTimeout(120);
         const metrics = await page.evaluate(() => {
           const box = (selector) => {
