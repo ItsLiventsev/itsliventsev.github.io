@@ -9,7 +9,7 @@
   if (window.__siteSearchInit) return;
   window.__siteSearchInit = true;
   var index = null, loading = null, contentLoading = null, contentMap = null, modal = null, input = null, results = null, status = null,
-    hint = null, lastFocus = null, triggers = [], activeIndex = -1;
+    hint = null, lastFocus = null, triggers = [], activeIndex = -1, pendingActiveHref = null;
   var RECENT_KEY = 'itsliventsev-search-recent';
   var MAX_RECENT = 6;
   var QUICK = [
@@ -102,7 +102,14 @@
         contentMap = map;
         if (!index) return map;
         index.forEach(function (item) { if (map[item.url]) item.content = map[item.url]; });
-        if (modal && !modal.hidden && input && input.value.trim() && input.value.trim().charAt(0) !== '>') runSearch();
+        /* Чанки догружаются, пока пользователь уже листает результаты: запоминаем
+           выделенную ссылку, чтобы после перерисовки выделение осталось на месте,
+           а ↑/↓ продолжали движение от неё, а не прыгали в конец списка. */
+        if (modal && !modal.hidden && input && input.value.trim() && input.value.trim().charAt(0) !== '>') {
+          var activeLink = results ? results.querySelector('a.is-active') : null;
+          pendingActiveHref = activeLink ? activeLink.getAttribute('href') : null;
+          runSearch();
+        }
         return map;
       });
     }).catch(function () { contentLoading = null; return null; });
@@ -111,19 +118,26 @@
   function setStatus(text) { if (status) status.textContent = text; }
   function setHint(text) { if (hint) hint.textContent = text; }
   function links() { return Array.prototype.slice.call(results.querySelectorAll('a')); }
-  function setActive(next) {
+  function applyActive(index) {
     var list = links();
     if (!list.length) { activeIndex = -1; return; }
-    var step = next < activeIndex ? -1 : 1;
-    if (activeIndex < 0 && next < 0) activeIndex = list.length - 1;
-    else if (activeIndex < 0) activeIndex = 0;
-    else activeIndex = (activeIndex + step + list.length) % list.length;
+    if (index < 0) index = list.length - 1;
+    else if (index >= list.length) index = 0;
+    activeIndex = index;
     list.forEach(function (link, i) {
       link.classList.toggle('is-active', i === activeIndex);
       link.setAttribute('aria-current', i === activeIndex ? 'true' : 'false');
     });
     if (list[activeIndex] && list[activeIndex].scrollIntoView) list[activeIndex].scrollIntoView({ block: 'nearest' });
     setHint('Выбрано: ' + (activeIndex + 1) + ' из ' + list.length);
+  }
+  function setActive(next) {
+    var list = links();
+    if (!list.length) { activeIndex = -1; return; }
+    var step = next < activeIndex ? -1 : 1;
+    if (activeIndex < 0 && next < 0) applyActive(list.length - 1);
+    else if (activeIndex < 0) applyActive(0);
+    else applyActive((activeIndex + step + list.length) % list.length);
   }
   function resetActive() {
     activeIndex = -1;
@@ -318,6 +332,13 @@
     setStatus('Найдено: ' + found.length + ' · показаны первые ' + shown + (query ? ' · запрос «' + query + '»' : ''));
     setHint('↑↓ выбрать · Enter открыть · Esc закрыть');
     setActive(1);
+    if (pendingActiveHref) {
+      var keepHref = pendingActiveHref;
+      pendingActiveHref = null;
+      var keepIndex = -1;
+      links().forEach(function (link, i) { if (keepIndex < 0 && link.getAttribute('href') === keepHref) keepIndex = i; });
+      if (keepIndex >= 0) applyActive(keepIndex);
+    }
   }
   function runSearch() {
     if (!input) return;
