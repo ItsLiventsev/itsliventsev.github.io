@@ -69,7 +69,7 @@ html[data-theme="dark"] { color-scheme: dark; }
 :root {
   color-scheme: light;
 
-  /* ——— Поверхности: чёрно-белая основа ——— */
+  /* поверхности */
   --hn-bg: #ffffff;
   --hn-surface: #ffffff;
   --hn-sunk: #f1f0eb;
@@ -81,7 +81,7 @@ html[data-theme="dark"] { color-scheme: dark; }
   /* Граница интерактивных контролов: ≥3:1 к поверхностям (WCAG 1.4.11, аудит C-007). */
   --hn-control-line: #8b8b86;
 
-  /* ——— Мягкие нейтральные полосы секций ——— */
+  /* полосы */
   --hn-paper: #ffffff;
   --hn-panel: #f2f1ec;
   --hn-panel-2: #ffffff;
@@ -92,7 +92,7 @@ html[data-theme="dark"] { color-scheme: dark; }
   --hn-on-panel-fill: #ffffff;
   --hn-on-panel-hover: #f8f7f3;
 
-  /* ——— Акценты (только парами: accent + soft) ——— */
+  /* акценты */
   --hn-ink-hover: #000000;
   --hn-accent-ink: #ffffff;
 
@@ -124,12 +124,12 @@ html[data-theme="dark"] { color-scheme: dark; }
   --hn-section: clamp(24px, 2.8vw, 44px);
 
   /* ——— Шрифты ——— */
-  /* ——— Шрифты: ровно три семейства, единый источник для всех страниц ——— */
+  /* шрифты */
   --hn-font: "Golos Text", sans-serif;
   --hn-display: "Unbounded", "Golos Text", sans-serif;
   --hn-mono: "JetBrains Mono", monospace;
 
-  /* ——— Кегли: одна шкала для заголовков и подписей ——— */
+  /* кегли */
   --hn-fs-hero: clamp(2rem, 1.2rem + 3.2vw, 3.5rem);
   --hn-fs-h2: clamp(1.6rem, 1.15rem + 1.6vw, 2.25rem);
   --hn-fs-h3: clamp(1.2rem, 1.08rem + 0.6vw, 1.5rem);
@@ -137,7 +137,7 @@ html[data-theme="dark"] { color-scheme: dark; }
   --hn-fs-eyebrow: 12.5px;
   --hn-fs-caption: 11px;
 
-  /* ——— Отступы: единый шаг 4/8/12/16/20/24/32/40 ——— */
+  /* отступы */
   --hn-sp-1: 4px;
   --hn-sp-2: 8px;
   --hn-sp-3: 12px;
@@ -162,7 +162,7 @@ body.hn {
   overflow-x: clip;
 }
 
-/* ——— Тёмная тема: та же чёрно-белая логика, акценты светлее ——— */
+/* тёмная тема */
 html[data-theme="dark"] {
   color-scheme: dark;
 
@@ -216,7 +216,7 @@ html[data-theme="dark"] {
 .hn-tone--green { --hn-tone: var(--hn-green); --hn-tone-soft: var(--hn-green-soft); }
 .hn-tone--ink { --hn-tone: var(--hn-ink); --hn-tone-soft: var(--hn-sunk); }
 
-/* ——— Сброс внутри страницы: нулевая специфичность (:where) ——— */
+/* сброс */
 body.hn *,
 body.hn *::before,
 body.hn *::after { box-sizing: border-box; }
@@ -413,7 +413,7 @@ html[data-theme="dark"] .hn-theme .hn-icon-moon { display: none; }
   outline: 2.5px solid var(--hn-focus, currentColor); outline-offset: 2px;
 }
 
-/* ——— Первый экран: светлый, без фоновой сетки и свечения ——— */
+/* hero */
 .hn-hero {
   position: relative; overflow: clip;
   background: var(--hn-bg); color: var(--hn-ink);
@@ -426,7 +426,7 @@ html[data-theme="dark"] .hn-theme .hn-icon-moon { display: none; }
   display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
   gap: clamp(24px, 3.4vw, 52px); align-items: center;
 }
-/* ——— Появление первого экрана: мягкий рост блоков, кадр за кадром ——— */
+/* hero-rise */
 @keyframes hn-rise {
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: none; }
@@ -916,6 +916,10 @@ button.hn-chip[aria-pressed="true"] { background: var(--hn-ink); border-color: v
   .hn-hero-actions .hn-btn--ghost { width: auto; }
   .hn-cta .hn-btn { width: 100%; }
   .hn-mobile .hn-btn { width: 100%; }
+.hn-brand-logo { display: inline-flex; align-items: flex-start; font-family: var(--hn-display); font-size: 18px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap; color: var(--hn-ink); }
+.hn-mobile-cta { display: none; }
+@media (max-width: 1020px) { .hn-mobile-cta { display: inline-flex; } }
+.hn-mobile .hn-mobile-cta { width: 100%; margin-top: 4px; }
   .hn-header-cta { display: none; }
   .hn-faq summary { padding: 14px 14px; font-size: 1rem; }
   .hn-faq-body { padding: 0 14px 14px; }
