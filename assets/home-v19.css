@@ -409,8 +409,6 @@ html[data-theme="dark"] .hn-theme .hn-icon-moon { display: none; }
 .hn-mobile-extra a { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 10px; border: 1px solid var(--hn-line); border-radius: 999px; background: var(--hn-bg); color: var(--hn-ink-2); font-size: 13.5px; font-weight: 500; line-height: 1.2; text-align: center; text-decoration: none; }
 .hn-mobile-extra a:hover { border-color: var(--hn-ink); color: var(--hn-ink); }
 .hn-mobile-extra a[aria-current="page"], .hn-mobile-extra a[aria-current="true"] { border-color: var(--hn-ink); background: var(--hn-sunk); color: var(--hn-ink); font-weight: 650; }
-.hn-mobile .hn-btn { width: 100%; margin-top: 4px; }
-.hn-mobile .hn-mobile-cta { width: 100%; margin-top: 4px; }
 .hn-nav a:focus-visible, .hn-mobile a:focus-visible, .hn-iconbtn:focus-visible, .hn-btn:focus-visible {
   outline: 2.5px solid var(--hn-focus, currentColor); outline-offset: 2px;
 }
@@ -962,7 +960,8 @@ body.hn h1.hn-h2 { font-size: clamp(1.9rem, 1.35rem + 2vw, 2.75rem); line-height
 .hn-crumbs span[aria-current="page"] { color: var(--hn-ink); font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .hn-crumbs a { transition: none; } }
 
-.hn-badge, .hn-new { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 8px; border-radius: var(--hn-r-pill); font-family: var(--hn-font); font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; line-height: 1.3; white-space: nowrap; border: 1px solid transparent; }
+.hn-badge, .hn-new { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 8px; border-radius: var(--hn-r-pill); font-family: var(--hn-font); font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; line-height: 1.3; white-space: nowrap; border: 1px solid transparent; max-width: 100%; }
+.hn-badge { overflow: hidden; text-overflow: ellipsis; }
 .hn-badge::before, .hn-new::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
 .hn-badge i { display: none; }
 .hn-badge--new, .hn-new { background: #b3431d; color: #ffffff; }
