@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QDZAOj1RigshVNF+0yc8VzGi+5w174hZ4ECa+Zo0kS0=' 'sha256-Zxx+tadNbJ1+KIQVBC6w2FAsxmS9HoSqXQNnBpXy/go='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://itsliventsev.github.io; font-src 'self'; connect-src 'self' https://api.github.com https://github.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://itsliventsev.github.io; font-src 'self'; connect-src 'self' https://api.github.com https://github.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex, nofollow">
-<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#000000");}}catch(e){}})();</script>
+<script src="/assets/theme-init.js?v=63352282"></script>
 <title>Админка · itsliventsev</title>
 <meta name="description" content="Служебная панель: приём работ виртуальных стендов, мониторинг сессий и публикация постов. Страница не индексируется.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="any">
@@ -26,7 +26,7 @@
   <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og.png">
 
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/home-v19.css?v=6196bb78">
+<link rel="stylesheet" href="/assets/home-v19.css?v=90ea514f">
 <link rel="stylesheet" href="/assets/admin-v19.css?v=7426c860">
 <link rel="stylesheet" href="/assets/global-search.css?v=b0953ed3">
 </head>
@@ -405,39 +405,10 @@
 <script defer src="/assets/submissions.js?v=ce332aa5"></script>
 
 
-<script>
-/* Сегменты панели: изолированы от .admin-tab (вход PAT/Device) —
-   свой контракт data-seg/data-section, стрелки клавиатуры и hash-ссылки. */
-(function () {
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.admin-seg'));
-  var sections = Array.prototype.slice.call(document.querySelectorAll('.admin-section'));
-  if (!tabs.length) return;
-  function show(name, push) {
-    tabs.forEach(function (t) {
-      var on = t.dataset.seg === name;
-      t.classList.toggle('is-active', on);
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
-    sections.forEach(function (s) { s.hidden = s.dataset.section !== name; });
-    if (push && history.replaceState) history.replaceState(null, '', '#' + name);
-  }
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { show(t.dataset.seg, true); });
-    t.addEventListener('keydown', function (e) {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      e.preventDefault();
-      var next = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
-      tabs[next].focus();
-      show(tabs[next].dataset.seg, true);
-    });
-  });
-  var initial = ['journal', 'activity', 'posts'].indexOf(location.hash.slice(1)) >= 0 ? location.hash.slice(1) : 'journal';
-  show(initial, false);
-})();
-</script>
+<script src="/assets/admin-tabs.js?v=603ad1cb"></script>
 <script src="/assets/home-v19.js?v=9c714839" defer></script>
-<script src="/assets/sw-register.js?v=a03dd543" defer></script>
-<script src="/assets/global-search.js?v=bed2a0c3" defer></script>
+<script src="/assets/sw-register.js?v=8d40356e" defer></script>
+<script src="/assets/global-search.js?v=4a312cee" defer></script>
 </body>
 </html>
 

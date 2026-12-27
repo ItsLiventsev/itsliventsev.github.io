@@ -15,10 +15,14 @@
 | Статьи и материалы | `assets/articles.css`, `assets/materials.css` |
 | Проекты | `assets/projects.css` |
 | Лента | `assets/feed.css` |
-| Практика и стенды | `assets/course.css` |
+| Практика и стенды: база (шапка пространства, поверхности, сетки, контролы) | `assets/course.css` |
+| Практика и стенды: вторая часть (окна пользователя, стенды, хабы, кожа v18.2) | `assets/course-app.css` |
 | Теория | `assets/explainers.css` |
 | ИИ-лаборатория | `assets/ai.css` |
 | Панель преподавателя | `assets/admin-v19.css` |
+| Сетевая студия (3D-конструктор) | `assets/netlab.css` |
+| Мост «теория ↔ практика» | `assets/related.css` |
+| Уведомления и счётчики (toast, анимированное число) | `assets/ui-kit.css` |
 
 Старые общие слои `tokens.css`, `base.css`, `pages.css`, `home.css`, `cases.css`,
 `knowledge.css`, а также `shell.js`, `search.js`, `knowledge.js` удалены из
@@ -33,6 +37,7 @@
   `.hn-btn--lg`, `.hn-iconbtn`, `.hn-chip`, `.hn-badge`.
 - Шапка и подвал: `.hn-header`, `.hn-footer`, `.hn-mobile`, `.hn-theme`,
   `.hn-menu-btn`.
+- Уведомления и счётчики: `.ui-toast`, `.ui-toast-close`, `.ui-count`.
 - Карточки и заметки: `.fd-card`, `.mt-card`, `.prj-card`, `.hub-card`,
   `.hn-step-icon`, `.hn-ex-art`, `.art-note`, `.a-note`, `.a-fold`.
 - Формы и списки: `.flat-input`, `.fd-chip`, `.prj-chip`, `.fd-details`,
@@ -66,6 +71,20 @@
 Скролл-зацепки `.hn-scroll` ведут к следующему блоку и не дублируют навигацию.
 
 ## 5. Правила изменений
+
+### Согласованность: что запускать
+
+Любая правка проверяется одним набором — он же гейт CI (`.github/workflows/site-checks.yml`):
+
+- `node scripts/audit-html.js` — структура HTML, один `h1`, дубли `id`, битые внутренние ссылки.
+- `node scripts/test-head.js` и `node scripts/test-csp.js` — `<head>` без дублей, CSP совпадает с содержимым (инлайн-скриптов нет: тема вынесена в `assets/theme-init.js`).
+- `node scripts/test-css-layers.js`, `test-css-split.js`, `test-design-code.js`, `test-design-doc.js` — слои, токены, разметка и справка согласованы; любой названный в этом документе класс существует в CSS.
+- `node scripts/test-palette.js` — контраст текста, мягких подложек и кнопок акцента в обеих темах.
+- `node scripts/regression-static.js` — контракты разметки, данных и скриптов.
+- `node scripts/build-all.js` и `node scripts/check-clean-build.js` — генераторы воспроизводимы из чистого дерева; `--check` у каждого генератора ловит ручные правки внутри маркеров.
+
+Новая страница должна пройти `test-head`, `test-csp`, `test-css-split`; новый слой — ещё `test-css-layers` и `test-design-code`; новый компонент — `test-design-doc` и `test-palette`.
+
 
 - Новый визуальный токен сначала добавляется в `home-v19.css` и `design-code.json`,
   затем используется в компонентах.

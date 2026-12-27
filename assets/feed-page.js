@@ -19,6 +19,9 @@
   var clear = doc.querySelector('[data-feed-clear]');
   var status = doc.querySelector('[data-feed-status]');
   var empty = doc.querySelector('[data-feed-empty]');
+  /* Всего записей в ленте (включая другие страницы пагинации): «записей: 16»
+     в шапке и статус «Показано: 12 из 16» должны говорить об одном и том же. */
+  var total = parseInt(list.getAttribute('data-feed-total'), 10) || items.length;
   var state = { rubric: 'all', tag: 'all', query: '' };
 
   function norm(value) {
@@ -65,9 +68,9 @@
 
     var filtered = q !== '' || state.rubric !== 'all' || state.tag !== 'all';
     if (status) {
-      if (!matched) status.textContent = filtered ? 'Ничего не найдено' : 'Всего записей: ' + items.length;
+      if (!matched) status.textContent = filtered ? 'Ничего не найдено' : 'Всего записей: ' + total;
       else if (filtered) status.textContent = 'Найдено: ' + matched + ' из ' + items.length;
-      else status.textContent = 'Показано: ' + items.length + ' из ' + items.length;
+      else status.textContent = 'Показано: ' + items.length + ' из ' + total;
     }
     if (empty) empty.hidden = matched !== 0;
     if (clear) clear.hidden = q === '';

@@ -31,7 +31,10 @@
         var sectionCount = 0;
         dl.querySelectorAll('.glossary-item').forEach(function (item) {
           var text = item.textContent.toLocaleLowerCase('ru').replace(/ё/g, 'е');
-          var universeMatch = activeFilter === 'all' || text.indexOf(activeFilter.toLocaleLowerCase('ru')) !== -1;
+          /* Общие термины (например, «работа») помечены тегом «общее для всех
+             направлений» и должны оставаться видимыми при любом фильтре. */
+          var shared = text.indexOf('общее для всех направлений') !== -1;
+          var universeMatch = activeFilter === 'all' || shared || text.indexOf(activeFilter.toLocaleLowerCase('ru')) !== -1;
           var textMatch = !q || text.indexOf(q) !== -1;
           var hit = universeMatch && textMatch;
           item.hidden = !hit;

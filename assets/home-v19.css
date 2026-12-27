@@ -60,7 +60,8 @@
 
 html[data-theme="dark"] { color-scheme: dark; }
 
-body.hn {
+/* Токены на :root: работают и без класса .hn. */
+:root {
   color-scheme: light;
 
   /* ——— Поверхности: чёрно-белая основа ——— */
@@ -142,7 +143,9 @@ body.hn {
   --hn-sp-8: 40px;
 
   --hn-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
 
+body.hn {
   margin: 0;
   background: var(--hn-bg);
   color: var(--hn-ink);
@@ -155,7 +158,7 @@ body.hn {
 }
 
 /* ——— Тёмная тема: та же чёрно-белая логика, акценты светлее ——— */
-html[data-theme="dark"] body.hn {
+html[data-theme="dark"] {
   color-scheme: dark;
 
   --hn-bg: #000000;

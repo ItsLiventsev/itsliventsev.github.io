@@ -13,7 +13,7 @@
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/home-v19.css?v=6196bb78">
+<link rel="stylesheet" href="/assets/home-v19.css?v=90ea514f">
 <link rel="stylesheet" href="/assets/explainers.css?v=3952e225">
 <link rel="stylesheet" href="/assets/global-search.css?v=b0953ed3">
   <!-- SEO:AUTO:START -->
@@ -21,7 +21,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
   <link rel="apple-touch-icon" href="https://itsliventsev.github.io/assets/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="article">
   <meta property="og:site_name" content="itsliventsev">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="Файловые сервисы NFS и права — теория">
@@ -35,7 +35,7 @@
   <meta name="twitter:title" content="Файловые сервисы NFS и права — теория">
   <meta name="twitter:description" content="Общий файловый доступ между Linux-серверами (настраивается как NAS для соседей).">
   <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Файловые сервисы NFS и права — теория","description":"Общий файловый доступ между Linux-серверами (настраивается как NAS для соседей).","url":"https://itsliventsev.github.io/explainers/ops/08-nfs.html","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"itsliventsev","url":"https://itsliventsev.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Файловые сервисы NFS и права — теория","description":"Общий файловый доступ между Linux-серверами (настраивается как NAS для соседей).","url":"https://itsliventsev.github.io/explainers/ops/08-nfs.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://itsliventsev.github.io/explainers/ops/08-nfs.html"},"inLanguage":"ru-RU","author":{"@type":"Person","name":"itsliventsev","url":"https://itsliventsev.github.io/","sameAs":["https://github.com/ItsLiventsev"]},"publisher":{"@type":"Person","name":"itsliventsev"},"image":"https://itsliventsev.github.io/assets/og.png"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"explainers","item":"https://itsliventsev.github.io/explainers.html"},{"@type":"ListItem","position":3,"name":"Файловые сервисы NFS и права — теория","item":"https://itsliventsev.github.io/explainers/ops/08-nfs.html"}]}</script>
   <!-- SEO:AUTO:END -->
 </head>
@@ -116,7 +116,7 @@
 <div class="ex-microcheck">
   <p class="ex-eyebrow">микропроверка</p>
   <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="сетевой доступ к ФС, порт 2049 — `ss -tlnp \ — grep 2049`" id="q-0">
-  <p class="ex-quiz-q">Что означает «NFS»?</p>
+  <p class="ex-quiz-q">Какой смысл у термина «NFS»?</p>
   <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="сетевой доступ к ФС, порт 2049 — `ss -tlnp \ — grep 2049`">сетевой доступ к ФС, порт 2049 — `ss -tlnp \ — grep 2049`</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="числовые владельцы — id, ls -n">числовые владельцы — id, ls -n</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="применение /etc/exports — exportfs -v">применение /etc/exports — exportfs -v</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="единый порт, без rpcbind — `mount \ — grep nfs4`">единый порт, без rpcbind — `mount \ — grep nfs4`</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
   <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>сетевой доступ к ФС, порт 2049 — `ss -tlnp \ — grep 2049`</p></details>
@@ -134,7 +134,7 @@
 <div class="ex-microcheck">
   <p class="ex-eyebrow">микропроверка</p>
   <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="применение /etc/exports — exportfs -v" id="q-1">
-  <p class="ex-quiz-q">Что означает «exportfs»?</p>
+  <p class="ex-quiz-q">Какой смысл у термина «exportfs»?</p>
   <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="root → 65534 — touch + владелец файла">root → 65534 — touch + владелец файла</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="применение /etc/exports — exportfs -v">применение /etc/exports — exportfs -v</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="числовые владельцы — id, ls -n">числовые владельцы — id, ls -n</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="единый порт, без rpcbind — `mount \ — grep nfs4`">единый порт, без rpcbind — `mount \ — grep nfs4`</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
   <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>применение /etc/exports — exportfs -v</p></details>
@@ -167,13 +167,13 @@
   <div class="ex-practice-block">
   <h3 class="ex-subhead">Проверьте себя</h3>
   <div class="ex-quiz"><div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="root → 65534 — touch + владелец файла" id="q-100">
-  <p class="ex-quiz-q">Что означает «root_squash»?</p>
+  <p class="ex-quiz-q">Выберите верное определение: «root_squash».</p>
   <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="применение /etc/exports — exportfs -v">применение /etc/exports — exportfs -v</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="сетевой доступ к ФС, порт 2049 — `ss -tlnp \ — grep 2049`">сетевой доступ к ФС, порт 2049 — `ss -tlnp \ — grep 2049`</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="root → 65534 — touch + владелец файла">root → 65534 — touch + владелец файла</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="числовые владельцы — id, ls -n">числовые владельцы — id, ls -n</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
   <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>root → 65534 — touch + владелец файла</p></details>
 </div>
 <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="числовые владельцы — id, ls -n" id="q-101">
-  <p class="ex-quiz-q">Что означает «UID/GID»?</p>
+  <p class="ex-quiz-q">Какой смысл у термина «UID/GID»?</p>
   <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="сетевой доступ к ФС, порт 2049 — `ss -tlnp \ — grep 2049`">сетевой доступ к ФС, порт 2049 — `ss -tlnp \ — grep 2049`</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="применение /etc/exports — exportfs -v">применение /etc/exports — exportfs -v</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="единый порт, без rpcbind — `mount \ — grep nfs4`">единый порт, без rpcbind — `mount \ — grep nfs4`</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="числовые владельцы — id, ls -n">числовые владельцы — id, ls -n</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
   <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>числовые владельцы — id, ls -n</p></details>
@@ -266,7 +266,7 @@
 </footer>
 <script src="/assets/home-v19.js?v=9c714839" defer></script>
 <script src="/assets/theory.js?v=e44b96e0" defer></script>
-<script src="/assets/sw-register.js?v=a03dd543" defer></script>
-<script src="/assets/global-search.js?v=bed2a0c3" defer></script>
+<script src="/assets/sw-register.js?v=8d40356e" defer></script>
+<script src="/assets/global-search.js?v=4a312cee" defer></script>
 </body>
 </html>

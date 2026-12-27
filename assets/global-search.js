@@ -8,7 +8,7 @@
   var doc = document;
   if (window.__siteSearchInit) return;
   window.__siteSearchInit = true;
-  var index = null, loading = null, modal = null, input = null, results = null, status = null,
+  var index = null, loading = null, contentLoading = null, contentMap = null, modal = null, input = null, results = null, status = null,
     hint = null, lastFocus = null, triggers = [], activeIndex = -1;
   var RECENT_KEY = 'itsliventsev-search-recent';
   var MAX_RECENT = 6;
@@ -69,10 +69,44 @@
       }).then(function (data) {
         if (!Array.isArray(data)) throw new Error('bad index');
         index = data;
+        loadContent();
         return data;
       }).catch(function (error) { loading = null; throw error; });
     }
     return loading;
+  }
+  /* Полные тексты страниц лежат в чанках assets/search/content-N.json
+     (состав — в assets/search/manifest.json). Палитра открывается сразу по
+     лёгкому индексу (title/description), а чанки догружаются в фоне; после
+     загрузки текущий запрос повторяется уже с полным текстом. Если манифеста
+     нет (старый индекс или тестовый fetch), поиск работает по лёгкому индексу. */
+  function loadContent() {
+    if (contentLoading) return contentLoading;
+    contentLoading = fetch('/assets/search/manifest.json').then(function (response) {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.json();
+    }).then(function (manifest) {
+      if (!manifest || typeof manifest !== 'object' || !Array.isArray(manifest.chunks) || !manifest.chunks.length) return null;
+      return Promise.all(manifest.chunks.map(function (entry) {
+        var url = typeof entry === 'string' ? entry : (entry && entry.url);
+        if (!url) return Promise.resolve([]);
+        return fetch(url).then(function (response) { return response.ok ? response.json() : []; }).catch(function () { return []; });
+      })).then(function (parts) {
+        var map = {};
+        parts.forEach(function (part) {
+          if (!Array.isArray(part)) return;
+          part.forEach(function (pair) {
+            if (Array.isArray(pair) && typeof pair[0] === 'string' && !map[pair[0]]) map[pair[0]] = String(pair[1] == null ? '' : pair[1]);
+          });
+        });
+        contentMap = map;
+        if (!index) return map;
+        index.forEach(function (item) { if (map[item.url]) item.content = map[item.url]; });
+        if (modal && !modal.hidden && input && input.value.trim() && input.value.trim().charAt(0) !== '>') runSearch();
+        return map;
+      });
+    }).catch(function () { contentLoading = null; return null; });
+    return contentLoading;
   }
   function setStatus(text) { if (status) status.textContent = text; }
   function setHint(text) { if (hint) hint.textContent = text; }

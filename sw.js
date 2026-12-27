@@ -1,5 +1,5 @@
 // Offline cache for the site. Keep cache names scoped to this application.
-const CACHE = 'itsliventsev-v92';
+const CACHE = 'itsliventsev-v93';
 const RUNTIME_CACHE = CACHE + '-runtime';
 const MATERIALS_CACHE = CACHE + '-materials';
 const MAX_RUNTIME_ENTRIES = 120;
@@ -11,20 +11,32 @@ function fetchWithTimeout(request) {
   const timer = setTimeout(() => controller.abort(), NETWORK_TIMEOUT_MS);
   return fetch(request, { signal: controller.signal }).finally(() => clearTimeout(timer));
 }
-// Минимальное ядро для офлайна: оболочка, шрифты и страница-заглушка.
-// Остальные страницы и ассеты попадают в рантайм-кэш после первого визита.
+// Минимальное ядро для офлайна: оболочка, тема до стилей, шрифты, иконки и
+// страница-заглушка. Остальные страницы и ассеты попадают в рантайм-кэш после
+// первого визита; ключевые разделы догружаются фоновой предзагрузкой ниже.
 const PRECACHE = [
   '/', '/assets/offline.html',
+  '/assets/theme-init.js',
   '/assets/home-v19.css', '/assets/home-v19.js', '/assets/sw-register.js',
   '/assets/global-search.css', '/assets/global-search.js',
   '/assets/fonts/golos-text-cyrillic-wght-normal.woff2', '/assets/fonts/golos-text-latin-wght-normal.woff2',
   '/assets/fonts/unbounded-cyrillic-wght.woff2', '/assets/fonts/unbounded-latin-wght.woff2',
-  '/assets/icons.svg', '/assets/favicon.svg', '/favicon.ico', '/site.webmanifest'
+  '/assets/icons.svg', '/assets/favicon.svg', '/favicon.ico', '/site.webmanifest',
+  '/assets/icon-192.png', '/assets/icon-512.png', '/assets/apple-touch-icon.png'
 ];
-// После первого визита подгружаем основные разделы, чтобы они открывались офлайн.
+// После первого визита фоново подгружаем основные разделы и их слои, чтобы они
+// открывались офлайн: Лента, Материалы, хабы практики и теории, словарь и
+// лёгкий поисковый индекс (чанки полного текста не прекешируем — они попадают
+// в рантайм-кэш при первом поиске).
 const OFFLINE_PREFETCH = [
   '/feed.html', '/feed/page/2.html', '/assets/feed.css', '/assets/feed-page.js',
-  '/articles.html', '/assets/materials.css', '/assets/materials.js'
+  '/articles.html', '/assets/materials.css', '/assets/materials.js',
+  '/assets/ui-kit.css', '/assets/mt-toast.js',
+  '/stands/index.html', '/stands/methodology.html', '/stands/glossary.html', '/explainers/index.html',
+  '/assets/course.css', '/assets/course-app.css',
+  '/assets/glossary.js', '/assets/explainers.css', '/assets/theory.js',
+  '/assets/projects.css', '/assets/projects.js', '/assets/dom-kit.js', '/assets/stands.js',
+  '/assets/search-index.json', '/assets/search/manifest.json'
 ];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache =>

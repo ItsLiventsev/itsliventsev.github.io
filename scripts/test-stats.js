@@ -40,7 +40,7 @@ const references = read('README.md');
 assert.equal(numbers.directions, 2, 'site-stats должен считать 2 направления');
 assert(references.includes('2 направления'), 'README.md должен называть 2 направления');
 const flatReferences = references.replace(/\s+/g, ' ');
-const doc = flatReferences.match(/(\d+) пространства, (\d+) работ[а-яё]*, (\d+) маршрута, (\d+) термина/);
+const doc = flatReferences.match(/(\d+) пространства, (\d+) работ[а-яё]*, (\d+) маршрута, (\d+) термин(?:а|ов)/);
 assert(doc, 'в README.md должны быть перечислены все четыре числа');
 assert.deepEqual(doc.slice(1).map(Number), [numbers.universes, numbers.works, numbers.routes, numbers.terms],
   'README.md разошёлся с реальным счётом');
@@ -54,7 +54,7 @@ if (numbers.notes === 0) {
 assert(references.includes('scripts/lib/site-stats.js'), 'README.md должен называть модуль, который считает числа');
 
 /* 4. Следов старого числа «42 работы» не осталось ни на сайте, ни в справке.
-   Разворот «42 против 41» (редизайн 2027, этап 0): crew-ops.html — служебный
+   Разворот «42 против 41»: crew-ops.html — служебный
    экран командных операций, а не работа, поэтому честное число — 41. */
 const stale = [];
 for (const file of ['index.html', 'projects.html', 'README.md']) {

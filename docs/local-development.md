@@ -1,13 +1,12 @@
 # Локальный запуск и переносимость
 
 Сайт — статический: его можно открыть с любого HTTP-сервера и собрать без
-GitHub, токенов и внешних сервисов. Node и Python нужны только для сборки и
+GitHub, токенов и внешних сервисов. Node нужен только для сборки и
 проверок; для простого просмотра готовых файлов достаточно статического сервера.
 
 ## Что установить
 
-- Node.js 22+ (для сборки, тестов и `npm run serve`);
-- Python 3 (для `build-search-index.py`, `audit-html.py`, `seo-audit.py`);
+- Node.js 22+ (для сборки, тестов и `npm run serve`); Python не требуется — все скрипты сборки и проверок переведены на Node.js;
 - для браузерных тестов — зависимости `npm ci` и браузеры Playwright:
   `npx playwright install chromium firefox webkit` (или `npx playwright install --with-deps ...` в Linux).
 
@@ -19,10 +18,10 @@ workflow; зависимости в рантайме сайта отсутств
 Из корня репозитория:
 
 ```powershell
-# вариант 1: встроенный скрипт (Node + Python, как в CI)
+# встроенный скрипт (тот же, что в CI)
 npm run serve
-# вариант 2: любой статический сервер
-python -m http.server 8000 --bind 127.0.0.1
+# или напрямую
+node scripts/serve.js 8000 --bind 127.0.0.1
 # затем открыть http://127.0.0.1:8000/
 ```
 
@@ -55,7 +54,7 @@ BASE_PATH=/preview SITE_ORIGIN=https://example.test node scripts/build-site-arti
 
 ```bash
 # терминал 1: сервер
-python -m http.server 8000 --bind 127.0.0.1
+node scripts/serve.js 8000 --bind 127.0.0.1
 # терминал 2: примеры
 node scripts/browser-crossbrowser.js
 node scripts/browser-visual.js

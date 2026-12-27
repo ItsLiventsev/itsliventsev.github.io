@@ -10,7 +10,9 @@
 |---|---|---|
 | Ядро | `assets/home-v19.css` | шрифты, светлая/тёмная темы, кегли, отступы, радиусы, фокус, шапка/подвал, кнопки, чипы, плашки, панели, иконочные квадраты |
 | Поиск | `assets/global-search.css` | модальная палитра, использует `--hn-*` |
-| Страницы | `feed.css`, `materials.css`, `articles.css`, `projects.css`, `explainers.css`, `course.css`, `ai.css`, `faq-v19.css`, `about-v19.css`, `admin-v19.css` | только свои компоненты и сетки, без новых шрифтов/палитр |
+| Практика и стенды | `course.css` (база), `course-app.css` (окна пользователя, стенды, хабы, кожа v18.2) | подключаются парой в этом порядке |
+| UI-kit | `ui-kit.css` | toast (`.ui-toast`) и анимированный счётчик (`.ui-count`); подключается на `articles.html` и `components.html` |
+| Страницы | `feed.css`, `materials.css`, `articles.css`, `projects.css`, `explainers.css`, `ai.css`, `faq-v19.css`, `about-v19.css`, `admin-v19.css` | только свои компоненты и сетки, без новых шрифтов/палитр |
 
 Старые общие слои (`tokens.css`, `base.css`, `pages.css`, `home.css`, `cases.css`, `knowledge.css`) и скрипты `shell.js`, `search.js`, `knowledge.js` удалены из репозитория — в новых работах их использовать нельзя.
 

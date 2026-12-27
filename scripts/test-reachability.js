@@ -18,6 +18,16 @@ const home = read('index.html');
 const homeLinks = new Set(hrefs(home));
 const footer = home.includes('<footer') ? hrefs(home.slice(home.indexOf('<footer'))) : [];
 const index = JSON.parse(read('assets/search-index.json'));
+/* Полные тексты — в чанках assets/search/content-*.json (см. manifest.json). */
+const searchContent = new Map();
+if (fs.existsSync(path.join(ROOT, 'assets', 'search', 'manifest.json'))) {
+  const manifest = JSON.parse(read('assets/search/manifest.json'));
+  for (const chunkEntry of manifest.chunks || []) {
+    const chunkUrl = typeof chunkEntry === 'string' ? chunkEntry : chunkEntry.url;
+    for (const pair of JSON.parse(read(String(chunkUrl).replace(/^\//, '')))) searchContent.set(pair[0], pair[1]);
+  }
+}
+const contentOf = (item) => item.content || searchContent.get(item.url) || '';
 const searchUrls = new Set(index.map((item) => item.url));
 
 const sections = [
@@ -32,7 +42,7 @@ for (const href of sections) {
   if (href === '/students/practice/report.html') {
     /* Руководство живёт в отдельном репозитории и связано из материалов/практики. */
     const linked = homeLinks.has(href) || footer.includes(href) || searchUrls.has(href);
-    assert(linked || index.some((item) => /руководств/i.test(item.title + item.content)), 'руководство по отчёту не находится из поиска');
+    assert(linked || index.some((item) => /руководств/i.test(item.title + ' ' + (item.description || '') + ' ' + contentOf(item))), 'руководство по отчёту не находится из поиска');
     continue;
   }
   assert(fromHome || fromFooter || inSearch, `раздел ${href} недоступен за 1 клик и не найден поиском`);

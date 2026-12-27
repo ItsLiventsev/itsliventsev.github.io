@@ -252,9 +252,9 @@ ${filtersHtml}
               <span class="fd-tags-label">Теги:</span>
 ${tagsHtml}
             </div>
-            <p class="fd-status" data-feed-status role="status" aria-live="polite">Показано: ${slice.length} из ${slice.length}</p>
+            <p class="fd-status" data-feed-status role="status" aria-live="polite">Показано: ${slice.length} из ${feed.entries.length}</p>
           </div>
-          <div class="fd-feed" data-feed-list>
+          <div class="fd-feed" data-feed-list data-feed-total="${feed.entries.length}">
 ${feedListHtml(slice, tagMap)}
           </div>
           <p class="fd-empty" data-feed-empty hidden>Ничего не найдено. Измените запрос или сбросьте фильтры.</p>

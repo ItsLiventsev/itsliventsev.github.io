@@ -3,7 +3,7 @@
  * NODE_PATH=/path/to/node_modules BROWSER_BIN=/path/to/chromium node scripts/browser-reading.js
  * Requires playwright-core and axe-core.
  *
- * Редизайн 2027: полка чтения уехала с главной v19. Здесь проверяется главная v19
+ * Проверка главной v19: полка чтения уехала с главной, здесь — состав главной
  * в обеих темах (axe WCAG A/AA, автопроверка и осмысленное поведение квиз-тизера),
  * а также страница блога, где остаётся лента.
  */

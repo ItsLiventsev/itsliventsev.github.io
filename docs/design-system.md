@@ -23,5 +23,4 @@
   `prefers-reduced-motion`;
 - глобальный поиск — `assets/global-search.js`, скролл-зацепки — `.hn-scroll`.
 
-Движение интерфейса описано в [`motion.md`](motion.md), история редизайна — в
-[`redesign-2027/`](redesign-2027/README.md).
+Движение интерфейса описано в [`motion.md`](motion.md); визуальные правила — в [`DESIGN_SYSTEM.md`](../DESIGN_SYSTEM.md) и [`design-code.json`](../design-code.json).

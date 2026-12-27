@@ -7,6 +7,9 @@ on:
   workflow_call:
 permissions:
   contents: read
+concurrency:
+  group: site-checks-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   verify:
     runs-on: ubuntu-24.04
@@ -20,8 +23,8 @@ jobs:
           node-version: 22
       - name: Static and service worker checks
         run: |
-          python3 scripts/audit-html.py
-          python3 scripts/build-search-index.py --check
+          node scripts/audit-html.js
+          node scripts/build-search-index.js --check
           node scripts/build-related-css.js --check
           node scripts/build-critical-css.js --check
           node scripts/build-article-nav.js --check
@@ -32,6 +35,7 @@ jobs:
           node scripts/regression-static.js
           node scripts/test-performance-budgets.js
           node scripts/runtime-smoke.js
+          node scripts/test-stands-kit.js
           node scripts/test-service-worker.js
           node scripts/test-palette.js
           node scripts/test-stats.js
@@ -50,10 +54,16 @@ jobs:
           node scripts/build-materials-hub.js --check
           node scripts/build-lab-static.js --check
           node scripts/build-stand-catalog.js --check
-          python3 scripts/seo-audit.py --quiet
+          node scripts/seo-audit.js --quiet
           node scripts/check-clean-build.js
           node scripts/build-site-artifact.js
           node scripts/test-base-path.js
+      - name: Cache Playwright browsers
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          restore-keys: playwright-${{ runner.os }}-
       - name: Install browser test dependencies outside the repository
         run: |
           mkdir -p "$RUNNER_TEMP/site-tests"
@@ -68,6 +78,7 @@ jobs:
           node scripts/test-catalog.js
           node scripts/test-materials-unified.js
           node scripts/test-glossary.js
+          node scripts/test-ui-kit.js
           node scripts/test-theme.js
           node scripts/test-tabbar.js
           node scripts/browser-offline.js
@@ -75,7 +86,7 @@ jobs:
         env:
           BASELINE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
         run: |
-          python3 -m http.server 8000 --bind 127.0.0.1 > "$RUNNER_TEMP/site-server.log" 2>&1 &
+          node scripts/serve.js 8000 --bind 127.0.0.1 > "$RUNNER_TEMP/site-server.log" 2>&1 &
           server_pid=$!
           baseline_pid=""
           trap 'kill "$server_pid" ${baseline_pid:+"$baseline_pid"} 2>/dev/null || true' EXIT
@@ -83,7 +94,7 @@ jobs:
           if [[ "$BASELINE_SHA" =~ ^[0-9a-f]{40}$ ]] && [[ ! "$BASELINE_SHA" =~ ^0+$ ]] && git cat-file -e "$BASELINE_SHA^{commit}"; then
             mkdir -p "$RUNNER_TEMP/site-baseline"
             git archive "$BASELINE_SHA" | tar -x -C "$RUNNER_TEMP/site-baseline"
-            python3 -m http.server 8001 --bind 127.0.0.1 --directory "$RUNNER_TEMP/site-baseline" > "$RUNNER_TEMP/baseline-server.log" 2>&1 &
+            node scripts/serve.js 8001 --bind 127.0.0.1 --directory "$RUNNER_TEMP/site-baseline" > "$RUNNER_TEMP/baseline-server.log" 2>&1 &
             baseline_pid=$!
             export BASELINE_URL=http://127.0.0.1:8001
           fi

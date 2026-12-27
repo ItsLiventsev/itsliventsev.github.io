@@ -108,6 +108,8 @@ function pageInfo(rel, html) {
     type = 'article'; schema = 'Article';
   } else if (dir === 'feed' && /^feed\/[a-z0-9-]+\.html$/.test(rel)) {
     type = 'article'; schema = 'Article';
+  } else if (dir === 'explainers' && /^explainers\/[a-z0-9-]+\/.+\.html$/.test(rel) && !/\/index\.html$/.test(rel)) {
+    type = 'article'; schema = 'Article'; // тема теории — материал-объяснение, а не раздел-витрина
   } else if (dir === 'stands' && rel !== 'stands/index.html') {
     type = 'article'; schema = 'Article'; // лабораторный стенд — материал-инструкция
   } else if (rel === 'index.html') { schema = 'Home'; }
@@ -369,7 +371,10 @@ write('sitemap.xml', sitemap);
 
 /* ---------- feed.xml (RSS 2.0) ---------- */
 const rfc822 = (d) => feedRfc822(d);
-const feedItems = loadFeed().entries.map((entry) => ({
+/* RSS — канал контента, а не журнал коммитов: автозаписи из activity.json
+   (GitHub-коммиты и теги) в ленту для читателя не идут. Они остаются на
+   feed.html, но в feed.xml попадают только ручные заметки и статьи. */
+const feedItems = loadFeed().entries.filter((entry) => entry.source !== 'auto').map((entry) => ({
   title: entry.title,
   desc: entry.excerpt || '',
   date: entry.date.raw,

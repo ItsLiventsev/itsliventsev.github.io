@@ -419,6 +419,7 @@ function shell(cfg, n) {
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/course.css">
+<link rel="stylesheet" href="/assets/course-app.css">
 <link rel="stylesheet" href="/assets/home-v19.css">
 <link rel="stylesheet" href="/assets/global-search.css">
   <!-- SEO:AUTO:START -->

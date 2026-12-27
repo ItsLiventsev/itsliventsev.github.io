@@ -241,6 +241,15 @@ function parsePairs(raw) {
     return true;
   });
 }
+/* Формулировки вопроса чередуются по хэшу «тема + термин»: один и тот же
+   термин в разных темах (SLA в инцидентах и запуске, DNS в двух темах)
+   получает разные вопросы, а не дословный повтор «Что означает …?». */
+const QUIZ_TEMPLATES = [
+  (term) => `Что означает «${term}»?`,
+  (term) => `Как в этой теме раскрывается «${term}»?`,
+  (term) => `Выберите верное определение: «${term}».`,
+  (term) => `Какой смысл у термина «${term}»?`
+];
 function buildQuiz(pairs, seed) {
   const usable = pairs.filter((pair) => pair.term && pair.value);
   const count = Math.min(4, usable.length);
@@ -250,7 +259,8 @@ function buildQuiz(pairs, seed) {
     const others = usable.filter((item, index) => index !== i && item.value !== pair.value).map((item) => item.value);
     const distractors = shuffle(others, hashSeed(seed + ':q:' + i)).slice(0, 3);
     const options = shuffle([pair.value, ...distractors], hashSeed(seed + ':o:' + i));
-    items.push({ q: `Что означает «${pair.term}»?`, answer: pair.value, options });
+    const template = QUIZ_TEMPLATES[hashSeed(seed + ':qt:' + pair.term) % QUIZ_TEMPLATES.length];
+    items.push({ q: template(pair.term), term: pair.term, answer: pair.value, options });
   }
   return items;
 }
