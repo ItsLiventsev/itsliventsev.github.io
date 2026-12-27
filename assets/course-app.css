@@ -3352,55 +3352,6 @@ details[open] .skills-summary-chevron { transform: rotate(90deg); }
 
 .ui-subbar a[aria-current="page"], .st-topnav a[aria-current="page"] { background: var(--u-accent); color: var(--u-accent-ink); }
 
-@keyframes ed-float {
-  0%, 100% { transform: rotateX(50deg) rotateZ(-32deg) translateZ(0); }
-  50% { transform: rotateX(50deg) rotateZ(-32deg) translateZ(12px); }
-}
-
-@keyframes ed-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
-}
-
-@keyframes net-halo { 0% { transform: scale(0.6); opacity: 0.7; } 100% { transform: scale(3.4); opacity: 0; } }
-
-@keyframes net-orbit { from { transform: translate(160px, 112px) rotate(0deg); } to { transform: translate(160px, 112px) rotate(360deg); } }
-
-@keyframes net-dash { to { stroke-dashoffset: -14; } }
-
-@keyframes net-node { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
-
-@keyframes of-float {
-  0%, 100% { transform: rotate(var(--rot, 0deg)) translateY(0); }
-  50% { transform: rotate(var(--rot, 0deg)) translateY(-7px); }
-}
-
-/* ——— Эксплуатация: мониторинг ——— */
-.ed-scene--ops .ops-panel { fill: color-mix(in srgb, var(--u-inverse-ink) 6%, transparent); stroke: color-mix(in srgb, var(--ed-tone) 34%, transparent); stroke-width: 1.5; }
-
-.ed-scene--ops .ops-dot { fill: var(--ed-tone); }
-
-.ed-scene--ops .ops-label { fill: color-mix(in srgb, var(--u-inverse-ink) 58%, transparent); font-family: var(--u-font-mono); font-size: 11px; letter-spacing: 0.13em; }
-
-.ed-scene--ops .ops-label--end { text-anchor: end; fill: color-mix(in srgb, var(--ed-tone) 82%, transparent); }
-
-.ed-scene--ops .ops-ecg { fill: none; stroke: var(--ed-tone); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 46 334; }
-
-.ed-scene--ops .ops-ecg-base { fill: none; stroke: color-mix(in srgb, var(--ed-tone) 24%, transparent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
-
-.ed-scene--ops .ops-axis { stroke: color-mix(in srgb, var(--u-inverse-ink) 26%, transparent); stroke-width: 1.5; }
-
-.ed-scene--ops .ops-bar { fill: color-mix(in srgb, var(--ed-tone) 55%, transparent); }
-
-@media (prefers-reduced-motion: no-preference) {
-  .ed-scene--ops .ops-ecg { animation: ops-ecg 3.2s linear infinite; }
-  .ed-scene--ops .ops-dot { animation: ops-blink 1.8s ease-in-out infinite; }
-}
-
-@keyframes ops-ecg { to { stroke-dashoffset: -380; } }
-
-@keyframes ops-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.2; } }
-
 /* ——— v27 · учебные хабы в языке главной: герой, карточки форматов, ссылки ——— */
 body.hn.hub-page {
   --u-paper: var(--hn-bg);

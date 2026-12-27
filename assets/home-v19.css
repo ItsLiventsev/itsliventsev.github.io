@@ -350,6 +350,10 @@ body.hn section[id], body.hn [id="contact"] { scroll-margin-top: 84px; }
 .hn-header-actions { justify-self: end; margin-left: 0; gap: clamp(6px, 0.8vw, 10px); }
 .hn-brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-family: var(--hn-display); font-weight: 600; font-size: 15px; letter-spacing: -0.02em; color: var(--hn-ink); white-space: nowrap; transition: opacity 0.18s var(--hn-ease); }
 .hn-brand:hover { opacity: 0.72; }
+.hn-home { flex: none; }
+.hn-home .hn-icon { transition: transform 0.18s var(--hn-ease); }
+.hn-home:hover .hn-icon { transform: translateY(-2px); }
+.hn-home:active .hn-icon { transform: translateY(0) scale(0.92); }
 .hn-nav { display: grid; grid-auto-flow: column; justify-self: center; grid-auto-columns: auto; align-items: center; gap: 4px; margin-left: 0; max-width: none; }
 .hn-nav a {
   display: inline-flex; align-items: center; justify-content: center; padding: 8px 10px; border-radius: 10px;
@@ -375,6 +379,8 @@ html[data-theme="dark"] .hn-iconbtn { background: var(--hn-panel); border-color:
 html[data-theme="dark"] .hn-iconbtn:hover { background: var(--hn-panel-2); border-color: var(--hn-ink-2); }
 .hn-iconbtn .hn-icon { width: 20px; height: 20px; }
 .hn-menu-btn { display: none; }
+.hn-menu-btn .hn-icon { transition: transform 0.18s var(--hn-ease); }
+.hn-menu-btn[aria-expanded="true"] .hn-icon { transform: rotate(90deg); }
 .hn-theme .hn-icon-sun { display: none; }
 html[data-theme="dark"] .hn-theme .hn-icon-sun { display: block; }
 html[data-theme="dark"] .hn-theme .hn-icon-moon { display: none; }
@@ -495,6 +501,10 @@ html[data-theme="dark"] .hn-theme .hn-icon-moon { display: none; }
 @keyframes hn-bob {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(3px); }
+}
+@keyframes hn-drift {
+  0%, 100% { transform: translateZ(8px); }
+  50% { transform: translateZ(26px); }
 }
 /* Секция, у которой есть продолжение: опорный блок для подсказки прокрутки. */
 .hn-has-next { position: relative; }
@@ -975,7 +985,7 @@ body.hn h1.hn-h2 { font-size: clamp(1.9rem, 1.35rem + 2vw, 2.75rem); line-height
 .hn-nav .hn-badge { margin-left: 2px; padding: 2px 8px 2px 6px; gap: 5px; }
 .hn-mobile-extra a .hn-new { margin-left: 6px; }
 
-.hn-brand-wrap { position: relative; justify-self: start; z-index: 62; }
+.hn-brand-wrap { position: relative; justify-self: start; z-index: 62; display: flex; align-items: center; gap: 6px; }
 .hn-brand-wrap .hn-brand { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 6px 8px; border-radius: 12px; background: transparent; border: 0; cursor: pointer; font-family: var(--hn-display); font-weight: 600; font-size: 15px; letter-spacing: -0.02em; color: var(--hn-ink); white-space: nowrap; text-decoration: none; line-height: 1.2; transition: background-color 0.18s var(--hn-ease); }
 .hn-brand-wrap .hn-brand:hover { background: var(--hn-sunk); }
 .hn-brand-wrap .hn-brand:focus-visible { outline: 2.5px solid var(--hn-focus, currentColor); outline-offset: 2px; }

@@ -361,11 +361,11 @@ html[data-theme="dark"] .prj-stage { background: #0b0b0b; border-color: #2c2c2c;
   position: absolute; right: 10px; bottom: 8px; width: 86px; height: 58px;
   fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85;
 }
-.prj-slab--a { left: 26px; top: 30px; width: 170px; height: 150px; background: #2f2a26; border-color: rgba(207, 212, 122, 0.55); animation: prj-float 7s var(--hn-ease) infinite; }
+.prj-slab--a { left: 26px; top: 30px; width: 170px; height: 150px; background: #2f2a26; border-color: rgba(207, 212, 122, 0.55); animation: hn-drift 7s var(--hn-ease) infinite; }
 .prj-slab--a b i, .prj-slab--a svg { color: #cfd47a; }
-.prj-slab--b { left: 216px; top: 76px; width: 140px; height: 178px; background: #2b2521; border-color: rgba(240, 161, 127, 0.55); animation: prj-float 8s var(--hn-ease) -2s infinite; }
+.prj-slab--b { left: 216px; top: 76px; width: 140px; height: 178px; background: #2b2521; border-color: rgba(240, 161, 127, 0.55); animation: hn-drift 8s var(--hn-ease) -2s infinite; }
 .prj-slab--b b i, .prj-slab--b svg { color: #f0a17f; }
-.prj-slab--c { left: 96px; top: 208px; width: 196px; height: 132px; background: #1f2b33; border-color: rgba(150, 194, 218, 0.55); animation: prj-float 9s var(--hn-ease) -4s infinite; }
+.prj-slab--c { left: 96px; top: 208px; width: 196px; height: 132px; background: #1f2b33; border-color: rgba(150, 194, 218, 0.55); animation: hn-drift 9s var(--hn-ease) -4s infinite; }
 .prj-slab--c b i, .prj-slab--c svg { color: #96c2da; }
 .prj-scene-pin {
   position: absolute; width: 10px; height: 10px; border-radius: 50%;
@@ -381,10 +381,6 @@ html[data-theme="dark"] .prj-stage { background: #0b0b0b; border-color: #2c2c2c;
   font-family: var(--hn-font); font-size: 12.5px; color: #d2d2cd;
 }
 .prj-stage-note .prj-icon { width: 14px; height: 14px; color: #96c2da; }
-@keyframes prj-float {
-  0%, 100% { transform: translateZ(8px); }
-  50% { transform: translateZ(26px); }
-}
 
 /* ——— Зацепка прокрутки — как на главной и в статьях ——— */
 .prj-scroll {
@@ -398,13 +394,11 @@ html[data-theme="dark"] .prj-stage { background: #0b0b0b; border-color: #2c2c2c;
 .prj-scroll-dots { display: inline-flex; align-items: center; gap: 3px; }
 .prj-scroll-dots i {
   width: 5px; height: 5px; border-radius: 50%; background: var(--hn-tone); opacity: 0.25;
-  animation: prj-dot 1.8s var(--hn-ease) infinite;
+  animation: hn-dot 1.8s var(--hn-ease) infinite;
 }
 .prj-scroll-dots i:nth-child(2) { animation-delay: 0.2s; }
 .prj-scroll-dots i:nth-child(3) { animation-delay: 0.4s; }
-.prj-scroll-arrow { width: 16px; height: 16px; animation: prj-bob 1.8s var(--hn-ease) infinite; }
-@keyframes prj-dot { 0%, 100% { opacity: 0.25; transform: translateY(0); } 40% { opacity: 1; transform: translateY(2px); } }
-@keyframes prj-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+.prj-scroll-arrow { width: 16px; height: 16px; animation: hn-bob 1.8s var(--hn-ease) infinite; }
 .prj-section + .prj-section { border-top: 1px solid var(--hn-line); }
 
 /* ——— Витрина: плитки-факты и выбор маршрута ——— */
