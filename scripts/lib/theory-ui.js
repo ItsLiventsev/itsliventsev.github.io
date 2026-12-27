@@ -133,7 +133,7 @@ function pageHero({ tone, crumbs, badge, title, lede, points = [], titleMark = '
   const h1 = titleMark ? `${esc(title)} <span class="ex-title-mark">${esc(titleMark)}</span>` : esc(title);
   return `<section class="ex-hero ex-tone--${tone} hn-band--surface" id="top" aria-labelledby="ex-title">
   <div class="hn-wrap">
-    <nav class="ex-crumbs" aria-label="Хлебные крошки">${crumbHtml}</nav>
+    <nav class="hn-crumbs" aria-label="Хлебные крошки">${crumbHtml}</nav>
     <p class="hn-badge"><i aria-hidden="true"></i>${esc(badge)}</p>
     <h1 class="ex-title" id="ex-title">${h1}</h1>
     <p class="ex-lede">${esc(lede)}</p>${pointsBlock}${actionsBlock}

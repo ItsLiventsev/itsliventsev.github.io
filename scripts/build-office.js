@@ -495,7 +495,7 @@ function shell(cfg, n) {
     </div>
   </section>
   <div class="hn-wrap lab-shell" id="lab-start">
-    <nav class="lab-crumbs" aria-label="Хлебные крошки">
+    <nav class="hn-crumbs" aria-label="Хлебные крошки">
       <a href="../../index.html">главная</a><span aria-hidden="true">/</span>
       <a href="../index.html">практика</a><span aria-hidden="true">/</span>
       <a href="index.html">ОфисПолис</a><span aria-hidden="true">/</span>

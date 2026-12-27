@@ -221,7 +221,7 @@ function feedPage(feed, page, tagMap) {
   const main = `    <main id="content">
       <section class="hn-section hn-band--surface hn-tone--steel fd-hero" id="top" aria-labelledby="fd-title">
         <div class="hn-wrap">
-          <nav class="fd-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span>${page > 1 ? crumbs.replace('<a href="/">Главная</a><span aria-hidden="true">/</span>', '') : crumbs}</nav>
+          <nav class="hn-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span>${page > 1 ? crumbs.replace('<a href="/">Главная</a><span aria-hidden="true">/</span>', '') : crumbs}</nav>
           <p class="hn-eyebrow">лента · обновления и заметки</p>
           <h1 class="hn-h2 fd-title" id="fd-title">Лента</h1>
           <p class="hn-lede fd-lede">Хронология изменений: обновления курсов и сайта, новые заметки, статьи и проекты. Учебные PDF-инструкции собраны в каталоге <a class="fd-link" href="/articles.html">«Материалы»</a>.</p>
@@ -279,7 +279,7 @@ function rubricPage(value, label, feed, tagMap) {
   const main = `    <main id="content">
       <section class="hn-section hn-band--surface hn-tone--steel fd-hero" id="top" aria-labelledby="fd-title">
         <div class="hn-wrap">
-          <nav class="fd-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/feed.html">Лента</a><span aria-hidden="true">/</span><span aria-current="page">${esc(label)}</span></nav>
+          <nav class="hn-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/feed.html">Лента</a><span aria-hidden="true">/</span><span aria-current="page">${esc(label)}</span></nav>
           <p class="hn-eyebrow">лента · рубрика</p>
           <h1 class="hn-h2 fd-title" id="fd-title">${esc(label)}</h1>
           <p class="hn-lede fd-lede">Записи рубрики «${esc(label)}»: ${entries.length} ${entries.length === 1 ? 'запись' : (entries.length < 5 ? 'записи' : 'записей')} в хронологическом порядке.</p>
@@ -311,7 +311,7 @@ function tagPage(tagInfo, feed, tagMap) {
   const main = `    <main id="content">
       <section class="hn-section hn-band--surface hn-tone--steel fd-hero" id="top" aria-labelledby="fd-title">
         <div class="hn-wrap">
-          <nav class="fd-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/feed.html">Лента</a><span aria-hidden="true">/</span><span aria-current="page">Тег</span></nav>
+          <nav class="hn-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/feed.html">Лента</a><span aria-hidden="true">/</span><span aria-current="page">Тег</span></nav>
           <p class="hn-eyebrow">лента · тег</p>
           <h1 class="hn-h2 fd-title" id="fd-title">#${esc(tagInfo.tag)}</h1>
           <p class="hn-lede fd-lede">Записи с тегом «${esc(tagInfo.tag)}»: ${entries.length} ${entries.length === 1 ? 'запись' : (entries.length < 5 ? 'записи' : 'записей')} в хронологическом порядке.</p>
@@ -338,7 +338,7 @@ function yearPage(year, feed, tagMap) {
   const main = `    <main id="content">
       <section class="hn-section hn-band--surface hn-tone--steel fd-hero" id="top" aria-labelledby="fd-title">
         <div class="hn-wrap">
-          <nav class="fd-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/feed.html">Лента</a><span aria-hidden="true">/</span><span aria-current="page">${esc(year)}</span></nav>
+          <nav class="hn-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/feed.html">Лента</a><span aria-hidden="true">/</span><span aria-current="page">${esc(year)}</span></nav>
           <p class="hn-eyebrow">лента · архив по годам</p>
           <h1 class="hn-h2 fd-title" id="fd-title">Лента за ${esc(year)} год</h1>
           <p class="hn-lede fd-lede">Все записи ${esc(year)} года: обновления курсов и сайта, заметки о практике, разборы и проекты.</p>
@@ -392,7 +392,7 @@ function entryPage(entry, feed, tagMap) {
       <article class="fd-entry">
         <header class="hn-section hn-band--surface hn-tone--steel fd-entry-hero">
           <div class="hn-wrap">
-            <nav class="fd-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/feed.html">Лента</a><span aria-hidden="true">/</span><span aria-current="page">${esc(entry.title)}</span></nav>
+            <nav class="hn-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/feed.html">Лента</a><span aria-hidden="true">/</span><span aria-current="page">${esc(entry.title)}</span></nav>
             <p class="hn-eyebrow">${esc(entry.label)}</p>
             <h1 class="hn-h2 fd-entry-title">${esc(entry.title)}</h1>
             <p class="hn-lede fd-lede">${esc(entry.excerpt)}</p>

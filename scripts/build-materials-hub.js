@@ -93,7 +93,7 @@ ${cards}
   const main = `    <main id="content">
       <section class="hn-section hn-band--surface hn-tone--olive mt-hero" id="top" aria-labelledby="mt-title">
         <div class="hn-wrap">
-          <nav class="mt-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Материалы</span></nav>
+          <nav class="hn-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Материалы</span></nav>
           <p class="hn-eyebrow">материалы · PDF-инструкции</p>
           <h1 class="hn-h2 mt-title" id="mt-title">Материалы</h1>
           <p class="hn-lede mt-lede">25 учебных материалов по сборке стенда «Альт Виртуализация» и оформлению отчёта. У каждого — версия, история обновлений, связь с работами стендов и сохранение для офлайна.</p>

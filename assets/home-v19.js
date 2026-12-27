@@ -56,6 +56,40 @@
     });
   }
 
+  /* ——— Dropdown логотипа: панель проектов ——— */
+  var brandBtn = doc.querySelector('[data-hn-brand-menu]');
+  var brandPanel = doc.querySelector('[data-hn-brand-panel]');
+  if (brandBtn && brandPanel) {
+    var setBrandMenu = function (open) {
+      brandPanel.hidden = !open;
+      brandBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      brandBtn.setAttribute('aria-label', open ? 'Закрыть проекты' : 'itsliventsev — проекты и разделы');
+      if (open) {
+        var firstLink = brandPanel.querySelector('a');
+        if (firstLink) firstLink.focus();
+      }
+    };
+    brandBtn.addEventListener('click', function (event) {
+      event.stopPropagation();
+      setBrandMenu(brandPanel.hidden);
+    });
+    brandPanel.addEventListener('click', function (event) {
+      var target = event.target;
+      if (target && target.closest && target.closest('a')) setBrandMenu(false);
+    });
+    doc.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !brandPanel.hidden) {
+        setBrandMenu(false);
+        brandBtn.focus();
+      }
+    });
+    doc.addEventListener('click', function (event) {
+      if (brandPanel.hidden) return;
+      if (brandBtn.contains(event.target) || brandPanel.contains(event.target)) return;
+      setBrandMenu(false);
+    });
+  }
+
   /* ——— Тема: светлая / тёмная, ключ совпадает с остальным сайтом ——— */
   var THEME_KEY = 'itsliventsev-theme';
   var LIGHT_META = '#ffffff';

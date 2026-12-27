@@ -27,6 +27,10 @@ function v19CriticalCss() {
   const selected = units.filter(({ selector }) => {
     const s = selector.trim();
     if (/^@font-face$/i.test(s)) return true;
+    /* Кадры анимаций первого экрана: появление героя, меню, результат подбора,
+       пульсация точек и покачивание стрелки. Без них анимация запускалась бы
+       только после отложенной загрузки слоя и флешилась бы на первом кадре. */
+    if (/^@keyframes (?:hn-rise|hn-sheet|hn-pop|hn-dot|hn-bob)$/i.test(s)) return true;
     /* Базовые правила страницы: box-sizing, сброс (нулевая специфичность :where),
        токены body.hn и их тёмная пара. Без них первый экран до загрузки слоя
        считается в content-box и расходится с итоговой вёрсткой. */

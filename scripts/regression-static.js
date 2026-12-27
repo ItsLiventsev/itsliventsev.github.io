@@ -141,7 +141,7 @@ ok(/<main id="content">/.test(source), file + ': main без id="content"');
 ok(source.includes('/assets/home-v19.css') && source.includes('/assets/about-v19.css'), file + ': не подключены слои главной и архива');
 ok(source.includes('class="hn-header') && source.includes('class="hn-footer'), file + ': нет шапки или подвала главной');
 ok(!source.includes('/assets/tokens.css') && !source.includes('/assets/base.css') && !source.includes('/assets/pages.css'), file + ': самостоятельная страница тянет чужие общие слои');
-ok(source.includes('<main id="content">') && source.includes('class="ar-crumbs"'), file + ': нет main или хлебных крошек');
+ok(source.includes('<main id="content">') && source.includes('class="hn-crumbs"'), file + ': нет main или хлебных крошек');
 } else if (isAdminV19) {
 ok(source.includes('/assets/home-v19.css') && source.includes('/assets/admin-v19.css'), file + ': не подключены слои главной и админки');
 ok(source.includes('class="hn-header') && source.includes('class="hn-footer'), file + ': нет шапки или подвала главной');
