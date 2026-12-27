@@ -35,10 +35,20 @@ for (const [file, globalName] of [['assets/stands-dhcp.js', 'DHCP'], ['assets/st
   assert(cmd && typeof cmd.out === 'string' && typeof cmd.code === 'number', file + ': legacy runCommand не вернул результат команды');
   console.log(globalName + ': автотесты ' + result.passed + '/' + result.total + ', kit подключён');
 }
-for (const [page, engine] of [['stands/dhcp-alt.html', 'stands-dhcp.js'], ['stands/switch-ovs.html', 'stands-ovs.js']]) {
+const htmlFiles = (dir) => fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap((entry) => {
+  const rel = dir + '/' + entry.name;
+  return entry.isDirectory() ? htmlFiles(rel) : entry.name.endsWith('.html') ? [rel] : [];
+});
+let enginePages = 0;
+for (const page of htmlFiles('stands')) {
   const html = read(page);
+  const engineAt = Math.max(html.indexOf('/assets/stands-dhcp.js'), html.indexOf('/assets/stands-ovs.js'));
+  if (engineAt === -1) continue;
+  enginePages++;
   const kitAt = html.indexOf('/assets/stands-kit.js');
-  const engineAt = html.indexOf('/assets/' + engine);
-  assert(kitAt !== -1 && engineAt !== -1 && kitAt < engineAt, page + ': stands-kit.js должен идти до ' + engine);
+  const osAt = html.indexOf('/assets/os-engine.js');
+  assert(kitAt !== -1 && kitAt < engineAt, page + ': stands-kit.js должен идти до движка стенда');
+  assert(osAt !== -1 && osAt < engineAt, page + ': os-engine.js должен идти до движка стенда');
 }
-console.log('Stands kit: DHCP 8/8, OVS 8/8, дублей раннера нет, kit грузится раньше движков');
+assert(enginePages >= 2, 'не найдены страницы с движками стендов');
+console.log('Stands kit: DHCP 8/8, OVS 8/8, дублей раннера нет, kit и os-engine грузятся раньше движков (' + enginePages + ' стр.)');
