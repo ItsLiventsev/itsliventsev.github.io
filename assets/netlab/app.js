@@ -3,6 +3,7 @@
 import * as THREE from './vendor/three.module.js';
 import * as E from './engine.js';
 import { createCliState, promptFor, execCli } from './cli.js';
+import { TEMPLATES, buildTemplateProject, templateById } from './templates.js';
 
 const LS_KEY = 'netlab-v1:projects';
 const LS_ACTIVE = 'netlab-v1:active';
@@ -82,6 +83,15 @@ function renderCatalog() {
     const card = h('article', 'nl-card');
     card.setAttribute('data-project', p.id);
     card.appendChild(h('h3', 'nl-card-title', p.name || 'Без названия'));
+    if (p.template && p.template !== 'empty') {
+      const tplMeta = templateById(p.template);
+      if (tplMeta && tplMeta.id !== 'empty') {
+        const tl = h('p', 'nl-card-template');
+        tl.appendChild(document.createTextNode(tplMeta.label + (tplMeta.short ? ' · ' + tplMeta.short : '')));
+        if (tplMeta.beta) tl.appendChild(h('span', 'nl-beta', 'бета'));
+        card.appendChild(tl);
+      }
+    }
     const links = p.links ? p.links.length : 0;
     card.appendChild(h('p', 'nl-card-meta', 'Устройств: ' + p.devices.length + ' · связей: ' + links + ' · изменён ' + new Date(p.updated || p.created || Date.now()).toLocaleDateString('ru-RU')));
     const acts = h('div', 'nl-card-actions');
@@ -96,8 +106,8 @@ function renderCatalog() {
   });
 }
 
-function createProject(name) {
-  const p = E.createProject(name || 'Новый проект');
+function createProject(name, templateId) {
+  const p = buildTemplateProject(templateId || 'empty', name || 'Новый проект');
   projects.unshift(p); activeId = p.id; persist();
   return p;
 }
@@ -694,10 +704,29 @@ function setViewMode(mode) {
 /* ===================== Инициализация и события ===================== */
 function newProjectFromForm() {
   const inp = $('#nl-new-name');
-  const name = (inp && inp.value.trim()) || 'Новый проект';
-  const p = createProject(name);
-  if (inp) inp.value = '';
+  const tplEl = $('#nl-template');
+  const tplId = tplEl ? tplEl.value : 'empty';
+  const tpl = templateById(tplId);
+  const name = (inp && inp.value.trim()) || tpl.defaultName || 'Новый проект';
+  const p = createProject(name, tplId);
+  if (inp) { inp.value = ''; inp.placeholder = 'Например: Сеть офиса HQ'; }
+  if (tplEl) tplEl.value = 'empty';
+  updateTemplateNote();
   openProject(p.id);
+}
+
+function updateTemplateNote() {
+  const tplEl = $('#nl-template'); const desc = $('#nl-template-desc'); const inp = $('#nl-new-name');
+  if (!tplEl || !desc) return;
+  const t = templateById(tplEl.value);
+  desc.textContent = '';
+  if (t.id !== 'empty') {
+    if (t.beta) desc.appendChild(h('span', 'nl-beta', 'бета'));
+    desc.appendChild(document.createTextNode(' ' + t.label + (t.short ? ' · ' + t.short : '') + ': ' + t.desc));
+  } else {
+    desc.textContent = 'Выберите готовый шаблон или создайте пустой проект и соберите схему вручную.';
+  }
+  if (inp) inp.placeholder = t.id !== 'empty' ? t.defaultName : 'Например: Сеть офиса HQ';
 }
 
 function initApp() {
@@ -706,7 +735,8 @@ function initApp() {
   const newBtn = $('#nl-new-btn'); if (newBtn) newBtn.addEventListener('click', newProjectFromForm);
   const nameInp = $('#nl-new-name'); if (nameInp) nameInp.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); newProjectFromForm(); } });
   const tpl = $('#nl-template');
-  if (tpl) tpl.addEventListener('change', () => { if (tpl.value !== 'empty') { tpl.value = 'empty'; } });
+  if (tpl) tpl.addEventListener('change', updateTemplateNote);
+  updateTemplateNote();
   const importBtn = $('#nl-import-btn'), importFile = $('#nl-import-file');
   if (importBtn && importFile) {
     importBtn.addEventListener('click', () => importFile.click());

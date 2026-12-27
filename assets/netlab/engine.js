@@ -386,6 +386,17 @@ export function deviceInIfaces(proj, dev) {
         if (mm) out.push({ network: mm[1], nh: mm[2], iface: m[1], type: 'S' });
       });
     });
+    // DHCP-клиент получает шлюз по DHCP — добавляем default-маршрут из аренды
+    const names = new Set();
+    Object.keys(fs).forEach((k) => { const mm = k.match(/^\/etc\/net\/ifaces\/([^/]+)\/options$/); if (mm) names.add(mm[1]); });
+    names.forEach((name) => {
+      const opts = fs['/etc/net/ifaces/' + name + '/options'] || '';
+      if (!/BOOTPROTO=dhcp/i.test(opts)) return;
+      const lease = resolveDhcp(proj, dev, name);
+      if (lease && lease.gateway && !out.some((r) => r.network === '0.0.0.0/0' && r.iface === name)) {
+        out.push({ network: '0.0.0.0/0', nh: lease.gateway, iface: name, type: 'S' });
+      }
+    });
   }
   return out;
 }
@@ -408,7 +419,19 @@ export function computeOspf(proj) {
     });
     return res;
   };
+  // пассивные интерфейсы не образуют соседств, но их сети всё равно анонсируются в OSPF
+  const advIfaces = (dev) => {
+    const o = dev.cfg.ospf; const res = [];
+    getIfaces(proj, dev).forEach((i) => {
+      if (!i.up) return;
+      const n = (o.networks || []).find((x) => inCidr(i.ip, x.network));
+      if (n) res.push({ iface: i, area: n.area || '0' });
+    });
+    return res;
+  };
   routers.forEach((r) => infos.set(r.id, activeIfaces(r)));
+  const advertised = new Map();
+  routers.forEach((r) => advertised.set(r.id, advIfaces(r)));
   const adj = new Map(routers.map((r) => [r.id, []]));
   const authOk = (a, b) => {
     const aa = a.iface.ospfAuth, ba = b.iface.ospfAuth;
@@ -466,7 +489,7 @@ export function computeOspf(proj) {
       const item = q.shift();
       const target = routers.find((x) => x.id === item.cur);
       if (!target) continue;
-      infos.get(target.id).forEach((ni) => {
+      advertised.get(target.id).forEach((ni) => {
         const c = parseCidr(ni.iface.ip + '/' + ni.iface.prefix);
         routes.get(r.id).push({ network: intToIp(c.net) + '/' + c.prefix, nh: item.first.nextHop, iface: item.first.iface, type: 'O', metric: item.hops * 10 });
       });
