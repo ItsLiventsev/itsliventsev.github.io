@@ -1,5 +1,5 @@
 // Offline cache for the site. Keep cache names scoped to this application.
-const CACHE = 'itsliventsev-v94';
+const CACHE = 'itsliventsev-v95';
 const RUNTIME_CACHE = CACHE + '-runtime';
 const MATERIALS_CACHE = CACHE + '-materials';
 const MAX_RUNTIME_ENTRIES = 120;
@@ -36,7 +36,7 @@ const OFFLINE_PREFETCH = [
   '/assets/course.css', '/assets/course-app.css',
   '/assets/glossary.js', '/assets/explainers.css', '/assets/theory.js',
   '/assets/projects.css', '/assets/projects.js', '/assets/dom-kit.js', '/assets/stands.js',
-  '/formulyar/', '/assets/formulyar.css', '/assets/formulyar.js',
+  '/formulyar/index.html', '/assets/formulyar.css', '/assets/formulyar.js',
   '/assets/search-index.json', '/assets/search/manifest.json'
 ];
 self.addEventListener('install', event => {
@@ -74,6 +74,11 @@ self.addEventListener('fetch', event => {
       const materials = await caches.open(MATERIALS_CACHE);
       let cached = await runtime.match(request) || await cache.match(request) || await materials.match(request);
       if (!cached && request.mode === 'navigate' && url.pathname === '/index.html') cached = await cache.match('/');
+      /* Каталог вида /formulyar/ без завершающего index.html: в прекеше и
+         предзагрузке страницы лежат явным файлом /formulyar/index.html. */
+      if (!cached && request.mode === 'navigate' && url.pathname.endsWith('/')) {
+        cached = await runtime.match(url.pathname + 'index.html') || await cache.match(url.pathname + 'index.html');
+      }
       if (!cached) {
         // HTML uses ?v= cache busters while the installation cache uses clean paths.
         if (url.pathname.startsWith('/assets/') && /\.(?:js|css)$/.test(url.pathname) && url.searchParams.has('v') && [...url.searchParams.keys()].every(key => key === 'v')) {
