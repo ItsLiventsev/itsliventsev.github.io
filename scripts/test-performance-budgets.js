@@ -30,6 +30,7 @@ function classify(rel) {
   if (rel.startsWith('articles/')) return 'article';
   if (rel === 'projects.html' || rel.startsWith('projects/')) return 'projects';
   if (rel === 'explainers.html' || rel.startsWith('explainers/')) return 'explainers';
+  if (rel.startsWith('stands/netlab/')) return 'netlab';
   if (rel.startsWith('stands/')) return 'stands';
   return 'service';
 }

@@ -1,23 +1,24 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QDZAOj1RigshVNF+0yc8VzGi+5w174hZ4ECa+Zo0kS0=' 'sha256-DxDfQ3FmXlNrTpl8WP8M75EkHhAPd1rOGyYeE/eNOBs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://itsliventsev.github.io; font-src 'self'; connect-src 'self' https://api.github.com https://github.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://itsliventsev.github.io; font-src 'self'; connect-src 'self' https://api.github.com https://github.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light dark">
-<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#000000");}}catch(e){}})();</script>
+<script src="/assets/theme-init.js?v=63352282"></script>
 <title>DHCP на ALT Server · виртуальный стенд · itsliventsev</title>
 <meta name="description" content="Виртуальный стенд: настройка DHCP-сервера на ALT Server и ALT Workstation — подсеть, пул адресов, шлюз, DNS, резервирование по MAC, проверка в терминале.">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="any">
 <!-- Tailwind CDN на стендах не используется: самодостаточная плоская дизайн-система -->
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/course.css?v=0bf188e1">
-<link rel="stylesheet" href="/assets/explainers.css?v=3952e225">
-<link rel="stylesheet" href="/assets/home-v19.css?v=aa51de35">
-<link rel="stylesheet" href="/assets/global-search.css?v=b0953ed3">
+<link rel="stylesheet" href="/assets/course.css?v=527edf81">
+<link rel="stylesheet" href="/assets/course-app.css?v=bd6af7b8">
+<link rel="stylesheet" href="/assets/explainers.css?v=e613682b">
+<link rel="stylesheet" href="/assets/home-v19.css?v=e945fdc0">
+<link rel="stylesheet" href="/assets/global-search.css?v=42cd0a5d">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/stands/dhcp-alt.html">
   <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
@@ -38,7 +39,7 @@
   <meta name="twitter:description" content="Виртуальный стенд: настройка DHCP-сервера на ALT Server и ALT Workstation — подсеть, пул адресов, шлюз, DNS, резервирование по MAC, проверка в терминале.">
   <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og-stands.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"DHCP на ALT Server · виртуальный стенд","description":"Виртуальный стенд: настройка DHCP-сервера на ALT Server и ALT Workstation — подсеть, пул адресов, шлюз, DNS, резервирование по MAC, проверка в терминале.","url":"https://itsliventsev.github.io/stands/dhcp-alt.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://itsliventsev.github.io/stands/dhcp-alt.html"},"inLanguage":"ru-RU","author":{"@type":"Person","name":"itsliventsev","url":"https://itsliventsev.github.io/","sameAs":["https://github.com/ItsLiventsev"]},"publisher":{"@type":"Person","name":"itsliventsev"},"image":"https://itsliventsev.github.io/assets/og-stands.png"}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"практика","item":"https://itsliventsev.github.io/stands/index.html"},{"@type":"ListItem","position":3,"name":"СетьПолис","item":"https://itsliventsev.github.io/stands/setpolis.html"},{"@type":"ListItem","position":4,"name":"DHCP на ALT Server · виртуальный стенд","item":"https://itsliventsev.github.io/stands/dhcp-alt.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"практика","item":"https://itsliventsev.github.io/stands/index.html"},{"@type":"ListItem","position":3,"name":"Сетевая лаборатория","item":"https://itsliventsev.github.io/stands/setpolis.html"},{"@type":"ListItem","position":4,"name":"DHCP на ALT Server · виртуальный стенд","item":"https://itsliventsev.github.io/stands/dhcp-alt.html"}]}</script>
   <!-- SEO:AUTO:END -->
 </head>
 <body class="hn lab-page hn-tone--clay flat-scope">
@@ -47,9 +48,29 @@
 
 <header class="hn-header" data-hn-header>
   <div class="hn-wrap hn-header-inner">
-    <a class="hn-brand" href="/">itsliventsev</a>
+    <div class="hn-brand-wrap" data-hn-brand>
+  <a class="hn-brand" href="/">itsliventsev</a>
+  <button class="hn-brand-toggle" type="button" aria-expanded="false" aria-controls="hn-brand-menu" aria-label="Меню проектов" data-hn-brand-toggle>
+    <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg>
+  </button>
+  <div class="hn-brand-menu" id="hn-brand-menu" data-hn-brand-menu>
+    <p class="hn-brand-menu-caption">проекты itsliventsev</p>
+    <a class="hn-brand-feature" href="/formulyar/">
+      <span class="hn-brand-feature-top">
+        <span class="hn-brand-logo" aria-hidden="true"><span class="hn-brand-logo-its">its</span><span class="hn-brand-logo-word">formulyar</span></span>
+        <span class="hn-new">новое</span>
+      </span>
+      <span class="hn-brand-feature-text">Документы практики в одном HTML-файле — офлайн, без регистрации.</span>
+    </a>
+    <div class="hn-brand-links">
+      <a href="/projects.html">Все проекты</a>
+      <a href="/stands/index.html">Практика</a>
+      <a href="/explainers/index.html">Теория</a>
+    </div>
+  </div>
+</div>
     <nav class="hn-nav" aria-label="Разделы практики">
-        <a href="/stands/index.html" aria-current="true">Вселенные</a>
+        <a href="/stands/index.html" aria-current="true">Направления</a>
         <a href="/stands/setpolis.html">Каталог</a>
         <a href="/stands/league.html">Лига</a>
         <a href="/stands/teams.html">Команды</a>
@@ -68,12 +89,13 @@
     </div>
   </div>
   <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы практики" hidden>
-    <a href="/stands/index.html" aria-current="true">Вселенные</a>
+    <a href="/stands/index.html" aria-current="true">Направления</a>
     <a href="/stands/setpolis.html">Каталог</a>
     <a href="/stands/league.html">Лига</a>
     <a href="/stands/teams.html">Команды</a>
     <a href="/stands/glossary.html">Словарь</a>
     <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
+      <a href="/formulyar/">itsformulyar <span class="hn-new">новое</span></a>
       <a href="/explainers/index.html">Теория</a>
       <a href="/projects.html">Проекты</a>
       <a href="/feed.html">Лента</a>
@@ -111,7 +133,7 @@
       <span aria-hidden="true">/</span>
       <a href="index.html">практика</a>
       <span aria-hidden="true">/</span>
-      <a href="setpolis.html">СетьПолис</a>
+      <a href="setpolis.html">Сетевая лаборатория</a>
       <span aria-hidden="true">/</span>
       <span aria-current="page">DHCP · ALT</span>
     </nav>
@@ -119,7 +141,7 @@
       <div class="lp-body lp-body--padded">
         <div class="mc-speech">
           <div class="mc-speech-avatar"><div id="brief-mascot" data-mascot="fox"></div></div>
-          <div class="mc-bubble"><p class="mc-who">Лиса Василиса · руководитель IT, СетьПолис</p><p class="mc-text">С возвращением в команду, стажёр! Мы открываем <strong>новый офис на 40 рабочих мест</strong>: бухгалтерия, отдел разработки и переговорная. На ALT Server нужно развернуть DHCP: подсеть <code>192.168.10.0/24</code>, пул адресов, шлюз и DNS, а сетевой принтер обязан всегда получать <code>192.168.10.50</code> по MAC. Рабочие станции ALT Workstation должны поднимать сеть сами через <code>dhclient</code>. Это первая глава потокового проекта: в следующей истории Клешня подключит этот офис к VLAN-коммутатору, и адресная схема, которую вы зададите сейчас, должна с ним подружиться.</p></div>
+          <div class="mc-bubble"><p class="mc-who">Лиса Василиса · руководитель IT, Сетевая лаборатория</p><p class="mc-text">С возвращением в команду, стажёр! Мы открываем <strong>новый офис на 40 рабочих мест</strong>: бухгалтерия, отдел разработки и переговорная. На ALT Server нужно развернуть DHCP: подсеть <code>192.168.10.0/24</code>, пул адресов, шлюз и DNS, а сетевой принтер обязан всегда получать <code>192.168.10.50</code> по MAC. Рабочие станции ALT Workstation должны поднимать сеть сами через <code>dhclient</code>. Это первая глава потокового проекта: в следующей истории Клешня подключит этот офис к VLAN-коммутатору, и адресная схема, которую вы зададите сейчас, должна с ним подружиться.</p></div>
         </div>
       </div>
     </section>
@@ -480,10 +502,10 @@
         <ul>
           <li><a href="/feed.html">Лента</a></li>
           <li><a href="/articles.html">Материалы</a></li>
-          <li><a href="/stands/index.html">Вселенные</a></li>
-          <li><a href="/stands/setpolis.html">СетьПолис</a></li>
-          <li><a href="/stands/office/index.html">ОфисПолис</a></li>
-          <li><a href="/stands/ops/index.html">ДатаПолис</a></li>
+          <li><a href="/stands/index.html">Направления</a></li>
+          <li><a href="/stands/setpolis.html">Сетевая лаборатория</a></li>
+          <li><a href="/stands/office/index.html">Офисная лаборатория</a></li>
+          <li><a href="/stands/ops/index.html">Серверная лаборатория</a></li>
         </ul>
       </nav>
       <nav aria-label="Практика">
@@ -510,7 +532,7 @@
       </nav>
     </div>
     <div class="hn-footer-bottom">
-      <span>© 2026 itsliventsev · СетьПолис</span>
+      <span>© 2026 itsliventsev · Сетевая лаборатория</span>
       <time data-footer-updated></time>
     </div>
   </div>
@@ -533,17 +555,18 @@
     </div>
   </div>
 
-<script defer src="/assets/mascots.js?v=91bda625"></script>
+<script defer src="/assets/mascots.js?v=3fe24c33"></script>
 <script defer src="/assets/os-engine.js?v=6f2c405c"></script>
 <script defer src="/assets/fgos-skills.js?v=ae737edf"></script>
-<script defer src="/assets/league.js?v=c516542b"></script>
-<script defer src="/assets/stands-dhcp.js?v=fc34e83f"></script>
-<script defer src="/assets/dom-kit.js?v=e2471e3d"></script>
-<script defer src="/assets/stands.js?v=9538fb58"></script>
-<script>document.addEventListener("DOMContentLoaded",function(){var el=document.getElementById("brief-mascot");if(el&&window.MASCOTS){el.innerHTML=window.MASCOTS.svg(el.dataset.mascot,{size:72});}});</script>
+<script defer src="/assets/league.js?v=52087ed1"></script>
+<script defer src="/assets/stands-kit.js?v=e75ae3d7"></script>
+<script defer src="/assets/stands-dhcp.js?v=783f43cb"></script>
+<script defer src="/assets/dom-kit.js?v=679803ed"></script>
+<script defer src="/assets/stands.js?v=327633c9"></script>
 
-<script src="/assets/home-v19.js?v=9c714839" defer></script>
-<script src="/assets/sw-register.js?v=a03dd543" defer></script>
-<script src="/assets/global-search.js?v=eff88f52" defer></script>
+
+<script src="/assets/home-v19.js?v=7a750ee5" defer></script>
+<script src="/assets/sw-register.js?v=8d40356e" defer></script>
+<script src="/assets/global-search.js?v=82dfd614" defer></script>
 </body>
 </html>

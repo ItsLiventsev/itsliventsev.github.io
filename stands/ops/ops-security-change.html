@@ -1,21 +1,22 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QDZAOj1RigshVNF+0yc8VzGi+5w174hZ4ECa+Zo0kS0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://itsliventsev.github.io; font-src 'self'; connect-src 'self' https://api.github.com https://github.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://itsliventsev.github.io; font-src 'self'; connect-src 'self' https://api.github.com https://github.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light dark">
-<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#000000");}}catch(e){}})();</script>
-<title>Безопасность и управление изменениями · ДатаПолис</title>
+<script src="/assets/theme-init.js?v=63352282"></script>
+<title>Безопасность и изменения · Серверная лаборатория</title>
 <meta name="description" content="Межсетевой экран, сертификаты, CAB-ревью и план отката: изменение инфраструктуры как управляемый процесс с приёмкой.">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/course.css?v=0bf188e1">
-<link rel="stylesheet" href="/assets/home-v19.css?v=aa51de35">
-<link rel="stylesheet" href="/assets/global-search.css?v=b0953ed3">
+<link rel="stylesheet" href="/assets/course.css?v=527edf81">
+<link rel="stylesheet" href="/assets/course-app.css?v=bd6af7b8">
+<link rel="stylesheet" href="/assets/home-v19.css?v=e945fdc0">
+<link rel="stylesheet" href="/assets/global-search.css?v=42cd0a5d">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/stands/ops/ops-security-change.html">
   <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
@@ -24,7 +25,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="itsliventsev">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="Безопасность и управление изменениями · ДатаПолис">
+  <meta property="og:title" content="Безопасность и изменения · Серверная лаборатория">
   <meta property="og:description" content="Межсетевой экран, сертификаты, CAB-ревью и план отката: изменение инфраструктуры как управляемый процесс с приёмкой.">
   <meta property="og:url" content="https://itsliventsev.github.io/stands/ops/ops-security-change.html">
   <meta property="og:image" content="https://itsliventsev.github.io/assets/og-ops.png">
@@ -32,11 +33,11 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Безопасность и управление изменениями · ДатаПолис">
+  <meta name="twitter:title" content="Безопасность и изменения · Серверная лаборатория">
   <meta name="twitter:description" content="Межсетевой экран, сертификаты, CAB-ревью и план отката: изменение инфраструктуры как управляемый процесс с приёмкой.">
   <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og-ops.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Безопасность и управление изменениями · ДатаПолис","description":"Межсетевой экран, сертификаты, CAB-ревью и план отката: изменение инфраструктуры как управляемый процесс с приёмкой.","url":"https://itsliventsev.github.io/stands/ops/ops-security-change.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://itsliventsev.github.io/stands/ops/ops-security-change.html"},"inLanguage":"ru-RU","author":{"@type":"Person","name":"itsliventsev","url":"https://itsliventsev.github.io/","sameAs":["https://github.com/ItsLiventsev"]},"publisher":{"@type":"Person","name":"itsliventsev"},"image":"https://itsliventsev.github.io/assets/og-ops.png"}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"практика","item":"https://itsliventsev.github.io/stands/index.html"},{"@type":"ListItem","position":3,"name":"ДатаПолис","item":"https://itsliventsev.github.io/stands/ops/index.html"},{"@type":"ListItem","position":4,"name":"Безопасность и управление изменениями · ДатаПолис","item":"https://itsliventsev.github.io/stands/ops/ops-security-change.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Безопасность и изменения · Серверная лаборатория","description":"Межсетевой экран, сертификаты, CAB-ревью и план отката: изменение инфраструктуры как управляемый процесс с приёмкой.","url":"https://itsliventsev.github.io/stands/ops/ops-security-change.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://itsliventsev.github.io/stands/ops/ops-security-change.html"},"inLanguage":"ru-RU","author":{"@type":"Person","name":"itsliventsev","url":"https://itsliventsev.github.io/","sameAs":["https://github.com/ItsLiventsev"]},"publisher":{"@type":"Person","name":"itsliventsev"},"image":"https://itsliventsev.github.io/assets/og-ops.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"практика","item":"https://itsliventsev.github.io/stands/index.html"},{"@type":"ListItem","position":3,"name":"Серверная лаборатория","item":"https://itsliventsev.github.io/stands/ops/index.html"},{"@type":"ListItem","position":4,"name":"Безопасность и изменения · Серверная лаборатория","item":"https://itsliventsev.github.io/stands/ops/ops-security-change.html"}]}</script>
   <!-- SEO:AUTO:END -->
 </head>
 <body class="hn lab-page hn-tone--plum flat-scope ops-scope">
@@ -45,9 +46,29 @@
 
 <header class="hn-header" data-hn-header>
   <div class="hn-wrap hn-header-inner">
-    <a class="hn-brand" href="/">itsliventsev</a>
+    <div class="hn-brand-wrap" data-hn-brand>
+  <a class="hn-brand" href="/">itsliventsev</a>
+  <button class="hn-brand-toggle" type="button" aria-expanded="false" aria-controls="hn-brand-menu" aria-label="Меню проектов" data-hn-brand-toggle>
+    <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg>
+  </button>
+  <div class="hn-brand-menu" id="hn-brand-menu" data-hn-brand-menu>
+    <p class="hn-brand-menu-caption">проекты itsliventsev</p>
+    <a class="hn-brand-feature" href="/formulyar/">
+      <span class="hn-brand-feature-top">
+        <span class="hn-brand-logo" aria-hidden="true"><span class="hn-brand-logo-its">its</span><span class="hn-brand-logo-word">formulyar</span></span>
+        <span class="hn-new">новое</span>
+      </span>
+      <span class="hn-brand-feature-text">Документы практики в одном HTML-файле — офлайн, без регистрации.</span>
+    </a>
+    <div class="hn-brand-links">
+      <a href="/projects.html">Все проекты</a>
+      <a href="/stands/index.html">Практика</a>
+      <a href="/explainers/index.html">Теория</a>
+    </div>
+  </div>
+</div>
     <nav class="hn-nav" aria-label="Разделы практики">
-        <a href="/stands/index.html" aria-current="true">Вселенные</a>
+        <a href="/stands/index.html" aria-current="true">Направления</a>
         <a href="/stands/ops/index.html">Консоль</a>
         <a href="/stands/ops/crew-ops.html">Операции</a>
         <a href="/stands/ops/rewards.html">Биржа</a>
@@ -66,12 +87,13 @@
     </div>
   </div>
   <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы практики" hidden>
-    <a href="/stands/index.html" aria-current="true">Вселенные</a>
+    <a href="/stands/index.html" aria-current="true">Направления</a>
     <a href="/stands/ops/index.html">Консоль</a>
     <a href="/stands/ops/crew-ops.html">Операции</a>
     <a href="/stands/ops/rewards.html">Биржа</a>
     <a href="/stands/glossary.html">Словарь</a>
     <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
+      <a href="/formulyar/">itsformulyar <span class="hn-new">новое</span></a>
       <a href="/explainers/index.html">Теория</a>
       <a href="/projects.html">Проекты</a>
       <a href="/feed.html">Лента</a>
@@ -113,7 +135,7 @@
     <nav class="hn-crumbs" aria-label="Хлебные крошки">
       <a href="../../index.html">главная</a><span aria-hidden="true">/</span>
       <a href="../index.html">практика</a><span aria-hidden="true">/</span>
-      <a href="index.html">ДатаПолис</a><span aria-hidden="true">/</span>
+      <a href="index.html">Серверная лаборатория</a><span aria-hidden="true">/</span>
       <span aria-current="page">Безопасность и управление изменениями</span>
     </nav>
 <!-- LAB:STATIC:START --><article class="lab-static" data-lab-static><header class="lab-static-head"><h2>О работе</h2><p class="lab-static-meta">фаза 4 · Разобрать · 6 ч · 100 неткоинов</p><p class="lab-static-lead">Межсетевой экран, сертификаты, CAB-ревью и откат: изменение как управляемый процесс.</p></header><nav class="lab-toc" aria-label="Разделы работы"><a href="#lab-static-brief">Бриф</a><a href="#lab-static-theory">Теория</a><a href="#lab-static-commands">Шпаргалка</a><a href="#lab-static-tasks">Задачи</a><a href="#lab-static-ticket">Заявка</a><a href="#lab-static-runbook">Runbook</a><a href="#lab-static-quiz">Тест</a><a href="#lab-static-reflection">Рефлексия</a></nav>
@@ -146,10 +168,10 @@
         <ul>
           <li><a href="/feed.html">Лента</a></li>
           <li><a href="/articles.html">Материалы</a></li>
-          <li><a href="/stands/index.html">Вселенные</a></li>
-          <li><a href="/stands/setpolis.html">СетьПолис</a></li>
-          <li><a href="/stands/office/index.html">ОфисПолис</a></li>
-          <li><a href="/stands/ops/index.html">ДатаПолис</a></li>
+          <li><a href="/stands/index.html">Направления</a></li>
+          <li><a href="/stands/setpolis.html">Сетевая лаборатория</a></li>
+          <li><a href="/stands/office/index.html">Офисная лаборатория</a></li>
+          <li><a href="/stands/ops/index.html">Серверная лаборатория</a></li>
         </ul>
       </nav>
       <nav aria-label="Практика">
@@ -176,20 +198,20 @@
       </nav>
     </div>
     <div class="hn-footer-bottom">
-      <span>© 2026 itsliventsev · ДатаПолис</span>
+      <span>© 2026 itsliventsev · Серверная лаборатория</span>
       <time data-footer-updated></time>
     </div>
   </div>
 </footer>
-<script defer src="/assets/mascots.js?v=91bda625"></script>
-<script defer src="/assets/ops-engine.js?v=ed50483d"></script>
-<script defer src="/assets/dom-kit.js?v=e2471e3d"></script>
-<script defer src="/assets/stands.js?v=9538fb58"></script>
+<script defer src="/assets/mascots.js?v=3fe24c33"></script>
+<script defer src="/assets/ops-engine.js?v=2ce4fbfa"></script>
+<script defer src="/assets/dom-kit.js?v=679803ed"></script>
+<script defer src="/assets/stands.js?v=327633c9"></script>
 <script type="application/json" id="ops-data">{"id": "ops-security-change", "sprint": 5, "hours": "6 ч", "coins": "100", "mascot": "cat", "who": "кот Мурр — Security Champion совета изменений", "title": "Безопасность и управление изменениями", "lead": "Межсетевой экран, сертификаты, CAB-ревью и откат: изменение как управляемый процесс.", "story": "Перед релизом заказчик требует ужесточить периметр. Вы настроите политики межсетевого экрана на ALT и Windows, разберётесь в сертификатах и проведёте изменение через совет CAB: риск, окно работ, план отката и приёмочный тест. Это P1-изменение — право на ошибку минимально, поэтому процесс важнее скорости.", "theory": [{"h": "Политики по умолчанию DROP", "p": "Безопасная конфигурация начинается с запрета всего и явного разрешения нужного. На ALT — iptables/nftables с состоянием соединений, на Windows — Windows Defender Firewall.", "code": "# iptables -P INPUT DROP\n# iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT\n# iptables -A INPUT -p tcp --dport 22 -s 10.20.30.0/24 -j ACCEPT"}, {"h": "Сертификаты и доверие", "p": "TLS-сертификаты подтверждают подлинность сервиса и шифруют трафик. В российском контуре применяются ГОСТ-цепочки; общий принцип — закрытый ключ не покидает сервер, срок действия отслеживается мониторингом.", "code": "# openssl req -x509 -newkey rsa:2048 -nodes \\\n  -keyout key.pem -out cert.pem -days 365"}, {"h": "CAB и план отката", "p": "Change Advisory Board проверяет изменение до работ: зачем, риск, окно, как откатывать, как проверять результат. Без принятого отката изменение не выпускается.", "note": "Security Champion — роль, а не должность: на спринте её может нести любой член экипажа."}], "commands": [{"linux": "iptables-save / nft list ruleset", "windows": "Get-NetFirewallRule", "what": "выгрузка политик фильтрации"}, {"linux": "iptables -A INPUT -p tcp --dport", "windows": "New-NetFirewallRule", "what": "разрешающее правило"}, {"linux": "journalctl -k | grep DROP", "windows": "Журнал · блокировки фаервола", "what": "анализ сработавших запретов"}, {"linux": "openssl x509 -in cert.pem -text", "windows": "certlm.msc", "what": "просмотр сертификата"}, {"linux": "ss -tulpn", "windows": "Get-NetTCPConnection", "what": "открытые порты и сервисы"}, {"linux": "systemctl status fail2ban", "windows": "Get-MpComputerStatus", "what": "средства защиты и угрозы"}], "tasks": [{"id": "t1", "text": "Составьте матрицу доступа: кто, откуда, к какому порту и зачем"}, {"id": "t2", "text": "Настройте политику DROP по умолчанию и разрешите только SSH из своей подсети"}, {"id": "t3", "text": "Воспроизведите блокировку и убедитесь, что легитимный трафик не затронут"}, {"id": "t4", "text": "Создайте учебный самоподписанный сертификат и проверьте срок/цепочку"}, {"id": "t5", "text": "На Windows создайте правила фаервола, эквивалентные по смыслу Linux-политикам"}, {"id": "t6", "text": "Оформите CAB-карту: риск, окно, шаги, приёмочный тест, откат"}, {"id": "t7", "text": "Проведите изменение и откат по плану, зафиксируйте время"}], "ticket": {"type": "change", "priority": "P1", "title": "Ужесточить периметр и выпустить изменение через CAB", "text": "Ввести политики фильтрации с DROP по умолчанию и подготовить TLS для веб-сервиса. P1-изменение: без принятого советом плана отката и приёмочного теста работы не начинаются.", "deliverables": ["Матрица доступа и набор правил на двух ОС", "CAB-карта с риском и откатом", "Протокол изменения и успешного отката"]}, "runbook": {"title": "Выпуск изменения через CAB", "steps": ["Собрать матрицу доступа и описать риск", "Подготовить конфигурацию и план отката", "Получить одобрение CAB и окно работ", "Применить, прогнать приёмочный тест", "Откатить при отклонении или закрыть изменение"]}, "quiz": [{"q": "Какой принцип построения политики безопасности надёжнее?", "options": ["Всё разрешить, запрещать по жалобам", "Запретить всё, явно разрешить нужное", "Полагаться на NAT", "Отключить фаервол для скорости"], "answer": 1, "explain": "Default-deny минимизирует поверхность атаки."}, {"q": "Что обязательно содержит CAB-карта изменения?", "options": ["Только имя исполнителя", "Риск, окно работ, приёмочный тест и план отката", "Пароли всех сервисов", "Список сотрудников отдела"], "answer": 1, "explain": "Управляемое изменение невозможно без отката и критериев успеха."}, {"q": "Зачем отслеживать срок действия сертификата?", "options": ["Для статистики", "Просроченный сертификат ломает доверие и доступ к сервису", "Это влияет на диск", "Сертификаты не истекают"], "answer": 1, "explain": "Истечение TLS — частая причина инцидентов доступности."}, {"q": "Чем DROP отличается от REJECT в периметре?", "options": ["Ничем", "DROP молча отбрасывает, REJECT сообщает об отказе", "REJECT быстрее", "DROP работает только на Windows"], "answer": 1, "explain": "Для внешнего периметра тише DROP, внутри информативнее REJECT."}], "reflection": ["Почему безопасность и скорость релиза не должны конфликтовать?", "Какой риск в вашем изменении был самым серьёзным?", "Как матрица доступа помогает дежурной смене?"], "sprintTitle": "Изменения и релиз"}</script>
-<script defer src="/assets/ops-kit.js?v=942777b7"></script>
+<script defer src="/assets/ops-kit.js?v=c550ff20"></script>
 
-<script src="/assets/home-v19.js?v=9c714839" defer></script>
-<script src="/assets/sw-register.js?v=a03dd543" defer></script>
-<script src="/assets/global-search.js?v=eff88f52" defer></script>
+<script src="/assets/home-v19.js?v=7a750ee5" defer></script>
+<script src="/assets/sw-register.js?v=8d40356e" defer></script>
+<script src="/assets/global-search.js?v=82dfd614" defer></script>
 </body>
 </html>

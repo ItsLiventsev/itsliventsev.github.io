@@ -58,6 +58,9 @@ async function request(url, mode = 'cors') {
 (async () => {
   await lifecycle('install'); assert(skipped);
   assert(stores.get(CURRENT_CACHE).has(normalize('/'))); // one failed file does not discard the rest
+  for (const asset of ['/assets/theme-init.js', '/assets/home-v19.css', '/assets/icon-192.png', '/assets/icon-512.png']) {
+    assert(stores.get(CURRENT_CACHE).has(normalize(asset)), asset + ': нет в прекеше офлайн-ядра');
+  }
   await lifecycle('activate'); assert(claimed);
   for (let version = 1; version < current; version += 1) {
     assert(!stores.has('itsliventsev-v' + version), 'старый кэш v' + version + ' должен быть удалён');
@@ -70,6 +73,7 @@ async function request(url, mode = 'cors') {
   response = await request('https://site.test/assets/global-search.css?v=hash');
   assert.equal(await response.text(), '/assets/global-search.css', 'global-search.css: офлайн-слой должен быть в прекеше');
   response = await request('https://site.test/assets/offline.html'); assert.equal(await response.text(), '/assets/offline.html');
+  response = await request('https://site.test/assets/theme-init.js?v=1'); assert.equal(await response.text(), '/assets/theme-init.js', 'скрипт темы должен отдаваться офлайн');
   response = await request('https://site.test/assets/home-v19.css?v=1&other=2'); assert.equal(response.status, 503);
   response = await request('https://site.test/index.html', 'navigate'); assert.equal(await response.text(), '/');
   response = await request('https://site.test/unknown', 'navigate'); assert.equal(await response.text(), '/assets/offline.html');
@@ -108,6 +112,14 @@ async function request(url, mode = 'cors') {
   assert.equal(prefetched.ok, true, 'PREFETCH_OFFLINE должен сохранить разделы');
   assert(prefetched.cached.some(url => url.endsWith('/feed.html')), 'Лента должна попасть в офлайн-кэш');
   assert(prefetched.cached.some(url => url.endsWith('/articles.html')), 'Материалы должны попасть в офлайн-кэш');
+  for (const page of ['/stands/index.html', '/stands/methodology.html', '/stands/glossary.html', '/explainers/index.html']) {
+    assert(prefetched.cached.some(url => url.endsWith(page)), page + ': хаб должен попасть в офлайн-кэш');
+    assert(stores.get(RUNTIME_CACHE).has(normalize(page)), page + ': нет в рантайм-кэше');
+  }
+  for (const asset of ['/assets/course.css', '/assets/course-app.css', '/assets/glossary.js', '/assets/explainers.css', '/assets/search-index.json', '/assets/search/manifest.json']) {
+    assert(prefetched.cached.some(url => url.endsWith(asset)), asset + ': должен попасть в офлайн-кэш');
+  }
+  assert(!stores.get(RUNTIME_CACHE).has(normalize('/assets/search/content-1.json')), 'чанки полного текста не прекешируются');
   assert(stores.get(RUNTIME_CACHE).has(normalize('/feed.html')));
   assert(stores.get(RUNTIME_CACHE).has(normalize('/assets/feed.css')));
   assert(stores.get(RUNTIME_CACHE).has(normalize('/articles.html')));
@@ -115,6 +127,9 @@ async function request(url, mode = 'cors') {
   network = async () => { throw Error('offline'); };
   response = await request('https://site.test/feed.html', 'navigate'); assert.equal(await response.text(), 'prefetch:feed.html');
   response = await request('https://site.test/articles.html', 'navigate'); assert.equal(await response.text(), 'prefetch:articles.html');
+  response = await request('https://site.test/stands/index.html', 'navigate'); assert.equal(await response.text(), 'prefetch:index.html');
+  response = await request('https://site.test/assets/course-app.css'); assert.equal(await response.text(), 'prefetch:course-app.css');
+  response = await request('https://site.test/assets/search-index.json'); assert.equal(await response.text(), 'prefetch:search-index.json');
   /* Номер кэша живёт в одном файле. Документация не должна фиксировать версию. */
   const docFiles = new Set(fs.readdirSync(ROOT).filter(file => file.endsWith('.md')).map(file => path.join(ROOT, file)));
   const collectDocs = dir => {

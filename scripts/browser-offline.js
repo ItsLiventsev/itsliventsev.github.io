@@ -54,10 +54,11 @@ const server = http.createServer((req, res) => {
       homeJs: (await fetch('/assets/home-v19.js')).status,
       searchCss: (await fetch('/assets/global-search.css')).status,
       searchJs: (await fetch('/assets/global-search.js')).status,
+      themeInit: (await fetch('/assets/theme-init.js')).status,
       icons: (await fetch('/assets/icons.svg')).status,
       missing: (await fetch('/assets/missing.js')).status
     }));
-    assert.deepEqual(assets, { homeCss: 200, homeJs: 200, searchCss: 200, searchJs: 200, icons: 200, missing: 503 });
+    assert.deepEqual(assets, { homeCss: 200, homeJs: 200, searchCss: 200, searchJs: 200, themeInit: 200, icons: 200, missing: 503 });
     const feedOffline = await page.goto(base + '/feed.html', { waitUntil: 'load' });
     assert.equal(feedOffline.status(), 200);
     await page.waitForSelector('.fd-feed');
@@ -66,6 +67,19 @@ const server = http.createServer((req, res) => {
     assert.equal(materialsOffline.status(), 200);
     await page.waitForSelector('.mt-list');
     assert((await page.locator('.mt-item').count()) > 0, 'Материалы открываются офлайн после предзагрузки');
+    /* Хабы практики и теории — в расширенной предзагрузке. */
+    const hubOffline = await page.goto(base + '/stands/index.html', { waitUntil: 'load' });
+    assert.equal(hubOffline.status(), 200, 'хаб практики открывается офлайн');
+    await page.waitForSelector('.hub-card');
+    /* Поиск офлайн работает по лёгкому индексу из предзагрузки. */
+    await page.keyboard.press('Control+k');
+    await page.waitForSelector('#site-search-input');
+    await page.fill('#site-search-input', 'словарь');
+    await page.waitForFunction(() => document.querySelectorAll('.site-search-result').length > 0, null, { timeout: 5000 });
+    assert.match(await page.locator('.site-search-results').textContent(), /Словарь/, 'поиск офлайн находит словарь по лёгкому индексу');
+    await page.keyboard.press('Escape');
+    const theoryOffline = await page.goto(base + '/explainers/index.html', { waitUntil: 'load' });
+    assert.equal(theoryOffline.status(), 200, 'хаб теории открывается офлайн');
     await page.evaluate(() => new Promise(resolve => {
       const channel = new MessageChannel();
       channel.port1.onmessage = resolve;

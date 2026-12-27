@@ -14,12 +14,16 @@ const KEY = 'itsliventsev-theme';
 const page = fs.readFileSync('index.html', 'utf8');
 const homeCss = fs.readFileSync('assets/home-v19.css', 'utf8');
 const homeJs = fs.readFileSync('assets/home-v19.js', 'utf8');
-const headScript = page.match(/<script>\(function\(\)\{try\{var s=localStorage\.getItem\("itsliventsev-theme"\)[\s\S]*?<\/script>/);
-assert(headScript, 'в <head> главной нет инлайн-скрипта темы');
+/* Тема применяется до стилей внешним файлом theme-init.js: CSP остаётся
+   строгим (script-src 'self') без ручных sha256-хэшей инлайна. */
+const headScript = page.match(/<script src="\/assets\/theme-init\.js(?:\?v=[^"]*)?"><\/script>/);
+assert(headScript, 'в <head> главной нет внешнего скрипта темы /assets/theme-init.js');
+const themeJs = fs.readFileSync('assets/theme-init.js', 'utf8');
+const inlineTheme = '<script>' + themeJs.replace(/<\/script>/gi, '<\\/script>') + '</script>';
 
 const pickBg = (block) => { const m = block.match(/--hn-bg:\s*(#[0-9a-fA-F]{6})/); return m ? m[1].toLowerCase() : null; };
-const lightBlock = homeCss.match(/body\.hn \{([\s\S]*?)\n\}/);
-const darkBlock = homeCss.match(/html\[data-theme="dark"\] body\.hn \{([\s\S]*?)\n\}/);
+const lightBlock = homeCss.match(/\n:root \{\n([\s\S]*?)\n\}/);
+const darkBlock = homeCss.match(/\nhtml\[data-theme="dark"\] \{\n([\s\S]*?)\n\}/);
 const LIGHT_PAPER = pickBg(lightBlock && lightBlock[1]) || '#ffffff';
 const DARK_PAPER = pickBg(darkBlock && darkBlock[1]) || '#000000';
 
@@ -34,7 +38,7 @@ function media({ dark, onChange }) {
 /* ——— 1. первый заход: системная тема становится темой сайта ——— */
 for (const [dark, expected] of [[true, 'dark'], [false, undefined]]) {
   const dom = new JSDOM(
-    `<!doctype html><html lang="ru"><head><meta name="theme-color" content="${LIGHT_PAPER}">${headScript[0]}</head><body></body></html>`,
+    `<!doctype html><html lang="ru"><head><meta name="theme-color" content="${LIGHT_PAPER}">${inlineTheme}</head><body></body></html>`,
     { url: 'https://site.test/', runScripts: 'dangerously', beforeParse(window) { window.matchMedia = media({ dark, onChange: [] }); } }
   );
   const theme = dom.window.document.documentElement.dataset.theme;
@@ -46,7 +50,7 @@ for (const [dark, expected] of [[true, 'dark'], [false, undefined]]) {
 /* ——— 2. выбор пользователя главнее системы ——— */
 for (const [stored, systemDark, expected] of [['light', true, undefined], ['dark', false, 'dark']]) {
   const dom = new JSDOM(
-    `<!doctype html><html lang="ru"><head>${headScript[0]}</head><body></body></html>`,
+    `<!doctype html><html lang="ru"><head>${inlineTheme}</head><body></body></html>`,
     {
       url: 'https://site.test/', runScripts: 'dangerously',
       beforeParse(window) {

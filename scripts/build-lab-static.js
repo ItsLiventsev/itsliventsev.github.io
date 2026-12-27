@@ -159,7 +159,7 @@ function hubFor(engine) {
 }
 
 
-/* Навигация по курсу: порядок работ берём из каталога вселенной. */
+/* Навигация по курсу: порядок работ берём из каталога направления. */
 const NAV_PREFIX = { setpolis: 'stands/', ops: 'stands/ops/', office: 'stands/office/' };
 let NAV = {};
 try {
@@ -217,7 +217,7 @@ function reflection(cfg) {
 function readOnlyNote(cfg, engine) {
   const hub = hubFor(engine);
   const label = engine === 'ops' ? 'консоль сервисного центра'
-    : engine === 'office' ? 'кабинет бюро' : 'кабинет СетьПолиса';
+    : engine === 'office' ? 'кабинет бюро' : 'кабинет Сетевой лаборатории';
   return '\n<p class="lab-static-note" data-lab-readonly-note hidden><strong>Режим чтения.</strong> ' +
     'Текст работы доступен без профиля, а прогресс, автотесты и сдача появляются после входа: ' +
     '<a href="' + hub + '?return=' + encodeURIComponent(cfg.id + '.html') + '">' + label + '</a>.</p>';

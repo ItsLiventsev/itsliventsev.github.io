@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -13,15 +13,15 @@
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/home-v19.css?v=aa51de35">
-<link rel="stylesheet" href="/assets/explainers.css?v=3952e225">
-<link rel="stylesheet" href="/assets/global-search.css?v=b0953ed3">
+<link rel="stylesheet" href="/assets/home-v19.css?v=e945fdc0">
+<link rel="stylesheet" href="/assets/explainers.css?v=e613682b">
+<link rel="stylesheet" href="/assets/global-search.css?v=42cd0a5d">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/explainers/ops/07-dns-vremja.html">
   <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
   <link rel="apple-touch-icon" href="https://itsliventsev.github.io/assets/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="article">
   <meta property="og:site_name" content="itsliventsev">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="DNS и синхронизация времени — теория">
@@ -35,7 +35,7 @@
   <meta name="twitter:title" content="DNS и синхронизация времени — теория">
   <meta name="twitter:description" content="Точные имена и согласованные часы — фундаментальное предусловие AD, Kerberos, сертификатов и аудит-логов.">
   <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"DNS и синхронизация времени — теория","description":"Точные имена и согласованные часы — фундаментальное предусловие AD, Kerberos, сертификатов и аудит-логов.","url":"https://itsliventsev.github.io/explainers/ops/07-dns-vremja.html","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"itsliventsev","url":"https://itsliventsev.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"DNS и синхронизация времени — теория","description":"Точные имена и согласованные часы — фундаментальное предусловие AD, Kerberos, сертификатов и аудит-логов.","url":"https://itsliventsev.github.io/explainers/ops/07-dns-vremja.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://itsliventsev.github.io/explainers/ops/07-dns-vremja.html"},"inLanguage":"ru-RU","author":{"@type":"Person","name":"itsliventsev","url":"https://itsliventsev.github.io/","sameAs":["https://github.com/ItsLiventsev"]},"publisher":{"@type":"Person","name":"itsliventsev"},"image":"https://itsliventsev.github.io/assets/og.png"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"explainers","item":"https://itsliventsev.github.io/explainers.html"},{"@type":"ListItem","position":3,"name":"DNS и синхронизация времени — теория","item":"https://itsliventsev.github.io/explainers/ops/07-dns-vremja.html"}]}</script>
   <!-- SEO:AUTO:END -->
 </head>
@@ -43,7 +43,27 @@
 <a class="hn-skip" href="#content">перейти к содержанию</a>
 <header class="hn-header" data-hn-header>
   <div class="hn-wrap hn-header-inner">
-    <a class="hn-brand" href="/">itsliventsev</a>
+    <div class="hn-brand-wrap" data-hn-brand>
+  <a class="hn-brand" href="/">itsliventsev</a>
+  <button class="hn-brand-toggle" type="button" aria-expanded="false" aria-controls="hn-brand-menu" aria-label="Меню проектов" data-hn-brand-toggle>
+    <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg>
+  </button>
+  <div class="hn-brand-menu" id="hn-brand-menu" data-hn-brand-menu>
+    <p class="hn-brand-menu-caption">проекты itsliventsev</p>
+    <a class="hn-brand-feature" href="/formulyar/">
+      <span class="hn-brand-feature-top">
+        <span class="hn-brand-logo" aria-hidden="true"><span class="hn-brand-logo-its">its</span><span class="hn-brand-logo-word">formulyar</span></span>
+        <span class="hn-new">новое</span>
+      </span>
+      <span class="hn-brand-feature-text">Документы практики в одном HTML-файле — офлайн, без регистрации.</span>
+    </a>
+    <div class="hn-brand-links">
+      <a href="/projects.html">Все проекты</a>
+      <a href="/stands/index.html">Практика</a>
+      <a href="/explainers/index.html">Теория</a>
+    </div>
+  </div>
+</div>
     <nav class="hn-nav" aria-label="Разделы сайта">
       <a href="/stands/index.html">Практика</a>
       <a href="/#how">Как учиться</a>
@@ -69,6 +89,7 @@
     <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
     <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
     <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
+      <a href="/formulyar/">itsformulyar <span class="hn-new">новое</span></a>
       <a href="/archive.html">Архив</a>
       <a href="/faq.html">Вопросы и ответы</a>
       <a href="/about.html">О себе</a>
@@ -80,8 +101,8 @@
   <div class="ex-readbar" aria-hidden="true"><i data-ex-progress></i></div>
   <section class="ex-hero ex-tone--plum hn-band--surface" id="top" aria-labelledby="ex-title">
   <div class="hn-wrap">
-    <nav class="hn-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/ops/index.html">ДатаПолис</a><span aria-hidden="true">/</span><span aria-current="page">DNS и синхронизация времени</span></nav>
-    <p class="hn-badge"><i aria-hidden="true"></i>теория · ДатаПолис · 02 Сделать</p>
+    <nav class="hn-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/ops/index.html">Серверная лаборатория</a><span aria-hidden="true">/</span><span aria-current="page">DNS и синхронизация времени</span></nav>
+    <p class="hn-badge"><i aria-hidden="true"></i>теория · Серверная лаборатория · 02 Сделать</p>
     <h1 class="ex-title" id="ex-title">DNS и синхронизация времени</h1>
     <p class="ex-lede">Точные имена и согласованные часы — фундаментальное предусловие AD, Kerberos, сертификатов и аудит-логов.</p>
     <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>2 ч по программе</li><li>≈ 6 мин чтения</li><li>8 источников</li></ul>
@@ -166,13 +187,13 @@
   <div class="ex-practice-block">
   <h3 class="ex-subhead">Проверьте себя</h3>
   <div class="ex-quiz"><div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="синхронизация времени, порт 123 — w32tm /query /status, chronyc tracking" id="q-100">
-  <p class="ex-quiz-q">Что означает «NTP»?</p>
+  <p class="ex-quiz-q">Как в этой теме раскрывается «NTP»?</p>
   <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="зона в каталоге AD — Get-DnsServerZone">зона в каталоге AD — Get-DnsServerZone</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="расхождение часов — порог 5 минут">расхождение часов — порог 5 минут</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="разрешение имён, порт 53 — nslookup, Resolve-DnsName">разрешение имён, порт 53 — nslookup, Resolve-DnsName</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="синхронизация времени, порт 123 — w32tm /query /status, chronyc tracking">синхронизация времени, порт 123 — w32tm /query /status, chronyc tracking</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
   <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>синхронизация времени, порт 123 — w32tm /query /status, chronyc tracking</p></details>
 </div>
 <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="иерархия времени домена — w32tm /query /configuration" id="q-101">
-  <p class="ex-quiz-q">Что означает «NT5DS»?</p>
+  <p class="ex-quiz-q">Какой смысл у термина «NT5DS»?</p>
   <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="зона в каталоге AD — Get-DnsServerZone">зона в каталоге AD — Get-DnsServerZone</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="синхронизация времени, порт 123 — w32tm /query /status, chronyc tracking">синхронизация времени, порт 123 — w32tm /query /status, chronyc tracking</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="иерархия времени домена — w32tm /query /configuration">иерархия времени домена — w32tm /query /configuration</button><button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="разрешение имён, порт 53 — nslookup, Resolve-DnsName">разрешение имён, порт 53 — nslookup, Resolve-DnsName</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
   <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>иерархия времени домена — w32tm /query /configuration</p></details>
@@ -212,7 +233,7 @@
 </section>
 <nav class="ex-pager" aria-label="Переход между темами">
   <a class="ex-pager-link" href="/explainers/ops/06-domain-join.html"><span class="ex-pager-k">← предыдущая тема</span><span class="ex-pager-t">Ввод рабочих станций в домен</span></a>
-  <a class="ex-pager-home" href="/explainers/ops/index.html"><span class="ex-pager-num">тема 7 из 16</span><span class="ex-pager-t">ДатаПолис</span></a>
+  <a class="ex-pager-home" href="/explainers/ops/index.html"><span class="ex-pager-num">тема 7 из 16</span><span class="ex-pager-t">Серверная лаборатория</span></a>
   <a class="ex-pager-link ex-pager-next" href="/explainers/ops/08-nfs.html"><span class="ex-pager-k">следующая тема →</span><span class="ex-pager-t">Файловые сервисы NFS и права</span></a>
 </nav>
 <p class="ex-practice-cta"><a class="hn-btn hn-btn--ghost hn-btn--sm" href="/stands/ops/ops-dns-time.html">Практика по теме <span aria-hidden="true">→</span></a></p>
@@ -263,9 +284,9 @@
     </div>
   </div>
 </footer>
-<script src="/assets/home-v19.js?v=9c714839" defer></script>
+<script src="/assets/home-v19.js?v=7a750ee5" defer></script>
 <script src="/assets/theory.js?v=e44b96e0" defer></script>
-<script src="/assets/sw-register.js?v=a03dd543" defer></script>
-<script src="/assets/global-search.js?v=eff88f52" defer></script>
+<script src="/assets/sw-register.js?v=8d40356e" defer></script>
+<script src="/assets/global-search.js?v=82dfd614" defer></script>
 </body>
 </html>

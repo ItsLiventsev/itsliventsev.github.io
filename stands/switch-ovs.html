@@ -1,22 +1,23 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QDZAOj1RigshVNF+0yc8VzGi+5w174hZ4ECa+Zo0kS0=' 'sha256-DxDfQ3FmXlNrTpl8WP8M75EkHhAPd1rOGyYeE/eNOBs='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://itsliventsev.github.io; font-src 'self'; connect-src 'self' https://api.github.com https://github.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://itsliventsev.github.io; font-src 'self'; connect-src 'self' https://api.github.com https://github.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light dark">
-<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#000000");}}catch(e){}})();</script>
+<script src="/assets/theme-init.js?v=63352282"></script>
 <title>Коммутация в Linux · Open vSwitch · виртуальный стенд</title>
 <meta name="description" content="Виртуальный стенд по коммутации в Linux: Open vSwitch, мосты и порты, VLAN access и trunk (802.1Q), утилиты ovs-vsctl, ovs-ofctl.">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="any">
 <!-- Tailwind CDN на стендах не используется: самодостаточная плоская дизайн-система -->
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/course.css?v=0bf188e1">
-<link rel="stylesheet" href="/assets/home-v19.css?v=aa51de35">
-<link rel="stylesheet" href="/assets/global-search.css?v=b0953ed3">
+<link rel="stylesheet" href="/assets/course.css?v=527edf81">
+<link rel="stylesheet" href="/assets/course-app.css?v=bd6af7b8">
+<link rel="stylesheet" href="/assets/home-v19.css?v=e945fdc0">
+<link rel="stylesheet" href="/assets/global-search.css?v=42cd0a5d">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/stands/switch-ovs.html">
   <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
@@ -37,7 +38,7 @@
   <meta name="twitter:description" content="Виртуальный стенд по коммутации в Linux: Open vSwitch, мосты и порты, VLAN access и trunk (802.1Q), утилиты ovs-vsctl, ovs-ofctl.">
   <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og-stands.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Коммутация в Linux · Open vSwitch · виртуальный стенд","description":"Виртуальный стенд по коммутации в Linux: Open vSwitch, мосты и порты, VLAN access и trunk (802.1Q), утилиты ovs-vsctl, ovs-ofctl.","url":"https://itsliventsev.github.io/stands/switch-ovs.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://itsliventsev.github.io/stands/switch-ovs.html"},"inLanguage":"ru-RU","author":{"@type":"Person","name":"itsliventsev","url":"https://itsliventsev.github.io/","sameAs":["https://github.com/ItsLiventsev"]},"publisher":{"@type":"Person","name":"itsliventsev"},"image":"https://itsliventsev.github.io/assets/og-stands.png"}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"практика","item":"https://itsliventsev.github.io/stands/index.html"},{"@type":"ListItem","position":3,"name":"СетьПолис","item":"https://itsliventsev.github.io/stands/setpolis.html"},{"@type":"ListItem","position":4,"name":"Коммутация в Linux · Open vSwitch · виртуальный стенд","item":"https://itsliventsev.github.io/stands/switch-ovs.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"практика","item":"https://itsliventsev.github.io/stands/index.html"},{"@type":"ListItem","position":3,"name":"Сетевая лаборатория","item":"https://itsliventsev.github.io/stands/setpolis.html"},{"@type":"ListItem","position":4,"name":"Коммутация в Linux · Open vSwitch · виртуальный стенд","item":"https://itsliventsev.github.io/stands/switch-ovs.html"}]}</script>
   <!-- SEO:AUTO:END -->
 </head>
 <body class="hn lab-page hn-tone--clay flat-scope">
@@ -46,9 +47,29 @@
 
 <header class="hn-header" data-hn-header>
   <div class="hn-wrap hn-header-inner">
-    <a class="hn-brand" href="/">itsliventsev</a>
+    <div class="hn-brand-wrap" data-hn-brand>
+  <a class="hn-brand" href="/">itsliventsev</a>
+  <button class="hn-brand-toggle" type="button" aria-expanded="false" aria-controls="hn-brand-menu" aria-label="Меню проектов" data-hn-brand-toggle>
+    <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg>
+  </button>
+  <div class="hn-brand-menu" id="hn-brand-menu" data-hn-brand-menu>
+    <p class="hn-brand-menu-caption">проекты itsliventsev</p>
+    <a class="hn-brand-feature" href="/formulyar/">
+      <span class="hn-brand-feature-top">
+        <span class="hn-brand-logo" aria-hidden="true"><span class="hn-brand-logo-its">its</span><span class="hn-brand-logo-word">formulyar</span></span>
+        <span class="hn-new">новое</span>
+      </span>
+      <span class="hn-brand-feature-text">Документы практики в одном HTML-файле — офлайн, без регистрации.</span>
+    </a>
+    <div class="hn-brand-links">
+      <a href="/projects.html">Все проекты</a>
+      <a href="/stands/index.html">Практика</a>
+      <a href="/explainers/index.html">Теория</a>
+    </div>
+  </div>
+</div>
     <nav class="hn-nav" aria-label="Разделы практики">
-        <a href="/stands/index.html" aria-current="true">Вселенные</a>
+        <a href="/stands/index.html" aria-current="true">Направления</a>
         <a href="/stands/setpolis.html">Каталог</a>
         <a href="/stands/league.html">Лига</a>
         <a href="/stands/teams.html">Команды</a>
@@ -67,12 +88,13 @@
     </div>
   </div>
   <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы практики" hidden>
-    <a href="/stands/index.html" aria-current="true">Вселенные</a>
+    <a href="/stands/index.html" aria-current="true">Направления</a>
     <a href="/stands/setpolis.html">Каталог</a>
     <a href="/stands/league.html">Лига</a>
     <a href="/stands/teams.html">Команды</a>
     <a href="/stands/glossary.html">Словарь</a>
     <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
+      <a href="/formulyar/">itsformulyar <span class="hn-new">новое</span></a>
       <a href="/explainers/index.html">Теория</a>
       <a href="/projects.html">Проекты</a>
       <a href="/feed.html">Лента</a>
@@ -110,7 +132,7 @@
       <span aria-hidden="true">/</span>
       <a href="index.html">практика</a>
       <span aria-hidden="true">/</span>
-      <a href="setpolis.html">СетьПолис</a>
+      <a href="setpolis.html">Сетевая лаборатория</a>
       <span aria-hidden="true">/</span>
       <span aria-current="page">коммутация · OVS</span>
     </nav>
@@ -118,7 +140,7 @@
       <div class="lp-body lp-body--padded">
         <div class="mc-speech">
           <div class="mc-speech-avatar"><div id="brief-mascot" data-mascot="crab"></div></div>
-          <div class="mc-bubble"><p class="mc-who">Краб Клешня · инженер ЦОД, СетьПолис</p><p class="mc-text">Помните DHCP-сервер, который вы подняли в новой главе? Он раздаёт адреса, но в опенспейсе два отдела сидят в одном широковещательном сегменте — бухгалтерия видит трафик разработки. Пора строить сетевую фабрику на <strong>Open vSwitch</strong>: мост <code>br0</code>, порты <code>eth1</code> и <code>eth2</code> — access в VLAN 10 и 20, <code>eth3</code> — trunk-аплинк с VLAN 10,20 к вышестоящему коммутатору. Ошибётесь с тегом — отделы потеряют связь, а заодно и доступ к принтеру из прошлой главы.</p></div>
+          <div class="mc-bubble"><p class="mc-who">Краб Клешня · инженер ЦОД, Сетевая лаборатория</p><p class="mc-text">Помните DHCP-сервер, который вы подняли в новой главе? Он раздаёт адреса, но в опенспейсе два отдела сидят в одном широковещательном сегменте — бухгалтерия видит трафик разработки. Пора строить сетевую фабрику на <strong>Open vSwitch</strong>: мост <code>br0</code>, порты <code>eth1</code> и <code>eth2</code> — access в VLAN 10 и 20, <code>eth3</code> — trunk-аплинк с VLAN 10,20 к вышестоящему коммутатору. Ошибётесь с тегом — отделы потеряют связь, а заодно и доступ к принтеру из прошлой главы.</p></div>
         </div>
       </div>
     </section>
@@ -477,10 +499,10 @@
         <ul>
           <li><a href="/feed.html">Лента</a></li>
           <li><a href="/articles.html">Материалы</a></li>
-          <li><a href="/stands/index.html">Вселенные</a></li>
-          <li><a href="/stands/setpolis.html">СетьПолис</a></li>
-          <li><a href="/stands/office/index.html">ОфисПолис</a></li>
-          <li><a href="/stands/ops/index.html">ДатаПолис</a></li>
+          <li><a href="/stands/index.html">Направления</a></li>
+          <li><a href="/stands/setpolis.html">Сетевая лаборатория</a></li>
+          <li><a href="/stands/office/index.html">Офисная лаборатория</a></li>
+          <li><a href="/stands/ops/index.html">Серверная лаборатория</a></li>
         </ul>
       </nav>
       <nav aria-label="Практика">
@@ -507,7 +529,7 @@
       </nav>
     </div>
     <div class="hn-footer-bottom">
-      <span>© 2026 itsliventsev · СетьПолис</span>
+      <span>© 2026 itsliventsev · Сетевая лаборатория</span>
       <time data-footer-updated></time>
     </div>
   </div>
@@ -530,17 +552,18 @@
     </div>
   </div>
 
-<script defer src="/assets/mascots.js?v=91bda625"></script>
+<script defer src="/assets/mascots.js?v=3fe24c33"></script>
 <script defer src="/assets/os-engine.js?v=6f2c405c"></script>
 <script defer src="/assets/fgos-skills.js?v=ae737edf"></script>
-<script defer src="/assets/league.js?v=c516542b"></script>
-<script defer src="/assets/stands-ovs.js?v=d5017a76"></script>
-<script defer src="/assets/dom-kit.js?v=e2471e3d"></script>
-<script defer src="/assets/stands.js?v=9538fb58"></script>
-<script>document.addEventListener("DOMContentLoaded",function(){var el=document.getElementById("brief-mascot");if(el&&window.MASCOTS){el.innerHTML=window.MASCOTS.svg(el.dataset.mascot,{size:72});}});</script>
+<script defer src="/assets/league.js?v=52087ed1"></script>
+<script defer src="/assets/stands-kit.js?v=e75ae3d7"></script>
+<script defer src="/assets/stands-ovs.js?v=befa60e9"></script>
+<script defer src="/assets/dom-kit.js?v=679803ed"></script>
+<script defer src="/assets/stands.js?v=327633c9"></script>
 
-<script src="/assets/home-v19.js?v=9c714839" defer></script>
-<script src="/assets/sw-register.js?v=a03dd543" defer></script>
-<script src="/assets/global-search.js?v=eff88f52" defer></script>
+
+<script src="/assets/home-v19.js?v=7a750ee5" defer></script>
+<script src="/assets/sw-register.js?v=8d40356e" defer></script>
+<script src="/assets/global-search.js?v=82dfd614" defer></script>
 </body>
 </html>

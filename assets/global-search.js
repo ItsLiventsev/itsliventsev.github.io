@@ -8,15 +8,15 @@
   var doc = document;
   if (window.__siteSearchInit) return;
   window.__siteSearchInit = true;
-  var index = null, loading = null, modal = null, input = null, results = null, status = null,
-    hint = null, lastFocus = null, triggers = [], activeIndex = -1;
+  var index = null, loading = null, contentLoading = null, contentMap = null, modal = null, input = null, results = null, status = null,
+    hint = null, lastFocus = null, triggers = [], activeIndex = -1, pendingActiveHref = null;
   var RECENT_KEY = 'itsliventsev-search-recent';
   var MAX_RECENT = 6;
   var QUICK = [
     { title: 'Материалы', url: '/articles.html', category: 'Быстрый переход', description: 'Учебные PDF-инструкции по разделам программы' },
     { title: 'Лента', url: '/feed.html', category: 'Быстрый переход', description: 'Обновления курсов, заметки, разборы и проекты' },
     { title: 'Проекты', url: '/projects.html', category: 'Быстрый переход', description: 'Каталог работ, кейсов и учебных материалов' },
-    { title: 'Практика', url: '/stands/index.html', category: 'Быстрый переход', description: 'Три пространства: СетьПолис, ОфисПолис, ДатаПолис' },
+    { title: 'Практика', url: '/stands/index.html', category: 'Быстрый переход', description: 'Три пространства: Сетевая лаборатория, Офисная лаборатория, Серверная лаборатория' },
     { title: 'Объяснения', url: '/explainers/index.html', category: 'Быстрый переход', description: 'Интерактивные модели по сетям, офису и данным' },
     { title: 'Словарь', url: '/stands/glossary.html', category: 'Быстрый переход', description: 'Термины сетей, систем и практики' },
     { title: 'Справка', url: '/faq.html', category: 'Быстрый переход', description: 'Ответы на частые вопросы о сайте и обучении' },
@@ -69,27 +69,75 @@
       }).then(function (data) {
         if (!Array.isArray(data)) throw new Error('bad index');
         index = data;
+        loadContent();
         return data;
       }).catch(function (error) { loading = null; throw error; });
     }
     return loading;
   }
+  /* Полные тексты страниц лежат в чанках assets/search/content-N.json
+     (состав — в assets/search/manifest.json). Палитра открывается сразу по
+     лёгкому индексу (title/description), а чанки догружаются в фоне; после
+     загрузки текущий запрос повторяется уже с полным текстом. Если манифеста
+     нет (старый индекс или тестовый fetch), поиск работает по лёгкому индексу. */
+  function loadContent() {
+    if (contentLoading) return contentLoading;
+    contentLoading = fetch('/assets/search/manifest.json').then(function (response) {
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      return response.json();
+    }).then(function (manifest) {
+      if (!manifest || typeof manifest !== 'object' || !Array.isArray(manifest.chunks) || !manifest.chunks.length) return null;
+      return Promise.all(manifest.chunks.map(function (entry) {
+        var url = typeof entry === 'string' ? entry : (entry && entry.url);
+        if (!url) return Promise.resolve([]);
+        return fetch(url).then(function (response) { return response.ok ? response.json() : []; }).catch(function () { return []; });
+      })).then(function (parts) {
+        var map = {};
+        parts.forEach(function (part) {
+          if (!Array.isArray(part)) return;
+          part.forEach(function (pair) {
+            if (Array.isArray(pair) && typeof pair[0] === 'string' && !map[pair[0]]) map[pair[0]] = String(pair[1] == null ? '' : pair[1]);
+          });
+        });
+        contentMap = map;
+        if (!index) return map;
+        index.forEach(function (item) { if (map[item.url]) item.content = map[item.url]; });
+        /* Чанки догружаются, пока пользователь уже листает результаты: запоминаем
+           выделенную ссылку, чтобы после перерисовки выделение осталось на месте,
+           а ↑/↓ продолжали движение от неё, а не прыгали в конец списка. */
+        if (modal && !modal.hidden && input && input.value.trim() && input.value.trim().charAt(0) !== '>') {
+          var activeLink = results ? results.querySelector('a.is-active') : null;
+          pendingActiveHref = activeLink ? activeLink.getAttribute('href') : null;
+          runSearch();
+        }
+        return map;
+      });
+    }).catch(function () { contentLoading = null; return null; });
+    return contentLoading;
+  }
   function setStatus(text) { if (status) status.textContent = text; }
   function setHint(text) { if (hint) hint.textContent = text; }
   function links() { return Array.prototype.slice.call(results.querySelectorAll('a')); }
-  function setActive(next) {
+  function applyActive(index) {
     var list = links();
     if (!list.length) { activeIndex = -1; return; }
-    var step = next < activeIndex ? -1 : 1;
-    if (activeIndex < 0 && next < 0) activeIndex = list.length - 1;
-    else if (activeIndex < 0) activeIndex = 0;
-    else activeIndex = (activeIndex + step + list.length) % list.length;
+    if (index < 0) index = list.length - 1;
+    else if (index >= list.length) index = 0;
+    activeIndex = index;
     list.forEach(function (link, i) {
       link.classList.toggle('is-active', i === activeIndex);
       link.setAttribute('aria-current', i === activeIndex ? 'true' : 'false');
     });
     if (list[activeIndex] && list[activeIndex].scrollIntoView) list[activeIndex].scrollIntoView({ block: 'nearest' });
     setHint('Выбрано: ' + (activeIndex + 1) + ' из ' + list.length);
+  }
+  function setActive(next) {
+    var list = links();
+    if (!list.length) { activeIndex = -1; return; }
+    var step = next < activeIndex ? -1 : 1;
+    if (activeIndex < 0 && next < 0) applyActive(list.length - 1);
+    else if (activeIndex < 0) applyActive(0);
+    else applyActive((activeIndex + step + list.length) % list.length);
   }
   function resetActive() {
     activeIndex = -1;
@@ -284,6 +332,13 @@
     setStatus('Найдено: ' + found.length + ' · показаны первые ' + shown + (query ? ' · запрос «' + query + '»' : ''));
     setHint('↑↓ выбрать · Enter открыть · Esc закрыть');
     setActive(1);
+    if (pendingActiveHref) {
+      var keepHref = pendingActiveHref;
+      pendingActiveHref = null;
+      var keepIndex = -1;
+      links().forEach(function (link, i) { if (keepIndex < 0 && link.getAttribute('href') === keepHref) keepIndex = i; });
+      if (keepIndex >= 0) applyActive(keepIndex);
+    }
   }
   function runSearch() {
     if (!input) return;

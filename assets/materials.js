@@ -124,8 +124,10 @@
         btn.setAttribute('aria-pressed', 'true');
         btn.textContent = 'Сохранено ✓';
         if (status) status.textContent = 'доступно офлайн';
+        if (typeof window !== 'undefined' && window.MTToast) window.MTToast.show('Материал сохранён для офлайна', { type: 'ok' });
       } else {
         if (status) status.textContent = 'не удалось сохранить' + (res && res.error ? ': ' + res.error : '');
+        if (typeof window !== 'undefined' && window.MTToast) window.MTToast.show('Не удалось сохранить материал' + (res && res.error ? ': ' + res.error : ''), { type: 'bad' });
       }
     });
   }

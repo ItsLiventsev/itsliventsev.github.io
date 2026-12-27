@@ -32,10 +32,11 @@ function v19CriticalCss() {
        только после отложенной загрузки слоя и флешилась бы на первом кадре. */
     if (/^@keyframes (?:hn-rise|hn-sheet|hn-pop|hn-dot|hn-bob)$/i.test(s)) return true;
     /* Базовые правила страницы: box-sizing, сброс (нулевая специфичность :where),
-       токены body.hn и их тёмная пара. Без них первый экран до загрузки слоя
-       считается в content-box и расходится с итоговой вёрсткой. */
+       токены :root и их тёмная пара. Без них первый экран до загрузки слоя
+       считается без переменных и расходится с итоговой вёрсткой. */
+    if (s === ':root') return true;
+    if (s === 'html[data-theme="dark"]') return true;
     if (/^body\.hn(?:\b|$)/.test(s)) return true;
-    if (s === 'html[data-theme="dark"] body.hn') return true;
     if (s.startsWith(':where(body.hn)')) return true;
     return V19_SELECTOR.test(s);
   });

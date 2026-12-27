@@ -1,22 +1,23 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-HU+IPkL3XpfiJl65N8rJ/ZITFY+DwZInAkyvL54E50Q='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://itsliventsev.github.io; font-src 'self'; connect-src 'self' https://api.github.com https://github.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://itsliventsev.github.io; font-src 'self'; connect-src 'self' https://api.github.com https://github.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light dark">
-<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#000000");}else{var c=document.querySelector("meta[name=theme-color]");if(c)c.setAttribute("content","#ffffff");}}catch(e){}})();</script>
+<script src="/assets/theme-init.js?v=63352282"></script>
 <title>Обучение и оценка модели · ИИ-лаборатория · itsliventsev</title>
 <meta name="description" content="Трек 3.1 курса «ИИ-лаборатория»: планируем эксперимент, разбираем train/val/test, метрики и переобучение, настраиваем параметры в тренажёре и оформляем протокол.">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/course.css?v=0bf188e1">
-<link rel="stylesheet" href="/assets/home-v19.css?v=aa51de35">
-<link rel="stylesheet" href="/assets/ai.css?v=cbb311d7">
-<link rel="stylesheet" href="/assets/global-search.css?v=b0953ed3">
+<link rel="stylesheet" href="/assets/course.css?v=527edf81">
+<link rel="stylesheet" href="/assets/course-app.css?v=bd6af7b8">
+<link rel="stylesheet" href="/assets/home-v19.css?v=e945fdc0">
+<link rel="stylesheet" href="/assets/ai.css?v=4f9a80a4">
+<link rel="stylesheet" href="/assets/global-search.css?v=42cd0a5d">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/stands/ai/m03-01.html">
   <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
@@ -44,9 +45,29 @@
 <a class="hn-skip" href="#main-content">перейти к содержимому</a>
 <header class="hn-header" data-hn-header>
   <div class="hn-wrap hn-header-inner">
-    <a class="hn-brand" href="/">itsliventsev</a>
+    <div class="hn-brand-wrap" data-hn-brand>
+  <a class="hn-brand" href="/">itsliventsev</a>
+  <button class="hn-brand-toggle" type="button" aria-expanded="false" aria-controls="hn-brand-menu" aria-label="Меню проектов" data-hn-brand-toggle>
+    <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg>
+  </button>
+  <div class="hn-brand-menu" id="hn-brand-menu" data-hn-brand-menu>
+    <p class="hn-brand-menu-caption">проекты itsliventsev</p>
+    <a class="hn-brand-feature" href="/formulyar/">
+      <span class="hn-brand-feature-top">
+        <span class="hn-brand-logo" aria-hidden="true"><span class="hn-brand-logo-its">its</span><span class="hn-brand-logo-word">formulyar</span></span>
+        <span class="hn-new">новое</span>
+      </span>
+      <span class="hn-brand-feature-text">Документы практики в одном HTML-файле — офлайн, без регистрации.</span>
+    </a>
+    <div class="hn-brand-links">
+      <a href="/projects.html">Все проекты</a>
+      <a href="/stands/index.html">Практика</a>
+      <a href="/explainers/index.html">Теория</a>
+    </div>
+  </div>
+</div>
     <nav class="hn-nav" aria-label="Разделы страницы">
-      <a href="/stands/index.html" aria-current="true">Вселенные</a>
+      <a href="/stands/index.html" aria-current="true">Направления</a>
       <a href="/stands/ai/index.html">ИИ-лаборатория</a>
       <a href="/stands/glossary.html">Словарь</a>
       <a href="/projects.html">Проекты</a>
@@ -61,10 +82,11 @@
     </div>
   </div>
   <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
-    <a href="/stands/index.html" aria-current="true">Вселенные <span aria-hidden="true">→</span></a>
+    <a href="/stands/index.html" aria-current="true">Направления <span aria-hidden="true">→</span></a>
     <a href="/stands/ai/index.html">ИИ-лаборатория <span aria-hidden="true">→</span></a>
     <a href="/stands/glossary.html">Словарь <span aria-hidden="true">→</span></a>
     <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
+      <a href="/formulyar/">itsformulyar <span class="hn-new">новое</span></a>
       <a href="/explainers/index.html">Теория</a>
       <a href="/projects.html">Проекты</a>
       <a href="/feed.html">Лента</a>
@@ -131,6 +153,7 @@
       <a href="#why">Зачем</a>
       <a href="#route">Маршрут</a>
       <a href="#theory">Теория</a>
+      <a href="#stand">Стенд</a>
       <a href="#assistant">ИИ-помощник</a>
       <a href="#practice">Практика</a>
       <a href="#check">Чек-лист</a>
@@ -248,12 +271,77 @@
     </div>
   </section>
 
+  <section class="hn-section hn-tone--olive ai-stand-sec" id="stand" aria-labelledby="stand-title">
+    <div class="hn-wrap">
+      <div class="hn-panel">
+        <div class="hn-head">
+          <div>
+            <p class="hn-eyebrow">04 · интерактивный стенд</p>
+            <h2 class="hn-h2" id="stand-title">Стенд: <span class="hn-mark">порог решения и метрики</span></h2>
+            <p class="hn-lede">Потяни ползунок порога: матрица ошибок, precision, recall и F1 пересчитаются на учебной выборке из 20 примеров. Слева — кривые ошибки и точности по пяти эпохам обучения.</p>
+          </div>
+          <span class="hub-chip">живой стенд · демо</span>
+        </div>
+        <div class="ai-stand" data-ai-stand="m03-01">
+          <figure class="ai-stand-media">
+            <picture class="ai-picture"><source type="image/avif" srcset="/assets/ai/ai-model-training-640.avif 640w, /assets/ai/ai-model-training-1024.avif 1024w" sizes="(max-width: 720px) 100vw, 640px"><source type="image/webp" srcset="/assets/ai/ai-model-training-640.webp 640w, /assets/ai/ai-model-training-1024.webp 1024w" sizes="(max-width: 720px) 100vw, 640px"><img alt="Кривые обучения модели и матрица ошибок" width="1024" height="1024" loading="lazy" decoding="async" src="/assets/ai/ai-model-training.jpg"></picture>
+            <figcaption>Кривые обучения, порог решения и матрица ошибок.</figcaption>
+          </figure>
+          <div class="ai-stand-main">
+<div class="ai-charts">
+              <div class="ai-chart">
+                <h3>Ошибка (loss) по эпохам</h3>
+                <svg viewBox="0 0 320 150" role="img" aria-label="График ошибки: 1.20, 0.82, 0.55, 0.38, 0.31 по эпохам 1–5">
+                  <line class="ai-chart-grid" x1="36" y1="124" x2="308" y2="124"></line>
+                  <line class="ai-chart-grid" x1="36" y1="16" x2="36" y2="124"></line>
+                  <text class="ai-chart-axis" x="4" y="30">1,2</text>
+                  <text class="ai-chart-axis" x="4" y="126">0</text>
+                  <text class="ai-chart-axis" x="34" y="143">1</text><text class="ai-chart-axis" x="102" y="143">2</text><text class="ai-chart-axis" x="170" y="143">3</text><text class="ai-chart-axis" x="238" y="143">4</text><text class="ai-chart-axis" x="306" y="143">5</text>
+                  <polyline class="ai-chart-line" points="36,28 104,58 172,80 240,94 308,99"></polyline>
+                </svg>
+                <div class="ai-legend"><span><i></i>loss · 1,20 → 0,31</span></div>
+              </div>
+              <div class="ai-chart">
+                <h3>Точность (accuracy) по эпохам</h3>
+                <svg viewBox="0 0 320 150" role="img" aria-label="График точности: 0.62, 0.74, 0.82, 0.87, 0.89 по эпохам 1–5">
+                  <line class="ai-chart-grid" x1="36" y1="124" x2="308" y2="124"></line>
+                  <line class="ai-chart-grid" x1="36" y1="16" x2="36" y2="124"></line>
+                  <text class="ai-chart-axis" x="10" y="22">1</text>
+                  <text class="ai-chart-axis" x="4" y="126">0</text>
+                  <text class="ai-chart-axis" x="34" y="143">1</text><text class="ai-chart-axis" x="102" y="143">2</text><text class="ai-chart-axis" x="170" y="143">3</text><text class="ai-chart-axis" x="238" y="143">4</text><text class="ai-chart-axis" x="306" y="143">5</text>
+                  <polyline class="ai-chart-line is-2" points="36,60 104,47 172,39 240,34 308,31"></polyline>
+                </svg>
+                <div class="ai-legend"><span><i class="is-2"></i>accuracy · 0,62 → 0,89</span></div>
+              </div>
+            </div>
+            <div class="ai-thresh" data-ai-widget="threshold">
+              <label for="ai-thr-m0301">Порог решения (вероятность «да»): <output data-ai-thr-out for="ai-thr-m0301">0,50</output></label>
+              <input id="ai-thr-m0301" type="range" min="10" max="90" step="5" value="50" data-ai-thr>
+              <div class="ai-metrics" aria-live="polite">
+                <div><span>Precision</span><b data-ai-m="precision">0,78</b></div>
+                <div><span>Recall</span><b data-ai-m="recall">0,70</b></div>
+                <div><span>F1</span><b data-ai-m="f1">0,74</b></div>
+              </div>
+              <table class="ai-conf">
+                <caption class="ai-sr">Матрица ошибок на учебной выборке из 20 примеров</caption>
+                <tr><th scope="col">Факт / прогноз</th><th scope="col">Модель: да</th><th scope="col">Модель: нет</th></tr>
+                <tr><th scope="row">На самом деле да</th><td data-ai-c="tp">7</td><td data-ai-c="fn">3</td></tr>
+                <tr><th scope="row">На самом деле нет</th><td data-ai-c="fp">2</td><td data-ai-c="tn">8</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+        <p class="ai-stand-note">Кривые обучения и 20 примеров — учебный демонстрационный набор. Метрики precision, recall и F1 считаются по-настоящему: двигай порог и смотри, как меняется баланс ошибок.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="hn-section hn-tone--ochre" id="assistant" aria-labelledby="assistant-title">
     <div class="hn-wrap">
       <div class="hn-panel">
         <div class="hn-head">
           <div>
-            <p class="hn-eyebrow">04 · ИИ-помощник</p>
+            <p class="hn-eyebrow">05 · ИИ-помощник</p>
             <h2 class="hn-h2" id="assistant-title">ИИ-помощник <span class="hn-mark">рядом</span></h2>
             <p class="hn-lede">Подойдёт любой доступный сервис — Алиса, DeepSeek, Qwen, Гигачат и другие. Проси объяснить и проверить, а ответ проверяй сам.</p>
           </div>
@@ -276,7 +364,7 @@
       <div class="hn-panel">
         <div class="hn-head">
           <div>
-            <p class="hn-eyebrow">05 · практика</p>
+            <p class="hn-eyebrow">06 · практика</p>
             <h2 class="hn-h2" id="practice-title">Практикум <span class="hn-mark">трека</span></h2>
             <p class="hn-lede">Проверь понимание, выполни задания по шагам с автопроверкой и пройди тренажёр. Ответы и прогресс сохраняются в этом браузере.</p>
           </div>
@@ -291,7 +379,7 @@
       <div class="hn-panel">
         <div class="hn-head">
           <div>
-            <p class="hn-eyebrow">06 · чек-лист</p>
+            <p class="hn-eyebrow">07 · чек-лист</p>
             <h2 class="hn-h2" id="check-title">Чек-лист <span class="hn-mark">сдачи</span></h2>
             <p class="hn-lede">Проверь результат по критериям и отметь освоенные компетенции. Если пункт не выполняется — вернись к теории или заданию.</p>
           </div>
@@ -334,7 +422,7 @@
       <div class="hn-panel">
         <div class="hn-head">
           <div>
-            <p class="hn-eyebrow">07 · дальше</p>
+            <p class="hn-eyebrow">08 · дальше</p>
             <h2 class="hn-h2" id="next-title">Куда двигаться <span class="hn-mark">дальше</span></h2>
             <p class="hn-lede">Можно перейти к следующему треку или открыть тот, что нужен для текущей задачи. Все треки курса — ниже.</p>
           </div>
@@ -380,9 +468,9 @@
       <nav aria-label="Практика">
         <p class="hn-footer-caption">практика</p>
         <ul>
-          <li><a href="/stands/setpolis.html">СетьПолис</a></li>
-          <li><a href="/stands/office/index.html">ОфисПолис</a></li>
-          <li><a href="/stands/ops/index.html">ДатаПолис</a></li>
+          <li><a href="/stands/setpolis.html">Сетевая лаборатория</a></li>
+          <li><a href="/stands/office/index.html">Офисная лаборатория</a></li>
+          <li><a href="/stands/ops/index.html">Серверная лаборатория</a></li>
           <li><a href="/stands/ai/index.html">Искусственный интеллект</a></li>
         </ul>
       </nav>
@@ -408,13 +496,14 @@
   </div>
 </footer>
 
-<script src="/assets/home-v19.js?v=9c714839" defer></script>
-<script src="/assets/sw-register.js?v=a03dd543" defer></script>
-<script src="/assets/ai-labs-3.js?v=208f4c01" defer></script>
+<script src="/assets/home-v19.js?v=7a750ee5" defer></script>
+<script src="/assets/sw-register.js?v=8d40356e" defer></script>
+<script src="/assets/ai-labs-3.js?v=e33f7210" defer></script>
 <script src="/assets/ai-lab-sims.js?v=b0a5863f" defer></script>
 <script src="/assets/ai-lab-sims-2.js?v=9fc3f524" defer></script>
 <script src="/assets/ai-lab.js?v=5a3b5384" defer></script>
 <script src="/assets/ai-engine.js?v=3dda212e" defer></script>
-<script src="/assets/global-search.js?v=eff88f52" defer></script>
+<script src="/assets/global-search.js?v=82dfd614" defer></script>
+<script src="/assets/ai-stands.js?v=d7d0a26b" defer></script>
 </body>
 </html>

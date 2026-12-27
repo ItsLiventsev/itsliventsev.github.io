@@ -248,7 +248,7 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
     /* Квиз-тизер: выбор направления показывает результат со ссылкой. */
     await livePage.locator('.hn-quiz-opt[data-quiz-key="net"]').click();
     await livePage.waitForSelector('[data-quiz-result]:not([hidden])');
-    assert.match(await livePage.locator('[data-quiz-title]').innerText(), /СетьПолис/, 'подбор направления советует СетьПолис');
+    assert.match(await livePage.locator('[data-quiz-title]').innerText(), /Сетевая лаборатория/, 'подбор направления советует Сетевая лаборатория');
     assert.equal(await livePage.locator('[data-quiz-link]').getAttribute('href'), 'stands/setpolis.html');
     assert.equal(await livePage.locator('.hn-quiz-opt[data-quiz-key="net"]').getAttribute('aria-pressed'), 'true');
     /* Фильтр проектов: «кейсы» оставляют два кейса, сброс возвращает все. */

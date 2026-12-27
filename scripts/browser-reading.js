@@ -3,7 +3,7 @@
  * NODE_PATH=/path/to/node_modules BROWSER_BIN=/path/to/chromium node scripts/browser-reading.js
  * Requires playwright-core and axe-core.
  *
- * Редизайн 2027: полка чтения уехала с главной v19. Здесь проверяется главная v19
+ * Проверка главной v19: полка чтения уехала с главной, здесь — состав главной
  * в обеих темах (axe WCAG A/AA, автопроверка и осмысленное поведение квиз-тизера),
  * а также страница блога, где остаётся лента.
  */
@@ -84,7 +84,7 @@ async function chooseFilter(page, value, errors, theme) {
       /* Главная v19: подбор направления, фильтр проектов и FAQ работают без ошибок. */
       await page.locator('.hn-quiz-opt[data-quiz-key="office"]').click();
       await page.waitForSelector('[data-quiz-result]:not([hidden])');
-      assert.match(await page.locator('[data-quiz-title]').innerText(), /ОфисПолис/, 'подбор направления советует ОфисПолис');
+      assert.match(await page.locator('[data-quiz-title]').innerText(), /Офисная лаборатория/, 'подбор направления советует Офисная лаборатория');
       assert.equal(await page.locator('[data-quiz-link]').getAttribute('href'), 'stands/office/index.html');
       await chooseFilter(page, 'platform', errors, theme);
       assert.equal(await page.locator('[data-hn-project]:visible').count(), 2, 'фильтр «платформа» оставляет два проекта');

@@ -1,7 +1,7 @@
 /* Словарь практик: живой фильтр терминов и тренажёр «проверь себя».
    Zero-dep, подключается только на stands/glossary.html.
 
-   Фильтр: ищем по тексту карточки и по вселенной, скрываем пустые разделы,
+   Фильтр: ищем по тексту карточки и по направления, скрываем пустые разделы,
    результат уходит в role=status.
    Тренажёр: десять случайных терминов, к каждому четыре определения — одно
    верное и три из словаря. Ответ разбирается сразу: показываем полное
@@ -31,7 +31,10 @@
         var sectionCount = 0;
         dl.querySelectorAll('.glossary-item').forEach(function (item) {
           var text = item.textContent.toLocaleLowerCase('ru').replace(/ё/g, 'е');
-          var universeMatch = activeFilter === 'all' || text.indexOf(activeFilter.toLocaleLowerCase('ru')) !== -1;
+          /* Общие термины (например, «работа») помечены тегом «общее для всех
+             направлений» и должны оставаться видимыми при любом фильтре. */
+          var shared = text.indexOf('общее для всех направлений') !== -1;
+          var universeMatch = activeFilter === 'all' || shared || text.indexOf(activeFilter.toLocaleLowerCase('ru')) !== -1;
           var textMatch = !q || text.indexOf(q) !== -1;
           var hit = universeMatch && textMatch;
           item.hidden = !hit;

@@ -1,21 +1,22 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QDZAOj1RigshVNF+0yc8VzGi+5w174hZ4ECa+Zo0kS0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://itsliventsev.github.io; font-src 'self'; connect-src 'self' https://api.github.com https://github.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://itsliventsev.github.io; font-src 'self'; connect-src 'self' https://api.github.com https://github.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light dark">
-<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#000000");}}catch(e){}})();</script>
+<script src="/assets/theme-init.js?v=63352282"></script>
 <title>Cisco IOS · первая настройка коммутатора и маршрутизатора</title>
 <meta name="description" content="Режимы IOS, hostname, настройка интерфейсов и сохранение конфигурации — первый рабочий день сетевого администратора.">
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/course.css?v=0bf188e1">
-<link rel="stylesheet" href="/assets/home-v19.css?v=aa51de35">
-<link rel="stylesheet" href="/assets/global-search.css?v=b0953ed3">
+<link rel="stylesheet" href="/assets/course.css?v=527edf81">
+<link rel="stylesheet" href="/assets/course-app.css?v=bd6af7b8">
+<link rel="stylesheet" href="/assets/home-v19.css?v=e945fdc0">
+<link rel="stylesheet" href="/assets/global-search.css?v=42cd0a5d">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/stands/lab-ios-basics.html">
   <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
@@ -36,7 +37,7 @@
   <meta name="twitter:description" content="Режимы IOS, hostname, настройка интерфейсов и сохранение конфигурации — первый рабочий день сетевого администратора.">
   <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og-stands.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cisco IOS · первая настройка коммутатора и маршрутизатора","description":"Режимы IOS, hostname, настройка интерфейсов и сохранение конфигурации — первый рабочий день сетевого администратора.","url":"https://itsliventsev.github.io/stands/lab-ios-basics.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://itsliventsev.github.io/stands/lab-ios-basics.html"},"inLanguage":"ru-RU","author":{"@type":"Person","name":"itsliventsev","url":"https://itsliventsev.github.io/","sameAs":["https://github.com/ItsLiventsev"]},"publisher":{"@type":"Person","name":"itsliventsev"},"image":"https://itsliventsev.github.io/assets/og-stands.png"}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"практика","item":"https://itsliventsev.github.io/stands/index.html"},{"@type":"ListItem","position":3,"name":"СетьПолис","item":"https://itsliventsev.github.io/stands/setpolis.html"},{"@type":"ListItem","position":4,"name":"Cisco IOS · первая настройка коммутатора и маршрутизатора","item":"https://itsliventsev.github.io/stands/lab-ios-basics.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"практика","item":"https://itsliventsev.github.io/stands/index.html"},{"@type":"ListItem","position":3,"name":"Сетевая лаборатория","item":"https://itsliventsev.github.io/stands/setpolis.html"},{"@type":"ListItem","position":4,"name":"Cisco IOS · первая настройка коммутатора и маршрутизатора","item":"https://itsliventsev.github.io/stands/lab-ios-basics.html"}]}</script>
   <!-- SEO:AUTO:END -->
 </head>
 <body class="hn lab-page hn-tone--clay flat-scope">
@@ -45,9 +46,29 @@
 
 <header class="hn-header" data-hn-header>
   <div class="hn-wrap hn-header-inner">
-    <a class="hn-brand" href="/">itsliventsev</a>
+    <div class="hn-brand-wrap" data-hn-brand>
+  <a class="hn-brand" href="/">itsliventsev</a>
+  <button class="hn-brand-toggle" type="button" aria-expanded="false" aria-controls="hn-brand-menu" aria-label="Меню проектов" data-hn-brand-toggle>
+    <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg>
+  </button>
+  <div class="hn-brand-menu" id="hn-brand-menu" data-hn-brand-menu>
+    <p class="hn-brand-menu-caption">проекты itsliventsev</p>
+    <a class="hn-brand-feature" href="/formulyar/">
+      <span class="hn-brand-feature-top">
+        <span class="hn-brand-logo" aria-hidden="true"><span class="hn-brand-logo-its">its</span><span class="hn-brand-logo-word">formulyar</span></span>
+        <span class="hn-new">новое</span>
+      </span>
+      <span class="hn-brand-feature-text">Документы практики в одном HTML-файле — офлайн, без регистрации.</span>
+    </a>
+    <div class="hn-brand-links">
+      <a href="/projects.html">Все проекты</a>
+      <a href="/stands/index.html">Практика</a>
+      <a href="/explainers/index.html">Теория</a>
+    </div>
+  </div>
+</div>
     <nav class="hn-nav" aria-label="Разделы практики">
-        <a href="/stands/index.html" aria-current="true">Вселенные</a>
+        <a href="/stands/index.html" aria-current="true">Направления</a>
         <a href="/stands/setpolis.html">Каталог</a>
         <a href="/stands/league.html">Лига</a>
         <a href="/stands/teams.html">Команды</a>
@@ -66,12 +87,13 @@
     </div>
   </div>
   <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы практики" hidden>
-    <a href="/stands/index.html" aria-current="true">Вселенные</a>
+    <a href="/stands/index.html" aria-current="true">Направления</a>
     <a href="/stands/setpolis.html">Каталог</a>
     <a href="/stands/league.html">Лига</a>
     <a href="/stands/teams.html">Команды</a>
     <a href="/stands/glossary.html">Словарь</a>
     <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
+      <a href="/formulyar/">itsformulyar <span class="hn-new">новое</span></a>
       <a href="/explainers/index.html">Теория</a>
       <a href="/projects.html">Проекты</a>
       <a href="/feed.html">Лента</a>
@@ -115,7 +137,7 @@
       <span aria-hidden="true">/</span>
       <a href="index.html">практика</a>
       <span aria-hidden="true">/</span>
-      <a href="setpolis.html">СетьПолис</a>
+      <a href="setpolis.html">Сетевая лаборатория</a>
       <span aria-hidden="true">/</span>
       <span aria-current="page">Cisco IOS · первая настройка коммутатора и маршр</span>
     </nav>
@@ -143,7 +165,7 @@ R# copy running-config startup-config</code></pre></article></div></section>
 <section class="lab-panel lab-static-section" id="lab-static-quiz"><div class="lp-head"><h2>Проверь себя</h2><span class="flat-badge">контрольный тест</span></div><div class="lp-body"><details class="lab-static-quiz"><summary>Вопрос 1. В каком режиме разрешена команда no shutdown на интерфейсе?</summary><ul><li>Пользовательский (&gt;)</li><li>Привилегированный (#)</li><li>Конфигурация интерфейса (config-if)#</li><li>В режиме начальной загрузки rommon</li></ul></details><details class="lab-static-quiz"><summary>Вопрос 2. Что случится с настройками из running-config после reload без copy run start?</summary><ul><li>Ничего, они хранятся во flash</li><li>Они исчезнут, загрузится startup-config</li><li>Они зашифруются</li><li>Будет запрошено подтверждение сохранения</li></ul></details><details class="lab-static-quiz"><summary>Вопрос 3. Чем enable secret отличается от enable password?</summary><ul><li>Ничем</li><li>secret хранится в виде необратимого хеша</li><li>secret работает только по SSH</li><li>password устарел и удалён из IOS</li></ul></details><details class="lab-static-quiz"><summary>Вопрос 4. Какой командой быстро проверить статус всех интерфейсов?</summary><ul><li>show interfaces all</li><li>show ip interface brief</li><li>show running | include up</li><li>display ip brief</li></ul></details><details class="lab-static-quiz"><summary>Вопрос 5. Что означает статус administratively down?</summary><ul><li>Кабель не подключён</li><li>Интерфейс выключен командой shutdown</li><li>Не назначен IP-адрес</li><li>Протокол маршрутизации не работает</li></ul></details><p><a class="hn-btn hn-btn--accent" data-lab-pass-cta href="setpolis.html?return=lab-ios-basics.html">Получить пропуск и пройти с проверкой</a></p></div></section>
 <section class="lab-panel lab-static-section" id="lab-static-reflection"><div class="lp-head"><h2>Рефлексия</h2></div><div class="lp-body"><ul class="lab-static-reflection"><li>Какой режим IOS показался самым неудобным и почему?</li><li>Что вы сделаете в самом конце любой настройки устройства?</li><li>Где в реальной работе может подвести отсутствие hostname?</li></ul></div></section>
 <nav class="lab-next" aria-label="Навигация по курсу"><a class="lab-next-link" href="setpolis.html#stand-catalog"><span class="lab-next-kicker">работа 1 из 15</span><strong>Все работы курса</strong></a><a class="lab-next-link" href="lab-alt-basics.html"><span class="lab-next-kicker">следующая →</span><strong>ALT Linux · базовая настройка</strong></a></nav>
-<p class="lab-static-note" data-lab-readonly-note hidden><strong>Режим чтения.</strong> Текст работы доступен без профиля, а прогресс, автотесты и сдача появляются после входа: <a href="setpolis.html?return=lab-ios-basics.html">кабинет СетьПолиса</a>.</p></article>
+<p class="lab-static-note" data-lab-readonly-note hidden><strong>Режим чтения.</strong> Текст работы доступен без профиля, а прогресс, автотесты и сдача появляются после входа: <a href="setpolis.html?return=lab-ios-basics.html">кабинет Сетевой лаборатории</a>.</p></article>
 <!-- LAB:STATIC:END -->
 <div id="lab-root"></div>
   </div>
@@ -161,10 +183,10 @@ R# copy running-config startup-config</code></pre></article></div></section>
         <ul>
           <li><a href="/feed.html">Лента</a></li>
           <li><a href="/articles.html">Материалы</a></li>
-          <li><a href="/stands/index.html">Вселенные</a></li>
-          <li><a href="/stands/setpolis.html">СетьПолис</a></li>
-          <li><a href="/stands/office/index.html">ОфисПолис</a></li>
-          <li><a href="/stands/ops/index.html">ДатаПолис</a></li>
+          <li><a href="/stands/index.html">Направления</a></li>
+          <li><a href="/stands/setpolis.html">Сетевая лаборатория</a></li>
+          <li><a href="/stands/office/index.html">Офисная лаборатория</a></li>
+          <li><a href="/stands/ops/index.html">Серверная лаборатория</a></li>
         </ul>
       </nav>
       <nav aria-label="Практика">
@@ -191,21 +213,21 @@ R# copy running-config startup-config</code></pre></article></div></section>
       </nav>
     </div>
     <div class="hn-footer-bottom">
-      <span>© 2026 itsliventsev · СетьПолис</span>
+      <span>© 2026 itsliventsev · Сетевая лаборатория</span>
       <time data-footer-updated></time>
     </div>
   </div>
 </footer>
-<script defer src="/assets/mascots.js?v=91bda625"></script>
+<script defer src="/assets/mascots.js?v=3fe24c33"></script>
 <script defer src="/assets/fgos-skills.js?v=ae737edf"></script>
-<script defer src="/assets/league.js?v=c516542b"></script>
-<script defer src="/assets/dom-kit.js?v=e2471e3d"></script>
-<script defer src="/assets/stands.js?v=9538fb58"></script>
+<script defer src="/assets/league.js?v=52087ed1"></script>
+<script defer src="/assets/dom-kit.js?v=679803ed"></script>
+<script defer src="/assets/stands.js?v=327633c9"></script>
 <script type="application/json" id="lab-data">{"id": "lab-ios-basics", "title": "Cisco IOS · первая настройка коммутатора и маршрутизатора", "sprint": 1, "sprintTitle": "Новобранец", "hours": "4 ч", "coins": "60", "mascot": "fox", "who": "лис Итан — дежурный по консоли", "lead": "Режимы IOS, hostname, интерфейсы и сохранение конфигурации — первый рабочий день сетевого администратора.", "story": "Добро пожаловать в смену! Компания только что получила два коммутатора и маршрутизатор с заводскими настройками. Ваша первая задача — превратить «коробку с мигающими лампочками» в управляемое устройство с понятным именем, паролями и поднятыми интерфейсами. Без этой базы не работает ни один дальнейший квест.", "theory": [{"h": "Три режима командной строки IOS", "p": "После включения устройство попадает в пользовательский режим (приглашение Switch>). Команда enable переводит в привилегированный режим (Switch#), где доступны show, ping, copy и reload. configure terminal открывает конфигурацию устройства (Switch(config)#), а конфигурацию интерфейса — interface gi0/1.", "code": "Switch> enable\nSwitch# configure terminal\nSwitch(config)# hostname SW-FLOOR1\nSW-FLOOR1(config)# interface gi0/1\nSW-FLOOR1(config-if)# no shutdown\nSW-FLOOR1(config-if)# end\nSW-FLOOR1# write memory", "note": "exit возвращает на уровень выше, end — сразу в привилегированный режим. Из любого режима работает do show running-config."}, {"h": "Имя устройства, баннер и пароли", "p": "hostname задаёт имя в приглашении — на сети из десятков устройств без именования не разобраться. Баннер motd предупреждает о служебном использовании. Пароли на enable и на консоль/ vty-линии ставятся в конфигурации.", "code": "SW(config)# banner motd # Доступ только для сотрудников! #\nSW(config)# enable secret Str0ngPass\nSW(config)# line console 0\nSW(config-line)# password C0nsole\nSW(config-line)# login\nSW(config-line)# exit"}, {"h": "Интерфейсы и сохранение", "p": "По умолчанию интерфейсы маршрутизатора выключены (administratively down) — их нужно поднимать командой no shutdown. Коммутаторные порты обычно включены сразу. Текущая конфигурация живёт в running-config и исчезнет при перезагрузке, пока не сохранена в startup-config.", "code": "R(config)# interface gi0/0\nR(config-if)# ip address 192.168.1.1 255.255.255.0\nR(config-if)# no shutdown\nR# show ip interface brief\nR# copy running-config startup-config"}], "commands": [{"cisco": "enable / en", "linux": "su -  (или sudo -i)", "what": "повышение прав: привилегированный режим / root"}, {"cisco": "configure terminal / conf t", "linux": "mcedit /etc/net/ifaces/eth0/options", "what": "переход к редактированию конфигурации"}, {"cisco": "hostname SW1", "linux": "mcedit /etc/hostname && hostname -F /etc/hostname", "what": "задать имя узла"}, {"cisco": "show running-config / sh run", "linux": "ip -c a ; cat /etc/net/ifaces/*/options", "what": "просмотреть текущую настройку"}, {"cisco": "no shutdown / no sh", "linux": "systemctl enable --now network", "what": "включить интерфейс/службу"}, {"cisco": "copy run start / write / wr", "linux": "изменения в файлах сохраняются сразу", "what": "сохранить конфигурацию на перезагрузку"}, {"cisco": "show ip interface brief", "linux": "ip -br a", "what": "короткая таблица интерфейсов и статусов"}], "tasks": [{"id": "t1", "text": "Соберите в Packet Tracer топологию: маршрутизатор R1, коммутатор SW1, два ПК"}, {"id": "t2", "text": "Задайте hostname обоим устройствам по схеме: R1-CORE, SW1-ACCESS", "hint": "configure terminal → hostname …"}, {"id": "t3", "text": "Установите enable secret и пароль на консольную линию с обязательным login"}, {"id": "t4", "text": "Назначьте R1 адрес 192.168.10.1/24 на gi0/0 и поднимите интерфейс no shutdown"}, {"id": "t5", "text": "Настройте IP на ПК и добейтесь ping до шлюза 192.168.10.1"}, {"id": "t6", "text": "Выведите show ip interface brief и подтвердите статус up/up"}, {"id": "t7", "text": "Сохраните конфигурацию: copy running-config startup-config на обоих устройствах"}, {"id": "t8", "text": "Перезагрузите R1 командой reload и убедитесь, что настройки сохранились"}], "situational": {"text": "Кейс «Нетворк Солюшнс»: утром после отключения электричества маршрутизатор загрузился с пустой конфигурацией — вчерашний стажёр настраивал его, но не выполнил сохранение. Пользователи остались без сети. Опишите порядок действий, который исключил бы повторение инцидента, и настройте устройства заново.", "deliverables": ["Краткий отчёт о причине инцидента (3–5 предложений)", "Готовая конфигурация R1 и SW1 в Packet Tracer", "Чек-лист «устройство готово к смене» из 5 пунктов"]}, "quiz": [{"q": "В каком режиме разрешена команда no shutdown на интерфейсе?", "options": ["Пользовательский (>)", "Привилегированный (#)", "Конфигурация интерфейса (config-if)#", "В режиме начальной загрузки rommon"], "answer": 2, "explain": "no shutdown — команда конфигурации интерфейса, приглашение (config-if)#."}, {"q": "Что случится с настройками из running-config после reload без copy run start?", "options": ["Ничего, они хранятся во flash", "Они исчезнут, загрузится startup-config", "Они зашифруются", "Будет запрошено подтверждение сохранения"], "answer": 1, "explain": "running-config живёт в оперативной памяти; без сохранения в startup-config настройки теряются."}, {"q": "Чем enable secret отличается от enable password?", "options": ["Ничем", "secret хранится в виде необратимого хеша", "secret работает только по SSH", "password устарел и удалён из IOS"], "answer": 1, "explain": "enable secret сохраняется хешем (MD5/SHA), enable password — открытым или слабым шифрованием."}, {"q": "Какой командой быстро проверить статус всех интерфейсов?", "options": ["show interfaces all", "show ip interface brief", "show running | include up", "display ip brief"], "answer": 1, "explain": "show ip interface brief — компактная таблица IP-адресов и статусов."}, {"q": "Что означает статус administratively down?", "options": ["Кабель не подключён", "Интерфейс выключен командой shutdown", "Не назначен IP-адрес", "Протокол маршрутизации не работает"], "answer": 1, "explain": "administratively down — административное выключение; лечится no shutdown."}], "reflection": ["Какой режим IOS показался самым неудобным и почему?", "Что вы сделаете в самом конце любой настройки устройства?", "Где в реальной работе может подвести отсутствие hostname?"]}</script>
 <script defer src="/assets/lab-kit.js?v=2151b9e9"></script>
 
-<script src="/assets/home-v19.js?v=9c714839" defer></script>
-<script src="/assets/sw-register.js?v=a03dd543" defer></script>
-<script src="/assets/global-search.js?v=eff88f52" defer></script>
+<script src="/assets/home-v19.js?v=7a750ee5" defer></script>
+<script src="/assets/sw-register.js?v=8d40356e" defer></script>
+<script src="/assets/global-search.js?v=82dfd614" defer></script>
 </body>
 </html>

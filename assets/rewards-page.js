@@ -1,8 +1,8 @@
 /* ==========================================================================
    Универсальный движок страниц «Биржа привилегий» (stands/rewards.html,
    stands/ops/rewards.html, stands/office/rewards.html)
-   Одна логика для трёх вселенных: баланс, каталог наград, ордера студента
-   (создание / отмена / возврат), статус-строки. Вселенная выбирается
+   Одна логика для трёх направлений: баланс, каталог наград, ордера студента
+   (создание / отмена / возврат), статус-строки. Направление выбирается
    атрибутом <body data-rewards="league|ops|office">, движок берёт
    соответствующий модуль (LEAGUE / OPS / OFFICE) и каталог наград.
    Публичный список решений преподавателя рендерит standings.js
@@ -16,7 +16,7 @@
   var setMsg = window.DOMKIT.setMsg;
   function mascotSvg(id, size) { return window.MASCOTS ? window.MASCOTS.svg(id || 'fox', { size: size || 44, floating: false }) : ''; }
 
-  /* Конфигурации вселенных: движок, каталог, порядок карточек, тексты */
+  /* Конфигурации направлений: движок, каталог, порядок карточек, тексты */
   var UNIVERSES = {
     league: {
       engine: function () { return window.LEAGUE || null; },
@@ -24,7 +24,7 @@
       methods: { create: 'createClaim', cancel: 'cancelClaim', refund: 'refundClaim', my: 'myClaims' },
       order: ['point-wipe', 'rescue', 'grade-plus', 'board-pass', 'deadline', 'hint', 'topic-first'],
       labels: {
-        account: 'лига СетьПолиса',
+        account: 'лига Сетевой лаборатории',
         earnHint: 'Неткоины приходят за сдачи работ, автотесты, тесты без ошибок и взаимные проверки. Полный журнал — на <a href="league.html" rel="nofollow">странице лиги</a>.',
         created: ' создан: он уедет преподавателю в бандле лиги (страница лиги → «обмен бандлами»), решение появится здесь и в общем списке ниже.'
       }
@@ -35,8 +35,8 @@
       methods: { create: 'createOpsClaim', cancel: 'cancelOpsClaim', refund: 'refundOpsClaim', my: 'myOpsClaims' },
       order: ['ticket-pick', 'mentor-hint', 'deadline-plus', 'point-wipe', 'standby-skip', 'rescue', 'grade-plus'],
       labels: {
-        account: 'эксплуатация · ДатаПолис',
-        earnHint: 'Неткоины эксплуатации приходят за закрытые заявки, устранённые инциденты, выдержанный SLA, runbook и командные операции экипажа. Полный журнал — в <a href="index.html">консоли ДатаПолиса</a>.',
+        account: 'эксплуатация · Серверная лаборатория',
+        earnHint: 'Неткоины эксплуатации приходят за закрытые заявки, устранённые инциденты, выдержанный SLA, runbook и командные операции экипажа. Полный журнал — в <a href="index.html">консоли Серверной лаборатории</a>.',
         created: ' создан: он уедет преподавателю в ops-бандле, решение появится здесь и в общем списке ниже.'
       }
     },
@@ -46,8 +46,8 @@
       methods: { create: 'createClaim', cancel: 'cancelClaim', refund: 'refundClaim', my: 'myClaims' },
       order: ['template-kit', 'mentor-hint', 'deadline-plus', 'point-wipe', 'fast-review', 'rescue', 'grade-plus'],
       labels: {
-        account: 'цифровое бюро · ОфисПолис',
-        earnHint: 'Неткоины бюро приходят за сдачу практических работ по DoD, тесты без ошибок и ежедневный вход. Полный журнал — в <a href="index.html">бюро ОфисПолиса</a>.',
+        account: 'цифровое бюро · Офисная лаборатория',
+        earnHint: 'Неткоины бюро приходят за сдачу практических работ по DoD, тесты без ошибок и ежедневный вход. Полный журнал — в <a href="index.html">бюро Офисной лаборатории</a>.',
         created: ' создан: он уедет преподавателю в office-бандле, решение появится здесь и в общем списке ниже.'
       }
     }
@@ -127,8 +127,8 @@
 
   /* ==========================================================================
      Перенос профиля между устройствами (волна 10): экспорт/импорт JSON.
-     Ключи вселенной: league = stands-* + league-*; ops = ops-*; office = office-*.
-     Файл подписан (app/v/universe), импорт чужой вселенной отклоняется.
+     Ключи направления: league = stands-* + league-*; ops = ops-*; office = office-*.
+     Файл подписан (app/v/universe), импорт чужой направления отклоняется.
      ========================================================================== */
   var IO_KEYS = {
     league: function (k) { return k === 'stands-profile' || k === 'stands-submissions' || (k.indexOf('league-') === 0 && k.indexOf('-admin') < 0); },
@@ -186,7 +186,7 @@
         try {
           var parsed = JSON.parse(String(fr.result));
           if (!parsed || parsed.app !== 'itsliventsev' || parsed.v !== 1 || !parsed.data) throw new Error('bad');
-          if (parsed.universe !== uni) { say('файл из другой вселенной: ' + parsed.universe); return; }
+          if (parsed.universe !== uni) { say('файл из другой направления: ' + parsed.universe); return; }
           var n = 0;
           for (var k in parsed.data) {
             if (Object.prototype.hasOwnProperty.call(parsed.data, k) && IO_KEYS[uni](k)) {

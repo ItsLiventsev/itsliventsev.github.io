@@ -197,7 +197,7 @@
   "@context": "https://schema.org",
   "@type": "EducationalOccupationalProgram",
   "@id": "https://itsliventsev.github.io/stands/setpolis.html#program",
-  "name": "УП.01 · СетьПолис — учебная практика по сетевому администрированию",
+  "name": "УП.01 · Сетевая лаборатория — учебная практика по сетевому администрированию",
   "description": "15 работ: Cisco IOS, ALT Linux, VLAN, маршрутизация, DHCP, DNS, межсетевой экран.",
   "url": "https://itsliventsev.github.io/stands/setpolis.html",
   "inLanguage": "ru-RU",
@@ -209,7 +209,7 @@
   "provider": { "@id": "https://itsliventsev.github.io/#person" },
   "hasCourse": {
     "@type": "Course",
-    "name": "СетьПолис: базовый курс сетевого администрирования",
+    "name": "Сетевая лаборатория: базовый курс сетевого администрирования",
     "description": "Пять спринтов от первой команды в консоли до проекта ЛВС.",
     "provider": { "@id": "https://itsliventsev.github.io/#person" }
   }
@@ -225,7 +225,7 @@
   "@context": "https://schema.org",
   "@type": "DefinedTermSet",
   "@id": "https://itsliventsev.github.io/stands/glossary.html#termset",
-  "name": "Словарь практик трёх вселенных",
+  "name": "Словарь практик трёх направлений",
   "url": "https://itsliventsev.github.io/stands/glossary.html",
   "inLanguage": "ru-RU",
   "hasDefinedTerm": [

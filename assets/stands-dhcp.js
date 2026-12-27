@@ -6,9 +6,9 @@
    UMD: браузер (window.DHCP) и Node (юнит-тесты).
    ========================================================================== */
 (function (root, factory) {
-  if (typeof module !== 'undefined' && module.exports) module.exports = factory(require('./os-engine.js'));
-  else root.DHCP = factory(root.OSEngine);
-})(typeof self !== 'undefined' ? self : this, function (OSEngine) {
+  if (typeof module !== 'undefined' && module.exports) module.exports = factory(require('./os-engine.js'), require('./stands-kit.js'));
+  else root.DHCP = factory(root.OSEngine, root.StandsKit);
+})(typeof self !== 'undefined' ? self : this, function (OSEngine, StandsKit) {
   'use strict';
 
   var NET = {
@@ -370,24 +370,15 @@
     };
   }
 
-  /* Совместимость: старый вызов DHCP.runCommand на эфемерной машине */
-  var legacy = null;
-  function runCommand(line, ctx) {
-    if (!legacy) legacy = createWorld();
-    if (ctx && ctx.config != null) legacy.setConfig(ctx.config);
-    return legacy.run(line);
-  }
+  /* Совместимость: старый вызов DHCP.runCommand на эфемерной машине (общий kit). */
+  var runCommand = StandsKit.createLegacyRunCommand(createWorld, function (world, ctx) {
+    if (ctx.config != null) world.setConfig(ctx.config);
+  });
 
   /* ----------------------------- Автотесты стенда ----------------------------- */
   function runAutotests() {
-    var results = [];
-    function t(id, title, fn) {
-      var world = createWorld();
-      var actual, expected, ok = false;
-      try { var r = fn(world) || {}; ok = !!r.ok; actual = r.actual || ''; expected = r.expected || ''; }
-      catch (e) { actual = 'исключение: ' + e.message; expected = 'без исключений'; }
-      results.push({ id: id, title: title, ok: ok, actual: actual, expected: expected });
-    }
+    var runner = StandsKit.createRunner(createWorld);
+    var t = runner.t;
 
     t('at-01', 'Установка DHCP-службы с sudo', function (w) {
       var r = w.run('sudo apt-get install isc-dhcp-server');
@@ -444,8 +435,7 @@
       return { ok: /dhclient/.test(r.out), actual: r.out, expected: 'строка истории с dhclient' };
     });
 
-    var passed = results.filter(function (r) { return r.ok; }).length;
-    return { results: results, passed: passed, total: results.length, score: Math.round(passed / results.length * 100) };
+    return runner.finish();
   }
 
   var TASKS = [

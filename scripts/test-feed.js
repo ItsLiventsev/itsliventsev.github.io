@@ -96,7 +96,11 @@ assert.equal(empty.hidden, true);
 assert.equal(clear.hidden, true);
 
 const rss = read('feed.xml');
-assert((rss.match(/<item>/g) || []).length >= feed.entries.length, 'RSS содержит все записи ленты');
+/* RSS — канал контента: ручные заметки и статьи, без автозаписей из activity.json
+   (GitHub-коммиты остаются на feed.html, но в RSS им не место). */
+const manualCount = feed.entries.filter((entry) => entry.source !== 'auto').length;
+assert((rss.match(/<item>/g) || []).length === manualCount, 'RSS содержит все контентные записи ленты (' + manualCount + ')');
+assert(!/github\.com\/ItsLiventsev\/itsliventsev\.github\.io\/commit/.test(rss), 'в RSS не должно быть ссылок на коммиты');
 assert(!/undefined|NaN/.test(rss), 'в RSS нет undefined/NaN');
 assert(FEED_FILTERS.length === 5, 'рубрик должно быть четыре плюс «Все»');
 

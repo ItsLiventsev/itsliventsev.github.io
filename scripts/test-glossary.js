@@ -54,7 +54,7 @@ function press(window, node, key) {
 
   const firstTerm = term.textContent.trim();
   assert.ok(firstTerm.length > 0, 'термин виден');
-  assert.ok(term.getAttribute('data-universe'), 'у термина есть подпись раздела или вселенной');
+  assert.ok(term.getAttribute('data-universe'), 'у термина есть подпись раздела или направления');
 
   const options = () => [...optionsBox.querySelectorAll('[data-drill-option]')];
   assert.equal(options().length, 4, 'четыре варианта определения');
@@ -148,8 +148,8 @@ function press(window, node, key) {
   input.dispatchEvent(new window.Event('input', { bubbles: true }));
   assert.equal(empty.hidden, false, 'на бессмыслице показывается заглушка');
   const filters = [...document.querySelectorAll('[data-ws-glossary-filter]')];
-  click(window, filters.find(button => button.getAttribute('data-ws-glossary-filter') === 'ДатаПолис'));
-  assert.equal(filters.find(button => button.getAttribute('data-ws-glossary-filter') === 'ДатаПолис').getAttribute('aria-pressed'), 'true', 'фильтр вселенной включился');
+  click(window, filters.find(button => button.getAttribute('data-ws-glossary-filter') === 'Серверная лаборатория'));
+  assert.equal(filters.find(button => button.getAttribute('data-ws-glossary-filter') === 'Серверная лаборатория').getAttribute('aria-pressed'), 'true', 'фильтр направления включился');
   assert.equal(filters[0].getAttribute('aria-pressed'), 'false', 'остальные фильтры сняты');
   dom.window.close();
 

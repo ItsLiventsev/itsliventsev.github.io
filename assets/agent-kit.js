@@ -1,5 +1,5 @@
 /* ==========================================================================
-   AGENT KIT · Локальный Tutor-navigator для трёх вселенных
+   AGENT KIT · Локальный Tutor-navigator для трёх направлений
 
    Зачем: после переработки курсов (5 спринтов → 4 фазы) ученик получает
    единого «агента курса», который в браузере — без сервера и сетевых
@@ -7,8 +7,8 @@
    дальше: ближайшая фаза, следующий шаг, блокеры, подсказку формата и
    приглашение к рефлексии.
 
-   Работает тремя вселенными: СетьПолис (labkit:), ОфисПолис (officekit:),
-   ДатаПолис (opskit:). Конфиг — одна таблица UNITS ниже; подключение —
+   Работает тремя направлениями: Сетевая лаборатория (labkit:), Офисная лаборатория (officekit:),
+   Серверная лаборатория (opskit:). Конфиг — одна таблица UNITS ниже; подключение —
    <script defer src="/assets/agent-kit.js"></script> +
    <div data-agent-universe="setpolis"></div>.
    Без JavaScript блок остаётся статическим: страница читается, агент просто
@@ -30,9 +30,9 @@
   ];
 
   var GATES = {
-    setpolis: { key: 'stands-profile', path: 'setpolis.html', gate: '#profile-gate', animal: 'лис', hub: 'СетьПолис' },
-    office: { key: 'office-profile', path: 'office/index.html', gate: '#gate', animal: 'лис', hub: 'ОфисПолис' },
-    ops: { key: 'ops-profile', path: 'ops/index.html', gate: '#gate', animal: 'волк', hub: 'ДатаПолис' }
+    setpolis: { key: 'stands-profile', path: 'setpolis.html', gate: '#profile-gate', animal: 'лис', hub: 'Сетевая лаборатория' },
+    office: { key: 'office-profile', path: 'office/index.html', gate: '#gate', animal: 'лис', hub: 'Офисная лаборатория' },
+    ops: { key: 'ops-profile', path: 'ops/index.html', gate: '#gate', animal: 'волк', hub: 'Серверная лаборатория' }
   };
 
   /* Формат — как работает работа; подсказка агент выводит в блоке. */

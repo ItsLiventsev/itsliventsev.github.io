@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-QDZAOj1RigshVNF+0yc8VzGi+5w174hZ4ECa+Zo0kS0=' 'sha256-Zxx+tadNbJ1+KIQVBC6w2FAsxmS9HoSqXQNnBpXy/go='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://itsliventsev.github.io; font-src 'self'; connect-src 'self' https://api.github.com https://github.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://itsliventsev.github.io; font-src 'self'; connect-src 'self' https://api.github.com https://github.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex, nofollow">
-<script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#000000");}}catch(e){}})();</script>
+<script src="/assets/theme-init.js?v=63352282"></script>
 <title>Админка · itsliventsev</title>
 <meta name="description" content="Служебная панель: приём работ виртуальных стендов, мониторинг сессий и публикация постов. Страница не индексируется.">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="any">
@@ -26,15 +26,35 @@
   <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og.png">
 
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/home-v19.css?v=aa51de35">
+<link rel="stylesheet" href="/assets/home-v19.css?v=e945fdc0">
 <link rel="stylesheet" href="/assets/admin-v19.css?v=7426c860">
-<link rel="stylesheet" href="/assets/global-search.css?v=b0953ed3">
+<link rel="stylesheet" href="/assets/global-search.css?v=42cd0a5d">
 </head>
 <body class="hn admin-page">
 <a class="hn-skip" href="#content">перейти к содержанию</a>
 <header class="hn-header" data-hn-header>
   <div class="hn-wrap hn-header-inner">
-    <a class="hn-brand" href="/">itsliventsev</a>
+    <div class="hn-brand-wrap" data-hn-brand>
+  <a class="hn-brand" href="/">itsliventsev</a>
+  <button class="hn-brand-toggle" type="button" aria-expanded="false" aria-controls="hn-brand-menu" aria-label="Меню проектов" data-hn-brand-toggle>
+    <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg>
+  </button>
+  <div class="hn-brand-menu" id="hn-brand-menu" data-hn-brand-menu>
+    <p class="hn-brand-menu-caption">проекты itsliventsev</p>
+    <a class="hn-brand-feature" href="/formulyar/">
+      <span class="hn-brand-feature-top">
+        <span class="hn-brand-logo" aria-hidden="true"><span class="hn-brand-logo-its">its</span><span class="hn-brand-logo-word">formulyar</span></span>
+        <span class="hn-new">новое</span>
+      </span>
+      <span class="hn-brand-feature-text">Документы практики в одном HTML-файле — офлайн, без регистрации.</span>
+    </a>
+    <div class="hn-brand-links">
+      <a href="/projects.html">Все проекты</a>
+      <a href="/stands/index.html">Практика</a>
+      <a href="/explainers/index.html">Теория</a>
+    </div>
+  </div>
+</div>
     <nav class="hn-nav" aria-label="Разделы сайта">
       <a href="/stands/index.html">Практика</a>
       <a href="/#how">Как учиться</a>
@@ -60,6 +80,7 @@
     <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
     <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
     <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
+      <a href="/formulyar/">itsformulyar <span class="hn-new">новое</span></a>
       <a href="/archive.html">Архив</a>
       <a href="/faq.html">Вопросы и ответы</a>
       <a href="/about.html">О себе</a>
@@ -157,9 +178,9 @@
           <div>
             <p class="section-label">биржи привилегий · ордера студентов</p>
             <h2 class="admin-card-title">Обмен неткоинов на поощрения
-              <span class="nav-bubble is-filled" id="claims-count" title="ордера СетьПолиса в ожидании">0</span>
-              <span class="nav-bubble bubble-orange is-filled" id="ops-claims-count" title="ордера ДатаПолиса в ожидании">0</span>
-              <span class="nav-bubble bubble-rose is-filled" id="office-claims-count" title="ордера ОфисПолиса в ожидании">0</span>
+              <span class="nav-bubble is-filled" id="claims-count" title="ордера Сетевой лаборатории в ожидании">0</span>
+              <span class="nav-bubble bubble-orange is-filled" id="ops-claims-count" title="ордера Серверной лаборатории в ожидании">0</span>
+              <span class="nav-bubble bubble-rose is-filled" id="office-claims-count" title="ордера Офисной лаборатории в ожидании">0</span>
             </h2>
           </div>
         </div>
@@ -167,10 +188,10 @@
           Ордер — это заявление студента потратить неткоины: «не ставить точку», «спасательная круглая», «+1 балл к четвертной» и другие.
           Монеты списываются у студента сразу, вы подтверждаете выдачу или отклоняете ордер; после отклонения студент возвращает монеты
           кнопкой на бирже. Студент может сам отменить ордер до вашего решения — он исчезнет из списка ожидания. Решения видны группе
-          после публикации стенда лиги. Ордера ДатаПолиса приезжают в ops-бандле (каталог — <a href="stands/ops/rewards.html">stands/ops/rewards.html</a>),
-          ОфисПолиса — в office-бандле (<a href="stands/office/rewards.html">stands/office/rewards.html</a>).
+          после публикации стенда лиги. Ордера Серверной лаборатории приезжают в ops-бандле (каталог — <a href="stands/ops/rewards.html">stands/ops/rewards.html</a>),
+          Офисной лаборатории — в office-бандле (<a href="stands/office/rewards.html">stands/office/rewards.html</a>).
         </p>
-        <p class="admin-grouplabel">СетьПолис · неткоины лиги (каталог — <a href="stands/rewards.html">stands/rewards.html</a>)</p>
+        <p class="admin-grouplabel">Сетевая лаборатория · неткоины лиги (каталог — <a href="stands/rewards.html">stands/rewards.html</a>)</p>
         <div class="sub-table-wrap">
           <table class="sub-table">
             <thead>
@@ -179,7 +200,7 @@
             <tbody id="claims-tbody"></tbody>
           </table>
         </div>
-        <p class="admin-grouplabel st-mt-4">ДатаПолис · неткоины эксплуатации (заявки, инциденты, операции экипажа)</p>
+        <p class="admin-grouplabel st-mt-4">Серверная лаборатория · неткоины эксплуатации (заявки, инциденты, операции экипажа)</p>
         <div class="sub-table-wrap">
           <table class="sub-table">
             <thead>
@@ -188,7 +209,7 @@
             <tbody id="ops-claims-tbody"></tbody>
           </table>
         </div>
-        <p class="admin-grouplabel st-mt-4">ОфисПолис · неткоины бюро (документы, таблицы, презентации)</p>
+        <p class="admin-grouplabel st-mt-4">Офисная лаборатория · неткоины бюро (документы, таблицы, презентации)</p>
         <div class="sub-table-wrap">
           <table class="sub-table">
             <thead>
@@ -397,47 +418,18 @@
   </div>
 </footer>
 <script defer src="/assets/admin-config.js?v=d1f0ec7a"></script>
-<script defer src="/assets/league.js?v=c516542b"></script>
-<script defer src="/assets/ops-engine.js?v=ed50483d"></script>
-<script defer src="/assets/office-engine.js?v=15bdee63"></script>
+<script defer src="/assets/league.js?v=52087ed1"></script>
+<script defer src="/assets/ops-engine.js?v=2ce4fbfa"></script>
+<script defer src="/assets/office-engine.js?v=027ba05b"></script>
 <script defer src="/assets/admin.js?v=71c80814"></script>
-<script defer src="/assets/dom-kit.js?v=e2471e3d"></script>
-<script defer src="/assets/submissions.js?v=f0866707"></script>
+<script defer src="/assets/dom-kit.js?v=679803ed"></script>
+<script defer src="/assets/submissions.js?v=ce332aa5"></script>
 
 
-<script>
-/* Сегменты панели: изолированы от .admin-tab (вход PAT/Device) —
-   свой контракт data-seg/data-section, стрелки клавиатуры и hash-ссылки. */
-(function () {
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.admin-seg'));
-  var sections = Array.prototype.slice.call(document.querySelectorAll('.admin-section'));
-  if (!tabs.length) return;
-  function show(name, push) {
-    tabs.forEach(function (t) {
-      var on = t.dataset.seg === name;
-      t.classList.toggle('is-active', on);
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-    });
-    sections.forEach(function (s) { s.hidden = s.dataset.section !== name; });
-    if (push && history.replaceState) history.replaceState(null, '', '#' + name);
-  }
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { show(t.dataset.seg, true); });
-    t.addEventListener('keydown', function (e) {
-      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-      e.preventDefault();
-      var next = (i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
-      tabs[next].focus();
-      show(tabs[next].dataset.seg, true);
-    });
-  });
-  var initial = ['journal', 'activity', 'posts'].indexOf(location.hash.slice(1)) >= 0 ? location.hash.slice(1) : 'journal';
-  show(initial, false);
-})();
-</script>
-<script src="/assets/home-v19.js?v=9c714839" defer></script>
-<script src="/assets/sw-register.js?v=a03dd543" defer></script>
-<script src="/assets/global-search.js?v=eff88f52" defer></script>
+<script src="/assets/admin-tabs.js?v=603ad1cb"></script>
+<script src="/assets/home-v19.js?v=7a750ee5" defer></script>
+<script src="/assets/sw-register.js?v=8d40356e" defer></script>
+<script src="/assets/global-search.js?v=82dfd614" defer></script>
 </body>
 </html>
 

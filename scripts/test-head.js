@@ -39,8 +39,8 @@ const { toHex } = require('./lib/color');
 let HOME_META = null;
 {
   const homeCss = fs.readFileSync(path.join(ROOT, 'assets/home-v19.css'), 'utf8');
-  const light = homeCss.match(/body\.hn \{([\s\S]*?)\n\}/);
-  const dark = homeCss.match(/html\[data-theme="dark"\] body\.hn \{([\s\S]*?)\n\}/);
+  const light = homeCss.match(/\n:root \{\n([\s\S]*?)\n\}/);
+  const dark = homeCss.match(/\nhtml\[data-theme="dark"\] \{\n([\s\S]*?)\n\}/);
   const pick = src => (src && src.match(/--hn-bg:\s*(#[0-9a-fA-F]{6})/) || [])[1];
   const lightMeta = pick(light && light[1]);
   const darkMeta = pick(dark && dark[1]);
@@ -131,7 +131,8 @@ for (const file of pages()) {
   if (scheme && scheme[1] !== 'light dark') {
     problems.push(file + ': color-scheme должен быть «light dark», а не «' + scheme[1] + '»');
   }
-  const themeScript = headHtml.indexOf('itsliventsev-theme');
+  const externalTheme = headHtml.indexOf('/assets/theme-init.js');
+  const themeScript = externalTheme !== -1 ? externalTheme : headHtml.indexOf('itsliventsev-theme');
   const firstStyle = headHtml.indexOf('rel="stylesheet"');
   if (themeScript !== -1 && firstStyle !== -1 && themeScript > firstStyle) {
     problems.push(file + ': скрипт темы должен идти до таблиц стилей');

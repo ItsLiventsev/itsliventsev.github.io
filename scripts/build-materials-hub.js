@@ -38,7 +38,6 @@ function buildPage() {
     const cards = groupItems.map((item) => {
       const index = items.indexOf(item) + 1;
       const id = item.id || ('material-' + String(index).padStart(2, '0'));
-      const isPdf = (item.meta || []).some((m) => /pdf/i.test(m));
       const version = item.version || '1.0';
       const updated = item.updated || '';
       const worksList = (item.works || []).map((wid) => WORKS[wid]).filter(Boolean);
@@ -46,8 +45,11 @@ function buildPage() {
       const search = [item.title, item.desc, title, ...(item.meta || []), ...worksList.map((w) => w.title), 'v' + version, updated, 'обновлено'].join(' ');
       const worksHtml = worksList.length
         ? `<p class="mt-works"><strong>Нужен в работах:</strong> ${worksList.map((w) => `<a class="mt-work-link" href="${attr(w.href)}">${esc(w.title)}</a>`).join(' ')}</p>`
-        : '';
-      const historyHtml = changelog.length
+        : '<p>Отдельный материал — без привязки к работам стендов.</p>';
+      /* История нужна только тогда, когда версий действительно несколько.
+         Одиночная запись дублировала бы версию и дату из карточки (аудит:
+         «добавления ради добавлений» — одна и та же строка в 25 карточках). */
+      const historyHtml = changelog.length > 1
         ? `<ul class="mt-changelog">${changelog.map((c) => `<li><span class="mt-changelog-ver">v${esc(c.version || version)}</span><span class="mt-changelog-date">${esc(c.date || updated)}</span><span>${esc(c.note || '')}</span></li>`).join('')}</ul>`
         : '';
       const extras = item.offlineExtra && item.offlineExtra.length ? ` data-save-extra="${attr(encodeURIComponent(JSON.stringify(item.offlineExtra)))}"` : '';
@@ -55,21 +57,19 @@ function buildPage() {
               <a class="mt-card" href="${attr(item.href)}" target="_blank" rel="noopener">
                 <span class="mt-card-num" aria-hidden="true">${String(index).padStart(2, '0')}</span>
                 <span class="mt-card-body">
-                  <span class="mt-card-title">${esc(item.title)}<span class="mt-sr"> (${isPdf ? 'PDF, ' : ''}откроется в новой вкладке)</span></span>
+                  <span class="mt-card-title">${esc(item.title)}</span>
                   <span class="mt-card-desc">${esc(item.desc)}</span>
-                  <span class="mt-card-meta">${(item.meta || []).map((m) => `<span>${esc(m)}</span>`).join('')}<span>v${esc(version)}</span><span>обновлено ${esc(updated)}</span></span>
+                  <span class="mt-card-meta">${(item.meta || []).map((m) => `<span>${esc(m)}</span>`).join('')}<span>v${esc(version)} · обновлено ${esc(updated)}</span></span>
                 </span>
                 <span class="mt-card-arrow" aria-hidden="true">↗</span>
               </a>
               <div class="mt-item-bar">
-                <span class="mt-updated">обновлено ${esc(updated)} · ${isPdf ? 'PDF' : 'руководство'} v${esc(version)}</span>
                 <button class="mt-save" type="button" data-materials-save data-save-url="${attr(item.href)}"${extras} aria-pressed="false">Сохранить офлайн</button>
                 <span class="mt-save-status" data-save-status role="status" aria-live="polite"></span>
               </div>
               <details class="mt-history">
-                <summary>Версия, история и работы</summary>
+                <summary>${worksList.length ? 'Работы по материалу' : 'О материале'}${historyHtml ? ' и история' : ''}</summary>
                 <div class="mt-history-body">
-                  <p><strong>Версия:</strong> ${esc(version)} · <strong>обновлено:</strong> ${esc(updated)}</p>
                   ${historyHtml}
                   ${worksHtml}
                 </div>
@@ -96,12 +96,12 @@ ${cards}
           <nav class="hn-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Материалы</span></nav>
           <p class="hn-eyebrow">материалы · PDF-инструкции</p>
           <h1 class="hn-h2 mt-title" id="mt-title">Материалы</h1>
-          <p class="hn-lede mt-lede">25 учебных материалов по сборке стенда «Альт Виртуализация» и оформлению отчёта. У каждого — версия, история обновлений, связь с работами стендов и сохранение для офлайна.</p>
-          <p class="mt-moved"><span id="notes"></span><span id="publications"></span>Заметки и статьи теперь выходят в <a class="mt-link" href="/feed.html">Ленте</a> <span aria-hidden="true">→</span></p>
+          <p class="hn-lede mt-lede">24 PDF-инструкции и руководство по отчёту — 25 материалов по сборке стенда «Альт Виртуализация» и оформлению отчёта. У каждого — версия, дата обновления, связь с работами стендов и сохранение для офлайна.</p>
+          <p class="mt-moved"><span id="notes"></span><span id="publications"></span>Заметки, статьи и обновления — в <a class="mt-link" href="/feed.html">Ленте</a> <span aria-hidden="true">→</span></p>
           <div class="mt-meta">
-            <span class="hn-chip">25 материалов</span>
+            <span class="hn-chip">24 PDF + 1 руководство</span>
             <span class="hn-chip">15 разделов</span>
-            <span class="hn-chip">PDF и руководство</span>
+            <span class="hn-chip">25 материалов</span>
           </div>
         </div>
       </section>
@@ -123,6 +123,7 @@ ${cards}
               </select>
             </div>
             <p class="mt-status" data-materials-status role="status" aria-live="polite">Показано: ${items.length} из ${items.length}</p>
+            <p class="mt-unified-hint">Документы открываются в новой вкладке.</p>
             <div class="mt-unified-row">
               <button class="mt-unified" type="button" data-site-search-open>Искать по материалам, словарю и объяснениям</button>
               <span class="mt-unified-hint">Ctrl + K — сквозной поиск по сайту</span>
@@ -160,6 +161,7 @@ ${groupsHtml}
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/home-v19.css">
 <link rel="stylesheet" href="/assets/materials.css">
+<link rel="stylesheet" href="/assets/ui-kit.css">
 <link rel="stylesheet" href="/assets/global-search.css">
 <!-- SEO:AUTO:START --><!-- SEO:AUTO:END -->
 </head>
@@ -169,7 +171,9 @@ ${shell.headerHtml({ href: '/articles.html', value: 'page' })}
 ${main}
 ${shell.footerHtml()}
 <script src="/assets/home-v19.js" defer></script>
+<div class="ui-toast-region" data-ui-toast-region role="region" aria-label="Уведомления" aria-live="polite" aria-atomic="false"></div>
 <script src="/assets/materials.js" defer></script>
+<script src="/assets/mt-toast.js" defer></script>
 <script src="/assets/sw-register.js" defer></script>
 <script src="/assets/global-search.js" defer></script>
 </body>

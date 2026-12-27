@@ -19,8 +19,10 @@ const EXTRA_LINKS = [
 
 const DEFAULT_FOOTER_BOTTOM = '<span>© 2026 itsliventsev — мастер производственного обучения</span>';
 
+const { BRAND_MENU, MOBILE_LINK } = require('./brand-menu');
+
 /* Страницы раздела практики с общей шапкой сайта: у них нет своей
-   контекстной навигации по вселенным, поэтому активен раздел «Практика». */
+   контекстной навигации по направлениям, поэтому активен раздел «Практика». */
 const STANDS_GLOBAL = new Set([
   'stands/glossary.html', 'stands/league.html', 'stands/teams.html', 'stands/rewards.html',
   'stands/methodology.html', 'stands/office/rewards.html', 'stands/ops/rewards.html', 'stands/ops/crew-ops.html'
@@ -49,7 +51,7 @@ function headerHtml(active) {
   const extra = EXTRA_LINKS.map(([href, label]) => `      <a href="${href}"${attrs(href)}>${label}</a>`).join('\n');
   return `<header class="hn-header" data-hn-header>
   <div class="hn-wrap hn-header-inner">
-    <a class="hn-brand" href="/">itsliventsev</a>
+    ${BRAND_MENU}
     <nav class="hn-nav" aria-label="Разделы сайта">
 ${nav}
     </nav>
@@ -67,6 +69,7 @@ ${nav}
   <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
 ${mobile}
     <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
+      ${MOBILE_LINK}
 ${extra}
     </div>
     <a class="hn-btn hn-btn--accent hn-mobile-cta" href="/stands/index.html#universes">Начать учиться</a>

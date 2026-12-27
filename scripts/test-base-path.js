@@ -62,6 +62,10 @@ function listHtml(dir, out = []) {
 
     const search = JSON.parse(read('assets/search-index.json'));
     assert(search.length > 100 && search.every((item) => item.url.startsWith('/preview/')), 'URL поискового индекса без /preview/');
+    assert(search.every((item) => !('content' in item)), 'лёгкий индекс не должен нести полный текст');
+    const searchManifest = JSON.parse(read('assets/search/manifest.json'));
+    assert(Array.isArray(searchManifest.chunks) && searchManifest.chunks.length > 0 && searchManifest.chunks.every((entry) => String(entry && entry.url || entry).startsWith('/preview/assets/search/content-')), 'чанки поиска без /preview/');
+    assert(read('assets/global-search.js').includes("fetch('/preview/assets/search/manifest.json')"), 'загрузка чанков поиска без BASE_PATH');
 
     const feed = JSON.parse(read('assets/data/feed.json'));
     for (const entry of feed.entries) {

@@ -12,17 +12,17 @@
 
 | Артефакт | Что внутри |
 | --- | --- |
-| SEO-блок `<!-- SEO:AUTO -->` в `<head>` всех 87 индексируемых страниц | canonical, полный Open Graph (включая og:image 1200×630), Twitter `summary_large_image`, JSON-LD |
-| `sitemap.xml` | 87 URL, приоритеты, changefreq, lastmod из дат постов |
+| SEO-блок `<!-- SEO:AUTO:START/END -->` в `<head>` всех 153 индексируемых страниц | canonical, полный Open Graph (включая og:image 1200×630), Twitter `summary_large_image`, JSON-LD |
+| `sitemap.xml` | 153 URL, приоритеты, changefreq, lastmod из дат постов/POST |
 | `feed.xml` | RSS 2.0 по материалам `articles/posts.json` |
 | `robots.txt` | закрыты admin-страницы, прописана директива `Sitemap` |
 | `site.webmanifest` + PNG-иконки 192/512, apple-touch-icon | PWA-минимум |
-| `assets/og*.png` | пять OG-карточек 1200×630 (сайт, заметки, три вселенной) по шаблону кейса: бумага, чернильный Golos, глиняный акцент, карточка фактов. Числа на карточках берутся из `topics.json` и контента, собирает `scripts/build-og.js` в CI (`post-index.yml`) |
+| `assets/og*.png` | пять OG-карточек 1200×630 (сайт, заметки, три направления) по шаблону кейса: бумага, чернильный Golos, глиняный акцент, карточка фактов. Числа на карточках берутся из `topics.json` и контента, собирает `scripts/build-og.js` в CI (`post-index.yml`) |
 
 JSON-LD по типам страниц:
 
 - `WebSite` + `Person` — главная;
-- `CollectionPage` — ленты (блог, статьи, проекты, архив, глоссарий);
+- `CollectionPage` — ленты (лента, статьи, проекты, архив, глоссарий);
 - `Article` / `BlogPosting` — материалы (с автором, датой, keywords);
 - `BreadcrumbList` — все вложенные страницы (главная → раздел → материал).
 

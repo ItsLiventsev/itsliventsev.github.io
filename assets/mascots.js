@@ -1,5 +1,5 @@
 /* ==========================================================================
-   MASCOTS · инлайн-SVG маскоты учебной вселенной «СетьПолис»
+   MASCOTS · инлайн-SVG маскоты учебного направления «Сетевая лаборатория»
    Плоская геометрия под дизайн стендов (1px линии, без теней и градиентов),
    читаются и в тёмной, и в светлой теме. Анимации — только CSS-классами:
    .mc-float (покачивание), .mc-eye (моргание), .mc-wave (приветствие).
@@ -150,6 +150,19 @@
       '<div class="mc-speech-avatar">' + svg(id, { size: opts.size || 64 }) + '</div>' +
       '<div class="mc-bubble"><p class="mc-who">' + who + '</p><p class="mc-text">' + text + '</p></div></div>';
   }
+
+  /* Автозаполнение пустых узлов [data-mascot]: раньше это делал инлайн-скрипт на стенде. */
+  function autoInitMascots() {
+    var nodes = document.querySelectorAll('[data-mascot]');
+    Array.prototype.forEach.call(nodes, function (node) {
+      if (node.firstChild) return;
+      var id = node.getAttribute('data-mascot');
+      if (!id || !ART[id]) id = 'raccoon';
+      node.innerHTML = svg(id, { size: 72 });
+    });
+  }
+  /* data-mascot-auto: маркер, что автозаполнение уже встроено в модуль */
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', autoInitMascots); else autoInitMascots();
 
   return {
     IDS: Object.keys(ART),

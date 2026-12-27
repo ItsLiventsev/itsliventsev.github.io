@@ -21,10 +21,10 @@
 
 - `regression-static.js` — один H1 и один main, `.hn-skip`, отсутствие legacy-слоёв;
 - live browser smoke на 8000, 15 маршрутов: home, feed, projects, articles, components, admin, 404, faq, about, archive, sitemap, stands, article, explainers, glossary — все 1 H1/1 `main`/`ru`/skip-link/footer/текст, на 7 контрольных страницах все изображения с `alt`;
-- `browser-a11y.js` (axe, WCAG 2.0/2.1/2.2 A и AA, светлая + тёмная тема): **115 страниц светлой и 115 тёмной · блокирующих нарушений 0.** Полный прогон реального дерева, без `repo-site/`/`site-audit/`/`visual-report/`. Советы 0.
+- `browser-a11y.js` (axe, WCAG 2.0/2.1/2.2 A и AA, светлая + тёмная тема): **157 страниц светлой и 157 тёмной · блокирующих нарушений 0.** Полный прогон реального дерева, без `repo-site/`/`site-audit/`/`visual-report/`. Советы 0.
 - `/admin.html` и `/components.html` — `noindex, nofollow`; `/404.html` — `noindex`;
-- `design-code` — 3 шрифта, 12 CSS-слоёв, отступы 4–40, target 44 px;
-- все 111 URL из sitemap достижимы за 2 клика или через поиск;
+- `design-code` — 3 шрифта, 13 активных CSS-слоёв, отступы 4–40, target 44 px;
+- все 153 URL из sitemap достижимы за 2 клика или через поиск;
 - `components.html` присутствует и не индексируется, как это описано в документации;
 - CSP/noindex на служебных страницах сохранены.
 

@@ -43,6 +43,18 @@ function loadTopics() {
     topic.practice = candidate && fs.existsSync(path.join(ROOT, candidate.replace(/^\//, ''))) ? candidate : direction.practice;
   }
   if (topics.length !== 42) throw new Error('Ожидалось 42 темы в content/theory, найдено ' + topics.length);
+  /* Дубли вопросов между темами недопустимы: если шаблон совпал (хэш дал ту
+     же формулировку), вопрос получает контекст темы — он уникален и понятен. */
+  const seenQuiz = new Map();
+  for (const topic of topics) {
+    for (const item of topic.quiz) {
+      if (seenQuiz.has(item.q)) {
+        item.q = `Что означает «${item.term}» в теме «${topic.title}»?`;
+        if (seenQuiz.has(item.q)) item.q = `«${item.term}» в теме «${topic.title}» — что это?`;
+      }
+      seenQuiz.set(item.q, topic.id);
+    }
+  }
   return topics;
 }
 

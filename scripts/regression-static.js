@@ -46,10 +46,11 @@ const knowledgePages = contentPages.filter(file => (file === 'blog/topics.html'
   || /^blog\/topics\/[a-z-]+\.html$/.test(file) || /^blog\/[a-z0-9-]+\.html$/.test(file))
   && file !== 'blog/materials.html');
 const feedSubpages = contentPages.filter(file => file.startsWith('feed/'));
-ok(contentPages.length === 137 + feedSubpages.length + knowledgePages.length + materialPages.length,
-  'ожидалось ' + (137 + feedSubpages.length + knowledgePages.length + materialPages.length)
+/* +1 — лендинг itsformulyar (/formulyar/): отдельная контентная страница на слое formulyar.css. */
+ok(contentPages.length === 139 + feedSubpages.length + knowledgePages.length + materialPages.length,
+  'ожидалось ' + (139 + feedSubpages.length + knowledgePages.length + materialPages.length)
   + ' контентных HTML-страниц, получено ' + contentPages.length);
-ok(stands.length === 62, 'ожидалось 62 учебных маршрута, получено ' + stands.length);
+ok(stands.length === 63, 'ожидалось 63 учебных маршрута, получено ' + stands.length);
 ok(exists('assets/offline.html'), 'нет автономной страницы для офлайн-перехода');
 
 /* Лента не должна показывать редирект-заглушки: их файлы живут, чтобы старый
@@ -100,11 +101,14 @@ const isStandV19 = ['stands/rewards.html', 'stands/teams.html', 'stands/league.h
 const isServiceV19 = ['404.html', 'assets/offline.html', 'sitemap.html', 'privacy.html', 'terms.html', 'licenses.html', 'projects/glossary.html', 'components.html'].includes(file) && source.includes('/assets/home-v19.css');
 const isArchiveV19 = file.startsWith('archive/') && source.includes('/assets/home-v19.css') && source.includes('/assets/about-v19.css');
 const isAdminV19 = file === 'admin.html' && source.includes('/assets/home-v19.css') && source.includes('/assets/admin-v19.css');
+/* Лендинг приложения itsformulyar (/formulyar/) живёт на языке главной:
+   home-v19.css + formulyar.css, шапка hn-header и скрипт formulyar.js. */
+const isFormulyar = file === 'formulyar/index.html' && source.includes('/assets/home-v19.css') && source.includes('/assets/formulyar.css');
   /* «О себе» и «Архив» переехали на язык главной: home-v19.css + about-v19.css, своя шапка hn-header без shell.js. */
   const isAboutV19 = ['about.html', 'archive.html'].includes(file) && source.includes('/assets/home-v19.css');
-  /* Хабы учебных вселенных v27 живут на языке главной: home-v19.css + course.css, своя шапка hn-header без shell.js. */
+  /* Хабы учебных направлений v27 живут на языке главной: home-v19.css + course.css, своя шапка hn-header без shell.js. */
   const HN_WORK_PAGES = ['stands/lab-ios-basics.html', 'stands/lab-alt-basics.html', 'stands/lab-ip-subnet.html', 'stands/lab-cabling.html', 'stands/switch-ovs.html', 'stands/lab-vlan-cisco.html', 'stands/lab-intervlan.html', 'stands/lab-static-cisco.html', 'stands/lab-frr.html', 'stands/lab-nat-firewall.html', 'stands/dhcp-alt.html', 'stands/lab-ssh-sudo.html', 'stands/lab-dns-bind.html', 'stands/lab-netdoc.html', 'stands/lab-final.html', 'stands/office/office-docs.html', 'stands/office/office-scan.html', 'stands/office/office-sheets.html', 'stands/office/office-charts.html', 'stands/office/office-slides.html', 'stands/office/office-animation.html', 'stands/office/office-draw.html', 'stands/office/office-db.html', 'stands/office/office-monitor.html', 'stands/office/office-web.html', 'stands/ops/ops-install-alt.html', 'stands/ops/ops-install-win.html', 'stands/ops/ops-inventory.html', 'stands/ops/ops-samba-ad.html', 'stands/ops/ops-win-ad.html', 'stands/ops/ops-domain-join.html', 'stands/ops/ops-dns-time.html', 'stands/ops/ops-files.html', 'stands/ops/ops-web.html', 'stands/ops/ops-remote.html', 'stands/ops/ops-monitor.html', 'stands/ops/ops-backup.html', 'stands/ops/ops-log-audit.html', 'stands/ops/ops-net-tshoot.html', 'stands/ops/ops-security-change.html', 'stands/ops/ops-final.html'];
-  const isHubV27 = ['stands/index.html', 'stands/setpolis.html', 'stands/office/index.html', 'stands/ops/index.html', 'stands/methodology.html', 'stands/ai/index.html', 'stands/ai/m01-01.html', 'stands/ai/m01-02.html', 'stands/ai/m01-03.html', 'stands/ai/m02-01.html', 'stands/ai/m02-02.html', 'stands/ai/m03-01.html', 'stands/ai/m03-02.html', 'stands/ai/m03-03.html'].concat(HN_WORK_PAGES).includes(file) && source.includes('/assets/home-v19.css');
+  const isHubV27 = ['stands/index.html', 'stands/setpolis.html', 'stands/office/index.html', 'stands/ops/index.html', 'stands/methodology.html', 'stands/ai/index.html', 'stands/ai/m01-01.html', 'stands/ai/m01-02.html', 'stands/ai/m01-03.html', 'stands/ai/m02-01.html', 'stands/ai/m02-02.html', 'stands/ai/m03-01.html', 'stands/ai/m03-02.html', 'stands/ai/m03-03.html', 'stands/netlab/index.html'].concat(HN_WORK_PAGES).includes(file) && source.includes('/assets/home-v19.css');
   if (isHomeV19) {
     ok(source.includes('/assets/home-v19.css'), 'index.html: не подключён слой главной home-v19.css');
     ok(read('assets/home-v19.css').includes('--hn-'), 'home-v19.css: нет собственных токенов главной (--hn-*)');
@@ -176,6 +180,14 @@ ok(/http-equiv="refresh"/i.test(source) && ((file === 'blog.html' && source.incl
     ok(source.includes('data-hn-theme') && source.includes('data-hn-menu-open'), file + ': нет переключателя темы или меню');
     ok(!source.includes('/assets/tokens.css') && !source.includes('/assets/base.css') && !source.includes('/assets/pages.css'), file + ': самостоятельная страница тянет чужие общие слои');
     ok(source.includes('<main id="content">'), file + ': main без id="content"');
+  } else if (isFormulyar) {
+    ok(source.includes('/assets/home-v19.css') && source.includes('/assets/formulyar.css'), file + ': не подключены слои главной и лендинга');
+    ok(exists('assets/formulyar.css') && exists('assets/formulyar.js'), 'нет слоя или скрипта лендинга formulyar');
+    ok(source.includes('/assets/formulyar.js'), file + ': не подключён скрипт лендинга formulyar.js');
+    ok(source.includes('class="hn-header') && source.includes('class="hn-footer'), file + ': нет шапки или подвала главной');
+    ok(source.includes('data-hn-theme') && source.includes('data-hn-menu-open'), file + ': нет переключателя темы или меню');
+    ok(!source.includes('/assets/tokens.css') && !source.includes('/assets/base.css') && !source.includes('/assets/pages.css'), file + ': самостоятельная страница тянет чужие общие слои');
+    ok(source.includes('<main id="content">'), file + ': main без id="content"');
   } else if (isPrjV24) {
     ok(source.includes('/assets/projects.css'), file + ': не подключён слой раздела проектов projects.css');
     ok(read('assets/projects.css').includes('--hn-bg'), 'projects.css: нет собственных токенов раздела (--hn-*)');
@@ -199,7 +211,7 @@ ok(/http-equiv="refresh"/i.test(source) && ((file === 'blog.html' && source.incl
   ok((source.match(/<h1\b/g) || []).length === 1, file + ': ожидался ровно один H1');
   ok(source.includes('lang="ru"'), file + ': не задан язык документа');
   if (isArtV23) ok(source.includes('class="art-skip"'), file + ': нет ссылки перехода к содержанию art-skip');
-  ok(source.includes('skip-link') || ((isHomeV19 || isHubV27 || isAboutV19 || isMaterialsV19 || isFeedV19) && source.includes('hn-skip')) || (isArtV23 && source.includes('art-skip')) || (isPrjV24 && source.includes('prj-skip')) || isExplainersV19 || isFaqV19 || isRedirectPage || isStandV19 || isServiceV19 || isArchiveV19 || isAdminV19,
+  ok(source.includes('skip-link') || ((isHomeV19 || isHubV27 || isAboutV19 || isMaterialsV19 || isFeedV19 || isFormulyar) && source.includes('hn-skip')) || (isArtV23 && source.includes('art-skip')) || (isPrjV24 && source.includes('prj-skip')) || isExplainersV19 || isFaqV19 || isRedirectPage || isStandV19 || isServiceV19 || isArchiveV19 || isAdminV19,
     file + ': нет ссылки перехода к содержимому');
   ok(/<nav\b/.test(source), file + ': нет семантической навигации');
   ok(!/\sstyle="/.test(source), file + ': остались inline-стили');
@@ -211,7 +223,7 @@ ok(/http-equiv="refresh"/i.test(source) && ((file === 'blog.html' && source.incl
   ok(!/class="[^"]*\b(?:glass|backdrop-blur)\b/.test(source), file + ': glassmorphism в разметке');
   /* Тема по умолчанию — системная: без этого скрипта в <head> пользователь с
      тёмной ОС получает светлый экран до первого клика. Редиректы не в счёт. */
-  ok(/http-equiv="refresh"/i.test(source) || source.includes('prefers-color-scheme: dark'), file + ': тема не наследует системную настройку');
+  ok(/http-equiv="refresh"/i.test(source) || source.includes('prefers-color-scheme: dark') || source.includes('/assets/theme-init.js'), file + ': тема не наследует системную настройку');
   for (const match of source.matchAll(/<img\b[^>]*>/gi)) {
     const tag = match[0];
     ok(/\balt="/.test(tag) && /\bwidth="\d+"/.test(tag) && /\bheight="\d+"/.test(tag) && /(\bloading="lazy"|\bfetchpriority="high")/.test(tag), file + ': изображению нужны alt, размеры и lazy loading или fetchpriority=high для LCP');
@@ -388,7 +400,7 @@ ok((read('projects.html').match(/data-catalog-group/g) || []).length === 3, 'pro
   ok(!exists('blog/graph.html') && !exists('blog/materials.html'), 'удалённые страницы базы знаний не должны вернуться');
   ok(!exists('its.html') && !exists('media'), 'медиараздел удалён и не должен вернуться');
   const process = read('stands/setpolis.html');
-  ok(process.includes('class="st-process"') && (process.match(/class="st-process-card"/g) || []).length === 4, 'СетьПолис: четыре этапа работы должны быть карточками');
+  ok(process.includes('class="st-process"') && (process.match(/class="st-process-card"/g) || []).length === 4, 'Сетевая лаборатория: четыре этапа работы должны быть карточками');
 }
 
 /* ── страницы-кейсы собраны по одному шаблону ──
@@ -464,7 +476,7 @@ ok(read('assets/home-v19.css').includes('prefers-reduced-motion'), 'home-v19.css
 }
 
 /* ── Главная v19 «Графит и лайм»: журнал и лента активности уехали с главной ──
-   Редизайн 2027: главная — посадочная для студентов, а не пульт репозитория.
+   Главная — посадочная для студентов, а не пульт репозитория.
    Лента коммитов и полка чтения остаются своими страницами, а на главной их
    хуков быть не должно — иначе старые виджеты вернутся и потянут свои скрипты. */
 {
@@ -595,7 +607,7 @@ if (homeIsV19) {
   ok(home.includes('<footer class="hn-footer"') && (home.match(/<nav\b/g) || []).length >= 4, 'главная v19: подвал должен содержать навигацию без JS');
   ok(!/<img\b/.test(home), 'главная v19: изображения не нужны — только SVG и локальные шрифты');
   ok(home.includes('class="hn-skip"'), 'главная v19: нет ссылки перехода к содержанию');
-  ok(home.includes('prefers-color-scheme: dark'), 'главная v19: тема не наследует системную настройку');
+  ok(home.includes('prefers-color-scheme: dark') || home.includes('/assets/theme-init.js'), 'главная v19: тема не наследует системную настройку');
 } else {
   ok(home.includes('data-activity') && home.includes('data-activity-list') && home.includes('data-activity-chart'), 'на главной нет живой ленты активности');
   ok(home.includes('data-reading-shelf') && home.includes('data-reading-list'), 'на главной нет полки чтения');
@@ -609,7 +621,7 @@ for (const href of ['netsys_trainer', 'articles.html#materials', 'buildin.ai', '
   ok(home.includes(href), 'главная: потеряна ссылка ' + href);
 }
 ok(home.includes('Студентам') && home.includes('Преподавателям'), 'главная: блок «Студентам и преподавателям» потерял одну из ролей');
-ok(read('stands/index.html').includes('<h1') && (read('stands/index.html').includes('Два направления') || read('stands/index.html').includes('Три самостоятельные практики')), 'каталог пространств потерял заголовок или вводную');
+ok(read('stands/index.html').includes('<h1') && (read('stands/index.html').includes('Направления и сервисы') || read('stands/index.html').includes('Три самостоятельные практики')), 'каталог пространств потерял заголовок или вводную');
 ok(read('projects.html').includes('data-catalog-list'), 'projects.html: нет каталога карточек');
 ok(read('projects.html').includes('data-catalog-status') && read('feed.html').includes('data-feed-status'), 'каталог или лента без области статуса фильтра');
 ok(read('faq.html').includes('01 · С чего начать'), 'FAQ потерял нумерованные разделы');
@@ -638,7 +650,7 @@ ok(read('faq.html').includes('01 · С чего начать'), 'FAQ потер�
   ok(faq.includes('id="faq-filter"') && faq.includes('assets/faq.js'), 'справка: пропал фильтр вопросов или его скрипт');
 }
 ok(read('archive.html').includes('Учебные программы и методика') && read('archive.html').includes('поз.'), 'архив должен сохранять категории и счётчики позиций');
-ok(read('sitemap.html').includes('map-group') && read('sitemap.html').includes('учебные вселенные'), 'карта сайта потеряла группы');
+ok(read('sitemap.html').includes('map-group') && read('sitemap.html').toLowerCase().includes('учебные направления'), 'карта сайта потеряла группы');
 ok(read('404.html').includes('not-found'), 'страница 404 не оформлена');
 ok(!exists('agent-plan.html'), 'внутренняя служебная страница плана не должна публиковаться');
 
@@ -648,12 +660,13 @@ ok(!/assets\/(?:tokens|base|pages|home)\.css|assets\/(?:shell|search|knowledge)\
 const adminHtml = read('admin.html');
 ok(['feed-editor', 'feed-form', 'feed-preview', 'feed-import', 'feed-export', 'feed-save', 'feed-list'].every((id) => adminHtml.includes('id="' + id + '"')), 'admin.html: нет контейнеров редактора feed.json');
 ok(admin.includes('FEED_PATH') && admin.includes('assets/data/feed.json') && admin.includes('saveFeedRepo') && admin.includes('feed-export') && admin.includes('feed-import') && admin.includes('feed-preview'), 'admin.js: нет логики редактора feed.json');
-ok(adminHtml.includes('prefers-color-scheme'), 'админка: тема не наследует системную настройку');
+ok(adminHtml.includes('prefers-color-scheme') || adminHtml.includes('/assets/theme-init.js'), 'админка: тема не наследует системную настройку');
+ok(read('assets/theme-init.js').includes('prefers-color-scheme: dark'), 'theme-init.js должен читать системную тему');
 const office = read('scripts/build-office.js');
-ok(!/assets\/(?:tokens|base|pages|home)\.css|assets\/(?:shell|search|knowledge)\.js/.test(office), 'генератор ОфисПолиса ссылается на удалённые слои');
-ok(office.includes('home-v19.css') && office.includes('home-v19.js') && office.includes('prefers-color-scheme'), 'генератор ОфисПолиса должен использовать активные слои и системную тему');
+ok(!/assets\/(?:tokens|base|pages|home)\.css|assets\/(?:shell|search|knowledge)\.js/.test(office), 'генератор Офисной лаборатории ссылается на удалённые слои');
+ok(office.includes('home-v19.css') && office.includes('home-v19.js') && office.includes('prefers-color-scheme'), 'генератор Офисной лаборатории должен использовать активные слои и системную тему');
 const sw = read('sw.js');
-ok(sw.includes('/assets/home-v19.css') && sw.includes('/assets/offline.html') && !sw.includes('/assets/shell.js') && !sw.includes('/assets/search-index.json'), 'service worker кэширует только ядро офлайн-оболочки');
+ok(sw.includes('/assets/home-v19.css') && sw.includes('/assets/offline.html') && sw.includes('/assets/theme-init.js') && sw.includes('/stands/index.html') && sw.includes('/assets/search-index.json') && !sw.includes('/assets/shell.js') && !/\/assets\/search\/content-/.test(sw), 'service worker: прекеш ядра (тема, оболочка), предзагрузка разделов и лёгкого индекса без чанков поиска');
 
 /* ── мост «теория ↔ практика» ──
    Связи хранятся в assets/data/topics.json, страницы собирает build-related.js.
@@ -686,14 +699,29 @@ ok(sw.includes('/assets/home-v19.css') && sw.includes('/assets/offline.html') &&
   }
   const marked = contentPages.filter(file => read(file).includes('RELATED:START'));
   ok(marked.length === linkedNotes.size + linkedPractices.size, 'мост стоит не на всех страницах: ' + marked.length + ' из ' + (linkedNotes.size + linkedPractices.size));
-  ok(read('assets/course.css').includes('.rel-block'), 'стили моста должны находиться в course.css');
+  ok(read('assets/course-app.css').includes('.rel-block'), 'стили моста должны находиться в course-app.css');
 }
 
 /* ── поисковый индекс не должен расходиться с сайтом ──
    Индекс поддерживается вручную, поэтому проверяем его целостность: битые url,
    пустые поля и страницы, которые вообще не попали в поиск. Редиректы-заглушки
    (meta refresh) индексировать не нужно. */
-const searchIndex = JSON.parse(read('assets/search-index.json'));
+/* Индекс разбит: лёгкие поля — в assets/search-index.json, полные тексты —
+   в чанках assets/search/content-N.json (состав — assets/search/manifest.json).
+   Проверяем и покрытие записями, и то, что полный текст есть у каждой. */
+const searchLight = JSON.parse(read('assets/search-index.json'));
+const searchContent = new Map();
+const searchManifest = exists('assets/search/manifest.json') ? JSON.parse(read('assets/search/manifest.json')) : { chunks: [] };
+ok(Array.isArray(searchManifest.chunks) && searchManifest.chunks.length > 0, 'поисковый индекс: нет чанков полного текста');
+for (const chunkEntry of searchManifest.chunks || []) {
+  const chunkUrl = typeof chunkEntry === 'string' ? chunkEntry : chunkEntry.url;
+  const rel = String(chunkUrl).replace(/^\//, '');
+  if (!exists(rel)) { ok(false, 'поисковый индекс: нет файла чанка ' + chunkUrl); continue; }
+  for (const pair of JSON.parse(read(rel))) searchContent.set(pair[0], pair[1]);
+}
+ok(!('content' in searchLight[0]), 'лёгкий индекс не должен хранить полный текст (он в чанках)');
+ok(searchLight.length === searchContent.size, 'поисковый индекс: чанки покрывают не все записи (' + searchContent.size + ' из ' + searchLight.length + ')');
+const searchIndex = searchLight.map((item) => ({ ...item, content: item.content || searchContent.get(item.url) || '' }));
 ok(searchIndex.length >= 70, 'поисковый индекс подозрительно мал: ' + searchIndex.length);
 ok(new Set(searchIndex.map(i => i.url)).size === searchIndex.length, 'поисковый индекс: повторяющиеся url');
 for (const item of searchIndex) {

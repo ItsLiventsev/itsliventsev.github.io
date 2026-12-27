@@ -478,7 +478,7 @@
     return '<svg class="ui-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#' + name + '"></use></svg>';
   }
   var ACHIEVEMENTS = [
-    { id: 'first-login', icon: achIcon('sunrise'), title: 'Первый день в СетьПолисе', desc: 'войти на стенды впервые' },
+    { id: 'first-login', icon: achIcon('sunrise'), title: 'Первый день в Сетевой лаборатории', desc: 'войти на стенды впервые' },
     { id: 'first-submit', icon: achIcon('upload'), title: 'Боевое крещение', desc: 'сдать первую лабораторную' },
     { id: 'stand-ready', icon: achIcon('award'), title: 'Идеальная настройка', desc: 'пройти стенд на 100%' },
     { id: 'autotests-master', icon: achIcon('robot'), title: 'Повелитель автотестов', desc: '8 из 8 автотестов на стенде' },
