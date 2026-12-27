@@ -32,7 +32,7 @@ assert(standsHub.includes('<span>' + numbers.works + ' практических 
 const projects = read('projects.html');
 const catalog = projects.match(/(\d+) пространства<\/span>[\s\S]{0,120}?(\d+) работ[а-яё]*<\/span>/);
 assert(catalog, 'в каталоге проектов должна быть пара «пространства · работы»');
-assert.equal(Number(catalog[1]), numbers.universes, 'каталог проектов расходится с числом вселенных');
+assert.equal(Number(catalog[1]), numbers.universes, 'каталог проектов расходится с числом направлений');
 assert.equal(Number(catalog[2]), numbers.works, 'каталог проектов расходится с числом работ');
 
 /* 3. README описывает ровно эти числа */

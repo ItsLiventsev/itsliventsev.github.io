@@ -20,7 +20,7 @@ const EXTRA_LINKS = [
 const DEFAULT_FOOTER_BOTTOM = '<span>© 2026 itsliventsev — мастер производственного обучения</span>';
 
 /* Страницы раздела практики с общей шапкой сайта: у них нет своей
-   контекстной навигации по вселенным, поэтому активен раздел «Практика». */
+   контекстной навигации по направлениям, поэтому активен раздел «Практика». */
 const STANDS_GLOBAL = new Set([
   'stands/glossary.html', 'stands/league.html', 'stands/teams.html', 'stands/rewards.html',
   'stands/methodology.html', 'stands/office/rewards.html', 'stands/ops/rewards.html', 'stands/ops/crew-ops.html'

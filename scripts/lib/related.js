@@ -58,9 +58,9 @@ function h1Of(file) {
 }
 
 function areaOf(practice) {
-  if (practice.startsWith('stands/office/')) return 'ОфисПолис';
-  if (practice.startsWith('stands/ops/')) return 'ДатаПолис';
-  return 'СетьПолис';
+  if (practice.startsWith('stands/office/')) return 'Офисная лаборатория';
+  if (practice.startsWith('stands/ops/')) return 'Серверная лаборатория';
+  return 'Сетевая лаборатория';
 }
 
 function plural(count, one, few, many) {

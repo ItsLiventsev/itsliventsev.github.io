@@ -16,7 +16,7 @@
     { title: 'Материалы', url: '/articles.html', category: 'Быстрый переход', description: 'Учебные PDF-инструкции по разделам программы' },
     { title: 'Лента', url: '/feed.html', category: 'Быстрый переход', description: 'Обновления курсов, заметки, разборы и проекты' },
     { title: 'Проекты', url: '/projects.html', category: 'Быстрый переход', description: 'Каталог работ, кейсов и учебных материалов' },
-    { title: 'Практика', url: '/stands/index.html', category: 'Быстрый переход', description: 'Три пространства: СетьПолис, ОфисПолис, ДатаПолис' },
+    { title: 'Практика', url: '/stands/index.html', category: 'Быстрый переход', description: 'Три пространства: Сетевая лаборатория, Офисная лаборатория, Серверная лаборатория' },
     { title: 'Объяснения', url: '/explainers/index.html', category: 'Быстрый переход', description: 'Интерактивные модели по сетям, офису и данным' },
     { title: 'Словарь', url: '/stands/glossary.html', category: 'Быстрый переход', description: 'Термины сетей, систем и практики' },
     { title: 'Справка', url: '/faq.html', category: 'Быстрый переход', description: 'Ответы на частые вопросы о сайте и обучении' },

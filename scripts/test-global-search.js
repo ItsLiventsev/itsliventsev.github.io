@@ -7,7 +7,7 @@ const { JSDOM } = require('jsdom');
 const script = fs.readFileSync('assets/global-search.js', 'utf8');
 const wait = () => new Promise((resolve) => setTimeout(resolve, 30));
 const data = [
-  { title: 'Сети и практика', url: '/stands/setpolis.html', category: 'СетьПолис · учебная практика', content: 'сети практика' },
+  { title: 'Сети и практика', url: '/stands/setpolis.html', category: 'Сетевая лаборатория · учебная практика', content: 'сети практика' },
   { title: 'Материалы по сетям', url: '/articles.html', category: 'Материалы', kind: 'material', description: 'PDF по сетям', content: 'сети pdf' },
   { title: 'VLAN', url: '/stands/glossary.html#term-vlan', category: 'Словарь · термин', kind: 'glossary', content: 'сети vlan' }
 ];

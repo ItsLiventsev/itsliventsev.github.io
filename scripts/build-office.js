@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ==========================================================================
-   build-office.js · генератор страниц вселенной «ОфисПолис» (УП.02, часть 2).
+   build-office.js · генератор страниц направления «Офисная лаборатория» (УП.02, часть 2).
    Источник правды для 10 практических работ оператора ЭВМ: контент лежит
    в WORK[], скрипт раскладывает его по тонким HTML-оболочкам с #office-data,
    которые рендерит assets/office-kit.js. Запуск: node scripts/build-office.js
@@ -413,7 +413,7 @@ function shell(cfg, n) {
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light dark">
 <script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#000000");}}catch(e){}})();</script>
-<title>${cfg.seoTitle || cfg.title} · ОфисПолис · itsliventsev</title>
+<title>${((cfg.seoTitle || cfg.title) + ' · Офисная лаборатория · itsliventsev').length <= 60 ? (cfg.seoTitle || cfg.title) + ' · Офисная лаборатория · itsliventsev' : (cfg.seoTitle || cfg.title) + ' · Офисная лаборатория'}</title>
 <meta name="description" content="${cfg.seoDesc || cfg.lead}">
 <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
@@ -432,7 +432,7 @@ function shell(cfg, n) {
   <div class="hn-wrap hn-header-inner">
     <a class="hn-brand" href="/">itsliventsev</a>
     <nav class="hn-nav" aria-label="Разделы практики">
-      <a href="/stands/index.html" aria-current="true">Вселенные</a>
+      <a href="/stands/index.html" aria-current="true">Направления</a>
       <a href="/stands/office/index.html">Бюро</a>
       <a href="/stands/office/rewards.html">Биржа</a>
       <a href="/stands/teams.html">Команды</a>
@@ -451,7 +451,7 @@ function shell(cfg, n) {
     </div>
   </div>
   <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы практики" hidden>
-    <a href="/stands/index.html" aria-current="true">Вселенные</a>
+    <a href="/stands/index.html" aria-current="true">Направления</a>
     <a href="/stands/office/index.html">Бюро</a>
     <a href="/stands/office/rewards.html">Биржа</a>
     <a href="/stands/teams.html">Команды</a>
@@ -498,7 +498,7 @@ function shell(cfg, n) {
     <nav class="lab-crumbs" aria-label="Хлебные крошки">
       <a href="../../index.html">главная</a><span aria-hidden="true">/</span>
       <a href="../index.html">практика</a><span aria-hidden="true">/</span>
-      <a href="index.html">ОфисПолис</a><span aria-hidden="true">/</span>
+      <a href="index.html">Офисная лаборатория</a><span aria-hidden="true">/</span>
       <span aria-current="page">${cfg.title}</span>
     </nav>
     <div id="office-root"></div>
@@ -516,10 +516,10 @@ function shell(cfg, n) {
         <ul>
           <li><a href="/feed.html">Лента</a></li>
           <li><a href="/articles.html">Материалы</a></li>
-          <li><a href="/stands/index.html">Вселенные</a></li>
-          <li><a href="/stands/setpolis.html">СетьПолис</a></li>
-          <li><a href="/stands/office/index.html">ОфисПолис</a></li>
-          <li><a href="/stands/ops/index.html">ДатаПолис</a></li>
+          <li><a href="/stands/index.html">Направления</a></li>
+          <li><a href="/stands/setpolis.html">Сетевая лаборатория</a></li>
+          <li><a href="/stands/office/index.html">Офисная лаборатория</a></li>
+          <li><a href="/stands/ops/index.html">Серверная лаборатория</a></li>
         </ul>
       </nav>
       <nav aria-label="Практика">
@@ -544,7 +544,7 @@ function shell(cfg, n) {
       </nav>
     </div>
     <div class="hn-footer-bottom">
-      <span>© 2026 itsliventsev · ОфисПолис</span>
+      <span>© 2026 itsliventsev · Офисная лаборатория</span>
       <time data-footer-updated></time>
     </div>
   </div>
@@ -569,4 +569,4 @@ WORK.forEach((cfg, i) => {
   fs.writeFileSync(fp, stamp(shell(cfg, i + 1)));
   console.log('→', path.relative(ROOT, fp));
 });
-console.log('ОфисПолис: сгенерировано работ —', WORK.length);
+console.log('Офисная лаборатория: сгенерировано работ —', WORK.length);

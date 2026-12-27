@@ -80,8 +80,8 @@
   <div class="ex-readbar" aria-hidden="true"><i data-ex-progress></i></div>
   <section class="ex-hero ex-tone--plum hn-band--surface" id="top" aria-labelledby="ex-title">
   <div class="hn-wrap">
-    <nav class="ex-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/ops/index.html">ДатаПолис</a><span aria-hidden="true">/</span><span aria-current="page">Windows AD · подразделения и политики</span></nav>
-    <p class="hn-badge"><i aria-hidden="true"></i>теория · ДатаПолис · 02 Сделать</p>
+    <nav class="ex-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/ops/index.html">Серверная лаборатория</a><span aria-hidden="true">/</span><span aria-current="page">Windows AD · подразделения и политики</span></nav>
+    <p class="hn-badge"><i aria-hidden="true"></i>теория · Серверная лаборатория · 02 Сделать</p>
     <h1 class="ex-title" id="ex-title">Windows AD · подразделения и политики</h1>
     <p class="ex-lede">Управлять тысячами объектов и политиками через логические контейнеры (ОУ), а не вручную.</p>
     <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>3 ч по программе</li><li>≈ 7 мин чтения</li><li>8 источников</li></ul>
@@ -104,7 +104,7 @@
   <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
   <div class="ex-prose"><p>До Active Directory в Windows были «домены NT»: плоское пространство имён, один основной контроллер (PDC) и резервные (BDC), а база учётных записей (SAM) синхронизировалась по собственному протоколу. Для небольших сетей этого хватало, но масштабирование и делегирование прав давались тяжело: объекты жили в одной плоской таблице, а общих политик на сотни машин не было.</p>
 <p>Active Directory появилась в <strong>Windows <span class="ex-mark">2000</span> Server</strong> (<span class="ex-mark">2000</span> год): Microsoft выбрала открытые стандарты — LDAP для каталога, Kerberos v5 для проверки подлинности, DNS для поиска контроллеров. Иерархия «лес → домен → подразделение (OU)» позволила делегировать администрирование и применять настройки ко всем компьютерам и пользователям сразу. Вместе с AD в Windows <span class="ex-mark">2000</span> появились <strong>групповые политики (GPO)</strong>: параметры реестра, безопасности, сценариев входа и установки ПО, которые клиент получает с контроллера. В Windows Server <span class="ex-mark">2003</span>/<span class="ex-mark">2008</span> рубрика расширилась: доменные функциональные уровни, RODC (<span class="ex-mark">2008</span>), корзина AD (<span class="ex-mark">2008</span> R2), «тонкие» политики паролей (<span class="ex-mark">2008</span>), а в <span class="ex-mark">2006</span> году вышла консоль <strong>GPMC</strong> (Group Policy Management Console), вошедшая в поставку с Windows Vista и Server <span class="ex-mark">2008</span>.</p>
-<p>Проблема, которую AD/GPO решают в ДатаПолисе: не настраивать 100 компьютеров руками. Задал политику один раз на OU — и через ~1,5 часа она на всех машинах. Это же и главный риск: неверная политика на верхнем уровне мгновенно расходится по всему домену, поэтому тестировать и документировать привязки нужно до раскатки.</p></div>
+<p>Проблема, которую AD/GPO решают в Серверной лаборатории: не настраивать 100 компьютеров руками. Задал политику один раз на OU — и через ~1,5 часа она на всех машинах. Это же и главный риск: неверная политика на верхнем уровне мгновенно расходится по всему домену, поэтому тестировать и документировать привязки нужно до раскатки.</p></div>
 </section>
 <section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
   <h2 class="ex-panel-title" id="h-definition">Определение</h2>
@@ -212,7 +212,7 @@
 </section>
 <nav class="ex-pager" aria-label="Переход между темами">
   <a class="ex-pager-link" href="/explainers/ops/04-samba-dc.html"><span class="ex-pager-k">← предыдущая тема</span><span class="ex-pager-t">Samba DC · домен и учётные записи</span></a>
-  <a class="ex-pager-home" href="/explainers/ops/index.html"><span class="ex-pager-num">тема 5 из 16</span><span class="ex-pager-t">ДатаПолис</span></a>
+  <a class="ex-pager-home" href="/explainers/ops/index.html"><span class="ex-pager-num">тема 5 из 16</span><span class="ex-pager-t">Серверная лаборатория</span></a>
   <a class="ex-pager-link ex-pager-next" href="/explainers/ops/06-domain-join.html"><span class="ex-pager-k">следующая тема →</span><span class="ex-pager-t">Ввод рабочих станций в домен</span></a>
 </nav>
 <p class="ex-practice-cta"><a class="hn-btn hn-btn--ghost hn-btn--sm" href="/stands/ops/ops-win-ad.html">Практика по теме <span aria-hidden="true">→</span></a></p>
@@ -266,6 +266,6 @@
 <script src="/assets/home-v19.js?v=9c714839" defer></script>
 <script src="/assets/theory.js?v=e44b96e0" defer></script>
 <script src="/assets/sw-register.js?v=a03dd543" defer></script>
-<script src="/assets/global-search.js?v=eff88f52" defer></script>
+<script src="/assets/global-search.js?v=bed2a0c3" defer></script>
 </body>
 </html>

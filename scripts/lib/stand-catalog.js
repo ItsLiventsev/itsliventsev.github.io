@@ -14,7 +14,7 @@ const { readRepo } = require('./read-text');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 
-/* Вселенная → движок со списком QUESTS и каталог, куда вставляется список. */
+/* Направление → движок со списком QUESTS и каталог, куда вставляется список. */
 const UNIVERSES = [
   {
     id: 'setpolis',
@@ -24,7 +24,7 @@ const UNIVERSES = [
     rootId: 'stand-catalog',
     sprintSource: 'stands.js',
     sprintVar: 'PHASE_STORY',
-    title: 'Все работы СетьПолиса',
+    title: 'Все работы Сетевой лаборатории',
   },
   {
     id: 'ops',
@@ -34,7 +34,7 @@ const UNIVERSES = [
     rootId: 'stand-catalog',
     sprintSource: 'ops-hub.js',
     sprintVar: 'PHASES',
-    title: 'Все работы ДатаПолиса',
+    title: 'Все работы Серверной лаборатории',
   },
   {
     id: 'office',
@@ -44,7 +44,7 @@ const UNIVERSES = [
     rootId: 'stand-catalog',
     sprintSource: 'office-hub.js',
     sprintVar: 'PHASES',
-    title: 'Все работы ОфисПолиса',
+    title: 'Все работы Офисной лаборатории',
   },
 ];
 
@@ -92,7 +92,7 @@ function readPhases(engineFile, variable = 'PHASES') {
   return phases;
 }
 
-/* Плоский список работ по вселенной + фазы для подписей. */
+/* Плоский список работ по направления + фазы для подписей. */
 function catalog() {
   return UNIVERSES.map((universe) => ({
     ...universe,

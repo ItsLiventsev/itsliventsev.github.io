@@ -20,15 +20,15 @@
 | Токены | `assets/tokens.css` | 256 строк |
 | Каркас и компоненты | `assets/base.css` | ~840 строк |
 | Страницы и витрина | `assets/{pages,home,cases,knowledge}.css` | общий и опциональные слои |
-| Стенды вселенных | `assets/course.css` | ~3 100 строк |
+| Стенды направлений | `assets/course.css` | ~3 100 строк |
 | Оболочка (шапка, меню, поиск, тема) | `assets/shell.js` | ~720 строк |
-| Движки вселенных | `assets/{league,office-engine,ops-engine,stands,lab-kit,ops-kit,office-kit}.js` | 26 JS-файлов |
+| Движки направлений | `assets/{league,office-engine,ops-engine,stands,lab-kit,ops-kit,office-kit}.js` | 26 JS-файлов |
 | Словарь: фильтр и тренажёр | `assets/glossary.js` | один файл на страницу `stands/glossary.html` |
 
 **Содержание**
 
 - `index.html` — главная (герой, проверки, маршруты, журнал, профиль, контакты).
-- `stands/` — СетьПолис (22 страницы), `stands/office/` — ОфисПолис (12), `stands/ops/` — ДатаПолис (19),
+- `stands/` — Сетевая лаборатория (22 страницы), `stands/office/` — Офисная лаборатория (12), `stands/ops/` — Серверная лаборатория (19),
   `stands/ai/` — «Искусственный интеллект» (9 страниц: хаб и модули).
   Внутри — 15 + 10 + 16 работ (всего 41 работа), общий словарь `stands/glossary.html`, биржи привилегий, лига и трайбы.
 - `projects/`, `articles/`, `archive/`, `explainers/`, `faq.html`, `sitemap.html`, `admin.html`, `docs/`.
@@ -46,7 +46,7 @@
 - База знаний заметок (`assets/data/knowledge/`), учебные материалы и генераторы `build-knowledge.js`,
   `build-materials.js` из main удалены (23.12.2026); материалы доступны в разделе `archive/`.
   Исторические контракты — в `docs/notes.md` и `docs/materials.md`.
-- `localStorage`: `stands-profile` (СетьПолис), `league-*`, `office-*`, `ops-*`. Контракты ключей менять нельзя.
+- `localStorage`: `stands-profile` (Сетевая лаборатория), `league-*`, `office-*`, `ops-*`. Контракты ключей менять нельзя.
 
 ---
 
@@ -109,7 +109,7 @@
 14. **Работа без JS.** Любая навигация и контент доступны без скриптов; `shell.js` только достраивает
    шапку. `.st-*`-классы в стендах — это осознанный no-JS фолбэк, удалять их нельзя.
 15. **Термины.** «Трайб» — команда, «трайн» — поток внутри трайба. Массовая замена запрещена.
-16. **Порядок разделов кабинета одинаков во всех вселенных:** 01 пропуск → 02 метрики → [доска, если есть]
+16. **Порядок разделов кабинета одинаков во всех направлений:** 01 пропуск → 02 метрики → [доска, если есть]
    → роадмап → лента → обмен кодами → как это работает. Нумерация идёт подряд без пропусков; новый раздел
    вставляется в этот порядок, а не в конец.
 17. **Документация сверяется с кодом.** `DESIGN_SYSTEM.md`, `docs/design-system.md` и `docs/motion.md`
@@ -179,7 +179,7 @@
 |---|---|---|---|
 | **A** | Ядро и оболочка | `assets/tokens.css`, `assets/base.css`, `assets/shell.js`, `sw.js`, `scripts/test-service-worker.js`, `scripts/test-css-layers.js` | шапка и таббар, фокус, тема, движение каркаса, кеш |
 | **B** | Витрина и контент | `index.html`, `assets/pages.css`, `assets/knowledge.css`, `projects.html`, `projects/`, `articles*`, `blog*`, `archive*`, `faq.html`, `sitemap.html` | главная, кейсы, публикации, справка |
-| **C** | Вселенные | `stands/`, `assets/course.css`, `assets/stands.js`, `assets/league*.js`, `assets/{office,ops}-*.js`, `assets/lab-kit.js`, `assets/mascots.js`, `assets/submissions.js` | кабинеты, роадмапы, стенды, проверки |
+| **C** | Направления | `stands/`, `assets/course.css`, `assets/stands.js`, `assets/league*.js`, `assets/{office,ops}-*.js`, `assets/lab-kit.js`, `assets/mascots.js`, `assets/submissions.js` | кабинеты, роадмапы, стенды, проверки |
 | **D** | Данные и поиск | `assets/search-index.json`, `assets/feed.js`, `assets/home-reading.js`, `assets/data/`, `scripts/lib/site-stats.js`, `scripts/build-*.{js,py}`, `scripts/build-search-index.py` | индекс, лента активности, счётчики, числа главной |
 | **E** | Качество и CI | `scripts/*` (кроме `build-*`), `.github/workflows/`, `feed.xml`, `site.webmanifest` | проверки, регрессии, axe, оффлайн |
 | **F** | Документация и система | `README.md`, `DESIGN_SYSTEM.md`, `docs/`, `AGENTS.md`, `scripts/test-design-doc.js` | описание системы, правила, документация |
@@ -244,7 +244,7 @@
 | `node scripts/build-og.js --check` | OG-карточки совпадают с шаблоном (нужны зависимости: см. `docs/seo.md`) | `5 карточек совпадают` |
 | `node scripts/test-stats.js` | числа главной считает `scripts/lib/site-stats.js`, а тест сверяет их с плитками, лидом практики, каталогом проектов и `README.md` | `Stats: …` |
 | `node scripts/build-lab-static.js --check` | статический текст 39 учебных работ (бриф, теория, команды, задания, разбор, тест) совпадает с JSON движков и виден без профиля | `39 работ совпадают с JSON` |
-| `node scripts/build-stand-catalog.js --check` | статические списки работ по спринтам в каталогах трёх вселенных совпадают с движками | `3 каталога совпадают` |
+| `node scripts/build-stand-catalog.js --check` | статические списки работ по спринтам в каталогах трёх направлений совпадают с движками | `3 каталога совпадают` |
 | `node scripts/build-all.js` | сборка в правильном порядке: стили моста → офисные стенды → статический текст работ → списки работ в каталогах → теория (42 темы) → SEO-блоки, sitemap и лента → критические стили главной → версии статики → поисковый индекс | `✓` по шагам |
 | `node scripts/test-seo.js` | JSON-LD (валидность, обязательные поля, отсутствие выдуманных сущностей), canonical и длины `title`/`description`: сниппет обрезается, поэтому это гейт, а не пожелание | `SEO: … блоков JSON-LD валидны` |
 | `node scripts/test-sitemap.js` | каждый URL из `sitemap.xml` существует на диске, `lastmod` — дата ISO, страницы с `noindex` не попадают в карту, лента не ссылается на удалённые материалы, `pubDate` в RFC 822 | `Sitemap: …` |
@@ -256,7 +256,7 @@
 | `node scripts/test-css-layers.js` | каскад без споров: простой селектор базового слоя не перекрывается поздним слоем, полные дубли правил запрещены | `CSS layers: …` |
 | `node scripts/test-design-doc.js` | справка по оформлению — контракт: каждый названный в `DESIGN_SYSTEM.md` класс существует в CSS, удалённые компоненты не возвращаются, ключевые компоненты описаны | `Design doc: …` |
 | `node scripts/test-tabbar.js` | таббар един на всех страницах: пять пунктов, ровно одна активная метка, ссылки подбара стендов приходят в меню группой «Раздел стендов» | `Tabbar: …` |
-| `node scripts/test-glossary.js` | словарь целиком на реальной странице в jsdom: раунд из десяти терминов, четыре варианта из словаря, разбор промаха, клавиши `1`–`4` и `Escape`, рекорд в `localStorage`, отказ от тренажёра на коротком словаре, живой фильтр терминов и вселенных | `Glossary: …` |
+| `node scripts/test-glossary.js` | словарь целиком на реальной странице в jsdom: раунд из десяти терминов, четыре варианта из словаря, разбор промаха, клавиши `1`–`4` и `Escape`, рекорд в `localStorage`, отказ от тренажёра на коротком словаре, живой фильтр терминов и направлений | `Glossary: …` |
 | `node scripts/test-{activity,search,reading,catalog,glossary,theme}.js` | лента, поиск, полка, каталог (поиск, чипы, сочетание, пустой результат, сворачивание раздела, разметка после загрузки), тема от системы | `OK` |
 | `node scripts/test-performance-budgets.js` | сырой размер локальных CSS/JS по 9 типам страниц против `tests/performance-budgets.json`; внешние CDN запрещены | `Performance budgets OK` |
 | `node scripts/test-base-path.js` | сборка артефакта под `BASE_PATH=/preview` и `SITE_ORIGIN=https://example.test`, HTTP-раздача и ссылки под подпапкой | `Base path OK` |
@@ -344,8 +344,8 @@ CPU ×4; три парных запуска главной против базо
 
 | ID | Полоса | Задача | Файлы | Приоритет |
 |---|---|---|---|---|
-| U-01 | C | ✅ Единая карточка профиля во всех трёх вселенных: `.id-card` + `.id-card-actions`, липкая колонка, кнопки-пилюли | `course.css`, `stands/{setpolis,office/index,ops/index}.html`, `stands.js` | — |
-| U-02 | C | ✅ Единые плитки метрик `.id-stat`/`.sla-stat` + панель `.metrics-block`, метрики в СетьПолисе | `course.css`, `stands.js`, `stands/office/index.html` | — |
+| U-01 | C | ✅ Единая карточка профиля во всех трёх направлений: `.id-card` + `.id-card-actions`, липкая колонка, кнопки-пилюли | `course.css`, `stands/{setpolis,office/index,ops/index}.html`, `stands.js` | — |
+| U-02 | C | ✅ Единые плитки метрик `.id-stat`/`.sla-stat` + панель `.metrics-block`, метрики в Сетевой лаборатории | `course.css`, `stands.js`, `stands/office/index.html` | — |
 | U-03 | C | ✅ Сетка спринтов: отступы заголовка, бейджи не липнут к следующему спринту | `course.css` | — |
 | U-04 | C | ✅ Липкий пропуск на узких экранах: ниже 980 px колонка `static`, карточка компактная, кнопки сеткой 2×2 | `course.css` | — |
 | U-05 | C | ✅ Роадмап Офиса и Даты: два бейджа в карточке (состояние + формат), часы работ в Офисе, формат операций в Дате | `assets/office-hub.js`, `assets/ops-hub.js` | — |
@@ -429,7 +429,7 @@ CPU ×4; три парных запуска главной против базо
   пользователи увидят старый интерфейс, а CI — расхождение.
 - **Генераторы контента пишут в отслеживаемые файлы.** `build-seo.js` перезаписывает SEO-блоки
   `SEO:AUTO`, `sitemap.xml`, `feed.xml`; `build-lab-static.js` и `build-stand-catalog.js` —
-  статический текст работ и каталоги `STAND:CATALOG`; `build-office.js` — стенды ОфисПолиса.
+  статический текст работ и каталоги `STAND:CATALOG`; `build-office.js` — стенды Офисной лаборатории.
   Правка внутри маркеров генераторов теряется при следующей сборке: контент правится в исходниках,
   затем запускается `node scripts/build-all.js`.
 - **`style=` в HTML проверяется регрессией.** Для данных, которые считает скрипт (проценты,

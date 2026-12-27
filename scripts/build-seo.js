@@ -124,16 +124,16 @@ function pageInfo(rel, html) {
     if (rel === 'stands/index.html') {
       // страница раздела: уровень «практика» уже указан выше
     } else if (rel.startsWith('stands/ops/')) {
-      crumbs.push({ name: 'ДатаПолис', url: SITE_URL + '/stands/ops/index.html' });
+      crumbs.push({ name: 'Серверная лаборатория', url: SITE_URL + '/stands/ops/index.html' });
       if (rel !== 'stands/ops/index.html') crumbs.push({ name: headline, url: abs(rel) });
     } else if (rel.startsWith('stands/office/')) {
-      crumbs.push({ name: 'ОфисПолис', url: SITE_URL + '/stands/office/index.html' });
+      crumbs.push({ name: 'Офисная лаборатория', url: SITE_URL + '/stands/office/index.html' });
       if (rel !== 'stands/office/index.html') crumbs.push({ name: headline, url: abs(rel) });
     } else if (rel.startsWith('stands/ai/')) {
       crumbs.push({ name: 'Искусственный интеллект', url: SITE_URL + '/stands/ai/index.html' });
       if (rel !== 'stands/ai/index.html') crumbs.push({ name: headline, url: abs(rel) });
     } else if (/^stands\/(lab-|dhcp-alt\.html$|switch-ovs\.html$|league\.html$|rewards\.html$|teams\.html$)/.test(rel)) {
-      crumbs.push({ name: 'СетьПолис', url: SITE_URL + '/stands/setpolis.html' });
+      crumbs.push({ name: 'Сетевая лаборатория', url: SITE_URL + '/stands/setpolis.html' });
       crumbs.push({ name: headline, url: abs(rel) });
     } else {
       crumbs.push({ name: headline, url: abs(rel) });
@@ -191,7 +191,7 @@ function jsonLd(rel, info, html = '') {
   return graphs.map((g) => '<script type="application/ld+json">' + JSON.stringify(g, null, 0) + '</script>').join('\n  ');
 }
 
-/* OG-картинка выбирается по вселенной: stands/ops → ДатаПолис, stands → СетьПолис,
+/* OG-картинка выбирается по направления: stands/ops → Серверная лаборатория, stands → Сетевая лаборатория,
    корневые страницы → общая карточка. */
 function ogImage(rel, html = '') {
   if (rel.startsWith('stands/ops/')) return SITE_URL + '/assets/og-ops.png';

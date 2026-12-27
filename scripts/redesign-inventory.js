@@ -61,9 +61,9 @@ function generator(file, templateName) {
 }
 
 function section(file) {
-  if (file.startsWith('stands/ops')) return 'ДатаПолис';
-  if (file.startsWith('stands/office')) return 'ОфисПолис';
-  if (file.startsWith('stands/')) return 'СетьПолис';
+  if (file.startsWith('stands/ops')) return 'Серверная лаборатория';
+  if (file.startsWith('stands/office')) return 'Офисная лаборатория';
+  if (file.startsWith('stands/')) return 'Сетевая лаборатория';
   if (file.startsWith('blog/')) return 'База знаний';
   if (file.startsWith('projects/')) return 'Проекты';
   if (file.startsWith('articles/')) return 'Статьи';

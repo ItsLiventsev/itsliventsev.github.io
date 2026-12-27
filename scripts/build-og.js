@@ -176,9 +176,9 @@ const variants = [
   {
     svg: 'og-stands.svg', png: 'og-stands.png',
     card: {
-      eyebrow: 'практика · СетьПолис',
+      eyebrow: 'практика · Сетевая лаборатория',
       accent: '#58d1e5',
-      title: ['СетьПолис:', 'инфраструктура'],
+      title: ['Сетевая лаборатория:', 'инфраструктура'],
       lede: ['Пятнадцать работ: VLAN, маршрутизация,', 'NAT, диагностика и защита.'],
       meta: 'терминал · VLAN · NAT · 15 работ',
       path: '/stands/',
@@ -192,9 +192,9 @@ const variants = [
   {
     svg: 'og-ops.svg', png: 'og-ops.png',
     card: {
-      eyebrow: 'практика · ДатаПолис',
+      eyebrow: 'практика · Серверная лаборатория',
       accent: '#ff9f6f',
-      title: ['ДатаПолис:', 'эксплуатация'],
+      title: ['Серверная лаборатория:', 'эксплуатация'],
       lede: ['Шестнадцать работ сервисного центра:', 'SLA, инциденты, изменения.'],
       meta: 'SLA · инциденты · изменения · 16 работ',
       path: '/stands/ops/',
@@ -208,9 +208,9 @@ const variants = [
   {
     svg: 'og-office.svg', png: 'og-office.png',
     card: {
-      eyebrow: 'практика · ОфисПолис',
+      eyebrow: 'практика · Офисная лаборатория',
       accent: '#ffc266',
-      title: ['ОфисПолис:', 'документы и таблицы'],
+      title: ['Офисная лаборатория:', 'документы и таблицы'],
       lede: ['Десять работ бюро оператора ЭВМ:', 'Writer, Calc, Impress и Base.'],
       meta: 'Writer · Calc · Impress · Base · 10 работ',
       path: '/stands/office/',

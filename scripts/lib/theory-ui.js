@@ -4,28 +4,28 @@ const { esc, escAttr, truncate } = require('./theory-markdown');
 
 const DIRECTIONS = {
   seti: {
-    key: 'seti', name: 'СетьПолис', tone: 'steel',
+    key: 'seti', name: 'Сетевая лаборатория', tone: 'steel',
     label: 'Сеть изнутри',
     kicker: 'направление · сеть изнутри',
     intro: 'Адресация, коммутация, маршрутизация, службы и документирование сети.',
     lede: 'Восемь тем о сети изнутри: от 32 бит IPv4 и VLAN до маршрутизации, DHCP, DNS, SSH и проекта ЛВС. В каждой теме — определение, история, пример с числами, частые ошибки и источники.',
-    practice: '/stands/setpolis.html', practiceLabel: 'Практика СетьПолиса'
+    practice: '/stands/setpolis.html', practiceLabel: 'Практика Сетевой лаборатории'
   },
   ofis: {
-    key: 'ofis', name: 'ОфисПолис', tone: 'clay',
+    key: 'ofis', name: 'Офисная лаборатория', tone: 'clay',
     label: 'Документы и данные',
     kicker: 'направление · рабочее место',
     intro: 'Документы, таблицы, графики, презентации, схемы, базы данных и простой сайт.',
     lede: 'Десять тем о цифровом рабочем месте: от стилей и оглавления в Word до таблиц, диаграмм, презентаций, баз данных и своего сайта. С примерами, таблицами и проверкой понимания.',
-    practice: '/stands/office/index.html', practiceLabel: 'Практика ОфисПолиса'
+    practice: '/stands/office/index.html', practiceLabel: 'Практика Офисной лаборатории'
   },
   ops: {
-    key: 'ops', name: 'ДатаПолис', tone: 'plum',
+    key: 'ops', name: 'Серверная лаборатория', tone: 'plum',
     label: 'Эксплуатация и дежурства',
     kicker: 'направление · эксплуатация',
     intro: 'Серверы, домен, сервисы, мониторинг, резерв, журналы и инциденты.',
     lede: 'Шестнадцать тем об эксплуатации: ALT Server и Windows Server, домен и Samba, DNS и NTP, NFS, веб-стек, удалённый доступ, мониторинг, резервное копирование и запуск сервиса под ключ.',
-    practice: '/stands/ops/index.html', practiceLabel: 'Практика ДатаПолиса'
+    practice: '/stands/ops/index.html', practiceLabel: 'Практика Серверной лаборатории'
   },
   ai: {
     key: 'ai', name: 'ИИ-лаборатория', tone: 'olive',

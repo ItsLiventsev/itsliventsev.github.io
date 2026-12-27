@@ -46,10 +46,10 @@ const knowledgePages = contentPages.filter(file => (file === 'blog/topics.html'
   || /^blog\/topics\/[a-z-]+\.html$/.test(file) || /^blog\/[a-z0-9-]+\.html$/.test(file))
   && file !== 'blog/materials.html');
 const feedSubpages = contentPages.filter(file => file.startsWith('feed/'));
-ok(contentPages.length === 137 + feedSubpages.length + knowledgePages.length + materialPages.length,
-  'ожидалось ' + (137 + feedSubpages.length + knowledgePages.length + materialPages.length)
+ok(contentPages.length === 138 + feedSubpages.length + knowledgePages.length + materialPages.length,
+  'ожидалось ' + (138 + feedSubpages.length + knowledgePages.length + materialPages.length)
   + ' контентных HTML-страниц, получено ' + contentPages.length);
-ok(stands.length === 62, 'ожидалось 62 учебных маршрута, получено ' + stands.length);
+ok(stands.length === 63, 'ожидалось 63 учебных маршрута, получено ' + stands.length);
 ok(exists('assets/offline.html'), 'нет автономной страницы для офлайн-перехода');
 
 /* Лента не должна показывать редирект-заглушки: их файлы живут, чтобы старый
@@ -102,9 +102,9 @@ const isArchiveV19 = file.startsWith('archive/') && source.includes('/assets/hom
 const isAdminV19 = file === 'admin.html' && source.includes('/assets/home-v19.css') && source.includes('/assets/admin-v19.css');
   /* «О себе» и «Архив» переехали на язык главной: home-v19.css + about-v19.css, своя шапка hn-header без shell.js. */
   const isAboutV19 = ['about.html', 'archive.html'].includes(file) && source.includes('/assets/home-v19.css');
-  /* Хабы учебных вселенных v27 живут на языке главной: home-v19.css + course.css, своя шапка hn-header без shell.js. */
+  /* Хабы учебных направлений v27 живут на языке главной: home-v19.css + course.css, своя шапка hn-header без shell.js. */
   const HN_WORK_PAGES = ['stands/lab-ios-basics.html', 'stands/lab-alt-basics.html', 'stands/lab-ip-subnet.html', 'stands/lab-cabling.html', 'stands/switch-ovs.html', 'stands/lab-vlan-cisco.html', 'stands/lab-intervlan.html', 'stands/lab-static-cisco.html', 'stands/lab-frr.html', 'stands/lab-nat-firewall.html', 'stands/dhcp-alt.html', 'stands/lab-ssh-sudo.html', 'stands/lab-dns-bind.html', 'stands/lab-netdoc.html', 'stands/lab-final.html', 'stands/office/office-docs.html', 'stands/office/office-scan.html', 'stands/office/office-sheets.html', 'stands/office/office-charts.html', 'stands/office/office-slides.html', 'stands/office/office-animation.html', 'stands/office/office-draw.html', 'stands/office/office-db.html', 'stands/office/office-monitor.html', 'stands/office/office-web.html', 'stands/ops/ops-install-alt.html', 'stands/ops/ops-install-win.html', 'stands/ops/ops-inventory.html', 'stands/ops/ops-samba-ad.html', 'stands/ops/ops-win-ad.html', 'stands/ops/ops-domain-join.html', 'stands/ops/ops-dns-time.html', 'stands/ops/ops-files.html', 'stands/ops/ops-web.html', 'stands/ops/ops-remote.html', 'stands/ops/ops-monitor.html', 'stands/ops/ops-backup.html', 'stands/ops/ops-log-audit.html', 'stands/ops/ops-net-tshoot.html', 'stands/ops/ops-security-change.html', 'stands/ops/ops-final.html'];
-  const isHubV27 = ['stands/index.html', 'stands/setpolis.html', 'stands/office/index.html', 'stands/ops/index.html', 'stands/methodology.html', 'stands/ai/index.html', 'stands/ai/m01-01.html', 'stands/ai/m01-02.html', 'stands/ai/m01-03.html', 'stands/ai/m02-01.html', 'stands/ai/m02-02.html', 'stands/ai/m03-01.html', 'stands/ai/m03-02.html', 'stands/ai/m03-03.html'].concat(HN_WORK_PAGES).includes(file) && source.includes('/assets/home-v19.css');
+  const isHubV27 = ['stands/index.html', 'stands/setpolis.html', 'stands/office/index.html', 'stands/ops/index.html', 'stands/methodology.html', 'stands/ai/index.html', 'stands/ai/m01-01.html', 'stands/ai/m01-02.html', 'stands/ai/m01-03.html', 'stands/ai/m02-01.html', 'stands/ai/m02-02.html', 'stands/ai/m03-01.html', 'stands/ai/m03-02.html', 'stands/ai/m03-03.html', 'stands/netlab/index.html'].concat(HN_WORK_PAGES).includes(file) && source.includes('/assets/home-v19.css');
   if (isHomeV19) {
     ok(source.includes('/assets/home-v19.css'), 'index.html: не подключён слой главной home-v19.css');
     ok(read('assets/home-v19.css').includes('--hn-'), 'home-v19.css: нет собственных токенов главной (--hn-*)');
@@ -388,7 +388,7 @@ ok((read('projects.html').match(/data-catalog-group/g) || []).length === 3, 'pro
   ok(!exists('blog/graph.html') && !exists('blog/materials.html'), 'удалённые страницы базы знаний не должны вернуться');
   ok(!exists('its.html') && !exists('media'), 'медиараздел удалён и не должен вернуться');
   const process = read('stands/setpolis.html');
-  ok(process.includes('class="st-process"') && (process.match(/class="st-process-card"/g) || []).length === 4, 'СетьПолис: четыре этапа работы должны быть карточками');
+  ok(process.includes('class="st-process"') && (process.match(/class="st-process-card"/g) || []).length === 4, 'Сетевая лаборатория: четыре этапа работы должны быть карточками');
 }
 
 /* ── страницы-кейсы собраны по одному шаблону ──
@@ -609,7 +609,7 @@ for (const href of ['netsys_trainer', 'articles.html#materials', 'buildin.ai', '
   ok(home.includes(href), 'главная: потеряна ссылка ' + href);
 }
 ok(home.includes('Студентам') && home.includes('Преподавателям'), 'главная: блок «Студентам и преподавателям» потерял одну из ролей');
-ok(read('stands/index.html').includes('<h1') && (read('stands/index.html').includes('Два направления') || read('stands/index.html').includes('Три самостоятельные практики')), 'каталог пространств потерял заголовок или вводную');
+ok(read('stands/index.html').includes('<h1') && (read('stands/index.html').includes('Три направления') || read('stands/index.html').includes('Три самостоятельные практики')), 'каталог пространств потерял заголовок или вводную');
 ok(read('projects.html').includes('data-catalog-list'), 'projects.html: нет каталога карточек');
 ok(read('projects.html').includes('data-catalog-status') && read('feed.html').includes('data-feed-status'), 'каталог или лента без области статуса фильтра');
 ok(read('faq.html').includes('01 · С чего начать'), 'FAQ потерял нумерованные разделы');
@@ -638,7 +638,7 @@ ok(read('faq.html').includes('01 · С чего начать'), 'FAQ потер�
   ok(faq.includes('id="faq-filter"') && faq.includes('assets/faq.js'), 'справка: пропал фильтр вопросов или его скрипт');
 }
 ok(read('archive.html').includes('Учебные программы и методика') && read('archive.html').includes('поз.'), 'архив должен сохранять категории и счётчики позиций');
-ok(read('sitemap.html').includes('map-group') && read('sitemap.html').includes('учебные вселенные'), 'карта сайта потеряла группы');
+ok(read('sitemap.html').includes('map-group') && read('sitemap.html').toLowerCase().includes('учебные направления'), 'карта сайта потеряла группы');
 ok(read('404.html').includes('not-found'), 'страница 404 не оформлена');
 ok(!exists('agent-plan.html'), 'внутренняя служебная страница плана не должна публиковаться');
 
@@ -650,8 +650,8 @@ ok(['feed-editor', 'feed-form', 'feed-preview', 'feed-import', 'feed-export', 'f
 ok(admin.includes('FEED_PATH') && admin.includes('assets/data/feed.json') && admin.includes('saveFeedRepo') && admin.includes('feed-export') && admin.includes('feed-import') && admin.includes('feed-preview'), 'admin.js: нет логики редактора feed.json');
 ok(adminHtml.includes('prefers-color-scheme'), 'админка: тема не наследует системную настройку');
 const office = read('scripts/build-office.js');
-ok(!/assets\/(?:tokens|base|pages|home)\.css|assets\/(?:shell|search|knowledge)\.js/.test(office), 'генератор ОфисПолиса ссылается на удалённые слои');
-ok(office.includes('home-v19.css') && office.includes('home-v19.js') && office.includes('prefers-color-scheme'), 'генератор ОфисПолиса должен использовать активные слои и системную тему');
+ok(!/assets\/(?:tokens|base|pages|home)\.css|assets\/(?:shell|search|knowledge)\.js/.test(office), 'генератор Офисной лаборатории ссылается на удалённые слои');
+ok(office.includes('home-v19.css') && office.includes('home-v19.js') && office.includes('prefers-color-scheme'), 'генератор Офисной лаборатории должен использовать активные слои и системную тему');
 const sw = read('sw.js');
 ok(sw.includes('/assets/home-v19.css') && sw.includes('/assets/offline.html') && !sw.includes('/assets/shell.js') && !sw.includes('/assets/search-index.json'), 'service worker кэширует только ядро офлайн-оболочки');
 

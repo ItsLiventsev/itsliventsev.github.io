@@ -1,5 +1,5 @@
 /* ==========================================================================
-   itsliventsev · course.css — practice spaces (СетьПолис, ОфисПолис, ДатаПолис)
+   itsliventsev · course.css — practice spaces (Сетевая лаборатория, Офисная лаборатория, Серверная лаборатория)
    The three learning universes run their own engines. This layer themes the
    markup they produce through semantic hooks that shell.js attaches
    (data-ws-*) plus a small, documented set of content hooks (.lab-*, .flat-*,
@@ -384,7 +384,7 @@ button:disabled, [aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
 
 .flat-input:focus-visible, .flat-form input:focus-visible { box-shadow: var(--u-focus); outline: none; }
 
-/* Mascot picker (СетьПолис) */
+/* Mascot picker (Сетевая лаборатория) */
 .mascot-picker, [data-ws-mascot-host] { display: flex; flex-wrap: wrap; gap: var(--u-s2); }
 
 .mascot-opt, [data-ws-mascot-picker] {
@@ -619,7 +619,7 @@ pre, .term-screen {
 
 [data-ws-disclosure][open] > summary::after { content: " −"; }
 
-/* ——— СетьПолис cabinet: id card, quests, roadmap, greeting ——— */
+/* ——— Сетевая лаборатория cabinet: id card, quests, roadmap, greeting ——— */
 [data-ws-profile-gate], [data-ws-profile-form] {
   padding: var(--u-s5);
   border: 1px solid var(--u-line-strong);
@@ -998,7 +998,7 @@ pre, .term-screen {
    просто не имели правил и текст шёл браузерным дефолтом.
    ========================================================================== */
 
-/* ——— Карточка профиля в кабинете вселенной ——— */
+/* ——— Карточка профиля в кабинете направления ——— */
 .id-card-top {
   display: flex;
   align-items: center;
@@ -1042,7 +1042,7 @@ pre, .term-screen {
 
 .id-stats > .id-collapse { grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
-/* Плитка метрики одна на все три вселенные: профиль (.id-stat) и панели
+/* Плитка метрики одна на все три направления: профиль (.id-stat) и панели
    бюро (.sla-stat) раньше расходились по рамке, отступам и кеглю. */
 .id-stat,
 .sla-stat {
@@ -2317,7 +2317,7 @@ details[open] .skills-summary-chevron { transform: rotate(90deg); }
 .st-mt-2 { margin-block-start: var(--u-s2); }
 
 /* ==========================================================================
-   20. ХАБЫ ВСЕЛЕННЫХ · приветствие, роадмап, квесты, показатели
+   20. ХАБЫ НАПРАВЛЕНИЙ · приветствие, роадмап, квесты, показатели
    ========================================================================== */
 .greet-card {
   display: flex;
@@ -2930,7 +2930,7 @@ details[open] .skills-summary-chevron { transform: rotate(90deg); }
   .rw-io-label { flex: 1 1 100%; margin-block-end: 2px; }
   .rw-io-btn { flex: 1 1 auto; justify-content: center; }
 
-/* ——— Лента роли смены в кабинете ДатаПолиса ———
+/* ——— Лента роли смены в кабинете Серверной лаборатории ———
    .role-ribbon был оформлен как крошечная метка, хотя внутри лежит заголовок,
    название роли, пояснение и кнопка ротации — текст склеивался в одну строку. */
 }
@@ -2971,7 +2971,7 @@ details[open] .skills-summary-chevron { transform: rotate(90deg); }
 
 .role-ribbon .flat-btn { margin-inline-start: auto; }
 
-/* ——— Kanban доски заявок ДатаПолиса ———
+/* ——— Kanban доски заявок Серверной лаборатории ———
    .ops-board собирался из JS: колонки «открыты / в работе / закрыты» и мини-тикеты
    шли стопкой без рамок, а счётчик слипался с заголовком колонки. */
 .ops-board {
@@ -3168,7 +3168,7 @@ details[open] .skills-summary-chevron { transform: rotate(90deg); }
   .std-claim { grid-template-columns: minmax(0, 1fr) auto; }
   .std-claim > .mono { grid-column: 1 / -1; }
 
-/* ——— Операции экипажа ДатаПолиса (crew-ops) ———
+/* ——— Операции экипажа Серверной лаборатории (crew-ops) ———
    ops-hub.js собирает карточки операций, чек-листы и составов из JS:
    правил для .ops-co* / .ops-role-* / .ops-steps не было вовсе, поэтому
    чек-листы шли дефолтными чекбоксами, а поле состава — голым input. */
@@ -3450,7 +3450,7 @@ details[open] .skills-summary-chevron { transform: rotate(90deg); }
 
 .lg-rv-of { font-family: var(--u-font-ui); font-size: var(--u-fs-sm); color: var(--u-muted); }
 
-/* ——— Тикет, runbook и postmortem в лабораторных ДатаПолиса ———
+/* ——— Тикет, runbook и postmortem в лабораторных Серверной лаборатории ———
    ops-kit.js собирает блоки из JS: у .ticket-*, .runbook-*, .rca-* и .rs-num
    не было ни одного правила, поэтому SLA-строка, статус тикета и поля разбора
    выходили текстом подряд без структуры. */
@@ -4457,7 +4457,7 @@ body.hn.hub-page .feed-note { font-size: 13px; color: var(--hn-muted); }
 
 body.hn.hub-page .ui-icon { width: 18px; height: 18px; vertical-align: middle; }
 
-/* ——— v28 · кабинет учебной вселенной в языке главной ———
+/* ——— v28 · кабинет учебного направления в языке главной ———
    Легаси-блоки кабинета (программа, форма пропуска, метрики, роадмап,
    лента, обмен кодами, каталог) сведены к одной сетке, одной шкале и
    одним отступам. Числа — табличные, лента — строки с бейджем, текстом
@@ -4707,7 +4707,7 @@ body.hn.hub-page .flat-badge.is-run { border-color: var(--hn-tone); color: var(-
 
 body.hn.hub-page .flat-badge.is-ready { border-color: var(--hn-green); background: var(--hn-green-soft); color: var(--hn-green); }
 
-/* Доска заявок и роли (ДатаПолис) */
+/* Доска заявок и роли (Серверная лаборатория) */
 body.hn.hub-page .ops-board { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: start; }
 
 body.hn.hub-page .ops-column { display: grid; gap: 8px; align-content: start; padding: 10px; border: 1px solid var(--hn-line); border-radius: var(--hn-r-md); background: var(--hn-sunk); }
@@ -4843,7 +4843,7 @@ body.hn.hub-page .stand-catalog-note { margin: 0; padding: 0 20px 16px; font-siz
   body.hn.hub-page .hub-rules li { grid-template-columns: 56px minmax(0, 1fr); }
 
 /* ——— v29 · внутренние страницы работ в языке главной ———
-   Каркас страниц лабораторных (СетьПолис, ОфисПолис, ДатаПолис): шапка и
+   Каркас страниц лабораторных (Сетевая лаборатория, Офисная лаборатория, Серверная лаборатория): шапка и
    подвал как у хабов, герой-карточка, профиль-строка, статический контент
    работы (бриф, теория, шпаргалка, бэклог, тест) и интерактив движка на
    одной сетке и одной типографической шкале. */

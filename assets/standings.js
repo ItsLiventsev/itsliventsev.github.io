@@ -158,7 +158,7 @@
     }).join('') + '</ul>';
   }
 
-  /* Каталоги наград вселенных: движок биржи — первоисточник, карта — фолбэк */
+  /* Каталоги наград направлений: движок биржи — первоисточник, карта — фолбэк */
   var OFFICE_REWARD_TITLES = {
     'template-kit': 'шаблон-помощник', 'mentor-hint': 'подсказка наставника',
     'deadline-plus': '+1 день на работу спринта', 'point-wipe': 'не ставить точку',
@@ -168,11 +168,11 @@
   function officeRewardTitle(id) {
     return (root.OFFICE && OFFICE.REWARDS_OFFICE && OFFICE.REWARDS_OFFICE[id] && OFFICE.REWARDS_OFFICE[id].title) || OFFICE_REWARD_TITLES[id] || id;
   }
-  /* Ордера ОфисПолиса (snap.office.claims): решения преподавателя по бирже бюро */
+  /* Ордера Офисной лаборатории (snap.office.claims): решения преподавателя по бирже бюро */
   function officeClaimsList(snap) {
     var office = snap && snap.office;
     var rows = (office && office.claims) || [];
-    if (!rows.length) return '<p class="std-empty-hint">ордеров ОфисПолиса ещё не было — обменяйте неткоины бюро на <a href="office/rewards.html">бирже ОфисПолиса</a>.</p>';
+    if (!rows.length) return '<p class="std-empty-hint">ордеров Офисной лаборатории ещё не было — обменяйте неткоины бюро на <a href="office/rewards.html">бирже Офисной лаборатории</a>.</p>';
     return '<ul class="std-claims">' + rows.map(function (c) {
       var cls = c.status === 'approved' ? 'is-ok' : c.status === 'rejected' ? 'is-bad' : 'is-wait';
       var label = c.status === 'approved' ? 'выдано' : c.status === 'rejected' ? 'отклонено' : c.status === 'refunded' ? 'возвращено' : 'ждёт подтверждения';
@@ -182,11 +182,11 @@
     }).join('') + '</ul>';
   }
 
-  /* Ордера ДатаПолиса (snap.datapolis.claims): решения преподавателя по бирже эксплуатации */
+  /* Ордера Серверной лаборатории (snap.datapolis.claims): решения преподавателя по бирже эксплуатации */
   function datapolisClaimsList(snap) {
     var dp = snap && snap.datapolis;
     var rows = (dp && dp.claims) || [];
-    if (!rows.length) return '<p class="std-empty-hint">ордеров ДатаПолиса ещё не было — обменяйте неткоины эксплуатации на <a href="ops/rewards.html">бирже ДатаПолиса</a>.</p>';
+    if (!rows.length) return '<p class="std-empty-hint">ордеров Серверной лаборатории ещё не было — обменяйте неткоины эксплуатации на <a href="ops/rewards.html">бирже Серверной лаборатории</a>.</p>';
     var titles = {
       'ticket-pick': 'первый выбор заявки', 'mentor-hint': 'подсказка наставника',
       'deadline-plus': '+1 день на задачу спринта', 'point-wipe': 'не ставить точку',
@@ -205,7 +205,7 @@
     }).join('') + '</ul>';
   }
 
-  /* Экипажи ДатаПолиса: очки команд и проведённые операции (snap.datapolis) */
+  /* Экипажи Серверной лаборатории: очки команд и проведённые операции (snap.datapolis) */
   function opsCrewsTable(snap) {
     var dp = snap && snap.datapolis;
     if (!dp || !dp.crews || !dp.crews.length) return '';
@@ -229,7 +229,7 @@
           '<td class="std-col-bar"><span class="std-bar" aria-hidden="true"><span class="std-bar-fill" data-ws-value="' + (num(c.points) / max * 100).toFixed(1) + '"></span></span></td>' +
           '</tr>';
       }).join('') + '</tbody></table></div>';
-    return '<p class="list-lead"><strong>экипажи ДатаПолиса · очки за операции</strong></p>' + table + opsLine;
+    return '<p class="list-lead"><strong>экипажи Серверной лаборатории · очки за операции</strong></p>' + table + opsLine;
   }
 
   /* Декларативные блоки: <div data-standings="tribes|members|claims" data-standings-limit="10"></div> */

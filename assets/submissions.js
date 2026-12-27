@@ -442,7 +442,7 @@
     }).join('');
   }
 
-  /* ----------------------------- Ордера ДатаПолиса (ops-бандлы) ----------------------------- */
+  /* ----------------------------- Ордера Серверной лаборатории (ops-бандлы) ----------------------------- */
   var OPS_REWARD_TITLES = {
     'ticket-pick': 'первый выбор заявки', 'mentor-hint': 'подсказка наставника',
     'deadline-plus': '+1 день на задачу спринта', 'point-wipe': 'не ставить точку',
@@ -480,7 +480,7 @@
     }).join('');
   }
 
-  /* ----------------------------- Ордера ОфисПолиса (office-бандлы) ----------------------------- */
+  /* ----------------------------- Ордера Офисной лаборатории (office-бандлы) ----------------------------- */
   var OFFICE_REWARD_TITLES = {
     'template-kit': 'шаблон-помощник', 'mentor-hint': 'подсказка наставника',
     'deadline-plus': '+1 день на работу спринта', 'point-wipe': 'не ставить точку',
@@ -526,8 +526,8 @@
     var btn = $('standings-publish');
     btn.disabled = true;
     var snapshot = L().standingsSnapshot();
-    /* Прогресс ДатаПолиса (экипажи и операции) попадает в тот же стенд,
-       если преподаватель входил в кабинет этой вселенной в этом браузере. */
+    /* Прогресс Серверной лаборатории (экипажи и операции) попадает в тот же стенд,
+       если преподаватель входил в кабинет этой направления в этом браузере. */
     if (window.OPS && OPS.crewsSnapshot) {
       var dp = OPS.crewsSnapshot();
       if (dp.crews.length || dp.members.length) snapshot.datapolis = dp;
@@ -539,8 +539,8 @@
     }
     putJson('standings', 'standings.json', snapshot, 'стенд лиги: рейтинг и ордера (без персональных данных)')
       .then(function () {
-        status('Стенд опубликован: СетьПолис ' + snapshot.setpolis.members.length + ' участников, ' +
-          snapshot.claims.length + ' ордеров' + (snapshot.datapolis ? ', ДатаПолис: ' + snapshot.datapolis.crews.length + ' экипажей' : '') +
+        status('Стенд опубликован: Сетевая лаборатория ' + snapshot.setpolis.members.length + ' участников, ' +
+          snapshot.claims.length + ' ордеров' + (snapshot.datapolis ? ', Серверная лаборатория: ' + snapshot.datapolis.crews.length + ' экипажей' : '') +
           ' — группа видит рейтинг на страницах лиги, команд и биржи');
         renderClaims();
       })
@@ -602,7 +602,7 @@
           else submissions.push(item);
         });
         if (officeBundles.length) {
-          if (!F()) { errors.push('Office-бандлы доступны после входа в бюро ОфисПолиса в этом браузере'); }
+          if (!F()) { errors.push('Office-бандлы доступны после входа в бюро Офисной лаборатории в этом браузере'); }
           else {
             var offReport = { ledger: 0, claims: 0 };
             officeBundles.forEach(function (b) {
@@ -616,7 +616,7 @@
           }
         }
         if (opsBundles.length) {
-          if (!O()) { errors.push('Ops-бандлы доступны после входа в кабинет ДатаПолиса в этом браузере'); }
+          if (!O()) { errors.push('Ops-бандлы доступны после входа в кабинет Серверной лаборатории в этом браузере'); }
           else {
             var opsReport = { ledger: 0, claims: 0 };
             opsBundles.forEach(function (b) {
@@ -691,12 +691,12 @@
       if (noId && L()) { L().setClaimStatus(noId, 'rejected'); renderClaims(); status('Ордер отклонён: студент вернёт монеты кнопкой на бирже'); }
       var oOk = e.target.getAttribute && e.target.getAttribute('data-oclm-ok');
       var oNo = e.target.getAttribute && e.target.getAttribute('data-oclm-no');
-      if (oOk && O()) { O().setOpsClaimStatus(oOk, 'approved'); renderOpsClaims(); status('Ордер ДатаПолиса подтверждён: выдайте привилегию и опубликуйте стенд'); }
-      if (oNo && O()) { O().setOpsClaimStatus(oNo, 'rejected'); renderOpsClaims(); status('Ордер ДатаПолиса отклонён: студент вернёт монеты на бирже'); }
+      if (oOk && O()) { O().setOpsClaimStatus(oOk, 'approved'); renderOpsClaims(); status('Ордер Серверной лаборатории подтверждён: выдайте привилегию и опубликуйте стенд'); }
+      if (oNo && O()) { O().setOpsClaimStatus(oNo, 'rejected'); renderOpsClaims(); status('Ордер Серверной лаборатории отклонён: студент вернёт монеты на бирже'); }
       var fOk = e.target.getAttribute && e.target.getAttribute('data-fclm-ok');
       var fNo = e.target.getAttribute && e.target.getAttribute('data-fclm-no');
-      if (fOk && F()) { F().setClaimStatus(fOk, 'approved'); renderOfficeClaims(); status('Ордер ОфисПолиса подтверждён: выдайте привилегию и опубликуйте стенд'); }
-      if (fNo && F()) { F().setClaimStatus(fNo, 'rejected'); renderOfficeClaims(); status('Ордер ОфисПолиса отклонён: студент вернёт монеты на бирже'); }
+      if (fOk && F()) { F().setClaimStatus(fOk, 'approved'); renderOfficeClaims(); status('Ордер Офисной лаборатории подтверждён: выдайте привилегию и опубликуйте стенд'); }
+      if (fNo && F()) { F().setClaimStatus(fNo, 'rejected'); renderOfficeClaims(); status('Ордер Офисной лаборатории отклонён: студент вернёт монеты на бирже'); }
     });
 
     $('sub-search').addEventListener('input', function (e) { state.filterText = e.target.value; render(); });

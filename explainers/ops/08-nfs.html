@@ -80,8 +80,8 @@
   <div class="ex-readbar" aria-hidden="true"><i data-ex-progress></i></div>
   <section class="ex-hero ex-tone--plum hn-band--surface" id="top" aria-labelledby="ex-title">
   <div class="hn-wrap">
-    <nav class="ex-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/ops/index.html">ДатаПолис</a><span aria-hidden="true">/</span><span aria-current="page">Файловые сервисы NFS и права</span></nav>
-    <p class="hn-badge"><i aria-hidden="true"></i>теория · ДатаПолис · 02 Сделать</p>
+    <nav class="ex-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/ops/index.html">Серверная лаборатория</a><span aria-hidden="true">/</span><span aria-current="page">Файловые сервисы NFS и права</span></nav>
+    <p class="hn-badge"><i aria-hidden="true"></i>теория · Серверная лаборатория · 02 Сделать</p>
     <h1 class="ex-title" id="ex-title">Файловые сервисы NFS и права</h1>
     <p class="ex-lede">Общий файловый доступ между Linux-серверами (настраивается как NAS для соседей).</p>
     <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>2 ч по программе</li><li>≈ 6 мин чтения</li><li>8 источников</li></ul>
@@ -104,7 +104,7 @@
   <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
   <div class="ex-prose"><p>NFS (Network File System) разработала компания Sun Microsystems в <span class="ex-mark">1984</span> году, чтобы сотрудники могли работать с файлами на удалённых Unix-машинах так же, как с локальными. Первая версия (NFSv2) работала поверх протокола RPC и описывала операции простым набором запросов (чтение, запись, каталог, права). В <span class="ex-mark">1995</span> году вышла NFSv3 (<span class="ex-mark">RFC 1813</span>): появились 64-битные размеры файлов, асинхронные записи и более безопасная работа с правами; это долгоживущий стандарт, который и сегодня часто встречается в NAS.</p>
 <p>В <span class="ex-mark">2000</span> году Sun представила NFSv4 (<span class="ex-mark">RFC 3010</span>, затем <span class="ex-mark">RFC 3530</span> в <span class="ex-mark">2003</span>, <span class="ex-mark">RFC 7530</span> в <span class="ex-mark">2015</span>): главное изменение — отказ от вспомогательных служб вроде portmapper и отдельного mount-протокола. Всё работает через один TCP-порт <span class="ex-mark">2049</span>, а состояние соединения хранит сервер (leases, блокировки). NFSv4.1 (<span class="ex-mark">RFC 5661</span>, <span class="ex-mark">2010</span>) добавила параллельный доступ pNFS, а NFSv4.2 (<span class="ex-mark">RFC 7862</span>, <span class="ex-mark">2016</span>) — копирование на стороне сервера и разреженные файлы. В Linux NFS поддерживается ядром: серверная часть (<code>nfs-kernel-server</code> / <code>nfs-utils</code>) и клиент (<code>mount -t nfs</code>) входят в стандартные дистрибутивы.</p>
-<p>Проблема, которую NFS решает в ДатаПолисе: общий каталог между Linux-серверами без SMB. Но у NFS есть особенность, которая отличает его от SMB: <strong>права хранятся в виде числовых UID/GID</strong>, а не имён пользователей. Если на сервере у пользователя <code>ivan</code> UID 1001, а на клиенте UID 1001 — это <code>petr</code>, файлы «поедут» по владельцам. Поэтому в доменной среде права согласуют через LDAP (<span class="ex-mark">RFC 2307</span>), а в простой — через единые UID/GID или <code>all_squash</code>.</p></div>
+<p>Проблема, которую NFS решает в Серверной лаборатории: общий каталог между Linux-серверами без SMB. Но у NFS есть особенность, которая отличает его от SMB: <strong>права хранятся в виде числовых UID/GID</strong>, а не имён пользователей. Если на сервере у пользователя <code>ivan</code> UID 1001, а на клиенте UID 1001 — это <code>petr</code>, файлы «поедут» по владельцам. Поэтому в доменной среде права согласуют через LDAP (<span class="ex-mark">RFC 2307</span>), а в простой — через единые UID/GID или <code>all_squash</code>.</p></div>
 </section>
 <section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
   <h2 class="ex-panel-title" id="h-definition">Определение</h2>
@@ -213,7 +213,7 @@
 </section>
 <nav class="ex-pager" aria-label="Переход между темами">
   <a class="ex-pager-link" href="/explainers/ops/07-dns-vremja.html"><span class="ex-pager-k">← предыдущая тема</span><span class="ex-pager-t">DNS и синхронизация времени</span></a>
-  <a class="ex-pager-home" href="/explainers/ops/index.html"><span class="ex-pager-num">тема 8 из 16</span><span class="ex-pager-t">ДатаПолис</span></a>
+  <a class="ex-pager-home" href="/explainers/ops/index.html"><span class="ex-pager-num">тема 8 из 16</span><span class="ex-pager-t">Серверная лаборатория</span></a>
   <a class="ex-pager-link ex-pager-next" href="/explainers/ops/09-web-stack.html"><span class="ex-pager-k">следующая тема →</span><span class="ex-pager-t">Веб-стек, Docker и reverse proxy</span></a>
 </nav>
 <p class="ex-practice-cta"><a class="hn-btn hn-btn--ghost hn-btn--sm" href="/stands/ops/ops-files.html">Практика по теме <span aria-hidden="true">→</span></a></p>
@@ -267,6 +267,6 @@
 <script src="/assets/home-v19.js?v=9c714839" defer></script>
 <script src="/assets/theory.js?v=e44b96e0" defer></script>
 <script src="/assets/sw-register.js?v=a03dd543" defer></script>
-<script src="/assets/global-search.js?v=eff88f52" defer></script>
+<script src="/assets/global-search.js?v=bed2a0c3" defer></script>
 </body>
 </html>

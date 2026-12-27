@@ -1,5 +1,5 @@
 /* ==========================================================================
-   OFFICE KIT · движок практических работ вселенной «ОфисПолис»
+   OFFICE KIT · движок практических работ направления «Офисная лаборатория»
    Страница работы — статический HTML со встроенным JSON (#office-data).
    Рендерит бриф маскота, теорию с ИТ-сценариями, шпаргалку приложений
    (LibreOffice / Microsoft и горячие клавиши), чек-лист задач, контрольный
@@ -127,7 +127,7 @@
     function briefHtml() {
       var svg = window.MASCOTS ? MASCOTS.svg(cfg.mascot || 'fox', { size: 56, floating: true }) : '';
       return '<section class="lab-panel lab-brief"><div class="mc-speech"><div class="mc-speech-avatar">' + svg + '</div>' +
-        '<div class="mc-bubble"><p class="mc-who">' + esc(cfg.who || 'Бюро ОфисПолиса') + '</p><p class="mc-text">' + cfg.story + '</p></div></div></section>';
+        '<div class="mc-bubble"><p class="mc-who">' + esc(cfg.who || 'Бюро Офисной лаборатории') + '</p><p class="mc-text">' + cfg.story + '</p></div></div></section>';
     }
     function theoryHtml() {
       if (!cfg.theory || !cfg.theory.length) return '';

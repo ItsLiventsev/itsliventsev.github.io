@@ -104,14 +104,14 @@ class Extract(HTMLParser):
 
 def category_for(path):
     p = path.as_posix()
-    if p.startswith('explainers/seti/'): return 'Теория · СетьПолис'
-    if p.startswith('explainers/ofis/'): return 'Теория · ОфисПолис'
-    if p.startswith('explainers/ops/'): return 'Теория · ДатаПолис'
+    if p.startswith('explainers/seti/'): return 'Теория · Сетевая лаборатория'
+    if p.startswith('explainers/ofis/'): return 'Теория · Офисная лаборатория'
+    if p.startswith('explainers/ops/'): return 'Теория · Серверная лаборатория'
     if p.startswith('explainers/ai/'): return 'Теория · ИИ-лаборатория'
     if p in ('explainers/index.html', 'explainers.html'): return 'Теория'
-    if p.startswith('stands/office/'): return 'ОфисПолис · учебная практика'
-    if p.startswith('stands/ops/'): return 'ДатаПолис · учебная практика'
-    if p.startswith('stands/'): return 'СетьПолис · учебная практика'
+    if p.startswith('stands/office/'): return 'Офисная лаборатория · учебная практика'
+    if p.startswith('stands/ops/'): return 'Серверная лаборатория · учебная практика'
+    if p.startswith('stands/'): return 'Сетевая лаборатория · учебная практика'
     if p.startswith('archive/'): return 'База знаний · архив'
     if p.startswith('feed/'): return 'Лента'
     if p.startswith('articles/'): return 'Статьи'

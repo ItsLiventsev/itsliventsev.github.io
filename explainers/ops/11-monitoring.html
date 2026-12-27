@@ -80,8 +80,8 @@
   <div class="ex-readbar" aria-hidden="true"><i data-ex-progress></i></div>
   <section class="ex-hero ex-tone--plum hn-band--surface" id="top" aria-labelledby="ex-title">
   <div class="hn-wrap">
-    <nav class="ex-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/ops/index.html">ДатаПолис</a><span aria-hidden="true">/</span><span aria-current="page">Мониторинг, алерты и логи</span></nav>
-    <p class="hn-badge"><i aria-hidden="true"></i>теория · ДатаПолис · 03 Проверить</p>
+    <nav class="ex-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/ops/index.html">Серверная лаборатория</a><span aria-hidden="true">/</span><span aria-current="page">Мониторинг, алерты и логи</span></nav>
+    <p class="hn-badge"><i aria-hidden="true"></i>теория · Серверная лаборатория · 03 Проверить</p>
     <h1 class="ex-title" id="ex-title">Мониторинг, алерты и логи</h1>
     <p class="ex-lede">Видеть отказ до пользователя — оповещать, когда что-то упало.</p>
     <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>2 ч по программе</li><li>≈ 7 мин чтения</li><li>8 источников</li></ul>
@@ -104,7 +104,7 @@
   <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
   <div class="ex-prose"><p>Мониторинг инфраструктуры прошёл путь от «позвонить админу» до систем с миллионами метрик. В <span class="ex-mark">1999</span> году Итан Галстад (Ethan Galstad) выпустил <strong>Nagios</strong> — первый массовый open-source инструмент проверок доступности и алертов; в <span class="ex-mark">2005</span> году Алексей Владишев (Alexei Vladishev) создал <strong>Zabbix</strong>, добавивший агентский сбор метрик и базы данных. В <span class="ex-mark">2006</span>-м появился Graphite для временных рядов (TSDB). Все они хорошо отвечали на вопрос «жив ли сервер», но плохо хранили тысячи измерений с разными метками.</p>
 <p>Ответ на это дал <strong>Prometheus</strong>: его в <span class="ex-mark">2012</span> году начали делать в SoundCloud инженеры Юлиус Вольц (Julius Volz) и Бьёрн Рабенштайн (Björn Rabenstein), вдохновлённые системой Borgmon из Google. Prometheus предложил pull-модель (сервер сам опрашивает цели), многомерные метки (labels) и язык запросов PromQL. В <span class="ex-mark">2015</span> году проект открыли, в <span class="ex-mark">2016</span>-м он стал вторым проектом CNCF (после Kubernetes), а в августе <span class="ex-mark">2018</span> года — «выпускником» CNCF. Рядом выросли <strong>Alertmanager</strong> (маршрутизация и группировка алертов) и <strong>Node Exporter</strong> (системные метрики Linux). <strong>Grafana</strong> (Торкель Эдегор, Torkel Ödegaard, <span class="ex-mark">2014</span>) стала стандартом визуализации. Тогда же, в книге Google SRE (<span class="ex-mark">2016</span>), закрепились понятия SLI/SLO и «золотые сигналы» (задержка, трафик, ошибки, насыщение).</p>
-<p>Проблема, которую решает мониторинг в ДатаПолисе: обнаружить проблему раньше пользователя. Если диск заполнен на 95% или сервис не отвечает, нужно не «когда-нибудь», а за минуты получить алерт с понятным контекстом — и не утонуть в спаме ложных срабатываний.</p></div>
+<p>Проблема, которую решает мониторинг в Серверной лаборатории: обнаружить проблему раньше пользователя. Если диск заполнен на 95% или сервис не отвечает, нужно не «когда-нибудь», а за минуты получить алерт с понятным контекстом — и не утонуть в спаме ложных срабатываний.</p></div>
 </section>
 <section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
   <h2 class="ex-panel-title" id="h-definition">Определение</h2>
@@ -222,7 +222,7 @@ rule_files: ['alerts.yml']</code></pre>
 </section>
 <nav class="ex-pager" aria-label="Переход между темами">
   <a class="ex-pager-link" href="/explainers/ops/10-ssh-rdp.html"><span class="ex-pager-k">← предыдущая тема</span><span class="ex-pager-t">Удалённый доступ SSH и RDP</span></a>
-  <a class="ex-pager-home" href="/explainers/ops/index.html"><span class="ex-pager-num">тема 11 из 16</span><span class="ex-pager-t">ДатаПолис</span></a>
+  <a class="ex-pager-home" href="/explainers/ops/index.html"><span class="ex-pager-num">тема 11 из 16</span><span class="ex-pager-t">Серверная лаборатория</span></a>
   <a class="ex-pager-link ex-pager-next" href="/explainers/ops/12-rezerv.html"><span class="ex-pager-k">следующая тема →</span><span class="ex-pager-t">Резервное копирование</span></a>
 </nav>
 <p class="ex-practice-cta"><a class="hn-btn hn-btn--ghost hn-btn--sm" href="/stands/ops/ops-monitor.html">Практика по теме <span aria-hidden="true">→</span></a></p>
@@ -276,6 +276,6 @@ rule_files: ['alerts.yml']</code></pre>
 <script src="/assets/home-v19.js?v=9c714839" defer></script>
 <script src="/assets/theory.js?v=e44b96e0" defer></script>
 <script src="/assets/sw-register.js?v=a03dd543" defer></script>
-<script src="/assets/global-search.js?v=eff88f52" defer></script>
+<script src="/assets/global-search.js?v=bed2a0c3" defer></script>
 </body>
 </html>

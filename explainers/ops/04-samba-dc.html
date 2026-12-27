@@ -80,8 +80,8 @@
   <div class="ex-readbar" aria-hidden="true"><i data-ex-progress></i></div>
   <section class="ex-hero ex-tone--plum hn-band--surface" id="top" aria-labelledby="ex-title">
   <div class="hn-wrap">
-    <nav class="ex-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/ops/index.html">ДатаПолис</a><span aria-hidden="true">/</span><span aria-current="page">Samba DC · домен и учётные записи</span></nav>
-    <p class="hn-badge"><i aria-hidden="true"></i>теория · ДатаПолис · 02 Сделать</p>
+    <nav class="ex-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/ops/index.html">Серверная лаборатория</a><span aria-hidden="true">/</span><span aria-current="page">Samba DC · домен и учётные записи</span></nav>
+    <p class="hn-badge"><i aria-hidden="true"></i>теория · Серверная лаборатория · 02 Сделать</p>
     <h1 class="ex-title" id="ex-title">Samba DC · домен и учётные записи</h1>
     <p class="ex-lede">Разворачивать AD-совместимый домен на Linux. Это ядро доменной инфраструктуры — «Альт Домен».</p>
     <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>3 ч по программе</li><li>≈ 6 мин чтения</li><li>8 источников</li></ul>
@@ -110,7 +110,7 @@
   <h2 class="ex-panel-title" id="h-definition">Определение</h2>
   <div class="ex-prose"><p>Samba (подсистема <code>samba-dc</code>) поднимает Windows-совместимый домен AD: базу данных (SAM/LDAP), Kerberos KDC, DNS-зону, сервисы <code>smbd</code>, <code>winbind</code>, <code>nmbd</code>, <code>krb5-kdc</code>. Realm (область Kerberos) — DNS-имя домена, заглавными буквами; домен (workgroup) — короткое имя, обычно в верхнем регистре. Стандартный AD-порт-набор: 53 (DNS), 88 (Kerberos), 389 (LDAP), 445 (SMB).</p>
 <p>Разберём, что именно хранит контроллер. Каталог <code>sam.ldb</code> (формат LDB, надстройка над LDAP-данными) содержит объекты: пользователей, группы, компьютеры, подразделения, политики; он же служит хранилищем LDAP и SAM. <strong>KDC</strong> (Key Distribution Center) выдаёт билеты Kerberos — «удостоверения» для входа на клиентов и обращения к службам. <strong>DNS-зона</strong> домена нужна Kerberos и клиентам, чтобы находить DC по SRV-записям вида <code>_ldap._tcp.dc._msdcs.test.alt</code>. Служба <code>smbd</code> отвечает за SMB (файлы и печать), встроенный DNS — за разрешение имён, а <code>samba-tool</code> — единая утилита администрирования (пользователи, группы, домен, репликация, FSMO-роли).</p>
-<p>Границы: Samba DC — это не Windows Server, но совместимый с AD контроллер. Часть возможностей Windows (например, некоторые расширения схемы, специфические GPO) может работать не в полном объёме — перед внедрением проверяется сценарий. Для ДатаПолиса выбираем <code>--dns-backend=SAMBA_INTERNAL</code> (встроенный DNS), чтобы не ставить BIND, и <code>--use-rfc2307</code>, чтобы хранить в LDAP атрибуты Unix (UID/GID) — это пригодится для NFS (Работа 08) и единого входа.</p></div>
+<p>Границы: Samba DC — это не Windows Server, но совместимый с AD контроллер. Часть возможностей Windows (например, некоторые расширения схемы, специфические GPO) может работать не в полном объёме — перед внедрением проверяется сценарий. Для Серверной лаборатории выбираем <code>--dns-backend=SAMBA_INTERNAL</code> (встроенный DNS), чтобы не ставить BIND, и <code>--use-rfc2307</code>, чтобы хранить в LDAP атрибуты Unix (UID/GID) — это пригодится для NFS (Работа 08) и единого входа.</p></div>
 </section>
 <div class="ex-microcheck">
   <p class="ex-eyebrow">микропроверка</p>
@@ -221,7 +221,7 @@
 </section>
 <nav class="ex-pager" aria-label="Переход между темами">
   <a class="ex-pager-link" href="/explainers/ops/03-inventarizatsiya.html"><span class="ex-pager-k">← предыдущая тема</span><span class="ex-pager-t">Инвентаризация и сервисный каталог</span></a>
-  <a class="ex-pager-home" href="/explainers/ops/index.html"><span class="ex-pager-num">тема 4 из 16</span><span class="ex-pager-t">ДатаПолис</span></a>
+  <a class="ex-pager-home" href="/explainers/ops/index.html"><span class="ex-pager-num">тема 4 из 16</span><span class="ex-pager-t">Серверная лаборатория</span></a>
   <a class="ex-pager-link ex-pager-next" href="/explainers/ops/05-windows-ad.html"><span class="ex-pager-k">следующая тема →</span><span class="ex-pager-t">Windows AD · подразделения и политики</span></a>
 </nav>
 <p class="ex-practice-cta"><a class="hn-btn hn-btn--ghost hn-btn--sm" href="/stands/ops/ops-samba-ad.html">Практика по теме <span aria-hidden="true">→</span></a></p>
@@ -275,6 +275,6 @@
 <script src="/assets/home-v19.js?v=9c714839" defer></script>
 <script src="/assets/theory.js?v=e44b96e0" defer></script>
 <script src="/assets/sw-register.js?v=a03dd543" defer></script>
-<script src="/assets/global-search.js?v=eff88f52" defer></script>
+<script src="/assets/global-search.js?v=bed2a0c3" defer></script>
 </body>
 </html>
