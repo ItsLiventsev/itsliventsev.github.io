@@ -552,7 +552,8 @@ html[data-theme="dark"] .hn-theme .hn-icon-moon { display: none; }
   text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px;
 }
 .hn-quiz-result-link:hover { text-decoration-color: var(--hn-ink); }
-.hn-quiz-noscript { margin-top: 12px; font-size: 13px; color: var(--hn-muted); }\n\n/* ——— Два направления: левая колонка — пространства в столбец, правая — треки ИИ ——— */
+.hn-quiz-noscript { margin-top: 12px; font-size: 13px; color: var(--hn-muted); }
+/* ——— Два направления: левая колонка — пространства в столбец, правая — треки ИИ ——— */
 .hn-dirs {
   display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   gap: 16px; align-items: stretch;
@@ -878,15 +879,13 @@ button.hn-chip[aria-pressed="true"] { background: var(--hn-ink); border-color: v
 }
 @media (prefers-reduced-motion: reduce) {
   body.hn *, body.hn *::before, body.hn *::after {
-    transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-delay: 0s !important; scroll-behavior: auto !important;
   }
 }
 
 /* ——— Адаптивность ——— */
-@media (max-width: 1120px) {
-  .hn-brand small { display: none; }
-}
 @media (max-width: 1020px) {
+  .hn-header-inner { grid-template-columns: minmax(0, 1fr) auto; }
   .hn-nav { display: none; }
   .hn-menu-btn { display: inline-flex; }
   .hn-header .hn-header-cta { display: none; }
@@ -906,7 +905,8 @@ button.hn-chip[aria-pressed="true"] { background: var(--hn-ink); border-color: v
 @media (max-width: 900px) {
   .hn-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 760px) {\n\n  .hn-head { align-items: flex-start; }
+@media (max-width: 760px) {
+  .hn-head { align-items: flex-start; }
 }
 @media (max-width: 640px) {
   .hn-dir-head { grid-template-columns: auto minmax(0, 1fr); }
@@ -926,7 +926,8 @@ button.hn-chip[aria-pressed="true"] { background: var(--hn-ink); border-color: v
   .hn-steps { grid-template-columns: minmax(0, 1fr); }
   .hn-footer-grid { grid-template-columns: minmax(0, 1fr); }
   .hn-quiz-options .hn-quiz-opt { min-height: 52px; }
-}\n\n/* ─── Сервисные страницы: 404, офлайн, карта сайта ─── */
+}
+/* ─── Сервисные страницы: 404, офлайн, карта сайта ─── */
 body.hn.service-page { background: var(--hn-bg); }
 body.hn.service-page .service-hero { padding-block: clamp(28px, 5vw, 64px) clamp(20px, 3vw, 36px); }
 body.hn.service-page .service-code { margin: 16px 0 0; font-family: var(--hn-font); font-size: clamp(2.75rem, 2rem + 3.2vw, 4rem); font-weight: 700; line-height: .95; letter-spacing: -0.06em; color: var(--hn-ink); }
@@ -947,7 +948,8 @@ body.hn.service-page .map-group a:hover { color: var(--hn-steel); }
 body.hn.service-page .map-group a span:first-child { font-size: 14.5px; font-weight: 600; }
 body.hn.service-page .map-group a span:last-child { color: var(--hn-muted); font-size: 12.5px; line-height: 1.4; }
 
-body.hn h1.hn-h2 { font-size: clamp(1.9rem, 1.35rem + 2vw, 2.75rem); line-height: 1.06; letter-spacing: -0.03em; }\n\n/* ── Заметки из архива на главной ── */
+body.hn h1.hn-h2 { font-size: clamp(1.9rem, 1.35rem + 2vw, 2.75rem); line-height: 1.06; letter-spacing: -0.03em; }
+/* ── Заметки из архива на главной ── */
 .hn-notes .hn-note-kind { flex: none; font-family: var(--hn-font); font-size: 12.5px; font-weight: 400; color: var(--hn-muted); white-space: nowrap; }
 .hn-header-all { display: inline-flex; align-items: center; min-height: 34px; padding: 0 10px; border-radius: 10px; font-size: 13px; font-weight: 500; color: var(--hn-muted); text-decoration: none; white-space: nowrap; transition: color .18s var(--hn-ease), background-color .18s var(--hn-ease); }
 .hn-header-all:hover { color: var(--hn-ink); background: var(--hn-sunk); }
