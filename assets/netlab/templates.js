@@ -13,17 +13,17 @@ export const TEMPLATES = [
   {
     id: 'demo2027-hq-br', label: TEMPLATE_LABEL, beta: true,
     short: 'HQ + BR', defaultName: TEMPLATE_LABEL + ' · HQ + BR',
-    desc: 'Полная схема из 9 устройств: ISP, HQ-RTR и BR-RTR (EcoRouter), HQ-SW и BR-SW (ALT + Open vSwitch), HQ-SRV, BR-SRV, HQ-CLI, BR-CLI. Настроены адресация, VLAN 100/200/999, GRE-туннель 10.10.10.0/30, OSPF с MD5, NAT и DHCP для HQ-CLI.'
+    desc: 'Полная схема из 9 устройств: ISP, HQ-RTR и BR-RTR (EcoRouter), HQ-SW и BR-SW (ALT + Open vSwitch), HQ-SRV, BR-SRV, HQ-CLI, BR-CLI. Настроены адресация, VLAN 100/200/999, GRE-туннель 10.10.10.0/30, OSPF с MD5, NAT, DHCP для HQ-CLI, DNS на HQ-SRV и SSH на порту 2027. Доступны 8 сценариев-заданий с автопроверкой.'
   },
   {
     id: 'demo2027-hq', label: TEMPLATE_LABEL, beta: true,
     short: 'Офис HQ', defaultName: TEMPLATE_LABEL + ' · Офис HQ',
-    desc: 'Офис HQ: HQ-RTR (EcoRouter), HQ-SW (Open vSwitch), HQ-SRV и HQ-CLI. Настроены VLAN 100/200/999, статические адреса, DHCP для VLAN 200, NAT и проброс портов 8080/2027; канал в сторону ISP и GRE настроены в конфигурации HQ-RTR.'
+    desc: 'Офис HQ: HQ-RTR (EcoRouter), HQ-SW (Open vSwitch), HQ-SRV и HQ-CLI. Настроены VLAN 100/200/999, статические адреса, DHCP для VLAN 200, NAT и проброс портов 8080/2027, DNS на HQ-SRV и SSH 2027; канал в сторону ISP и GRE настроены в конфигурации HQ-RTR. Доступны 8 сценариев-заданий с автопроверкой.'
   },
   {
     id: 'demo2027-br', label: TEMPLATE_LABEL, beta: true,
     short: 'Филиал BR', defaultName: TEMPLATE_LABEL + ' · Филиал BR',
-    desc: 'Филиал BR: BR-RTR (EcoRouter), BR-SW (Open vSwitch), BR-SRV и BR-CLI. Настроены LAN 192.168.0.0/24, NAT, проброс портов 8080/2027 и конфигурация GRE/OSPF для стыковки с HQ.'
+    desc: 'Филиал BR: BR-RTR (EcoRouter), BR-SW (Open vSwitch), BR-SRV и BR-CLI. Настроены LAN 192.168.0.0/28, NAT, проброс портов 8080/2027, SSH 2027 на BR-SRV и конфигурация GRE/OSPF для стыковки с HQ. Доступны сценарии-задания с автопроверкой.'
   }
 ];
 
@@ -53,12 +53,27 @@ function setAltHost(dev, fqdn, resolv) {
 }
 
 function enableSsh2027(dev) {
-  dev.cfg.fs['/etc/openssh/sshd_config'] = 'Port 2027\nPermitRootLogin yes\nBanner /etc/openssh/banner\n';
+  dev.cfg.fs['/etc/openssh/sshd_config'] = 'Port 2027\nAllowUsers sshuser\nMaxAuthTries 2\nPermitRootLogin no\nBanner /etc/openssh/banner\n';
   dev.cfg.fs['/etc/openssh/banner'] = 'Authorized access only\n';
+  dev.cfg.fs['/etc/sudoers.d/sshuser'] = 'sshuser ALL=(ALL:ALL) NOPASSWD: ALL\n';
   dev.cfg.services.sshd = { enabled: true, active: true };
   if (!dev.cfg.packages.includes('openssh-server')) dev.cfg.packages.push('openssh-server');
-  dev.cfg.users = [{ name: 'sshuser', uid: 2027, groups: ['wheel'] }];
-  dev.cfg.journal.push('systemd: enabled sshd (Port 2027)');
+  dev.cfg.users = [{ name: 'sshuser', uid: 2027, password: 'P@ssw0rd', groups: ['wheel'] }];
+  dev.cfg.journal.push('systemd: enabled sshd (Port 2027, AllowUsers sshuser, MaxAuthTries 2)');
+}
+
+function applyDns(dev) {
+  const fs = dev.cfg.fs;
+  fs['/etc/bind/options.conf'] = 'options {\n  directory "/var/lib/bind/etc";\n  listen-on port 53 { any; };\n  allow-query { any; };\n  recursion yes;\n  forwarders { 77.88.8.7; 77.88.8.3; };\n};\n' +
+    'zone "au-team.irpo" {\n  type master;\n  file "/var/lib/bind/etc/zone/au-team.irpo";\n};\n' +
+    'zone "100.168.192.in-addr.arpa" {\n  type master;\n  file "/var/lib/bind/etc/zone/100.168.192.in-addr.arpa";\n};\n' +
+    'zone "0.168.192.in-addr.arpa" {\n  type master;\n  file "/var/lib/bind/etc/zone/0.168.192.in-addr.arpa";\n};\n';
+  fs['/var/lib/bind/etc/zone/au-team.irpo'] = '$TTL 86400\n@ IN SOA ns.au-team.irpo. root.au-team.irpo. (\n  2027010101 ; serial\n  3600 ; refresh\n  900 ; retry\n  604800 ; expire\n  86400 ) ; minimum\n@ IN NS ns.au-team.irpo.\nns IN A 192.168.100.2\nhq-rtr IN A 192.168.100.1\nbr-rtr IN A 192.168.0.1\nbr-fw IN A 10.20.10.2\nhq-srv IN A 192.168.100.2\nhq-cli IN A 192.168.200.2\nbr-srv IN A 192.168.0.2\ndocker IN A 172.16.1.1\nweb IN A 172.16.2.1\n';
+  fs['/var/lib/bind/etc/zone/100.168.192.in-addr.arpa'] = '$TTL 86400\n@ IN SOA ns.au-team.irpo. root.au-team.irpo. ( 2027010101 3600 900 604800 86400 )\n@ IN NS ns.au-team.irpo.\n1 IN PTR hq-rtr.au-team.irpo.\n2 IN PTR hq-srv.au-team.irpo.\n';
+  fs['/var/lib/bind/etc/zone/0.168.192.in-addr.arpa'] = '$TTL 86400\n@ IN SOA ns.au-team.irpo. root.au-team.irpo. ( 2027010101 3600 900 604800 86400 )\n@ IN NS ns.au-team.irpo.\n1 IN PTR br-rtr.au-team.irpo.\n2 IN PTR br-srv.au-team.irpo.\n';
+  dev.cfg.services.named = { enabled: true, active: true };
+  ['bind', 'bind-utils'].forEach((p) => { if (!dev.cfg.packages.includes(p)) dev.cfg.packages.push(p); });
+  dev.cfg.journal.push('systemd: enabled named (zone au-team.irpo, reverse 100.168.192 / 0.168.192)');
 }
 
 function addLink(proj, a, ap, b, bp) {
@@ -76,7 +91,7 @@ function applyHqRtr(d) {
   c.nameServers = ['192.168.100.2']; c.ntpServers = [];
   c.ifaces = {
     vl100: iface('VLAN 100', '192.168.100.1/27', { nat: 'inside' }),
-    vl200: iface('VLAN 200', '192.168.200.1/24', { nat: 'inside', dhcpServer: 1 }),
+    vl200: iface('VLAN 200', '192.168.200.1/28', { nat: 'inside', dhcpServer: 1 }),
     vl999: iface('VLAN 999', '192.168.99.1/29', { nat: 'inside' }),
     isp: iface('ISP', '172.16.1.2/28', { nat: 'outside' }),
     'tunnel.0': iface('GRE', '10.10.10.1/30', { ospfAuth: true, ospfKey: { id: 1, md5: 'P@ssw0rd' }, tunnel: { local: '172.16.1.2', remote: '172.16.2.2', mode: 'gre' } })
@@ -87,12 +102,12 @@ function applyHqRtr(d) {
   c.ports.ge1.instances['ge1/vl200'] = { enc: { type: 'dot1q', vlan: 200 }, connect: 'vl200', rewritePop: true };
   c.ports.ge1.instances['ge1/vl999'] = { enc: { type: 'dot1q', vlan: 999 }, connect: 'vl999', rewritePop: true };
   c.routes = [{ network: '0.0.0.0/0', nh: '172.16.1.1' }];
-  c.pools = [{ name: 'VLAN200', start: '192.168.200.2', end: '192.168.200.254' }];
-  c.dhcpServers = [{ id: 1, pools: { VLAN200: { mask: 24, gateway: '192.168.200.1', dns: '192.168.100.2', domain: 'au-team.irpo' } } }];
+  c.pools = [{ name: 'VLAN200', start: '192.168.200.2', end: '192.168.200.14' }];
+  c.dhcpServers = [{ id: 1, pools: { VLAN200: { mask: 28, gateway: '192.168.200.1', dns: '192.168.100.2', domain: 'au-team.irpo' } } }];
   c.nat = {
     pools: [
       { name: 'VLAN100', start: '192.168.100.1', end: '192.168.100.30' },
-      { name: 'VLAN200', start: '192.168.200.1', end: '192.168.200.254' },
+      { name: 'VLAN200', start: '192.168.200.1', end: '192.168.200.14' },
       { name: 'VLAN999', start: '192.168.99.1', end: '192.168.99.6' }
     ],
     dynamic: [
@@ -107,7 +122,7 @@ function applyHqRtr(d) {
     id: 1, routerId: '10.10.10.1', passiveDefault: true, passiveExcept: ['tunnel.0'], passive: [],
     networks: [
       { network: '10.10.10.0/30', area: '0' }, { network: '192.168.100.0/27', area: '0' },
-      { network: '192.168.200.0/24', area: '0' }, { network: '192.168.99.0/29', area: '0' }
+      { network: '192.168.200.0/28', area: '0' }, { network: '192.168.99.0/29', area: '0' }
     ]
   };
   c.users = [{ name: 'net_admin', password: 'P@ssw0rd', role: 'admin' }];
@@ -119,7 +134,7 @@ function applyBrRtr(d) {
   c.nameServers = ['192.168.100.2']; c.ntpServers = ['172.16.2.1'];
   c.ifaces = {
     isp: iface('ISP', '172.16.2.2/28', { nat: 'outside' }),
-    int1: iface('BR-Net', '192.168.0.1/24', { nat: 'inside', ospfAuth: true, ospfKey: { id: 1, md5: 'P@ssw0rd' } }),
+    int1: iface('BR-Net', '192.168.0.1/28', { nat: 'inside', ospfAuth: true, ospfKey: { id: 1, md5: 'P@ssw0rd' } }),
     'tunnel.0': iface('GRE', '10.10.10.2/30', { ospfAuth: true, ospfKey: { id: 1, md5: 'P@ssw0rd' }, tunnel: { local: '172.16.2.2', remote: '172.16.1.2', mode: 'gre' } })
   };
   c.ports = { ge0: { instances: {} }, ge1: { instances: {} }, ge2: { instances: {} } };
@@ -138,7 +153,7 @@ function applyBrRtr(d) {
   };
   c.ospf = {
     id: 1, routerId: '10.10.10.2', passiveDefault: true, passiveExcept: ['tunnel.0', 'int1'], passive: [],
-    networks: [{ network: '10.10.10.0/30', area: '0' }, { network: '192.168.0.0/24', area: '0' }]
+    networks: [{ network: '10.10.10.0/30', area: '0' }, { network: '192.168.0.0/28', area: '0' }]
   };
   c.users = [{ name: 'net_admin', password: 'P@ssw0rd', role: 'admin' }];
 }
@@ -189,13 +204,14 @@ function applyHqSrv(d) {
   setAltNet(d, 'ens3', { boot: 'static', ip: '192.168.100.2/27', route: 'default via 192.168.100.1' });
   setAltNet(d, 'ens4', { boot: 'static', ip: '192.168.99.2/29' });
   enableSsh2027(d);
+  applyDns(d);
   d.cfg.fs['/etc/net/sysctl.conf'] = 'net.ipv4.ip_forward = 1\n';
 }
 
 function applyBrSrv(d) {
   resetFsIfaces(d);
   setAltHost(d, 'BR-SRV.au-team.irpo', 'search au-team.irpo\nnameserver 192.168.100.2\n');
-  setAltNet(d, 'ens3', { boot: 'static', ip: '192.168.0.2/24', route: 'default via 192.168.0.1' });
+  setAltNet(d, 'ens3', { boot: 'static', ip: '192.168.0.2/28', route: 'default via 192.168.0.1' });
   enableSsh2027(d);
   d.cfg.ntpServers = [];
 }
@@ -209,7 +225,7 @@ function applyHqCli(d) {
 function applyBrCli(d) {
   resetFsIfaces(d);
   setAltHost(d, 'BR-CLI.au-team.irpo', 'search au-team.irpo\nnameserver 192.168.100.2\n');
-  setAltNet(d, 'ens3', { boot: 'static', ip: '192.168.0.3/24', route: 'default via 192.168.0.1' });
+  setAltNet(d, 'ens3', { boot: 'static', ip: '192.168.0.3/28', route: 'default via 192.168.0.1' });
 }
 
 function buildHq(proj, x, z, withIsp) {

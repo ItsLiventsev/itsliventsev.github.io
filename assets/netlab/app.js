@@ -4,6 +4,7 @@ import * as THREE from './vendor/three.module.js';
 import * as E from './engine.js';
 import { createCliState, promptFor, execCli } from './cli.js';
 import { TEMPLATES, buildTemplateProject, templateById } from './templates.js';
+import { tasksForTemplate, checkAllTasks } from './tasks.js';
 
 const LS_KEY = 'netlab-v1:projects';
 const LS_ACTIVE = 'netlab-v1:active';
@@ -331,6 +332,7 @@ function setDock(name) {
   $$('[data-dock-tab]').forEach((b) => { const on = b.getAttribute('data-dock-tab') === name; b.classList.toggle('is-on', on); b.setAttribute('aria-selected', String(on)); });
   $$('[data-dock-panel]').forEach((p) => { p.hidden = p.getAttribute('data-dock-panel') !== name; });
   renderDock();
+  if (name === 'tasks') renderTasks();
 }
 
 function fillDeviceSelect(sel, p, currentVal) {
@@ -348,7 +350,8 @@ function renderDock() {
   renderTerm();
   fileDevId = fileDevId && p.devices.some((d) => d.id === fileDevId) ? fileDevId : termDevId;
   renderFiles();
-  fillDeviceSelect($('#nl-pdu-from'), p, $('#nl-pdu-from') ? $('#nl-pdu-from').value : null);
+  if ($('#nl-pdu-from')) fillDeviceSelect($('#nl-pdu-from'), p, $('#nl-pdu-from').value);
+  if (dock === 'tasks') renderTasks();
 }
 
 function renderTerm() {
@@ -379,6 +382,7 @@ function runTermCommand(cmd) {
   touch(); persist();
   renderTerm();
   if (selectedId === dev.id) renderProps();
+  if (dock === 'tasks') renderTasks();
   if (res.editor) openEditor(dev, res.editor);
 }
 
@@ -442,6 +446,44 @@ function runPdu() {
   out.textContent = (r.ok ? '✓ ' : '✗ ') + lines.join('\n');
   persist(); renderProps();
   if (r.ok && proto === 'icmp') rebuildScene();
+}
+
+/* ===================== Сценарии-задания (автопроверка) ===================== */
+function renderTasks() {
+  const list = $('#nl-tasks-list'); const summary = $('#nl-tasks-summary'); const fill = $('#nl-tasks-fill');
+  if (!list) return;
+  const p = current(); list.innerHTML = '';
+  if (!p) { if (summary) summary.textContent = 'Нет активного проекта.'; return; }
+  const tasks = tasksForTemplate(p.template || 'empty');
+  if (!tasks.length) {
+    if (summary) summary.textContent = 'Сценарии-задания доступны в шаблонах «Демонстрационный экзамен 2027». Создайте проект из шаблона, чтобы пройти автопроверку по адресации, VLAN, GRE, OSPF, NAT, DHCP, DNS и SSH 2027.';
+    if (fill) fill.style.setProperty('--v', '0%');
+    return;
+  }
+  const all = checkAllTasks(p);
+  if (summary) {
+    summary.textContent = 'Проект «' + (p.name || '') + '»: выполнено ' + all.done + ' из ' + all.total + ' заданий. Нажмите «Проверить всё» после изменений в конфигурации.';
+  }
+  if (fill) fill.style.setProperty('--v', Math.round(all.done / Math.max(1, all.total) * 100) + '%');
+  all.results.forEach((r) => {
+    const card = h('article', 'nl-task' + (r.done ? ' is-done' : ''));
+    const head = h('div', 'nl-task-head');
+    head.appendChild(h('h3', 'nl-task-title', r.title));
+    head.appendChild(h('span', 'nl-task-badge ' + (r.done ? 'is-ok' : 'is-wait'), r.done ? 'выполнено' : r.passed + '/' + r.total));
+    card.appendChild(head);
+    if (r.goal) card.appendChild(h('p', 'nl-task-goal', r.goal));
+    if (r.steps && r.steps.length) {
+      const det = h('details', 'nl-task-details');
+      det.appendChild(h('summary', '', 'Что нужно настроить'));
+      const ul = h('ul', 'nl-task-steps');
+      r.steps.forEach((s) => ul.appendChild(h('li', '', s)));
+      det.appendChild(ul); card.appendChild(det);
+    }
+    const ul = h('ul', 'nl-task-checks');
+    r.items.forEach((it) => ul.appendChild(h('li', it.ok ? 'is-ok' : 'is-fail', (it.ok ? '✓ ' : '✕ ') + it.label)));
+    card.appendChild(ul);
+    list.appendChild(card);
+  });
 }
 
 /* ===================== 3D-сцена (Three.js) ===================== */
@@ -804,6 +846,7 @@ function initApp() {
     });
   }
   const pduRun = $('#nl-pdu-run'); if (pduRun) pduRun.addEventListener('click', runPdu);
+  const tasksCheck = $('#nl-tasks-check'); if (tasksCheck) tasksCheck.addEventListener('click', renderTasks);
   const pduProto = $('#nl-pdu-proto'), pduPort = $('#nl-pdu-port');
   if (pduProto && pduPort) {
     const sync = () => { pduPort.disabled = pduProto.value !== 'tcp'; };
@@ -830,6 +873,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 window.__netlab = {
   project: current,
   projects: () => projects,
+  tasks: () => checkAllTasks(current() || { template: 'empty', devices: [], links: [] }),
   select(id) {
     const d = devById(id); if (!d) return;
     if (pendingPort && pendingPort.d !== id) { openLinkModal(d); return; }

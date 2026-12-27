@@ -215,9 +215,12 @@ function resolveDhcp(proj, client, ifname) {
     if (!gp || !dp) continue;
     const a = ipToInt(gp.start), b = ipToInt(gp.end);
     if (a === null || b === null || b < a) continue;
-    const size = Math.min(b - a + 1, 250);
-    let h = 0; String(dev.id).split('').forEach((c) => { h = (h * 31 + c.charCodeAt(0)) >>> 0; });
-    const ip = intToIp(a + (h % size));
+    srv.cfg.bindingLog = srv.cfg.bindingLog || [];
+    const used = new Set(srv.cfg.bindingLog.filter((x) => x.dev !== dev.id).map((x) => x.ip));
+    let pick = a;
+    while (pick <= b && used.has(intToIp(pick))) pick += 1;
+    if (pick > b) pick = a;
+    const ip = intToIp(pick);
     const lease = { ip, prefix: dp.mask || 24, gateway: dp.gateway || '', dns: dp.dns || '', domain: dp.domain || '', server: srv.id, iface: ep.iface };
     dev.cfg.leases[ifname] = lease;
     srv.cfg.bindingLog = srv.cfg.bindingLog || [];

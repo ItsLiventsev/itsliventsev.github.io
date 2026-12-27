@@ -100,6 +100,24 @@
 .nl-choice-btn:hover:not(:disabled) { background: var(--hn-sunk); }
 .nl-choice-btn:disabled { opacity: .5; cursor: default; }
 
+.nl-tasks-progress { height: 8px; border-radius: 999px; background: var(--hn-sunk); overflow: hidden; margin: 4px 0 8px; }
+.nl-tasks-progress i { display: block; height: 100%; width: var(--v, 0%); background: var(--hn-green); border-radius: inherit; transition: width 300ms var(--hn-ease, ease); }
+.nl-tasks-list { display: grid; gap: 10px; margin-top: 8px; }
+.nl-task { border: 1px solid var(--hn-line); border-radius: 12px; background: var(--hn-sunk); padding: 10px 12px; display: grid; gap: 6px; }
+.nl-task.is-done { border-color: color-mix(in srgb, var(--hn-green) 55%, var(--hn-line)); }
+.nl-task-head { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; justify-content: space-between; }
+.nl-task-title { margin: 0; font-size: 13.5px; font-weight: 700; color: var(--hn-ink); }
+.nl-task-badge { font-family: var(--hn-mono); font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--hn-line-2); color: var(--hn-ink-2); white-space: nowrap; }
+.nl-task-badge.is-ok { color: var(--hn-green); border-color: var(--hn-green); }
+.nl-task-badge.is-wait { color: var(--hn-ochre); border-color: var(--hn-ochre); }
+.nl-task-goal { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--hn-ink-2); }
+.nl-task-details { font-size: 12.5px; color: var(--hn-ink-2); }
+.nl-task-details summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+.nl-task-steps { margin: 4px 0 0; padding-left: 18px; line-height: 1.45; }
+.nl-task-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; font-size: 12.5px; line-height: 1.45; }
+.nl-task-checks li.is-ok { color: var(--hn-green); }
+.nl-task-checks li.is-fail { color: var(--hn-clay); }
+
 @media (max-width: 1080px) {
   .nl-workspace { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .nl-palette { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }

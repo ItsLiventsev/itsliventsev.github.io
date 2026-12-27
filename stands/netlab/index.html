@@ -15,7 +15,7 @@
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/course.css?v=41ebf09c">
 <link rel="stylesheet" href="/assets/home-v19.css?v=6196bb78">
-<link rel="stylesheet" href="/assets/netlab.css?v=77bb602c">
+<link rel="stylesheet" href="/assets/netlab.css?v=800b0323">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/stands/netlab/index.html">
   <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
@@ -162,6 +162,7 @@
                 <button type="button" class="nl-dock-tab is-on" role="tab" aria-selected="true" aria-controls="nl-panel-console" data-dock-tab="console">Консоль / CLI</button>
                 <button type="button" class="nl-dock-tab" role="tab" aria-selected="false" aria-controls="nl-panel-files" data-dock-tab="files">Файлы · mcedit</button>
                 <button type="button" class="nl-dock-tab" role="tab" aria-selected="false" aria-controls="nl-panel-pdu" data-dock-tab="pdu">Проверка связи</button>
+                <button type="button" class="nl-dock-tab" role="tab" aria-selected="false" aria-controls="nl-panel-tasks" data-dock-tab="tasks">Задания</button>
                 <button type="button" class="nl-dock-tab" role="tab" aria-selected="false" aria-controls="nl-panel-help" data-dock-tab="help">Справка</button>
               </div>
 
@@ -207,11 +208,21 @@
                 <pre class="nl-pdu-out" id="nl-pdu-out" tabindex="0" aria-label="Результат проверки связи"></pre>
               </div>
 
+              <div class="nl-dock-panel" id="nl-panel-tasks" role="tabpanel" data-dock-panel="tasks" hidden>
+                <div class="nl-dock-row">
+                  <p class="nl-hint-line" id="nl-tasks-summary">Выберите шаблон «Демонстрационный экзамен 2027», чтобы пройти сценарии-задания с автопроверкой.</p>
+                  <button class="hn-btn hn-btn--accent hn-btn--sm" id="nl-tasks-check" type="button">Проверить всё</button>
+                </div>
+                <div class="nl-tasks-progress" aria-hidden="true"><i id="nl-tasks-fill"></i></div>
+                <div id="nl-tasks-list" class="nl-tasks-list"></div>
+              </div>
+
               <div class="nl-dock-panel" id="nl-panel-help" role="tabpanel" data-dock-panel="help" hidden>
                 <p class="nl-hint-line"><strong>EcoRouter.</strong> Войди: <code>enable</code> → <code>configure terminal</code>. Примеры: <code>hostname HQ-RTR</code>, <code>interface vl100</code> → <code>ip address 192.168.100.1/27</code> → <code>ip nat inside</code>, <code>port ge1</code> → <code>service-instance ge1/vl100</code> → <code>encapsulation dot1q 100 exact</code> → <code>connect ip interface vl100</code>, <code>ip route 0.0.0.0/0 172.16.1.1</code>, <code>router ospf 1</code> → <code>network 10.10.10.0/30 area 0</code>, <code>interface tunnel.0</code> → <code>ip tunnel 172.16.1.2 172.16.2.2 mode gre</code>, <code>write memory</code>. Показ: <code>show running-config</code>, <code>show ip route</code>, <code>show port</code>, <code>show ospf neighbor</code>, <code>show arp</code>.</p>
                 <p class="nl-hint-line"><strong>ALT Server / Client.</strong> <code>ls</code>, <code>cat /etc/net/ifaces/ens3/options</code>, <code>mcedit /etc/net/ifaces/ens3/ipv4address</code> (BOOTPROTO=static|dhcp, адрес <code>A.B.C.D/маска</code>, <code>default via шлюз</code>), <code>systemctl status|restart network</code>, <code>systemctl enable --now sshd</code>, <code>named-checkconf -z</code>, <code>journalctl -xe</code>, <code>ip a</code>, <code>ip r</code>, <code>ping 192.168.100.1</code>, <code>ssh -p 2027 sshuser@192.168.100.2</code>.</p>
                 <p class="nl-hint-line"><strong>ALT + Open vSwitch.</strong> <code>ovs-vsctl add-br SW</code>, <code>ovs-vsctl add-port SW ens3 trunk=100,200,999</code>, <code>ovs-vsctl add-port SW ens4 tag=100</code>, <code>ovs-vsctl add-port SW ens5 tag=200</code>, <code>ovs-vsctl show</code>, <code>ovs-vsctl set port ens4 tag=200</code>.</p>
-                <p class="nl-hint-line"><strong>Шаблоны <span class="nl-beta">бета</span> «Демонстрационный экзамен 2027».</strong> Готовые проекты по мотивам ПК8: полная схема HQ + BR (ISP, HQ-RTR и BR-RTR на EcoRouter, HQ-SW и BR-SW на ALT + Open vSwitch, HQ-SRV, BR-SRV, HQ-CLI, BR-CLI) и отдельные офисы HQ и BR. В них уже настроены адресация, VLAN 100/200/999, GRE-туннель 10.10.10.0/30, OSPF с MD5, NAT и DHCP для HQ-CLI. BR-FW не моделируется: филиал BR подключён к BR-RTR через BR-SW (учебное упрощение).</p>
+                <p class="nl-hint-line"><strong>Шаблоны <span class="nl-beta">бета</span> «Демонстрационный экзамен 2027».</strong> Готовые проекты по мотивам ПК8: полная схема HQ + BR (ISP, HQ-RTR и BR-RTR на EcoRouter, HQ-SW и BR-SW на ALT + Open vSwitch, HQ-SRV, BR-SRV, HQ-CLI, BR-CLI) и отдельные офисы HQ и BR. В них уже настроены адресация, VLAN 100/200/999, GRE-туннель 10.10.10.0/30, OSPF с MD5, NAT, DHCP для HQ-CLI, DNS-зоны на HQ-SRV и SSH на порту 2027. На вкладке «Задания» — 8 сценариев с автопроверкой по мотивам КИМ 09.02.06-1-2027: адресация, VLAN, GRE, OSPF, NAT, DHCP, DNS, SSH 2027. BR-FW не моделируется: филиал BR подключён к BR-RTR через BR-SW (учебное упрощение).</p>
+                <p class="nl-hint-line"><strong>Автопроверка.</strong> Откройте вкладку «Задания» и нажмите «Проверить всё»: чек-листы проверяют реальное состояние проекта — адреса интерфейсов, порты OVS, туннель и соседство OSPF, правила NAT, DHCP-аренду, файлы зон BIND, sshd_config и прохождение ICMP/TCP-пакетов. Если пункт не отмечен, исправьте конфигурацию в консоли или mcedit и проверьте снова.</p>
                 <p class="nl-hint-line">Стенд — учебная симуляция: реальные ВМ и SSH не запускаются, но конфигурация, L2/L3-маршрутизация, DHCP, NAT, GRE, OSPF и порты проверяются по-настоящему. Проекты хранятся только в этом браузере; выгружайте их в JSON, чтобы переносить между устройствами.</p>
               </div>
             </div>
@@ -273,6 +284,6 @@
 
 <script src="/assets/home-v19.js?v=9c714839" defer></script>
 <script src="/assets/sw-register.js?v=a03dd543" defer></script>
-<script type="module" src="/assets/netlab/app.js?v=24c54155"></script>
+<script type="module" src="/assets/netlab/app.js?v=96eb6f9b"></script>
 </body>
 </html>
