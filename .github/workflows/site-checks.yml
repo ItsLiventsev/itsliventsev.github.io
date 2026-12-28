@@ -19,7 +19,9 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: site-checks-${{ github.workflow }}-${{ github.ref }}
+  # Ручной/полный запуск Pages вызывает reusable-workflow дважды (checks и full):
+  # без признака full они попадают в одну группу и отменяют друг друга.
+  group: site-checks-${{ github.workflow }}-${{ github.ref }}-${{ inputs.full-only && 'full' || 'fast' }}
   cancel-in-progress: true
 jobs:
   fast:
