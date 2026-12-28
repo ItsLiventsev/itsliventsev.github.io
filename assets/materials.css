@@ -47,7 +47,7 @@
   color: var(--hn-ink); font: inherit; font-size: 15px;
 }
 .mt-search input::placeholder { color: var(--hn-muted); }
-.mt-search input:focus-visible { outline: none; }
+.mt-search input:focus-visible { outline: 2.5px solid var(--hn-focus, currentColor); outline-offset: 2px; border-radius: 4px; }
 .mt-clear {
   min-height: 44px; padding: 8px 14px; border: 1px solid var(--hn-control-line, var(--hn-line));
   border-radius: 12px; background: var(--hn-surface); color: var(--hn-ink);
@@ -116,7 +116,7 @@
   background: var(--hn-surface); color: var(--hn-muted); font-size: 15px; line-height: 1.5;
 }
 .mt-next { display: grid; gap: 10px; margin-top: clamp(10px, 2vw, 18px); padding-top: 18px; border-top: 1px solid var(--hn-line); }
-.mt-next-title { margin: 0; font-family: var(--hn-mono, monospace); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--hn-muted); }
+.mt-next-title { margin: 0; font-family: var(--hn-mono, monospace); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--hn-muted); }
 .mt-next-links { display: flex; flex-wrap: wrap; gap: 8px; }
 
 @media (max-width: 760px) {
@@ -148,7 +148,7 @@
 .mt-history-body p { margin: 0; }
 .mt-changelog { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
 .mt-changelog li { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; }
-.mt-changelog-ver { font-family: var(--hn-mono, monospace); font-size: 11px; color: var(--hn-tone); }
+.mt-changelog-ver { font-family: var(--hn-mono, monospace); font-size: 12px; color: var(--hn-tone); }
 .mt-changelog-date { font-family: var(--hn-mono, monospace); font-size: var(--hn-fs-caption, 11px); color: var(--hn-muted); }
 .mt-works { display: flex; flex-wrap: wrap; gap: 5px 8px; align-items: baseline; }
 .mt-work-link { display: inline-flex; min-height: 44px; align-items: center; padding: 0 8px; border: 1px solid var(--hn-line); border-radius: 9px; color: var(--hn-ink); text-decoration: none; font-size: 12.5px; transition: border-color .15s var(--hn-ease), transform .15s var(--hn-ease); }
@@ -157,3 +157,17 @@
 .mt-unified { min-height: 44px; padding: 8px 14px; border: 1px solid var(--hn-control-line, var(--hn-line)); border-radius: 12px; background: var(--hn-surface); color: var(--hn-ink); font: inherit; font-size: 13.5px; font-weight: 550; cursor: pointer; transition: background-color .15s var(--hn-ease), border-color .15s var(--hn-ease), color .15s var(--hn-ease), transform .15s var(--hn-ease); }
 .mt-unified:hover { border-color: var(--hn-ink); background: var(--hn-sunk); }
 .mt-unified-hint { font-size: 12px; color: var(--hn-muted); }
+
+/* Уважение к системной настройке «уменьшить движение» (WCAG 2.3.3). */
+@media (prefers-reduced-motion: reduce) {
+  .mt-page *, .mt-page *::before, .mt-page *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+  .mt-search, .mt-card, .mt-save, .mt-unified, .mt-work-link, .mt-history > summary, .mt-card-arrow, .mt-link {
+    transition-duration: .001ms !important;
+  }
+  .mt-card:hover, .mt-work-link:hover, .mt-save:active, .mt-unified:active { transform: none !important; }
+  .mt-card:hover .mt-card-arrow { transform: none !important; }
+}

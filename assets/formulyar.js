@@ -17,9 +17,11 @@
     var panels = Array.prototype.slice.call(steps.querySelectorAll('[data-fm-panel]'));
     var count = steps.querySelector('[data-fm-step-count]');
     var current = 0;
+    var prev = steps.querySelector('[data-fm-step-prev]');
+    var next = steps.querySelector('[data-fm-step-next]');
     var selectStep = function (index) {
       if (!panels.length) return;
-      current = (index + panels.length) % panels.length;
+      current = Math.max(0, Math.min(panels.length - 1, index));
       tabs.forEach(function (tab) {
         var active = Number(tab.getAttribute('data-fm-step')) === current + 1;
         tab.setAttribute('aria-selected', active ? 'true' : 'false');
@@ -30,6 +32,11 @@
         panel.hidden = !active;
       });
       if (count) count.textContent = 'Шаг ' + (current + 1) + ' из ' + panels.length;
+      if (prev) prev.disabled = current === 0;
+      if (next) next.disabled = current === panels.length - 1;
+    };
+    var focusActiveTab = function () {
+      if (tabs[current]) tabs[current].focus({ preventScroll: true });
     };
     tabs.forEach(function (tab, i) {
       tab.addEventListener('click', function () { selectStep(i); });
@@ -53,10 +60,8 @@
         }
       });
     });
-    var prev = steps.querySelector('[data-fm-step-prev]');
-    var next = steps.querySelector('[data-fm-step-next]');
-    if (prev) prev.addEventListener('click', function () { selectStep(current - 1); });
-    if (next) next.addEventListener('click', function () { selectStep(current + 1); });
+    if (prev) prev.addEventListener('click', function () { selectStep(current - 1); focusActiveTab(); });
+    if (next) next.addEventListener('click', function () { selectStep(current + 1); focusActiveTab(); });
     selectStep(0);
   }
 
@@ -78,26 +83,13 @@
     };
     var resultNote = config.querySelector('[data-fm-result-note]');
     var role = 'student';
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var animate = function (el, to) {
+    /* Числа считаются синхронно: раньше rAF-анимация показывала неверные
+       промежуточные значения («10 студентов → 6 файлов»), а скринридер
+       зачитывал их из aria-live. Анимируется только появление подписи. */
+    var setNumber = function (el, value) {
       if (!el) return;
-      var from = Number(el.getAttribute('data-value') || 0);
-      if (reduce || from === to) {
-        el.textContent = String(to);
-        el.setAttribute('data-value', String(to));
-        return;
-      }
-      var start = null;
-      var duration = 260;
-      var step = function (time) {
-        if (start === null) start = time;
-        var progress = Math.min(1, (time - start) / duration);
-        var eased = 1 - Math.pow(1 - progress, 3);
-        el.textContent = String(Math.round(from + (to - from) * eased));
-        if (progress < 1) window.requestAnimationFrame(step);
-        else { el.textContent = String(to); el.setAttribute('data-value', String(to)); }
-      };
-      window.requestAnimationFrame(step);
+      el.textContent = String(value);
+      el.setAttribute('data-value', String(value));
     };
     var recompute = function () {
       var n = Math.max(1, Math.min(40, Number(range ? range.value : 1) || 1));
@@ -105,14 +97,13 @@
       var withZip = zip ? zip.checked : true;
       var docs = n * 5;
       var total = docs + (withZip ? 1 : 0);
-      animate(totalEl, total);
+      setNumber(totalEl, total);
       Object.keys(rows).forEach(function (key) {
         var row = rows[key];
         if (!row) return;
         var value = key === 'archive' ? (withZip ? 1 : 0) : n;
-        if (key === 'tabyel') value = n;
         var out = row.querySelector('b');
-        if (out) animate(out, value);
+        if (out) setNumber(out, value);
         row.hidden = key === 'archive' && !withZip;
       });
       if (resultNote) {
@@ -135,36 +126,10 @@
     recompute();
   }
 
-  /* ——— Счётчики чисел первого экрана ——— */
-  var counters = Array.prototype.slice.call(doc.querySelectorAll('[data-fm-count]'));
-  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (counters.length && !reduceMotion && 'IntersectionObserver' in window) {
-    var run = function (el) {
-      var target = Number(el.getAttribute('data-fm-count') || 0);
-      var start = null;
-      var duration = 600;
-      var tick = function (time) {
-        if (start === null) start = time;
-        var progress = Math.min(1, (time - start) / duration);
-        var eased = 1 - Math.pow(1 - progress, 3);
-        el.textContent = String(Math.round(target * eased));
-        if (progress < 1) window.requestAnimationFrame(tick);
-        else el.textContent = String(target);
-      };
-      window.requestAnimationFrame(tick);
-    };
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        io.unobserve(entry.target);
-        if (!entry.target.hasAttribute('data-fm-done')) {
-          entry.target.setAttribute('data-fm-done', '1');
-          run(entry.target);
-        }
-      });
-    }, { threshold: 0.4 });
-    counters.forEach(function (el) { io.observe(el); });
-  }
+  /* ——— Счётчики чисел первого экрана ———
+     Финальные значения стоят в разметке и не анимируются: раньше счётчик
+     стартовал с нуля и первые ~600 мс показывал «3 документа» и «1 роль»
+     вместо «5/1/2/0» (аудит F-05, Nielsen #1). */
 
   /* ——— Копирование команды CLI и уведомление ——— */
   var toast = doc.querySelector('[data-fm-toast]');

@@ -65,7 +65,7 @@ function buildPage() {
               </a>
               <div class="mt-item-bar">
                 <button class="mt-save" type="button" data-materials-save data-save-url="${attr(item.href)}"${extras} aria-pressed="false">Сохранить офлайн</button>
-                <span class="mt-save-status" data-save-status role="status" aria-live="polite"></span>
+                <span class="mt-save-status" data-save-status></span>
               </div>
               <details class="mt-history">
                 <summary>${worksList.length ? 'Работы по материалу' : 'О материале'}${historyHtml ? ' и история' : ''}</summary>
@@ -77,7 +77,7 @@ function buildPage() {
             </li>`;
     }).join('\n');
     return `        <section class="mt-group" data-materials-group data-materials-group-id="${attr(sec.id)}">
-          <h2 class="mt-group-title"><span class="mt-group-name"><span class="mt-group-num" aria-hidden="true">${num}</span>${esc(title)}</span><span class="mt-group-count" data-materials-count>${groupItems.length}</span></h2>
+          <h2 class="mt-group-title"><span class="mt-group-name"><span class="mt-group-num" aria-hidden="true">${num}</span>${esc(title)}</span><span class="mt-group-count" data-materials-count aria-hidden="true">${groupItems.length}</span></h2>
           <ul class="mt-list">
 ${cards}
           </ul>

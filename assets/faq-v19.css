@@ -31,6 +31,8 @@
 .faq-search:focus-within {
   border-color: var(--hn-ink);
   box-shadow: 0 0 0 3px var(--hn-tone-soft);
+  outline: 2.5px solid var(--hn-focus, currentColor);
+  outline-offset: 2px;
 }
 .faq-search .hn-icon { width: 18px; height: 18px; }
 .faq-search input {
@@ -43,7 +45,7 @@
   font: inherit;
   font-size: 15px;
 }
-.faq-search input:focus-visible { outline: none; }
+.faq-search input:focus-visible { outline: 2.5px solid var(--hn-focus, currentColor); outline-offset: 2px; border-radius: 4px; }
 .faq-search input::placeholder { color: var(--hn-muted); }
 .faq-status {
   margin: 0;
@@ -174,4 +176,19 @@
   .faq-group + .faq-group { margin-top: 24px; }
   .faq-more-actions { width: 100%; flex-direction: column; align-items: stretch; }
   .faq-more-actions .hn-btn { width: 100%; }
+}
+
+/* Заголовки разделов FAQ — полноценные h2, а не 12.5-пиксельные кикеры:
+   .hn-eyebrow остаётся для верхней метки «справка». */
+.faq-group-head .hn-eyebrow {
+  padding: 0; border-radius: 0; background: transparent; color: var(--hn-ink);
+  font-family: var(--hn-display); font-size: clamp(1.1rem, 1rem + 0.45vw, 1.35rem);
+  font-weight: 700; letter-spacing: -0.01em; line-height: 1.2;
+}
+.faq-group-head .hn-eyebrow::before { background: var(--hn-tone); opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .faq-page *, .faq-page *::before, .faq-page *::after {
+    animation-duration: .001ms !important; animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important; scroll-behavior: auto !important;
+  }
 }

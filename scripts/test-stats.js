@@ -26,7 +26,7 @@ assert(index.includes('class="hn-scroll"'), 'на главной должна б
 
 /* 2. Хаб пространств и каталог проектов: одно число работ на всех входах */
 const standsHub = read('stands/index.html');
-assert(standsHub.includes('<span>' + numbers.works + ' практических работ</span>'),
+assert(standsHub.includes('<span>' + numbers.works + ' практическая работа</span>'),
   'хаб учебных пространств расходится с общим числом заданий');
 
 const projects = read('projects.html');
