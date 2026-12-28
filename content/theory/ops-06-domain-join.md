@@ -81,8 +81,8 @@ WS-07 (Windows 11 Pro), `netdom join` с учеткой `CONTOSO\Administrator`.
 2. [learn.microsoft.com — netdom join](https://learn.microsoft.com/ru-ru/windows-server/administration/windows-commands/netdom-join)
 3. [servermon.ru — присоединение к домену AD](https://servermon.ru/blog/pomoshch-v-active-directory/podrobnyy-gayd-prisoedinenie-ustroystva-k-domenu-active-directory.html)
 4. [Microsoft Learn — Add-Computer](https://learn.microsoft.com/ru-ru/powershell/module/microsoft.powershell.management/add-computer)
-5. [Microsoft Learn — djoin](https://learn.microsoft.com/ru-ru/windows-server/administration/windows-commands/djoin) — автономный ввод в домен
-6. [Microsoft Learn — nltest](https://learn.microsoft.com/ru-ru/windows-server/administration/windows-commands/nltest) — проверка канала доверия
+5. [Microsoft Learn — djoin](https://learn.microsoft.com/en-us/windows-server/remote/remote-access/directaccess/directaccess-offline-domain-join) — автономный ввод в домен
+6. [Microsoft Learn — nltest](https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/cc731935%28v=ws.11%29) — проверка канала доверия
 7. [Википедия — Active Directory](https://en.wikipedia.org/wiki/Active_Directory)
 
 ## Проверочная таблица

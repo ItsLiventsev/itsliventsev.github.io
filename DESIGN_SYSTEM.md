@@ -16,7 +16,7 @@
 | Проекты | `assets/projects.css` |
 | Лента | `assets/feed.css` |
 | Практика и стенды: база (шапка пространства, поверхности, сетки, контролы) | `assets/course.css` |
-| Практика и стенды: вторая часть (окна пользователя, стенды, хабы, кожа v18.2) | `assets/course-app.css` |
+| Практика: герой и карточки статического хаба `/stands/` | `assets/course-hub.css` |
 | Теория | `assets/explainers.css` |
 | ИИ-лаборатория | `assets/ai.css` |
 | Панель преподавателя | `assets/admin-v19.css` |

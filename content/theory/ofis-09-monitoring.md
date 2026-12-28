@@ -113,7 +113,7 @@ Uptime % = (общее время − время простоя) / общее в
 5. [RFC 792 — Internet Control Message Protocol (ICMP)](https://www.rfc-editor.org/rfc/rfc792)
 6. [RFC 3411 — Architecture for SNMPv3](https://www.rfc-editor.org/rfc/rfc3411)
 7. [RFC 7011 — IP Flow Information Export (IPFIX)](https://www.rfc-editor.org/rfc/rfc7011)
-8. [Simple Network Management Protocol — Википедия (история, версии)](https://en.wikipedia.org/wiki/Simple_Network_Monitoring_Protocol)
+8. [Simple Network Management Protocol — Википедия (история, версии)](https://en.wikipedia.org/wiki/Simple_Network_Management_Protocol)
 
 ## Проверочная таблица
 | Метрика | Порог |

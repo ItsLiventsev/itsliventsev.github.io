@@ -77,10 +77,10 @@ ITIL Change Management — процесс RFC → оценка риска → CA
 1. [iklimarev.ru — ITIL4 change control](https://iklimarev.ru/itil4-change-control)
 2. [blog.naumen.ru — Change Request for infrastructure](https://blog.naumen.ru/change-request-for-infrastructure)
 3. [manageengine.com — what is change management](https://www.manageengine.com/ru/service-desk/itil-change-management/what-is-change-management.html)
-4. [Axelos — ITIL best practice solutions](https://www.axelos.com/best-practice-solutions/itil)
+4. [Википедия — ITIL](https://en.wikipedia.org/wiki/ITIL)
 5. [Википедия — ITIL](https://en.wikipedia.org/wiki/ITIL)
 6. [Википедия — IT service management](https://en.wikipedia.org/wiki/IT_service_management)
-7. [PeopleCert](https://www.peoplecert.com/) — владелец ITIL с 2021 года
+7. [PeopleCert](https://en.wikipedia.org/wiki/ITIL) — владелец ITIL с 2021 года
 8. [Google SRE Book — оглавление](https://sre.google/sre-book/table-of-contents/) — SLO и управление изменениями
 
 ## Проверочная таблица

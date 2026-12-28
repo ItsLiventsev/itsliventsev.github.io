@@ -69,7 +69,7 @@
 ## Источники
 1. [Python — unittest](https://docs.python.org/3/library/unittest.html)
 2. [Python — PEP 484 (Type Hints)](https://peps.python.org/pep-0484/)
-3. [OWASP — API Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/API_Security_Cheat_Sheet.html)
+3. [OWASP — REST Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html)
 4. [Anthropic — API docs](https://docs.anthropic.com/)
 5. [OpenAI — API reference](https://platform.openai.com/docs)
 6. [Martin Fowler — Mocks Aren't Stubs](https://martinfowler.com/articles/mocksArentStubs.html)

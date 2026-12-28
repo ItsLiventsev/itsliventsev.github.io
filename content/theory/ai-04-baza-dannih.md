@@ -59,7 +59,7 @@
 ## Источники
 1. [ru.wikipedia.org/wiki/ER-модель](https://ru.wikipedia.org/wiki/ER-модель)
 2. [Codd — A Relational Model of Data for Large Shared Data Banks](https://dl.acm.org/doi/10.1145/362384.362685)
-3. [OWASP — Sensitive Data Protection Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Sensitive_Data_Protection_Cheat_Sheet.html)
+3. [OWASP — Database Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html)
 4. [PostgreSQL — pg_dump](https://www.postgresql.org/docs/current/backup-dump.html)
 5. [Yandex Cloud — правило 3-2-1](https://yandex.cloud/ru/docs/glossary/backup-3-2-1)
 6. [ISO/IEC 27001 — Information security management](https://www.iso.org/isoiec-27001-information-security.html)

@@ -93,7 +93,7 @@ AAA (RFC 2989; термин из Cisco) — три функции: Authenticatio
 3. [RFC 8032 — Edwards-Curve Digital Signature Algorithm (EdDSA)](https://www.rfc-editor.org/rfc/rfc8032)
 4. [OpenSSH — история проекта](https://www.openssh.org/history.html)
 5. [sudo.ws — A Brief History of Sudo](https://www.sudo.ws/about/history)
-6. [man sudoers(5), OpenBSD](https://man.openbsd.org/sudoers.5)
+6. [sudoers(5) — sudo.ws](https://www.sudo.ws/docs/man/sudoers.man/)
 7. [man sshd_config(5), OpenBSD](https://man.openbsd.org/sshd_config.5)
 8. [RFC 2865 — Remote Authentication Dial In User Service (RADIUS)](https://www.rfc-editor.org/rfc/rfc2865)
 

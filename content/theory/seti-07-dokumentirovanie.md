@@ -86,10 +86,10 @@
 ## Источники
 1. [ГОСТ 34.201-2020 — Виды, комплектность и обозначение документов при создании АС](https://www.kontur-extern.ru/info/normativ/document/9/436780-informatsionnye-tekhnologii-kompleks-standartov-na-avtomatizirovannye-sistemy-vidy)
 2. [ГОСТ 34.602-2020 — Техническое задание на создание автоматизированной системы](https://www.kontur-extern.ru/info/normativ/document/9/442605-informatsionnye-tekhnologii-kompleks-standartov-na-avtomatizirovannye-sistemy)
-3. [ГОСТ 7.32-2017 — оформление отчёта о НИР](https://klass-go.ru/gost-7-32-2017-otchet-o-nauchno-issledovatelskoy-rabote.html)
-4. [Wikipedia — Сеть (информатика)](https://ru.wikipedia.org/wiki/Сеть_%28информатика%29)
+3. [ГОСТ 7.32-2017 — текст стандарта (PDF, МГУ)](https://cs.msu.ru/sites/cmc/files/docs/2021-11gost_7.32-2017.pdf)
+4. [Wikipedia — Компьютерная сеть](https://ru.wikipedia.org/wiki/Компьютерная_сеть)
 5. [ANSI/TIA-568 — стандарт СКС (Wikipedia)](https://en.wikipedia.org/wiki/ANSI/TIA-568)
-6. [AXELOS — ITIL](https://www.axelos.com/best-practice-solutions/itil)
+6. [AXELOS — ITIL](https://en.wikipedia.org/wiki/ITIL)
 7. [NetBox — открытая IPAM/DCIM (GitHub)](https://github.com/netbox-community/netbox)
 8. [Mermaid — диаграммы из текста](https://mermaid.js.org/)
 

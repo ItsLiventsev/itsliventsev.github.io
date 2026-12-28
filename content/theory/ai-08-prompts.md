@@ -77,7 +77,7 @@ Example:   «вот хороший пример»
 ## Источники
 1. [Anthropic — prompt engineering overview](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview)
 2. [OpenAI — API docs](https://platform.openai.com/docs)
-3. [NIST — AI RMF](https://www.nist.gov/ai-risk-management-framework)
+3. [NIST — AI RMF](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-ai-rmf-10)
 4. [Chain-of-Thought Prompting (arXiv:2201.11903)](https://arxiv.org/abs/2201.11903)
 5. [InstructGPT (arXiv:2203.02155)](https://arxiv.org/abs/2203.02155)
 6. [Attention Is All You Need (arXiv:1706.03762)](https://arxiv.org/abs/1706.03762)

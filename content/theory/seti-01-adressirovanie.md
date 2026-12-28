@@ -102,7 +102,7 @@ Broadcast = Network | (~mask)
 4. [RFC 1878 — Variable Length Subnet Table For IPv4](https://www.rfc-editor.org/rfc/rfc1878)
 5. [RFC 3021 — Using 31-Bit Prefixes on IPv4 Point-to-Point Links](https://www.rfc-editor.org/rfc/rfc3021)
 6. [IANA — IPv4 Address Space Registry](https://www.iana.org/assignments/ipv4-address-space/ipv4-address-space.xhtml)
-7. [ru.wikipedia.org/wiki/Подсети](https://ru.wikipedia.org/wiki/Подсети)
+7. [ru.wikipedia.org/wiki/Подсеть](https://ru.wikipedia.org/wiki/Подсеть)
 8. [ru.wikipedia.org/wiki/IPv4](https://ru.wikipedia.org/wiki/IPv4)
 
 ## Проверочная таблица

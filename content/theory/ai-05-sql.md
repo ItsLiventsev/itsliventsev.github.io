@@ -66,7 +66,7 @@ SELECT email FROM students WHERE email IS NULL OR email = '';
 1. [ru.wikipedia.org/wiki/SQL](https://ru.wikipedia.org/wiki/SQL)
 2. [OWASP — Query Parameterization Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html)
 3. [en.wikipedia.org/wiki/SQL_injection](https://en.wikipedia.org/wiki/SQL_injection)
-4. [PostgreSQL docs — CREATE TABLE](https://www.postgresql.org/docs/current/ddl-createtable.html)
+4. [PostgreSQL docs — CREATE TABLE](https://www.postgresql.org/docs/current/sql-createtable.html)
 5. [ISO/IEC 9075 — Wikipedia](https://en.wikipedia.org/wiki/ISO/IEC_9075)
 
 ## Проверочная таблица

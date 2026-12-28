@@ -64,10 +64,10 @@
 
 ## Источники
 1. [ISTQB — официальный сайт](https://www.istqb.org/)
-2. [The Art of Software Testing — Wikipedia](https://en.wikipedia.org/wiki/The_Art_of_Software_Testing)
+2. [Software testing — Wikipedia](https://en.wikipedia.org/wiki/Software_testing)
 3. [ISTQB Glossary — test case](https://glossary.istqb.org/)
-4. [Habr — баг-репорты](https://habr.com/ru/companies/harman/articles/630156)
-5. [GBZA — баг-репорт](https://gbza.ru/article/bug-report)
+4. [Habr — хорошие баг-репорты](https://habr.com/ru/articles/851220)
+5. [Habr — как писать баг-репорты](https://habr.com/ru/companies/itfb/articles/875356)
 
 ## Проверочная таблица
 | Термин | Значение |

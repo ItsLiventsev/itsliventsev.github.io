@@ -89,7 +89,7 @@ VLAN = виртуальная локальная сеть. Трафик с не�
 <!-- CHECK: access/trunk настроены ✔; Native VLAN единый ✔; STP активен ✔; EtherChannel жив ✔ -->
 
 ## Источники
-1. [IEEE 802.1Q-2018 — Bridges and Bridged Networks](https://standards.ieee.org/standard/802_1Q-2018.html)
+1. [IEEE 802.1Q — Bridges and Bridged Networks (Википедия)](https://en.wikipedia.org/wiki/IEEE_802.1Q)
 2. [IEEE 802.1D-2004 — MAC Bridges](https://standards.ieee.org/standard/802_1D-2004.html)
 3. [IEEE 802.3ad-2000 — Link Aggregation](https://standards.ieee.org/standard/802_3ad-2000.html)
 4. [Cisco — Understanding and Troubleshooting Spanning Tree Protocol](https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/5234-5.html)

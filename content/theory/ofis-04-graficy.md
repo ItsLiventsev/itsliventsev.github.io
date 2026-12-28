@@ -100,7 +100,7 @@
 
 ## Источники
 1. [Available chart types in Office | Microsoft Support](https://support.microsoft.com/en-us/excel/available-chart-types-in-office)
-2. [How to Create a Pareto Chart in Excel | GeeksforGeeks](https://www.geeksforgeeks.org/excel/how-to-create-pareto-chart-in-excel-static-and-dynamic)
+2. [Диаграмма Парето — Википедия](https://ru.wikipedia.org/wiki/Диаграмма_Парето)
 3. [How to Make a Chart in Excel | Trumpexcel](https://trumpexcel.com/excel-charts)
 4. [Pareto principle — Википедия (Парето, Джуран, 80/20)](https://en.wikipedia.org/wiki/Pareto_principle)
 5. [Pareto chart — Википедия](https://en.wikipedia.org/wiki/Pareto_chart)

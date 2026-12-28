@@ -76,7 +76,7 @@ VM 4 vCPU / 8 ГБ / 100 ГБ. Установка 32 мин, редакция �
 1. [learn.microsoft.com — hardware requirements](https://learn.microsoft.com/ru-ru/windows-server/get-started/hardware-requirements)
 2. [adminprog.ru — установка Windows Server 2025](https://adminprog.ru/ustanovka-windows-server-2025)
 3. [ivankornev.com — для начинающих](https://ivankornev.com/ru/articles/technology-and-computing/computing/kak-ustanovit-i-nastroit-windows-server-dlya-nachinayushchih)
-4. [learn.microsoft.com — What's new in Windows Server 2025](https://learn.microsoft.com/en-us/windows-server/get-started/whats-new-in-windows-server-2025)
+4. [learn.microsoft.com — What's new in Windows Server 2025](https://learn.microsoft.com/en-us/windows-server/get-started/whats-new-windows-server-2025)
 5. [learn.microsoft.com — жизненный цикл Windows Server 2025](https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2025)
 6. [Википедия — Windows Server 2025](https://en.wikipedia.org/wiki/Windows_Server_2025)
 7. [Википедия — Windows NT](https://en.wikipedia.org/wiki/Windows_NT) — история архитектуры и серверных выпусков

@@ -10,7 +10,7 @@
 |---|---|---|
 | Ядро | `assets/home-v19.css` | шрифты, светлая/тёмная темы, кегли, отступы, радиусы, фокус, шапка/подвал, кнопки, чипы, плашки, панели, иконочные квадраты |
 | Поиск | `assets/global-search.css` | модальная палитра, использует `--hn-*` |
-| Практика и стенды | `course.css` (база), `course-app.css` (окна пользователя, стенды, хабы, кожа v18.2) | подключаются парой в этом порядке |
+| Практика и стенды | `course.css` (база + токены `--u-*`), `course-hub.css` (статический хаб `/stands/`), `course-hub-cab.css` (кабинеты хабов), `course-app.css` (стенды, лабораторные, лиги, словарь) | хаб — `course.css → course-hub.css`; кабинеты добавляют `course-hub-cab.css`; лабораторные — `course.css → course-app.css` |
 | UI-kit | `ui-kit.css` | toast (`.ui-toast`) и анимированный счётчик (`.ui-count`); подключается на `articles.html` и `components.html` |
 | Страницы | `feed.css`, `materials.css`, `articles.css`, `projects.css`, `explainers.css`, `ai.css`, `faq-v19.css`, `about-v19.css`, `admin-v19.css` | только свои компоненты и сетки, без новых шрифтов/палитр |
 

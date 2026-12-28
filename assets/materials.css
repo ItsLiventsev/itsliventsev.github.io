@@ -43,7 +43,7 @@
 .mt-search:focus-within { border-color: var(--hn-ink); box-shadow: 0 0 0 3px var(--hn-tone-soft); }
 .mt-search .hn-icon { width: 18px; height: 18px; flex: none; }
 .mt-search input {
-  flex: 1; min-width: 0; border: 0; padding: 0; background: transparent;
+  flex: 1; min-width: 0; min-height: 44px; border: 0; padding: 0; background: transparent;
   color: var(--hn-ink); font: inherit; font-size: 15px;
 }
 .mt-search input::placeholder { color: var(--hn-muted); }
@@ -78,11 +78,11 @@
   font-weight: 650; letter-spacing: -.015em;
 }
 .mt-group-name { display: inline-flex; align-items: baseline; gap: 10px; }
-.mt-group-num { font-family: var(--hn-mono, monospace); font-size: 11.5px; color: var(--hn-muted); }
+.mt-group-num { font-family: var(--hn-mono, monospace); font-size: 12px; color: var(--hn-muted); }
 .mt-group-count {
   display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 24px;
   padding: 0 8px; border-radius: 999px; background: var(--hn-sunk); color: var(--hn-muted);
-  font-family: var(--hn-mono, monospace); font-size: 11.5px; font-variant-numeric: tabular-nums;
+  font-family: var(--hn-mono, monospace); font-size: 12px; font-variant-numeric: tabular-nums;
 }
 .mt-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
 .mt-item { min-width: 0; }
@@ -95,7 +95,7 @@
 }
 .mt-card:hover { border-color: var(--hn-ink-2); box-shadow: var(--hn-shadow-1, 0 2px 8px rgba(0, 0, 0, .05)); transform: translateY(-1px); }
 .mt-card-num {
-  min-width: 28px; padding-top: 2px; font-family: var(--hn-mono, monospace); font-size: 11.5px;
+  min-width: 28px; padding-top: 2px; font-family: var(--hn-mono, monospace); font-size: 12px;
   color: var(--hn-muted); font-variant-numeric: tabular-nums;
 }
 .mt-card-body { display: grid; gap: 5px; min-width: 0; }
@@ -170,4 +170,10 @@
   }
   .mt-card:hover, .mt-work-link:hover, .mt-save:active, .mt-unified:active { transform: none !important; }
   .mt-card:hover .mt-card-arrow { transform: none !important; }
+}
+
+/* Мелкие цели и подсказка Ctrl+K на тач-экранах */
+.mt-moved .mt-link { display: inline-flex; align-items: center; min-height: 44px; }
+@media (pointer: coarse) {
+  .mt-unified-row .mt-unified-hint { display: none; }
 }

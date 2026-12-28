@@ -80,7 +80,7 @@
 2. [surf.ru — SLA](https://surf.ru/sla-podderzhka)
 3. [shootnick.ru/uptime — uptime math](https://shootnick.ru/uptime)
 4. [jecheck.io — чеклисты приёмки](https://jecheck.io/templates/quality-control)
-5. [Axelos — ITIL best practice solutions](https://www.axelos.com/best-practice-solutions/itil)
+5. [Википедия — ITIL](https://en.wikipedia.org/wiki/ITIL)
 6. [Википедия — Service-level agreement](https://en.wikipedia.org/wiki/Service-level_agreement)
 7. [Google SRE Workbook — Implementing SLOs](https://sre.google/workbook/implementing-slos/)
 8. [Википедия — ITIL](https://en.wikipedia.org/wiki/ITIL)

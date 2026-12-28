@@ -1,5 +1,5 @@
 // Offline cache for the site. Keep cache names scoped to this application.
-const CACHE = 'itsliventsev-v95';
+const CACHE = 'itsliventsev-v96';
 const RUNTIME_CACHE = CACHE + '-runtime';
 const MATERIALS_CACHE = CACHE + '-materials';
 const MAX_RUNTIME_ENTRIES = 120;
@@ -33,7 +33,7 @@ const OFFLINE_PREFETCH = [
   '/articles.html', '/assets/materials.css', '/assets/materials.js',
   '/assets/ui-kit.css', '/assets/mt-toast.js',
   '/stands/index.html', '/stands/methodology.html', '/stands/glossary.html', '/explainers/index.html',
-  '/assets/course.css', '/assets/course-app.css',
+  '/assets/course.css', '/assets/course-app.css', '/assets/course-hub.css', '/assets/course-hub-cab.css',
   '/assets/glossary.js', '/assets/explainers.css', '/assets/theory.js',
   '/assets/projects.css', '/assets/projects.js', '/assets/dom-kit.js', '/assets/stands.js',
   '/formulyar/index.html', '/assets/formulyar.css', '/assets/formulyar.js',

@@ -85,7 +85,7 @@ rule_files: ['alerts.yml']
 
 ## Источники
 1. [prometheus.io — Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager)
-2. [andko.ru — Node Exporter + Grafana](https://andko.ru/monitoring-metrik-linux-serverov-s-pomoshhyu-prometheus-and-grafana)
+2. [prometheus.io — Node Exporter + Grafana](https://prometheus.io/docs/guides/node-exporter/)
 3. [selectel — мониторинг с Prometheus](https://habr.com/ru/companies/selectel/articles/275803)
 4. [shootnick.ru/uptime — uptime math](https://shootnick.ru/uptime)
 5. [prometheus.io — Overview](https://prometheus.io/docs/introduction/overview/)

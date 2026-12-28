@@ -71,7 +71,7 @@ CMDB (Configuration Management Database) — база конфигурацион
 2. [vc.ru — ITIL 4, CMDB, приоритеты](https://vc.ru/services/3183131-itil-4-praktiki-vnedreniya-pervyy-god)
 3. [sgrc.cyberosnova.ru — ITAM vs CMDB](https://sgrc.cyberosnova.ru/blog/itam-cmdb-chto-takoe)
 4. [shootnick.ru/uptime — uptime math](https://shootnick.ru/uptime)
-5. [Axelos — ITIL best practice solutions](https://www.axelos.com/best-practice-solutions/itil)
+5. [Википедия — ITIL](https://en.wikipedia.org/wiki/ITIL)
 6. [Википедия — ITIL](https://en.wikipedia.org/wiki/ITIL)
 7. [Википедия — Configuration management database](https://en.wikipedia.org/wiki/Configuration_management_database)
 8. [ISO/IEC 20000-1:2018](https://www.iso.org/standard/70636.html) — стандарт управления ИТ-услугами

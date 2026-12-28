@@ -20,7 +20,7 @@
 | Ядро: темы, токены `--hn-*`, шрифты, компоненты | `assets/home-v19.css` | единственный источник токенов (`:root`) |
 | Поиск | `assets/global-search.css`, `assets/global-search.js` | палитра Ctrl+K |
 | Страничные слои | `assets/{about-v19,admin-v19,ai,articles,explainers,faq-v19,feed,materials,netlab,projects,related}.css` | подключаются там, где нужны |
-| Стенды направлений | `assets/course.css` (база), `assets/course-app.css` (вторая часть) | подключаются парой: база → вторая часть; RELATED-блок живёт в `course-app.css` |
+| Стенды направлений | `assets/course.css` (база + токены `--u-*`), `assets/course-hub.css` (герой хаба), `assets/course-hub-cab.css` (кабинеты хабов), `assets/course-app.css` (стенды, лабораторные, лиги, словарь) | хаб `/stands/` грузит `course.css → course-hub.css`; кабинеты — `course-hub-cab.css`; лабораторные — `course-app.css`; RELATED-блок живёт в `course-app.css` |
 | Оболочка и тема | `assets/home-v19.js`, `assets/theme-init.js`, `assets/sw-register.js` | меню, тема до стилей, регистрация SW |
 | Движки направлений | `assets/{league,office-engine,ops-engine,stands,lab-kit,ops-kit,office-kit}.js` | 26 JS-файлов |
 | Словарь: фильтр и тренажёр | `assets/glossary.js` | один файл на страницу `stands/glossary.html` |
@@ -170,7 +170,7 @@
 |---|---|---|---|
 | **A** | Ядро и оболочка | `assets/home-v19.css`, `assets/theme-init.js`, `assets/home-v19.js`, `sw.js`, `scripts/test-service-worker.js`, `scripts/test-css-layers.js` | шапка и таббар, фокус, тема, токены, кеш |
 | **B** | Витрина и контент | `index.html`, `assets/{about-v19,articles,materials,faq-v19,projects}.css`, `projects.html`, `projects/`, `articles*`, `archive*`, `faq.html`, `sitemap.html` | главная, кейсы, публикации, справка |
-| **C** | Направления | `stands/`, `assets/course.css`, `assets/course-app.css`, `assets/stands.js`, `assets/league*.js`, `assets/{office,ops}-*.js`, `assets/lab-kit.js`, `assets/mascots.js`, `assets/submissions.js` | кабинеты, роадмапы, стенды, проверки |
+| **C** | Направления | `stands/`, `assets/course.css`, `assets/course-app.css`, `assets/course-hub.css`, `assets/course-hub-cab.css`, `assets/stands.js`, `assets/league*.js`, `assets/{office,ops}-*.js`, `assets/lab-kit.js`, `assets/mascots.js`, `assets/submissions.js` | кабинеты, роадмапы, стенды, проверки |
 | **D** | Данные и поиск | `assets/search-index.json`, `assets/search/`, `assets/feed-page.js`, `assets/global-search.js`, `assets/data/`, `scripts/lib/site-stats.js`, `scripts/build-*.js`, `scripts/build-search-index.js` | индекс, лента активности, счётчики, числа главной |
 | **E** | Качество и CI | `scripts/*` (кроме `build-*`), `.github/workflows/`, `feed.xml`, `site.webmanifest` | проверки, регрессии, axe, оффлайн |
 | **F** | Документация и система | `README.md`, `DESIGN_SYSTEM.md`, `docs/`, `AGENTS.md`, `scripts/test-design-doc.js` | описание системы, правила, документация |

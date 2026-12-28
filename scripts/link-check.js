@@ -7,6 +7,9 @@ const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://itsliventsev.github.io';
+/* Внутренние сервисы Москвы недоступны с GitHub-раннера (закрыты от внешних запросов),
+   поэтому в мониторинг внешних ссылок не входят; их доступность проверяется вручную. */
+const SKIP_HOSTS = new Set(['help.educom.ru', 'owa.mos.ru', 'sudir.mos.ru', 'uchebnik.mos.ru']);
 
 const KEY_URLS = [
   '/',
@@ -37,7 +40,7 @@ function externalLinks() {
     for (const match of html.matchAll(/href="(https?:\/\/[^"#]+)"/g)) {
       let url;
       try { url = new URL(match[1]); } catch { continue; }
-      if (url.hostname === 'itsliventsev.github.io') continue;
+      if (url.hostname === 'itsliventsev.github.io' || SKIP_HOSTS.has(url.hostname)) continue;
       url.hash = '';
       links.add(url.href);
     }
@@ -64,8 +67,8 @@ async function probe(url) {
       });
     }
     const status = response.status;
-    /* 401/403/429 — сайт доступен, но закрыт от ботов: для мониторинга это не поломка. */
-    const ok = status < 400 || [401, 403, 429].includes(status);
+    /* 401/403/418/429 — сайт доступен, но закрыт от ботов (VK отвечает 418): для мониторинга это не поломка. */
+    const ok = status < 400 || [401, 403, 418, 429].includes(status);
     return { url, status, ok };
   } catch (error) {
     return { url, status: 0, ok: false, error: String(error && error.message ? error.message : error) };
