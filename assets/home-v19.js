@@ -38,11 +38,16 @@
         var firstItem = mobile.querySelector('a, button');
         if (firstItem) firstItem.focus();
       } else if (!mobile.hidden) {
-        mobile.classList.add('is-closing');
-        menuTimer = window.setTimeout(function () {
+        if (prefersReduced) {
           mobile.hidden = true;
           mobile.classList.remove('is-closing');
-        }, prefersReduced ? 0 : 160);
+        } else {
+          mobile.classList.add('is-closing');
+          menuTimer = window.setTimeout(function () {
+            mobile.hidden = true;
+            mobile.classList.remove('is-closing');
+          }, 160);
+        }
       }
     };
     menuBtn.addEventListener('click', function () {
