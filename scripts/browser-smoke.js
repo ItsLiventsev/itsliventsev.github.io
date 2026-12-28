@@ -118,6 +118,23 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
     await page.locator('[data-materials-section]').selectOption('10');
     assert.equal(await page.locator('[data-materials-item]:visible').count(), 3, 'раздел «Мониторинг» показывает три материала');
     await page.locator('[data-materials-clear]').click();
+    await page.locator('[data-materials-query]').fill('Zabbix');
+    const searchHint = page.locator('[data-materials-global-hint]');
+    assert.equal(await searchHint.isVisible(), true, 'подсказка сквозного поиска видна при запросе');
+    assert.match(await searchHint.innerText(), /Zabbix.*по всему сайту/, 'подсказка называет запрос и сквозной поиск');
+    await searchHint.click();
+    await page.waitForSelector('.site-search:not([hidden])');
+    assert.equal(await page.locator('#site-search-input').inputValue(), 'Zabbix', 'подсказка открывает сквозной поиск с запросом');
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('.site-search', { state: 'hidden' });
+    await page.locator('[data-materials-clear]').click();
+
+    /* Страница преподавателя: один H1, крошки, вход в панель, нет переполнения. */
+    await page.goto(base + '/teachers.html', { waitUntil: 'load' });
+    assert.equal(await page.locator('h1').count(), 1, 'на странице преподавателя один H1');
+    assert(await page.locator('.hn-crumbs').isVisible(), 'у страницы преподавателя есть хлебные крошки');
+    assert(await page.locator('main a[href="/admin.html"]').count() >= 1, 'со страницы преподавателя есть вход в панель');
+    assert(await noOverflow(page), overflowMsg('страница преподавателя без горизонтальной прокрутки'));
 
     /* Лента v2: статическая страница из 12 записей, рубрики — отдельные
        страницы, теги и поиск работают на текущей странице. */

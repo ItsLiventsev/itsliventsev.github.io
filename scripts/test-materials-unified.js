@@ -30,6 +30,7 @@ assert(document.querySelectorAll('[data-materials-save]').length === 25, 'у к�
 assert(items.every((item) => item.querySelector('.mt-history summary') && /обновлено 2026-12-26/.test(item.textContent)), 'у карточек нет отметки «обновлено» и истории');
 assert(document.querySelector('[data-materials-id="material-01"] .mt-work-link'), 'у материала нет связи с работами стендов');
 assert(document.querySelector('[data-site-search-open]'), 'нет кнопки единого поиска по материалам, словарю и объяснениям');
+assert(document.querySelector('[data-materials-global-hint]'), 'нет подсказки сквозного поиска по сайту');
 
 dom.window.eval(read('assets/materials.js'));
 const visible = () => items.filter((item) => !item.hidden);
@@ -39,6 +40,9 @@ const section = document.querySelector('[data-materials-section]');
 const clear = document.querySelector('[data-materials-clear]');
 const status = document.querySelector('[data-materials-status]');
 const empty = document.querySelector('[data-materials-empty]');
+const globalHint = document.querySelector('[data-materials-global-hint]');
+let opened = '';
+dom.window.SiteSearch = { open: (value) => { opened = value; } };
 
 assert.equal(status.textContent, 'Показано: 25 из 25', 'в начале видны все материалы');
 assert.equal(visible().length, 25);
@@ -49,6 +53,10 @@ query.dispatchEvent(new Event('input', { bubbles: true }));
 assert(visible().length > 0 && visible().length < 25, 'поиск сужает список материалов');
 assert.match(status.textContent, /^Найдено: \d+ из 25$/, 'статус объясняет поиск');
 assert.equal(clear.hidden, false, 'кнопка очистки появляется при запросе');
+assert.equal(globalHint.hidden, false, 'подсказка сквозного поиска появляется при запросе');
+assert.match(globalHint.textContent, /Zabbix.*по всему сайту/, 'подсказка называет запрос и сквозной поиск');
+globalHint.dispatchEvent(new Event('click', { bubbles: true }));
+assert.equal(opened, 'Zabbix', 'подсказка открывает сквозной поиск с тем же запросом');
 
 query.value = 'нет такого материала';
 query.dispatchEvent(new Event('input', { bubbles: true }));
@@ -62,6 +70,7 @@ assert.equal(section.value, 'all');
 assert.equal(visible().length, 25);
 assert.equal(empty.hidden, true);
 assert.equal(status.textContent, 'Показано: 25 из 25');
+assert.equal(globalHint.hidden, true, 'подсказка скрывается после очистки');
 
 section.value = '10';
 section.dispatchEvent(new Event('change', { bubbles: true }));

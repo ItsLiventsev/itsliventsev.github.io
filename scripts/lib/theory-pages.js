@@ -209,7 +209,7 @@ function hubPage(topics) {
   <strong class="ex-dir-title">${esc(direction.name)}</strong>
   <span class="ex-dir-desc">${esc(truncate(direction.intro, 120))}</span>
   <span class="ex-dir-meta"><span>${list.length} ${plural(list.length, 'тема', 'темы', 'тем')}</span><span>${phases} ${key === 'ai' ? 'модуля' : 'фазы'}</span><span>≈ ${reading} мин</span></span>
-  <span class="ex-dir-more">Открыть направление <span aria-hidden="true">→</span></span>
+  <span class="ex-dir-more">${key === 'ai' ? 'Открыть ИИ-лабораторию' : 'Открыть пространство'} <span aria-hidden="true">→</span></span>
 </a>`;
   }).join('\n');
   const steps = [
@@ -226,12 +226,12 @@ function hubPage(topics) {
   const hero = pageHero({
     tone: 'steel',
     crumbs: [{ label: 'Главная', href: '/' }, { label: 'Теория' }],
-    badge: `теория · ${topics.length} ${plural(topics.length, 'тема', 'темы', 'тем')} · ${ORDER.length} направления`,
+    badge: `теория · ${topics.length} ${plural(topics.length, 'тема', 'темы', 'тем')} · 3 пространства и ИИ-лаборатория`,
     title: 'Теория, которая ведёт к',
     titleMark: 'практике',
-    lede: `Четыре направления и ${topics.length} ${plural(topics.length, 'тема', 'темы', 'тем')}: Сетевая лаборатория, Офисная лаборатория, Серверная лаборатория и ИИ-лаборатория. В каждой теме — зачем, как работает, пример с числами, микропроверка и источники. Отмечайте изученное и возвращайтесь к темам через 1, 3 и 7 дней.`,
+    lede: `Три пространства и ИИ-лаборатория — ${topics.length} ${plural(topics.length, 'тема', 'темы', 'тем')}: Сетевая лаборатория, Офисная лаборатория, Серверная лаборатория и ИИ-лаборатория. В каждой теме — зачем, как работает, пример с числами, микропроверка и источники. Отмечайте изученное и возвращайтесь к темам через 1, 3 и 7 дней.`,
     points: [
-      `${topics.length} ${plural(topics.length, 'тема', 'темы', 'тем')} по ${ORDER.length} направлениям`,
+      `${topics.length} ${plural(topics.length, 'тема', 'темы', 'тем')} по трём пространствам и ИИ-лаборатории`,
       `${totalSources} ${plural(totalSources, 'источник', 'источника', 'источников')}`,
       `≈ ${totalReading} мин чтения`
     ],
@@ -243,7 +243,7 @@ function hubPage(topics) {
     <div class="hn-wrap">
       <div class="ex-head">
         <div>
-          <p class="ex-eyebrow">${ORDER.length} направления</p>
+          <p class="ex-eyebrow">3 пространства и ИИ-лаборатория</p>
           <h2 class="ex-h2" id="directions-title">С чего начать</h2>
         </div>
         <a class="hn-btn hn-btn--ghost hn-btn--sm" href="/stands/index.html">Вся практика <span aria-hidden="true">→</span></a>
@@ -275,7 +275,7 @@ function hubPage(topics) {
 </main>`;
   return shell({
     title: 'Теория — концепты и объяснения · itsliventsev',
-    description: truncate(`Теория по четырём направлениям: Сетевая лаборатория, Офисная лаборатория, Серверная лаборатория и ИИ-лаборатория. ${topics.length} тем с примерами, микропроверками, мини-играми и источниками.`, 155),
+    description: truncate(`Теория по трём пространствам и ИИ-лаборатории: Сетевая лаборатория, Офисная лаборатория, Серверная лаборатория и ИИ-лаборатория. ${topics.length} тем с примерами, микропроверками, мини-играми и источниками.`, 155),
     bodyClass: 'hn ex-page ex-hub-page ex-tone--steel',
     active: { href: '/explainers/index.html', value: 'page' },
     content

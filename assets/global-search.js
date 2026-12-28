@@ -401,6 +401,13 @@
       if (!input.value.trim()) setStatus('Индекс недоступен — проверьте подключение и попробуйте ещё раз.');
     });
   }
+  /* Открыть палитру с готовым запросом: используется подсказкой «Искать … по всему сайту» на /articles.html. */
+  function openWithQuery(query, trigger) {
+    ensureModal();
+    if (query && input) input.value = String(query);
+    openModal(trigger || doc.activeElement);
+  }
+  window.SiteSearch = { open: openWithQuery };
   function addTriggers() {
     var home = doc.querySelector('.hn-header .hn-home');
     var host = home && home.parentNode ? home.parentNode : doc.querySelector('.hn-header-actions, .hn-tools');

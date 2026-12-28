@@ -46,9 +46,10 @@ const knowledgePages = contentPages.filter(file => (file === 'blog/topics.html'
   || /^blog\/topics\/[a-z-]+\.html$/.test(file) || /^blog\/[a-z0-9-]+\.html$/.test(file))
   && file !== 'blog/materials.html');
 const feedSubpages = contentPages.filter(file => file.startsWith('feed/'));
-/* +1 — лендинг itsformulyar (/formulyar/): отдельная контентная страница на слое formulyar.css. */
-ok(contentPages.length === 139 + feedSubpages.length + knowledgePages.length + materialPages.length,
-  'ожидалось ' + (139 + feedSubpages.length + knowledgePages.length + materialPages.length)
+/* +1 — лендинг itsformulyar (/formulyar/): отдельная контентная страница на слое formulyar.css.
+   +1 — страница teachers.html (/teachers.html): отдельная контентная страница для преподавателя. */
+ok(contentPages.length === 140 + feedSubpages.length + knowledgePages.length + materialPages.length,
+  'ожидалось ' + (140 + feedSubpages.length + knowledgePages.length + materialPages.length)
   + ' контентных HTML-страниц, получено ' + contentPages.length);
 ok(stands.length === 63, 'ожидалось 63 учебных маршрута, получено ' + stands.length);
 ok(exists('assets/offline.html'), 'нет автономной страницы для офлайн-перехода');
@@ -105,7 +106,7 @@ const isAdminV19 = file === 'admin.html' && source.includes('/assets/home-v19.cs
    home-v19.css + formulyar.css, шапка hn-header и скрипт formulyar.js. */
 const isFormulyar = file === 'formulyar/index.html' && source.includes('/assets/home-v19.css') && source.includes('/assets/formulyar.css');
   /* «О себе» и «Архив» переехали на язык главной: home-v19.css + about-v19.css, своя шапка hn-header без shell.js. */
-  const isAboutV19 = ['about.html', 'archive.html'].includes(file) && source.includes('/assets/home-v19.css');
+  const isAboutV19 = ['about.html', 'archive.html', 'teachers.html'].includes(file) && source.includes('/assets/home-v19.css');
   /* Хабы учебных направлений v27 живут на языке главной: home-v19.css + course.css, своя шапка hn-header без shell.js. */
   const HN_WORK_PAGES = ['stands/lab-ios-basics.html', 'stands/lab-alt-basics.html', 'stands/lab-ip-subnet.html', 'stands/lab-cabling.html', 'stands/switch-ovs.html', 'stands/lab-vlan-cisco.html', 'stands/lab-intervlan.html', 'stands/lab-static-cisco.html', 'stands/lab-frr.html', 'stands/lab-nat-firewall.html', 'stands/dhcp-alt.html', 'stands/lab-ssh-sudo.html', 'stands/lab-dns-bind.html', 'stands/lab-netdoc.html', 'stands/lab-final.html', 'stands/office/office-docs.html', 'stands/office/office-scan.html', 'stands/office/office-sheets.html', 'stands/office/office-charts.html', 'stands/office/office-slides.html', 'stands/office/office-animation.html', 'stands/office/office-draw.html', 'stands/office/office-db.html', 'stands/office/office-monitor.html', 'stands/office/office-web.html', 'stands/ops/ops-install-alt.html', 'stands/ops/ops-install-win.html', 'stands/ops/ops-inventory.html', 'stands/ops/ops-samba-ad.html', 'stands/ops/ops-win-ad.html', 'stands/ops/ops-domain-join.html', 'stands/ops/ops-dns-time.html', 'stands/ops/ops-files.html', 'stands/ops/ops-web.html', 'stands/ops/ops-remote.html', 'stands/ops/ops-monitor.html', 'stands/ops/ops-backup.html', 'stands/ops/ops-log-audit.html', 'stands/ops/ops-net-tshoot.html', 'stands/ops/ops-security-change.html', 'stands/ops/ops-final.html'];
   const isHubV27 = ['stands/index.html', 'stands/setpolis.html', 'stands/office/index.html', 'stands/ops/index.html', 'stands/methodology.html', 'stands/ai/index.html', 'stands/ai/m01-01.html', 'stands/ai/m01-02.html', 'stands/ai/m01-03.html', 'stands/ai/m02-01.html', 'stands/ai/m02-02.html', 'stands/ai/m03-01.html', 'stands/ai/m03-02.html', 'stands/ai/m03-03.html', 'stands/netlab/index.html'].concat(HN_WORK_PAGES).includes(file) && source.includes('/assets/home-v19.css');

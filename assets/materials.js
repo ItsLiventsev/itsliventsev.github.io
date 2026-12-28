@@ -18,6 +18,8 @@
   var clear = doc.querySelector('[data-materials-clear]');
   var status = doc.querySelector('[data-materials-status]');
   var empty = doc.querySelector('[data-materials-empty]');
+  var globalHint = doc.querySelector('[data-materials-global-hint]');
+  var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
 
   function norm(value) {
     return String(value || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
@@ -51,6 +53,16 @@
     }
     if (empty) empty.hidden = shown !== 0;
     if (clear) clear.hidden = q === '' && (!sec || sec === 'all');
+    if (globalHint) {
+      var rawQuery = query ? query.value.trim().replace(/\s+/g, ' ') : '';
+      if (rawQuery) {
+        globalHint.hidden = false;
+        globalHint.textContent = 'Искать «' + rawQuery + '» по всему сайту' + (coarse ? '' : ' (Ctrl+K)') + ' →';
+      } else {
+        globalHint.hidden = true;
+        globalHint.textContent = '';
+      }
+    }
   }
 
   if (query) {
@@ -69,6 +81,13 @@
       if (section) section.value = 'all';
       apply();
       if (query) query.focus();
+    });
+  }
+  if (globalHint) {
+    globalHint.addEventListener('click', function () {
+      var q = query ? query.value.trim() : '';
+      if (!q) return;
+      if (window.SiteSearch && typeof window.SiteSearch.open === 'function') window.SiteSearch.open(q);
     });
   }
 

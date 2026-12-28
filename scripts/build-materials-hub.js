@@ -116,6 +116,7 @@ ${cards}
               </label>
               <button class="mt-clear" type="button" data-materials-clear hidden>Очистить</button>
             </div>
+            <button class="mt-global-hint" type="button" data-materials-global-hint hidden></button>
             <div class="mt-select-row">
               <label class="mt-select-label" for="mt-section">Раздел программы</label>
               <select class="mt-select" id="mt-section" data-materials-section>
@@ -125,7 +126,7 @@ ${cards}
             <p class="mt-status" data-materials-status role="status" aria-live="polite">Показано: ${items.length} из ${items.length}</p>
             <p class="mt-unified-hint">Документы открываются в новой вкладке.</p>
             <div class="mt-unified-row">
-              <button class="mt-unified" type="button" data-site-search-open>Искать по материалам, словарю и объяснениям</button>
+              <button class="mt-unified" type="button" data-site-search-open>Сквозной поиск по сайту</button>
               <span class="mt-unified-hint">Ctrl + K — сквозной поиск по сайту</span>
             </div>
           </div>

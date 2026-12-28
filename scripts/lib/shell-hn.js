@@ -112,7 +112,7 @@ function footerHtml(options = {}) {
           <li><a href="/terms.html">Условия</a></li>
           <li><a href="/licenses.html">Лицензии</a></li>
           <li><a href="/privacy.html">Политика ПДн</a></li>
-          <li><a href="/admin.html" rel="nofollow">Панель преподавателя</a></li>
+          <li><a href="/teachers.html">Преподавателям</a></li>
         </ul>
       </nav>
     </div>
