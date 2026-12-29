@@ -110,7 +110,7 @@
 
     <p class="hn-lede">Таблицы, ключи, СУБД и практикум «Журнал учёта приборов» с примерами и разбором.</p>
     <div class="hn-chips" aria-label="Паспорт материала"><span class="hn-chip">архив</span><span class="hn-chip">#базы данных</span><span class="hn-chip">#SQL</span><span class="hn-chip">#практикум</span></div>
-    <nav class="ar-toc" aria-label="Структура материала"><h2>Структура</h2><ol><li>Реляционная база данных</li><li>Практикум: Журнал учета приборов</li></ol></nav>
+    <nav class="ar-toc" aria-label="Структура материала"><h2>Структура</h2><ol><li>Реляционная база данных</li><li><a href="#keys-and-links">Ключи и связи</a></li><li><a href="#sql-basics">Первый SQL-запрос</a></li><li><a href="#normal-forms">Нормализация коротко</a></li><li>Практикум: Журнал учета приборов</li></ol></nav>
 
 
   <section >
@@ -166,6 +166,55 @@
           </tbody>
         </table>
       </div>
+    </div>
+
+    <!-- Ключи и связи -->
+    <div class="card hoverable" id="keys-and-links">
+      <h2 class="mono">Ключи и связи</h2>
+      <p>Таблицы связывают друг с другом через ключи. <strong>Первичный ключ</strong> (PK) уникально определяет запись, <strong>внешний ключ</strong> (FK) — обычное поле, которое ссылается на первичный ключ другой таблицы.</p>
+      <p>В журнале приборов одна запись в «Приборах» связана с многими записями в «Поверках» — это связь <strong>«один ко многим»</strong>. Внешний ключ <code>ID_Прибора</code> в таблице «Поверки» не даёт создать поверку несуществующего прибора.</p>
+      <ul class="m-0">
+        <li class="prose-row"><span class="mat-dot"></span><span><strong>Один ко многим:</strong> у прибора много поверок, но каждая поверка относится к одному прибору.</span></li>
+        <li class="prose-row"><span class="mat-dot"></span><span><strong>Один к одному:</strong> когда запись имеет продолжение только в одной строке другой таблицы (например, паспорт и его скан).</span></li>
+        <li class="prose-row"><span class="mat-dot"></span><span><strong>Многие ко многим:</strong> требует третьей таблицы-связки (например, приборы и склады).</span></li>
+      </ul>
+    </div>
+
+    <!-- SQL -->
+    <div class="card hoverable" id="sql-basics">
+      <h2 class="mono">Первый SQL-запрос</h2>
+      <p>Таблицы создают командой <code>CREATE TABLE</code>, а нужные строки выбирают <code>SELECT</code> с условием <code>WHERE</code>. Пример для журнала приборов:</p>
+      <pre class="ex-code"><code>CREATE TABLE Приборы (
+  ID_Прибора    INTEGER PRIMARY KEY,
+  Наименование  TEXT NOT NULL,
+  Заводской_номер TEXT,
+  Тип           TEXT
+);
+
+CREATE TABLE Поверки (
+  ID_Поверки      INTEGER PRIMARY KEY,
+  ID_Прибора      INTEGER REFERENCES Приборы(ID_Прибора),
+  Дата_поверки    DATE,
+  Следующая_поверка DATE,
+  Результат       TEXT
+);
+
+-- приборы, у которых следующая поверка уже прошла
+SELECT Наименование, Следующая_поверка
+FROM Приборы JOIN Поверки USING (ID_Прибора)
+WHERE Следующая_поверка &lt; date('now');</code></pre>
+      <p>Связь в запросе задаёт <code>JOIN</code> — он склеивает строки двух таблиц по общему ключу.</p>
+    </div>
+
+    <!-- Normal forms -->
+    <div class="card hoverable" id="normal-forms">
+      <h2 class="mono">Нормализация коротко</h2>
+      <p>Нормализация — это разбиение данных на таблицы без дублей и противоречий. На практике чаще говорят о трёх первых нормальных формах:</p>
+      <ul class="m-0">
+        <li class="prose-row"><span class="mat-dot"></span><span><strong>1НФ:</strong> в каждой ячейке — одно неделимое значение (нельзя записать несколько телефонов в одно поле).</span></li>
+        <li class="prose-row"><span class="mat-dot"></span><span><strong>2НФ:</strong> каждое поле зависит от всего первичного ключа, а не от его части.</span></li>
+        <li class="prose-row"><span class="mat-dot"></span><span><strong>3НФ:</strong> нет транзитивных зависимостей — сведения о приборе не дублируются в таблице поверок.</span></li>
+      </ul>
     </div>
 
     <!-- Practical Task -->
