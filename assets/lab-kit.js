@@ -60,6 +60,8 @@
       a.href = 'setpolis.html?return=' + encodeURIComponent(file);
       a.textContent = 'Получить пропуск и пройти с проверкой';
       actions.insertBefore(a, actions.firstChild);
+      var prev = actions.querySelector('.hn-btn--accent:not([data-lab-pass-cta])');
+      if (prev) { prev.classList.remove('hn-btn--accent'); prev.classList.add('hn-btn--ghost'); }
     }
   }
 

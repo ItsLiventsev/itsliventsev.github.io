@@ -1,5 +1,5 @@
 'use strict';
-const { esc, escAttr, renderBlocks, truncate } = require('./theory-markdown');
+const { esc, escAttr, renderBlocks, truncate, completeSentences } = require('./theory-markdown');
 const {
   DIRECTIONS, ORDER, AI_MODULES, DIR_ART, STEP_ICONS,
   shell, pageHero, quizItem, practiceBlock, topicCard
@@ -50,11 +50,11 @@ function pagerHtml(topic, direction, prev, next) {
 }
 function topicPage(topic, direction, prev, next) {
   const phaseText = phaseTitle(topic.dir, topic.phase);
-  const heroLede = truncate(topic.whyText, 280) || direction.lede;
-  const description = truncate(topic.whyText, 155) || truncate(direction.lede, 155);
+  const heroLede = completeSentences(topic.whyText, 280) || truncate(topic.whyText, 280) || direction.lede;
+  const description = completeSentences(topic.whyText, 158) || direction.description || completeSentences(direction.lede, 158) || truncate(direction.lede, 155);
   const points = [];
-  if (topic.duration) points.push(`${topic.duration} по программе`);
   points.push(`≈ ${topic.readingMin} мин чтения`);
+  if (topic.duration) points.push(`в программе — ${topic.duration}`);
   points.push(`${topic.sourceCount || 1} ${plural(topic.sourceCount || 1, 'источник', 'источника', 'источников')}`);
   const crumbs = [
     { label: 'Главная', href: '/' },
@@ -90,7 +90,7 @@ function topicPage(topic, direction, prev, next) {
     tone: direction.tone,
     crumbs,
     badge: `теория · ${direction.name} · ${phaseText}`,
-    title: topic.title,
+    title: `${topic.title} — теория`,
     lede: heroLede,
     points
   });
@@ -189,7 +189,7 @@ function directionPage(direction, topics) {
 </main>`;
   return shell({
     title: `${direction.name} — теория · itsliventsev`,
-    description: truncate(direction.lede, 155),
+    description: direction.description || completeSentences(direction.lede, 158) || truncate(direction.lede, 155),
     bodyClass: `hn ex-page ex-hub-page ex-tone--${direction.tone}`,
     active: { href: '/explainers/index.html', value: 'true' },
     content
@@ -275,7 +275,7 @@ function hubPage(topics) {
 </main>`;
   return shell({
     title: 'Теория — концепты и объяснения · itsliventsev',
-    description: truncate(`Теория по трём пространствам и ИИ-лаборатории: Сетевая лаборатория, Офисная лаборатория, Серверная лаборатория и ИИ-лаборатория. ${topics.length} тем с примерами, микропроверками, мини-играми и источниками.`, 155),
+    description: `Теория по трём пространствам и ИИ-лаборатории: ${topics.length} тем с примерами, микропроверками, мини-играми и источниками.`,
     bodyClass: 'hn ex-page ex-hub-page ex-tone--steel',
     active: { href: '/explainers/index.html', value: 'page' },
     content

@@ -56,8 +56,14 @@ for (const match of mapNav.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
 }
 const missingOnMap = locs.map(fileOf).filter(rel => !rel.startsWith('feed/') && !mapPaths.has(rel));
 assert.deepEqual(missingOnMap, [], 'человеческая карта не ссылается на страницы из sitemap.xml:\n  ' + missingOnMap.join('\n  '));
+/* Политика 29.12.2026: тонкие страницы тегов, рубрик и годов ленты
+   (150–230 слов, 14 одинаковых описаний) закрыты от индексации
+   `noindex, follow` и по контракту build-seo в sitemap не попадают.
+   В карте остаются пагинация и разбор «как устроена лента». */
 const feedSubpages = locs.map(fileOf).filter(rel => rel.startsWith('feed/'));
-assert(feedSubpages.length >= 8, 'в sitemap должны попасть страницы ленты (пагинация, рубрики, теги, годы, записи), найдено ' + feedSubpages.length);
+assert(feedSubpages.length >= 2, 'в sitemap должны попасть страницы ленты (пагинация и разбор), найдено ' + feedSubpages.length);
+const feedTagInSitemap = feedSubpages.filter(rel => /^feed\/(tag|rubric|year)\//.test(rel));
+assert.deepEqual(feedTagInSitemap, [], 'тонкие страницы тегов/рубрик/годов не должны попадать в sitemap: ' + feedTagInSitemap.join(', '));
 const feedHub = read('feed.html');
 assert(feedHub.includes('/feed/page/2.html') && feedHub.includes('/feed/year/2026.html') && /\/feed\/tag\//.test(feedHub) && feedHub.includes('/feed/rubric/notes.html') && feedHub.includes('/feed/lenta-kak-ustroena.html'), 'feed.html: потеряны ссылки на пагинацию, теги, годы, рубрики или страницу записи');
 

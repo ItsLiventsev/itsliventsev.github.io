@@ -23,6 +23,28 @@ function truncate(text, max) {
   const space = cut.lastIndexOf(' ');
   return (space > max * 0.55 ? cut.slice(0, space) : cut).replace(/[.,;:!?—-]+$/, '') + '…';
 }
+/* Описание для meta: только целые предложения без обрыва на «…».
+   Сниппет поисковика обрезает многоточие само, а «Пока нет…» посреди фразы
+   читается как сломанный текст. Собираем предложения, пока влезают в лимит. */
+function completeSentences(text, max) {
+  const clean = String(text == null ? '' : text).replace(/\s+/g, ' ').trim();
+  if (!clean) return '';
+  if (clean.length <= max) return clean;
+  const sentences = clean.match(/[^.!?…]+(?:[.!?…]+["»)]*)?/g) || [clean];
+  let out = '';
+  for (const sentence of sentences) {
+    const next = (out + ' ' + sentence).trim();
+    if (!out) {
+      if (sentence.trim().length > max) break;
+      out = sentence.trim();
+    } else if (next.length <= max) {
+      out = next;
+    } else {
+      break;
+    }
+  }
+  return out.trim();
+}
 function hashSeed(value) {
   let hash = 2166136261;
   for (const ch of String(value)) {
@@ -359,5 +381,5 @@ function parseTopicFile(file, src) {
 }
 module.exports = {
   esc, escAttr, inline, renderBlocks, parseSections, stripComments, stripTags,
-  extractMarkers, parseTopicFile, buildQuiz, buildGamePairs, truncate, plainCell
+  extractMarkers, parseTopicFile, buildQuiz, buildGamePairs, truncate, completeSentences, plainCell
 };

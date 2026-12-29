@@ -215,7 +215,12 @@
 .ex-quiz-opt.is-wrong { border-color: var(--hn-clay); background: var(--hn-clay-soft); color: var(--hn-ink); }
 .ex-quiz-feedback { margin: 0; min-height: 1em; color: var(--hn-muted); font-size: 14px; line-height: 1.45; }
 .ex-qa { border: 1px solid var(--hn-line); border-radius: var(--hn-r-md); background: var(--hn-surface); }
-.ex-qa summary { display: flex; align-items: center; min-height: 44px; padding: var(--hn-sp-3) var(--hn-sp-4); font-size: 14px; font-weight: 600; cursor: pointer; }
+.ex-qa summary { display: flex; align-items: center; justify-content: space-between; gap: var(--hn-sp-3); min-height: 44px; padding: var(--hn-sp-3) var(--hn-sp-4); font-size: 14px; font-weight: 600; cursor: pointer; list-style: none; }
+.ex-qa summary::-webkit-details-marker { display: none; }
+.ex-qa summary::after, .ex-details summary::after { content: "+"; flex: none; width: 22px; height: 22px; display: inline-grid; place-items: center; border-radius: 50%; border: 1px solid var(--hn-line-2); color: var(--hn-ink); font-family: var(--hn-mono); font-size: 15px; line-height: 1; transition: transform 0.2s var(--hn-ease), background-color 0.2s var(--hn-ease), color 0.2s var(--hn-ease); }
+.ex-qa[open] summary::after, .ex-details[open] summary::after { transform: rotate(45deg); background: var(--hn-ink); color: var(--hn-bg); border-color: var(--hn-ink); }
+@keyframes ex-details-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.ex-qa[open] > p, .ex-qa[open] > ul, .ex-details[open] > .ex-prose { animation: ex-details-in 0.2s var(--hn-ease) both; }
 .ex-qa p { margin: 0; padding: 0 var(--hn-sp-4) var(--hn-sp-4); color: var(--hn-ink-2); font-size: 14px; line-height: 1.55; }
 .ex-quiz-fallback { background: var(--hn-bg); }
 
@@ -247,7 +252,8 @@
 .ex-review-actions { display: flex; flex-wrap: wrap; gap: var(--hn-sp-3); }
 .ex-review-status { margin: 0; color: var(--hn-muted); font-size: 13px; line-height: 1.45; }
 .ex-details { border: 1px solid var(--hn-line); border-radius: var(--hn-r-md); background: var(--hn-surface); padding: var(--hn-sp-3) var(--hn-sp-4); }
-.ex-details summary { display: flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.ex-details summary { display: flex; align-items: center; justify-content: space-between; gap: var(--hn-sp-3); min-height: 44px; font-size: 14px; font-weight: 600; cursor: pointer; list-style: none; }
+.ex-details summary::-webkit-details-marker { display: none; }
 .ex-details .ex-prose { margin-top: var(--hn-sp-3); }
 
 /* ─── Пейджер и связи ─── */

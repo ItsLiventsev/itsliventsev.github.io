@@ -488,10 +488,10 @@ function shell(cfg, n) {
         </div>
         <div class="lab-hero-aside">
           <div class="lab-profile" id="lab-profile">
-            <span class="fp-name" id="fp-name">—</span>
-            <span class="fp-group" id="fp-group">—</span>
+            <span class="fp-name" id="fp-name">Профиль не создан</span>
+            <span class="fp-group" id="fp-group">текст открыт для чтения</span>
           </div>
-          <p class="lab-hero-note">Профиль и прогресс сохраняются в этом браузере. Текст работы открыт и без входа — интерактив включится после получения пропуска.</p>
+          <p class="lab-hero-note">Профиль и прогресс — в этом браузере. Текст открыт без входа; интерактив — после получения пропуска.</p>
         </div>
       </div>
     </div>

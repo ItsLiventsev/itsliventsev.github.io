@@ -4687,6 +4687,13 @@ body.hn.lab-page .lab-hero-copy .hn-hero-title { margin-top: 12px; }
 
 body.hn.lab-page .lab-hero-aside { display: grid; gap: 12px; min-width: 0; }
 
+/* На десктопе «К каталогу» уже есть в шапке (акцентная CTA), поэтому дубль
+   в герое скрыт; на узких экранах кнопка остаётся — там CTA в шапке нет. */
+@media (min-width: 960px) {
+  body.hn.lab-page .lab-hero .hn-hero-actions .hn-btn--ghost[href="index.html"],
+  body.hn.lab-page .lab-hero .hn-hero-actions .hn-btn--ghost[href$="#cab-quests"] { display: none; }
+}
+
 
 
 body.hn.lab-page .lab-hero-note { margin: 0; padding: 14px 16px; border: 1px dashed var(--hn-line-2); border-radius: var(--hn-r-md); font-size: 12.5px; line-height: 1.5; color: var(--hn-muted); }
@@ -5974,7 +5981,7 @@ body.hn.st-page .table-empty { padding: 12px; color: var(--hn-muted); font-size:
 .lab-toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
 
 
-.lab-toc a { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--hn-line); background: var(--hn-surface); color: var(--hn-ink-2); font-size: 13px; font-weight: 600; text-decoration: none; }
+.lab-toc a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--hn-line); background: var(--hn-surface); color: var(--hn-ink-2); font-size: 13px; font-weight: 600; text-decoration: none; }
 
 
 .lab-toc a:hover { border-color: var(--hn-tone); color: var(--hn-tone); }

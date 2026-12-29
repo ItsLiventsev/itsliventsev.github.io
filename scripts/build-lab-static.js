@@ -219,7 +219,7 @@ function readOnlyNote(cfg, engine) {
   const label = engine === 'ops' ? 'консоль сервисного центра'
     : engine === 'office' ? 'кабинет бюро' : 'кабинет Сетевой лаборатории';
   return '\n<p class="lab-static-note" data-lab-readonly-note hidden><strong>Режим чтения.</strong> ' +
-    'Текст работы доступен без профиля, а прогресс, автотесты и сдача появляются после входа: ' +
+    'Текст открыт без входа; прогресс, тесты и сдача — после входа: ' +
     '<a href="' + hub + '?return=' + encodeURIComponent(cfg.id + '.html') + '">' + label + '</a>.</p>';
 }
 

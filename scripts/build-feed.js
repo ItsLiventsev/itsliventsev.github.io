@@ -30,7 +30,7 @@ const esc = (value) => String(value == null ? '' : value)
   .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 const attr = esc;
 
-function head({ title, description }) {
+function head({ title, description, robots }) {
   return `<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -38,7 +38,7 @@ function head({ title, description }) {
 <meta name="color-scheme" content="light dark">
 <script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#000000");}}catch(e){}})();</script>
 <title>${esc(title)}</title>
-<meta name="description" content="${attr(description)}">
+<meta name="description" content="${attr(description)}">${robots ? `\n<meta name="robots" content="${attr(robots)}">` : ''}
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
@@ -50,7 +50,7 @@ function head({ title, description }) {
 </head>`;
 }
 
-function pageShell({ title, description, main, active, includeFeedScript = false }) {
+function pageShell({ title, description, main, active, includeFeedScript = false, robots = '' }) {
   const scripts = [
     '<script src="/assets/home-v19.js" defer></script>',
     includeFeedScript ? '<script src="/assets/feed-page.js" defer></script>' : '',
@@ -59,7 +59,7 @@ function pageShell({ title, description, main, active, includeFeedScript = false
   ].filter(Boolean).join('\n');
   const html = `<!DOCTYPE html>
 <html lang="ru">
-${head({ title, description })}
+${head({ title, description, robots })}
 <body class="hn fd-page">
 <a class="hn-skip" href="#content">перейти к содержанию</a>
 ${shell.headerHtml(active)}
@@ -222,8 +222,8 @@ function feedPage(feed, page, tagMap) {
       <section class="hn-section hn-band--surface hn-tone--steel fd-hero" id="top" aria-labelledby="fd-title">
         <div class="hn-wrap">
           <nav class="hn-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span>${page > 1 ? crumbs.replace('<a href="/">Главная</a><span aria-hidden="true">/</span>', '') : crumbs}</nav>
-          <p class="hn-eyebrow">лента · обновления и заметки</p>
-          <h1 class="hn-h2 fd-title" id="fd-title">Лента</h1>
+<p class="hn-eyebrow">лента · обновления и заметки</p>
+<h1 class="hn-h2 fd-title" id="fd-title">${page > 1 ? `Лента — страница ${page}` : 'Лента'}</h1>
           <p class="hn-lede fd-lede">Хронология изменений: обновления курсов и сайта, новые заметки, статьи и проекты. Учебные PDF-инструкции собраны в каталоге <a class="fd-link" href="/articles.html">«Материалы»</a>.</p>
           <div class="fd-meta">
             <span class="hn-chip">записей: ${feed.entries.length}</span>
@@ -301,7 +301,7 @@ ${feedListHtml(entries, tagMap)}
         </div>
       </section>
     </main>`;
-  return pageShell({ title, description, main, active: { href: '/feed.html', value: 'true' } });
+  return pageShell({ title, description, main, active: { href: '/feed.html', value: 'true' }, robots: 'noindex, follow' });
 }
 
 function tagPage(tagInfo, feed, tagMap) {
@@ -328,7 +328,7 @@ ${feedListHtml(entries, tagMap)}
         </div>
       </section>
     </main>`;
-  return pageShell({ title, description, main, active: { href: '/feed.html', value: 'true' } });
+  return pageShell({ title, description, main, active: { href: '/feed.html', value: 'true' }, robots: 'noindex, follow' });
 }
 
 function yearPage(year, feed, tagMap) {
@@ -356,7 +356,7 @@ ${feedListHtml(entries, tagMap)}
         </div>
       </section>
     </main>`;
-  return pageShell({ title, description, main, active: { href: '/feed.html', value: 'true' } });
+  return pageShell({ title, description, main, active: { href: '/feed.html', value: 'true' }, robots: 'noindex, follow' });
 }
 
 function entryHref(entry, feed) {
