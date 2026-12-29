@@ -429,44 +429,13 @@ function shell(cfg, n) {
 <a class="hn-skip" href="#main-content">перейти к содержанию</a>
 <noscript><div class="noscript-bar">JavaScript отключён: практическая работа бюро работает только с включённым JavaScript.</div></noscript>
 
-<header class="hn-header" data-hn-header>
-  <div class="hn-wrap hn-header-inner">
-    ${require('./lib/brand-menu').BRAND_MENU}
-    <nav class="hn-nav" aria-label="Разделы практики">
-      <a href="/stands/index.html" aria-current="true">Направления</a>
-      <a href="/stands/office/index.html">Бюро</a>
-      <a href="/stands/office/rewards.html">Биржа</a>
-      <a href="/stands/teams.html">Команды</a>
-      <a href="/stands/glossary.html">Словарь</a>
-    </nav>
-    <div class="hn-header-actions">
-      <a class="hn-header-all" href="/sitemap.html">Все разделы</a>
-      <a class="hn-btn hn-btn--accent hn-btn--sm hn-header-cta" href="/stands/office/index.html">К каталогу бюро</a>
-      <button class="hn-iconbtn hn-theme" type="button" data-hn-theme aria-pressed="false" aria-label="Включить тёмную тему">
-        <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      </button>
-      <button class="hn-iconbtn hn-menu-btn" type="button" data-hn-menu-open aria-expanded="false" aria-controls="hn-mobile" aria-label="Открыть меню">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-    </div>
-  </div>
-  <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы практики" hidden>
-    <a href="/stands/index.html" aria-current="true">Направления</a>
-    <a href="/stands/office/index.html">Бюро</a>
-    <a href="/stands/office/rewards.html">Биржа</a>
-    <a href="/stands/teams.html">Команды</a>
-    <a href="/stands/glossary.html">Словарь</a>
-    <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
-      ${require('./lib/brand-menu').MOBILE_LINK}
-      <a href="/explainers/index.html">Теория</a>
-      <a href="/projects.html">Проекты</a>
-      <a href="/feed.html">Лента</a>
-      <a href="/about.html">О себе</a>
-    </div>
-    <a class="hn-btn hn-btn--accent hn-btn--sm" href="/stands/office/index.html">К каталогу бюро</a>
-  </nav>
-</header>
+${require('./lib/shell-hn').headerHtml({ href: '/stands/index.html', value: 'true' })}
+<nav class="hn-subnav" aria-label="Разделы направления"><div class="hn-wrap hn-subnav-inner">
+  <a href="/stands/office/index.html">Каталог</a>
+  <a href="/stands/league.html">Лига</a>
+  <a href="/stands/teams.html">Команды</a>
+  <a href="/stands/glossary.html">Словарь</a>
+</div></nav>
 
 <main id="main-content">
   <section class="hn-hero hn-tone--steel lab-hero" id="top" aria-labelledby="page-title">

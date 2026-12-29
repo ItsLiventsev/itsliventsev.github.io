@@ -37,7 +37,8 @@ const STANDS_GLOBAL = new Set([
   'stands/methodology.html', 'stands/office/rewards.html', 'stands/ops/rewards.html', 'stands/ops/crew-ops.html'
 ]);
 function expectedActive(file) {
-  if (STANDS_GLOBAL.has(file)) return { href: '/stands/index.html', value: 'true' };
+  if (file === 'stands/index.html') return { href: '/stands/index.html', value: 'page' };
+  if (file.startsWith('stands/')) return { href: '/stands/index.html', value: 'true' };
   if (file === 'explainers/index.html') return { href: '/explainers/index.html', value: 'page' };
   if (file.startsWith('explainers/')) return { href: '/explainers/index.html', value: 'true' };
   if (file === 'projects.html') return { href: '/projects.html', value: 'page' };

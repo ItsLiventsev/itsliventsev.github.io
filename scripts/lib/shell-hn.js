@@ -30,7 +30,8 @@ const STANDS_GLOBAL = new Set([
 
 /* Текущий раздел для страниц основной части сайта (без стоит/стендов). */
 function activeFor(rel) {
-  if (STANDS_GLOBAL.has(rel)) return { href: '/stands/index.html', value: 'true' };
+  if (rel === 'stands/index.html') return { href: '/stands/index.html', value: 'page' };
+  if (rel.startsWith('stands/')) return { href: '/stands/index.html', value: 'true' };
   if (rel === 'explainers/index.html') return { href: '/explainers/index.html', value: 'page' };
   if (rel.startsWith('explainers/')) return { href: '/explainers/index.html', value: 'true' };
   if (rel === 'projects.html') return { href: '/projects.html', value: 'page' };
