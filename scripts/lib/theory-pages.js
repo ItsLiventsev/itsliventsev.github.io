@@ -99,12 +99,14 @@ function topicPage(topic, direction, prev, next) {
   ${hero}
   <section class="ex-section" aria-label="Материал темы">
     <div class="hn-wrap ex-theory-layout">
-      <aside class="ex-toc" aria-label="Содержание темы">
+      <aside class="ex-toc" id="ex-toc" aria-label="Содержание темы">
         <p class="ex-eyebrow">содержание</p>
         <p class="ex-toc-progress"><span data-ex-progress-label>0%</span> прочитано</p>
         <nav class="ex-toc-nav" aria-label="Разделы темы">${tocHtml}</nav>
+        <a class="ex-toc-top" href="#top">Наверх <span aria-hidden="true">↑</span></a>
         <button class="hn-btn hn-btn--ghost hn-btn--sm ex-read-btn" type="button" data-ex-complete aria-pressed="false">Отметить изученной</button>
       </aside>
+      <a class="ex-toc-float" href="#ex-toc">Содержание</a>
       <div class="ex-theory-main">
 ${body.join('\n')}
 ${pagerHtml(topic, direction, prev, next)}

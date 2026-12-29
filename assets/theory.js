@@ -394,7 +394,34 @@
     if (main && main.hasAttribute('data-ex-topic')) {
       var topicId = main.getAttribute('data-ex-topic');
       var title = main.getAttribute('data-ex-title') || '';
+  /* ─── Подсветка активного раздела в оглавлении ─── */
+  function initTocSpy() {
+    var links = $('.ex-toc-link');
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    var map = {};
+    var targets = [];
+    links.forEach(function (link) {
+      var id = (link.getAttribute('href') || '').replace('#', '');
+      var el = id ? document.getElementById(id) : null;
+      if (el) { map[id] = link; targets.push(el); }
+    });
+    if (!targets.length) return;
+    var activeId = '';
+    var visible = {};
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { visible[entry.target.id] = entry.isIntersecting; });
+      var next = '';
+      for (var i = 0; i < targets.length; i += 1) { if (visible[targets[i].id]) { next = targets[i].id; break; } }
+      if (next === activeId) return;
+      activeId = next;
+      links.forEach(function (link) { link.removeAttribute('aria-current'); });
+      if (activeId && map[activeId]) map[activeId].setAttribute('aria-current', 'true');
+    }, { rootMargin: '-15% 0px -70% 0px' });
+    targets.forEach(function (el) { observer.observe(el); });
+  }
+
       initReading();
+      initTocSpy();
       initComplete(topicId, title);
       initQuiz();
       initGame(topicId, title);

@@ -14,7 +14,7 @@
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/home-v19.css?v=0b494b81">
-<link rel="stylesheet" href="/assets/explainers.css?v=ef4c1ce2">
+<link rel="stylesheet" href="/assets/explainers.css?v=4c03f2a9">
 <link rel="stylesheet" href="/assets/global-search.css?v=1ab43646">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/explainers/seti/08-kabely.html">
@@ -108,12 +108,14 @@
 </section>
   <section class="ex-section" aria-label="Материал темы">
     <div class="hn-wrap ex-theory-layout">
-      <aside class="ex-toc" aria-label="Содержание темы">
+      <aside class="ex-toc" id="ex-toc" aria-label="Содержание темы">
         <p class="ex-eyebrow">содержание</p>
         <p class="ex-toc-progress"><span data-ex-progress-label>0%</span> прочитано</p>
         <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#people">Ключевые люди / технологии</a><a class="ex-toc-link" href="#how">Как работает</a><a class="ex-toc-link" href="#formulas">Формулы / числа</a><a class="ex-toc-link" href="#example">Worked example</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#sources">Источники</a><a class="ex-toc-link" href="#check-table">Проверочная таблица</a><a class="ex-toc-link" href="#practice">Практика и закрепление</a></nav>
+        <a class="ex-toc-top" href="#top">Наверх <span aria-hidden="true">↑</span></a>
         <button class="hn-btn hn-btn--ghost hn-btn--sm ex-read-btn" type="button" data-ex-complete aria-pressed="false">Отметить изученной</button>
       </aside>
+      <a class="ex-toc-float" href="#ex-toc">Содержание</a>
       <div class="ex-theory-main">
 <section class="hn-panel ex-panel ex-panel--goal" id="why" aria-labelledby="h-why">
   <h2 class="ex-panel-title" id="h-why">Зачем</h2>
@@ -150,7 +152,8 @@
 <ul class="ex-list"><li><strong>T568B</strong>: 1 бело-оранжевый, 2 оранжевый, 3 бело-зелёный, 4 синий, 5 бело-синий, 6 зелёный, 7 бело-коричневый, 8 коричневый.</li><li><strong>T568A</strong>: 1 бело-зелёный, 2 зелёный, 3 бело-оранжевый, 4 синий, 5 бело-синий, 6 оранжевый, 7 бело-коричневый, 8 коричневый.</li></ul>
 <p>Отличаются только пары 1–2 и 3–6 (оранжевая и зелёная). Прямой кабель (straight-through) — одинаковая схема на обоих концах (ПК–свитч, свитч–роутер); кроссовый (crossover) — A на одном конце, B на другом (свитч–свитч, ПК–ПК старого оборудования). Gigabit-порты с авто-MDIX (auto-MDIX) сами определяют распайку. Смешивание T568A/T568B на одном кабеле прямой линии недопустимо — пара разорвана/перепутана.</p>
 <p class="ex-note"><strong>Почему скрутка.</strong> Скручивание делает наводку от соседних пар синфазной и ослабляет её; чем меньше шаг (больше витков на метр), тем лучше помехозащита, но и больше затухание. У каждой пары свой шаг, чтобы снизить перекрёстные наводки (NEXT). Точные шаги — собственность производителя; ориентир для Cat5e — порядка 3–4 витков на дюйм (≈ 15–25 витков на 10 см; точное число смотрите в паспорте кабеля), не «25–30 вращений в дюйм» — это ошибка порядком. Расплетать пару при обжиме можно не более 13 мм от контакта, иначе наводки возвращаются. Для Cat6 добавляется крестовина (separator), удерживающая пары на расстоянии.</p>
-<p><strong>Обжим по шагам.</strong> (1) Снять оболочку ~2–3 см, не повредив жилы; (2) расплести пары на длину разъёма, выровнять жилы по схеме; (3) отрезать ровно под 8P8C (около 12–13 мм); (4) вставить жилы до упора, проверяя, что порядок совпадает на просвет; (5) обжать кримпером; (6) проверить тестером: все 8 линий ищутся по порядку, без замыканий и обрывов.</p></div>
+<p><strong>Обжим по шагам.</strong></p>
+<ol class="ex-list ex-list--num"><li>Снять оболочку ~2–3 см, не повредив жилы.</li><li>Расплести пары на длину разъёма, выровнять жилы по схеме.</li><li>Отрезать ровно под 8P8C (около 12–13 мм).</li><li>Вставить жилы до упора, проверяя, что порядок совпадает на просвет.</li><li>Обжать кримпером.</li><li>Проверить тестером: все 8 линий ищутся по порядку, без замыканий и обрывов.</li></ol></div>
 </section>
 <div class="ex-microcheck">
   <p class="ex-eyebrow">микропроверка</p>
@@ -168,7 +171,9 @@
 <section class="hn-panel ex-panel ex-panel--example" id="example" aria-labelledby="h-example">
   <h2 class="ex-panel-title" id="h-example">Worked example</h2>
   <div class="ex-prose"><p>CAT6 кабель 65 м для серверной. Порядок T568B (бел-зел, зел, бел-оранж, синий, бел-синий, оранж, бел-корич, коричневый). Тестер: пары 1-8 continuity OK; сопротивление 65 Ом (≈ 0.2 Ом/м × 65 м + шов).</p>
-<p><strong>Уточнение к кейсу.</strong> В строке выше два расхождения: (1) цветовой порядок назван T568B, но перечислен T568A — правильный T568B: бел-оранж, оранж, бел-зел, синий, бел-синий, зел, бел-корич, корич; (2) 0,2 Ом/м × 65 м = 13 Ом, а не 65 Ом. Для Cat6 (23 AWG) шлейф 65 м даёт ≈ 0,13 × 65 ≈ 8,5 Ом (±15% с учётом температуры и разъёмов), для Cat5e (24 AWG) ≈ 0,19 × 65 ≈ 12,4 Ом. Поэтому в акте приёмки пишут измеренное сопротивление шлейфа с допустимым пределом, а не «65 Ом».</p>
+<p><strong>Уточнение к кейсу.</strong> В строке выше два расхождения:</p>
+<ol class="ex-list ex-list--num"><li>Цветовой порядок назван T568B, но перечислен T568A — правильный T568B: бел-оранж, оранж, бел-зел, синий, бел-синий, зел, бел-корич, корич.</li><li>0,2 Ом/м × 65 м = 13 Ом, а не 65 Ом.</li></ol>
+<p>Для Cat6 (23 AWG) шлейф 65 м даёт ≈ 0,13 × 65 ≈ 8,5 Ом (±15% с учётом температуры и разъёмов), для Cat5e (24 AWG) ≈ 0,19 × 65 ≈ 12,4 Ом. Поэтому в акте приёмки пишут измеренное сопротивление шлейфа с допустимым пределом, а не «65 Ом».</p>
 <p>порядок обжима: 1..8 → цвета (T568A и T568B рядом)</p></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
@@ -288,7 +293,7 @@
   </div>
 </footer>
 <script src="/assets/home-v19.js?v=63c21d39" defer></script>
-<script src="/assets/theory.js?v=e44b96e0" defer></script>
+<script src="/assets/theory.js?v=6ce9fe1f" defer></script>
 <script src="/assets/sw-register.js?v=8d40356e" defer></script>
 <script src="/assets/global-search.js?v=a7826ff5" defer></script>
 </body>

@@ -14,7 +14,7 @@
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/home-v19.css?v=0b494b81">
-<link rel="stylesheet" href="/assets/explainers.css?v=ef4c1ce2">
+<link rel="stylesheet" href="/assets/explainers.css?v=4c03f2a9">
 <link rel="stylesheet" href="/assets/global-search.css?v=1ab43646">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/explainers/seti/05-ssh-sudoers.html">
@@ -108,12 +108,14 @@
 </section>
   <section class="ex-section" aria-label="Материал темы">
     <div class="hn-wrap ex-theory-layout">
-      <aside class="ex-toc" aria-label="Содержание темы">
+      <aside class="ex-toc" id="ex-toc" aria-label="Содержание темы">
         <p class="ex-eyebrow">содержание</p>
         <p class="ex-toc-progress"><span data-ex-progress-label>0%</span> прочитано</p>
         <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#people">Ключевые люди / технологии</a><a class="ex-toc-link" href="#how">Как работает</a><a class="ex-toc-link" href="#formulas">Формулы / числа</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#example">Worked example</a><a class="ex-toc-link" href="#sources">Источники</a><a class="ex-toc-link" href="#check-table">Проверочная таблица</a><a class="ex-toc-link" href="#practice">Практика и закрепление</a></nav>
+        <a class="ex-toc-top" href="#top">Наверх <span aria-hidden="true">↑</span></a>
         <button class="hn-btn hn-btn--ghost hn-btn--sm ex-read-btn" type="button" data-ex-complete aria-pressed="false">Отметить изученной</button>
       </aside>
+      <a class="ex-toc-float" href="#ex-toc">Содержание</a>
       <div class="ex-theory-main">
 <section class="hn-panel ex-panel ex-panel--goal" id="why" aria-labelledby="h-why">
   <h2 class="ex-panel-title" id="h-why">Зачем</h2>
@@ -148,7 +150,9 @@
 <section class="hn-panel ex-panel" id="how" aria-labelledby="h-how">
   <h2 class="ex-panel-title" id="h-how">Как работает</h2>
   <div class="ex-prose"><ol class="ex-list ex-list--num"><li>Ключи: <code>ssh-keygen</code> → пара (public + private)</li><li><code>~/.ssh/authorized_keys</code> — список публичных ключей</li><li><code>~/.ssh/config</code> — aliases, port, user</li><li>Port 22 — дефолтный</li><li>sudoers: <code>visudo</code> (никогда не редактировать лично); <code>user ALL=(ALL:ALL) NOPASSWD: cmd</code>; Groups — <code>%sudo</code></li><li>AAA: Cisco TACACS+/RADIUS — события сессии</li></ol>
-<p><strong>Механика подключения (что происходит на самом деле).</strong> (1) Клиент открывает TCP 22. (2) Обмен версиями: сервер шлёт <code>SSH-2.0-OpenSSH_9.x</code>, клиент — свою. (3) KEXINIT: стороны согласуют key exchange (по умолчанию curve25519-sha256), шифр (chacha20-poly1305 или aes-gcm), MAC и сжатие. (4) Обмен ключами Диффи — Хеллмана: получаются общие сессионные ключи; сервер подписывает обмен host-ключом, клиент проверяет его в known_hosts. (5) NEWKEYS — с этого момента весь трафик шифруется. (6) <code>ssh-userauth</code> (<span class="ex-mark">RFC 4252</span>): клиент просит publickey, сервер проверяет, есть ли такой ключ в authorized_keys и соответствует ли подпись. (7) Открывается канал (<code>session</code>), запускается shell или команда. Пример: <code>ssh-keygen -t ed25519 -C &quot;admin@laptop&quot;</code> создаёт <code>id_ed25519</code> (закрытый, права 600) и <code>id_ed25519.pub</code>; <code>ssh-copy-id deploy@10.0.0.10</code> дописывает публичную строку на сервер. Важно: <code>~/.ssh</code> — каталог 700, authorized_keys — 600, владелец — целевой пользователь; при нарушении прав sshd молчит (StrictModes). Отлаживать: <code>ssh -vvv user@host</code>.</p>
+<p><strong>Механика подключения (что происходит на самом деле).</strong></p>
+<ol class="ex-list ex-list--num"><li>Клиент открывает TCP 22.</li><li>Обмен версиями: сервер шлёт <code>SSH-2.0-OpenSSH_9.x</code>, клиент — свою.</li><li>KEXINIT: стороны согласуют key exchange (по умолчанию curve25519-sha256), шифр (chacha20-poly1305 или aes-gcm), MAC и сжатие.</li><li>Обмен ключами Диффи — Хеллмана: получаются общие сессионные ключи; сервер подписывает обмен host-ключом, клиент проверяет его в known_hosts.</li><li>NEWKEYS — с этого момента весь трафик шифруется.</li><li><code>ssh-userauth</code> (<span class="ex-mark">RFC 4252</span>): клиент просит publickey, сервер проверяет, есть ли такой ключ в authorized_keys и соответствует ли подпись.</li><li>Открывается канал (<code>session</code>), запускается shell или команда.</li></ol>
+<p>Пример: <code>ssh-keygen -t ed25519 -C &quot;admin@laptop&quot;</code> создаёт <code>id_ed25519</code> (закрытый, права 600) и <code>id_ed25519.pub</code>; <code>ssh-copy-id deploy@10.0.0.10</code> дописывает публичную строку на сервер. Важно: <code>~/.ssh</code> — каталог 700, authorized_keys — 600, владелец — целевой пользователь; при нарушении прав sshd молчит (StrictModes). Отлаживать: <code>ssh -vvv user@host</code>.</p>
 <p class="ex-note"><strong>Почему порт 22 и почему его меняют.</strong> Порт 22 — регистрация IANA по умолчанию; его меняют в sshd_config (например, 2222) ради уменьшения шума автоматических сканирований, но это не полноценная защита — истинная защита это ключи, отключение пароля и ограничение доступа по адресам (AllowUsers, Match, nftables).</p>
 <p><strong>sudo: как проверяются права.</strong> При вызове <code>sudo command</code> демон sudo читает <code>/etc/sudoers</code> и <code>/etc/sudoers.d/*</code>, проверяет: хост, пользователя, от какого пользователя (Runas), команду и теги. Если нужен пароль — запрашивает свой пароль пользователя (не root) и кэширует его на <code>timestamp_timeout</code> (по умолчанию 5 минут). Затем сбрасывает окружение (env_reset) и подставляет безопасный <code>secure_path</code>, чтобы нельзя было подложить свой <code>ls</code> в PATH. Пример: <code>deploy ALL=(root) NOPASSWD: /usr/bin/systemctl restart nginx</code> — разрешает только одну команду; <code>deploy ALL=(ALL:ALL) ALL</code> — полные права (эквивалент root). Проверка: <code>visudo -c</code> (синтаксис) и <code>sudo -l -U deploy</code> (что разрешено). Правка — только <code>visudo</code> или файл в <code>/etc/sudoers.d/</code>; <code>visudo -f /etc/sudoers.d/90-ops</code>.</p>
 <p><strong>AAA на практике.</strong> RADIUS/TACACS+ применяют на сетевых устройствах (Cisco, Eltex) и Linux (PAM radius); события сессии (кто вошёл, когда, какие команды) — в accounting. На Linux минимум: <code>journalctl -u sshd</code>, <code>/var/log/auth.log</code>, <code>last</code>, auditd (<code>ausearch -m USER_AUTH</code>). Аудит sudo — отдельный файл/журнал (<code>Defaults logfile=/var/log/sudo.log</code>).</p></div>
@@ -289,7 +293,7 @@
   </div>
 </footer>
 <script src="/assets/home-v19.js?v=63c21d39" defer></script>
-<script src="/assets/theory.js?v=e44b96e0" defer></script>
+<script src="/assets/theory.js?v=6ce9fe1f" defer></script>
 <script src="/assets/sw-register.js?v=8d40356e" defer></script>
 <script src="/assets/global-search.js?v=a7826ff5" defer></script>
 </body>
