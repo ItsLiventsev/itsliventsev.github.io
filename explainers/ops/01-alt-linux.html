@@ -13,9 +13,9 @@
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/home-v19.css?v=9c86b5ec">
-<link rel="stylesheet" href="/assets/explainers.css?v=568a99b9">
-<link rel="stylesheet" href="/assets/global-search.css?v=e9e81a0c">
+<link rel="stylesheet" href="/assets/home-v19.css?v=5737e7bd">
+<link rel="stylesheet" href="/assets/explainers.css?v=6153f7bf">
+<link rel="stylesheet" href="/assets/global-search.css?v=50a8cf49">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/explainers/ops/01-alt-linux.html">
   <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
@@ -39,21 +39,19 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"explainers","item":"https://itsliventsev.github.io/explainers.html"},{"@type":"ListItem","position":3,"name":"Установка и база ALT Server — теория","item":"https://itsliventsev.github.io/explainers/ops/01-alt-linux.html"}]}</script>
   <!-- SEO:AUTO:END -->
 </head>
-<body class="hn ex-page ex-tone--plum">
+<body class="hn ex-page ex-tone--plum" data-section="theory" data-page-id="explainers-ops-01-alt-linux">
 <a class="hn-skip" href="#content">перейти к содержанию</a>
 <header class="hn-header" data-hn-header>
   <div class="hn-wrap hn-header-inner">
     <div class="hn-brand-wrap">
+      <a class="hn-iconbtn hn-home" href="/" aria-label="Главная" title="Главная"><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#home"></use></svg></a>
       <a class="hn-brand" href="/" aria-label="itsliventsev — на главную"><span class="hn-brand-logo">itsliventsev</span></a>
-      <button class="btn btn--ghost btn--sm hn-about-btn" type="button" data-hn-brand-menu aria-expanded="false" aria-controls="hn-brand-panel" aria-haspopup="true">
-        О платформе
-        <svg class="hn-icon hn-brand-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg>
-      </button>
+      <button type="button" class="icon-btn site-search-open" data-site-search-open aria-keyshortcuts="Control+K" aria-expanded="false" title="Поиск по сайту (Ctrl+K)"><svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span class="site-search-open-label">Поиск</span><kbd class="site-search-open-kbd">⌘K</kbd></button>
+      <button class="btn btn--ghost btn--sm hn-about-btn" type="button" data-hn-brand-menu aria-expanded="false" aria-controls="hn-brand-panel" aria-haspopup="true">О платформе<svg class="hn-icon hn-brand-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg></button>
       <div class="hn-brand-panel" id="hn-brand-panel" data-hn-brand-panel hidden>
         <p class="hn-brand-panel-caption">о платформе</p>
         <a class="hn-brand-card" href="/formulyar/">
           <span class="hn-brand-card-logo"><i class="hn-brand-its">its</i><b>formulyar</b></span>
-          <span class="hn-badge hn-badge--new">новое</span>
           <span class="hn-brand-card-desc">Документы практики в одном HTML-файле — офлайн, без регистрации.</span>
         </a>
         <nav class="hn-brand-links" aria-label="О платформе">
@@ -61,6 +59,7 @@
           <a href="/about.html">О себе</a>
           <a href="/teachers.html">Преподавателям</a>
           <a href="/faq.html">Вопросы и ответы</a>
+          <a href="/archive.html">Архив</a>
           <a href="/sitemap.html">Карта сайта</a>
         </nav>
       </div>
@@ -68,6 +67,7 @@
     <nav class="hn-nav" aria-label="Разделы сайта">
       <a href="/stands/index.html">Практика</a>
       <a href="/explainers/index.html" aria-current="true">Теория</a>
+      <a href="/articles.html">Материалы</a>
       <a href="/projects.html">Проекты</a>
       <a href="/feed.html">Лента</a>
     </nav>
@@ -83,20 +83,35 @@
     </div>
   </div>
   <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
-    <a href="/stands/index.html">Практика <span aria-hidden="true">→</span></a>
-    <a href="/explainers/index.html" aria-current="true">Теория <span aria-hidden="true">→</span></a>
-    <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
-    <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    <button type="button" class="icon-btn site-search-open hn-mobile-search" data-site-search-open><svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span class="site-search-open-label">Поиск по сайту</span></button>
+    <div class="hn-mobile-group" role="group" aria-label="Учиться">
+      <p class="hn-mobile-group-title">Учиться</p>
+      <a href="/stands/index.html">Практика <span aria-hidden="true">→</span></a>
+      <a href="/explainers/index.html" aria-current="true">Теория</a>
+      <a href="/stands/glossary.html">Словарь <span aria-hidden="true">→</span></a>
+      <a href="/stands/methodology.html">Как учиться <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hn-mobile-group" role="group" aria-label="Библиотека">
+      <p class="hn-mobile-group-title">Библиотека</p>
+      <a href="/articles.html">Материалы <span aria-hidden="true">→</span></a>
+      <a href="/archive.html">Архив <span aria-hidden="true">→</span></a>
+      <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hn-mobile-group" role="group" aria-label="Ещё">
+      <p class="hn-mobile-group-title">Ещё</p>
+      <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
+      <a href="/teachers.html">Преподавателям <span aria-hidden="true">→</span></a>
+      <a href="/about.html">О себе <span aria-hidden="true">→</span></a>
+      <a href="/faq.html">Вопросы и ответы <span aria-hidden="true">→</span></a>
+      <a href="/sitemap.html">Карта сайта <span aria-hidden="true">→</span></a>
+    </div>
     <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
-      <a href="/formulyar/">itsformulyar <span class="hn-new">новое</span></a>
-      <a href="/stands/methodology.html">Как учиться</a>
-      <a href="/archive.html">Архив</a>
-      <a href="/faq.html">Вопросы и ответы</a>
-      <a href="/about.html">О себе</a>
+      <a href="/formulyar/">itsformulyar</a>
     </div>
     <a class="btn btn--primary hn-mobile-cta" href="/stands/index.html#universes">Начать учиться</a>
   </nav>
-</header>
+
+    <noscript><nav class="hn-noscript-nav" aria-label="Разделы сайта без JavaScript"><a href="/stands/index.html">Практика</a> · <a href="/explainers/index.html">Теория</a> · <a href="/articles.html">Материалы</a> · <a href="/projects.html">Проекты</a> · <a href="/feed.html">Лента</a> · <a href="/sitemap.html">Карта сайта</a></nav></noscript></header>
 <main id="content" data-ex-topic="ops-01-alt-linux" data-ex-title="Установка и база ALT Server">
   <div class="ex-readbar" aria-hidden="true"><i data-ex-progress></i></div>
   <section class="ex-hero ex-tone--plum hn-band--surface" id="top" aria-labelledby="ex-title">
@@ -105,7 +120,7 @@
     <p class="hn-badge"><i aria-hidden="true"></i>теория · Серверная лаборатория · 01 Понять</p>
     <h1 class="ex-title" id="ex-title">Установка и база ALT Server — теория</h1>
     <p class="ex-lede">Понять, как поставить сервер на отечественной ОС (ALT Server) и привести его в рабочее состояние. Без этого — фундамент для всей Серверной лаборатории.</p>
-    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>≈ 6 мин чтения</li><li>в программе — 2 ч</li><li>6 источников</li></ul>
+    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>≈ 6 мин чтения</li><li>в программе — 2 ч</li><li>6 источников</li><li>проверено: декабрь 2026</li></ul>
   </div>
 </section>
   <section class="ex-section" aria-label="Материал темы">
@@ -121,17 +136,17 @@
       <div class="ex-theory-main">
 <section class="hn-panel ex-panel ex-panel--goal" id="why" aria-labelledby="h-why">
   <h2 class="ex-panel-title" id="h-why">Зачем</h2>
-  <div class="ex-prose"><p>Понять, как поставить сервер на отечественной ОС (ALT Server) и привести его в рабочее состояние. Без этого — фундамент для всей Серверной лаборатории.</p></div>
+  <div class="ex-prose prose"><p>Понять, как поставить сервер на отечественной ОС (ALT Server) и привести его в рабочее состояние. Без этого — фундамент для всей Серверной лаборатории.</p></div>
 </section>
 <section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
   <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
-  <div class="ex-prose"><p>ALT Linux вырос из практической задачи — сделать Linux-систему, пригодную для повседневной работы в России: с русской локализацией, понятной установкой и поддержкой отечественных требований. В <span class="ex-mark">2001</span> году команда энтузиастов (ALT Linux Team) выпустила первый дистрибутив на базе Mandrake Linux; позже проект перешёл на собственную сборочную инфраструктуру и собственный репозиторий пакетов Sisyphus. Для управления пакетами используется APT (Advanced Package Tool) поверх формата RPM — непривычное, но рабочее сочетание: команды <code>apt-get</code> знакомы по Debian/Ubuntu, а пакеты имеют расширение <code>.rpm</code>.</p>
+  <div class="ex-prose prose"><p>ALT Linux вырос из практической задачи — сделать Linux-систему, пригодную для повседневной работы в России: с русской локализацией, понятной установкой и поддержкой отечественных требований. В <span class="ex-mark">2001</span> году команда энтузиастов (ALT Linux Team) выпустила первый дистрибутив на базе Mandrake Linux; позже проект перешёл на собственную сборочную инфраструктуру и собственный репозиторий пакетов Sisyphus. Для управления пакетами используется APT (Advanced Package Tool) поверх формата RPM — непривычное, но рабочее сочетание: команды <code>apt-get</code> знакомы по Debian/Ubuntu, а пакеты имеют расширение <code>.rpm</code>.</p>
 <p>В <span class="ex-mark">2004</span> году сообщество выросло в компанию «Альт Линукс» (с <span class="ex-mark">2008</span> года линейки развивает «Базальт СПО»), и дистрибутив стал корпоративным продуктом: появились платформы p8, p9, p10 (<span class="ex-mark">2021</span>), p11 (<span class="ex-mark">2024</span>), сертифицированные сборки и редакции «Альт Сервер», «Альт Рабочая станция», «Альт Образование», «Альт Виртуализация». В мае <span class="ex-mark">2025</span> года вышел «Альт Сервер 11.0» на одиннадцатой платформе (ядро Linux 6.12 LTS), а в <span class="ex-mark">2026</span> году — 11.1 (по данным ALT Linux Wiki).</p>
 <p>Проблема, которую решает ALT Server в Серверной лаборатории: серверная ОС, которую можно легально и предсказуемо сопровождать в российском контуре (реестр российского ПО, отечественная поддержка, совместимость с x86_64 и AArch64), не теряя привычных инструментов Linux — systemd, SSH, LVM, Docker.</p></div>
 </section>
 <section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
   <h2 class="ex-panel-title" id="h-definition">Определение</h2>
-  <div class="ex-prose"><p>ALT Server — серверный дистрибутив на базе Linux (ООО «Базальт СПО», исторически — «Альт Линукс»). Семейство: 8.0 → 9.x → 10.x → 11.x; актуальный стабильный — 11.x (образ <code>alt-server-11.1.1-x86_64.iso</code>, ARM64-вариант). Установщик графический (даже без GUI), поддерживает RAID-контроллеры, LVM, ручную разметку, сетевой метод установки.</p>
+  <div class="ex-prose prose"><p>ALT Server — серверный дистрибутив на базе Linux (ООО «Базальт СПО», исторически — «Альт Линукс»). Семейство: 8.0 → 9.x → 10.x → 11.x; актуальный стабильный — 11.x (образ <code>alt-server-11.1.1-x86_64.iso</code>, ARM64-вариант). Установщик графический (даже без GUI), поддерживает RAID-контроллеры, LVM, ручную разметку, сетевой метод установки.</p>
 <p>Важно различать три сущности: <strong>платформа</strong> (p10, p11 — единая кодовая база и репозиторий Sisyphus, на которой собираются все продукты), <strong>дистрибутив</strong> (конкретная сборка «Альт Сервер 11.1» с набором пакетов и сроком поддержки) и <strong>редакция</strong> (Сервер, Рабочая станция, Виртуализация). Дистрибутив ставится из ISO-образа; после установки система обновляется из репозитория через APT. Границы применимости: ALT Server — для серверных задач (файловые сервисы, домен, веб, мониторинг), а не для рабочих мест пользователей (там — «Альт Рабочая станция»).</p>
 <p>Ключевая особенность для администратора: в ALT применяется APT с RPM-пакетами, поэтому привычные команды такие же, как в Debian (<code>apt-get update</code>, <code>apt-get install</code>, <code>apt-get dist-upgrade</code>), а имена пакетов и метапакеты (<code>task-samba-dc</code>, <code>task-server-webserver</code>) — свои. Метапакет <code>task-*</code> ставит сразу группу ролей и удобен для быстрого развёртывания типового сервера.</p></div>
 </section>
@@ -139,48 +154,48 @@
   <p class="ex-eyebrow">микропроверка</p>
   <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="хэш ISO сверяется со страницей источника" id="q-0">
   <p class="ex-quiz-q">Как в этой теме раскрывается «Целостность»?</p>
-  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="cat /etc/altlinux-release совпадает с досье">cat /etc/altlinux-release совпадает с досье</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="SSH, sudo-пользователь, root отключён по SSH">SSH, sudo-пользователь, root отключён по SSH</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="хэш ISO сверяется со страницей источника">хэш ISO сверяется со страницей источника</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="статический IP (не DHCP)">статический IP (не DHCP)</button></div>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="cat /etc/altlinux-release совпадает с досье">cat /etc/altlinux-release совпадает с досье</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="SSH, sudo-пользователь, root отключён по SSH">SSH, sudo-пользователь, root отключён по SSH</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="хэш ISO сверяется со страницей источника">хэш ISO сверяется со страницей источника</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="статический IP (не DHCP)">статический IP (не DHCP)</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
   <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>хэш ISO сверяется со страницей источника</p></details>
 </div>
 </div>
 <section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
   <h2 class="ex-panel-title" id="h-people">Ключевые люди / стандарты</h2>
-  <div class="ex-prose"><ul class="ex-list"><li>ALT Linux Team — сообщество разработчиков, с <span class="ex-mark">2001</span> года; репозиторий Sisyphus, сборка платформ.</li><li>ООО «Альт Линукс» (с <span class="ex-mark">2004</span>) → «Базальт СПО» (с <span class="ex-mark">2008</span>) — компания-разработчик корпоративных продуктов «Альт»; Алексей Новодворский — один из основателей и руководитель «Базальт СПО» (по открытым публикациям компании).</li><li>Документация: docs.altlinux.org — руководства по установке и администрированию, ALT Linux Wiki (altlinux.org) — заметки по релизам и пакетам.</li></ul></div>
+  <div class="ex-prose prose"><ul class="ex-list"><li>ALT Linux Team — сообщество разработчиков, с <span class="ex-mark">2001</span> года; репозиторий Sisyphus, сборка платформ.</li><li>ООО «Альт Линукс» (с <span class="ex-mark">2004</span>) → «Базальт СПО» (с <span class="ex-mark">2008</span>) — компания-разработчик корпоративных продуктов «Альт»; Алексей Новодворский — один из основателей и руководитель «Базальт СПО» (по открытым публикациям компании).</li><li>Документация: docs.altlinux.org — руководства по установке и администрированию, ALT Linux Wiki (altlinux.org) — заметки по релизам и пакетам.</li></ul></div>
 </section>
 <section class="hn-panel ex-panel" id="how" aria-labelledby="h-how">
   <h2 class="ex-panel-title" id="h-how">Как работает (шаг за шагом)</h2>
-  <div class="ex-prose"><ol class="ex-list ex-list--num"><li><strong>Скачать ISO</strong> с getalt.org → <strong>проверить хэш</strong> (SHA-256, а не только MD5) → записать на DVD/USB (в BIOS/UEFI выбрать режим записи ISO, а не «копирование файла»).</li><li><strong>Загрузиться с носителя</strong> → язык → лицензионное соглашение. Установщик графический, поэтому работает и на машине без установленной графики — это просто графическая оболочка инсталлятора, а не рабочий стол.</li><li><strong>Выбор диска и разметка</strong>: ~20–40 ГБ на систему; LVM для корня <code>/</code>. Почему так: LVM (Logical Volume Manager) позволяет позже расширить корень добавлением диска без переустановки, а отдельный <code>/boot/efi</code> (FAT32, 512 МБ) нужен для UEFI-загрузки. Типовая схема: EFI 512 МБ + swap (1–2× RAM, но не больше 8 ГБ) + <code>/</code> на остальное.</li><li><strong>Настройка сети</strong>: статический IP предпочтительнее для сервера. Почему: сервер не должен менять адрес при перезагрузке, иначе ломаются DNS-записи, монтирования и доступ по SSH. В ALT сетью управляет NetworkManager (<code>nmcli</code>), а не <code>/etc/network/interfaces</code>.</li><li><strong>Установка пакетов</strong> → загрузчик (GRUB) → учётные записи: root + admin-пользователь с sudo. Пароль root не должен совпадать с паролем admin; для повседневной работы используется admin + <code>sudo</code>, а root остаётся для аварийного доступа.</li><li><strong>Первая загрузка</strong> → обновление системы: <code>apt-get update</code> → <code>apt-get dist-upgrade</code> → проверка версии. <code>dist-upgrade</code> (в отличие от <code>upgrade</code>) умеет менять зависимости и ставить новые пакеты при обновлении, поэтому для первой синхронизации с репозиторием берут именно его.</li><li><strong>Фиксация в досье</strong>: версия (<code>cat /etc/altlinux-release</code>), IP, имя хоста (<code>hostnamectl</code>), кто ставил, дата. Это будущий CI в CMDB (см. Работу 03).</li></ol>
+  <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li><strong>Скачать ISO</strong> с getalt.org → <strong>проверить хэш</strong> (SHA-256, а не только MD5) → записать на DVD/USB (в BIOS/UEFI выбрать режим записи ISO, а не «копирование файла»).</li><li><strong>Загрузиться с носителя</strong> → язык → лицензионное соглашение. Установщик графический, поэтому работает и на машине без установленной графики — это просто графическая оболочка инсталлятора, а не рабочий стол.</li><li><strong>Выбор диска и разметка</strong>: ~20–40 ГБ на систему; LVM для корня <code>/</code>. Почему так: LVM (Logical Volume Manager) позволяет позже расширить корень добавлением диска без переустановки, а отдельный <code>/boot/efi</code> (FAT32, 512 МБ) нужен для UEFI-загрузки. Типовая схема: EFI 512 МБ + swap (1–2× RAM, но не больше 8 ГБ) + <code>/</code> на остальное.</li><li><strong>Настройка сети</strong>: статический IP предпочтительнее для сервера. Почему: сервер не должен менять адрес при перезагрузке, иначе ломаются DNS-записи, монтирования и доступ по SSH. В ALT сетью управляет NetworkManager (<code>nmcli</code>), а не <code>/etc/network/interfaces</code>.</li><li><strong>Установка пакетов</strong> → загрузчик (GRUB) → учётные записи: root + admin-пользователь с sudo. Пароль root не должен совпадать с паролем admin; для повседневной работы используется admin + <code>sudo</code>, а root остаётся для аварийного доступа.</li><li><strong>Первая загрузка</strong> → обновление системы: <code>apt-get update</code> → <code>apt-get dist-upgrade</code> → проверка версии. <code>dist-upgrade</code> (в отличие от <code>upgrade</code>) умеет менять зависимости и ставить новые пакеты при обновлении, поэтому для первой синхронизации с репозиторием берут именно его.</li><li><strong>Фиксация в досье</strong>: версия (<code>cat /etc/altlinux-release</code>), IP, имя хоста (<code>hostnamectl</code>), кто ставил, дата. Это будущий CI в CMDB (см. Работу 03).</li></ol>
 <p>Поясняющий пример: если после установки <code>hostnamectl</code> показывает случайное имя <code>alt-pc</code>, то имя хоста надо задать явно (<code>hostnamectl set-hostname srv-alt-01</code>), а запись <code>127.0.1.1 srv-alt-01</code> проверить в <code>/etc/hosts</code> — иначе Kerberos и почтовые сервисы пожалуются на несовпадение имени.</p></div>
 </section>
 <div class="ex-microcheck">
   <p class="ex-eyebrow">микропроверка</p>
   <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="статический IP (не DHCP)" id="q-1">
   <p class="ex-quiz-q">Что означает «Сеть»?</p>
-  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="хэш ISO сверяется со страницей источника">хэш ISO сверяется со страницей источника</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="apt-get update &amp;&amp; apt-get dist-upgrade без ошибок">apt-get update &amp;&amp; apt-get dist-upgrade без ошибок</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="SSH, sudo-пользователь, root отключён по SSH">SSH, sudo-пользователь, root отключён по SSH</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="статический IP (не DHCP)">статический IP (не DHCP)</button></div>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="хэш ISO сверяется со страницей источника">хэш ISO сверяется со страницей источника</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="apt-get update &amp;&amp; apt-get dist-upgrade без ошибок">apt-get update &amp;&amp; apt-get dist-upgrade без ошибок</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="SSH, sudo-пользователь, root отключён по SSH">SSH, sudo-пользователь, root отключён по SSH</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="статический IP (не DHCP)">статический IP (не DHCP)</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
   <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>статический IP (не DHCP)</p></details>
 </div>
 </div>
 <section class="hn-panel ex-panel" id="formulas" aria-labelledby="h-formulas">
   <h2 class="ex-panel-title" id="h-formulas">Формулы / числа</h2>
-  <div class="ex-prose"><ul class="ex-list"><li>Ориентир: установка 15–30 мин на виртуальной машине 2 vCPU / 4 ГБ</li><li>Мин. системные требования: ~1 ГБ RAM (рекомендуется 8 ГБ), диск ~20–40 ГБ, сеть 1 Гбит</li><li>Разметка-ориентир: <code>/boot/efi</code> 512 МБ, swap 2–8 ГБ, <code>/</code> — всё остальное в LVM</li></ul></div>
+  <div class="ex-prose prose"><ul class="ex-list"><li>Ориентир: установка 15–30 мин на виртуальной машине 2 vCPU / 4 ГБ</li><li>Мин. системные требования: ~1 ГБ RAM (рекомендуется 8 ГБ), диск ~20–40 ГБ, сеть 1 Гбит</li><li>Разметка-ориентир: <code>/boot/efi</code> 512 МБ, swap 2–8 ГБ, <code>/</code> — всё остальное в LVM</li></ul></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
   <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
-  <div class="ex-prose"><ol class="ex-list ex-list--num"><li>Не проверена целостность ISO (MD5/SHA)</li><li>Статический IP не задан → сервер уходит «по DHCP», ломается легитимность DNS</li><li>Глобальная установка «на всё» — все пакеты без отбора</li><li>Не настроен root-доступ или не создан sudo-пользователь</li><li>Пропущены первоначальные обновления</li></ol></div>
+  <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li>Не проверена целостность ISO (MD5/SHA)</li><li>Статический IP не задан → сервер уходит «по DHCP», ломается легитимность DNS</li><li>Глобальная установка «на всё» — все пакеты без отбора</li><li>Не настроен root-доступ или не создан sudo-пользователь</li><li>Пропущены первоначальные обновления</li></ol></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--example" id="example" aria-labelledby="h-example">
   <h2 class="ex-panel-title" id="h-example">Worked example</h2>
-  <div class="ex-prose"><p>Виртуальная машина 2 vCPU / 4 ГБ / 40 ГБ диска. Установка за ~22 мин. После первой загрузки: статический IP, <code>apt update &amp;&amp; apt dist-upgrade</code>, создан <code>admin</code> с <code>sudo</code>, root отключён по SSH. Результат: сервер доступен по SSH, версия зафиксирована в досье как «ALT Server 11.1.1».</p></div>
+  <div class="ex-prose prose"><p>Виртуальная машина 2 vCPU / 4 ГБ / 40 ГБ диска. Установка за ~22 мин. После первой загрузки: статический IP, <code>apt update &amp;&amp; apt dist-upgrade</code>, создан <code>admin</code> с <code>sudo</code>, root отключён по SSH. Результат: сервер доступен по SSH, версия зафиксирована в досье как «ALT Server 11.1.1».</p></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--sources" id="sources" aria-labelledby="h-sources">
   <h2 class="ex-panel-title" id="h-sources">Источники</h2>
-  <div class="ex-prose"><ol class="ex-list ex-list--num"><li><a href="https://getalt.org/ru/alt-server" target="_blank" rel="noopener noreferrer">getalt.org/ru/alt-server</a> — загрузка образа, актуальный релиз</li><li><a href="https://docs.altlinux.org/ru-RU/alt-server/11.0/html/alt-server/install-distro.html" target="_blank" rel="noopener noreferrer">docs.altlinux.org — руководство по установке</a></li><li><a href="https://interface31.ru/post/ustanovka-i-pervonachalnaya-nastroyka-alt-server-10-v-minimalnoy-konfiguracii" target="_blank" rel="noopener noreferrer">interface31.ru — минимальная настройка ALT Server</a></li><li><a href="https://www.altlinux.org/%D0%90%D0%BB%D1%8C%D1%82_%D0%A1%D0%B5%D1%80%D0%B2%D0%B5%D1%80_11" target="_blank" rel="noopener noreferrer">ALT Linux Wiki — Альт Сервер 11</a> — даты выпуска и сроки поддержки</li><li><a href="https://ru.wikipedia.org/wiki/ALT_Linux_(%D0%B4%D0%B8%D1%81%D1%82%D1%80%D0%B8%D0%B1%D1%83%D1%82%D0%B8%D0%B2_Linux)" target="_blank" rel="noopener noreferrer">Википедия — ALT Linux</a> — история и версии</li><li><a href="https://www.cnews.ru/news/line/2025-06-09_bazalt_spo_vypustila" target="_blank" rel="noopener noreferrer">CNews — «Базальт СПО» выпустила «Альт Сервер 11.0»</a> — дата анонса, редакции и архитектуры</li></ol></div>
+  <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li><a href="https://getalt.org/ru/alt-server" target="_blank" rel="noopener noreferrer">getalt.org/ru/alt-server</a> — загрузка образа, актуальный релиз</li><li><a href="https://docs.altlinux.org/ru-RU/alt-server/11.0/html/alt-server/install-distro.html" target="_blank" rel="noopener noreferrer">docs.altlinux.org — руководство по установке</a></li><li><a href="https://interface31.ru/post/ustanovka-i-pervonachalnaya-nastroyka-alt-server-10-v-minimalnoy-konfiguracii" target="_blank" rel="noopener noreferrer">interface31.ru — минимальная настройка ALT Server</a></li><li><a href="https://www.altlinux.org/%D0%90%D0%BB%D1%8C%D1%82_%D0%A1%D0%B5%D1%80%D0%B2%D0%B5%D1%80_11" target="_blank" rel="noopener noreferrer">ALT Linux Wiki — Альт Сервер 11</a> — даты выпуска и сроки поддержки</li><li><a href="https://ru.wikipedia.org/wiki/ALT_Linux_(%D0%B4%D0%B8%D1%81%D1%82%D1%80%D0%B8%D0%B1%D1%83%D1%82%D0%B8%D0%B2_Linux)" target="_blank" rel="noopener noreferrer">Википедия — ALT Linux</a> — история и версии</li><li><a href="https://www.cnews.ru/news/line/2025-06-09_bazalt_spo_vypustila" target="_blank" rel="noopener noreferrer">CNews — «Базальт СПО» выпустила «Альт Сервер 11.0»</a> — дата анонса, редакции и архитектуры</li></ol></div>
 </section>
 <section class="hn-panel ex-panel" id="check-table" aria-labelledby="h-check-table">
   <h2 class="ex-panel-title" id="h-check-table">Проверочная таблица</h2>
-  <div class="ex-prose"><div class="ex-table-wrap"><table class="ex-table"><thead><tr><th scope="col">Шаг</th><th scope="col">Что проверяется</th></tr></thead><tbody><tr><td>Целостность</td><td>хэш ISO сверяется со страницей источника</td></tr><tr><td>Сеть</td><td>статический IP (не DHCP)</td></tr><tr><td>Доступ</td><td>SSH, sudo-пользователь, root отключён по SSH</td></tr><tr><td>Релиз</td><td><code>cat /etc/altlinux-release</code> совпадает с досье</td></tr><tr><td>Обновления</td><td><code>apt-get update &amp;&amp; apt-get dist-upgrade</code> без ошибок</td></tr></tbody></table></div></div>
+  <div class="ex-prose prose"><div class="ex-table-wrap"><table class="ex-table"><thead><tr><th scope="col">Шаг</th><th scope="col">Что проверяется</th></tr></thead><tbody><tr><td>Целостность</td><td>хэш ISO сверяется со страницей источника</td></tr><tr><td>Сеть</td><td>статический IP (не DHCP)</td></tr><tr><td>Доступ</td><td>SSH, sudo-пользователь, root отключён по SSH</td></tr><tr><td>Релиз</td><td><code>cat /etc/altlinux-release</code> совпадает с досье</td></tr><tr><td>Обновления</td><td><code>apt-get update &amp;&amp; apt-get dist-upgrade</code> без ошибок</td></tr></tbody></table></div></div>
 </section>
 <section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">
   <p class="ex-eyebrow">закрепление</p>
@@ -190,13 +205,13 @@
   <h3 class="ex-subhead">Проверьте себя</h3>
   <div class="ex-quiz"><div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="SSH, sudo-пользователь, root отключён по SSH" id="q-100">
   <p class="ex-quiz-q">Какой смысл у термина «Доступ»?</p>
-  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="SSH, sudo-пользователь, root отключён по SSH">SSH, sudo-пользователь, root отключён по SSH</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="apt-get update &amp;&amp; apt-get dist-upgrade без ошибок">apt-get update &amp;&amp; apt-get dist-upgrade без ошибок</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="cat /etc/altlinux-release совпадает с досье">cat /etc/altlinux-release совпадает с досье</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="хэш ISO сверяется со страницей источника">хэш ISO сверяется со страницей источника</button></div>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="SSH, sudo-пользователь, root отключён по SSH">SSH, sudo-пользователь, root отключён по SSH</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="apt-get update &amp;&amp; apt-get dist-upgrade без ошибок">apt-get update &amp;&amp; apt-get dist-upgrade без ошибок</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="cat /etc/altlinux-release совпадает с досье">cat /etc/altlinux-release совпадает с досье</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="хэш ISO сверяется со страницей источника">хэш ISO сверяется со страницей источника</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
   <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>SSH, sudo-пользователь, root отключён по SSH</p></details>
 </div>
 <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="cat /etc/altlinux-release совпадает с досье" id="q-101">
   <p class="ex-quiz-q">Как в этой теме раскрывается «Релиз»?</p>
-  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="SSH, sudo-пользователь, root отключён по SSH">SSH, sudo-пользователь, root отключён по SSH</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="cat /etc/altlinux-release совпадает с досье">cat /etc/altlinux-release совпадает с досье</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="статический IP (не DHCP)">статический IP (не DHCP)</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="apt-get update &amp;&amp; apt-get dist-upgrade без ошибок">apt-get update &amp;&amp; apt-get dist-upgrade без ошибок</button></div>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="SSH, sudo-пользователь, root отключён по SSH">SSH, sudo-пользователь, root отключён по SSH</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="cat /etc/altlinux-release совпадает с досье">cat /etc/altlinux-release совпадает с досье</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="статический IP (не DHCP)">статический IP (не DHCP)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="apt-get update &amp;&amp; apt-get dist-upgrade без ошибок">apt-get update &amp;&amp; apt-get dist-upgrade без ошибок</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
   <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>cat /etc/altlinux-release совпадает с досье</p></details>
 </div></div>
@@ -295,9 +310,9 @@
     </div>
   </div>
 </footer>
-<script src="/assets/home-v19.js?v=7c823435" defer></script>
+<script src="/assets/home-v19.js?v=0b4d8e41" defer></script>
 <script src="/assets/theory.js?v=1b625c19" defer></script>
 <script src="/assets/sw-register.js?v=8d40356e" defer></script>
-<script src="/assets/global-search.js?v=a7826ff5" defer></script>
+<script src="/assets/global-search.js?v=7b49dc49" defer></script>
 </body>
 </html>

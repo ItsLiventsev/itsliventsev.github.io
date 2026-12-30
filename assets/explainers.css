@@ -78,7 +78,7 @@
   min-width: 0; padding: var(--hn-sp-5); border: 1px solid var(--hn-line);
   border-radius: var(--hn-r-lg); background: var(--hn-surface); color: var(--hn-ink);
   text-decoration: none; box-shadow: var(--hn-shadow-1);
-  transition: border-color .2s var(--hn-ease), box-shadow .2s var(--hn-ease);
+  transition: border-color var(--hn-motion-popover) var(--hn-ease), box-shadow var(--hn-motion-popover) var(--hn-ease);
 }
 .ex-dir-card:hover { border-color: color-mix(in srgb, var(--ex-accent) 45%, var(--hn-line)); box-shadow: var(--hn-shadow-2); }
 .ex-dir-art { display: block; padding: var(--hn-sp-3); border-radius: var(--hn-r-md); background: var(--ex-soft); color: var(--ex-accent); }
@@ -133,7 +133,7 @@
   display: flex; flex-direction: column; gap: var(--hn-sp-2); min-width: 0;
   padding: var(--hn-sp-5); border: 1px solid var(--hn-line); border-radius: var(--hn-r-lg);
   background: var(--hn-surface); color: var(--hn-ink); text-decoration: none; box-shadow: var(--hn-shadow-1);
-  transition: border-color .2s var(--hn-ease), box-shadow .2s var(--hn-ease);
+  transition: border-color var(--hn-motion-popover) var(--hn-ease), box-shadow var(--hn-motion-popover) var(--hn-ease);
 }
 .ex-topic-card:hover { border-color: color-mix(in srgb, var(--ex-accent) 45%, var(--hn-line)); box-shadow: var(--hn-shadow-2); }
 .ex-topic-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--hn-sp-2); }
@@ -144,7 +144,7 @@
 
 /* ─── Страница темы: сетка, TOC, панели ─── */
 .ex-readbar { position: fixed; inset-inline: 0; top: 0; z-index: 70; height: 3px; pointer-events: none; }
-.ex-readbar i { display: block; height: 100%; background: var(--ex-accent); transform-origin: left center; transform: scaleX(var(--ex-progress, 0)); transition: transform .12s linear; }
+.ex-readbar i { display: block; height: 100%; background: var(--ex-accent); transform-origin: left center; transform: scaleX(var(--ex-progress, 0)); transition: transform var(--hn-motion-press) linear; }
 .ex-theory-layout { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); align-items: start; gap: var(--hn-sp-7); }
 .ex-toc {
   position: sticky; top: calc(60px + var(--hn-sp-5)); display: grid; gap: var(--hn-sp-3);
@@ -223,10 +223,10 @@
 .ex-qa { border: 1px solid var(--hn-line); border-radius: var(--hn-r-md); background: var(--hn-surface); }
 .ex-qa summary { display: flex; align-items: center; justify-content: space-between; gap: var(--hn-sp-3); min-height: 44px; padding: var(--hn-sp-3) var(--hn-sp-4); font-size: 14px; font-weight: 600; cursor: pointer; list-style: none; }
 .ex-qa summary::-webkit-details-marker { display: none; }
-.ex-qa summary::after, .ex-details summary::after { content: "+"; flex: none; width: 22px; height: 22px; display: inline-grid; place-items: center; border-radius: 50%; border: 1px solid var(--hn-line-2); color: var(--hn-ink); font-family: var(--hn-mono); font-size: 15px; line-height: 1; transition: transform 0.2s var(--hn-ease), background-color 0.2s var(--hn-ease), color 0.2s var(--hn-ease); }
+.ex-qa summary::after, .ex-details summary::after { content: "+"; flex: none; width: 22px; height: 22px; display: inline-grid; place-items: center; border-radius: 50%; border: 1px solid var(--hn-line-2); color: var(--hn-ink); font-family: var(--hn-mono); font-size: 15px; line-height: 1; transition: transform var(--hn-motion-popover) var(--hn-ease), background-color var(--hn-motion-popover) var(--hn-ease), color var(--hn-motion-popover) var(--hn-ease); }
 .ex-qa[open] summary::after, .ex-details[open] summary::after { transform: rotate(45deg); background: var(--hn-ink); color: var(--hn-bg); border-color: var(--hn-ink); }
 @keyframes ex-details-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
-.ex-qa[open] > p, .ex-qa[open] > ul, .ex-details[open] > .ex-prose { animation: ex-details-in 0.2s var(--hn-ease) both; }
+.ex-qa[open] > p, .ex-qa[open] > ul, .ex-details[open] > .ex-prose { animation: ex-details-in var(--hn-motion-popover) var(--hn-ease) both; }
 .ex-qa p { margin: 0; padding: 0 var(--hn-sp-4) var(--hn-sp-4); color: var(--hn-ink-2); font-size: 14px; line-height: 1.55; }
 .ex-quiz-fallback { background: var(--hn-bg); }
 
@@ -283,7 +283,7 @@
 /* ─── Анимации только без reduced-motion ─── */
 @media (prefers-reduced-motion: no-preference) {
   .ex-dir-card:hover, .ex-topic-card:hover { transform: translateY(-2px); }
-  .ex-dir-card, .ex-topic-card { transition: transform .2s var(--hn-ease), border-color .2s var(--hn-ease), box-shadow .2s var(--hn-ease); }
+  .ex-dir-card, .ex-topic-card { transition: transform var(--hn-motion-popover) var(--hn-ease), border-color var(--hn-motion-popover) var(--hn-ease), box-shadow var(--hn-motion-popover) var(--hn-ease); }
 }
 @media (prefers-reduced-motion: reduce) {
   .ex-page *, .ex-page *::before, .ex-page *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
@@ -320,7 +320,7 @@
 }
 
 /* ─── Шаблон .prose: коллауты и popover-термины ─── */
-.prose { max-width: min(100%, 72ch); min-width: 0; color: var(--hn-ink); font-size: 1rem; line-height: 1.66; overflow-wrap: anywhere; }
+
 .prose > * { margin: 0; min-width: 0; max-width: 100%; }
 .prose > * + * { margin-top: var(--hn-sp-4); }
 .prose p { color: var(--hn-ink); }

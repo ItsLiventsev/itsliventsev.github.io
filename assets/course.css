@@ -915,7 +915,7 @@ pre, .term-screen {
   line-height: 1.55;
 }
 
-.hoverable { transition: box-shadow 0.2s var(--hn-ease, ease); }
+.hoverable { transition: box-shadow var(--hn-motion-popover) var(--hn-ease, ease); }
 
 .hoverable:hover { box-shadow: var(--u-shadow-2); }
 
@@ -1008,7 +1008,7 @@ body.hn {
   --u-r-xs: 6px; --u-r-sm: 8px; --u-r-md: 12px; --u-r-lg: 16px; --u-r-xl: 20px; --u-r-2xl: 24px; --u-r-pill: 999px;
   --u-shadow-1: var(--hn-shadow-1); --u-shadow-2: var(--hn-shadow-2); --u-shadow-3: var(--hn-shadow-2);
   --u-card-gap: 14px; --u-card-pad: 20px; --u-max: var(--hn-max); --u-masthead: 60px; --u-focus: var(--hn-focus);
-  --u-dur-1: 120ms; --u-dur-2: 200ms; --u-dur-3: 320ms; --u-ease: var(--hn-ease);
+  --u-dur-1: var(--hn-motion-press); --u-dur-2: var(--hn-motion-popover); --u-dur-3: var(--hn-motion-sheet); --u-ease: var(--hn-ease);
   --u-ease-out: cubic-bezier(0.2, 0.7, 0.3, 1); --u-ease-spring: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -1080,4 +1080,13 @@ body.hn.lab-page {
   --u-shadow-2: var(--hn-shadow-2);
 }
 
+}
+
+/* Phase 4: встроенный блок «Теория по теме» для лабораторных (перенесён из explainers.css) */
+@layer components {
+  .ex-embed { display: grid; gap: var(--hn-sp-1); margin: var(--hn-sp-5) 0; padding: var(--hn-sp-4) var(--hn-sp-5); border: 1px solid var(--hn-line); border-inline-start: 3px solid var(--hn-steel); border-radius: var(--hn-r-md); background: var(--hn-surface); }
+  .ex-embed-kicker { color: var(--hn-muted); font-family: var(--hn-mono); font-size: var(--hn-fs-caption); letter-spacing: .08em; text-transform: uppercase; }
+  .ex-embed-link { color: var(--hn-ink); font-size: 1rem; font-weight: 650; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .ex-embed-link:hover { color: var(--hn-steel); }
+  .ex-embed-note { color: var(--hn-muted); font-size: 13px; }
 }

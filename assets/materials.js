@@ -15,6 +15,7 @@
   var groups = Array.prototype.slice.call(list.querySelectorAll('[data-materials-group]'));
   var query = doc.querySelector('[data-materials-query]');
   var section = doc.querySelector('[data-materials-section]');
+  var sort = doc.querySelector('[data-materials-sort]');
   var clear = doc.querySelector('[data-materials-clear]');
   var status = doc.querySelector('[data-materials-status]');
   var empty = doc.querySelector('[data-materials-empty]');
@@ -23,6 +24,38 @@
 
   function norm(value) {
     return String(value || '').toLowerCase().replace(/ё/g, 'е').replace(/\s+/g, ' ').trim();
+  }
+
+  function orderOf(item) {
+    return Number(item.getAttribute('data-materials-order') || 0);
+  }
+
+  /* Сортировка идёт внутри своего раздела: программа остаётся оглавлением,
+     а «по названию» и «сначала обновлённые» переставляют карточки в нём. */
+  function sortItems() {
+    var mode = sort ? sort.value : 'default';
+    groups.forEach(function (group) {
+      var box = group.querySelector('.mt-list');
+      if (!box) return;
+      var ordered = Array.prototype.slice.call(box.querySelectorAll('[data-materials-item]'));
+      ordered.sort(function (a, b) {
+        if (mode === 'title') {
+          var byTitle = norm(a.getAttribute('data-materials-title') || a.textContent)
+            .localeCompare(norm(b.getAttribute('data-materials-title') || b.textContent), 'ru');
+          if (byTitle) return byTitle;
+        } else if (mode === 'updated') {
+          var byDate = String(b.getAttribute('data-materials-updated') || '')
+            .localeCompare(String(a.getAttribute('data-materials-updated') || ''));
+          if (byDate) return byDate;
+        } else if (mode === 'saved') {
+          var aSaved = a.querySelector('[data-materials-save][aria-pressed="true"]') ? 0 : 1;
+          var bSaved = b.querySelector('[data-materials-save][aria-pressed="true"]') ? 0 : 1;
+          if (aSaved !== bSaved) return aSaved - bSaved;
+        }
+        return orderOf(a) - orderOf(b);
+      });
+      ordered.forEach(function (item) { box.appendChild(item); });
+    });
   }
 
   function apply() {
@@ -75,6 +108,7 @@
     });
   }
   if (section) section.addEventListener('change', apply);
+  if (sort) sort.addEventListener('change', function () { sortItems(); apply(); });
   if (clear) {
     clear.addEventListener('click', function () {
       if (query) query.value = '';
@@ -122,6 +156,7 @@
       btn.setAttribute('aria-pressed', isSaved ? 'true' : 'false');
       btn.textContent = isSaved ? 'Сохранено ✓' : 'Сохранить офлайн';
     });
+    if (sort && sort.value === 'saved') { sortItems(); apply(); }
   }
 
   function saveMaterial(btn) {
@@ -143,6 +178,7 @@
         btn.setAttribute('aria-pressed', 'true');
         btn.textContent = 'Сохранено ✓';
         if (status) status.textContent = 'доступно офлайн';
+        if (sort && sort.value === 'saved') { sortItems(); apply(); }
         if (typeof window !== 'undefined' && window.MTToast) window.MTToast.show('Материал сохранён для офлайна', { type: 'ok' });
       } else {
         if (status) status.textContent = 'не удалось сохранить' + (res && res.error ? ': ' + res.error : '');
@@ -162,5 +198,6 @@
     }
   }
 
+  sortItems();
   apply();
 })();

@@ -9,9 +9,47 @@ const ROOT = path.resolve(__dirname, '..');
 const tokensPath = path.join(ROOT, 'tokens.json');
 const corePath = path.join(ROOT, 'assets', 'home-v19.css');
 const aiPath = path.join(ROOT, 'assets', 'ai.css');
+const dtcgPath = path.join(ROOT, 'tokens.dtcg.json');
 const tokens = JSON.parse(fs.readFileSync(tokensPath, 'utf8'));
 const check = process.argv.includes('--check');
 const isAi = (name) => name.startsWith('ai-');
+
+function tokenType(name, value) {
+  if (name.startsWith('dur-') || /^\d+(ms|s)$/.test(String(value))) return 'duration';
+  if (name === 'ease') return 'cubicBezier';
+  if (name.startsWith('font') || name === 'display' || name === 'mono') return 'fontFamily';
+  if (name.startsWith('shadow')) return 'shadow';
+  if (/^#[0-9a-f]{3,8}$/i.test(String(value)) || /^rgba?\(/i.test(String(value))) return 'color';
+  if (name.startsWith('fs-') || name.startsWith('r-') || name.startsWith('sp-') || ['max', 'wrap', 'gutter', 'section'].includes(name)) return 'dimension';
+  return 'other';
+}
+function buildDtcg() {
+  const groups = {};
+  const meta = tokens.$tokenMeta || {};
+  for (const [name, value] of Object.entries(tokens.light || {})) {
+    let group = 'core';
+    if (name.startsWith('ai-')) group = 'ai';
+    else if (/^(term|net|stage|sign|swatch)-/.test(name)) group = 'stage';
+    else if (/^(clay|olive|steel|plum|ochre|violet|green|tone)/.test(name)) group = 'tone';
+    else if (/^(bg|surface|sunk|paper|panel|ink|muted|line|control|focus|accent|on-)/.test(name)) group = 'semantic';
+    else if (/^(dur|ease)/.test(name)) group = 'motion';
+    else if (/^(fs|font|display|mono)/.test(name)) group = 'typography';
+    else if (/^(r|sp|shadow|max|wrap|gutter|section)/.test(name)) group = 'shape';
+    if (!groups[group]) groups[group] = {};
+    const ext = { 'ru.itsliventsev': { css: '--hn-' + name, tier: meta[name]?.group || null, status: meta[name]?.status || 'active' } };
+    if (Object.prototype.hasOwnProperty.call(tokens.dark || {}, name)) ext['ru.itsliventsev'].dark = tokens.dark[name];
+    groups[group][name] = { $type: tokenType(name, value), $value: value, $extensions: ext };
+  }
+  return {
+    $description: 'W3C DTCG-экспорт токенов --hn-* из tokens.json. Тёмные значения в $extensions["ru.itsliventsev"].dark; CSS-имя в .css.',
+    $version: tokens.$version,
+    $tiers: tokens.$tiers,
+    ...groups
+  };
+}
+const dtcgNext = JSON.stringify(buildDtcg(), null, 2) + '\n';
+const dtcgCurrent = fs.existsSync(dtcgPath) ? fs.readFileSync(dtcgPath, 'utf8') : '';
+const changedDtcg = dtcgNext !== dtcgCurrent;
 
 function renderBlock(selector, colorScheme, map, indent = '  ') {
   const entries = Object.entries(map).map(([name, value]) => `--hn-${name}: ${value};`);
@@ -44,13 +82,14 @@ if (aiStart >= 0 && aiEnd > aiStart) {
 }
 const changedCore = next !== source;
 const changedAi = aiNext !== aiSource;
-if (!changedCore && !changedAi) {
-  console.log('Tokens OK: :root и html[data-theme="dark"] совпадают с tokens.json, ai-токены на месте');
+if (!changedCore && !changedAi && !changedDtcg) {
+  console.log('Tokens OK: :root, html[data-theme="dark"], ai-токены и tokens.dtcg.json совпадают с tokens.json');
 } else if (check) {
-  console.error('Tokens mismatch: assets/home-v19.css или assets/ai.css разошлись с tokens.json — запустите node scripts/build-tokens.js --write');
+  console.error('Tokens mismatch: assets/home-v19.css, assets/ai.css или tokens.dtcg.json разошлись с tokens.json — запустите node scripts/build-tokens.js --write');
   process.exitCode = 1;
 } else {
   if (changedCore) fs.writeFileSync(corePath, next);
   if (changedAi) fs.writeFileSync(aiPath, aiNext);
-  console.log('Tokens: блоки :root / dark в home-v19.css и ai-токены в ai.css перезаписаны из tokens.json');
+  if (changedDtcg) fs.writeFileSync(dtcgPath, dtcgNext);
+  console.log('Tokens: блоки :root / dark, ai-токены и tokens.dtcg.json перезаписаны из tokens.json');
 }

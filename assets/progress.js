@@ -13,7 +13,7 @@
   var VERSION = 2;
   var STORAGE_KEY = 'itsliventsev-progress-v2';
   var BACKUP_KEY = 'itsliventsev-progress-backup-v1';
-  var PREFIXES = ['ai-v1:', 'stands-', 'league-', 'office-', 'ops-', 'formulyar.', 'itsliventsev-theory-v1'];
+  var PREFIXES = ['ai-v1:', 'stands-', 'league-', 'office-', 'ops-', 'formulyar.', 'itsliventsev-theory-v1', 'itsliventsev-drill', 'itsliventsev-shelf'];
 
   function doc() { return typeof document !== 'undefined' ? document : null; }
   function store() {
@@ -52,13 +52,21 @@
   }
   function migrate() {
     var existing = readRaw(STORAGE_KEY);
+    var oldData = collect();
     if (existing) {
       try {
         var parsed = JSON.parse(existing);
-        if (isValid(parsed)) return parsed;
+        if (isValid(parsed)) {
+          /* Старые модули могут писать в свои ключи после первой миграции — подтягиваем их. */
+          var merged = false;
+          Object.keys(oldData).forEach(function (key) {
+            if (parsed.data[key] !== oldData[key]) { parsed.data[key] = oldData[key]; merged = true; }
+          });
+          if (merged) { parsed.updatedAt = new Date().toISOString(); writeRaw(STORAGE_KEY, JSON.stringify(parsed)); }
+          return parsed;
+        }
       } catch (error) { /* пересоберём из старых ключей */ }
     }
-    var oldData = collect();
     var hasOld = Object.keys(oldData).length > 0;
     if (hasOld) writeRaw(BACKUP_KEY, JSON.stringify({ schema: 'progress-backup/1', createdAt: new Date().toISOString(), data: oldData }));
     var state = fresh({ migratedFrom: hasOld ? 'localStorage-v1' : null });
@@ -115,6 +123,45 @@
   function parse(value, fallback) {
     try { var parsed = JSON.parse(value); return parsed == null ? fallback : parsed; } catch (error) { return fallback; }
   }
+  var TOTAL_WORKS = 41;
+  var LAB_TITLES = {
+    'm01-01': 'ИИ-лаборатория · модуль для вызова модели',
+    'm01-02': 'ИИ-лаборатория · экран приложения с ИИ-подсказкой',
+    'm01-03': 'ИИ-лаборатория · тестирование ИИ-модуля',
+    'm02-01': 'ИИ-лаборатория · база данных учебного помощника',
+    'm02-02': 'ИИ-лаборатория · SQL и данные для ИИ',
+    'm03-01': 'ИИ-лаборатория · обучение и оценка модели',
+    'm03-02': 'ИИ-лаборатория · сервис с моделью',
+    'm03-03': 'ИИ-лаборатория · промпты и визуализация'
+  };
+  function getContinueTarget() {
+    var state = load();
+    var data = state.data || {};
+    var best = null;
+    Object.keys(data).forEach(function (key) {
+      if (key.indexOf('ai-v1:lab:') !== 0) return;
+      var id = key.slice('ai-v1:lab:'.length);
+      var st = parse(data[key], null);
+      if (!st) return;
+      var score = (st.done && st.done.quiz ? 1 : 0) + (st.done && st.done.sim ? 1 : 0);
+      Object.keys(st.tasks || {}).forEach(function (taskKey) {
+        if (st.tasks[taskKey] && st.tasks[taskKey].passed && st.tasks[taskKey].passed.pass) score += 1;
+      });
+      if (!best || score > best.score) best = { kind: 'ai-lab', id: id, score: score, title: LAB_TITLES[id] || ('ИИ-лаборатория · ' + id), href: '/stands/ai/' + id + '.html' };
+    });
+    if (best) return best;
+    var profile = parse(data['stands-profile'], null);
+    if (!profile || !profile.id) return null;
+    var last = null;
+    Object.keys(data).forEach(function (key) {
+      var ledger = parse(data[key], null);
+      if (!Array.isArray(ledger)) return;
+      ledger.forEach(function (event) {
+        if (event && event.profileId === profile.id && event.standId && (!last || String(event.at || '') >= String(last.at || ''))) last = event;
+      });
+    });
+    return { kind: 'network', standId: last ? last.standId : null, score: 0, title: last ? 'Сетевая лаборатория · ' + last.standId : 'Сетевая лаборатория', href: '/stands/setpolis.html#cab-dashboard' };
+  }
   function summary() {
     var state = load();
     var data = state.data || {};
@@ -142,6 +189,7 @@
     return {
       schema: SCHEMA, version: VERSION, migratedFrom: state.migratedFrom || null,
       works: workCount, xp: xp, labs: Object.keys(labs).length, labProgress: Object.keys(labs).length,
+      totalWorks: TOTAL_WORKS, percent: Math.min(100, Math.round(workCount / TOTAL_WORKS * 100)),
       average: workCount ? Math.round(xp / workCount) : 0, keys: Object.keys(data).length,
       updatedAt: state.updatedAt || null
     };
@@ -155,7 +203,7 @@
         ' · записей: ' + s.keys + (s.migratedFrom ? ' · старые данные перенесены' : '');
     });
     Array.prototype.forEach.call(d.querySelectorAll('[data-progress-dashboard]'), function (host) {
-      var pct = Math.min(100, s.works ? Math.round(s.works / 15 * 100) : 0);
+      var pct = s.percent;
       host.innerHTML =
         '<div class="prog-dash-grid">' +
           '<div class="prog-stat"><b data-progress-stat="works">' + s.works + '</b><span>работ в прогрессе</span></div>' +
@@ -181,9 +229,19 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();
   }
+  function subscribe(fn) {
+    if (typeof fn !== 'function' || typeof window === 'undefined' || !window.addEventListener) return function () {};
+    var handler = function () { fn(summary()); };
+    window.addEventListener('mtprogresschange', handler);
+    window.addEventListener('storage', handler);
+    return function () {
+      window.removeEventListener('mtprogresschange', handler);
+      window.removeEventListener('storage', handler);
+    };
+  }
   return {
     SCHEMA: SCHEMA, VERSION: VERSION, STORAGE_KEY: STORAGE_KEY, BACKUP_KEY: BACKUP_KEY,
-    load: load, migrate: migrate, save: save, summary: summary,
+    load: load, migrate: migrate, save: save, summary: summary, getContinueTarget: getContinueTarget, subscribe: subscribe,
     exportData: exportData, importData: importData, collect: collect, render: render, sync: function () { load(); render(); }
   };
 });

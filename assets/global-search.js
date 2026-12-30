@@ -31,6 +31,11 @@
     { id: 'go-glossary', title: 'Открыть словарь', desc: '/stands/glossary.html', keywords: 'словарь термины глоссарий', url: '/stands/glossary.html' },
     { id: 'go-faq', title: 'Открыть справку', desc: '/faq.html', keywords: 'справка вопросы faq помощь', url: '/faq.html' },
     { id: 'go-sitemap', title: 'Карта сайта', desc: '/sitemap.html', keywords: 'карта сайта навигация все страницы', url: '/sitemap.html' },
+    { id: 'go-archive', title: 'Открыть архив', desc: '/archive.html', keywords: 'архив история материалы', url: '/archive.html' },
+    { id: 'go-teachers', title: 'Преподавателям', desc: '/teachers.html', keywords: 'преподавателям методички программа', url: '/teachers.html' },
+    { id: 'go-formulyar', title: 'itsformulyar', desc: '/formulyar/', keywords: 'формуляр документы практики приложение', url: '/formulyar/' },
+    { id: 'copy-link', title: 'Скопировать ссылку на страницу', desc: 'текущий адрес в буфер обмена', keywords: 'копировать ссылку url буфер', action: 'copy' },
+    { id: 'go-continue', title: 'Продолжить обучение', desc: 'перейти к последней работе', keywords: 'продолжить прогресс вернуться', action: 'continue' },
     { id: 'toggle-theme', title: 'Переключить тему', desc: 'светлая ↔ тёмная', keywords: 'тема темы светлая темная переключить', action: 'theme' }
   ];
 
@@ -119,15 +124,18 @@
   function setHint(text) { if (hint) hint.textContent = text; }
   function links() { return Array.prototype.slice.call(results.querySelectorAll('a')); }
   function applyActive(index) {
-    var list = links();
-    if (!list.length) { activeIndex = -1; return; }
-    if (index < 0) index = list.length - 1;
-    else if (index >= list.length) index = 0;
     activeIndex = index;
+    var list = links();
     list.forEach(function (link, i) {
+      if (!link.id) link.id = 'site-search-option-' + i;
       link.classList.toggle('is-active', i === activeIndex);
       link.setAttribute('aria-current', i === activeIndex ? 'true' : 'false');
+      link.setAttribute('aria-selected', i === activeIndex ? 'true' : 'false');
     });
+    if (input) {
+      if (activeIndex >= 0 && list[activeIndex]) input.setAttribute('aria-activedescendant', list[activeIndex].id);
+      else input.removeAttribute('aria-activedescendant');
+    }
     if (list[activeIndex] && list[activeIndex].scrollIntoView) list[activeIndex].scrollIntoView({ block: 'nearest' });
     setHint('Выбрано: ' + (activeIndex + 1) + ' из ' + list.length);
   }
@@ -141,15 +149,21 @@
   }
   function resetActive() {
     activeIndex = -1;
-    links().forEach(function (link) { link.classList.remove('is-active'); link.removeAttribute('aria-current'); });
+    links().forEach(function (link) { link.classList.remove('is-active'); link.removeAttribute('aria-current'); link.setAttribute('aria-selected', 'false'); });
+    if (input) input.removeAttribute('aria-activedescendant');
   }
   function closeModal() {
     if (!modal || modal.hidden) return;
     modal.hidden = true;
     doc.documentElement.classList.remove('site-search-modal-open');
     doc.documentElement.style.removeProperty('--site-search-scrollbar');
-    triggers.forEach(function (btn) { btn.setAttribute('aria-expanded', 'false'); });
-    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    triggers.forEach(function (btn) { btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-expanded', 'false'); });
+    if (input) { input.setAttribute('aria-expanded', 'false'); input.removeAttribute('aria-activedescendant'); }
+    if (lastFocus && typeof lastFocus.focus === 'function' && lastFocus.offsetParent !== null) lastFocus.focus();
+    else {
+      var fallback = doc.querySelector('.hn-header .site-search-open, [data-hn-menu-open]');
+      if (fallback && fallback.offsetParent !== null) fallback.focus();
+    }
   }
   function appendHeading(text, action) {
     var li = doc.createElement('li');
@@ -176,6 +190,8 @@
     a.href = typeof item.url === 'string' && item.url.charAt(0) === '/' ? item.url : '#';
     if (kind === 'recent') a.href = '#recent-' + encodeURIComponent(item.title);
     if (kind === 'command') a.href = '#command-' + item.id;
+    a.setAttribute('role', 'option');
+    a.setAttribute('aria-selected', 'false');
     var meta = doc.createElement('span');
     meta.className = 'site-search-result-meta';
     meta.textContent = kind === 'recent' ? 'Недавний запрос' : (kind === 'command' ? 'Команда · ' + item.id : (item.category || 'Страница'));
@@ -201,6 +217,18 @@
         if (item.action === 'theme') {
           var themeButton = doc.querySelector('.hn-theme');
           if (themeButton) themeButton.click();
+          return;
+        }
+        if (item.action === 'copy') {
+          var linkUrl = window.location.href;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(linkUrl).then(function () { setStatus('Ссылка скопирована: ' + linkUrl); }).catch(function () { setStatus('Не удалось скопировать ссылку'); });
+          } else setStatus('Буфер обмена недоступен');
+          return;
+        }
+        if (item.action === 'continue') {
+          var target = window.MTProgress && window.MTProgress.getContinueTarget ? window.MTProgress.getContinueTarget() : null;
+          window.location.href = target && target.href ? target.href : '/stands/index.html';
           return;
         }
         if (item.url) window.location.href = item.url;
@@ -231,10 +259,10 @@
     modal.innerHTML = '<div class="site-search-panel" role="dialog" aria-modal="true" aria-labelledby="site-search-title">' +
       '<h2 id="site-search-title" class="site-search-sr">Поиск по сайту</h2>' +
       '<div class="site-search-head"><label class="site-search-sr" for="site-search-input">Поиск по сайту</label>' +
-      '<input id="site-search-input" type="search" autocomplete="off" placeholder="Поиск: материалы, словарь, объяснения… или > команда" aria-describedby="site-search-status site-search-hint">' +
+      '<input id="site-search-input" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="site-search-results" aria-expanded="true" aria-activedescendant="" placeholder="Поиск: материалы, словарь, объяснения… или > команда" aria-describedby="site-search-status site-search-hint">' +
       '<button class="site-search-close" type="button" aria-label="Закрыть поиск">×</button></div>' +
       '<p class="site-search-status" id="site-search-status" role="status" aria-live="polite">Введите запрос — ищем по страницам, материалам, словарю и объяснениям.</p>' +
-      '<ul class="site-search-results" role="list"></ul>' +
+      '<ul class="site-search-results" id="site-search-results" role="listbox" aria-label="Результаты поиска"></ul>' +
       '<p class="site-search-hint" id="site-search-hint">↑↓ выбрать · Enter открыть · Esc закрыть · &gt; команды</p>' +
       '<nav class="site-search-links" aria-label="Разделы сайта">' +
       '<a href="/stands/index.html">Практика</a><a href="/explainers/index.html">Теория</a>' +

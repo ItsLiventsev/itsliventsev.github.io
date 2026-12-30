@@ -13,9 +13,9 @@
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/home-v19.css?v=9c86b5ec">
-<link rel="stylesheet" href="/assets/explainers.css?v=568a99b9">
-<link rel="stylesheet" href="/assets/global-search.css?v=e9e81a0c">
+<link rel="stylesheet" href="/assets/home-v19.css?v=5737e7bd">
+<link rel="stylesheet" href="/assets/explainers.css?v=6153f7bf">
+<link rel="stylesheet" href="/assets/global-search.css?v=50a8cf49">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/explainers/ai/06-train.html">
   <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
@@ -39,21 +39,19 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"explainers","item":"https://itsliventsev.github.io/explainers.html"},{"@type":"ListItem","position":3,"name":"Обучение и оценка модели — теория","item":"https://itsliventsev.github.io/explainers/ai/06-train.html"}]}</script>
   <!-- SEO:AUTO:END -->
 </head>
-<body class="hn ex-page ex-tone--olive">
+<body class="hn ex-page ex-tone--olive" data-section="theory" data-page-id="explainers-ai-06-train">
 <a class="hn-skip" href="#content">перейти к содержанию</a>
 <header class="hn-header" data-hn-header>
   <div class="hn-wrap hn-header-inner">
     <div class="hn-brand-wrap">
+      <a class="hn-iconbtn hn-home" href="/" aria-label="Главная" title="Главная"><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#home"></use></svg></a>
       <a class="hn-brand" href="/" aria-label="itsliventsev — на главную"><span class="hn-brand-logo">itsliventsev</span></a>
-      <button class="btn btn--ghost btn--sm hn-about-btn" type="button" data-hn-brand-menu aria-expanded="false" aria-controls="hn-brand-panel" aria-haspopup="true">
-        О платформе
-        <svg class="hn-icon hn-brand-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg>
-      </button>
+      <button type="button" class="icon-btn site-search-open" data-site-search-open aria-keyshortcuts="Control+K" aria-expanded="false" title="Поиск по сайту (Ctrl+K)"><svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span class="site-search-open-label">Поиск</span><kbd class="site-search-open-kbd">⌘K</kbd></button>
+      <button class="btn btn--ghost btn--sm hn-about-btn" type="button" data-hn-brand-menu aria-expanded="false" aria-controls="hn-brand-panel" aria-haspopup="true">О платформе<svg class="hn-icon hn-brand-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg></button>
       <div class="hn-brand-panel" id="hn-brand-panel" data-hn-brand-panel hidden>
         <p class="hn-brand-panel-caption">о платформе</p>
         <a class="hn-brand-card" href="/formulyar/">
           <span class="hn-brand-card-logo"><i class="hn-brand-its">its</i><b>formulyar</b></span>
-          <span class="hn-badge hn-badge--new">новое</span>
           <span class="hn-brand-card-desc">Документы практики в одном HTML-файле — офлайн, без регистрации.</span>
         </a>
         <nav class="hn-brand-links" aria-label="О платформе">
@@ -61,6 +59,7 @@
           <a href="/about.html">О себе</a>
           <a href="/teachers.html">Преподавателям</a>
           <a href="/faq.html">Вопросы и ответы</a>
+          <a href="/archive.html">Архив</a>
           <a href="/sitemap.html">Карта сайта</a>
         </nav>
       </div>
@@ -68,6 +67,7 @@
     <nav class="hn-nav" aria-label="Разделы сайта">
       <a href="/stands/index.html">Практика</a>
       <a href="/explainers/index.html" aria-current="true">Теория</a>
+      <a href="/articles.html">Материалы</a>
       <a href="/projects.html">Проекты</a>
       <a href="/feed.html">Лента</a>
     </nav>
@@ -83,20 +83,35 @@
     </div>
   </div>
   <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
-    <a href="/stands/index.html">Практика <span aria-hidden="true">→</span></a>
-    <a href="/explainers/index.html" aria-current="true">Теория <span aria-hidden="true">→</span></a>
-    <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
-    <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    <button type="button" class="icon-btn site-search-open hn-mobile-search" data-site-search-open><svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span class="site-search-open-label">Поиск по сайту</span></button>
+    <div class="hn-mobile-group" role="group" aria-label="Учиться">
+      <p class="hn-mobile-group-title">Учиться</p>
+      <a href="/stands/index.html">Практика <span aria-hidden="true">→</span></a>
+      <a href="/explainers/index.html" aria-current="true">Теория</a>
+      <a href="/stands/glossary.html">Словарь <span aria-hidden="true">→</span></a>
+      <a href="/stands/methodology.html">Как учиться <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hn-mobile-group" role="group" aria-label="Библиотека">
+      <p class="hn-mobile-group-title">Библиотека</p>
+      <a href="/articles.html">Материалы <span aria-hidden="true">→</span></a>
+      <a href="/archive.html">Архив <span aria-hidden="true">→</span></a>
+      <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hn-mobile-group" role="group" aria-label="Ещё">
+      <p class="hn-mobile-group-title">Ещё</p>
+      <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
+      <a href="/teachers.html">Преподавателям <span aria-hidden="true">→</span></a>
+      <a href="/about.html">О себе <span aria-hidden="true">→</span></a>
+      <a href="/faq.html">Вопросы и ответы <span aria-hidden="true">→</span></a>
+      <a href="/sitemap.html">Карта сайта <span aria-hidden="true">→</span></a>
+    </div>
     <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
-      <a href="/formulyar/">itsformulyar <span class="hn-new">новое</span></a>
-      <a href="/stands/methodology.html">Как учиться</a>
-      <a href="/archive.html">Архив</a>
-      <a href="/faq.html">Вопросы и ответы</a>
-      <a href="/about.html">О себе</a>
+      <a href="/formulyar/">itsformulyar</a>
     </div>
     <a class="btn btn--primary hn-mobile-cta" href="/stands/index.html#universes">Начать учиться</a>
   </nav>
-</header>
+
+    <noscript><nav class="hn-noscript-nav" aria-label="Разделы сайта без JavaScript"><a href="/stands/index.html">Практика</a> · <a href="/explainers/index.html">Теория</a> · <a href="/articles.html">Материалы</a> · <a href="/projects.html">Проекты</a> · <a href="/feed.html">Лента</a> · <a href="/sitemap.html">Карта сайта</a></nav></noscript></header>
 <main id="content" data-ex-topic="ai-06-train" data-ex-title="Обучение и оценка модели">
   <div class="ex-readbar" aria-hidden="true"><i data-ex-progress></i></div>
   <section class="ex-hero ex-tone--olive hn-band--surface" id="top" aria-labelledby="ex-title">
@@ -105,7 +120,7 @@
     <p class="hn-badge"><i aria-hidden="true"></i>теория · ИИ-лаборатория · ПМ.03 · Модели</p>
     <h1 class="ex-title" id="ex-title">Обучение и оценка модели — теория</h1>
     <p class="ex-lede">Обучить модель — полдела. Важно доказать, что она работает не только на учебных примерах. Учимся планировать эксперимент, выбирать метрику и порог, замечать переобучение и записывать протокол так, чтобы результат можно было повторить.</p>
-    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>≈ 3 мин чтения</li><li>в программе — 2–3 ч на прохождение</li><li>6 источников</li></ul>
+    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>≈ 3 мин чтения</li><li>в программе — 2–3 ч на прохождение</li><li>6 источников</li><li>проверено: декабрь 2026</li></ul>
   </div>
 </section>
   <section class="ex-section" aria-label="Материал темы">
@@ -121,45 +136,45 @@
       <div class="ex-theory-main">
 <section class="hn-panel ex-panel ex-panel--goal" id="why" aria-labelledby="h-why">
   <h2 class="ex-panel-title" id="h-why">Зачем</h2>
-  <div class="ex-prose"><p>Обучить модель — полдела. Важно доказать, что она работает не только на учебных примерах. Учимся планировать эксперимент, выбирать метрику и порог, замечать переобучение и записывать протокол так, чтобы результат можно было повторить.</p></div>
+  <div class="ex-prose prose"><p>Обучить модель — полдела. Важно доказать, что она работает не только на учебных примерах. Учимся планировать эксперимент, выбирать метрику и порог, замечать переобучение и записывать протокол так, чтобы результат можно было повторить.</p></div>
 </section>
 <section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
   <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
-  <div class="ex-prose"><p>Перцептрон появился в <span class="ex-mark">1958</span> году (Фрэнк Розенблатт), метод обратного распространения ошибки — в <span class="ex-mark">1986</span>-м (Румельхарт, Хинтон, Уильямс). В <span class="ex-mark">2012</span> году AlexNet (Крижевский, Суцкевер, Хинтон) выиграл ImageNet, и глубокое обучение стало мейнстримом; в <span class="ex-mark">2017</span>-м вышла статья «Attention Is All You Need» (Vaswani et al.) с архитектурой Transformer. Хинтон, Бенжио и Лекун получили премию Тьюринга в <span class="ex-mark">2019</span> году, а Хопфилд и Хинтон — Нобелевскую премию по физике <span class="ex-mark">2024</span> года. Термины train/validation/test и overfitting пришли из математической статистики. См. <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">arXiv:1706.03762</a> и <a href="https://www.nobelprize.org/prizes/physics/2024/" target="_blank" rel="noopener noreferrer">nobelprize.org</a>.</p></div>
+  <div class="ex-prose prose"><p>Перцептрон появился в <span class="ex-mark">1958</span> году (Фрэнк Розенблатт), метод обратного распространения ошибки — в <span class="ex-mark">1986</span>-м (Румельхарт, Хинтон, Уильямс). В <span class="ex-mark">2012</span> году AlexNet (Крижевский, Суцкевер, Хинтон) выиграл ImageNet, и глубокое обучение стало мейнстримом; в <span class="ex-mark">2017</span>-м вышла статья «Attention Is All You Need» (Vaswani et al.) с архитектурой Transformer. Хинтон, Бенжио и Лекун получили премию Тьюринга в <span class="ex-mark">2019</span> году, а Хопфилд и Хинтон — Нобелевскую премию по физике <span class="ex-mark">2024</span> года. Термины train/validation/test и overfitting пришли из математической статистики. См. <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">arXiv:1706.03762</a> и <a href="https://www.nobelprize.org/prizes/physics/2024/" target="_blank" rel="noopener noreferrer">nobelprize.org</a>.</p></div>
 </section>
 <section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
   <h2 class="ex-panel-title" id="h-definition">Определение</h2>
-  <div class="ex-prose"><p><strong>Train/validation/test</strong> — три части данных: train (обучение), validation (подбор гиперпараметров), test (одна финальная оценка). <strong>Overfitting (переобучение)</strong> — модель хорошо объясняет train, но плохо работает на новых данных: запоминает шум, а не закономерности. <strong>Underfitting (недообучение)</strong> — плохо на train и на val/test. <strong>Метрики</strong> — accuracy, precision, recall, F1. <strong>Порог</strong> — значение, выше которого объект считается положительным. <strong>Протокол эксперимента</strong> — запись даты, данных, кода, конфига и результата.</p></div>
+  <div class="ex-prose prose"><p><strong>Train/validation/test</strong> — три части данных: train (обучение), validation (подбор гиперпараметров), test (одна финальная оценка). <strong>Overfitting (переобучение)</strong> — модель хорошо объясняет train, но плохо работает на новых данных: запоминает шум, а не закономерности. <strong>Underfitting (недообучение)</strong> — плохо на train и на val/test. <strong>Метрики</strong> — accuracy, precision, recall, F1. <strong>Порог</strong> — значение, выше которого объект считается положительным. <strong>Протокол эксперимента</strong> — запись даты, данных, кода, конфига и результата.</p></div>
 </section>
 <div class="ex-microcheck">
   <p class="ex-eyebrow">микропроверка</p>
   <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="обучение / подбор / финальная оценка" id="q-0">
   <p class="ex-quiz-q">Выберите верное определение: «train/val/test».</p>
-  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="TP/(TP+FP)">TP/(TP+FP)</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="обучение / подбор / финальная оценка">обучение / подбор / финальная оценка</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="2·P·R/(P+R)">2·P·R/(P+R)</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="(TP+TN)/(TP+TN+FP+FN)">(TP+TN)/(TP+TN+FP+FN)</button></div>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="TP/(TP+FP)">TP/(TP+FP)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="обучение / подбор / финальная оценка">обучение / подбор / финальная оценка</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="2·P·R/(P+R)">2·P·R/(P+R)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="(TP+TN)/(TP+TN+FP+FN)">(TP+TN)/(TP+TN+FP+FN)</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
   <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>обучение / подбор / финальная оценка</p></details>
 </div>
 </div>
 <section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
   <h2 class="ex-panel-title" id="h-people">Ключевые люди / технологии</h2>
-  <div class="ex-prose"><ul class="ex-list"><li>Фрэнк Розенблатт — перцептрон (<span class="ex-mark">1958</span>); Румельхарт, Хинтон, Уильямс — backprop (<span class="ex-mark">1986</span>)</li><li>AlexNet: Крижевский, Суцкевер, Хинтон (<span class="ex-mark">2012</span>); Transformer: Vaswani et al. (<span class="ex-mark">2017</span>)</li><li>Премия Тьюринга <span class="ex-mark">2019</span>: Бенжио, Хинтон, Лекун; Нобелевская по физике <span class="ex-mark">2024</span>: Хопфилд, Хинтон</li><li>scikit-learn — метрики: <code>accuracy_score</code>, <code>precision_score</code>, <code>recall_score</code>, <code>f1_score</code></li></ul></div>
+  <div class="ex-prose prose"><ul class="ex-list"><li>Фрэнк Розенблатт — перцептрон (<span class="ex-mark">1958</span>); Румельхарт, Хинтон, Уильямс — backprop (<span class="ex-mark">1986</span>)</li><li>AlexNet: Крижевский, Суцкевер, Хинтон (<span class="ex-mark">2012</span>); Transformer: Vaswani et al. (<span class="ex-mark">2017</span>)</li><li>Премия Тьюринга <span class="ex-mark">2019</span>: Бенжио, Хинтон, Лекун; Нобелевская по физике <span class="ex-mark">2024</span>: Хопфилд, Хинтон</li><li>scikit-learn — метрики: <code>accuracy_score</code>, <code>precision_score</code>, <code>recall_score</code>, <code>f1_score</code></li></ul></div>
 </section>
 <section class="hn-panel ex-panel" id="how" aria-labelledby="h-how">
   <h2 class="ex-panel-title" id="h-how">Как работает</h2>
-  <div class="ex-prose"><ol class="ex-list ex-list--num"><li>Загрузить данные → разделить train/val/test (70/15/15 или 80/10/10).</li><li>Предобработать: нормализация, кодирование категорий.</li><li>Обучить (гиперпараметры: learning rate, batch size, epochs).</li><li>Оценить на validation — подобрать гиперпараметры.</li><li>Финальная оценка на test — одна выборка, не для подбора.</li><li>Записать протокол: дата, автор, данные, модель, код, конфиг, результат, вывод.</li></ol></div>
+  <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li>Загрузить данные → разделить train/val/test (70/15/15 или 80/10/10).</li><li>Предобработать: нормализация, кодирование категорий.</li><li>Обучить (гиперпараметры: learning rate, batch size, epochs).</li><li>Оценить на validation — подобрать гиперпараметры.</li><li>Финальная оценка на test — одна выборка, не для подбора.</li><li>Записать протокол: дата, автор, данные, модель, код, конфиг, результат, вывод.</li></ol></div>
 </section>
 <div class="ex-microcheck">
   <p class="ex-eyebrow">микропроверка</p>
   <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="хорошо на train, плохо на новых данных" id="q-1">
   <p class="ex-quiz-q">Выберите верное определение: «Overfitting».</p>
-  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="2·P·R/(P+R)">2·P·R/(P+R)</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="(TP+TN)/(TP+TN+FP+FN)">(TP+TN)/(TP+TN+FP+FN)</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="хорошо на train, плохо на новых данных">хорошо на train, плохо на новых данных</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="TP/(TP+FP)">TP/(TP+FP)</button></div>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="2·P·R/(P+R)">2·P·R/(P+R)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="(TP+TN)/(TP+TN+FP+FN)">(TP+TN)/(TP+TN+FP+FN)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="хорошо на train, плохо на новых данных">хорошо на train, плохо на новых данных</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="TP/(TP+FP)">TP/(TP+FP)</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
   <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>хорошо на train, плохо на новых данных</p></details>
 </div>
 </div>
 <section class="hn-panel ex-panel" id="formulas" aria-labelledby="h-formulas">
   <h2 class="ex-panel-title" id="h-formulas">Формулы / числа</h2>
-  <div class="ex-prose"><pre class="ex-code" tabindex="0"><code>Accuracy  = (TP + TN) / (TP + TN + FP + FN)
+  <div class="ex-prose prose"><pre class="ex-code" tabindex="0"><code>Accuracy  = (TP + TN) / (TP + TN + FP + FN)
 Precision = TP / (TP + FP)
 Recall    = TP / (TP + FN)
 F1        = 2 · Precision · Recall / (Precision + Recall)</code></pre>
@@ -168,19 +183,19 @@ F1        = 2 · Precision · Recall / (Precision + Recall)</code></pre>
 </section>
 <section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
   <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
-  <div class="ex-prose"><ol class="ex-list ex-list--num"><li>Случайное разделение без фиксированного seed — результаты «скачут»</li><li>Настройка по test — нечестная оценка</li><li>Не смотреть на validation — переобучение обнаруживается поздно</li><li>Не воспроизводить протокол — никто не повторит результат</li><li>Accuracy при несбалансированных классах — обманчивая метрика</li></ol></div>
+  <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li>Случайное разделение без фиксированного seed — результаты «скачут»</li><li>Настройка по test — нечестная оценка</li><li>Не смотреть на validation — переобучение обнаруживается поздно</li><li>Не воспроизводить протокол — никто не повторит результат</li><li>Accuracy при несбалансированных классах — обманчивая метрика</li></ol></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--example" id="example" aria-labelledby="h-example">
   <h2 class="ex-panel-title" id="h-example">Worked example</h2>
-  <div class="ex-prose"><p>Классификация 2 классов (80/10/10): train = 8000, val = 1000, test = 1000. Accuracy = 0.92 на train, 0.88 на val, 0.71 на test → переобучение. Решение: добавить dropout/регуляризацию, переобучить, проверить снова.</p></div>
+  <div class="ex-prose prose"><p>Классификация 2 классов (80/10/10): train = 8000, val = 1000, test = 1000. Accuracy = 0.92 на train, 0.88 на val, 0.71 на test → переобучение. Решение: добавить dropout/регуляризацию, переобучить, проверить снова.</p></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--sources" id="sources" aria-labelledby="h-sources">
   <h2 class="ex-panel-title" id="h-sources">Источники</h2>
-  <div class="ex-prose"><ol class="ex-list ex-list--num"><li><a href="https://ru.wikipedia.org/wiki/Переобучение" target="_blank" rel="noopener noreferrer">ru.wikipedia.org/wiki/Переобучение</a></li><li><a href="https://deepmachinelearning.ru/docs/Machine-learning/Overfitting-and-underfitting" target="_blank" rel="noopener noreferrer">deepmachinelearning.ru — Overfitting &amp; underfitting</a></li><li><a href="https://en.wikipedia.org/wiki/F-score" target="_blank" rel="noopener noreferrer">en.wikipedia.org/wiki/F-score</a></li><li><a href="https://scikit-learn.org/stable/modules/model_evaluation.html" target="_blank" rel="noopener noreferrer">scikit-learn — metrics</a></li><li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">Attention Is All You Need — arXiv:1706.03762</a></li><li><a href="https://www.nobelprize.org/prizes/physics/2024/" target="_blank" rel="noopener noreferrer">Nobel Prize in Physics <span class="ex-mark">2024</span></a></li></ol></div>
+  <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li><a href="https://ru.wikipedia.org/wiki/Переобучение" target="_blank" rel="noopener noreferrer">ru.wikipedia.org/wiki/Переобучение</a></li><li><a href="https://deepmachinelearning.ru/docs/Machine-learning/Overfitting-and-underfitting" target="_blank" rel="noopener noreferrer">deepmachinelearning.ru — Overfitting &amp; underfitting</a></li><li><a href="https://en.wikipedia.org/wiki/F-score" target="_blank" rel="noopener noreferrer">en.wikipedia.org/wiki/F-score</a></li><li><a href="https://scikit-learn.org/stable/modules/model_evaluation.html" target="_blank" rel="noopener noreferrer">scikit-learn — metrics</a></li><li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">Attention Is All You Need — arXiv:1706.03762</a></li><li><a href="https://www.nobelprize.org/prizes/physics/2024/" target="_blank" rel="noopener noreferrer">Nobel Prize in Physics <span class="ex-mark">2024</span></a></li></ol></div>
 </section>
 <section class="hn-panel ex-panel" id="check-table" aria-labelledby="h-check-table">
   <h2 class="ex-panel-title" id="h-check-table">Проверочная таблица</h2>
-  <div class="ex-prose"><div class="ex-table-wrap"><table class="ex-table"><thead><tr><th scope="col">Термин</th><th scope="col">Значение</th></tr></thead><tbody><tr><td>train/val/test</td><td>обучение / подбор / финальная оценка</td></tr><tr><td>Overfitting</td><td>хорошо на train, плохо на новых данных</td></tr><tr><td>Accuracy</td><td>(TP+TN)/(TP+TN+FP+FN)</td></tr><tr><td>Precision</td><td>TP/(TP+FP)</td></tr><tr><td>Recall</td><td>TP/(TP+FN)</td></tr><tr><td>F1</td><td>2·P·R/(P+R)</td></tr></tbody></table></div></div>
+  <div class="ex-prose prose"><div class="ex-table-wrap"><table class="ex-table"><thead><tr><th scope="col">Термин</th><th scope="col">Значение</th></tr></thead><tbody><tr><td>train/val/test</td><td>обучение / подбор / финальная оценка</td></tr><tr><td>Overfitting</td><td>хорошо на train, плохо на новых данных</td></tr><tr><td>Accuracy</td><td>(TP+TN)/(TP+TN+FP+FN)</td></tr><tr><td>Precision</td><td>TP/(TP+FP)</td></tr><tr><td>Recall</td><td>TP/(TP+FN)</td></tr><tr><td>F1</td><td>2·P·R/(P+R)</td></tr></tbody></table></div></div>
 </section>
 <section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">
   <p class="ex-eyebrow">закрепление</p>
@@ -190,13 +205,13 @@ F1        = 2 · Precision · Recall / (Precision + Recall)</code></pre>
   <h3 class="ex-subhead">Проверьте себя</h3>
   <div class="ex-quiz"><div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="(TP+TN)/(TP+TN+FP+FN)" id="q-100">
   <p class="ex-quiz-q">Что означает «Accuracy»?</p>
-  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="2·P·R/(P+R)">2·P·R/(P+R)</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="TP/(TP+FN)">TP/(TP+FN)</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="TP/(TP+FP)">TP/(TP+FP)</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="(TP+TN)/(TP+TN+FP+FN)">(TP+TN)/(TP+TN+FP+FN)</button></div>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="2·P·R/(P+R)">2·P·R/(P+R)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="TP/(TP+FN)">TP/(TP+FN)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="TP/(TP+FP)">TP/(TP+FP)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="(TP+TN)/(TP+TN+FP+FN)">(TP+TN)/(TP+TN+FP+FN)</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
   <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>(TP+TN)/(TP+TN+FP+FN)</p></details>
 </div>
 <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="TP/(TP+FP)" id="q-101">
   <p class="ex-quiz-q">Какой смысл у термина «Precision»?</p>
-  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="TP/(TP+FP)">TP/(TP+FP)</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="хорошо на train, плохо на новых данных">хорошо на train, плохо на новых данных</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="обучение / подбор / финальная оценка">обучение / подбор / финальная оценка</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="TP/(TP+FN)">TP/(TP+FN)</button></div>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="TP/(TP+FP)">TP/(TP+FP)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="хорошо на train, плохо на новых данных">хорошо на train, плохо на новых данных</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="обучение / подбор / финальная оценка">обучение / подбор / финальная оценка</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="TP/(TP+FN)">TP/(TP+FN)</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
   <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>TP/(TP+FP)</p></details>
 </div></div>
@@ -293,9 +308,9 @@ F1        = 2 · Precision · Recall / (Precision + Recall)</code></pre>
     </div>
   </div>
 </footer>
-<script src="/assets/home-v19.js?v=7c823435" defer></script>
+<script src="/assets/home-v19.js?v=0b4d8e41" defer></script>
 <script src="/assets/theory.js?v=1b625c19" defer></script>
 <script src="/assets/sw-register.js?v=8d40356e" defer></script>
-<script src="/assets/global-search.js?v=a7826ff5" defer></script>
+<script src="/assets/global-search.js?v=7b49dc49" defer></script>
 </body>
 </html>

@@ -29,6 +29,9 @@ const steps = [
   ['лента и материалы', ['scripts/build-feed.js']],
   ['материалы', ['scripts/build-materials-hub.js']],
   ['SEO-блоки, sitemap и RSS', ['scripts/build-seo.js']],
+  ['метаданные страниц: data-section/data-page-id', ['scripts/build-page-meta.js']],
+  ['оболочка: 5 разделов и поиск в разметке', ['scripts/build-brand-menu.js']],
+  ['Библиотека: вкладки Материалы · Архив · Лента', ['scripts/build-library-tabs.js']],
   ['критические стили главной', ['scripts/build-critical-css.js']],
   ['версии статики в разметке', ['scripts/build-asset-tokens.js', '--write']],
   ['поисковый индекс', ['scripts/build-search-index.js']]

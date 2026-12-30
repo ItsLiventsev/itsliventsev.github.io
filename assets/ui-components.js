@@ -33,6 +33,11 @@
     }
     var toastBtn = event.target.closest('[data-toast-demo]');
     if (toastBtn) {
+      var toastText = toastBtn.getAttribute('data-toast-text') || 'Изменения сохранены';
+      if (window.MTToast && typeof window.MTToast.show === 'function') {
+        window.MTToast.show(toastText, { type: 'ok' });
+        return;
+      }
       var region = doc.querySelector('[data-toast-region]');
       if (!region) {
         region = doc.createElement('div');
@@ -48,7 +53,7 @@
       toast.setAttribute('role', 'status');
       var text = doc.createElement('span');
       text.className = 'toast__text';
-      text.textContent = toastBtn.getAttribute('data-toast-text') || 'Изменения сохранены';
+      text.textContent = toastText;
       var close = doc.createElement('button');
       close.type = 'button';
       close.className = 'toast__close';

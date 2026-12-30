@@ -75,6 +75,21 @@ assert.equal(bad.getAttribute('role'), 'alert', 'ошибочный toast дол
 assert(bad.classList.contains('ui-toast--bad'), 'ошибочный toast без класса ui-toast--bad');
 assert.equal(region.querySelectorAll('.ui-toast').length <= 3, true, 'одновременно не больше трёх toast');
 
+/* ——— ID, действие и обновление одного уведомления ——— */
+const acted = [];
+const withAction = w.MTToast.show('Удалить материал?', {
+  id: 'delete-check', type: 'info', duration: 0,
+  action: { label: 'Отменить', onClick: () => acted.push('undo') }
+});
+assert.equal(withAction.id, 'ui-toast-delete-check', 'toast должен получать id из опций');
+withAction.querySelector('.ui-toast-action').dispatchEvent(new w.Event('click', { bubbles: true }));
+assert.deepEqual(acted, ['undo'], 'кнопка действия не вызвала обработчик');
+
+const updated = w.MTToast.show('Загрузка…', { id: 'sync-check', duration: 0 });
+w.MTToast.update('sync-check', { text: 'Готово', type: 'ok', duration: 0 });
+assert.equal(updated.querySelector('.ui-toast-text').textContent, 'Готово', 'update не обновил текст');
+assert(updated.classList.contains('ui-toast--ok'), 'update не обновил тип');
+
 setTimeout(() => {
   console.log('UI kit: toast (aria-live, role=status/alert, закрытие), счётчик (анимация + reduced-motion) и подключения OK');
   dom.window.close();

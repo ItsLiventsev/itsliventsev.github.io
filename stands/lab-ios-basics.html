@@ -13,13 +13,16 @@
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/course.css?v=5d91d13b">
+<link rel="stylesheet" href="/assets/course.css?v=22749592">
 <link rel="stylesheet" href="/assets/course-cabinet.css?v=cc454e31">
 <link rel="stylesheet" href="/assets/course-lab.css?v=67c71509">
 <link rel="stylesheet" href="/assets/course-editor.css?v=07a5977d">
-<link rel="stylesheet" href="/assets/course-widgets.css?v=aa080527">
-<link rel="stylesheet" href="/assets/home-v19.css?v=9c86b5ec">
-<link rel="stylesheet" href="/assets/global-search.css?v=e9e81a0c">
+<link rel="stylesheet" href="/assets/course-widgets.css?v=017ec301">
+<link rel="stylesheet" href="/assets/cabinet-widgets.css?v=8e4f99cd">
+<link rel="stylesheet" href="/assets/forms-dialogs.css?v=744a02ec">
+<link rel="stylesheet" href="/assets/workbench.css?v=c89472a1">
+<link rel="stylesheet" href="/assets/home-v19.css?v=5737e7bd">
+<link rel="stylesheet" href="/assets/global-search.css?v=50a8cf49">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/stands/lab-ios-basics.html">
   <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
@@ -43,23 +46,21 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"практика","item":"https://itsliventsev.github.io/stands/index.html"},{"@type":"ListItem","position":3,"name":"Сетевая лаборатория","item":"https://itsliventsev.github.io/stands/setpolis.html"},{"@type":"ListItem","position":4,"name":"Cisco IOS · первая настройка коммутатора и маршрутизатора","item":"https://itsliventsev.github.io/stands/lab-ios-basics.html"}]}</script>
   <!-- SEO:AUTO:END -->
 </head>
-<body class="hn lab-page hn-tone--clay flat-scope">
+<body class="hn lab-page hn-tone--clay flat-scope" data-section="practice" data-page-id="stands-lab-ios-basics">
 <a class="hn-skip" href="#main-content">перейти к содержанию</a>
 <noscript><div class="noscript-bar">JavaScript отключён: лабораторная работа открывается только с включённым JavaScript.</div></noscript>
 
 <header class="hn-header" data-hn-header>
   <div class="hn-wrap hn-header-inner">
-    <div class="hn-brand-wrap">
+        <div class="hn-brand-wrap">
+      <a class="hn-iconbtn hn-home" href="/" aria-label="Главная" title="Главная"><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#home"></use></svg></a>
       <a class="hn-brand" href="/" aria-label="itsliventsev — на главную"><span class="hn-brand-logo">itsliventsev</span></a>
-      <button class="btn btn--ghost btn--sm hn-about-btn" type="button" data-hn-brand-menu aria-expanded="false" aria-controls="hn-brand-panel" aria-haspopup="true">
-        О платформе
-        <svg class="hn-icon hn-brand-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg>
-      </button>
+      <button type="button" class="icon-btn site-search-open" data-site-search-open aria-keyshortcuts="Control+K" aria-expanded="false" title="Поиск по сайту (Ctrl+K)"><svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span class="site-search-open-label">Поиск</span><kbd class="site-search-open-kbd">⌘K</kbd></button>
+      <button class="btn btn--ghost btn--sm hn-about-btn" type="button" data-hn-brand-menu aria-expanded="false" aria-controls="hn-brand-panel" aria-haspopup="true">О платформе<svg class="hn-icon hn-brand-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg></button>
       <div class="hn-brand-panel" id="hn-brand-panel" data-hn-brand-panel hidden>
         <p class="hn-brand-panel-caption">о платформе</p>
         <a class="hn-brand-card" href="/formulyar/">
           <span class="hn-brand-card-logo"><i class="hn-brand-its">its</i><b>formulyar</b></span>
-          <span class="hn-badge hn-badge--new">новое</span>
           <span class="hn-brand-card-desc">Документы практики в одном HTML-файле — офлайн, без регистрации.</span>
         </a>
         <nav class="hn-brand-links" aria-label="О платформе">
@@ -67,6 +68,7 @@
           <a href="/about.html">О себе</a>
           <a href="/teachers.html">Преподавателям</a>
           <a href="/faq.html">Вопросы и ответы</a>
+          <a href="/archive.html">Архив</a>
           <a href="/sitemap.html">Карта сайта</a>
         </nav>
       </div>
@@ -74,6 +76,7 @@
     <nav class="hn-nav" aria-label="Разделы сайта">
       <a href="/stands/index.html" aria-current="true">Практика</a>
       <a href="/explainers/index.html">Теория</a>
+      <a href="/articles.html">Материалы</a>
       <a href="/projects.html">Проекты</a>
       <a href="/feed.html">Лента</a>
     </nav>
@@ -89,20 +92,35 @@
     </div>
   </div>
   <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
-    <a href="/stands/index.html" aria-current="true">Практика <span aria-hidden="true">→</span></a>
-    <a href="/explainers/index.html">Теория <span aria-hidden="true">→</span></a>
-    <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
-    <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    <button type="button" class="icon-btn site-search-open hn-mobile-search" data-site-search-open><svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span class="site-search-open-label">Поиск по сайту</span></button>
+    <div class="hn-mobile-group" role="group" aria-label="Учиться">
+      <p class="hn-mobile-group-title">Учиться</p>
+      <a href="/stands/index.html" aria-current="true">Практика</a>
+      <a href="/explainers/index.html">Теория <span aria-hidden="true">→</span></a>
+      <a href="/stands/glossary.html">Словарь <span aria-hidden="true">→</span></a>
+      <a href="/stands/methodology.html">Как учиться <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hn-mobile-group" role="group" aria-label="Библиотека">
+      <p class="hn-mobile-group-title">Библиотека</p>
+      <a href="/articles.html">Материалы <span aria-hidden="true">→</span></a>
+      <a href="/archive.html">Архив <span aria-hidden="true">→</span></a>
+      <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hn-mobile-group" role="group" aria-label="Ещё">
+      <p class="hn-mobile-group-title">Ещё</p>
+      <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
+      <a href="/teachers.html">Преподавателям <span aria-hidden="true">→</span></a>
+      <a href="/about.html">О себе <span aria-hidden="true">→</span></a>
+      <a href="/faq.html">Вопросы и ответы <span aria-hidden="true">→</span></a>
+      <a href="/sitemap.html">Карта сайта <span aria-hidden="true">→</span></a>
+    </div>
     <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
-      <a href="/formulyar/">itsformulyar <span class="hn-new">новое</span></a>
-      <a href="/stands/methodology.html">Как учиться</a>
-      <a href="/archive.html">Архив</a>
-      <a href="/faq.html">Вопросы и ответы</a>
-      <a href="/about.html">О себе</a>
+      <a href="/formulyar/">itsformulyar</a>
     </div>
     <a class="btn btn--primary hn-mobile-cta" href="/stands/index.html#universes">Начать учиться</a>
   </nav>
-</header>
+
+    <noscript><nav class="hn-noscript-nav" aria-label="Разделы сайта без JavaScript"><a href="/stands/index.html">Практика</a> · <a href="/explainers/index.html">Теория</a> · <a href="/articles.html">Материалы</a> · <a href="/projects.html">Проекты</a> · <a href="/feed.html">Лента</a> · <a href="/sitemap.html">Карта сайта</a></nav></noscript></header>
 <nav class="hn-subnav" aria-label="Разделы направления"><div class="hn-wrap hn-subnav-inner"><a href="/stands/setpolis.html">Каталог</a><a href="/stands/league.html">Лига</a><a href="/stands/teams.html">Команды</a><a href="/stands/glossary.html">Словарь</a></div></nav>
 
 <main id="main-content">
@@ -228,9 +246,9 @@ R# copy running-config startup-config</code></pre></article></div></section>
 <script type="application/json" id="lab-data">{"id": "lab-ios-basics", "title": "Cisco IOS · первая настройка коммутатора и маршрутизатора", "sprint": 1, "sprintTitle": "Новобранец", "hours": "4 ч", "coins": "60", "mascot": "fox", "who": "лис Итан — дежурный по консоли", "lead": "Режимы IOS, hostname, интерфейсы и сохранение конфигурации — первый рабочий день сетевого администратора.", "story": "Добро пожаловать в смену! Компания только что получила два коммутатора и маршрутизатор с заводскими настройками. Ваша первая задача — превратить «коробку с мигающими лампочками» в управляемое устройство с понятным именем, паролями и поднятыми интерфейсами. Без этой базы не работает ни один дальнейший квест.", "theory": [{"h": "Три режима командной строки IOS", "p": "После включения устройство попадает в пользовательский режим (приглашение Switch>). Команда enable переводит в привилегированный режим (Switch#), где доступны show, ping, copy и reload. configure terminal открывает конфигурацию устройства (Switch(config)#), а конфигурацию интерфейса — interface gi0/1.", "code": "Switch> enable\nSwitch# configure terminal\nSwitch(config)# hostname SW-FLOOR1\nSW-FLOOR1(config)# interface gi0/1\nSW-FLOOR1(config-if)# no shutdown\nSW-FLOOR1(config-if)# end\nSW-FLOOR1# write memory", "note": "exit возвращает на уровень выше, end — сразу в привилегированный режим. Из любого режима работает do show running-config."}, {"h": "Имя устройства, баннер и пароли", "p": "hostname задаёт имя в приглашении — на сети из десятков устройств без именования не разобраться. Баннер motd предупреждает о служебном использовании. Пароли на enable и на консоль/ vty-линии ставятся в конфигурации.", "code": "SW(config)# banner motd # Доступ только для сотрудников! #\nSW(config)# enable secret Str0ngPass\nSW(config)# line console 0\nSW(config-line)# password C0nsole\nSW(config-line)# login\nSW(config-line)# exit"}, {"h": "Интерфейсы и сохранение", "p": "По умолчанию интерфейсы маршрутизатора выключены (administratively down) — их нужно поднимать командой no shutdown. Коммутаторные порты обычно включены сразу. Текущая конфигурация живёт в running-config и исчезнет при перезагрузке, пока не сохранена в startup-config.", "code": "R(config)# interface gi0/0\nR(config-if)# ip address 192.168.1.1 255.255.255.0\nR(config-if)# no shutdown\nR# show ip interface brief\nR# copy running-config startup-config"}], "commands": [{"cisco": "enable / en", "linux": "su -  (или sudo -i)", "what": "повышение прав: привилегированный режим / root"}, {"cisco": "configure terminal / conf t", "linux": "mcedit /etc/net/ifaces/eth0/options", "what": "переход к редактированию конфигурации"}, {"cisco": "hostname SW1", "linux": "mcedit /etc/hostname && hostname -F /etc/hostname", "what": "задать имя узла"}, {"cisco": "show running-config / sh run", "linux": "ip -c a ; cat /etc/net/ifaces/*/options", "what": "просмотреть текущую настройку"}, {"cisco": "no shutdown / no sh", "linux": "systemctl enable --now network", "what": "включить интерфейс/службу"}, {"cisco": "copy run start / write / wr", "linux": "изменения в файлах сохраняются сразу", "what": "сохранить конфигурацию на перезагрузку"}, {"cisco": "show ip interface brief", "linux": "ip -br a", "what": "короткая таблица интерфейсов и статусов"}], "tasks": [{"id": "t1", "text": "Соберите в Packet Tracer топологию: маршрутизатор R1, коммутатор SW1, два ПК"}, {"id": "t2", "text": "Задайте hostname обоим устройствам по схеме: R1-CORE, SW1-ACCESS", "hint": "configure terminal → hostname …"}, {"id": "t3", "text": "Установите enable secret и пароль на консольную линию с обязательным login"}, {"id": "t4", "text": "Назначьте R1 адрес 192.168.10.1/24 на gi0/0 и поднимите интерфейс no shutdown"}, {"id": "t5", "text": "Настройте IP на ПК и добейтесь ping до шлюза 192.168.10.1"}, {"id": "t6", "text": "Выведите show ip interface brief и подтвердите статус up/up"}, {"id": "t7", "text": "Сохраните конфигурацию: copy running-config startup-config на обоих устройствах"}, {"id": "t8", "text": "Перезагрузите R1 командой reload и убедитесь, что настройки сохранились"}], "situational": {"text": "Кейс «Нетворк Солюшнс»: утром после отключения электричества маршрутизатор загрузился с пустой конфигурацией — вчерашний стажёр настраивал его, но не выполнил сохранение. Пользователи остались без сети. Опишите порядок действий, который исключил бы повторение инцидента, и настройте устройства заново.", "deliverables": ["Краткий отчёт о причине инцидента (3–5 предложений)", "Готовая конфигурация R1 и SW1 в Packet Tracer", "Чек-лист «устройство готово к смене» из 5 пунктов"]}, "quiz": [{"q": "В каком режиме разрешена команда no shutdown на интерфейсе?", "options": ["Пользовательский (>)", "Привилегированный (#)", "Конфигурация интерфейса (config-if)#", "В режиме начальной загрузки rommon"], "answer": 2, "explain": "no shutdown — команда конфигурации интерфейса, приглашение (config-if)#."}, {"q": "Что случится с настройками из running-config после reload без copy run start?", "options": ["Ничего, они хранятся во flash", "Они исчезнут, загрузится startup-config", "Они зашифруются", "Будет запрошено подтверждение сохранения"], "answer": 1, "explain": "running-config живёт в оперативной памяти; без сохранения в startup-config настройки теряются."}, {"q": "Чем enable secret отличается от enable password?", "options": ["Ничем", "secret хранится в виде необратимого хеша", "secret работает только по SSH", "password устарел и удалён из IOS"], "answer": 1, "explain": "enable secret сохраняется хешем (MD5/SHA), enable password — открытым или слабым шифрованием."}, {"q": "Какой командой быстро проверить статус всех интерфейсов?", "options": ["show interfaces all", "show ip interface brief", "show running | include up", "display ip brief"], "answer": 1, "explain": "show ip interface brief — компактная таблица IP-адресов и статусов."}, {"q": "Что означает статус administratively down?", "options": ["Кабель не подключён", "Интерфейс выключен командой shutdown", "Не назначен IP-адрес", "Протокол маршрутизации не работает"], "answer": 1, "explain": "administratively down — административное выключение; лечится no shutdown."}], "reflection": ["Какой режим IOS показался самым неудобным и почему?", "Что вы сделаете в самом конце любой настройки устройства?", "Где в реальной работе может подвести отсутствие hostname?"]}</script>
 <script defer src="/assets/lab-kit.js?v=5a582c5a"></script>
 
-<script src="/assets/home-v19.js?v=7c823435" defer></script>
+<script src="/assets/home-v19.js?v=0b4d8e41" defer></script>
 <script src="/assets/lab-assistant.js?v=48258ca2" defer></script>
 <script src="/assets/sw-register.js?v=8d40356e" defer></script>
-<script src="/assets/global-search.js?v=a7826ff5" defer></script>
+<script src="/assets/global-search.js?v=7b49dc49" defer></script>
 </body>
 </html>

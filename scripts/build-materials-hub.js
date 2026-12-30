@@ -53,8 +53,8 @@ function buildPage() {
         ? `<ul class="mt-changelog">${changelog.map((c) => `<li><span class="mt-changelog-ver">v${esc(c.version || version)}</span><span class="mt-changelog-date">${esc(c.date || updated)}</span><span>${esc(c.note || '')}</span></li>`).join('')}</ul>`
         : '';
       const extras = item.offlineExtra && item.offlineExtra.length ? ` data-save-extra="${attr(encodeURIComponent(JSON.stringify(item.offlineExtra)))}"` : '';
-      return `            <li class="mt-item" id="${attr(id)}" data-materials-item data-materials-id="${attr(id)}" data-materials-part="${attr(sec.id)}" data-materials-search="${attr(search)}">
-              <a class="mt-card" href="${attr(item.href)}" target="_blank" rel="noopener">
+      return `            <li class="mt-item" id="${attr(id)}" data-materials-item data-materials-id="${attr(id)}" data-materials-part="${attr(sec.id)}" data-materials-order="${index}" data-materials-title="${attr(item.title)}" data-materials-updated="${attr(updated)}" data-materials-search="${attr(search)}">
+              <a class="card mt-card" href="${attr(item.href)}" target="_blank" rel="noopener">
                 <span class="mt-card-num" aria-hidden="true">${String(index).padStart(2, '0')}</span>
                 <span class="mt-card-body">
                   <span class="mt-card-title">${esc(item.title)}</span>
@@ -123,6 +123,15 @@ ${cards}
                 ${options}
               </select>
             </div>
+            <div class="mt-select-row">
+              <label class="mt-select-label" for="mt-sort">Порядок</label>
+              <select class="mt-select" id="mt-sort" data-materials-sort>
+                <option value="default">По программе</option>
+                <option value="title">По названию</option>
+                <option value="updated">Сначала обновлённые</option>
+                <option value="saved">Сохранённые сначала</option>
+              </select>
+            </div>
             <p class="mt-status" data-materials-status role="status" aria-live="polite">Показано: ${items.length} из ${items.length}</p>
             <p class="mt-unified-hint">Документы открываются в новой вкладке.</p>
             <div class="mt-unified-row">
@@ -133,7 +142,7 @@ ${cards}
           <div class="mt-groups" data-materials-list>
 ${groupsHtml}
           </div>
-          <p class="mt-empty" data-materials-empty hidden>Ничего не найдено. Измените запрос или выберите «Все разделы».</p>
+          <p class="lib-empty mt-empty" data-materials-empty hidden>Ничего не найдено. Измените запрос или выберите «Все разделы».</p>
           <div class="mt-next">
             <p class="mt-next-title">Куда дальше</p>
             <div class="mt-next-links">

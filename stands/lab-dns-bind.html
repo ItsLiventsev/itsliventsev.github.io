@@ -13,13 +13,16 @@
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/course.css?v=5d91d13b">
+<link rel="stylesheet" href="/assets/course.css?v=22749592">
 <link rel="stylesheet" href="/assets/course-cabinet.css?v=cc454e31">
 <link rel="stylesheet" href="/assets/course-lab.css?v=67c71509">
 <link rel="stylesheet" href="/assets/course-editor.css?v=07a5977d">
-<link rel="stylesheet" href="/assets/course-widgets.css?v=aa080527">
-<link rel="stylesheet" href="/assets/home-v19.css?v=9c86b5ec">
-<link rel="stylesheet" href="/assets/global-search.css?v=e9e81a0c">
+<link rel="stylesheet" href="/assets/course-widgets.css?v=017ec301">
+<link rel="stylesheet" href="/assets/cabinet-widgets.css?v=8e4f99cd">
+<link rel="stylesheet" href="/assets/forms-dialogs.css?v=744a02ec">
+<link rel="stylesheet" href="/assets/workbench.css?v=c89472a1">
+<link rel="stylesheet" href="/assets/home-v19.css?v=5737e7bd">
+<link rel="stylesheet" href="/assets/global-search.css?v=50a8cf49">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/stands/lab-dns-bind.html">
   <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
@@ -43,23 +46,21 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"практика","item":"https://itsliventsev.github.io/stands/index.html"},{"@type":"ListItem","position":3,"name":"Сетевая лаборатория","item":"https://itsliventsev.github.io/stands/setpolis.html"},{"@type":"ListItem","position":4,"name":"DNS-сервер на BIND · зоны, записи и диагностика","item":"https://itsliventsev.github.io/stands/lab-dns-bind.html"}]}</script>
   <!-- SEO:AUTO:END -->
 </head>
-<body class="hn lab-page hn-tone--clay flat-scope">
+<body class="hn lab-page hn-tone--clay flat-scope" data-section="practice" data-page-id="stands-lab-dns-bind">
 <a class="hn-skip" href="#main-content">перейти к содержанию</a>
 <noscript><div class="noscript-bar">JavaScript отключён: лабораторная работа открывается только с включённым JavaScript.</div></noscript>
 
 <header class="hn-header" data-hn-header>
   <div class="hn-wrap hn-header-inner">
-    <div class="hn-brand-wrap">
+        <div class="hn-brand-wrap">
+      <a class="hn-iconbtn hn-home" href="/" aria-label="Главная" title="Главная"><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#home"></use></svg></a>
       <a class="hn-brand" href="/" aria-label="itsliventsev — на главную"><span class="hn-brand-logo">itsliventsev</span></a>
-      <button class="btn btn--ghost btn--sm hn-about-btn" type="button" data-hn-brand-menu aria-expanded="false" aria-controls="hn-brand-panel" aria-haspopup="true">
-        О платформе
-        <svg class="hn-icon hn-brand-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg>
-      </button>
+      <button type="button" class="icon-btn site-search-open" data-site-search-open aria-keyshortcuts="Control+K" aria-expanded="false" title="Поиск по сайту (Ctrl+K)"><svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span class="site-search-open-label">Поиск</span><kbd class="site-search-open-kbd">⌘K</kbd></button>
+      <button class="btn btn--ghost btn--sm hn-about-btn" type="button" data-hn-brand-menu aria-expanded="false" aria-controls="hn-brand-panel" aria-haspopup="true">О платформе<svg class="hn-icon hn-brand-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg></button>
       <div class="hn-brand-panel" id="hn-brand-panel" data-hn-brand-panel hidden>
         <p class="hn-brand-panel-caption">о платформе</p>
         <a class="hn-brand-card" href="/formulyar/">
           <span class="hn-brand-card-logo"><i class="hn-brand-its">its</i><b>formulyar</b></span>
-          <span class="hn-badge hn-badge--new">новое</span>
           <span class="hn-brand-card-desc">Документы практики в одном HTML-файле — офлайн, без регистрации.</span>
         </a>
         <nav class="hn-brand-links" aria-label="О платформе">
@@ -67,6 +68,7 @@
           <a href="/about.html">О себе</a>
           <a href="/teachers.html">Преподавателям</a>
           <a href="/faq.html">Вопросы и ответы</a>
+          <a href="/archive.html">Архив</a>
           <a href="/sitemap.html">Карта сайта</a>
         </nav>
       </div>
@@ -74,6 +76,7 @@
     <nav class="hn-nav" aria-label="Разделы сайта">
       <a href="/stands/index.html" aria-current="true">Практика</a>
       <a href="/explainers/index.html">Теория</a>
+      <a href="/articles.html">Материалы</a>
       <a href="/projects.html">Проекты</a>
       <a href="/feed.html">Лента</a>
     </nav>
@@ -89,20 +92,35 @@
     </div>
   </div>
   <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
-    <a href="/stands/index.html" aria-current="true">Практика <span aria-hidden="true">→</span></a>
-    <a href="/explainers/index.html">Теория <span aria-hidden="true">→</span></a>
-    <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
-    <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    <button type="button" class="icon-btn site-search-open hn-mobile-search" data-site-search-open><svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span class="site-search-open-label">Поиск по сайту</span></button>
+    <div class="hn-mobile-group" role="group" aria-label="Учиться">
+      <p class="hn-mobile-group-title">Учиться</p>
+      <a href="/stands/index.html" aria-current="true">Практика</a>
+      <a href="/explainers/index.html">Теория <span aria-hidden="true">→</span></a>
+      <a href="/stands/glossary.html">Словарь <span aria-hidden="true">→</span></a>
+      <a href="/stands/methodology.html">Как учиться <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hn-mobile-group" role="group" aria-label="Библиотека">
+      <p class="hn-mobile-group-title">Библиотека</p>
+      <a href="/articles.html">Материалы <span aria-hidden="true">→</span></a>
+      <a href="/archive.html">Архив <span aria-hidden="true">→</span></a>
+      <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hn-mobile-group" role="group" aria-label="Ещё">
+      <p class="hn-mobile-group-title">Ещё</p>
+      <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
+      <a href="/teachers.html">Преподавателям <span aria-hidden="true">→</span></a>
+      <a href="/about.html">О себе <span aria-hidden="true">→</span></a>
+      <a href="/faq.html">Вопросы и ответы <span aria-hidden="true">→</span></a>
+      <a href="/sitemap.html">Карта сайта <span aria-hidden="true">→</span></a>
+    </div>
     <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
-      <a href="/formulyar/">itsformulyar <span class="hn-new">новое</span></a>
-      <a href="/stands/methodology.html">Как учиться</a>
-      <a href="/archive.html">Архив</a>
-      <a href="/faq.html">Вопросы и ответы</a>
-      <a href="/about.html">О себе</a>
+      <a href="/formulyar/">itsformulyar</a>
     </div>
     <a class="btn btn--primary hn-mobile-cta" href="/stands/index.html#universes">Начать учиться</a>
   </nav>
-</header>
+
+    <noscript><nav class="hn-noscript-nav" aria-label="Разделы сайта без JavaScript"><a href="/stands/index.html">Практика</a> · <a href="/explainers/index.html">Теория</a> · <a href="/articles.html">Материалы</a> · <a href="/projects.html">Проекты</a> · <a href="/feed.html">Лента</a> · <a href="/sitemap.html">Карта сайта</a></nav></noscript></header>
 <nav class="hn-subnav" aria-label="Разделы направления"><div class="hn-wrap hn-subnav-inner"><a href="/stands/setpolis.html">Каталог</a><a href="/stands/league.html">Лига</a><a href="/stands/teams.html">Команды</a><a href="/stands/glossary.html">Словарь</a></div></nav>
 
 <main id="main-content">
@@ -230,9 +248,9 @@ mail   IN A   192.168.10.15
 <script type="application/json" id="lab-data">{"id": "lab-dns-bind", "title": "DNS-сервер на BIND · зоны, записи и диагностика", "sprint": 4, "sprintTitle": "Защита", "hours": "5 ч", "coins": "90", "mascot": "owl", "who": "филин Сёма — хранитель имён сети", "lead": "Прямая и обратная зона, A/CNAME/PTR/MX и диагностика dig: имена вместо голых IP.", "story": "В новом офисе «Сетевой лаборатории» сотрудники продолжают подключаться к принтеру и файловой шаре по IP-адресам. Любая смена адреса ломает половину рабочих мест. Вы развернёте кэширующий DNS на BIND (ALT Server), заведёте прямую и обратную зоны kait20.local, пропишете A-, CNAME-, PTR- и MX-записи и научитесь диагностикой доказывать, что резолвинг работает с любой машины сегмента.", "theory": [{"h": "BIND на ALT: пакет, служба, конфигурация", "p": "Демон named из пакета bind. Главный конфиг /etc/bind/named.conf, зоны подключают через include или директиву zone. До открытия порта 53/UDP проверьте синтаксис: named-checkconf и named-checkzone — они ловят ошибку до рестарта службы.", "code": "# apt-get install bind bind-utils\n# systemctl enable --now named\n# named-checkconf\n# ss -ulnp | grep ':53 '"}, {"h": "Прямая и обратная зона: A, CNAME, MX, PTR", "p": "Прямая зона переводит имя в адрес (A), обратная — адрес в имя (PTR). CNAME — это псевдоним внутри зоны, MX указывает почтовый узел и требует приоритета. Серийный номер SOA принято увеличивать при каждом изменении, иначе вторичные серверы не подхватят зону.", "code": "$ORIGIN kait20.local.\n@   IN SOA ns1.kait20.local. admin.kait20.local. (\n        2026102801 7200 3600 1209600 3600 )\n@      IN NS  ns1\nns1    IN A   192.168.10.1\nprn01  IN A   192.168.10.50\nfiles  IN CNAME ns1\n@      IN MX  10 mail\nmail   IN A   192.168.10.15\n# обратная зона: 50.10.168.192.in-addr.arpa -> prn01\n50 IN PTR prn01.kait20.local."}, {"h": "Диагностика: dig, nslookup и клиентский resolv.conf", "p": "dig показывает статус ответа (NOERROR, NXDOMAIN), секции Answer и TTL. Реверсная проверка через dig -x. На клиенте имена серверов задаёт /etc/resolv.conf; если там остаётся чужой DNS, ваша зона не используется, даже когда сервер исправен.", "code": "# named-checkzone kait20.local /var/lib/bind/kait20.local.zone\n[user]$ dig @192.168.10.1 prn01.kait20.local\n[user]$ dig @192.168.10.1 -x 192.168.10.50\n[user]$ dig MX kait20.local\n# клиент: mcedit /etc/resolv.conf -> nameserver 192.168.10.1"}], "commands": [{"cisco": "show running-config | include ip name-server", "linux": "cat /etc/resolv.conf", "what": "какой DNS использует узел"}, {"cisco": "ip name-server 192.168.10.1", "linux": "echo 'nameserver 192.168.10.1' > /etc/resolv.conf", "what": "назначить DNS-сервер"}, {"cisco": "ping prn01.kait20.local", "linux": "dig prn01.kait20.local", "what": "проверить резолвинг имени"}, {"cisco": "show hosts", "linux": "dig -x 192.168.10.50", "what": "проверить обратную зону (PTR)"}, {"cisco": "n/a", "linux": "named-checkconf ; named-checkzone", "what": "валидация конфига и зоны до рестарта"}, {"cisco": "n/a", "linux": "journalctl -u named -n 50", "what": "журнал демона при сбое загрузки зоны"}], "tasks": [{"id": "t1", "text": "Установите bind и bind-utils на ALT Server, включите named и убедитесь, что слушается порт 53/UDP"}, {"id": "t2", "text": "Настройте кэширующий DNS: разрешите запросы локальной подсети 192.168.10.0/24, проверьте named-checkconf"}, {"id": "t3", "text": "Создайте прямую зону kait20.local с записями NS, SOA и A для ns1, prn01, mail"}, {"id": "t4", "text": "Добавьте CNAME files -> ns1 и MX-запись с приоритетом 10, увеличьте серийник SOA"}, {"id": "t5", "text": "Создайте обратную зону и PTR-запись для 192.168.10.50, пройдите named-checkzone обеих зон"}, {"id": "t6", "text": "На клиентской ALT Workstation пропишите ваш DNS в resolv.conf и проверьте dig прямой и обратный резолвинг"}, {"id": "t7", "text": "Смоделируйте сбой: ошибка в серийнике/SOA, найдите её через journalctl -u named, исправьте и подтвердите NOERROR"}, {"id": "t8", "text": "Подготовьте для напарника чек-лист приёмки DNS (5 пунктов) и обменяйтесь конфигами зон через код ITS-LAB1"}], "situational": {"text": "Кейс: после смены IP принтера половина офиса печатает, половина — нет. Выясните, что часть машин ходит по старому A-записи и кэшу, часть — по прямому IP. Опишите порядок действий: правка зоны, увеличение SOA, сброс кэша, проверка TTL, перевод пользователей на имена. Проведите взаимную проверку с напарником по его чек-листу и отправьте рецензию кодом ITS-REV1.", "deliverables": ["Файлы прямой и обратной зон + named.conf", "Скриншоты/вывод dig A, MX и PTR со статусом NOERROR", "Чек-лист приёмки DNS и рецензия напарника (ITS-REV1)"]}, "quiz": [{"q": "Какая запись сопоставляет имя узла с IPv4-адресом?", "options": ["PTR", "A", "CNAME", "MX"], "answer": 1, "explain": "A-запись — имя в адрес. PTR работает наоборот, CNAME — псевдоним, MX — почтовый маршрут."}, {"q": "Зачем увеличивать серийный номер в SOA при правке зоны?", "options": ["Это требование безопасности", "Чтобы вторичные серверы поняли, что зона изменилась, и скачали новую версию", "Без него named не стартует", "Он задаёт TTL записи"], "answer": 1, "explain": "Вторичные DNS сравнивают серийник: вырос — запрашивают трансфер зоны. Не вырос — продолжают отдавать старую версию."}, {"q": "Как проверить обратный резолвинг 192.168.10.50?", "options": ["dig -x 192.168.10.50", "dig PTR 50", "nslookup --reverse ns1", "ping -r 192.168.10.50"], "answer": 0, "explain": "dig -x собирает корректное имя in-addr.arpa и запрашивает PTR-запись."}, {"q": "Что делает CNAME?", "options": ["Задаёт почтовый сервер", "Запрещает кэширование", "Объявляет псевдоним, ссылающийся на каноническое имя", "Шифрует DNS-трафик"], "answer": 2, "explain": "CNAME — алиас: files.kait20.local может указывать на ns1, и при смене адреса правится только A-запись канонического имени."}, {"q": "Сервер исправен, но клиент не видит зону. Первый кандидат на проверку?", "options": ["MAC-адрес клиента", "/etc/resolv.conf клиента — какой nameserver там прописан", "Длина кабеля", "Версия браузера"], "answer": 1, "explain": "Если resolv.conf указывает на чужой DNS, запросы просто не доходят до вашего сервера — это классическая ловушка лабораторной."}], "reflection": ["Почему работа по именам устойчивее, чем по «зашитым» IP, даже в маленькой сети?", "Какие две команды вы выполните до рестарта named и почему именно до?", "Что в чек-листе напарника оказалось полезнее всего для вашей зоны?"]}</script>
 <script defer src="/assets/lab-kit.js?v=5a582c5a"></script>
 
-<script src="/assets/home-v19.js?v=7c823435" defer></script>
+<script src="/assets/home-v19.js?v=0b4d8e41" defer></script>
 <script src="/assets/lab-assistant.js?v=48258ca2" defer></script>
 <script src="/assets/sw-register.js?v=8d40356e" defer></script>
-<script src="/assets/global-search.js?v=a7826ff5" defer></script>
+<script src="/assets/global-search.js?v=7b49dc49" defer></script>
 </body>
 </html>

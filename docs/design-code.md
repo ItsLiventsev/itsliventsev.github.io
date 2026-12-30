@@ -8,11 +8,11 @@
 
 | Слой | Файл | Ответственность |
 |---|---|---|
-| Ядро | `assets/home-v19.css` | шрифты, светлая/тёмная темы, кегли, отступы, радиусы, фокус, шапка/подвал, кнопки, чипы, плашки, панели, иконочные квадраты |
+| Ядро | `assets/home-v19.css` | шрифты, светлая/тёмная темы, кегли, отступы, радиусы, фокус, шапка/подвал, кнопки, чипы, плашки, панели, иконочные квадраты, канонические `.tabs/.segmented/.quiz-option/.stat/.disclosure/.progress` |
 | Поиск | `assets/global-search.css` | модальная палитра, использует `--hn-*` |
-| Практика и стенды | `course.css` (база + токены `--u-*`), `course-hub.css` (статический хаб `/stands/`), `course-hub-cab.css` (кабинеты хабов), `course-app.css` (стенды, лабораторные, лиги, словарь) | хаб — `course.css → course-hub.css`; кабинеты добавляют `course-hub-cab.css`; лабораторные — `course.css → course-app.css` |
-| UI-kit | `ui-kit.css` | toast (`.ui-toast`) и анимированный счётчик (`.ui-count`); подключается на `articles.html` и `components.html` |
-| Страницы | `feed.css`, `materials.css`, `articles.css`, `projects.css`, `explainers.css`, `ai.css`, `faq-v19.css`, `about-v19.css`, `admin-v19.css` | только свои компоненты и сетки, без новых шрифтов/палитр |
+| UI-kit | `ui-components.css` | `.card`, `.field`, `.dialog`, `.drawer`, `.toast`, `.popover`, `.tooltip`, `.skeleton`; подключается на витрине и там, где используются классы |
+| Практика и стенды | `course.css` (база + токены `--u-*`), `course-hub.css` (статический хаб `/stands/`), `course-cabinet.css`, `course-lab.css`, `course-editor.css`, `course-widgets.css` | слои стендов и кабинетов; диета запланирована фазой 4 |
+| Страницы | `feed.css`, `materials.css`, `articles.css`, `projects.css`, `explainers.css`, `ai.css`, `formulyar.css`, `faq-v19.css`, `about-v19.css`, `admin-v19.css`, `related.css` | только раскладка и собственные компоненты, без новых шрифтов/палитр |
 
 Старые общие слои (`tokens.css`, `base.css`, `pages.css`, `home.css`, `cases.css`, `knowledge.css`) и скрипты `shell.js`, `search.js`, `knowledge.js` удалены из репозитория — в новых работах их использовать нельзя.
 
@@ -70,6 +70,24 @@
 
 Состояния: выбранные чипы/кнопки — `aria-pressed="true"` или `aria-current`, наведение и `:active` обязательны, фокус — единый `outline: 2.5px solid var(--hn-focus, currentColor); outline-offset: 2px` без подмены `border-radius`.
 Интерактивные цели — не меньше 44 px по высоте. Тёмная тема — только через `--hn-*`, без литералов.
+
+### 5.1. Interaction Kit 2.0 (канонические классы)
+
+| Компонент | Канонические классы | Состояния / семантика |
+|---|---|---|
+| Кнопка | `.btn`, `.btn--primary`, `.btn--secondary`, `.btn--ghost`, `.btn--danger`, `.btn--sm`, `.btn--lg`, `.btn--block` | hover, active, focus-visible, `[disabled]`, `[aria-busy]`, `[aria-pressed]` |
+| Иконочная кнопка | `.icon-btn` (алиас `.hn-iconbtn`) | 44×44, hover, active, focus-visible |
+| Чип/фильтр | `.chip`, `.chip--filter`, `.chip--tag` (алиас `.hn-chip`) | `aria-pressed="true"`, 44 px для интерактивных, 30 px для статических |
+| Табы | `.tabs` + `role="tablist"` / `role="tab"` | `aria-selected`, roving tabindex, URL `?tab=` |
+| Сегменты | `.segmented` | `aria-pressed` / `aria-selected`, 44 px |
+| Поле | `.field`, `.field__control`, `.field__hint`, `.field__error` | `aria-invalid`, `aria-describedby`, focus-within |
+| Раскрытие | `.disclosure` на `<details>` | нативный summary, focus-visible |
+| Квиз | `.quiz-option` | `role="radio"`, `aria-checked`, клавиши-стрелки, `aria-live` для результата |
+| Статистика/прогресс | `.stat`, `.progress`, `.ring` | tabular-nums, reduced-motion |
+| Карточка/таблица/оверлеи | `.card`, `.table-wrap > .table`, `.dialog`, `.drawer`, `.toast`, `.popover`, `.tooltip` | шесть состояний контролов, focus trap, `inert` фона |
+| Навигация | 5 разделов: Практика, Теория, Материалы, Проекты, Лента | `aria-current`, мобильный bottom sheet, `site-nav.json` |
+
+`design-code.json` версии 2.0.0 перечисляет эти классы; `styleguide.html` содержит матрицу состояний. До завершения миграции старые классы (`ex-quiz-opt`, `fd-chip`, `prj-chip`, `mt-save` и др.) остаются legacy-алиасами по карте `docs/design-evidence/class-map.md`.
 
 ## 6. Что можно
 

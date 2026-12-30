@@ -30,7 +30,7 @@ function sectionPanel(section) {
   else if (section.id === 'sources') modifier = ' ex-panel--sources';
   return `<section class="hn-panel ex-panel${modifier}" id="${escAttr(section.id)}" aria-labelledby="h-${escAttr(section.id)}">
   <h2 class="ex-panel-title" id="h-${escAttr(section.id)}">${esc(section.title)}</h2>
-  <div class="ex-prose">${renderBlocks(section.raw.join('\n'))}</div>
+  <div class="ex-prose prose">${renderBlocks(section.raw.join('\n'))}</div>
 </section>`;
 }
 function pagerHtml(topic, direction, prev, next) {
@@ -56,6 +56,7 @@ function topicPage(topic, direction, prev, next) {
   points.push(`≈ ${topic.readingMin} мин чтения`);
   if (topic.duration) points.push(`в программе — ${topic.duration}`);
   points.push(`${topic.sourceCount || 1} ${plural(topic.sourceCount || 1, 'источник', 'источника', 'источников')}`);
+  points.push('проверено: декабрь 2026');
   const crumbs = [
     { label: 'Главная', href: '/' },
     { label: 'Теория', href: '/explainers/index.html' },

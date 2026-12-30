@@ -1,53 +1,21 @@
 'use strict';
-/* Меню шапки: основная навигация (4 раздела) и выпадающее меню «О платформе».
-   Один источник разметки для статических страниц (scripts/build-brand-menu.js)
-   и генераторов (scripts/lib/shell-hn.js, build-office.js). */
+/* Меню шапки: единый источник — assets/data/site-nav.json.
+   Генерирует 5 разделов, выпадающее «О платформе», мобильные группы и кнопку поиска.
+   Используется scripts/build-brand-menu.js и генераторами (shell-hn.js, build-office.js). */
+const fs = require('node:fs');
+const path = require('node:path');
+const NAV = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'assets', 'data', 'site-nav.json'), 'utf8'));
 
+const PRIMARY_NAV = NAV.primary.map((item) => [item.href, item.label]);
+const MOBILE_EXTRA = NAV.mobileGroups.flatMap((g) => g.links.map((l) => [l.href, l.label]));
 const BRAND_LINK = '<a class="hn-brand" href="/">itsliventsev</a>';
-
-const BRAND_MENU = `<div class="hn-brand-wrap">
-      <a class="hn-brand" href="/" aria-label="itsliventsev — на главную"><span class="hn-brand-logo">itsliventsev</span></a>
-      <button class="btn btn--ghost btn--sm hn-about-btn" type="button" data-hn-brand-menu aria-expanded="false" aria-controls="hn-brand-panel" aria-haspopup="true">
-        О платформе
-        <svg class="hn-icon hn-brand-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg>
-      </button>
-      <div class="hn-brand-panel" id="hn-brand-panel" data-hn-brand-panel hidden>
-        <p class="hn-brand-panel-caption">о платформе</p>
-        <a class="hn-brand-card" href="/formulyar/">
-          <span class="hn-brand-card-logo"><i class="hn-brand-its">its</i><b>formulyar</b></span>
-          <span class="hn-badge hn-badge--new">новое</span>
-          <span class="hn-brand-card-desc">Документы практики в одном HTML-файле — офлайн, без регистрации.</span>
-        </a>
-        <nav class="hn-brand-links" aria-label="О платформе">
-          <a href="/stands/methodology.html">Как учиться</a>
-          <a href="/about.html">О себе</a>
-          <a href="/teachers.html">Преподавателям</a>
-          <a href="/faq.html">Вопросы и ответы</a>
-          <a href="/sitemap.html">Карта сайта</a>
-        </nav>
-      </div>
-    </div>`;
-
-const MOBILE_LINK = '<a href="/formulyar/">itsformulyar <span class="hn-new">новое</span></a>';
-
-const PRIMARY_NAV = [
-  ['/stands/index.html', 'Практика'],
-  ['/explainers/index.html', 'Теория'],
-  ['/projects.html', 'Проекты'],
-  ['/feed.html', 'Лента']
-];
-
-const MOBILE_EXTRA = [
-  ['/stands/methodology.html', 'Как учиться'],
-  ['/archive.html', 'Архив'],
-  ['/faq.html', 'Вопросы и ответы'],
-  ['/about.html', 'О себе']
-];
 
 function escapeAttr(value) {
   return String(value).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 }
-
+function esc(value) {
+  return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
 function collectCurrent(html) {
   const map = new Map();
   for (const match of html.matchAll(/<a\b[^>]*\bhref="([^"]+)"[^>]*>/g)) {
@@ -60,14 +28,12 @@ function collectCurrent(html) {
   }
   return map;
 }
-
 function currentAttr(map, href) {
   const values = map.get(href);
   if (!values || !values.size) return '';
   const value = values.has('page') ? 'page' : [...values][0];
   return ` aria-current="${escapeAttr(value)}"`;
 }
-
 function findDivEnd(html, start) {
   const re = /<\/?div\b[^>]*>/g;
   re.lastIndex = start;
@@ -79,60 +45,91 @@ function findDivEnd(html, start) {
   }
   return -1;
 }
-
-function replaceLegacyBrandBlock(html) {
-  const start = html.indexOf('<div class="hn-brand-wrap"');
-  if (start < 0) return html;
-  const end = findDivEnd(html, start);
-  if (end < 0) return html;
-  const old = html.slice(start, end);
-  const homeIcon = (old.match(/<a class="hn-iconbtn hn-home"[\s\S]*?<\/a>/) || [])[0] || '';
-  const lineStart = html.lastIndexOf('\n', start) + 1;
-  const indent = html.slice(lineStart, start);
-  const lines = BRAND_MENU.split('\n');
-  let block = lines.map((line, i) => (i === 0 ? indent + line : line)).join('\n');
-  if (homeIcon) block = block.replace('<div class="hn-brand-wrap">', '<div class="hn-brand-wrap">\n' + indent + '  ' + homeIcon);
-  return html.slice(0, lineStart) + block + html.slice(end);
+function aboutPanel(current) {
+  const links = NAV.about.children.map((l) => `          <a href="${l.href}"${currentAttr(current, l.href)}>${esc(l.label)}</a>`).join('\n');
+  const tool = NAV.tools;
+  return `      <div class="hn-brand-panel" id="hn-brand-panel" data-hn-brand-panel hidden>
+        <p class="hn-brand-panel-caption">о платформе</p>
+        <a class="hn-brand-card" href="${tool.href}">
+          <span class="hn-brand-card-logo"><i class="hn-brand-its">its</i><b>formulyar</b></span>
+          <span class="hn-brand-card-desc">${esc(tool.description)}</span>
+        </a>
+        <nav class="hn-brand-links" aria-label="О платформе">
+${links}
+        </nav>
+      </div>`;
 }
-
+function searchButton() {
+  return `<button type="button" class="icon-btn site-search-open" data-site-search-open aria-keyshortcuts="Control+K" aria-expanded="false" title="Поиск по сайту (Ctrl+K)"><svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span class="site-search-open-label">Поиск</span><kbd class="site-search-open-kbd">⌘K</kbd></button>`;
+}
+function brandBlock(current) {
+  return `<div class="hn-brand-wrap">
+      <a class="hn-iconbtn hn-home" href="/" aria-label="Главная" title="Главная"><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#home"></use></svg></a>
+      <a class="hn-brand" href="/" aria-label="itsliventsev — на главную"><span class="hn-brand-logo">itsliventsev</span></a>
+      ${searchButton()}
+      <button class="btn btn--ghost btn--sm hn-about-btn" type="button" data-hn-brand-menu aria-expanded="false" aria-controls="hn-brand-panel" aria-haspopup="true">О платформе<svg class="hn-icon hn-brand-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg></button>
+${aboutPanel(current)}
+    </div>`;
+}
 function renderNav(current) {
-  const links = PRIMARY_NAV.map(([href, label]) => `      <a href="${href}"${currentAttr(current, href)}>${label}</a>`).join('\n');
+  const links = NAV.primary.map((item) => `      <a href="${item.href}"${currentAttr(current, item.href)}>${esc(item.label)}</a>`).join('\n');
   return `<nav class="hn-nav" aria-label="Разделы сайта">\n${links}\n    </nav>`;
 }
-
 function renderMobile(openTag, current) {
-  const primary = PRIMARY_NAV.map(([href, label]) => `    <a href="${href}"${currentAttr(current, href)}>${label} <span aria-hidden="true">→</span></a>`).join('\n');
-  const extra = MOBILE_EXTRA.map(([href, label]) => `      <a href="${href}"${currentAttr(current, href)}>${label}</a>`).join('\n');
+  const groups = NAV.mobileGroups.map((group) => {
+    const links = group.links.map((l) => `      <a href="${l.href}"${currentAttr(current, l.href)}>${esc(l.label)}${currentAttr(current, l.href) ? '' : ' <span aria-hidden="true">→</span>'}</a>`).join('\n');
+    return `    <div class="hn-mobile-group" role="group" aria-label="${escapeAttr(group.label)}">\n      <p class="hn-mobile-group-title">${esc(group.label)}</p>\n${links}\n    </div>`;
+  }).join('\n');
+  const extra = (NAV.mobileExtra || []).map((l) => `      <a href="${l.href}"${currentAttr(current, l.href)}>${esc(l.label)}</a>`).join('\n');
+  const extraBlock = extra ? `\n    <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">\n${extra}\n    </div>` : '';
   return `${openTag}
-${primary}
-    <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
-      ${MOBILE_LINK}
-${extra}
-    </div>
+    <button type="button" class="icon-btn site-search-open hn-mobile-search" data-site-search-open><svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span class="site-search-open-label">Поиск по сайту</span></button>
+${groups}${extraBlock}
     <a class="btn btn--primary hn-mobile-cta" href="/stands/index.html#universes">Начать учиться</a>
   </nav>`;
 }
-
-/* Патч разметки шапки и мобильной шторки. Идемпотентен. */
 function patchHeader(html) {
-  let next = replaceLegacyBrandBlock(html);
-  const headerStart = next.indexOf('<header class="hn-header"');
-  const headerEnd = headerStart === -1 ? -1 : next.indexOf('</header>', headerStart);
-  if (headerStart === -1 || headerEnd === -1) return next;
-  const header = next.slice(headerStart, headerEnd);
-  const current = collectCurrent(header);
-  let patched = header.replace(/<nav class="hn-nav"[^>]*>[\s\S]*?<\/nav>/, renderNav(current));
+  const headerStart = html.indexOf('<header class="hn-header"');
+  const headerEnd = headerStart === -1 ? -1 : html.indexOf('</header>', headerStart);
+  if (headerStart === -1 || headerEnd === -1) return html;
+  const header = html.slice(headerStart, headerEnd);
+  const navBlock = (header.match(/<nav class="hn-nav"[\s\S]*?<\/nav>/) || [''])[0];
+  const current = collectCurrent(navBlock);
+  /* Активный пункт выводится из data-section + canonical, а не из старых ссылок панели. */
+  const section = (html.match(/<body[^>]*data-section="([^"]+)"/) || [])[1];
+  const sectionHref = { practice: '/stands/index.html', theory: '/explainers/index.html', materials: '/articles.html', projects: '/projects.html', feed: '/feed.html' }[section];
+  if (sectionHref && !current.has(sectionHref)) {
+    const canonical = (html.match(/<link rel="canonical" href="https:\/\/itsliventsev\.github\.io([^"]*)"/) || [])[1] || '';
+    current.set(sectionHref, new Set([canonical === sectionHref ? 'page' : 'true']));
+  }
+  let patched = header;
+  const brandStart = patched.indexOf('<div class="hn-brand-wrap"');
+  if (brandStart >= 0) {
+    const brandEnd = findDivEnd(patched, brandStart);
+    if (brandEnd > brandStart) {
+      const lineStart = patched.lastIndexOf('\n', brandStart) + 1;
+      const indent = patched.slice(lineStart, brandStart);
+      const block = brandBlock(current).split('\n').map((line, i) => (i === 0 ? indent + line : line)).join('\n');
+      patched = patched.slice(0, lineStart) + block + patched.slice(brandEnd);
+    }
+  }
+  patched = patched.replace(/<nav class="hn-nav"[^>]*>[\s\S]*?<\/nav>/, renderNav(current));
   patched = patched.replace(/<nav class="hn-mobile"[\s\S]*?<\/nav>/, (block) => {
     const openTag = (block.match(/^<nav[^>]*>/) || ['<nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>'])[0];
     return renderMobile(openTag, current);
   });
-  return next.slice(0, headerStart) + patched + next.slice(headerEnd);
+  if (!patched.includes('hn-noscript-nav')) {
+    const nojs = NAV.primary.map((item) => `<a href="${item.href}">${esc(item.label)}</a>`).join(' · ');
+    patched += `\n    <noscript><nav class="hn-noscript-nav" aria-label="Разделы сайта без JavaScript">${nojs} · <a href="/sitemap.html">Карта сайта</a></nav></noscript>`;
+  }
+  return html.slice(0, headerStart) + patched + html.slice(headerEnd);
 }
-
-/* Добавляет ссылку «Как учиться» в колонку «Учёба» подвала. Идемпотентно. */
 function patchFooter(html) {
-  if (!html.includes('<footer class="hn-footer"') || html.includes('href="/stands/methodology.html"')) return html;
-  return html.replace(/(<nav aria-label="Учёба">\s*<p class="hn-footer-caption">[^<]*<\/p>\s*<ul>)/, '$1\n          <li><a href="/stands/methodology.html">Как учиться</a></li>');
+  if (!html.includes('<footer class="hn-footer"')) return html;
+  return html;
 }
-
-module.exports = { BRAND_LINK, BRAND_MENU, MOBILE_LINK, PRIMARY_NAV, MOBILE_EXTRA, patchHeader, patchFooter };
+/* Совместимость для генераторов (shell-hn.js): после генерации build-brand-menu всё равно
+   пересобирает шапку из site-nav.json, но разметка не должна содержать undefined. */
+const BRAND_MENU = brandBlock(new Map());
+const MOBILE_LINK = (NAV.mobileExtra || []).map((l) => `<a href="${l.href}">${esc(l.label)}</a>`).join('\n');
+module.exports = { NAV, BRAND_LINK, BRAND_MENU, MOBILE_LINK, PRIMARY_NAV, MOBILE_EXTRA, patchHeader, patchFooter };

@@ -116,7 +116,7 @@ async function request(url, mode = 'cors') {
     assert(prefetched.cached.some(url => url.endsWith(page)), page + ': хаб должен попасть в офлайн-кэш');
     assert(stores.get(RUNTIME_CACHE).has(normalize(page)), page + ': нет в рантайм-кэше');
   }
-  for (const asset of ['/assets/course.css', '/assets/course-cabinet.css', '/assets/course-lab.css', '/assets/course-editor.css', '/assets/course-widgets.css', '/assets/course-hub.css', '/assets/course-hub-cab.css', '/assets/glossary.js', '/assets/explainers.css', '/assets/search-index.json', '/assets/search/manifest.json']) {
+  for (const asset of ['/assets/course.css', '/assets/course-cabinet.css', '/assets/course-lab.css', '/assets/course-editor.css', '/assets/course-widgets.css', '/assets/cabinet-widgets.css', '/assets/forms-dialogs.css', '/assets/workbench.css', '/assets/course-hub.css', '/assets/course-hub-cab.css', '/assets/glossary.js', '/assets/explainers.css', '/assets/search-index.json', '/assets/search/manifest.json']) {
     assert(prefetched.cached.some(url => url.endsWith(asset)), asset + ': должен попасть в офлайн-кэш');
   }
   assert(!stores.get(RUNTIME_CACHE).has(normalize('/assets/search/content-1.json')), 'чанки полного текста не прекешируются');

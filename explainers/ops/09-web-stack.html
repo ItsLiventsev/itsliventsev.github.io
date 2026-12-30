@@ -13,9 +13,9 @@
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/home-v19.css?v=9c86b5ec">
-<link rel="stylesheet" href="/assets/explainers.css?v=568a99b9">
-<link rel="stylesheet" href="/assets/global-search.css?v=e9e81a0c">
+<link rel="stylesheet" href="/assets/home-v19.css?v=5737e7bd">
+<link rel="stylesheet" href="/assets/explainers.css?v=6153f7bf">
+<link rel="stylesheet" href="/assets/global-search.css?v=50a8cf49">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/explainers/ops/09-web-stack.html">
   <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
@@ -39,21 +39,19 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"explainers","item":"https://itsliventsev.github.io/explainers.html"},{"@type":"ListItem","position":3,"name":"Веб-стек, Docker и reverse proxy — теория","item":"https://itsliventsev.github.io/explainers/ops/09-web-stack.html"}]}</script>
   <!-- SEO:AUTO:END -->
 </head>
-<body class="hn ex-page ex-tone--plum">
+<body class="hn ex-page ex-tone--plum" data-section="theory" data-page-id="explainers-ops-09-web-stack">
 <a class="hn-skip" href="#content">перейти к содержанию</a>
 <header class="hn-header" data-hn-header>
   <div class="hn-wrap hn-header-inner">
     <div class="hn-brand-wrap">
+      <a class="hn-iconbtn hn-home" href="/" aria-label="Главная" title="Главная"><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#home"></use></svg></a>
       <a class="hn-brand" href="/" aria-label="itsliventsev — на главную"><span class="hn-brand-logo">itsliventsev</span></a>
-      <button class="btn btn--ghost btn--sm hn-about-btn" type="button" data-hn-brand-menu aria-expanded="false" aria-controls="hn-brand-panel" aria-haspopup="true">
-        О платформе
-        <svg class="hn-icon hn-brand-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg>
-      </button>
+      <button type="button" class="icon-btn site-search-open" data-site-search-open aria-keyshortcuts="Control+K" aria-expanded="false" title="Поиск по сайту (Ctrl+K)"><svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span class="site-search-open-label">Поиск</span><kbd class="site-search-open-kbd">⌘K</kbd></button>
+      <button class="btn btn--ghost btn--sm hn-about-btn" type="button" data-hn-brand-menu aria-expanded="false" aria-controls="hn-brand-panel" aria-haspopup="true">О платформе<svg class="hn-icon hn-brand-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg></button>
       <div class="hn-brand-panel" id="hn-brand-panel" data-hn-brand-panel hidden>
         <p class="hn-brand-panel-caption">о платформе</p>
         <a class="hn-brand-card" href="/formulyar/">
           <span class="hn-brand-card-logo"><i class="hn-brand-its">its</i><b>formulyar</b></span>
-          <span class="hn-badge hn-badge--new">новое</span>
           <span class="hn-brand-card-desc">Документы практики в одном HTML-файле — офлайн, без регистрации.</span>
         </a>
         <nav class="hn-brand-links" aria-label="О платформе">
@@ -61,6 +59,7 @@
           <a href="/about.html">О себе</a>
           <a href="/teachers.html">Преподавателям</a>
           <a href="/faq.html">Вопросы и ответы</a>
+          <a href="/archive.html">Архив</a>
           <a href="/sitemap.html">Карта сайта</a>
         </nav>
       </div>
@@ -68,6 +67,7 @@
     <nav class="hn-nav" aria-label="Разделы сайта">
       <a href="/stands/index.html">Практика</a>
       <a href="/explainers/index.html" aria-current="true">Теория</a>
+      <a href="/articles.html">Материалы</a>
       <a href="/projects.html">Проекты</a>
       <a href="/feed.html">Лента</a>
     </nav>
@@ -83,20 +83,35 @@
     </div>
   </div>
   <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
-    <a href="/stands/index.html">Практика <span aria-hidden="true">→</span></a>
-    <a href="/explainers/index.html" aria-current="true">Теория <span aria-hidden="true">→</span></a>
-    <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
-    <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    <button type="button" class="icon-btn site-search-open hn-mobile-search" data-site-search-open><svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span class="site-search-open-label">Поиск по сайту</span></button>
+    <div class="hn-mobile-group" role="group" aria-label="Учиться">
+      <p class="hn-mobile-group-title">Учиться</p>
+      <a href="/stands/index.html">Практика <span aria-hidden="true">→</span></a>
+      <a href="/explainers/index.html" aria-current="true">Теория</a>
+      <a href="/stands/glossary.html">Словарь <span aria-hidden="true">→</span></a>
+      <a href="/stands/methodology.html">Как учиться <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hn-mobile-group" role="group" aria-label="Библиотека">
+      <p class="hn-mobile-group-title">Библиотека</p>
+      <a href="/articles.html">Материалы <span aria-hidden="true">→</span></a>
+      <a href="/archive.html">Архив <span aria-hidden="true">→</span></a>
+      <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hn-mobile-group" role="group" aria-label="Ещё">
+      <p class="hn-mobile-group-title">Ещё</p>
+      <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
+      <a href="/teachers.html">Преподавателям <span aria-hidden="true">→</span></a>
+      <a href="/about.html">О себе <span aria-hidden="true">→</span></a>
+      <a href="/faq.html">Вопросы и ответы <span aria-hidden="true">→</span></a>
+      <a href="/sitemap.html">Карта сайта <span aria-hidden="true">→</span></a>
+    </div>
     <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
-      <a href="/formulyar/">itsformulyar <span class="hn-new">новое</span></a>
-      <a href="/stands/methodology.html">Как учиться</a>
-      <a href="/archive.html">Архив</a>
-      <a href="/faq.html">Вопросы и ответы</a>
-      <a href="/about.html">О себе</a>
+      <a href="/formulyar/">itsformulyar</a>
     </div>
     <a class="btn btn--primary hn-mobile-cta" href="/stands/index.html#universes">Начать учиться</a>
   </nav>
-</header>
+
+    <noscript><nav class="hn-noscript-nav" aria-label="Разделы сайта без JavaScript"><a href="/stands/index.html">Практика</a> · <a href="/explainers/index.html">Теория</a> · <a href="/articles.html">Материалы</a> · <a href="/projects.html">Проекты</a> · <a href="/feed.html">Лента</a> · <a href="/sitemap.html">Карта сайта</a></nav></noscript></header>
 <main id="content" data-ex-topic="ops-09-web-stack" data-ex-title="Веб-стек, Docker и reverse proxy">
   <div class="ex-readbar" aria-hidden="true"><i data-ex-progress></i></div>
   <section class="ex-hero ex-tone--plum hn-band--surface" id="top" aria-labelledby="ex-title">
@@ -105,7 +120,7 @@
     <p class="hn-badge"><i aria-hidden="true"></i>теория · Серверная лаборатория · 02 Сделать</p>
     <h1 class="ex-title" id="ex-title">Веб-стек, Docker и reverse proxy — теория</h1>
     <p class="ex-lede">Упаковать приложение в контейнер и выставить его в интернет через reverse proxy (nginx).</p>
-    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>≈ 7 мин чтения</li><li>в программе — 3 ч</li><li>9 источников</li></ul>
+    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>≈ 7 мин чтения</li><li>в программе — 3 ч</li><li>9 источников</li><li>проверено: декабрь 2026</li></ul>
   </div>
 </section>
   <section class="ex-section" aria-label="Материал темы">
@@ -121,17 +136,17 @@
       <div class="ex-theory-main">
 <section class="hn-panel ex-panel ex-panel--goal" id="why" aria-labelledby="h-why">
   <h2 class="ex-panel-title" id="h-why">Зачем</h2>
-  <div class="ex-prose"><p>Упаковать приложение в контейнер и выставить его в интернет через reverse proxy (nginx).</p></div>
+  <div class="ex-prose prose"><p>Упаковать приложение в контейнер и выставить его в интернет через reverse proxy (nginx).</p></div>
 </section>
 <section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
   <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
-  <div class="ex-prose"><p>Две технологии, которые встречаются в этой работе, появились из разных проблем. <strong>nginx</strong> написал Игорь Сысоев в <span class="ex-mark">2002</span>–<span class="ex-mark">2004</span> годах, когда работал системным администратором: классический Apache в то время выделял отдельный процесс или поток на соединение и плохо справлялся с тысячами одновременных клиентов (эту проблему называют C10K). nginx построен вокруг событийной модели (event-driven), которая держит десятки тысяч соединений в небольшом объёме памяти; первая публичная версия вышла в <span class="ex-mark">2004</span> году, ветка 1.0 — в <span class="ex-mark">2011</span>-м. Сегодня nginx — не только веб-сервер, но и самый распространённый reverse proxy (обратный прокси).</p>
+  <div class="ex-prose prose"><p>Две технологии, которые встречаются в этой работе, появились из разных проблем. <strong>nginx</strong> написал Игорь Сысоев в <span class="ex-mark">2002</span>–<span class="ex-mark">2004</span> годах, когда работал системным администратором: классический Apache в то время выделял отдельный процесс или поток на соединение и плохо справлялся с тысячами одновременных клиентов (эту проблему называют C10K). nginx построен вокруг событийной модели (event-driven), которая держит десятки тысяч соединений в небольшом объёме памяти; первая публичная версия вышла в <span class="ex-mark">2004</span> году, ветка 1.0 — в <span class="ex-mark">2011</span>-м. Сегодня nginx — не только веб-сервер, но и самый распространённый reverse proxy (обратный прокси).</p>
 <p><strong>Docker</strong> появился в <span class="ex-mark">2013</span> году: Соломон Хайкс (Solomon Hykes) показал его на конференции PyCon в марте <span class="ex-mark">2013</span>-го, а компания dotCloud вскоре переименовалась в Docker. Идея контейнеров не нова — chroot появился ещё в <span class="ex-mark">1979</span> году, FreeBSD jails в <span class="ex-mark">2000</span>-м, cgroups и namespaces в Linux — в <span class="ex-mark">2006</span>–<span class="ex-mark">2008</span> годах (cgroups разработаны инженерами Google). Docker сделал контейнеры массовыми за счёт простого образа (image), слоёв и реестра (Docker Hub). В <span class="ex-mark">2014</span> году вышла версия 1.0, а инструмент Fig (позже Docker Compose) позволил описывать несколько контейнеров одним файлом и поднимать их одной командой.</p>
 <p>Проблему связка решает такую: приложение со всеми зависимостями собирается в образ и одинаково запускается на ноутбуке и на сервере; наружу смотрит только nginx, который принимает HTTPS и проксирует запросы к приложению по внутренней сети. Это даёт единый вход для шифрования, ограничения методов, балансировки и простого обновления сертификатов.</p></div>
 </section>
 <section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
   <h2 class="ex-panel-title" id="h-definition">Определение</h2>
-  <div class="ex-prose"><p>Docker — runtime контейнеров; image (лекало) → container (запуск); port mapping host:container (8080:80); volumes; compose — оркестрация нескольких контейнеров. Reverse proxy — nginx перед backend; настройки: <code>upstream</code>, <code>location /</code>, SSL. HTTPS — через Let's Encrypt (certbot в nginx).</p>
+  <div class="ex-prose prose"><p>Docker — runtime контейнеров; image (лекало) → container (запуск); port mapping host:container (8080:80); volumes; compose — оркестрация нескольких контейнеров. Reverse proxy — nginx перед backend; настройки: <code>upstream</code>, <code>location /</code>, SSL. HTTPS — через Let's Encrypt (certbot в nginx).</p>
 <p>Разберём термины до механики. <strong>Контейнер</strong> — это изолированный процесс Linux, которому ядро через <strong>namespaces</strong> даёт собственное представление о сети, процессах, файловой системе, а через <strong>cgroups</strong> — лимиты CPU/RAM. <strong>Образ (image)</strong> — неизменяемый набор слоёв (layers) поверх минимальной базы (например, <code>nginx:alpine</code> — nginx на Alpine Linux, ~25–50 МБ); слои кэшируются, поэтому пересборка меняет только изменившийся слой. <strong>Dockerfile</strong> описывает сборку образа; <strong>registry</strong> (Docker Hub) хранит образы.</p>
 <p><strong>Порт-маппинг</strong> <code>8080:80</code> означает: слушать порт 8080 на хосте и передавать соединения на порт 80 внутри контейнера. Внутри контейнера приложение должно слушать <code>0.0.0.0</code>, а не <code>127.0.0.1</code>, иначе снаружи его не видно; при этом публиковать порт лучше только на <code>127.0.0.1:8080:80</code> — тогда доступ идёт лишь через nginx на той же машине. <strong>Volume (том)</strong> — хранилище, живущее вне контейнера: без него данные внутри контейнера исчезают при пересоздании. <strong>Docker Compose</strong> — YAML-файл с сервисами, сетями и томами; сервисы видят друг друга по имени сервиса (встроенный DNS Docker).</p>
 <p><strong>Reverse proxy (обратный прокси)</strong> — сервер, который принимает HTTP(S) от клиентов и перенаправляет их во внутренние приложения; в отличие от «прямого» прокси, он защищает не клиента, а сервер. nginx умеет терминацию TLS (расшифровывает HTTPS на границе), сжатие, буферизацию, балансировку между несколькими <code>upstream</code>-серверами. <strong>Let's Encrypt</strong> (запущен в <span class="ex-mark">2015</span> году как некоммерческий центр сертификации) выдаёт бесплатные сертификаты по протоколу ACME; утилита <strong>certbot</strong> получает и автоматически обновляет их (сертификаты живут 90 дней).</p></div>
@@ -140,18 +155,18 @@
   <p class="ex-eyebrow">микропроверка</p>
   <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="лекало → запущенный экземпляр — docker images, docker ps" id="q-0">
   <p class="ex-quiz-q">Что означает «image / container»?</p>
-  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="постоянное хранилище — docker volume ls">постоянное хранилище — docker volume ls</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="nginx перед app — proxy_pass, nginx -t">nginx перед app — proxy_pass, nginx -t</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="лекало → запущенный экземпляр — docker images, docker ps">лекало → запущенный экземпляр — docker images, docker ps</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="сертификат HTTPS — certbot --nginx, renew --dry-run">сертификат HTTPS — certbot --nginx, renew --dry-run</button></div>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="постоянное хранилище — docker volume ls">постоянное хранилище — docker volume ls</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="nginx перед app — proxy_pass, nginx -t">nginx перед app — proxy_pass, nginx -t</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="лекало → запущенный экземпляр — docker images, docker ps">лекало → запущенный экземпляр — docker images, docker ps</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="сертификат HTTPS — certbot --nginx, renew --dry-run">сертификат HTTPS — certbot --nginx, renew --dry-run</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
   <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>лекало → запущенный экземпляр — docker images, docker ps</p></details>
 </div>
 </div>
 <section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
   <h2 class="ex-panel-title" id="h-people">Ключевые люди / стандарты</h2>
-  <div class="ex-prose"><ul class="ex-list"><li>Игорь Сысоев — автор nginx (<span class="ex-mark">2002</span>–<span class="ex-mark">2004</span>, первая публичная версия <span class="ex-mark">2004</span>; nginx 1.0 — <span class="ex-mark">2011</span>); nginx Software / NGINX Inc. (основана в <span class="ex-mark">2011</span>, с <span class="ex-mark">2019</span> входит в F5).</li><li>Соломон Хайкс (Solomon Hykes) и команда dotCloud — Docker (<span class="ex-mark">2013</span>); открытый исходный код с марта <span class="ex-mark">2013</span>, Docker 1.0 в июне <span class="ex-mark">2014</span>; compose-идея — Fig (Orchard Labs, <span class="ex-mark">2014</span>).</li><li>Let's Encrypt (ISRG, <span class="ex-mark">2015</span>) и certbot (EFF) — ACME-сертификаты; протокол ACME — <span class="ex-mark">RFC 8555</span> (<span class="ex-mark">2019</span>).</li><li>Стандарты: HTTP/1.1 (<span class="ex-mark">RFC 7230</span>–7235, <span class="ex-mark">2014</span>; новая нумерация <span class="ex-mark">RFC 9110</span>–9114, <span class="ex-mark">2022</span>), HTTP/2 (<span class="ex-mark">RFC 7540</span>, <span class="ex-mark">2015</span>), TLS 1.3 (<span class="ex-mark">RFC 8446</span>, <span class="ex-mark">2018</span>), OCI image format (<span class="ex-mark">2017</span>).</li></ul></div>
+  <div class="ex-prose prose"><ul class="ex-list"><li>Игорь Сысоев — автор nginx (<span class="ex-mark">2002</span>–<span class="ex-mark">2004</span>, первая публичная версия <span class="ex-mark">2004</span>; nginx 1.0 — <span class="ex-mark">2011</span>); nginx Software / NGINX Inc. (основана в <span class="ex-mark">2011</span>, с <span class="ex-mark">2019</span> входит в F5).</li><li>Соломон Хайкс (Solomon Hykes) и команда dotCloud — Docker (<span class="ex-mark">2013</span>); открытый исходный код с марта <span class="ex-mark">2013</span>, Docker 1.0 в июне <span class="ex-mark">2014</span>; compose-идея — Fig (Orchard Labs, <span class="ex-mark">2014</span>).</li><li>Let's Encrypt (ISRG, <span class="ex-mark">2015</span>) и certbot (EFF) — ACME-сертификаты; протокол ACME — <span class="ex-mark">RFC 8555</span> (<span class="ex-mark">2019</span>).</li><li>Стандарты: HTTP/1.1 (<span class="ex-mark">RFC 7230</span>–7235, <span class="ex-mark">2014</span>; новая нумерация <span class="ex-mark">RFC 9110</span>–9114, <span class="ex-mark">2022</span>), HTTP/2 (<span class="ex-mark">RFC 7540</span>, <span class="ex-mark">2015</span>), TLS 1.3 (<span class="ex-mark">RFC 8446</span>, <span class="ex-mark">2018</span>), OCI image format (<span class="ex-mark">2017</span>).</li></ul></div>
 </section>
 <section class="hn-panel ex-panel" id="how" aria-labelledby="h-how">
   <h2 class="ex-panel-title" id="h-how">Как работает</h2>
-  <div class="ex-prose"><ol class="ex-list ex-list--num"><li><strong>Установить Docker</strong>: <code>apt install docker.io docker-compose</code> (или официальный пакет с docs.docker.com). Проверка: <code>docker version</code>, <code>docker info</code>, <code>systemctl status docker</code>.</li><li><strong>Проверочный запуск</strong>: <code>docker run -d --name web -p 8080:80 nginx</code> → <code>curl http://localhost:8080</code> → страница «Welcome to nginx!». <code>docker ps</code> (запущенные), <code>docker logs web</code>, <code>docker rm -f web</code> (удалить). <code>-d</code> — в фоне, <code>--name</code> — имя, <code>-p</code> — порт.</li><li><strong>docker-compose.yml</strong>:</li></ol>
+  <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li><strong>Установить Docker</strong>: <code>apt install docker.io docker-compose</code> (или официальный пакет с docs.docker.com). Проверка: <code>docker version</code>, <code>docker info</code>, <code>systemctl status docker</code>.</li><li><strong>Проверочный запуск</strong>: <code>docker run -d --name web -p 8080:80 nginx</code> → <code>curl http://localhost:8080</code> → страница «Welcome to nginx!». <code>docker ps</code> (запущенные), <code>docker logs web</code>, <code>docker rm -f web</code> (удалить). <code>-d</code> — в фоне, <code>--name</code> — имя, <code>-p</code> — порт.</li><li><strong>docker-compose.yml</strong>:</li></ol>
 <pre class="ex-code" tabindex="0"><code>services:
   nginx:
     image: nginx:alpine
@@ -177,31 +192,31 @@ server {
   <p class="ex-eyebrow">микропроверка</p>
   <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="хост:контейнер — -p 127.0.0.1:8080:80" id="q-1">
   <p class="ex-quiz-q">Что означает «port mapping»?</p>
-  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="хост:контейнер — -p 127.0.0.1:8080:80">хост:контейнер — -p 127.0.0.1:8080:80</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="лекало → запущенный экземпляр — docker images, docker ps">лекало → запущенный экземпляр — docker images, docker ps</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="nginx перед app — proxy_pass, nginx -t">nginx перед app — proxy_pass, nginx -t</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="сертификат HTTPS — certbot --nginx, renew --dry-run">сертификат HTTPS — certbot --nginx, renew --dry-run</button></div>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="хост:контейнер — -p 127.0.0.1:8080:80">хост:контейнер — -p 127.0.0.1:8080:80</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="лекало → запущенный экземпляр — docker images, docker ps">лекало → запущенный экземпляр — docker images, docker ps</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="nginx перед app — proxy_pass, nginx -t">nginx перед app — proxy_pass, nginx -t</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="сертификат HTTPS — certbot --nginx, renew --dry-run">сертификат HTTPS — certbot --nginx, renew --dry-run</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
   <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>хост:контейнер — -p 127.0.0.1:8080:80</p></details>
 </div>
 </div>
 <section class="hn-panel ex-panel" id="formulas" aria-labelledby="h-formulas">
   <h2 class="ex-panel-title" id="h-formulas">Формулы / числа</h2>
-  <div class="ex-prose"><ul class="ex-list"><li>Mapping <code>8080:80</code> — запись: хост:контейнер</li><li><code>nginx -t</code> — проверка конфига</li><li>Сертификат Let's Encrypt: срок 90 дней, продление за 30 дней до истечения (таймер certbot — 2 раза в сутки)</li><li>Образ <code>nginx:alpine</code> ~25–50 МБ против ~190 МБ <code>nginx:latest</code> на Debian — экономия на трафике и диске</li><li><code>proxy_read_timeout</code> по умолчанию 60 с — долгие запросы нужно увеличивать явно</li></ul></div>
+  <div class="ex-prose prose"><ul class="ex-list"><li>Mapping <code>8080:80</code> — запись: хост:контейнер</li><li><code>nginx -t</code> — проверка конфига</li><li>Сертификат Let's Encrypt: срок 90 дней, продление за 30 дней до истечения (таймер certbot — 2 раза в сутки)</li><li>Образ <code>nginx:alpine</code> ~25–50 МБ против ~190 МБ <code>nginx:latest</code> на Debian — экономия на трафике и диске</li><li><code>proxy_read_timeout</code> по умолчанию 60 с — долгие запросы нужно увеличивать явно</li></ul></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
   <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
-  <div class="ex-prose"><ol class="ex-list ex-list--num"><li>Открыт 80/443 напрямую до app — без nginx</li><li>Не привязали nginx к «безопасной» IP (127.0.0.1:8080)</li><li>Не настроили restart policy (<code>--restart always</code>)</li><li>Не привязали volume — контейнеры не переживают restart</li><li>SSL без reverse proxy</li></ol>
+  <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li>Открыт 80/443 напрямую до app — без nginx</li><li>Не привязали nginx к «безопасной» IP (127.0.0.1:8080)</li><li>Не настроили restart policy (<code>--restart always</code>)</li><li>Не привязали volume — контейнеры не переживают restart</li><li>SSL без reverse proxy</li></ol>
 <p>Дополнение: 6. забыть <code>nginx -t</code> перед reload — синтаксическая ошибка роняет конфиг; 7. <code>proxy_pass</code> с завершающим <code>/</code> меняет путь (тонкость: <code>location /api/ { proxy_pass http://app:8080/; }</code> срезает <code>/api/</code>), поэтому путь проверяют.</p></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--example" id="example" aria-labelledby="h-example">
   <h2 class="ex-panel-title" id="h-example">Worked example</h2>
-  <div class="ex-prose"><p>2 контейнера: <code>nginx</code> (reverse proxy) и <code>app</code> (Node.js). <code>docker-compose up -d</code>. Nginx слушает 80/443, <code>app</code> не открыт. Health check: <code>curl https://example.com/health</code> → 200.</p></div>
+  <div class="ex-prose prose"><p>2 контейнера: <code>nginx</code> (reverse proxy) и <code>app</code> (Node.js). <code>docker-compose up -d</code>. Nginx слушает 80/443, <code>app</code> не открыт. Health check: <code>curl https://example.com/health</code> → 200.</p></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--sources" id="sources" aria-labelledby="h-sources">
   <h2 class="ex-panel-title" id="h-sources">Источники</h2>
-  <div class="ex-prose"><ol class="ex-list ex-list--num"><li><a href="https://www.docker.com/blog/how-to-use-the-official-nginx-docker-image" target="_blank" rel="noopener noreferrer">docker.com — how to use the official nginx image</a></li><li><a href="https://dev.to/domysee/setting-up-a-reverse-proxy-with-nginx-and-docker-compose-29jg" target="_blank" rel="noopener noreferrer">dev.to — reverse proxy with nginx and docker-compose</a></li><li><a href="https://timeweb.cloud/tutorials/network-security/nginx-proxy-manager-nastroika-ispolzovanie" target="_blank" rel="noopener noreferrer">timeweb.cloud — Nginx Proxy Manager</a></li><li><a href="https://nubes.ru/blog/articles/nginx" target="_blank" rel="noopener noreferrer">nubes.ru — nginx/Docker/config</a></li><li><a href="https://docs.docker.com/get-started/docker-overview/" target="_blank" rel="noopener noreferrer">docs.docker.com — Docker overview</a></li><li><a href="https://nginx.org/ru/docs/" target="_blank" rel="noopener noreferrer">nginx.org — документация nginx (рус.)</a></li><li><a href="https://nginx.org/en/docs/http/ngx_http_proxy_module.html" target="_blank" rel="noopener noreferrer">nginx.org — ngx_http_proxy_module</a></li><li><a href="https://en.wikipedia.org/wiki/Docker_(software)" target="_blank" rel="noopener noreferrer">Википедия — Docker</a> и <a href="https://en.wikipedia.org/wiki/Nginx" target="_blank" rel="noopener noreferrer">Википедия — nginx</a></li></ol></div>
+  <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li><a href="https://www.docker.com/blog/how-to-use-the-official-nginx-docker-image" target="_blank" rel="noopener noreferrer">docker.com — how to use the official nginx image</a></li><li><a href="https://dev.to/domysee/setting-up-a-reverse-proxy-with-nginx-and-docker-compose-29jg" target="_blank" rel="noopener noreferrer">dev.to — reverse proxy with nginx and docker-compose</a></li><li><a href="https://timeweb.cloud/tutorials/network-security/nginx-proxy-manager-nastroika-ispolzovanie" target="_blank" rel="noopener noreferrer">timeweb.cloud — Nginx Proxy Manager</a></li><li><a href="https://nubes.ru/blog/articles/nginx" target="_blank" rel="noopener noreferrer">nubes.ru — nginx/Docker/config</a></li><li><a href="https://docs.docker.com/get-started/docker-overview/" target="_blank" rel="noopener noreferrer">docs.docker.com — Docker overview</a></li><li><a href="https://nginx.org/ru/docs/" target="_blank" rel="noopener noreferrer">nginx.org — документация nginx (рус.)</a></li><li><a href="https://nginx.org/en/docs/http/ngx_http_proxy_module.html" target="_blank" rel="noopener noreferrer">nginx.org — ngx_http_proxy_module</a></li><li><a href="https://en.wikipedia.org/wiki/Docker_(software)" target="_blank" rel="noopener noreferrer">Википедия — Docker</a> и <a href="https://en.wikipedia.org/wiki/Nginx" target="_blank" rel="noopener noreferrer">Википедия — nginx</a></li></ol></div>
 </section>
 <section class="hn-panel ex-panel" id="check-table" aria-labelledby="h-check-table">
   <h2 class="ex-panel-title" id="h-check-table">Проверочная таблица</h2>
-  <div class="ex-prose"><div class="ex-table-wrap"><table class="ex-table"><thead><tr><th scope="col">Термин</th><th scope="col">Значение</th><th scope="col">Проверка</th></tr></thead><tbody><tr><td>image / container</td><td>лекало → запущенный экземпляр</td><td><code>docker images</code>, <code>docker ps</code></td></tr><tr><td>port mapping</td><td>хост:контейнер</td><td><code>-p 127.0.0.1:8080:80</code></td></tr><tr><td>volume</td><td>постоянное хранилище</td><td><code>docker volume ls</code></td></tr><tr><td>reverse proxy</td><td>nginx перед app</td><td><code>proxy_pass</code>, <code>nginx -t</code></td></tr><tr><td>TLS/ACME</td><td>сертификат HTTPS</td><td><code>certbot --nginx</code>, <code>renew --dry-run</code></td></tr></tbody></table></div></div>
+  <div class="ex-prose prose"><div class="ex-table-wrap"><table class="ex-table"><thead><tr><th scope="col">Термин</th><th scope="col">Значение</th><th scope="col">Проверка</th></tr></thead><tbody><tr><td>image / container</td><td>лекало → запущенный экземпляр</td><td><code>docker images</code>, <code>docker ps</code></td></tr><tr><td>port mapping</td><td>хост:контейнер</td><td><code>-p 127.0.0.1:8080:80</code></td></tr><tr><td>volume</td><td>постоянное хранилище</td><td><code>docker volume ls</code></td></tr><tr><td>reverse proxy</td><td>nginx перед app</td><td><code>proxy_pass</code>, <code>nginx -t</code></td></tr><tr><td>TLS/ACME</td><td>сертификат HTTPS</td><td><code>certbot --nginx</code>, <code>renew --dry-run</code></td></tr></tbody></table></div></div>
 </section>
 <section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">
   <p class="ex-eyebrow">закрепление</p>
@@ -211,13 +226,13 @@ server {
   <h3 class="ex-subhead">Проверьте себя</h3>
   <div class="ex-quiz"><div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="постоянное хранилище — docker volume ls" id="q-100">
   <p class="ex-quiz-q">Какой смысл у термина «volume»?</p>
-  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="хост:контейнер — -p 127.0.0.1:8080:80">хост:контейнер — -p 127.0.0.1:8080:80</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="лекало → запущенный экземпляр — docker images, docker ps">лекало → запущенный экземпляр — docker images, docker ps</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="сертификат HTTPS — certbot --nginx, renew --dry-run">сертификат HTTPS — certbot --nginx, renew --dry-run</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="постоянное хранилище — docker volume ls">постоянное хранилище — docker volume ls</button></div>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="хост:контейнер — -p 127.0.0.1:8080:80">хост:контейнер — -p 127.0.0.1:8080:80</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="лекало → запущенный экземпляр — docker images, docker ps">лекало → запущенный экземпляр — docker images, docker ps</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="сертификат HTTPS — certbot --nginx, renew --dry-run">сертификат HTTPS — certbot --nginx, renew --dry-run</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="постоянное хранилище — docker volume ls">постоянное хранилище — docker volume ls</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
   <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>постоянное хранилище — docker volume ls</p></details>
 </div>
 <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="nginx перед app — proxy_pass, nginx -t" id="q-101">
   <p class="ex-quiz-q">Как в этой теме раскрывается «reverse proxy»?</p>
-  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="nginx перед app — proxy_pass, nginx -t">nginx перед app — proxy_pass, nginx -t</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="хост:контейнер — -p 127.0.0.1:8080:80">хост:контейнер — -p 127.0.0.1:8080:80</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="лекало → запущенный экземпляр — docker images, docker ps">лекало → запущенный экземпляр — docker images, docker ps</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="постоянное хранилище — docker volume ls">постоянное хранилище — docker volume ls</button></div>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="nginx перед app — proxy_pass, nginx -t">nginx перед app — proxy_pass, nginx -t</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="хост:контейнер — -p 127.0.0.1:8080:80">хост:контейнер — -p 127.0.0.1:8080:80</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="лекало → запущенный экземпляр — docker images, docker ps">лекало → запущенный экземпляр — docker images, docker ps</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="постоянное хранилище — docker volume ls">постоянное хранилище — docker volume ls</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
   <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>nginx перед app — proxy_pass, nginx -t</p></details>
 </div></div>
@@ -316,9 +331,9 @@ server {
     </div>
   </div>
 </footer>
-<script src="/assets/home-v19.js?v=7c823435" defer></script>
+<script src="/assets/home-v19.js?v=0b4d8e41" defer></script>
 <script src="/assets/theory.js?v=1b625c19" defer></script>
 <script src="/assets/sw-register.js?v=8d40356e" defer></script>
-<script src="/assets/global-search.js?v=a7826ff5" defer></script>
+<script src="/assets/global-search.js?v=7b49dc49" defer></script>
 </body>
 </html>

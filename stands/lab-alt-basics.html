@@ -13,13 +13,16 @@
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/course.css?v=5d91d13b">
+<link rel="stylesheet" href="/assets/course.css?v=22749592">
 <link rel="stylesheet" href="/assets/course-cabinet.css?v=cc454e31">
 <link rel="stylesheet" href="/assets/course-lab.css?v=67c71509">
 <link rel="stylesheet" href="/assets/course-editor.css?v=07a5977d">
-<link rel="stylesheet" href="/assets/course-widgets.css?v=aa080527">
-<link rel="stylesheet" href="/assets/home-v19.css?v=9c86b5ec">
-<link rel="stylesheet" href="/assets/global-search.css?v=e9e81a0c">
+<link rel="stylesheet" href="/assets/course-widgets.css?v=017ec301">
+<link rel="stylesheet" href="/assets/cabinet-widgets.css?v=8e4f99cd">
+<link rel="stylesheet" href="/assets/forms-dialogs.css?v=744a02ec">
+<link rel="stylesheet" href="/assets/workbench.css?v=c89472a1">
+<link rel="stylesheet" href="/assets/home-v19.css?v=5737e7bd">
+<link rel="stylesheet" href="/assets/global-search.css?v=50a8cf49">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/stands/lab-alt-basics.html">
   <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
@@ -43,23 +46,21 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"практика","item":"https://itsliventsev.github.io/stands/index.html"},{"@type":"ListItem","position":3,"name":"Сетевая лаборатория","item":"https://itsliventsev.github.io/stands/setpolis.html"},{"@type":"ListItem","position":4,"name":"ALT Linux · базовая настройка узла и сетевых интерфейсов","item":"https://itsliventsev.github.io/stands/lab-alt-basics.html"}]}</script>
   <!-- SEO:AUTO:END -->
 </head>
-<body class="hn lab-page hn-tone--clay flat-scope">
+<body class="hn lab-page hn-tone--clay flat-scope" data-section="practice" data-page-id="stands-lab-alt-basics">
 <a class="hn-skip" href="#main-content">перейти к содержанию</a>
 <noscript><div class="noscript-bar">JavaScript отключён: лабораторная работа открывается только с включённым JavaScript.</div></noscript>
 
 <header class="hn-header" data-hn-header>
   <div class="hn-wrap hn-header-inner">
-    <div class="hn-brand-wrap">
+        <div class="hn-brand-wrap">
+      <a class="hn-iconbtn hn-home" href="/" aria-label="Главная" title="Главная"><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#home"></use></svg></a>
       <a class="hn-brand" href="/" aria-label="itsliventsev — на главную"><span class="hn-brand-logo">itsliventsev</span></a>
-      <button class="btn btn--ghost btn--sm hn-about-btn" type="button" data-hn-brand-menu aria-expanded="false" aria-controls="hn-brand-panel" aria-haspopup="true">
-        О платформе
-        <svg class="hn-icon hn-brand-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg>
-      </button>
+      <button type="button" class="icon-btn site-search-open" data-site-search-open aria-keyshortcuts="Control+K" aria-expanded="false" title="Поиск по сайту (Ctrl+K)"><svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span class="site-search-open-label">Поиск</span><kbd class="site-search-open-kbd">⌘K</kbd></button>
+      <button class="btn btn--ghost btn--sm hn-about-btn" type="button" data-hn-brand-menu aria-expanded="false" aria-controls="hn-brand-panel" aria-haspopup="true">О платформе<svg class="hn-icon hn-brand-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg></button>
       <div class="hn-brand-panel" id="hn-brand-panel" data-hn-brand-panel hidden>
         <p class="hn-brand-panel-caption">о платформе</p>
         <a class="hn-brand-card" href="/formulyar/">
           <span class="hn-brand-card-logo"><i class="hn-brand-its">its</i><b>formulyar</b></span>
-          <span class="hn-badge hn-badge--new">новое</span>
           <span class="hn-brand-card-desc">Документы практики в одном HTML-файле — офлайн, без регистрации.</span>
         </a>
         <nav class="hn-brand-links" aria-label="О платформе">
@@ -67,6 +68,7 @@
           <a href="/about.html">О себе</a>
           <a href="/teachers.html">Преподавателям</a>
           <a href="/faq.html">Вопросы и ответы</a>
+          <a href="/archive.html">Архив</a>
           <a href="/sitemap.html">Карта сайта</a>
         </nav>
       </div>
@@ -74,6 +76,7 @@
     <nav class="hn-nav" aria-label="Разделы сайта">
       <a href="/stands/index.html" aria-current="true">Практика</a>
       <a href="/explainers/index.html">Теория</a>
+      <a href="/articles.html">Материалы</a>
       <a href="/projects.html">Проекты</a>
       <a href="/feed.html">Лента</a>
     </nav>
@@ -89,20 +92,35 @@
     </div>
   </div>
   <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
-    <a href="/stands/index.html" aria-current="true">Практика <span aria-hidden="true">→</span></a>
-    <a href="/explainers/index.html">Теория <span aria-hidden="true">→</span></a>
-    <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
-    <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    <button type="button" class="icon-btn site-search-open hn-mobile-search" data-site-search-open><svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span class="site-search-open-label">Поиск по сайту</span></button>
+    <div class="hn-mobile-group" role="group" aria-label="Учиться">
+      <p class="hn-mobile-group-title">Учиться</p>
+      <a href="/stands/index.html" aria-current="true">Практика</a>
+      <a href="/explainers/index.html">Теория <span aria-hidden="true">→</span></a>
+      <a href="/stands/glossary.html">Словарь <span aria-hidden="true">→</span></a>
+      <a href="/stands/methodology.html">Как учиться <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hn-mobile-group" role="group" aria-label="Библиотека">
+      <p class="hn-mobile-group-title">Библиотека</p>
+      <a href="/articles.html">Материалы <span aria-hidden="true">→</span></a>
+      <a href="/archive.html">Архив <span aria-hidden="true">→</span></a>
+      <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hn-mobile-group" role="group" aria-label="Ещё">
+      <p class="hn-mobile-group-title">Ещё</p>
+      <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
+      <a href="/teachers.html">Преподавателям <span aria-hidden="true">→</span></a>
+      <a href="/about.html">О себе <span aria-hidden="true">→</span></a>
+      <a href="/faq.html">Вопросы и ответы <span aria-hidden="true">→</span></a>
+      <a href="/sitemap.html">Карта сайта <span aria-hidden="true">→</span></a>
+    </div>
     <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
-      <a href="/formulyar/">itsformulyar <span class="hn-new">новое</span></a>
-      <a href="/stands/methodology.html">Как учиться</a>
-      <a href="/archive.html">Архив</a>
-      <a href="/faq.html">Вопросы и ответы</a>
-      <a href="/about.html">О себе</a>
+      <a href="/formulyar/">itsformulyar</a>
     </div>
     <a class="btn btn--primary hn-mobile-cta" href="/stands/index.html#universes">Начать учиться</a>
   </nav>
-</header>
+
+    <noscript><nav class="hn-noscript-nav" aria-label="Разделы сайта без JavaScript"><a href="/stands/index.html">Практика</a> · <a href="/explainers/index.html">Теория</a> · <a href="/articles.html">Материалы</a> · <a href="/projects.html">Проекты</a> · <a href="/feed.html">Лента</a> · <a href="/sitemap.html">Карта сайта</a></nav></noscript></header>
 <nav class="hn-subnav" aria-label="Разделы направления"><div class="hn-wrap hn-subnav-inner"><a href="/stands/setpolis.html">Каталог</a><a href="/stands/league.html">Лига</a><a href="/stands/teams.html">Команды</a><a href="/stands/glossary.html">Словарь</a></div></nav>
 
 <main id="main-content">
@@ -228,9 +246,9 @@ ONBOOT=yes
 <script type="application/json" id="lab-data">{"id": "lab-alt-basics", "title": "ALT Linux · базовая настройка узла и сетевых интерфейсов", "sprint": 1, "sprintTitle": "Новобранец", "hours": "4 ч", "coins": "60", "mascot": "crab", "who": "краб Славик — хранитель конфигов /etc", "lead": "Консоль ALT, пакеты apt-get, служба systemd и сеть через /etc/net/ifaces — Linux-сторона работы админа.", "story": "Тот же день, другое крыло офиса. На серверную стойку поставили машину с ALT Сервер. Здесь нет уютного Packet Tracer — только чёрный терминал. Вы настроите имя узла, сеть и службы так, как это делается на настоящем оборудовании, и увидите, что Linux и Cisco говорят по сути об одном, просто разными словами.", "theory": [{"h": "root, обычный пользователь и sudo", "p": "root — суперпользователь с неограниченными правами. Постоянно работать под ним опасно: штатная практика — обычный пользователь плюс повышение прав через sudo (на ALT пользователь должен состоять в группе wheel).", "code": "[user@alt ~]$ whoami\nuser\n[user@alt ~]$ su -\nPassword:\n[root@alt ~]# usermod -aG wheel user\n[root@alt ~]# exit\n[user@alt ~]$ sudo ip a"}, {"h": "Сеть ALT: /etc/net/ifaces", "p": "ALT использует пакет etcnet: каждый интерфейс — каталог /etc/net/ifaces/имя, в нём файлы options (BOOTPROTO, ONBOOT) и ipv4address/ipv4route. После правок сеть перезапускается через systemctl.", "code": "# mcedit /etc/net/ifaces/eth0/options\nBOOTPROTO=static\nONBOOT=yes\n# mcedit /etc/net/ifaces/eth0/ipv4address\n192.168.10.20/24\n# systemctl restart network\n# ip -c a show eth0"}, {"h": "Пакеты и службы", "p": "Установка программ — apt-get install, службы управляются systemd. Это прямые аналоги загрузки IOS-образа и команды no shutdown: сервис нужно не только установить, но и включить в автозагрузку.", "code": "# apt-get update\n# apt-get install openssh-server\n# systemctl enable --now sshd\n# systemctl status sshd"}], "commands": [{"cisco": "show version", "linux": "cat /etc/os-release ; uname -a", "what": "версия системы/платформы"}, {"cisco": "hostname SW1", "linux": "hostnamectl set-hostname alt-srv1", "what": "имя узла"}, {"cisco": "show ip interface brief", "linux": "ip -br a", "what": "статус интерфейсов"}, {"cisco": "configure terminal", "linux": "mcedit /etc/net/ifaces/eth0/options", "what": "редактирование настроек"}, {"cisco": "copy run start", "linux": "файлы etcnet сохраняются на диск сразу", "what": "сохранение конфигурации"}, {"cisco": "ping X", "linux": "ping -c4 X", "what": "проверка связности"}, {"cisco": "show clock", "linux": "timedatectl", "what": "время и дата"}], "tasks": [{"id": "t1", "text": "Загрузите ALT (виртуальная машина или Live-образ), войдите под пользователем и откройте терминал"}, {"id": "t2", "text": "Задайте имя узла alt-srv1 и проверьте его командой hostname"}, {"id": "t3", "text": "Создайте пользователя netadmin и добавьте его в группу wheel"}, {"id": "t4", "text": "Настройте eth0 статически: 192.168.10.20/24, шлюз 192.168.10.1 через /etc/net/ifaces"}, {"id": "t5", "text": "Перезапустите сеть и подтвердите адрес командой ip -c a"}, {"id": "t6", "text": "Проверьте ping до шлюза 192.168.10.1 и DNS: ping ya.ru (в учебной сети — до DNS преподавателя)"}, {"id": "t7", "text": "Установите пакет nano (или mc) через apt-get и продемонстрируйте apt-get install"}, {"id": "t8", "text": "Сфотографируйте/скопируйте вывод ip -br a и содержимое каталога /etc/net/ifaces/eth0"}], "situational": {"text": "Кейс: коллега-администратор настраивал сервер командой ip addr add, но после перезагрузки настройки пропали. Объясните, чем временная команда отличается от постоянной конфигурации etcnet, и приведите правильный порядок действий на ALT.", "deliverables": ["Сравнительная табличка «временные команды vs файлы конфигурации»", "Рабочая конфигурация eth0, переживающая перезагрузку", "Скриншот ping до шлюза после reboot"]}, "quiz": [{"q": "Где ALT хранит постоянную конфигурацию интерфейса eth0?", "options": ["/var/log/eth0", "/etc/net/ifaces/eth0", "/home/eth0", "/proc/net/eth0"], "answer": 1, "explain": "etcnet: каталог /etc/net/ifaces/<интерфейс> с файлами options, ipv4address."}, {"q": "Какая команда установит пакет mc?", "options": ["dpkg -i mc", "apt-get install mc", "rpm --add mc", "systemctl install mc"], "answer": 1, "explain": "Дистрибутивы ALT используют apt как фронтенд к RPM: apt-get install."}, {"q": "Что делает systemctl enable --now sshd?", "options": ["Только запускает службу сейчас", "Включает автозапуск и сразу запускает", "Перезагружает службу ежедневно", "Открывает порт 22 в firewall автоматически"], "answer": 1, "explain": "enable — автозапуск при загрузке, --now — немедленный старт одной командой."}, {"q": "Членство в какой группе на ALT даёт право на sudo?", "options": ["adm", "sudoers", "wheel", "netadmin"], "answer": 2, "explain": "На ALT права sudo по умолчанию выдаются членам группы wheel."}, {"q": "Какой командой увидеть все интерфейсы одной строкой?", "options": ["ifconfig -all", "ip -br a", "netstat -i brief", "show interfaces"], "answer": 1, "explain": "ip -brief address — компактный аналог show ip interface brief."}], "reflection": ["Что в Linux оказалось аналогичным Cisco, а что — принципиально другим?", "Почему опасно постоянно работать под root?", "Какой командой вы теперь начнёте диагностику сети на ALT?"]}</script>
 <script defer src="/assets/lab-kit.js?v=5a582c5a"></script>
 
-<script src="/assets/home-v19.js?v=7c823435" defer></script>
+<script src="/assets/home-v19.js?v=0b4d8e41" defer></script>
 <script src="/assets/lab-assistant.js?v=48258ca2" defer></script>
 <script src="/assets/sw-register.js?v=8d40356e" defer></script>
-<script src="/assets/global-search.js?v=a7826ff5" defer></script>
+<script src="/assets/global-search.js?v=7b49dc49" defer></script>
 </body>
 </html>

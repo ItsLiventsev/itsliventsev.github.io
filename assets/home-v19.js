@@ -20,24 +20,54 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* ——— Мобильное меню ——— */
+  /* ——— Мобильное меню: bottom sheet с focus trap, inert и свайпом ——— */
   var menuBtn = doc.querySelector('[data-hn-menu-open]');
   var mobile = doc.querySelector('[data-hn-mobile]');
   if (menuBtn && mobile) {
     var menuOpen = false;
     var menuTimer = 0;
+    var lastMenuFocus = null;
     var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var setMenu = function (open) {
+    var backdrop = doc.querySelector('.hn-mobile-backdrop');
+    if (!backdrop) {
+      backdrop = doc.createElement('div');
+      backdrop.className = 'hn-mobile-backdrop';
+      backdrop.hidden = true;
+      /* Шторка и подложка живут в body: backdrop-filter шапки создаёт containing block
+         для position: fixed, из-за чего sheet иначе прижимается к шапке, а не к экрану. */
+      doc.body.appendChild(backdrop);
+      doc.body.appendChild(mobile);
+      backdrop.addEventListener('click', function () { setMenu(false, true); });
+    } else if (mobile.parentNode !== doc.body) {
+      doc.body.appendChild(backdrop);
+      doc.body.appendChild(mobile);
+    }
+    var menuBackground = Array.prototype.slice.call(doc.querySelectorAll('main, footer'));
+    function menuFocusable() {
+      return Array.prototype.slice.call(mobile.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+        .filter(function (el) { return !el.hidden && el.offsetParent !== null; });
+    }
+    var setMenu = function (open, restoreFocus) {
       window.clearTimeout(menuTimer);
       menuOpen = open;
       menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
       menuBtn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+      doc.documentElement.classList.toggle('hn-menu-open', open);
+      menuBackground.forEach(function (el) { el.inert = open; });
       if (open) {
+        lastMenuFocus = doc.activeElement;
         mobile.classList.remove('is-closing');
         mobile.hidden = false;
+        mobile.setAttribute('role', 'dialog');
+        mobile.setAttribute('aria-modal', 'true');
+        backdrop.hidden = false;
         var firstItem = mobile.querySelector('a, button');
         if (firstItem) firstItem.focus();
       } else if (!mobile.hidden) {
+        mobile.removeAttribute('role');
+        mobile.removeAttribute('aria-modal');
+        backdrop.hidden = true;
+        if (restoreFocus && lastMenuFocus && typeof lastMenuFocus.focus === 'function') lastMenuFocus.focus();
         if (prefersReduced) {
           mobile.hidden = true;
           mobile.classList.remove('is-closing');
@@ -51,25 +81,49 @@
       }
     };
     menuBtn.addEventListener('click', function () {
-      setMenu(!menuOpen);
+      setMenu(!menuOpen, !menuOpen);
     });
     mobile.addEventListener('click', function (event) {
       var target = event.target;
-      if (target && target.closest && target.closest('a')) setMenu(false);
+      if (target && target.closest && target.closest('a')) setMenu(false, false);
+      if (target && target.closest && target.closest('[data-site-search-open]')) setMenu(false, false);
+    });
+    mobile.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && menuOpen) {
+        event.preventDefault();
+        setMenu(false, true);
+        return;
+      }
+      if (event.key !== 'Tab' || !menuOpen) return;
+      var list = menuFocusable();
+      if (!list.length) return;
+      var first = list[0], last = list[list.length - 1];
+      if (event.shiftKey && (doc.activeElement === first || !mobile.contains(doc.activeElement))) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && (doc.activeElement === last || !mobile.contains(doc.activeElement))) { event.preventDefault(); first.focus(); }
     });
     doc.addEventListener('keydown', function (event) {
       if (event.key === 'Escape' && menuOpen) {
-        setMenu(false);
-        menuBtn.focus();
+        setMenu(false, true);
       }
     });
     window.addEventListener('resize', function () {
-      if (window.innerWidth > 1020 && menuOpen) setMenu(false);
+      if (window.innerWidth > 1020 && menuOpen) setMenu(false, false);
     });
     doc.addEventListener('click', function (event) {
       if (!menuOpen) return;
-      if (menuBtn.contains(event.target) || mobile.contains(event.target)) return;
-      setMenu(false);
+      if (menuBtn.contains(event.target) || mobile.contains(event.target) || backdrop.contains(event.target)) return;
+      setMenu(false, false);
+    });
+    /* Свайп вниз по ручке/шапке шторки закрывает её. */
+    var touchStartY = null;
+    mobile.addEventListener('pointerdown', function (event) {
+      if (event.pointerType === 'mouse') return;
+      var r = mobile.getBoundingClientRect();
+      if (event.clientY - r.top < 80) touchStartY = event.clientY;
+    });
+    mobile.addEventListener('pointerup', function (event) {
+      if (touchStartY !== null && event.clientY - touchStartY > 64) setMenu(false, true);
+      touchStartY = null;
     });
   }
 
@@ -160,43 +214,68 @@
   }
   paintTheme(root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
 
-  /* ——— Персональный CTA «Продолжить» (E-007) ———
-     Только на главной и в хабе практики: если в localStorage есть профиль,
-     основной CTA ведёт в последнюю работу из журнала начислений, а без работ —
-     в кабинет. ФИО на странице не показываем. */
-  (function personalizeHero() {
-    var path = location.pathname;
-    var isTarget = path === '/' || path === '/index.html' || path === '/stands/' || path === '/stands/index.html';
-    if (!isTarget) return;
-    var profile = null;
-    try { profile = JSON.parse(localStorage.getItem('stands-profile') || 'null'); } catch (e) { profile = null; }
-    if (!profile || !profile.id) return;
-    var actions = doc.querySelector('.hn-hero-actions');
-    if (!actions) return;
-    var cta = actions.querySelector('a.btn--primary');
+  /* Единый персональный CTA в шапке на всех страницах: читаем только progress/2.
+     Никаких старых ключей и дублирующего выбора работы — логика совпадает с
+     MTProgress.getContinueTarget() из progress.js. */
+  (function headerProgressCta() {
+    var cta = doc.querySelector('.hn-header-cta');
     if (!cta) return;
-    var ledger = [];
-    try { ledger = JSON.parse(localStorage.getItem('league-ledger') || '[]'); } catch (e) { ledger = []; }
-    var last = null;
-    if (Array.isArray(ledger)) {
-      ledger.forEach(function (event) {
-        if (event && event.profileId === profile.id && event.standId && (!last || String(event.at || '') >= String(last.at || ''))) last = event;
+    var originalHref = cta.getAttribute('href') || '';
+    if (/^https?:/i.test(originalHref) || originalHref.indexOf('edu_practice') !== -1) return;
+    function paint(payload) {
+      var data = payload && payload.data ? payload.data : null;
+      if (!data) return;
+      var best = null;
+      Object.keys(data).forEach(function (key) {
+        if (key.indexOf('ai-v1:lab:') !== 0) return;
+        var id = key.slice('ai-v1:lab:'.length);
+        var lab = null;
+        try { lab = JSON.parse(data[key]); } catch (e) { lab = null; }
+        if (!lab) return;
+        var score = (lab.done && lab.done.quiz ? 1 : 0) + (lab.done && lab.done.sim ? 1 : 0);
+        Object.keys(lab.tasks || {}).forEach(function (t) { if (lab.tasks[t] && lab.tasks[t].passed && lab.tasks[t].passed.pass) score += 1; });
+        if (!best || score > best.score) best = { score: score, href: '/stands/ai/' + id + '.html' };
       });
+      if (best) {
+        cta.textContent = 'Продолжить';
+        cta.setAttribute('href', best.href);
+        cta.setAttribute('title', 'Продолжить: ИИ-лаборатория');
+        return;
+      }
+      var profile = null;
+      try { profile = JSON.parse(data['stands-profile'] || 'null'); } catch (e) { profile = null; }
+      if (profile && profile.id) {
+        cta.textContent = 'Продолжить';
+        cta.setAttribute('href', '/stands/setpolis.html#cab-dashboard');
+        cta.setAttribute('title', 'Продолжить: Сетевая лаборатория');
+      }
     }
-    function dashboard() {
-      cta.textContent = 'Мой кабинет';
-      cta.setAttribute('href', path.indexOf('/stands/') === 0 ? 'setpolis.html#cab-dashboard' : 'stands/setpolis.html#cab-dashboard');
+    function readLegacyFallback() {
+      /* На страницах без progress.js старые модули могли писать в свои ключи;
+         для CTA достаточно прочитать их без записи в progress/2. */
+      var data = {};
+      try {
+        for (var i = 0; i < localStorage.length; i += 1) {
+          var key = localStorage.key(i);
+          if (key && (key.indexOf('ai-v1:lab:') === 0 || key === 'stands-profile' || key === 'league-ledger')) data[key] = localStorage.getItem(key);
+        }
+      } catch (e) { return null; }
+      return Object.keys(data).length ? { data: data } : null;
     }
-    if (!last) { dashboard(); return; }
-    fetch('/assets/data/works.json', { cache: 'no-cache' })
-      .then(function (response) { return response.ok ? response.json() : null; })
-      .then(function (data) {
-        var work = data && data.works && data.works[last.standId];
-        if (!work || !work.href || !work.title) { dashboard(); return; }
-        cta.textContent = 'Продолжить: ' + work.title;
-        cta.setAttribute('href', work.href);
-      })
-      .catch(dashboard);
+    try {
+      var raw = localStorage.getItem('itsliventsev-progress-v2');
+      var parsed = raw ? JSON.parse(raw) : readLegacyFallback();
+      if (parsed) paint(parsed);
+    } catch (e) { /* приватный режим */ }
+    function reread() {
+      try {
+        var raw = localStorage.getItem('itsliventsev-progress-v2');
+        var parsed = raw ? JSON.parse(raw) : readLegacyFallback();
+        if (parsed) paint(parsed);
+      } catch (e) {}
+    }
+    window.addEventListener('mtprogresschange', reread);
+    window.addEventListener('storage', function (event) { if (!event.key || event.key === 'itsliventsev-progress-v2') reread(); });
   })();
 
   /* ——— Подбор направления ——— */

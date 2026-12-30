@@ -6,12 +6,14 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const { JSDOM } = require('jsdom');
 const code = fs.readFileSync('assets/glossary.js', 'utf8');
+const progressCode = fs.readFileSync('assets/progress.js', 'utf8');
 const page = fs.readFileSync('stands/glossary.html', 'utf8').replace(/<script src="[^"]*"[^>]*><\/script>\s*/g, '');
 
 /* Скрипт подключается с defer: в jsdom DOMContentLoaded приходит следующим тиком,
    поэтому ждём его и только потом проверяем разметку. */
 async function boot(html, options) {
   const dom = new JSDOM(html, Object.assign({ runScripts: 'outside-only', url: 'https://itsliventsev.github.io/stands/glossary.html' }, options));
+  dom.window.eval(progressCode);
   dom.window.eval(code);
   await new Promise(resolve => dom.window.setTimeout(resolve, 30));
   return dom;
@@ -120,6 +122,9 @@ function press(window, node, key) {
   const saved = JSON.parse(window.localStorage.getItem('itsliventsev-drill-v1'));
   assert.ok(saved && typeof saved.right === 'number' && saved.total === 10, 'лучший результат сохранён');
   assert.ok(panel.querySelector('[data-drill-best]').textContent.includes('лучший результат'), 'итог показывает рекорд');
+  const progressState = JSON.parse(window.localStorage.getItem('itsliventsev-progress-v2'));
+  assert.equal(progressState.schema, 'progress/2', 'результат словаря попал в progress/2');
+  assert.ok(progressState.data && progressState.data['itsliventsev-drill-v1'], 'рекорд тренажёра виден в снимке progress/2');
 
   click(window, again);
   assert.equal(count.textContent, '1 / 10', 'новый раунд начинается сначала');
@@ -148,6 +153,24 @@ function press(window, node, key) {
   input.dispatchEvent(new window.Event('input', { bubbles: true }));
   assert.equal(empty.hidden, false, 'на бессмыслице показывается заглушка');
   const filters = [...document.querySelectorAll('[data-ws-glossary-filter]')];
+  click(window, filters[0]);
+  input.value = '';
+  input.dispatchEvent(new window.Event('input', { bubbles: true }));
+  const alpha = [...document.querySelectorAll('[data-glossary-alpha] button')];
+  assert.ok(alpha.length > 2, 'алфавитная панель собрана');
+  const letterButton = alpha.find(button => /^[А-ЯЁ]$/.test(button.textContent));
+  const chosenLetter = letterButton.getAttribute('data-glossary-letter');
+  click(window, letterButton);
+  assert.equal(letterButton.getAttribute('aria-pressed'), 'true', 'буква включилась');
+  const byLetter = items.filter(item => !item.hidden);
+  assert.ok(byLetter.length > 0 && byLetter.length < items.length, 'буква оставила часть терминов');
+  assert.ok(byLetter.every(item => {
+    const dt = item.querySelector('dt').cloneNode(true);
+    dt.querySelectorAll('.gl-term-tag').forEach(tag => tag.remove());
+    return dt.textContent.trim().toLocaleLowerCase('ru').replace(/ё/g, 'е').startsWith(chosenLetter);
+  }), 'показаны только термины на выбранную букву');
+  click(window, letterButton);
+  assert.equal(items.filter(item => !item.hidden).length, items.length, 'повторное нажатие снимает букву');
   click(window, filters.find(button => button.getAttribute('data-ws-glossary-filter') === 'Серверная лаборатория'));
   assert.equal(filters.find(button => button.getAttribute('data-ws-glossary-filter') === 'Серверная лаборатория').getAttribute('aria-pressed'), 'true', 'фильтр направления включился');
   assert.equal(filters[0].getAttribute('aria-pressed'), 'false', 'остальные фильтры сняты');

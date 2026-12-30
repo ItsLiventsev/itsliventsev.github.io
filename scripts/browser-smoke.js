@@ -38,7 +38,8 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
     await page.locator('.site-search-open').waitFor();
     assert(await noOverflow(page), overflowMsg('нет горизонтальной прокрутки на 390px'));
     assert((await page.locator('.hn-header').boundingBox()).height < 120, 'шапка компактна на мобильном');
-    assert.equal(await page.locator('.site-search-open').getAttribute('aria-label'), 'Поиск по сайту, Ctrl K');
+    assert.equal(await page.locator('.site-search-open').first().getAttribute('aria-keyshortcuts'), 'Control+K');
+    assert.match(await page.locator('.site-search-open').first().innerText(), /Поиск/);
 
     const beforeSearch = await page.evaluate(() => ({
       width: Math.round(document.documentElement.getBoundingClientRect().width),

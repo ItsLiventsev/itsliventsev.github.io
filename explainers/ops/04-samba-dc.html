@@ -13,9 +13,9 @@
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/home-v19.css?v=9c86b5ec">
-<link rel="stylesheet" href="/assets/explainers.css?v=568a99b9">
-<link rel="stylesheet" href="/assets/global-search.css?v=e9e81a0c">
+<link rel="stylesheet" href="/assets/home-v19.css?v=5737e7bd">
+<link rel="stylesheet" href="/assets/explainers.css?v=6153f7bf">
+<link rel="stylesheet" href="/assets/global-search.css?v=50a8cf49">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/explainers/ops/04-samba-dc.html">
   <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
@@ -39,21 +39,19 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"explainers","item":"https://itsliventsev.github.io/explainers.html"},{"@type":"ListItem","position":3,"name":"Samba DC · домен и учётные записи — теория","item":"https://itsliventsev.github.io/explainers/ops/04-samba-dc.html"}]}</script>
   <!-- SEO:AUTO:END -->
 </head>
-<body class="hn ex-page ex-tone--plum">
+<body class="hn ex-page ex-tone--plum" data-section="theory" data-page-id="explainers-ops-04-samba-dc">
 <a class="hn-skip" href="#content">перейти к содержанию</a>
 <header class="hn-header" data-hn-header>
   <div class="hn-wrap hn-header-inner">
     <div class="hn-brand-wrap">
+      <a class="hn-iconbtn hn-home" href="/" aria-label="Главная" title="Главная"><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#home"></use></svg></a>
       <a class="hn-brand" href="/" aria-label="itsliventsev — на главную"><span class="hn-brand-logo">itsliventsev</span></a>
-      <button class="btn btn--ghost btn--sm hn-about-btn" type="button" data-hn-brand-menu aria-expanded="false" aria-controls="hn-brand-panel" aria-haspopup="true">
-        О платформе
-        <svg class="hn-icon hn-brand-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg>
-      </button>
+      <button type="button" class="icon-btn site-search-open" data-site-search-open aria-keyshortcuts="Control+K" aria-expanded="false" title="Поиск по сайту (Ctrl+K)"><svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span class="site-search-open-label">Поиск</span><kbd class="site-search-open-kbd">⌘K</kbd></button>
+      <button class="btn btn--ghost btn--sm hn-about-btn" type="button" data-hn-brand-menu aria-expanded="false" aria-controls="hn-brand-panel" aria-haspopup="true">О платформе<svg class="hn-icon hn-brand-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg></button>
       <div class="hn-brand-panel" id="hn-brand-panel" data-hn-brand-panel hidden>
         <p class="hn-brand-panel-caption">о платформе</p>
         <a class="hn-brand-card" href="/formulyar/">
           <span class="hn-brand-card-logo"><i class="hn-brand-its">its</i><b>formulyar</b></span>
-          <span class="hn-badge hn-badge--new">новое</span>
           <span class="hn-brand-card-desc">Документы практики в одном HTML-файле — офлайн, без регистрации.</span>
         </a>
         <nav class="hn-brand-links" aria-label="О платформе">
@@ -61,6 +59,7 @@
           <a href="/about.html">О себе</a>
           <a href="/teachers.html">Преподавателям</a>
           <a href="/faq.html">Вопросы и ответы</a>
+          <a href="/archive.html">Архив</a>
           <a href="/sitemap.html">Карта сайта</a>
         </nav>
       </div>
@@ -68,6 +67,7 @@
     <nav class="hn-nav" aria-label="Разделы сайта">
       <a href="/stands/index.html">Практика</a>
       <a href="/explainers/index.html" aria-current="true">Теория</a>
+      <a href="/articles.html">Материалы</a>
       <a href="/projects.html">Проекты</a>
       <a href="/feed.html">Лента</a>
     </nav>
@@ -83,20 +83,35 @@
     </div>
   </div>
   <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
-    <a href="/stands/index.html">Практика <span aria-hidden="true">→</span></a>
-    <a href="/explainers/index.html" aria-current="true">Теория <span aria-hidden="true">→</span></a>
-    <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
-    <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    <button type="button" class="icon-btn site-search-open hn-mobile-search" data-site-search-open><svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span class="site-search-open-label">Поиск по сайту</span></button>
+    <div class="hn-mobile-group" role="group" aria-label="Учиться">
+      <p class="hn-mobile-group-title">Учиться</p>
+      <a href="/stands/index.html">Практика <span aria-hidden="true">→</span></a>
+      <a href="/explainers/index.html" aria-current="true">Теория</a>
+      <a href="/stands/glossary.html">Словарь <span aria-hidden="true">→</span></a>
+      <a href="/stands/methodology.html">Как учиться <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hn-mobile-group" role="group" aria-label="Библиотека">
+      <p class="hn-mobile-group-title">Библиотека</p>
+      <a href="/articles.html">Материалы <span aria-hidden="true">→</span></a>
+      <a href="/archive.html">Архив <span aria-hidden="true">→</span></a>
+      <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hn-mobile-group" role="group" aria-label="Ещё">
+      <p class="hn-mobile-group-title">Ещё</p>
+      <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
+      <a href="/teachers.html">Преподавателям <span aria-hidden="true">→</span></a>
+      <a href="/about.html">О себе <span aria-hidden="true">→</span></a>
+      <a href="/faq.html">Вопросы и ответы <span aria-hidden="true">→</span></a>
+      <a href="/sitemap.html">Карта сайта <span aria-hidden="true">→</span></a>
+    </div>
     <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
-      <a href="/formulyar/">itsformulyar <span class="hn-new">новое</span></a>
-      <a href="/stands/methodology.html">Как учиться</a>
-      <a href="/archive.html">Архив</a>
-      <a href="/faq.html">Вопросы и ответы</a>
-      <a href="/about.html">О себе</a>
+      <a href="/formulyar/">itsformulyar</a>
     </div>
     <a class="btn btn--primary hn-mobile-cta" href="/stands/index.html#universes">Начать учиться</a>
   </nav>
-</header>
+
+    <noscript><nav class="hn-noscript-nav" aria-label="Разделы сайта без JavaScript"><a href="/stands/index.html">Практика</a> · <a href="/explainers/index.html">Теория</a> · <a href="/articles.html">Материалы</a> · <a href="/projects.html">Проекты</a> · <a href="/feed.html">Лента</a> · <a href="/sitemap.html">Карта сайта</a></nav></noscript></header>
 <main id="content" data-ex-topic="ops-04-samba-dc" data-ex-title="Samba DC · домен и учётные записи">
   <div class="ex-readbar" aria-hidden="true"><i data-ex-progress></i></div>
   <section class="ex-hero ex-tone--plum hn-band--surface" id="top" aria-labelledby="ex-title">
@@ -105,7 +120,7 @@
     <p class="hn-badge"><i aria-hidden="true"></i>теория · Серверная лаборатория · 02 Сделать</p>
     <h1 class="ex-title" id="ex-title">Samba DC · домен и учётные записи — теория</h1>
     <p class="ex-lede">Разворачивать AD-совместимый домен на Linux. Это ядро доменной инфраструктуры — «Альт Домен».</p>
-    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>≈ 6 мин чтения</li><li>в программе — 3 ч</li><li>8 источников</li></ul>
+    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>≈ 6 мин чтения</li><li>в программе — 3 ч</li><li>8 источников</li><li>проверено: декабрь 2026</li></ul>
   </div>
 </section>
   <section class="ex-section" aria-label="Материал темы">
@@ -121,17 +136,17 @@
       <div class="ex-theory-main">
 <section class="hn-panel ex-panel ex-panel--goal" id="why" aria-labelledby="h-why">
   <h2 class="ex-panel-title" id="h-why">Зачем</h2>
-  <div class="ex-prose"><p>Разворачивать AD-совместимый домен на Linux. Это ядро доменной инфраструктуры — «Альт Домен».</p></div>
+  <div class="ex-prose prose"><p>Разворачивать AD-совместимый домен на Linux. Это ядро доменной инфраструктуры — «Альт Домен».</p></div>
 </section>
 <section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
   <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
-  <div class="ex-prose"><p>История Samba началась в <span class="ex-mark">1991</span>–<span class="ex-mark">1992</span> годах, когда Эндрю Триджелл (Andrew Tridgell), аспирант Австралийского национального университета, написал утилиту для доступа к файлам с Unix-машин из PC-клиентов — по сути, разобрал протокол SMB (Server Message Block) методом обратной разработки. Имя «Samba» проект получил позже; в <span class="ex-mark">1994</span> году вышла версия 1.0, в <span class="ex-mark">1999</span>-м — 2.0 с поддержкой доменов Windows NT. Главная задача Samba все эти годы — совместимость: Windows-клиент должен видеть Linux-сервер как родной файловый сервер.</p>
+  <div class="ex-prose prose"><p>История Samba началась в <span class="ex-mark">1991</span>–<span class="ex-mark">1992</span> годах, когда Эндрю Триджелл (Andrew Tridgell), аспирант Австралийского национального университета, написал утилиту для доступа к файлам с Unix-машин из PC-клиентов — по сути, разобрал протокол SMB (Server Message Block) методом обратной разработки. Имя «Samba» проект получил позже; в <span class="ex-mark">1994</span> году вышла версия 1.0, в <span class="ex-mark">1999</span>-м — 2.0 с поддержкой доменов Windows NT. Главная задача Samba все эти годы — совместимость: Windows-клиент должен видеть Linux-сервер как родной файловый сервер.</p>
 <p>Поворотным стал Samba 4.0: разработка началась в <span class="ex-mark">2005</span> году (руководитель AD-направления — Эндрю Бартлетт, Andrew Bartlett), а первый стабильный релиз четвёртой ветки вышел 11 декабря <span class="ex-mark">2012</span> года. В Samba 4.0 впервые появилась полноценная реализация контроллера домена Active Directory: собственный KDC Kerberos, LDAP-сервер, DNS-сервер и репликация. Kerberos, на котором держится домен, появился ещё раньше — в MIT в <span class="ex-mark">1980</span>-х годах, версия 5 описана в <span class="ex-mark">RFC 4120</span> (<span class="ex-mark">2005</span>). LDAP вырос из стандарта X.500 и описан в <span class="ex-mark">RFC 4511</span> (<span class="ex-mark">2006</span>). Samba 4 объединила всё это в один пакет <code>samba-dc</code> и открыла дорогу доменам на Linux — в том числе «Альт Домену» в российских организациях.</p>
 <p>Проблему Samba решает простую и дорогую: домен Active Directory без покупки Windows Server. Клиенты Windows присоединяются к такому домену штатно, вводят логин/пароль в одном месте, получают групповые политики и файловые права.</p></div>
 </section>
 <section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
   <h2 class="ex-panel-title" id="h-definition">Определение</h2>
-  <div class="ex-prose"><p>Samba (подсистема <code>samba-dc</code>) поднимает Windows-совместимый домен AD: базу данных (SAM/LDAP), Kerberos KDC, DNS-зону, сервисы <code>smbd</code>, <code>winbind</code>, <code>nmbd</code>, <code>krb5-kdc</code>. Realm (область Kerberos) — DNS-имя домена, заглавными буквами; домен (workgroup) — короткое имя, обычно в верхнем регистре. Стандартный AD-порт-набор: 53 (DNS), 88 (Kerberos), 389 (LDAP), 445 (SMB).</p>
+  <div class="ex-prose prose"><p>Samba (подсистема <code>samba-dc</code>) поднимает Windows-совместимый домен AD: базу данных (SAM/LDAP), Kerberos KDC, DNS-зону, сервисы <code>smbd</code>, <code>winbind</code>, <code>nmbd</code>, <code>krb5-kdc</code>. Realm (область Kerberos) — DNS-имя домена, заглавными буквами; домен (workgroup) — короткое имя, обычно в верхнем регистре. Стандартный AD-порт-набор: 53 (DNS), 88 (Kerberos), 389 (LDAP), 445 (SMB).</p>
 <p>Разберём, что именно хранит контроллер. Каталог <code>sam.ldb</code> (формат LDB, надстройка над LDAP-данными) содержит объекты: пользователей, группы, компьютеры, подразделения, политики; он же служит хранилищем LDAP и SAM. <strong>KDC</strong> (Key Distribution Center) выдаёт билеты Kerberos — «удостоверения» для входа на клиентов и обращения к службам. <strong>DNS-зона</strong> домена нужна Kerberos и клиентам, чтобы находить DC по SRV-записям вида <code>_ldap._tcp.dc._msdcs.test.alt</code>. Служба <code>smbd</code> отвечает за SMB (файлы и печать), встроенный DNS — за разрешение имён, а <code>samba-tool</code> — единая утилита администрирования (пользователи, группы, домен, репликация, FSMO-роли).</p>
 <p>Границы: Samba DC — это не Windows Server, но совместимый с AD контроллер. Часть возможностей Windows (например, некоторые расширения схемы, специфические GPO) может работать не в полном объёме — перед внедрением проверяется сценарий. Для Серверной лаборатории выбираем <code>--dns-backend=SAMBA_INTERNAL</code> (встроенный DNS), чтобы не ставить BIND, и <code>--use-rfc2307</code>, чтобы хранить в LDAP атрибуты Unix (UID/GID) — это пригодится для NFS (Работа 08) и единого входа.</p></div>
 </section>
@@ -139,18 +154,18 @@
   <p class="ex-eyebrow">микропроверка</p>
   <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="запуск provision: realm/domain/adminpass/dns" id="q-0">
   <p class="ex-quiz-q">Выберите верное определение: «Provision».</p>
-  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="kinit administrator + klist выдают билет">kinit administrator + klist выдают билет</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="53/88/389/445 слушаются">53/88/389/445 слушаются</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="Kerberos требует синхронизации (&lt; 5 мин)">Kerberos требует синхронизации (&lt; 5 мин)</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="запуск provision: realm/domain/adminpass/dns">запуск provision: realm/domain/adminpass/dns</button></div>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="kinit administrator + klist выдают билет">kinit administrator + klist выдают билет</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="53/88/389/445 слушаются">53/88/389/445 слушаются</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="Kerberos требует синхронизации (&lt; 5 мин)">Kerberos требует синхронизации (&lt; 5 мин)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="запуск provision: realm/domain/adminpass/dns">запуск provision: realm/domain/adminpass/dns</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
   <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>запуск provision: realm/domain/adminpass/dns</p></details>
 </div>
 </div>
 <section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
   <h2 class="ex-panel-title" id="h-people">Ключевые люди / стандарты</h2>
-  <div class="ex-prose"><ul class="ex-list"><li>Эндрю Триджелл (Andrew Tridgell) — основатель проекта Samba (<span class="ex-mark">1992</span>), автор первоначальной реализации SMB-сервера.</li><li>Samba Team — сообщество разработчиков; Джереми Эллисон (Jeremy Allison) — один из ключевых разработчиков; Эндрю Бартлетт (Andrew Bartlett) — руководитель разработки Samba AD DC; Стефан Метцмахер (Stefan Metzmacher) — один из ведущих авторов Samba 4.</li><li>MIT (Массачусетский технологический институт) — создатели Kerberos (<span class="ex-mark">1980</span>-е); <span class="ex-mark">RFC 4120</span> (<span class="ex-mark">2005</span>) — Kerberos V5; <span class="ex-mark">RFC 4511</span> (<span class="ex-mark">2006</span>) — LDAP.</li><li>Samba 4.0 (11 декабря <span class="ex-mark">2012</span>) — первый стабильный AD DC; Samba Team, документация smb.conf / samba-tool.</li></ul></div>
+  <div class="ex-prose prose"><ul class="ex-list"><li>Эндрю Триджелл (Andrew Tridgell) — основатель проекта Samba (<span class="ex-mark">1992</span>), автор первоначальной реализации SMB-сервера.</li><li>Samba Team — сообщество разработчиков; Джереми Эллисон (Jeremy Allison) — один из ключевых разработчиков; Эндрю Бартлетт (Andrew Bartlett) — руководитель разработки Samba AD DC; Стефан Метцмахер (Stefan Metzmacher) — один из ведущих авторов Samba 4.</li><li>MIT (Массачусетский технологический институт) — создатели Kerberos (<span class="ex-mark">1980</span>-е); <span class="ex-mark">RFC 4120</span> (<span class="ex-mark">2005</span>) — Kerberos V5; <span class="ex-mark">RFC 4511</span> (<span class="ex-mark">2006</span>) — LDAP.</li><li>Samba 4.0 (11 декабря <span class="ex-mark">2012</span>) — первый стабильный AD DC; Samba Team, документация smb.conf / samba-tool.</li></ul></div>
 </section>
 <section class="hn-panel ex-panel" id="how" aria-labelledby="h-how">
   <h2 class="ex-panel-title" id="h-how">Как работает (создание домена)</h2>
-  <div class="ex-prose"><ol class="ex-list ex-list--num"><li><strong>[КРИТИЧНО] Удалить <code>/etc/samba/smb.conf</code></strong> (иначе provision упадёт). Почему: <code>samba-tool domain provision</code> ожидает «чистую» конфигурацию; существующий файл с параметрами файлового сервера (или заглушка из дистрибутива) приводит к FATAL-ошибке.</li><li>Установить пакеты <code>task-samba-dc</code> / <code>samba-dc</code>; заодно <code>tzdata</code> (часовой пояс) и <code>chrony</code>/<code>systemd-timesyncd</code> для синхронизации времени.</li><li>Запустить provision:</li></ol>
+  <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li><strong>[КРИТИЧНО] Удалить <code>/etc/samba/smb.conf</code></strong> (иначе provision упадёт). Почему: <code>samba-tool domain provision</code> ожидает «чистую» конфигурацию; существующий файл с параметрами файлового сервера (или заглушка из дистрибутива) приводит к FATAL-ошибке.</li><li>Установить пакеты <code>task-samba-dc</code> / <code>samba-dc</code>; заодно <code>tzdata</code> (часовой пояс) и <code>chrony</code>/<code>systemd-timesyncd</code> для синхронизации времени.</li><li>Запустить provision:</li></ol>
 <pre class="ex-code" tabindex="0"><code>samba-tool domain provision \
   --realm=TEST.ALT \
   --domain=TEST \
@@ -166,30 +181,30 @@
   <p class="ex-eyebrow">микропроверка</p>
   <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="53/88/389/445 слушаются" id="q-1">
   <p class="ex-quiz-q">Как в этой теме раскрывается «Порты»?</p>
-  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="Kerberos требует синхронизации (&lt; 5 мин)">Kerberos требует синхронизации (&lt; 5 мин)</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="host -t SRV _ldap._tcp.&lt;realm&gt; отвечает с 127.0.0.1">host -t SRV _ldap._tcp.&lt;realm&gt; отвечает с 127.0.0.1</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="53/88/389/445 слушаются">53/88/389/445 слушаются</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="запуск provision: realm/domain/adminpass/dns">запуск provision: realm/domain/adminpass/dns</button></div>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="Kerberos требует синхронизации (&lt; 5 мин)">Kerberos требует синхронизации (&lt; 5 мин)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="host -t SRV _ldap._tcp.&lt;realm&gt; отвечает с 127.0.0.1">host -t SRV _ldap._tcp.&lt;realm&gt; отвечает с 127.0.0.1</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="53/88/389/445 слушаются">53/88/389/445 слушаются</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="запуск provision: realm/domain/adminpass/dns">запуск provision: realm/domain/adminpass/dns</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
   <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>53/88/389/445 слушаются</p></details>
 </div>
 </div>
 <section class="hn-panel ex-panel" id="formulas" aria-labelledby="h-formulas">
   <h2 class="ex-panel-title" id="h-formulas">Числа и ориентиры</h2>
-  <div class="ex-prose"><ul class="ex-list"><li>Порты: 53 (DNS), 88 (Kerberos), 389 (LDAP), 445 (SMB), 135 (RPC), 464 (kpasswd)</li><li>Provision: ~40 секунд; минимальный домен — 1 DC + 1 клиент</li><li>Допуск Kerberos по времени: 5 минут (практический ориентир — &lt; 1 секунды)</li><li>Пароль администратора: ≥8 символов, 3 из 4 классов; лучше 14+ символов</li></ul></div>
+  <div class="ex-prose prose"><ul class="ex-list"><li>Порты: 53 (DNS), 88 (Kerberos), 389 (LDAP), 445 (SMB), 135 (RPC), 464 (kpasswd)</li><li>Provision: ~40 секунд; минимальный домен — 1 DC + 1 клиент</li><li>Допуск Kerberos по времени: 5 минут (практический ориентир — &lt; 1 секунды)</li><li>Пароль администратора: ≥8 символов, 3 из 4 классов; лучше 14+ символов</li></ul></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
   <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
-  <div class="ex-prose"><ol class="ex-list ex-list--num"><li>Не удалён старый smb.conf — provision падает «FATAL»</li><li>Realm в нижнем регистре — Kerberos не стартует</li><li>systemd-resolved занимает порт 53 — Internal DNS не работает</li><li>Внешний DNS не переадресован (<code>--option=&quot;dns forwarder=...&quot;</code>)</li><li>Забыли установить krb5-user с нужным realm до provision</li></ol></div>
+  <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li>Не удалён старый smb.conf — provision падает «FATAL»</li><li>Realm в нижнем регистре — Kerberos не стартует</li><li>systemd-resolved занимает порт 53 — Internal DNS не работает</li><li>Внешний DNS не переадресован (<code>--option=&quot;dns forwarder=...&quot;</code>)</li><li>Забыли установить krb5-user с нужным realm до provision</li></ol></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--example" id="example" aria-labelledby="h-example">
   <h2 class="ex-panel-title" id="h-example">Worked example</h2>
-  <div class="ex-prose"><p>Сервер DC-01, realm <code>TEST.ALT</code>, domain <code>TEST</code>. Provision за ~40 секунд. Результат: <code>samba-tool domain info</code> показывает realm TEST.ALT, domain TEST, master backend SAMBA_INTERNAL. Resolver на DC-01 → 127.0.0.1, forwarder 8.8.8.8. Клиент: <code>net ads join -U Administrator</code> → «Joined».</p></div>
+  <div class="ex-prose prose"><p>Сервер DC-01, realm <code>TEST.ALT</code>, domain <code>TEST</code>. Provision за ~40 секунд. Результат: <code>samba-tool domain info</code> показывает realm TEST.ALT, domain TEST, master backend SAMBA_INTERNAL. Resolver на DC-01 → 127.0.0.1, forwarder 8.8.8.8. Клиент: <code>net ads join -U Administrator</code> → «Joined».</p></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--sources" id="sources" aria-labelledby="h-sources">
   <h2 class="ex-panel-title" id="h-sources">Источники</h2>
-  <div class="ex-prose"><ol class="ex-list ex-list--num"><li><a href="https://docs.altlinux.org/ru-RU/alt-server/11.1/html/alt-server/sambadc-manual.html" target="_blank" rel="noopener noreferrer">docs.altlinux.org — Samba DC manual</a></li><li><a href="https://www.dmosk.ru/miniinstruktions.php?mini=samba-dc" target="_blank" rel="noopener noreferrer">dmosk.ru — provisioning</a></li><li><a href="https://itfresh.ru/articles/samba-ad-dc-linux-domain.html" target="_blank" rel="noopener noreferrer">itfresh.ru — Samba AD DC</a></li><li><a href="https://wiki.samba.org/index.php/Setting_up_Samba_as_an_Active_Directory_Domain_Controller" target="_blank" rel="noopener noreferrer">Samba Wiki — Setting up Samba as an Active Directory Domain Controller</a></li><li><a href="https://www.samba.org/samba/docs/current/man-html/samba-tool.8.html" target="_blank" rel="noopener noreferrer">samba.org — справочник man-страниц Samba (samba-tool)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc4120" target="_blank" rel="noopener noreferrer"><span class="ex-mark">RFC 4120</span> — Kerberos V5</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc4511" target="_blank" rel="noopener noreferrer"><span class="ex-mark">RFC 4511</span> — LDAP</a></li><li><a href="https://en.wikipedia.org/wiki/Samba_(software)" target="_blank" rel="noopener noreferrer">Википедия — Samba</a> — история и версии</li></ol></div>
+  <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li><a href="https://docs.altlinux.org/ru-RU/alt-server/11.1/html/alt-server/sambadc-manual.html" target="_blank" rel="noopener noreferrer">docs.altlinux.org — Samba DC manual</a></li><li><a href="https://www.dmosk.ru/miniinstruktions.php?mini=samba-dc" target="_blank" rel="noopener noreferrer">dmosk.ru — provisioning</a></li><li><a href="https://itfresh.ru/articles/samba-ad-dc-linux-domain.html" target="_blank" rel="noopener noreferrer">itfresh.ru — Samba AD DC</a></li><li><a href="https://wiki.samba.org/index.php/Setting_up_Samba_as_an_Active_Directory_Domain_Controller" target="_blank" rel="noopener noreferrer">Samba Wiki — Setting up Samba as an Active Directory Domain Controller</a></li><li><a href="https://www.samba.org/samba/docs/current/man-html/samba-tool.8.html" target="_blank" rel="noopener noreferrer">samba.org — справочник man-страниц Samba (samba-tool)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc4120" target="_blank" rel="noopener noreferrer"><span class="ex-mark">RFC 4120</span> — Kerberos V5</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc4511" target="_blank" rel="noopener noreferrer"><span class="ex-mark">RFC 4511</span> — LDAP</a></li><li><a href="https://en.wikipedia.org/wiki/Samba_(software)" target="_blank" rel="noopener noreferrer">Википедия — Samba</a> — история и версии</li></ol></div>
 </section>
 <section class="hn-panel ex-panel" id="check-table" aria-labelledby="h-check-table">
   <h2 class="ex-panel-title" id="h-check-table">Проверочная таблица</h2>
-  <div class="ex-prose"><div class="ex-table-wrap"><table class="ex-table"><thead><tr><th scope="col">Шаг</th><th scope="col">Что проверяется</th></tr></thead><tbody><tr><td>Provision</td><td>запуск provision: realm/domain/adminpass/dns</td></tr><tr><td>Порты</td><td>53/88/389/445 слушаются</td></tr><tr><td>Время</td><td>Kerberos требует синхронизации (&lt; 5 мин)</td></tr><tr><td>DNS</td><td><code>host -t SRV _ldap._tcp.&lt;realm&gt;</code> отвечает с 127.0.0.1</td></tr><tr><td>Kerberos</td><td><code>kinit administrator</code> + <code>klist</code> выдают билет</td></tr></tbody></table></div></div>
+  <div class="ex-prose prose"><div class="ex-table-wrap"><table class="ex-table"><thead><tr><th scope="col">Шаг</th><th scope="col">Что проверяется</th></tr></thead><tbody><tr><td>Provision</td><td>запуск provision: realm/domain/adminpass/dns</td></tr><tr><td>Порты</td><td>53/88/389/445 слушаются</td></tr><tr><td>Время</td><td>Kerberos требует синхронизации (&lt; 5 мин)</td></tr><tr><td>DNS</td><td><code>host -t SRV _ldap._tcp.&lt;realm&gt;</code> отвечает с 127.0.0.1</td></tr><tr><td>Kerberos</td><td><code>kinit administrator</code> + <code>klist</code> выдают билет</td></tr></tbody></table></div></div>
 </section>
 <section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">
   <p class="ex-eyebrow">закрепление</p>
@@ -199,13 +214,13 @@
   <h3 class="ex-subhead">Проверьте себя</h3>
   <div class="ex-quiz"><div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="Kerberos требует синхронизации (&lt; 5 мин)" id="q-100">
   <p class="ex-quiz-q">Как в этой теме раскрывается «Время»?</p>
-  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="53/88/389/445 слушаются">53/88/389/445 слушаются</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="Kerberos требует синхронизации (&lt; 5 мин)">Kerberos требует синхронизации (&lt; 5 мин)</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="host -t SRV _ldap._tcp.&lt;realm&gt; отвечает с 127.0.0.1">host -t SRV _ldap._tcp.&lt;realm&gt; отвечает с 127.0.0.1</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="kinit administrator + klist выдают билет">kinit administrator + klist выдают билет</button></div>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="53/88/389/445 слушаются">53/88/389/445 слушаются</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="Kerberos требует синхронизации (&lt; 5 мин)">Kerberos требует синхронизации (&lt; 5 мин)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="host -t SRV _ldap._tcp.&lt;realm&gt; отвечает с 127.0.0.1">host -t SRV _ldap._tcp.&lt;realm&gt; отвечает с 127.0.0.1</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="kinit administrator + klist выдают билет">kinit administrator + klist выдают билет</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
   <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>Kerberos требует синхронизации (&lt; 5 мин)</p></details>
 </div>
 <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="host -t SRV _ldap._tcp.&lt;realm&gt; отвечает с 127.0.0.1" id="q-101">
   <p class="ex-quiz-q">Выберите верное определение: «DNS».</p>
-  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="host -t SRV _ldap._tcp.&lt;realm&gt; отвечает с 127.0.0.1">host -t SRV _ldap._tcp.&lt;realm&gt; отвечает с 127.0.0.1</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="запуск provision: realm/domain/adminpass/dns">запуск provision: realm/domain/adminpass/dns</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="Kerberos требует синхронизации (&lt; 5 мин)">Kerberos требует синхронизации (&lt; 5 мин)</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="kinit administrator + klist выдают билет">kinit administrator + klist выдают билет</button></div>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="host -t SRV _ldap._tcp.&lt;realm&gt; отвечает с 127.0.0.1">host -t SRV _ldap._tcp.&lt;realm&gt; отвечает с 127.0.0.1</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="запуск provision: realm/domain/adminpass/dns">запуск provision: realm/domain/adminpass/dns</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="Kerberos требует синхронизации (&lt; 5 мин)">Kerberos требует синхронизации (&lt; 5 мин)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="kinit administrator + klist выдают билет">kinit administrator + klist выдают билет</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
   <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>host -t SRV _ldap._tcp.&lt;realm&gt; отвечает с 127.0.0.1</p></details>
 </div></div>
@@ -304,9 +319,9 @@
     </div>
   </div>
 </footer>
-<script src="/assets/home-v19.js?v=7c823435" defer></script>
+<script src="/assets/home-v19.js?v=0b4d8e41" defer></script>
 <script src="/assets/theory.js?v=1b625c19" defer></script>
 <script src="/assets/sw-register.js?v=8d40356e" defer></script>
-<script src="/assets/global-search.js?v=a7826ff5" defer></script>
+<script src="/assets/global-search.js?v=7b49dc49" defer></script>
 </body>
 </html>

@@ -13,13 +13,16 @@
 <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"><link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/course.css?v=5d91d13b">
+<link rel="stylesheet" href="/assets/course.css?v=22749592">
 <link rel="stylesheet" href="/assets/course-cabinet.css?v=cc454e31">
 <link rel="stylesheet" href="/assets/course-lab.css?v=67c71509">
 <link rel="stylesheet" href="/assets/course-editor.css?v=07a5977d">
-<link rel="stylesheet" href="/assets/course-widgets.css?v=aa080527">
-<link rel="stylesheet" href="/assets/home-v19.css?v=9c86b5ec">
-<link rel="stylesheet" href="/assets/global-search.css?v=e9e81a0c">
+<link rel="stylesheet" href="/assets/course-widgets.css?v=017ec301">
+<link rel="stylesheet" href="/assets/cabinet-widgets.css?v=8e4f99cd">
+<link rel="stylesheet" href="/assets/forms-dialogs.css?v=744a02ec">
+<link rel="stylesheet" href="/assets/workbench.css?v=c89472a1">
+<link rel="stylesheet" href="/assets/home-v19.css?v=5737e7bd">
+<link rel="stylesheet" href="/assets/global-search.css?v=50a8cf49">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/stands/lab-frr.html">
   <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
@@ -43,23 +46,21 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"практика","item":"https://itsliventsev.github.io/stands/index.html"},{"@type":"ListItem","position":3,"name":"Сетевая лаборатория","item":"https://itsliventsev.github.io/stands/setpolis.html"},{"@type":"ListItem","position":4,"name":"FRR на ALT Linux: RIP, OSPF и EIGRP","item":"https://itsliventsev.github.io/stands/lab-frr.html"}]}</script>
   <!-- SEO:AUTO:END -->
 </head>
-<body class="hn lab-page hn-tone--clay flat-scope">
+<body class="hn lab-page hn-tone--clay flat-scope" data-section="practice" data-page-id="stands-lab-frr">
 <a class="hn-skip" href="#main-content">перейти к содержанию</a>
 <noscript><div class="noscript-bar">JavaScript отключён: лабораторная работа открывается только с включённым JavaScript.</div></noscript>
 
 <header class="hn-header" data-hn-header>
   <div class="hn-wrap hn-header-inner">
-    <div class="hn-brand-wrap">
+        <div class="hn-brand-wrap">
+      <a class="hn-iconbtn hn-home" href="/" aria-label="Главная" title="Главная"><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#home"></use></svg></a>
       <a class="hn-brand" href="/" aria-label="itsliventsev — на главную"><span class="hn-brand-logo">itsliventsev</span></a>
-      <button class="btn btn--ghost btn--sm hn-about-btn" type="button" data-hn-brand-menu aria-expanded="false" aria-controls="hn-brand-panel" aria-haspopup="true">
-        О платформе
-        <svg class="hn-icon hn-brand-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg>
-      </button>
+      <button type="button" class="icon-btn site-search-open" data-site-search-open aria-keyshortcuts="Control+K" aria-expanded="false" title="Поиск по сайту (Ctrl+K)"><svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span class="site-search-open-label">Поиск</span><kbd class="site-search-open-kbd">⌘K</kbd></button>
+      <button class="btn btn--ghost btn--sm hn-about-btn" type="button" data-hn-brand-menu aria-expanded="false" aria-controls="hn-brand-panel" aria-haspopup="true">О платформе<svg class="hn-icon hn-brand-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg></button>
       <div class="hn-brand-panel" id="hn-brand-panel" data-hn-brand-panel hidden>
         <p class="hn-brand-panel-caption">о платформе</p>
         <a class="hn-brand-card" href="/formulyar/">
           <span class="hn-brand-card-logo"><i class="hn-brand-its">its</i><b>formulyar</b></span>
-          <span class="hn-badge hn-badge--new">новое</span>
           <span class="hn-brand-card-desc">Документы практики в одном HTML-файле — офлайн, без регистрации.</span>
         </a>
         <nav class="hn-brand-links" aria-label="О платформе">
@@ -67,6 +68,7 @@
           <a href="/about.html">О себе</a>
           <a href="/teachers.html">Преподавателям</a>
           <a href="/faq.html">Вопросы и ответы</a>
+          <a href="/archive.html">Архив</a>
           <a href="/sitemap.html">Карта сайта</a>
         </nav>
       </div>
@@ -74,6 +76,7 @@
     <nav class="hn-nav" aria-label="Разделы сайта">
       <a href="/stands/index.html" aria-current="true">Практика</a>
       <a href="/explainers/index.html">Теория</a>
+      <a href="/articles.html">Материалы</a>
       <a href="/projects.html">Проекты</a>
       <a href="/feed.html">Лента</a>
     </nav>
@@ -89,20 +92,35 @@
     </div>
   </div>
   <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
-    <a href="/stands/index.html" aria-current="true">Практика <span aria-hidden="true">→</span></a>
-    <a href="/explainers/index.html">Теория <span aria-hidden="true">→</span></a>
-    <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
-    <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    <button type="button" class="icon-btn site-search-open hn-mobile-search" data-site-search-open><svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span class="site-search-open-label">Поиск по сайту</span></button>
+    <div class="hn-mobile-group" role="group" aria-label="Учиться">
+      <p class="hn-mobile-group-title">Учиться</p>
+      <a href="/stands/index.html" aria-current="true">Практика</a>
+      <a href="/explainers/index.html">Теория <span aria-hidden="true">→</span></a>
+      <a href="/stands/glossary.html">Словарь <span aria-hidden="true">→</span></a>
+      <a href="/stands/methodology.html">Как учиться <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hn-mobile-group" role="group" aria-label="Библиотека">
+      <p class="hn-mobile-group-title">Библиотека</p>
+      <a href="/articles.html">Материалы <span aria-hidden="true">→</span></a>
+      <a href="/archive.html">Архив <span aria-hidden="true">→</span></a>
+      <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hn-mobile-group" role="group" aria-label="Ещё">
+      <p class="hn-mobile-group-title">Ещё</p>
+      <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
+      <a href="/teachers.html">Преподавателям <span aria-hidden="true">→</span></a>
+      <a href="/about.html">О себе <span aria-hidden="true">→</span></a>
+      <a href="/faq.html">Вопросы и ответы <span aria-hidden="true">→</span></a>
+      <a href="/sitemap.html">Карта сайта <span aria-hidden="true">→</span></a>
+    </div>
     <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
-      <a href="/formulyar/">itsformulyar <span class="hn-new">новое</span></a>
-      <a href="/stands/methodology.html">Как учиться</a>
-      <a href="/archive.html">Архив</a>
-      <a href="/faq.html">Вопросы и ответы</a>
-      <a href="/about.html">О себе</a>
+      <a href="/formulyar/">itsformulyar</a>
     </div>
     <a class="btn btn--primary hn-mobile-cta" href="/stands/index.html#universes">Начать учиться</a>
   </nav>
-</header>
+
+    <noscript><nav class="hn-noscript-nav" aria-label="Разделы сайта без JavaScript"><a href="/stands/index.html">Практика</a> · <a href="/explainers/index.html">Теория</a> · <a href="/articles.html">Материалы</a> · <a href="/projects.html">Проекты</a> · <a href="/feed.html">Лента</a> · <a href="/sitemap.html">Карта сайта</a></nav></noscript></header>
 <nav class="hn-subnav" aria-label="Разделы направления"><div class="hn-wrap hn-subnav-inner"><a href="/stands/setpolis.html">Каталог</a><a href="/stands/league.html">Лига</a><a href="/stands/teams.html">Команды</a><a href="/stands/glossary.html">Словарь</a></div></nav>
 
 <main id="main-content">
@@ -230,9 +248,9 @@ router eigrp 100
 <script type="application/json" id="lab-data">{"id": "lab-frr", "title": "ALT Linux · динамическая маршрутизация во FRR (RIP, OSPF, EIGRP)", "sprint": 3, "sprintTitle": "Маршрут", "hours": "6 ч", "coins": "100", "mascot": "owl", "who": "сова Агата — теперь про алгоритмы Дейкстры", "lead": "FRR и его оболочка vtysh: динамические протоколы на Linux, синтаксис почти как у Cisco — сравните вживую.", "story": "Сеть подросла до шести маршрутизаторов, ручные маршруты уже никто не успевает поддерживать. Пора включить голову маршрутизаторам: пусть обмениваются маршрутами сами. На ALT для этого есть FR Routing — набор демонов с интерфейсом vtysh, который мигрировавшие с Cisco инженеры осваивают за вечер. Вы поднимете OSPF как основной протокол и посмотрите RIP и EIGRP на демо-топологии.", "theory": [{"h": "Зачем протоколы маршрутизации", "p": "Динамический протокол сам обнаруживает соседей, раздаёт префиксы и перестраивает маршруты при обрыве. RIP — простой и устаревший (хопы до 15), OSPF — стандарт компаний (зоны, метрики по пропускной способности), EIGRP — протокол Cisco, во FRR поддерживается совместимая реализация."}, {"h": "OSPF за 10 минут", "p": "Все роутеры одной зоны (area 0 — магистраль) обмениваются объявлениями о сетях, строят единый граф и считают кратчайшие пути. Минимальная настройка: router-id, включение протокола на интерфейсах через network или ip ospf area.", "code": "# apt-get install frr\n# systemctl enable --now frr\n# vtysh\nR1# configure terminal\nR1(config)# router ospf\nR1(config-router)# router-id 1.1.1.1\nR1(config-router)# network 10.0.1.0/24 area 0\nR1(config-router)# network 192.168.10.0/24 area 0\nR1# show ip ospf neighbor\nR1# show ip route ospf"}, {"h": "RIP и EIGRP в той же оболочке", "p": "vtysh повторяет логику IOS: режимы, контекст router, show-команды. Сравните синтаксис построчно — и вы больше не будете бояться чужого CLI.", "code": "router rip\n version 2\n network 10.0.0.0\n no shutdown\n!\nrouter eigrp 100\n address-family ipv4 unicast\n  network 10.0.0.0\n  autonomous-system 100"}], "commands": [{"cisco": "router ospf 1", "linux": "vtysh → router ospf", "what": "включить процесс OSPF"}, {"cisco": "network 10.0.0.0 0.255.255.255 area 0", "linux": "network 10.0.0.0/8 area 0", "what": "объявить интерфейсы в зону"}, {"cisco": "show ip ospf neighbor", "linux": "show ip ospf neighbor (vtysh)", "what": "соседство OSPF"}, {"cisco": "show ip protocols", "linux": "show ip protocols", "what": "запущенные протоколы"}, {"cisco": "router rip / version 2", "linux": "router rip ; version 2", "what": "запуск RIP"}, {"cisco": "router eigrp 100", "linux": "router eigrp 100 (FRR)", "what": "процесс EIGRP"}, {"cisco": "show ip route ospf", "linux": "show ip route ospf", "what": "маршруты, выученные протоколом"}], "tasks": [{"id": "t1", "text": "Установите FRR на три ALT-машины (или контейнера), включите демон и проверьте vtysh"}, {"id": "t2", "text": "Настройте IP-план топологии из трёх роутеров и двух ЛВС (используйте наработки статики)"}, {"id": "t3", "text": "Поднимите OSPF area 0 на всех интерфейсах, задайте router-id в формате X.X.X.X"}, {"id": "t4", "text": "Добейтесь состояния соседства Full: show ip ospf neighbor на каждом узле"}, {"id": "t5", "text": "Проверьте, что маршруты ЛВС появились автоматически: show ip route ospf и сквозной ping"}, {"id": "t6", "text": "Проведите аварию: погасите интерфейс между R1 и R2, зафиксируйте перестроение маршрута и время"}, {"id": "t7", "text": "На демо-топологии поднимите RIP v2, сравните таймеры и метрики с OSPF по show-командам"}, {"id": "t8", "text": "Включите EIGRP AS 100 на двух узлах, выгрузите конфигурацию и сделайте вывод о сходстве CLI с Cisco"}], "situational": {"text": "Групповой мозговой штурм: после замены маршрутизатора OSPF-соседство не поднимается, интерфейсы пингуются. Предложите не менее пяти причин (area mismatch, router-id дубль, пассивный интерфейс, firewall, таймеры/MTU, сеть не объявлена) и распределите проверки между участниками группы.", "deliverables": ["Общая доска причин и проверок (можно в текстовом виде)", "Протокол штурма: гипотеза → команда → результат", "Исправленная топология с соседствами Full"]}, "quiz": [{"q": "Что такое area 0 в OSPF?", "options": ["Нулевая зона без маршрутов", "Магистральная зона, через которую связаны остальные", "Зона для RIP", "Служебный VLAN"], "answer": 1, "explain": "Area 0 — магистраль OSPF, все прочие зоны примыкают к ней."}, {"q": "Какой инструмент ALT даёт CLI в стиле Cisco для FRR?", "options": ["nmtui", "vtysh", "iptables", "ethtool"], "answer": 1, "explain": "vtysh — объединённая оболочка демонов FRR с IOS-подобным синтаксисом."}, {"q": "Какое состояние OSPF-соседства означает полную синхронизацию?", "options": ["Init", "2-Way", "Full", "Down"], "answer": 2, "explain": "Full — базы состояния каналов синхронизированы, маршруты обменены."}, {"q": "Почему RIP считают устаревшим?", "options": ["Он не работает на Linux", "Ограничение 15 хопов, медленная сходимость, не учитывает полосу", "Он требует IPv6", "RIP шифрует трафик"], "answer": 1, "explain": "RIP прост, но масштабируется плохо: метрика — число транзитных узлов."}, {"q": "Что происходит с OSPF при обрыве линка?", "options": ["Маршруты исчезают навсегда", "Протокол распространяет обновление и строит обходной путь", "Нужно вручную переписать network", "Перезагружаются все роутеры"], "answer": 1, "explain": "В этом смысл динамической маршрутизации: автоматическая реакция на изменения топологии."}], "reflection": ["Какая show-команда стала вашей главной помощницей и почему?", "Что из IOS-синтаксиса во FRR совпало один в один, а что удивило?", "Как бы вы объяснили заказчику выгоду OSPF без термина «сходимость»?"]}</script>
 <script defer src="/assets/lab-kit.js?v=5a582c5a"></script>
 
-<script src="/assets/home-v19.js?v=7c823435" defer></script>
+<script src="/assets/home-v19.js?v=0b4d8e41" defer></script>
 <script src="/assets/lab-assistant.js?v=48258ca2" defer></script>
 <script src="/assets/sw-register.js?v=8d40356e" defer></script>
-<script src="/assets/global-search.js?v=a7826ff5" defer></script>
+<script src="/assets/global-search.js?v=7b49dc49" defer></script>
 </body>
 </html>

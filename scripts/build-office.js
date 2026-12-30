@@ -423,6 +423,9 @@ function shell(cfg, n) {
 <link rel="stylesheet" href="/assets/course-lab.css">
 <link rel="stylesheet" href="/assets/course-editor.css">
 <link rel="stylesheet" href="/assets/course-widgets.css">
+<link rel="stylesheet" href="/assets/cabinet-widgets.css">
+<link rel="stylesheet" href="/assets/forms-dialogs.css">
+<link rel="stylesheet" href="/assets/workbench.css">
 <link rel="stylesheet" href="/assets/home-v19.css">
 <link rel="stylesheet" href="/assets/global-search.css">
   <!-- SEO:AUTO:START -->

@@ -13,9 +13,9 @@
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/home-v19.css?v=9c86b5ec">
-<link rel="stylesheet" href="/assets/explainers.css?v=568a99b9">
-<link rel="stylesheet" href="/assets/global-search.css?v=e9e81a0c">
+<link rel="stylesheet" href="/assets/home-v19.css?v=5737e7bd">
+<link rel="stylesheet" href="/assets/explainers.css?v=6153f7bf">
+<link rel="stylesheet" href="/assets/global-search.css?v=50a8cf49">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/explainers/ops/05-windows-ad.html">
   <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
@@ -39,21 +39,19 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"explainers","item":"https://itsliventsev.github.io/explainers.html"},{"@type":"ListItem","position":3,"name":"Windows AD · подразделения и политики — теория","item":"https://itsliventsev.github.io/explainers/ops/05-windows-ad.html"}]}</script>
   <!-- SEO:AUTO:END -->
 </head>
-<body class="hn ex-page ex-tone--plum">
+<body class="hn ex-page ex-tone--plum" data-section="theory" data-page-id="explainers-ops-05-windows-ad">
 <a class="hn-skip" href="#content">перейти к содержанию</a>
 <header class="hn-header" data-hn-header>
   <div class="hn-wrap hn-header-inner">
     <div class="hn-brand-wrap">
+      <a class="hn-iconbtn hn-home" href="/" aria-label="Главная" title="Главная"><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#home"></use></svg></a>
       <a class="hn-brand" href="/" aria-label="itsliventsev — на главную"><span class="hn-brand-logo">itsliventsev</span></a>
-      <button class="btn btn--ghost btn--sm hn-about-btn" type="button" data-hn-brand-menu aria-expanded="false" aria-controls="hn-brand-panel" aria-haspopup="true">
-        О платформе
-        <svg class="hn-icon hn-brand-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg>
-      </button>
+      <button type="button" class="icon-btn site-search-open" data-site-search-open aria-keyshortcuts="Control+K" aria-expanded="false" title="Поиск по сайту (Ctrl+K)"><svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span class="site-search-open-label">Поиск</span><kbd class="site-search-open-kbd">⌘K</kbd></button>
+      <button class="btn btn--ghost btn--sm hn-about-btn" type="button" data-hn-brand-menu aria-expanded="false" aria-controls="hn-brand-panel" aria-haspopup="true">О платформе<svg class="hn-icon hn-brand-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg></button>
       <div class="hn-brand-panel" id="hn-brand-panel" data-hn-brand-panel hidden>
         <p class="hn-brand-panel-caption">о платформе</p>
         <a class="hn-brand-card" href="/formulyar/">
           <span class="hn-brand-card-logo"><i class="hn-brand-its">its</i><b>formulyar</b></span>
-          <span class="hn-badge hn-badge--new">новое</span>
           <span class="hn-brand-card-desc">Документы практики в одном HTML-файле — офлайн, без регистрации.</span>
         </a>
         <nav class="hn-brand-links" aria-label="О платформе">
@@ -61,6 +59,7 @@
           <a href="/about.html">О себе</a>
           <a href="/teachers.html">Преподавателям</a>
           <a href="/faq.html">Вопросы и ответы</a>
+          <a href="/archive.html">Архив</a>
           <a href="/sitemap.html">Карта сайта</a>
         </nav>
       </div>
@@ -68,6 +67,7 @@
     <nav class="hn-nav" aria-label="Разделы сайта">
       <a href="/stands/index.html">Практика</a>
       <a href="/explainers/index.html" aria-current="true">Теория</a>
+      <a href="/articles.html">Материалы</a>
       <a href="/projects.html">Проекты</a>
       <a href="/feed.html">Лента</a>
     </nav>
@@ -83,20 +83,35 @@
     </div>
   </div>
   <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
-    <a href="/stands/index.html">Практика <span aria-hidden="true">→</span></a>
-    <a href="/explainers/index.html" aria-current="true">Теория <span aria-hidden="true">→</span></a>
-    <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
-    <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    <button type="button" class="icon-btn site-search-open hn-mobile-search" data-site-search-open><svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span class="site-search-open-label">Поиск по сайту</span></button>
+    <div class="hn-mobile-group" role="group" aria-label="Учиться">
+      <p class="hn-mobile-group-title">Учиться</p>
+      <a href="/stands/index.html">Практика <span aria-hidden="true">→</span></a>
+      <a href="/explainers/index.html" aria-current="true">Теория</a>
+      <a href="/stands/glossary.html">Словарь <span aria-hidden="true">→</span></a>
+      <a href="/stands/methodology.html">Как учиться <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hn-mobile-group" role="group" aria-label="Библиотека">
+      <p class="hn-mobile-group-title">Библиотека</p>
+      <a href="/articles.html">Материалы <span aria-hidden="true">→</span></a>
+      <a href="/archive.html">Архив <span aria-hidden="true">→</span></a>
+      <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hn-mobile-group" role="group" aria-label="Ещё">
+      <p class="hn-mobile-group-title">Ещё</p>
+      <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
+      <a href="/teachers.html">Преподавателям <span aria-hidden="true">→</span></a>
+      <a href="/about.html">О себе <span aria-hidden="true">→</span></a>
+      <a href="/faq.html">Вопросы и ответы <span aria-hidden="true">→</span></a>
+      <a href="/sitemap.html">Карта сайта <span aria-hidden="true">→</span></a>
+    </div>
     <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
-      <a href="/formulyar/">itsformulyar <span class="hn-new">новое</span></a>
-      <a href="/stands/methodology.html">Как учиться</a>
-      <a href="/archive.html">Архив</a>
-      <a href="/faq.html">Вопросы и ответы</a>
-      <a href="/about.html">О себе</a>
+      <a href="/formulyar/">itsformulyar</a>
     </div>
     <a class="btn btn--primary hn-mobile-cta" href="/stands/index.html#universes">Начать учиться</a>
   </nav>
-</header>
+
+    <noscript><nav class="hn-noscript-nav" aria-label="Разделы сайта без JavaScript"><a href="/stands/index.html">Практика</a> · <a href="/explainers/index.html">Теория</a> · <a href="/articles.html">Материалы</a> · <a href="/projects.html">Проекты</a> · <a href="/feed.html">Лента</a> · <a href="/sitemap.html">Карта сайта</a></nav></noscript></header>
 <main id="content" data-ex-topic="ops-05-windows-ad" data-ex-title="Windows AD · подразделения и политики">
   <div class="ex-readbar" aria-hidden="true"><i data-ex-progress></i></div>
   <section class="ex-hero ex-tone--plum hn-band--surface" id="top" aria-labelledby="ex-title">
@@ -105,7 +120,7 @@
     <p class="hn-badge"><i aria-hidden="true"></i>теория · Серверная лаборатория · 02 Сделать</p>
     <h1 class="ex-title" id="ex-title">Windows AD · подразделения и политики — теория</h1>
     <p class="ex-lede">Управлять тысячами объектов и политиками через логические контейнеры (ОУ), а не вручную.</p>
-    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>≈ 7 мин чтения</li><li>в программе — 3 ч</li><li>8 источников</li></ul>
+    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>≈ 7 мин чтения</li><li>в программе — 3 ч</li><li>8 источников</li><li>проверено: декабрь 2026</li></ul>
   </div>
 </section>
   <section class="ex-section" aria-label="Материал темы">
@@ -121,17 +136,17 @@
       <div class="ex-theory-main">
 <section class="hn-panel ex-panel ex-panel--goal" id="why" aria-labelledby="h-why">
   <h2 class="ex-panel-title" id="h-why">Зачем</h2>
-  <div class="ex-prose"><p>Управлять тысячами объектов и политиками через логические контейнеры (ОУ), а не вручную.</p></div>
+  <div class="ex-prose prose"><p>Управлять тысячами объектов и политиками через логические контейнеры (ОУ), а не вручную.</p></div>
 </section>
 <section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
   <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
-  <div class="ex-prose"><p>До Active Directory в Windows были «домены NT»: плоское пространство имён, один основной контроллер (PDC) и резервные (BDC), а база учётных записей (SAM) синхронизировалась по собственному протоколу. Для небольших сетей этого хватало, но масштабирование и делегирование прав давались тяжело: объекты жили в одной плоской таблице, а общих политик на сотни машин не было.</p>
+  <div class="ex-prose prose"><p>До Active Directory в Windows были «домены NT»: плоское пространство имён, один основной контроллер (PDC) и резервные (BDC), а база учётных записей (SAM) синхронизировалась по собственному протоколу. Для небольших сетей этого хватало, но масштабирование и делегирование прав давались тяжело: объекты жили в одной плоской таблице, а общих политик на сотни машин не было.</p>
 <p>Active Directory появилась в <strong>Windows <span class="ex-mark">2000</span> Server</strong> (<span class="ex-mark">2000</span> год): Microsoft выбрала открытые стандарты — LDAP для каталога, Kerberos v5 для проверки подлинности, DNS для поиска контроллеров. Иерархия «лес → домен → подразделение (OU)» позволила делегировать администрирование и применять настройки ко всем компьютерам и пользователям сразу. Вместе с AD в Windows <span class="ex-mark">2000</span> появились <strong>групповые политики (GPO)</strong>: параметры реестра, безопасности, сценариев входа и установки ПО, которые клиент получает с контроллера. В Windows Server <span class="ex-mark">2003</span>/<span class="ex-mark">2008</span> рубрика расширилась: доменные функциональные уровни, RODC (<span class="ex-mark">2008</span>), корзина AD (<span class="ex-mark">2008</span> R2), «тонкие» политики паролей (<span class="ex-mark">2008</span>), а в <span class="ex-mark">2006</span> году вышла консоль <strong>GPMC</strong> (Group Policy Management Console), вошедшая в поставку с Windows Vista и Server <span class="ex-mark">2008</span>.</p>
 <p>Проблема, которую AD/GPO решают в Серверной лаборатории: не настраивать 100 компьютеров руками. Задал политику один раз на OU — и через ~1,5 часа она на всех машинах. Это же и главный риск: неверная политика на верхнем уровне мгновенно расходится по всему домену, поэтому тестировать и документировать привязки нужно до раскатки.</p></div>
 </section>
 <section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
   <h2 class="ex-panel-title" id="h-definition">Определение</h2>
-  <div class="ex-prose"><p>Подразделение (OU — Organizational Unit) — логический контейнер внутри домена/леса. В ОУ инкапсулируются объекты и привязываются политики. Групповая политика (GPO — Group Policy Object) — набор параметров (Computer Config / User Config), привязанный к ОУ/домену/сайту; наследие «политики сверху вниз». Контейнеры <code>CN=Users</code> и <code>CN=Computers</code> по умолчанию нельзя защитить политикой — для политик нужны ОУ. GPMC — официальная консоль управления (<code>gpmc.msc</code>).</p>
+  <div class="ex-prose prose"><p>Подразделение (OU — Organizational Unit) — логический контейнер внутри домена/леса. В ОУ инкапсулируются объекты и привязываются политики. Групповая политика (GPO — Group Policy Object) — набор параметров (Computer Config / User Config), привязанный к ОУ/домену/сайту; наследие «политики сверху вниз». Контейнеры <code>CN=Users</code> и <code>CN=Computers</code> по умолчанию нельзя защитить политикой — для политик нужны ОУ. GPMC — официальная консоль управления (<code>gpmc.msc</code>).</p>
 <p>Поясним устройство. AD — это иерархия: <strong>лес (forest)</strong> содержит один или несколько <strong>доменов</strong>, домен содержит <strong>OU</strong>, OU — объекты (пользователи, группы, компьютеры, принтеры). Имена объектов записываются в LDAP-формате: <code>CN=WS-07,OU=Buhgalteria,OU=Workstations,DC=corp,DC=contoso,DC=local</code> (CN — Common Name, DC — Domain Component). <strong>Схема (schema)</strong> определяет, какие атрибуты бывают у объектов; её изменение — редкая и необратимая операция. <strong>Глобальный каталог (Global Catalog, GC)</strong> — частичная копия всего леса для быстрого поиска.</p>
 <p>GPO состоит из двух частей: <strong>GPC</strong> (Group Policy Container) — объект в каталоге AD с метаданными и ссылками, и <strong>GPT</strong> (Group Policy Template) — папка с файлами в общем ресурсе <code>SYSVOL</code>, который реплицируется на все DC. Когда компьютер загружается или пользователь входит, клиент получает список применимых GPO от контроллера и применяет их в порядке <strong>LSDOU</strong>: Local → Site → Domain → OU (от локальной политики к самому близкому OU). Побеждает последняя настройка; <strong>наследование (inheritance)</strong> можно заблокировать (Block Inheritance) или, наоборот, принудительно включить (Enforced). Дополнительно работают <strong>фильтр безопасности</strong> (GPO применяется только к указанным группам) и <strong>WMI-фильтр</strong> (по условию, например, только к ноутбукам).</p></div>
 </section>
@@ -139,48 +154,48 @@
   <p class="ex-eyebrow">микропроверка</p>
   <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="подразделение в домене — New-ADOrganizationalUnit" id="q-0">
   <p class="ex-quiz-q">Какой смысл у термина «OU»?</p>
-  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="порядок применения политик — отчёты GPMC">порядок применения политик — отчёты GPMC</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="блокировка наследования / принудительное применение — GPMC">блокировка наследования / принудительное применение — GPMC</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="объект групповой политики — Get-GPO -All, gpresult /r">объект групповой политики — Get-GPO -All, gpresult /r</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="подразделение в домене — New-ADOrganizationalUnit">подразделение в домене — New-ADOrganizationalUnit</button></div>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="порядок применения политик — отчёты GPMC">порядок применения политик — отчёты GPMC</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="блокировка наследования / принудительное применение — GPMC">блокировка наследования / принудительное применение — GPMC</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="объект групповой политики — Get-GPO -All, gpresult /r">объект групповой политики — Get-GPO -All, gpresult /r</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="подразделение в домене — New-ADOrganizationalUnit">подразделение в домене — New-ADOrganizationalUnit</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
   <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>подразделение в домене — New-ADOrganizationalUnit</p></details>
 </div>
 </div>
 <section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
   <h2 class="ex-panel-title" id="h-people">Ключевые люди / стандарты</h2>
-  <div class="ex-prose"><ul class="ex-list"><li>Microsoft — разработчик Active Directory (Windows <span class="ex-mark">2000</span> Server, <span class="ex-mark">2000</span>) и GPMC (<span class="ex-mark">2006</span>, вошла в Windows Vista / Server <span class="ex-mark">2008</span>).</li><li>Active Directory Domain Services — служба каталога на базе LDAP (<span class="ex-mark">RFC 4511</span>) и Kerberos v5 (<span class="ex-mark">RFC 4120</span>); DNS — локатор контроллеров (SRV-записи).</li><li>FSMO-роли введены с AD в Windows <span class="ex-mark">2000</span>: 2 на лес и 3 на домен; команда <code>netdom query fsmo</code> — штатная проверка.</li><li>Групповые политики: <code>gpupdate</code>, <code>gpresult</code>, <code>GPMC (gpmc.msc)</code>; PowerShell-модуль GroupPolicy (командлеты <code>New-GPO</code>, <code>New-GPLink</code>, <code>Get-GPO</code>).</li></ul></div>
+  <div class="ex-prose prose"><ul class="ex-list"><li>Microsoft — разработчик Active Directory (Windows <span class="ex-mark">2000</span> Server, <span class="ex-mark">2000</span>) и GPMC (<span class="ex-mark">2006</span>, вошла в Windows Vista / Server <span class="ex-mark">2008</span>).</li><li>Active Directory Domain Services — служба каталога на базе LDAP (<span class="ex-mark">RFC 4511</span>) и Kerberos v5 (<span class="ex-mark">RFC 4120</span>); DNS — локатор контроллеров (SRV-записи).</li><li>FSMO-роли введены с AD в Windows <span class="ex-mark">2000</span>: 2 на лес и 3 на домен; команда <code>netdom query fsmo</code> — штатная проверка.</li><li>Групповые политики: <code>gpupdate</code>, <code>gpresult</code>, <code>GPMC (gpmc.msc)</code>; PowerShell-модуль GroupPolicy (командлеты <code>New-GPO</code>, <code>New-GPLink</code>, <code>Get-GPO</code>).</li></ul></div>
 </section>
 <section class="hn-panel ex-panel" id="how" aria-labelledby="h-how">
   <h2 class="ex-panel-title" id="h-how">Как работает</h2>
-  <div class="ex-prose"><ol class="ex-list ex-list--num"><li><strong>Создать ОУ</strong> на нужном уровне (например, <code>OU=Workstations</code>, <code>OU=Buhgalteria</code>). Почему не в <code>CN=Users</code>: дефолтные контейнеры — не OU, к ним нельзя привязать GPO. Команда PowerShell: <code>New-ADOrganizationalUnit -Name &quot;Workstations&quot; -Path &quot;DC=corp,DC=contoso,DC=local&quot;</code>, вложенный — <code>-Path &quot;...OU=Workstations,...&quot;</code>.</li><li><strong>Создать GPO «WS-Base»</strong> → привязать к ОУ: <code>New-GPO -Name &quot;WS-Base&quot;</code>; <code>New-GPLink -Name &quot;WS-Base&quot; -Target &quot;OU=Workstations,DC=corp,DC=contoso,DC=local&quot;</code>.</li><li><strong>Конфиг компьютера</strong>: настройки безопасности, ограничение установок, обновления. Computer Configuration применяется при загрузке (и фоново), User Configuration — при входе пользователя; разделение важно, потому что политики компьютера не зависят от того, кто вошёл.</li><li><strong>Проверить применение</strong>: <code>gpresult /r</code> или <code>gpupdate /force</code>. <code>gpresult /r</code> показывает, какие GPO применены к текущему пользователю/компьютеру, а <code>gpresult /h report.html</code> строит полный HTML-отчёт с победившими параметрами. <code>gpupdate /force</code> перечитывает политики немедленно (в обычном режиме клиент обновляет их каждые 90 минут со случайной задержкой 0–30 минут; DC — каждые 5 минут).</li><li><strong>Проверить наследование</strong> (GPMC: «Inherited» vs «Applied»): если GPO не видно в отчёте, ищите Block Inheritance на OU или Enforced на верхнем уровне; порядок LSDOU определяет, какая политика победит при конфликте.</li><li><strong>Записать в документацию</strong>: кому GPO применяется + негативный сценарий (блокировка наследования). Это пригодится при разборе инцидента и при изменении (Работа 15).</li><li><strong>FSMO-роли</strong>: <code>netdom query fsmo</code> выводит владельцев пяти ролей — Schema Master и Domain Naming Master (на лес), PDC Emulator, RID Master и Infrastructure Master (на домен). При выводе контроллера из строя роли передаются заранее (например, <code>Move-ADDirectoryServerOperationMasterRole</code>).</li></ol>
+  <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li><strong>Создать ОУ</strong> на нужном уровне (например, <code>OU=Workstations</code>, <code>OU=Buhgalteria</code>). Почему не в <code>CN=Users</code>: дефолтные контейнеры — не OU, к ним нельзя привязать GPO. Команда PowerShell: <code>New-ADOrganizationalUnit -Name &quot;Workstations&quot; -Path &quot;DC=corp,DC=contoso,DC=local&quot;</code>, вложенный — <code>-Path &quot;...OU=Workstations,...&quot;</code>.</li><li><strong>Создать GPO «WS-Base»</strong> → привязать к ОУ: <code>New-GPO -Name &quot;WS-Base&quot;</code>; <code>New-GPLink -Name &quot;WS-Base&quot; -Target &quot;OU=Workstations,DC=corp,DC=contoso,DC=local&quot;</code>.</li><li><strong>Конфиг компьютера</strong>: настройки безопасности, ограничение установок, обновления. Computer Configuration применяется при загрузке (и фоново), User Configuration — при входе пользователя; разделение важно, потому что политики компьютера не зависят от того, кто вошёл.</li><li><strong>Проверить применение</strong>: <code>gpresult /r</code> или <code>gpupdate /force</code>. <code>gpresult /r</code> показывает, какие GPO применены к текущему пользователю/компьютеру, а <code>gpresult /h report.html</code> строит полный HTML-отчёт с победившими параметрами. <code>gpupdate /force</code> перечитывает политики немедленно (в обычном режиме клиент обновляет их каждые 90 минут со случайной задержкой 0–30 минут; DC — каждые 5 минут).</li><li><strong>Проверить наследование</strong> (GPMC: «Inherited» vs «Applied»): если GPO не видно в отчёте, ищите Block Inheritance на OU или Enforced на верхнем уровне; порядок LSDOU определяет, какая политика победит при конфликте.</li><li><strong>Записать в документацию</strong>: кому GPO применяется + негативный сценарий (блокировка наследования). Это пригодится при разборе инцидента и при изменении (Работа 15).</li><li><strong>FSMO-роли</strong>: <code>netdom query fsmo</code> выводит владельцев пяти ролей — Schema Master и Domain Naming Master (на лес), PDC Emulator, RID Master и Infrastructure Master (на домен). При выводе контроллера из строя роли передаются заранее (например, <code>Move-ADDirectoryServerOperationMasterRole</code>).</li></ol>
 <p>Поясняющий пример: если <code>gpresult</code> на WS-02 показывает «WS-Base — Denied (Filtering: Security)», значит компьютер не входит в группу, на которую нацелен фильтр безопасности, либо GPO отключена на самом OU. Проверять нужно именно фильтрацию, а не перезагрузку.</p></div>
 </section>
 <div class="ex-microcheck">
   <p class="ex-eyebrow">микропроверка</p>
   <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="объект групповой политики — Get-GPO -All, gpresult /r" id="q-1">
   <p class="ex-quiz-q">Как в этой теме раскрывается «GPO»?</p>
-  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="объект групповой политики — Get-GPO -All, gpresult /r">объект групповой политики — Get-GPO -All, gpresult /r</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="5 ролей владения операциями — netdom query fsmo">5 ролей владения операциями — netdom query fsmo</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="порядок применения политик — отчёты GPMC">порядок применения политик — отчёты GPMC</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="подразделение в домене — New-ADOrganizationalUnit">подразделение в домене — New-ADOrganizationalUnit</button></div>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="объект групповой политики — Get-GPO -All, gpresult /r">объект групповой политики — Get-GPO -All, gpresult /r</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="5 ролей владения операциями — netdom query fsmo">5 ролей владения операциями — netdom query fsmo</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="порядок применения политик — отчёты GPMC">порядок применения политик — отчёты GPMC</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="подразделение в домене — New-ADOrganizationalUnit">подразделение в домене — New-ADOrganizationalUnit</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
   <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>объект групповой политики — Get-GPO -All, gpresult /r</p></details>
 </div>
 </div>
 <section class="hn-panel ex-panel" id="formulas" aria-labelledby="h-formulas">
   <h2 class="ex-panel-title" id="h-formulas">Формулы / числа</h2>
-  <div class="ex-prose"><ul class="ex-list"><li>FSMO-роли (5 шт.): 2 уровня леса (Schema Master, Domain Naming Master) + 3 уровня домена (PDC Emulator, RID Master, Infrastructure Master)</li><li>Проверка применение — <code>gpresult</code> exit code 0 = ok</li><li>Обновление политик: клиенты — каждые 90 мин (±0–30 мин), контроллеры домена — каждые 5 мин</li><li>Глубина дерева OU: практичный предел 4–6 уровней (глубже — сложнее делегирование и отчёты)</li></ul></div>
+  <div class="ex-prose prose"><ul class="ex-list"><li>FSMO-роли (5 шт.): 2 уровня леса (Schema Master, Domain Naming Master) + 3 уровня домена (PDC Emulator, RID Master, Infrastructure Master)</li><li>Проверка применение — <code>gpresult</code> exit code 0 = ok</li><li>Обновление политик: клиенты — каждые 90 мин (±0–30 мин), контроллеры домена — каждые 5 мин</li><li>Глубина дерева OU: практичный предел 4–6 уровней (глубже — сложнее делегирование и отчёты)</li></ul></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
   <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
-  <div class="ex-prose"><ol class="ex-list ex-list--num"><li>Привязка GPO к дефолтным контейнерам Users/Computers — не сработает</li><li>Слишком гранулярные GPO (десятки политик на ОУ)</li><li>Не проверили «Inherited» vs «Enforced» — политика «отменяется»</li><li>Без <code>gpupdate /force</code> — ожидание применения молча</li><li>Не зафиксировали FSMO-роли при изменении домена</li></ol></div>
+  <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li>Привязка GPO к дефолтным контейнерам Users/Computers — не сработает</li><li>Слишком гранулярные GPO (десятки политик на ОУ)</li><li>Не проверили «Inherited» vs «Enforced» — политика «отменяется»</li><li>Без <code>gpupdate /force</code> — ожидание применения молча</li><li>Не зафиксировали FSMO-роли при изменении домена</li></ol></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--example" id="example" aria-labelledby="h-example">
   <h2 class="ex-panel-title" id="h-example">Worked example</h2>
-  <div class="ex-prose"><p>Домен <code>corp.contoso.local</code>. Создана <code>OU=Workstations/Buhgalteria</code>. Привязана GPO «WS-Base» (ограничение по установке программ + автоматические обновления). <code>gpresult</code> в WS-07 → «Applied». Через WS-02 → «Not Applied» (политика не наследовалась из <code>OU=Groups</code>). Результат: политика работает у 32 машин.</p></div>
+  <div class="ex-prose prose"><p>Домен <code>corp.contoso.local</code>. Создана <code>OU=Workstations/Buhgalteria</code>. Привязана GPO «WS-Base» (ограничение по установке программ + автоматические обновления). <code>gpresult</code> в WS-07 → «Applied». Через WS-02 → «Not Applied» (политика не наследовалась из <code>OU=Groups</code>). Результат: политика работает у 32 машин.</p></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--sources" id="sources" aria-labelledby="h-sources">
   <h2 class="ex-panel-title" id="h-sources">Источники</h2>
-  <div class="ex-prose"><ol class="ex-list ex-list--num"><li><a href="https://itfresh.ru/articles/active-directory-administration-guide-2026.html" target="_blank" rel="noopener noreferrer">itfresh.ru — Active Directory administration guide <span class="ex-mark">2026</span></a></li><li><a href="https://winitpro.ru/index.php/2022/11/15/gpmc-upravlenie-gruppovymi-politikami-active-directory" target="_blank" rel="noopener noreferrer">winitpro.ru — GPMC</a></li><li><a href="https://winitpro.ru/index.php/2012/03/06/peredacha-rolej-fsmo" target="_blank" rel="noopener noreferrer">winitpro.ru — передача FSMO-ролей</a></li><li><a href="https://sysadminhub.ru/produkty-microsoft/windows-server/check-fsmo-roles" target="_blank" rel="noopener noreferrer">sysadminhub.ru — проверка FSMO</a></li><li><a href="https://learn.microsoft.com/ru-ru/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview" target="_blank" rel="noopener noreferrer">Microsoft Learn — Active Directory Domain Services overview</a></li><li><a href="https://learn.microsoft.com/ru-ru/windows-server/identity/ad-ds/manage/understand-fsmo-roles" target="_blank" rel="noopener noreferrer">Microsoft Learn — Understanding FSMO roles</a></li><li><a href="https://learn.microsoft.com/ru-ru/windows-server/administration/windows-commands/gpresult" target="_blank" rel="noopener noreferrer">Microsoft Learn — gpresult</a></li><li><a href="https://en.wikipedia.org/wiki/Active_Directory" target="_blank" rel="noopener noreferrer">Википедия — Active Directory</a></li></ol></div>
+  <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li><a href="https://itfresh.ru/articles/active-directory-administration-guide-2026.html" target="_blank" rel="noopener noreferrer">itfresh.ru — Active Directory administration guide <span class="ex-mark">2026</span></a></li><li><a href="https://winitpro.ru/index.php/2022/11/15/gpmc-upravlenie-gruppovymi-politikami-active-directory" target="_blank" rel="noopener noreferrer">winitpro.ru — GPMC</a></li><li><a href="https://winitpro.ru/index.php/2012/03/06/peredacha-rolej-fsmo" target="_blank" rel="noopener noreferrer">winitpro.ru — передача FSMO-ролей</a></li><li><a href="https://sysadminhub.ru/produkty-microsoft/windows-server/check-fsmo-roles" target="_blank" rel="noopener noreferrer">sysadminhub.ru — проверка FSMO</a></li><li><a href="https://learn.microsoft.com/ru-ru/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview" target="_blank" rel="noopener noreferrer">Microsoft Learn — Active Directory Domain Services overview</a></li><li><a href="https://learn.microsoft.com/ru-ru/windows-server/identity/ad-ds/manage/understand-fsmo-roles" target="_blank" rel="noopener noreferrer">Microsoft Learn — Understanding FSMO roles</a></li><li><a href="https://learn.microsoft.com/ru-ru/windows-server/administration/windows-commands/gpresult" target="_blank" rel="noopener noreferrer">Microsoft Learn — gpresult</a></li><li><a href="https://en.wikipedia.org/wiki/Active_Directory" target="_blank" rel="noopener noreferrer">Википедия — Active Directory</a></li></ol></div>
 </section>
 <section class="hn-panel ex-panel" id="check-table" aria-labelledby="h-check-table">
   <h2 class="ex-panel-title" id="h-check-table">Проверочная таблица</h2>
-  <div class="ex-prose"><div class="ex-table-wrap"><table class="ex-table"><thead><tr><th scope="col">Термин</th><th scope="col">Значение</th><th scope="col">Команда/проверка</th></tr></thead><tbody><tr><td>OU</td><td>подразделение в домене</td><td><code>New-ADOrganizationalUnit</code></td></tr><tr><td>GPO</td><td>объект групповой политики</td><td><code>Get-GPO -All</code>, <code>gpresult /r</code></td></tr><tr><td>LSDOU</td><td>порядок применения политик</td><td>отчёты GPMC</td></tr><tr><td>FSMO</td><td>5 ролей владения операциями</td><td><code>netdom query fsmo</code></td></tr><tr><td>Block/Enforced</td><td>блокировка наследования / принудительное применение</td><td>GPMC</td></tr></tbody></table></div></div>
+  <div class="ex-prose prose"><div class="ex-table-wrap"><table class="ex-table"><thead><tr><th scope="col">Термин</th><th scope="col">Значение</th><th scope="col">Команда/проверка</th></tr></thead><tbody><tr><td>OU</td><td>подразделение в домене</td><td><code>New-ADOrganizationalUnit</code></td></tr><tr><td>GPO</td><td>объект групповой политики</td><td><code>Get-GPO -All</code>, <code>gpresult /r</code></td></tr><tr><td>LSDOU</td><td>порядок применения политик</td><td>отчёты GPMC</td></tr><tr><td>FSMO</td><td>5 ролей владения операциями</td><td><code>netdom query fsmo</code></td></tr><tr><td>Block/Enforced</td><td>блокировка наследования / принудительное применение</td><td>GPMC</td></tr></tbody></table></div></div>
 </section>
 <section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">
   <p class="ex-eyebrow">закрепление</p>
@@ -190,13 +205,13 @@
   <h3 class="ex-subhead">Проверьте себя</h3>
   <div class="ex-quiz"><div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="порядок применения политик — отчёты GPMC" id="q-100">
   <p class="ex-quiz-q">Выберите верное определение: «LSDOU».</p>
-  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="блокировка наследования / принудительное применение — GPMC">блокировка наследования / принудительное применение — GPMC</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="порядок применения политик — отчёты GPMC">порядок применения политик — отчёты GPMC</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="объект групповой политики — Get-GPO -All, gpresult /r">объект групповой политики — Get-GPO -All, gpresult /r</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="5 ролей владения операциями — netdom query fsmo">5 ролей владения операциями — netdom query fsmo</button></div>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="блокировка наследования / принудительное применение — GPMC">блокировка наследования / принудительное применение — GPMC</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="порядок применения политик — отчёты GPMC">порядок применения политик — отчёты GPMC</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="объект групповой политики — Get-GPO -All, gpresult /r">объект групповой политики — Get-GPO -All, gpresult /r</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="5 ролей владения операциями — netdom query fsmo">5 ролей владения операциями — netdom query fsmo</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
   <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>порядок применения политик — отчёты GPMC</p></details>
 </div>
 <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="5 ролей владения операциями — netdom query fsmo" id="q-101">
   <p class="ex-quiz-q">Что означает «FSMO»?</p>
-  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="блокировка наследования / принудительное применение — GPMC">блокировка наследования / принудительное применение — GPMC</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="подразделение в домене — New-ADOrganizationalUnit">подразделение в домене — New-ADOrganizationalUnit</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="5 ролей владения операциями — netdom query fsmo">5 ролей владения операциями — netdom query fsmo</button><button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="порядок применения политик — отчёты GPMC">порядок применения политик — отчёты GPMC</button></div>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="блокировка наследования / принудительное применение — GPMC">блокировка наследования / принудительное применение — GPMC</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="подразделение в домене — New-ADOrganizationalUnit">подразделение в домене — New-ADOrganizationalUnit</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="5 ролей владения операциями — netdom query fsmo">5 ролей владения операциями — netdom query fsmo</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="порядок применения политик — отчёты GPMC">порядок применения политик — отчёты GPMC</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
   <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>5 ролей владения операциями — netdom query fsmo</p></details>
 </div></div>
@@ -295,9 +310,9 @@
     </div>
   </div>
 </footer>
-<script src="/assets/home-v19.js?v=7c823435" defer></script>
+<script src="/assets/home-v19.js?v=0b4d8e41" defer></script>
 <script src="/assets/theory.js?v=1b625c19" defer></script>
 <script src="/assets/sw-register.js?v=8d40356e" defer></script>
-<script src="/assets/global-search.js?v=a7826ff5" defer></script>
+<script src="/assets/global-search.js?v=7b49dc49" defer></script>
 </body>
 </html>

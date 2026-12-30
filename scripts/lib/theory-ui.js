@@ -147,7 +147,7 @@ function pageHero({ tone, crumbs, badge, title, lede, points = [], titleMark = '
 function quizItem(question, index) {
   const id = 'q-' + index;
   const options = question.options.map((option) =>
-    `<button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="${escAttr(option)}">${esc(option)}</button>`
+    `<button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="${escAttr(option)}">${esc(option)}</button>`
   ).join('');
   return `<div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="${escAttr(question.answer)}" id="${id}">
   <p class="ex-quiz-q">${esc(question.q)}</p>
@@ -220,7 +220,7 @@ function practiceBlock(topic, remainingQuiz) {
   if (topic.ideasHtml) {
     blocks.push(`<details class="ex-details ex-ideas">
   <summary>Дополнительные задания</summary>
-  <div class="ex-prose">${topic.ideasHtml}</div>
+  <div class="ex-prose prose">${topic.ideasHtml}</div>
 </details>`);
   }
   return `<section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">

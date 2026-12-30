@@ -110,7 +110,7 @@ function cardHtml(entry, tagMap) {
   const tagsHtml = tagsLinks(entry, tagMap);
   const cta = linkFor(entry);
   return `        <li class="fd-item" id="${attr(entry.id)}" data-feed-item data-feed-rubric="${attr(entry.rubric)}" data-feed-tags="${attr(entry.tags.join('|'))}">
-          <article class="fd-card">
+          <article class="card fd-card">
             <span class="fd-cover fd-cover--${attr(entry.cover)}" aria-hidden="true"><span class="fd-cover-mark">${esc(entry.coverMark)}</span></span>
             <div class="fd-card-main">
               <div class="fd-card-head">
@@ -257,7 +257,7 @@ ${tagsHtml}
           <div class="fd-feed" data-feed-list data-feed-total="${feed.entries.length}">
 ${feedListHtml(slice, tagMap)}
           </div>
-          <p class="fd-empty" data-feed-empty hidden>Ничего не найдено. Измените запрос или сбросьте фильтры.</p>
+          <p class="lib-empty fd-empty" data-feed-empty hidden>Ничего не найдено. Измените запрос или сбросьте фильтры.</p>
 ${pagerHtml(page, feed.totalPages)}
         </div>
       </section>

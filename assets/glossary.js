@@ -12,6 +12,14 @@
 
   var doc = document;
 
+  function syncProgress() {
+    try {
+      if (typeof window !== 'undefined' && window.MTProgress && typeof window.MTProgress.sync === 'function') {
+        window.MTProgress.sync();
+      }
+    } catch (error) { /* прогресс не обязателен для работы словаря */ }
+  }
+
   /* ——— 1. Фильтр ——— */
   function initFilter() {
     var input = doc.getElementById('glossary-search');
@@ -19,24 +27,84 @@
     var heads = Array.prototype.slice.call(doc.querySelectorAll('.st-section-head'));
     var grids = Array.prototype.slice.call(doc.querySelectorAll('dl.glossary-grid'));
     var filters = Array.prototype.slice.call(doc.querySelectorAll('[data-ws-glossary-filter]'));
+    var alphaBox = doc.querySelector('[data-glossary-alpha]');
     var status = doc.getElementById('glossary-status');
     var empty = doc.getElementById('glossary-empty');
-    var total = doc.querySelectorAll('.glossary-item').length;
+    var items = Array.prototype.slice.call(doc.querySelectorAll('.glossary-item'));
+    var total = items.length;
     var activeFilter = 'all';
+    var activeLetter = 'all';
+    var itemTerms = [];
+    var letters = {};
+
+    function norm(value) {
+      return String(value || '').toLocaleLowerCase('ru').replace(/ё/g, 'е');
+    }
+
+    /* Первая буква термина без тега направления: по ней строится алфавитный
+       указатель, а поиск и фильтр направлений продолжают работать вместе с ним. */
+    items.forEach(function (item) {
+      var dt = item.querySelector('dt');
+      var label = dt ? dt.cloneNode(true) : null;
+      if (label) Array.prototype.forEach.call(label.querySelectorAll('.gl-term-tag, .gl-where'), function (tag) { tag.remove(); });
+      var term = label ? String(label.textContent || '').replace(/\s+/g, ' ').trim() : '';
+      var first = norm(term).charAt(0);
+      if (!/[а-я]/.test(first)) first = '';
+      itemTerms.push({ item: item, first: first });
+      if (first) letters[first] = true;
+    });
+
+    function buildAlpha() {
+      if (!alphaBox || !total) return;
+      var alphabet = 'абвгдежзийклмнопрстуфхцчшщъыьэюя'.split('');
+      var all = doc.createElement('button');
+      all.type = 'button';
+      all.setAttribute('data-glossary-letter', 'all');
+      all.setAttribute('aria-pressed', 'true');
+      all.textContent = 'все буквы';
+      alphaBox.appendChild(all);
+      var buttons = [all];
+      alphabet.forEach(function (letter) {
+        if (!letters[letter]) return;
+        var button = doc.createElement('button');
+        button.type = 'button';
+        button.setAttribute('data-glossary-letter', letter);
+        button.setAttribute('aria-pressed', 'false');
+        button.textContent = letter.toLocaleUpperCase('ru');
+        button.addEventListener('click', function () {
+          activeLetter = activeLetter === letter ? 'all' : letter;
+          buttons.forEach(function (other) {
+            other.setAttribute('aria-pressed', String(other.getAttribute('data-glossary-letter') === activeLetter));
+          });
+          render();
+        });
+        alphaBox.appendChild(button);
+        buttons.push(button);
+      });
+      all.addEventListener('click', function () {
+        activeLetter = 'all';
+        buttons.forEach(function (other) {
+          other.setAttribute('aria-pressed', String(other === all));
+        });
+        render();
+      });
+    }
 
     function render() {
-      var q = input.value.trim().toLocaleLowerCase('ru').replace(/ё/g, 'е');
+      var q = norm(input.value.trim());
       var shown = 0;
       grids.forEach(function (dl, idx) {
         var sectionCount = 0;
         dl.querySelectorAll('.glossary-item').forEach(function (item) {
-          var text = item.textContent.toLocaleLowerCase('ru').replace(/ё/g, 'е');
+          var text = norm(item.textContent);
           /* Общие термины (например, «работа») помечены тегом «общее для всех
              направлений» и должны оставаться видимыми при любом фильтре. */
           var shared = text.indexOf('общее для всех направлений') !== -1;
           var universeMatch = activeFilter === 'all' || shared || text.indexOf(activeFilter.toLocaleLowerCase('ru')) !== -1;
           var textMatch = !q || text.indexOf(q) !== -1;
-          var hit = universeMatch && textMatch;
+          var entry = itemTerms.filter(function (candidate) { return candidate.item === item; })[0];
+          var letterMatch = activeLetter === 'all' || (entry && entry.first === activeLetter);
+          var hit = universeMatch && textMatch && letterMatch;
           item.hidden = !hit;
           if (hit) sectionCount++;
         });
@@ -45,9 +113,11 @@
         shown += sectionCount;
       });
       if (empty) empty.hidden = shown !== 0;
-      if (status) status.textContent = (q || activeFilter !== 'all') ? ('найдено: ' + shown + ' из ' + total) : '';
+      var filtering = q || activeFilter !== 'all' || activeLetter !== 'all';
+      if (status) status.textContent = filtering ? ('найдено: ' + shown + ' из ' + total) : '';
     }
 
+    buildAlpha();
     input.addEventListener('input', render);
     filters.forEach(function (button) {
       button.addEventListener('click', function () {
@@ -157,6 +227,7 @@
       var best = loadBest();
       if (!best || right > best.right) {
         localStorage.setItem(STORE_KEY, JSON.stringify({ right: right, total: total }));
+        syncProgress();
         return { right: right, total: total, fresh: true };
       }
       return best;
@@ -193,6 +264,7 @@
     if (entry) { entry.misses = (entry.misses || 1) + 1; entry.last = now; }
     else list.push({ term: term, misses: 1, added: now, last: now });
     shelfWrite(list);
+    syncProgress();
     renderShelf();
   }
 
@@ -243,6 +315,7 @@
         var term = done.getAttribute('data-shelf-done');
         var list = shelfRead().filter(function (entry) { return entry.term !== term; });
         shelfWrite(list);
+        syncProgress();
         renderShelf();
         var status = section.querySelector('[data-shelf-status]');
         if (status) status.textContent = '«' + term + '» снят с полки';
@@ -296,6 +369,7 @@
               }
             });
             shelfWrite(merged);
+            syncProgress();
             renderShelf();
             if (status) status.textContent = 'импортировано записей: ' + incoming.length;
           } catch (error) {

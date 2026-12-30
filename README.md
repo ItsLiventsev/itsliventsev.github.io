@@ -95,6 +95,15 @@ Workflow `site-checks` запускается на каждый push и pull req
 
 `post-index` автоматически пересобирает индексы, sitemap, feed и SEO-разметку после изменения HTML; `activity` раз в сутки обновляет снимок истории GitHub (коммиты, релизы и теги); `backup` раз в неделю складывает полную копию репозитория (`git bundle`) в артефакт workflow; `link-check` раз в неделю проверяет ключевые URL сайта и внешние ссылки; `notify` открывает/обновляет issue при сбое деплоя или сборки в main и публикует еженедельный дайджест изменений; `pages` публикует `_site/` на GitHub Pages. Для крупных правок процесс — ветка → PR → зелёный `site-checks` → merge; локально перед пушем: `node scripts/build-site-artifact.js` и `npm run check` (см. `AGENTS.md` §6).
 
+## Launch-ролик
+
+Покадровый 18-секундный ролик платформы: [`assets/media/launch-18s.mp4`](assets/media/launch-18s.mp4), постер [`assets/media/launch-poster.jpg`](assets/media/launch-poster.jpg), субтитры [`assets/media/launch-18s.vtt`](assets/media/launch-18s.vtt). Исходник и сториборд — в [`docs/design-evidence/launch/`](docs/design-evidence/launch/), пересборка: `node scripts/build-launch-video.js` (Playwright + ffmpeg).
+
+<video controls preload="none" poster="/assets/media/launch-poster.jpg" width="1280" height="720">
+  <source src="/assets/media/launch-18s.mp4" type="video/mp4">
+  <track kind="subtitles" src="/assets/media/launch-18s.vtt" srclang="ru" label="Русский">
+</video>
+
 ## Лицензия
 
 - Код, скрипты и конфигурация — MIT, см. [`LICENSE`](LICENSE).

@@ -41,7 +41,9 @@
   `.btn--lg`, `.hn-iconbtn`, `.hn-chip`, `.hn-badge`.
 - Единая семья компонентов: `.btn` (`.btn--primary`, `.btn--secondary`, `.btn--ghost`,
   `.btn--danger`, `.btn--sm`, `.btn--lg`, `.btn--block`), `.card`, `.field`, `.dialog`, `.drawer`,
-  `.toast`, `.tooltip`, `.icon-btn`, `.chip`, `.badge`, `.skeleton` — слой `assets/ui-components.css`, витрина `styleguide.html`.
+  `.toast`, `.tooltip`, `.icon-btn`, `.chip`, `.badge`, `.skeleton`, `.tabs` (панель вкладок с `role="tablist"`/`aria-selected`),
+  `.segmented` (сегментный переключатель), `.quiz-option` (вариант ответа), `.stat` (показатель),
+  `.progress` (полоса прогресса), `.disclosure` (раскрывающийся блок) — слой `assets/ui-components.css`, витрина `styleguide.html`.
 - Шапка и подвал: `.hn-header`, `.hn-footer`, `.hn-mobile`, `.hn-theme`,
   `.hn-menu-btn`.
 - Уведомления и счётчики: `.ui-toast`, `.ui-toast-close`, `.ui-count`.

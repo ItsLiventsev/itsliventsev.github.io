@@ -21,13 +21,21 @@
     "og:deps": "npm install --prefix .ogbuild --no-audit --no-fund @resvg/resvg-js@2.6.2 @expo-google-fonts/golos-text@0.4.2 @expo-google-fonts/unbounded@0.4.1 @expo-google-fonts/jetbrains-mono@0.4.1",
     "og:build": "node scripts/build-og.js",
     "og:check": "node scripts/build-og.js --check",
-    "check": "node scripts/build-tokens.js --check && node scripts/regression-static.js && node scripts/test-performance-budgets.js && node scripts/test-gzip-budgets.js && node scripts/build-asset-tokens.js --check && node scripts/build-seo.js --check && node scripts/test-seo.js && node scripts/test-sitemap.js && node scripts/test-progress.js && node scripts/test-gates.js && node scripts/dembrandt-drift.js",
+    "check": "node scripts/build-tokens.js --check && node scripts/test-tokens.js && node scripts/regression-static.js && node scripts/test-performance-budgets.js && node scripts/test-gzip-budgets.js && node scripts/build-asset-tokens.js --check && node scripts/build-seo.js --check && node scripts/test-seo.js && node scripts/test-sitemap.js && node scripts/test-motion.js && node scripts/test-progress.js && node scripts/test-gates.js && node scripts/dembrandt-drift.js && node scripts/dembrandt-local.js --check",
     "test:budgets": "node scripts/test-performance-budgets.js",
     "test:base-path": "node scripts/test-base-path.js",
     "test:static": "node scripts/audit-html.js && node scripts/build-search-index.js --check && node scripts/build-related-css.js --check && node scripts/build-critical-css.js --check && node scripts/regression-static.js && node scripts/test-performance-budgets.js && node scripts/runtime-smoke.js && node scripts/test-service-worker.js && node scripts/test-palette.js && node scripts/test-stats.js && node scripts/test-design-doc.js && node scripts/test-css-layers.js && node scripts/test-css-split.js && node scripts/test-head.js && node scripts/test-csp.js && node scripts/build-asset-tokens.js --check && node scripts/build-seo.js --check && node scripts/test-sitemap.js && node scripts/test-seo.js && node scripts/build-theory.js --check && node scripts/test-theory.js && node scripts/build-feed.js --check && node scripts/build-materials-hub.js --check && node scripts/build-lab-static.js --check && node scripts/build-stand-catalog.js --check && node scripts/seo-audit.js --quiet && node scripts/check-clean-build.js && node scripts/build-site-artifact.js && node scripts/test-base-path.js",
     "test:progress": "node scripts/test-progress.js",
+    "test:tokens": "node scripts/test-tokens.js",
     "test:gates": "node scripts/test-gates.js",
     "test:drift": "node scripts/dembrandt-drift.js",
-    "test:screenshots": "node scripts/screenshots.js"
+    "test:screenshots": "node scripts/screenshots.js",
+    "report:weight": "node scripts/report-page-weight.js",
+    "baseline:capture": "node scripts/capture-design-baseline.js",
+    "build:page-meta": "node scripts/build-page-meta.js",
+    "test:motion": "node scripts/test-motion.js",
+    "report:tells": "node scripts/design-tells-audit.js",
+    "test:dembrandt-local": "node scripts/dembrandt-local.js --check",
+    "build:launch-video": "node scripts/build-launch-video.js"
   }
 }

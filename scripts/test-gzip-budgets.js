@@ -1,6 +1,7 @@
 'use strict';
-/* Бюджет gzip-CSS по плану фазы 1: главная ≤ 35 КБ, любая страница ≤ 60 КБ.
-   Считаются уникальные локальные CSS-файлы, подключённые через <link rel="stylesheet">. */
+/* Бюджеты gzip по плану фазы 1 и 0: CSS из <link rel=stylesheet> (главная ≤ 35 КБ, страница ≤ 60 КБ)
+   и сумма CSS+JS+inline <style> (текущий потолок из baseline: главная ≤ 40 КБ, страница ≤ 120 КБ).
+   HTML, шрифты и изображения не входят в сумму. */
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -27,18 +28,35 @@ for (const file of htmlFiles) {
   const hrefs = [...html.matchAll(/<link[^>]+rel=["']stylesheet["'][^>]*href=["']([^"']+\.css[^"']*)["']/g)].map((m) => m[1])
     .concat([...html.matchAll(/<link[^>]+href=["']([^"']+\.css[^"']*)["'][^>]*rel=["']stylesheet["']/g)].map((m) => m[1]));
   const files = new Set();
+  const clean = (href) => href.replace(/^https?:\/\/[^/]+/, '').replace(/^\//, '').split('?')[0].split('#')[0];
   for (const href of hrefs) {
-    const clean = href.replace(/^https?:\/\/[^/]+/, '').replace(/^\//, '').split('?')[0].split('#')[0];
-    if (clean.startsWith('assets/') && fs.existsSync(path.join(ROOT, clean))) files.add(clean);
+    const rel = clean(href);
+    if (rel.startsWith('assets/') && fs.existsSync(path.join(ROOT, rel))) files.add(rel);
   }
   if (!files.size) continue;
-  let total = 0;
-  for (const rel of files) total += zlib.gzipSync(fs.readFileSync(path.join(ROOT, rel))).byteLength;
-  rows.push({ file, total });
-  const limit = file === 'index.html' ? budgets.home : budgets.page;
-  if (total > limit) problems.push(`${file}: ${total} B gzip > ${limit} B`);
+  let css = 0;
+  for (const rel of files) css += zlib.gzipSync(fs.readFileSync(path.join(ROOT, rel))).byteLength;
+  const scripts = [...new Set([...html.matchAll(/<script[^>]+src=["']([^"']+\.js[^"']*)["']/g)].map((m) => clean(m[1])))].filter((rel) => rel.startsWith('assets/') && fs.existsSync(path.join(ROOT, rel)));
+  let js = 0;
+  for (const rel of scripts) js += zlib.gzipSync(fs.readFileSync(path.join(ROOT, rel))).byteLength;
+  const inline = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/gi)].map((m) => m[1]).join('\n');
+  let inlineGz = 0;
+  if (inline) {
+    const full = zlib.gzipSync(Buffer.from(inline)).byteLength;
+    // В HTML style уже сжат рядом с разметкой; для суммарного бюджета считаем отдельный gzip как верхнюю оценку.
+    inlineGz = full;
+  }
+  const total = css + js + inlineGz;
+  const isHome = file === 'index.html';
+  rows.push({ file, css, js, inlineGz, total });
+  const limit = isHome ? budgets.home : budgets.page;
+  if (css > limit) problems.push(`${file}: CSS ${css} B gzip > ${limit} B`);
+  const totalLimit = isHome ? budgets.homeTotal : budgets.totalPage;
+  if (total > totalLimit) problems.push(`${file}: сумма CSS+JS+inline ${total} B gzip > ${totalLimit} B`);
 }
-assert.deepEqual(problems, [], 'Gzip-бюджеты CSS превышены:\n  ' + problems.join('\n  '));
 rows.sort((a, b) => b.total - a.total);
+assert.deepEqual(problems, [], 'Gzip-бюджеты превышены:\n  ' + problems.join('\n  '));
 const home = rows.find((r) => r.file === 'index.html');
-console.log(`Gzip budgets OK: ${rows.length} страниц; главная ${Math.round((home ? home.total : 0) / 102.4) / 10} КБ (≤ 35), максимум ${Math.round(rows[0].total / 102.4) / 10} КБ (${rows[0].file}, ≤ 60)`);
+const kb = (n) => (Math.round(n / 102.4) / 10).toFixed(1);
+console.log(`Gzip budgets OK: ${rows.length} страниц; главная CSS ${kb(home ? home.css : 0)} КБ, сумма ${kb(home ? home.total : 0)} КБ (≤ ${kb(budgets.homeTotal)}); максимум CSS ${kb(rows[0].css)} КБ; максимум суммы ${kb(rows[0].total)} КБ (${rows[0].file}, ≤ ${kb(budgets.totalPage)})`);
+console.log('Топ-5 по сумме: ' + rows.slice(0, 5).map((r) => `${r.file} ${kb(r.total)} КБ`).join('; '));

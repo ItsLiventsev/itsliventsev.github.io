@@ -14,7 +14,8 @@ const { execFileSync } = require('node:child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const git = (args, cwd) => execFileSync('git', args, { cwd, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
-const tracked = git(['ls-files', '-z'], ROOT).split('\0').filter(Boolean).map((file) => file.replace(/\\/g, '/'));
+/* Включаем и новые файлы, ещё не добавленные в индекс (до коммита), кроме игнорируемых. */
+const tracked = git(['ls-files', '--cached', '--others', '--exclude-standard', '-z'], ROOT).split('\0').filter(Boolean).map((file) => file.replace(/\\/g, '/'));
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'itsliventsev-clean-build-'));
 let failed = false;
 
