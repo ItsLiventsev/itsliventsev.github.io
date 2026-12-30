@@ -35,18 +35,22 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
     /* Шапка v19: поиск, мобильное меню и отсутствие сдвига страницы. */
     await page.goto(base + '/faq.html', { waitUntil: 'load' });
     await page.waitForSelector('body.hn');
-    await page.locator('.site-search-open').waitFor();
+    /* В шапке две кнопки поиска: видимая в .hn-brand-wrap и запасная в скрытом
+       мобильном меню. Строгий локатор должен указывать на видимую кнопку. */
+    const headerSearch = page.locator('.site-search-open:not(.hn-mobile-search)');
+    await headerSearch.waitFor();
     assert(await noOverflow(page), overflowMsg('нет горизонтальной прокрутки на 390px'));
     assert((await page.locator('.hn-header').boundingBox()).height < 120, 'шапка компактна на мобильном');
-    assert.equal(await page.locator('.site-search-open').first().getAttribute('aria-keyshortcuts'), 'Control+K');
-    assert.match(await page.locator('.site-search-open').first().innerText(), /Поиск/);
+    assert.equal(await headerSearch.getAttribute('aria-keyshortcuts'), 'Control+K');
+    /* На 390px подпись кнопки скрыта CSS, поэтому проверяем текст в разметке. */
+    assert.match(await headerSearch.textContent(), /Поиск/);
 
     const beforeSearch = await page.evaluate(() => ({
       width: Math.round(document.documentElement.getBoundingClientRect().width),
       headerWidth: Math.round(document.querySelector('.hn-header').getBoundingClientRect().width),
       scrollX: window.scrollX
     }));
-    await page.locator('.site-search-open').click();
+    await headerSearch.click();
     await page.waitForSelector('.site-search:not([hidden])');
     await page.locator('#site-search-input').fill('сети');
     await page.waitForSelector('.site-search-result a.is-active');
@@ -187,7 +191,7 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
       await page.locator('[data-hn-menu-open]').click();
       await page.waitForSelector('[data-hn-mobile]:not([hidden])');
       assert(await page.locator('.hn-mobile .hn-mobile-cta').isVisible(), 'кнопка действия видна в мобильном меню');
-      assert.equal(await page.locator('.hn-mobile a[href="/articles.html"]').count(), 0, 'Материалы убраны из мобильного меню');
+      assert.equal(await page.locator('.hn-mobile a[href="/articles.html"]').count(), 1, 'Материалы есть в мобильном меню');
     }
 
     const noJs = await browser.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false });
