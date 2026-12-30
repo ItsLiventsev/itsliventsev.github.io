@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: 22
       - name: HTML validation
-        run: npx --yes html-validate@9 "**/*.html" --config .htmlvalidate.json
+        run: npx --yes html-validate@9 "*.html" "stands/**/*.html" "explainers/**/*.html" "articles/**/*.html" "archive/**/*.html" "feed/**/*.html" "projects/**/*.html" "formulyar/**/*.html" "assets/*.html" --config .htmlvalidate.json
       - name: Progress schema and release gates
         run: |
           node scripts/test-progress.js
@@ -41,7 +41,7 @@ jobs:
       - name: Lychee link checker
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress --accept 200,206,401,403,418,429 --exclude 'help.educom.ru|owa.mos.ru|sudir.mos.ru|uchebnik.mos.ru' './**/*.html'
+          args: --no-progress --root-dir . --accept 200,206,401,403,418,429 --exclude 'help.educom.ru|owa.mos.ru|sudir.mos.ru|uchebnik.mos.ru' './**/*.html'
           fail: true
   browser:
     runs-on: ubuntu-24.04

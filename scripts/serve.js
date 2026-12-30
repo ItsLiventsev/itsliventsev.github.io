@@ -11,6 +11,7 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
+const zlib = require('node:zlib');
 
 const args = process.argv.slice(2);
 let port = 8000;
@@ -69,9 +70,24 @@ const server = http.createServer((req, res) => {
       status = 404;
       if (!fs.existsSync(file)) { res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }); res.end('404'); return; }
     }
-    const type = TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream';
-    res.writeHead(status, { 'Content-Type': type, 'Cache-Control': 'no-store' });
-    fs.createReadStream(file).pipe(res);
+    const ext = path.extname(file).toLowerCase();
+    const type = TYPES[ext] || 'application/octet-stream';
+    const compressible = /^(text\/|application\/(json|xml|javascript|manifest\+json)|image\/svg)/.test(type);
+    const wantsGzip = compressible && /\bgzip\b/.test(String(req.headers['accept-encoding'] || ''));
+    const assetPath = pathname.startsWith('/assets/') && !pathname.endsWith('.html');
+    const cache = status === 200 && assetPath ? 'public, max-age=31536000, immutable' : 'no-store';
+    const headers = { 'Content-Type': type, 'Cache-Control': cache };
+    if (wantsGzip) {
+      const body = zlib.gzipSync(fs.readFileSync(file), { level: 6 });
+      headers['Content-Encoding'] = 'gzip';
+      headers['Vary'] = 'Accept-Encoding';
+      headers['Content-Length'] = body.length;
+      res.writeHead(status, headers);
+      res.end(body);
+    } else {
+      res.writeHead(status, headers);
+      fs.createReadStream(file).pipe(res);
+    }
   });
 });
 
