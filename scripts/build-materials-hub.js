@@ -76,12 +76,12 @@ function buildPage() {
               </details>
             </li>`;
     }).join('\n');
-    return `        <section class="mt-group" data-materials-group data-materials-group-id="${attr(sec.id)}">
-          <h2 class="mt-group-title"><span class="mt-group-name"><span class="mt-group-num" aria-hidden="true">${num}</span>${esc(title)}</span><span class="mt-group-count" data-materials-count aria-hidden="true">${groupItems.length}</span></h2>
+    return `        <details class="mt-group" data-materials-group data-materials-group-id="${attr(sec.id)}" open>
+          <summary class="mt-group-summary"><h2 class="mt-group-title"><span class="mt-group-name"><span class="mt-group-num" aria-hidden="true">${num}</span>${esc(title)}</span><span class="mt-group-count" data-materials-count aria-hidden="true">${groupItems.length}</span></h2></summary>
           <ul class="mt-list">
 ${cards}
           </ul>
-        </section>`;
+        </details>`;
   }).filter(Boolean).join('\n');
 
   const options = ['<option value="all">Все разделы</option>'].concat(sections.map((sec) => {

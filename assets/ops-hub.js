@@ -140,8 +140,8 @@
           '<div class="quest-side"><span class="flat-badge ' + mst.cls + '">' + mst.label + '</span>' +
           '<span class="flat-badge">' + esc(q.format) + '</span></div></a>';
       }).join('');
-      return '<div class="sprint-group"><div class="sprint-head"><h3>фаза ' + ph + ' · ' + esc(PHASES[ph].title) + '</h3>' +
-        '<span class="sprint-meta">' + esc(PHASES[ph].note) + '</span><span class="sprint-line"></span></div>' + rows + '</div>';
+      return '<details class="sprint-group" open><summary class="sprint-head"><h3>фаза ' + ph + ' · ' + esc(PHASES[ph].title) + '</h3>' +
+        '<span class="sprint-meta">' + esc(PHASES[ph].note) + '</span><span class="sprint-line"></span></summary>' + rows + '</details>';
     }).join('');
     var overall = Math.round(done / QUESTS.length * 100);
     $('roadmap').innerHTML = '<div class="roadmap-overview"><div><strong>роадмап эксплуатации</strong>' +
