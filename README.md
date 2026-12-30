@@ -57,7 +57,7 @@ node scripts/test-sitemap.js
 ├─ content/theory/               # 42 Markdown-исходника теории (не публикуются на сайте)
 ├─ scripts/                      # сборка и проверки (не публикуются на сайте)
 ├─ docs/                         # актуальная документация (не публикуется на сайте)
-├─ .github/workflows/            # site-checks, pages, post-index, activity, backup
+├─ .github/workflows/            # site-checks, pages, design-gates, backup, notify
 ├─ README.md                     # этот файл
 ├─ AGENTS.md                     # контракты проекта для людей и агентов
 ├─ DESIGN_SYSTEM.md              # дизайн-система, версия пакета 19.4.0 (контракт — design-code.json)
@@ -93,7 +93,7 @@ node scripts/test-sitemap.js
 
 Workflow `site-checks` запускается на каждый push и pull request, а также вызывается из `pages.yml` как job `checks`: статические проверки HTML, ссылок, SEO, sitemap, CSS-слоёв и service worker, затем браузерные проверки в Chromium с axe (доступность в светлой и тёмной темах, офлайн-режим, критический CSS и LCP). Красный `site-checks` блокирует деплой: job `deploy` в `pages.yml` стартует только после успешного `checks` (`needs: checks`).
 
-`post-index` автоматически пересобирает индексы, sitemap, feed и SEO-разметку после изменения HTML; `activity` раз в сутки обновляет снимок истории GitHub (коммиты, релизы и теги); `backup` раз в неделю складывает полную копию репозитория (`git bundle`) в артефакт workflow; `link-check` раз в неделю проверяет ключевые URL сайта и внешние ссылки; `notify` открывает/обновляет issue при сбое деплоя или сборки в main и публикует еженедельный дайджест изменений; `pages` публикует `_site/` на GitHub Pages. Для крупных правок процесс — ветка → PR → зелёный `site-checks` → merge; локально перед пушем: `node scripts/build-site-artifact.js` и `npm run check` (см. `AGENTS.md` §6).
+Workflow `pages` сам пересобирает индексы, sitemap, feed, SEO-разметку, поисковый индекс и снимок истории GitHub прямо перед публикацией `_site/` (включая ежедневный запуск по расписанию), поэтому боты больше не коммитят в защищённую `main`; `backup` раз в неделю складывает полную копию репозитория (`git bundle`) в артефакт workflow; `link-check` раз в неделю проверяет ключевые URL сайта и внешние ссылки; `notify` открывает/обновляет issue при сбое деплоя или сборки в main и публикует еженедельный дайджест изменений. Для крупных правок процесс — ветка → PR → зелёный `site-checks` и `design-gates` → merge; локально перед пушем: `node scripts/build-site-artifact.js` и `npm run check` (см. `AGENTS.md` §6).
 
 ## Launch-ролик
 

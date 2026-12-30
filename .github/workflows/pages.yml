@@ -7,11 +7,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Коммиты ботов (activity, post-index) сделаны GITHUB_TOKEN и не запускают
-  # push-триггеры, поэтому деплой и проверки цепляются за завершение этих workflow.
-  workflow_run:
-    workflows: [activity, post-index]
-    types: [completed]
+  # Ежедневная плановая пересборка: свежий снимок активности, отложенные записи
+  # ленты и артефакты собираются прямо в deploy, без коммитов бота в main.
+  schedule:
+    - cron: '40 3 * * *'
 
 permissions:
   contents: read
@@ -27,20 +26,18 @@ jobs:
     # Быстрый гейт перед продом: деплой не стартует, пока site-checks.fast не зелёный
     # (раньше site-checks падал на каждом push, а деплой всё равно уходил в прод).
     # Полный гейт (full) НЕ блокирует деплой — идёт по расписанию/вручную.
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     uses: ./.github/workflows/site-checks.yml
     with:
       fast-only: true
   full:
     # Полный гейт: все 120+ страниц (a11y), LCP, layout-audit, crossbrowser, offline.
-    # Не блокирует деплой: по расписанию 06:00 UTC, вручную, или после activity/post-index.
-    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule' || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
+    # Не блокирует деплой: по расписанию 06:00 UTC или вручную.
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
     uses: ./.github/workflows/site-checks.yml
     with:
       full-only: true
   deploy:
     needs: checks
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -54,6 +51,15 @@ jobs:
           node-version: 22
       - name: Setup Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Refresh activity snapshot
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/build-activity.js
+      - name: Rebuild generated pages and data before deploy
+        run: |
+          node scripts/build-post-index.js
+          node scripts/build-article-nav.js
+          node scripts/build-all.js
       - name: Build site artifact
         run: node scripts/build-site-artifact.js
       - name: Upload artifact

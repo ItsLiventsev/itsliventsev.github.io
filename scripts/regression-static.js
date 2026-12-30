@@ -462,8 +462,14 @@ ok(read('assets/home-v19.css').includes('prefers-reduced-motion'), 'home-v19.css
   ok(og.includes('--check'), 'build-og.js: нет режима --check для сверки карточек');
   ok(og.includes('registry.json') && og.includes('topics.json'),
     'build-og.js: числа на карточках должны приходить из данных, а не быть вписаны руками');
-  ok(read('.github/workflows/post-index.yml').includes('scripts/build-og.js'),
-    'post-index.yml: OG-карточки должны собираться в CI');
+  const pagesWorkflow = read('.github/workflows/pages.yml');
+  ok(pagesWorkflow.includes('scripts/build-all.js') && pagesWorkflow.includes('scripts/build-activity.js'),
+    'pages.yml: генерация сайта и снимок активности должны собираться в deploy');
+  for (const wf of fs.readdirSync(path.join(ROOT, '.github/workflows')).filter((n) => /\.ya?ml$/i.test(n))) {
+    const text = read('.github/workflows/' + wf);
+    ok(!/git\s+push\s+origin\s+HEAD:main/.test(text),
+      wf + ': workflow не должен пушить напрямую в защищённую main');
+  }
   /* Ссылки og:image в разметке обязаны вести на существующий файл: молча
      битая картинка в соцсетях — это пустая карточка при репосте. */
   const referenced = new Set();
