@@ -78,7 +78,8 @@ function listHtml(dir, out = []) {
     assert(read('sw.js').includes("'/preview/assets/offline.html'"), 'service worker не получил BASE_PATH');
     assert(read('assets/sw-register.js').includes("register('/preview/sw.js')"), 'регистрация service worker без BASE_PATH');
     assert(read('assets/global-search.js').includes("fetch('/preview/assets/search-index.json')"), 'поиск не получил BASE_PATH');
-    assert(read('assets/home-v19.js').includes("fetch('/preview/assets/data/works.json'"), 'главный скрипт не получил BASE_PATH');
+    assert(read('assets/home-v19.js').includes("'/preview/stands/ai/'"), 'главный скрипт не получил BASE_PATH');
+    assert(read('assets/continue.js').includes("fetch('/preview/assets/data/works.json'"), 'скрипт «Продолжить» не получил BASE_PATH');
 
     const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json' };
     server = http.createServer((req, res) => {

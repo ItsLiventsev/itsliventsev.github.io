@@ -34,7 +34,9 @@ for (const rel of pages) {
   const file = path.join(ROOT, rel);
   const source = fs.readFileSync(file, 'utf8');
   if (!source.includes('<main id="content">')) { skipped++; continue; }
-  let next = source.replace(/<nav class="lib-tabs" aria-label="Библиотека">[\s\S]*?<\/nav>\s*/g, '');
+  /* Снимаем прежнюю панель вместе с её отступом и переводом строки, не трогая
+     отступ следующей разметки: повторный запуск должен быть побайтово идемпотентным. */
+  let next = source.replace(/[ \t]*<nav class="lib-tabs" aria-label="Библиотека">[\s\S]*?<\/nav>\r?\n?/g, '');
   next = next.replace('<main id="content">', `<main id="content">\n    ${marker(tab)}`);
   if (next !== source) {
     changed++;

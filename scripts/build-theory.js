@@ -21,10 +21,30 @@ const { stamp } = require('./lib/asset-version');
 const { parseTopicFile } = require('./lib/theory-markdown');
 const { DIRECTIONS, ORDER, PRACTICE } = require('./lib/theory-ui');
 const { topicPage, directionPage, hubPage, redirectPage } = require('./lib/theory-pages');
+const { patchHeader, patchFooter } = require('./lib/brand-menu');
 
 const ROOT = path.resolve(__dirname, '..');
 const SOURCE_DIR = path.join(ROOT, 'content', 'theory');
 const CHECK = process.argv.includes('--check');
+
+/* Финальная страница теории равна тому, что делает build-all:
+   data-section/data-page-id (build-page-meta), шапка из site-nav (build-brand-menu),
+   версии статики (stamp). Иначе build-theory --check сравнивал бы сырой шаблон
+   с уже собранной страницей и падал на каждом explainers-файле. */
+function pageId(rel) {
+  return rel.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\//g, '-');
+}
+function finalise(rel, html) {
+  let out = html;
+  if (out.includes('class="hn-header"')) {
+    out = out.replace(/<body\b([^>]*)>/i, (match, attrs) => {
+      const clean = attrs.replace(/\sdata-section="[^"]*"/g, '').replace(/\sdata-page-id="[^"]*"/g, '');
+      return `<body${clean} data-section="theory" data-page-id="${pageId(rel)}">`;
+    });
+    out = patchHeader(patchFooter(out));
+  }
+  return stamp(out);
+}
 
 function loadTopics() {
   const files = fs.readdirSync(SOURCE_DIR).filter((file) => /^(seti|ofis|ops|ai)-\d+-[a-z0-9-]+\.md$/i.test(file));
@@ -101,7 +121,7 @@ const files = buildFiles(topics);
 let problems = [];
 let written = 0;
 for (const [rel, source] of files) {
-  const html = stamp(source);
+  const html = finalise(rel, source);
   const abs = path.join(ROOT, rel);
   if (CHECK) {
     const onDisk = fs.existsSync(abs) ? fs.readFileSync(abs, 'utf8') : '';

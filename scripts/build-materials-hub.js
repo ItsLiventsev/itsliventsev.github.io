@@ -12,6 +12,7 @@ const fs = require('fs');
 const path = require('path');
 const { stamp } = require('./lib/asset-version');
 const shell = require('./lib/shell-hn');
+const { patchHeader, patchFooter } = require('./lib/brand-menu');
 
 const ROOT = process.cwd();
 const CHECK = process.argv.includes('--check');
@@ -189,7 +190,20 @@ ${shell.footerHtml()}
 </body>
 </html>
 `;
-  return stamp(html);
+  /* Синхронизируем вывод с build-all: метаданные страницы, шапка из site-nav
+     и вкладки Библиотеки добавляются после генератора, поэтому применяем их здесь. */
+  let out = html.replace('<body class="hn mt-page">', '<body class="hn mt-page" data-section="materials" data-page-id="articles">');
+  out = patchHeader(patchFooter(out));
+  /* canonical на этапе генератора ещё не добавлен SEO-сборкой, поэтому
+     patchHeader ставит 'true'; для самой страницы каталога нужен 'page'. */
+  out = out.replace(/href="\/articles\.html" aria-current="true"/g, 'href="/articles.html" aria-current="page"');
+  const tabs = `<nav class="lib-tabs" aria-label="Библиотека">
+      <a href="/articles.html" aria-current="page">Материалы</a>
+      <a href="/archive.html">Архив</a>
+      <a href="/feed.html">Лента</a>
+    </nav>`;
+  if (out.includes('<main id="content">')) out = out.replace('<main id="content">', `<main id="content">\n    ${tabs}`);
+  return stamp(out);
 }
 
 const stripSeo = (html) => {

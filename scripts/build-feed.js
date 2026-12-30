@@ -20,6 +20,7 @@ const fs = require('fs');
 const path = require('path');
 const { stamp } = require('./lib/asset-version');
 const shell = require('./lib/shell-hn');
+const { patchHeader, patchFooter } = require('./lib/brand-menu');
 const { loadFeed, FEED_FILTERS, PAGE_SIZE } = require('./lib/feed-data');
 
 const ROOT = process.cwd();
@@ -50,7 +51,27 @@ function head({ title, description, robots }) {
 </head>`;
 }
 
-function pageShell({ title, description, main, active, includeFeedScript = false, robots = '' }) {
+function pageId(rel) {
+  return rel.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\//g, '-');
+}
+function finalisePage(rel, html) {
+  let out = html.replace(/<body\b([^>]*)>/i, (match, attrs) => {
+    const clean = attrs.replace(/\sdata-section="[^"]*"/g, '').replace(/\sdata-page-id="[^"]*"/g, '');
+    return `<body${clean} data-section="feed" data-page-id="${pageId(rel)}">`;
+  });
+  out = patchHeader(patchFooter(out));
+  /* Вкладки Библиотеки добавляет build-library-tabs после генератора; вставляем
+     ту же разметку здесь, чтобы build-feed --check сравнивал финальные страницы. */
+  const tabCurrent = rel === 'feed.html' ? 'page' : 'true';
+  const tabs = `<nav class="lib-tabs" aria-label="Библиотека">
+      <a href="/articles.html">Материалы</a>
+      <a href="/archive.html">Архив</a>
+      <a href="/feed.html" aria-current="${tabCurrent}">Лента</a>
+    </nav>`;
+  if (out.includes('<main id="content">')) out = out.replace('<main id="content">', `<main id="content">\n    ${tabs}`);
+  return stamp(out);
+}
+function pageShell({ rel, title, description, main, active, includeFeedScript = false, robots = '' }) {
   const scripts = [
     '<script src="/assets/home-v19.js" defer></script>',
     includeFeedScript ? '<script src="/assets/feed-page.js" defer></script>' : '',
@@ -69,7 +90,7 @@ ${scripts}
 </body>
 </html>
 `;
-  return stamp(html);
+  return finalisePage(rel, html);
 }
 
 function blockHtml(block) {
@@ -204,6 +225,7 @@ function chipsHtml(activeRubric, counts, isRubricPage = false) {
 }
 
 function feedPage(feed, page, tagMap) {
+  const rel = page === 1 ? 'feed.html' : `feed/page/${page}.html`;
   const slice = feed.entries.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
   const filtersHtml = chipsHtml('all', rubricCounts(feed));
   const tagsHtml = feed.tags.map((t) =>
@@ -263,6 +285,7 @@ ${pagerHtml(page, feed.totalPages)}
       </section>
     </main>`;
   return pageShell({
+    rel,
     title,
     description,
     main,
@@ -272,6 +295,7 @@ ${pagerHtml(page, feed.totalPages)}
 }
 
 function rubricPage(value, label, feed, tagMap) {
+  const rel = `feed/rubric/${value}.html`;
   const entries = feed.entries.filter((entry) => entry.rubric === value);
   const counts = rubricCounts(feed);
   const title = `${label} — Лента · itsliventsev`;
@@ -301,10 +325,11 @@ ${feedListHtml(entries, tagMap)}
         </div>
       </section>
     </main>`;
-  return pageShell({ title, description, main, active: { href: '/feed.html', value: 'true' }, robots: 'noindex, follow' });
+  return pageShell({ rel, title, description, main, active: { href: '/feed.html', value: 'true' }, robots: 'noindex, follow' });
 }
 
 function tagPage(tagInfo, feed, tagMap) {
+  const rel = `feed/tag/${tagInfo.slug}.html`;
   const entries = feed.entries.filter((entry) => entry.tags.includes(tagInfo.tag));
   const title = `#${tagInfo.tag} — Лента · itsliventsev`;
   const description = `Записи ленты с тегом «${tagInfo.tag}»: обновления курсов, заметки о практике, разборы и проекты сайта.`;
@@ -328,10 +353,11 @@ ${feedListHtml(entries, tagMap)}
         </div>
       </section>
     </main>`;
-  return pageShell({ title, description, main, active: { href: '/feed.html', value: 'true' }, robots: 'noindex, follow' });
+  return pageShell({ rel, title, description, main, active: { href: '/feed.html', value: 'true' }, robots: 'noindex, follow' });
 }
 
 function yearPage(year, feed, tagMap) {
+  const rel = `feed/year/${year}.html`;
   const entries = feed.entries.filter((entry) => entry.date.year === year);
   const title = `Лента за ${year} год · itsliventsev`;
   const description = `Архив ленты за ${year} год: обновления курсов, заметки о практике, разборы и проекты учебной платформы.`;
@@ -356,7 +382,7 @@ ${feedListHtml(entries, tagMap)}
         </div>
       </section>
     </main>`;
-  return pageShell({ title, description, main, active: { href: '/feed.html', value: 'true' }, robots: 'noindex, follow' });
+  return pageShell({ rel, title, description, main, active: { href: '/feed.html', value: 'true' }, robots: 'noindex, follow' });
 }
 
 function entryHref(entry, feed) {
@@ -377,6 +403,7 @@ function prevNextHtml(entry, feed) {
 }
 
 function entryPage(entry, feed, tagMap) {
+  const rel = entry.pageUrl.slice(1);
   const title = `${entry.title} · itsliventsev`;
   const description = entry.excerpt;
   const metaBits = [
@@ -413,7 +440,7 @@ ${entry.body.map(blockHtml).join('\n')}
         </div>
       </article>
     </main>`;
-  return pageShell({ title, description, main, active: { href: '/feed.html', value: 'true' } });
+  return pageShell({ rel, title, description, main, active: { href: '/feed.html', value: 'true' } });
 }
 
 const stripSeo = (html) => {
