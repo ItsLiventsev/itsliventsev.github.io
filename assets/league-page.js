@@ -193,7 +193,7 @@
         '<td class="mono">' + (score != null ? score + '%' : '—') + '</td>' +
         '<td class="mono">' + auto + '</td>' +
         '<td class="mono">' + revs.length + '</td>' +
-        '<td><button class="flat-btn ghost lg-copy" type="button" data-code="' + esc(code) + '">код ↧</button></td></tr>';
+        '<td><button class="btn btn--ghost btn--sm lg-copy" type="button" data-code="' + esc(code) + '">код ↧</button></td></tr>';
     }).join('') : '<tr><td colspan="6" class="admin-hint table-empty">работ пока нет — откройте стенд из каталога</td></tr>';
 
     document.querySelectorAll('.lg-copy').forEach(function (btn) {
@@ -258,16 +258,26 @@
     var tabs = document.querySelectorAll('.lg-tab');
     var panes = document.querySelectorAll('.lg-pane');
     if (!tabs.length) return;
-    tabs.forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        tabs.forEach(function (t) { t.classList.remove('is-active'); t.setAttribute('aria-selected', 'false'); });
-        panes.forEach(function (p) { p.classList.remove('is-active'); p.hidden = true; });
-        tab.classList.add('is-active');
-        tab.setAttribute('aria-selected', 'true');
-        var pane = $(tab.dataset.pane);
-        if (pane) { pane.classList.add('is-active'); pane.hidden = false; }
-      });
-    });
+    function activate(tab, updateUrl) {
+      tabs.forEach(function (t) { t.classList.remove('is-active'); t.setAttribute('aria-selected', 'false'); });
+      panes.forEach(function (p) { p.classList.remove('is-active'); p.hidden = true; });
+      tab.classList.add('is-active');
+      tab.setAttribute('aria-selected', 'true');
+      var pane = $(tab.dataset.pane);
+      if (pane) { pane.classList.add('is-active'); pane.hidden = false; }
+      if (updateUrl && window.history && history.replaceState) {
+        var key = (tab.dataset.pane || '').replace(/^pane-/, '');
+        var url = new URL(location.href);
+        if (key) url.searchParams.set('tab', key);
+        history.replaceState(null, '', url.toString());
+      }
+    }
+    tabs.forEach(function (tab) { tab.addEventListener('click', function () { activate(tab, true); }); });
+    var wanted = new URLSearchParams(location.search).get('tab');
+    if (wanted) {
+      var match = Array.prototype.filter.call(tabs, function (tab) { return tab.dataset.pane === 'pane-' + wanted; })[0];
+      if (match) activate(match, false);
+    }
   }
 
   function init() {

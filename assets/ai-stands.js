@@ -689,7 +689,7 @@
         err.setAttribute('role', 'alert');
         err.appendChild(el('strong', '', 'Не удалось получить ответ'));
         err.appendChild(el('p', '', 'Сервер не ответил за 5 с. Черновик запроса сохранился — проверь соединение и попробуй ещё раз.'));
-        var again = el('button', 'hn-btn hn-btn--ghost hn-btn--sm', 'Повторить');
+        var again = el('button', 'btn btn--ghost btn--sm', 'Повторить');
         again.type = 'button';
         again.addEventListener('click', function () { run('ok'); });
         err.appendChild(again);

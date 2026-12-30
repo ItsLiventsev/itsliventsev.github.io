@@ -23,7 +23,7 @@ const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'assets', 'search-index.json');
-const SKIP = new Set(['admin.html', '404.html', 'assets/offline.html', 'components.html']);
+const SKIP = new Set(['admin.html', '404.html', 'assets/offline.html', 'components.html', 'styleguide.html']);
 const SKIP_DIRS = new Set(['.git', 'node_modules', '__pycache__', '.arena', '_site', 'repo-site', 'site-audit']);
 const SILENT = new Set(['script', 'style', 'noscript', 'svg', 'template', 'header', 'footer']);
 const SILENT_CLASSES = ['skip-link', 'ui-skip', 'st-topbar', 'ui-masthead', 'ui-footer', 'ui-crumbs', 'ui-drawer', 'ui-tabbar', 'ui-search'];

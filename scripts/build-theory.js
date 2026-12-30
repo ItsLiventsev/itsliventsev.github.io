@@ -36,11 +36,21 @@ function loadTopics() {
     if (numA !== numB) return numA - numB;
     return a.slug.localeCompare(b.slug);
   });
+  const worksRaw = fs.existsSync(path.join(ROOT, 'assets', 'data', 'works.json'))
+    ? JSON.parse(fs.readFileSync(path.join(ROOT, 'assets', 'data', 'works.json'), 'utf8')).works || {}
+    : {};
+  const byHref = {};
+  Object.values(worksRaw).forEach((w) => { if (w && w.href) byHref[w.href] = w; });
   for (const topic of topics) {
     const direction = DIRECTIONS[topic.dir];
     const list = PRACTICE[topic.dir] || [];
     const candidate = list[Number(topic.num) - 1];
     topic.practice = candidate && fs.existsSync(path.join(ROOT, candidate.replace(/^\//, ''))) ? candidate : direction.practice;
+    const idx = list.indexOf(candidate);
+    const rel = [candidate, list[idx + 1], list[idx + 2]]
+      .filter((href) => href && byHref[href])
+      .map((href) => ({ href, title: byHref[href].title || href }));
+    topic.relatedWorks = rel.length ? rel : [{ href: topic.practice, title: direction.practiceLabel || 'Практика по теме' }];
   }
   if (topics.length !== 42) throw new Error('Ожидалось 42 темы в content/theory, найдено ' + topics.length);
   /* Дубли вопросов между темами недопустимы: если шаблон совпал (хэш дал ту

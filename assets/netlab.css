@@ -1,3 +1,5 @@
+@layer reset, tokens, base, pages, components, utilities;
+@layer base {
 /* Сетевая студия — интерфейс 3D-конструктора сетей (netlab/app.js) */
 .nl-skip { position: absolute; left: -999px; top: 0; z-index: 99; padding: 10px 14px; background: var(--hn-surface); color: var(--hn-ink); border-radius: 0 0 10px 0; }
 .nl-skip:focus { left: 0; }
@@ -21,7 +23,7 @@
 .nl-card-title { margin: 0; font-family: var(--hn-display); font-size: 16px; line-height: 1.25; color: var(--hn-ink); overflow-wrap: anywhere; }
 .nl-card-meta { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--hn-muted); }
 .nl-card-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-.nl-card-actions .hn-btn { min-height: 40px; }
+.nl-card-actions .btn { min-height: 40px; }
 .nl-empty { padding: 20px; border: 1px dashed var(--hn-line-2); border-radius: 14px; font-size: 14px; color: var(--hn-muted); text-align: center; }
 
 .nl-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
@@ -60,14 +62,14 @@
 .nl-dock-panel[hidden] { display: none; }
 .nl-dock-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
 .nl-dock-row .nl-select, .nl-dock-row .nl-input { flex: 1 1 150px; }
-.nl-term-out, .nl-file-view, .nl-pdu-out { margin: 0; padding: 12px; border-radius: 12px; background: #0d1220; color: #e8eefb; font-family: var(--hn-mono); font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; overflow: auto; }
+.nl-term-out, .nl-file-view, .nl-pdu-out { margin: 0; padding: 12px; border-radius: 12px; background: var(--hn-net-term-bg); color: var(--hn-net-term-ink); font-family: var(--hn-mono); font-size: 12.5px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; overflow: auto; }
 .nl-term-out { height: 230px; }
 .nl-file-view, .nl-pdu-out { min-height: 90px; max-height: 230px; }
 .nl-term-form { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
 .nl-term-prompt { font-family: var(--hn-mono); font-size: 12.5px; color: var(--hn-steel); white-space: nowrap; flex: none; max-width: 45%; overflow: hidden; text-overflow: ellipsis; }
 .nl-term-input { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 8px 10px; border: 1px solid var(--hn-control-line); border-radius: 10px; background: var(--hn-surface); color: var(--hn-ink); font-family: var(--hn-mono); font-size: 12.5px; }
 .nl-row-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
-.nl-row-actions .hn-btn { min-height: 44px; }
+.nl-row-actions .btn { min-height: 44px; }
 .nl-file-list { display: flex; flex-wrap: wrap; gap: 6px; max-height: 132px; overflow: auto; margin-bottom: 8px; }
 .nl-file-btn { min-height: 44px; max-width: 100%; padding: 4px 10px; border: 1px solid var(--hn-line-2); border-radius: 8px; background: var(--hn-surface); color: var(--hn-ink-2); font-family: var(--hn-mono); font-size: 12px; cursor: pointer; overflow-wrap: anywhere; text-align: left; }
 .nl-file-btn.is-on { border-color: var(--hn-ink); background: var(--hn-ink); color: var(--hn-surface); }
@@ -93,7 +95,7 @@
 .nl-modal-box { width: min(680px, 100%); max-height: 86vh; overflow: auto; border-radius: 16px; border: 1px solid var(--hn-line); background: var(--hn-surface); color: var(--hn-ink); padding: 16px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); }
 .nl-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
 .nl-modal-head h2 { margin: 0; font-family: var(--hn-display); font-size: 16px; overflow-wrap: anywhere; }
-.nl-modal-head .hn-btn { min-height: 44px; }
+.nl-modal-head .btn { min-height: 44px; }
 .nl-editor-area { width: 100%; min-height: 280px; margin: 8px 0; padding: 10px 12px; border: 1px solid var(--hn-control-line); border-radius: 10px; background: var(--hn-sunk); color: var(--hn-ink); font-family: var(--hn-mono); font-size: 12.5px; line-height: 1.5; resize: vertical; }
 .nl-port-choices { display: flex; flex-wrap: wrap; gap: 8px; }
 .nl-choice-btn { min-height: 44px; padding: 0 14px; border: 1px solid var(--hn-line-2); border-radius: 10px; background: var(--hn-surface); color: var(--hn-ink); font-family: var(--hn-mono); font-size: 12.5px; cursor: pointer; }
@@ -134,4 +136,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .nl-tool-btn, .nl-pal-btn, .nl-dock-tab, .nl-mini-btn { transition: none !important; }
+}
+
 }

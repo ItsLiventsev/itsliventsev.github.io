@@ -48,30 +48,11 @@ let HOME_META = null;
 }
 /* Раздел статей (v23) живёт на том же слое токенов --hn-bg: витрина и статьи
    берут theme-color из своего слоя assets/articles.css. */
-let ART_META = null;
-{
-  const artCss = fs.readFileSync(path.join(ROOT, 'assets/articles.css'), 'utf8');
-  const light = artCss.match(/body\.hn \{([\s\S]*?)\n\}/);
-  const dark = artCss.match(/html\[data-theme="dark"\] body\.hn \{([\s\S]*?)\n\}/);
-  const pick = src => (src && src.match(/--hn-bg:\s*(#[0-9a-fA-F]{6})/) || [])[1];
-  const lightMeta = pick(light && light[1]);
-  const darkMeta = pick(dark && dark[1]);
-  if (lightMeta && darkMeta) ART_META = { light: lightMeta, dark: darkMeta };
-}
-
-/* Раздел проектов (v24) живёт на том же слое токенов --hn-bg: витрина, кейсы,
-   объяснения, словарь и архив берут theme-color из своего слоя assets/projects.css. */
-let PRJ_META = null;
-{
-  const prjCss = fs.readFileSync(path.join(ROOT, 'assets/projects.css'), 'utf8');
-  const light = prjCss.match(/body\.hn \{([\s\S]*?)\n\}/);
-  const dark = prjCss.match(/html\[data-theme="dark"\] body\.hn \{([\s\S]*?)\n\}/);
-  const pick = src => (src && src.match(/--hn-bg:\s*(#[0-9a-fA-F]{6})/) || [])[1];
-  const lightMeta = pick(light && light[1]);
-  const darkMeta = pick(dark && dark[1]);
-  if (lightMeta && darkMeta) PRJ_META = { light: lightMeta, dark: darkMeta };
-}
-assert(HOME_META && ART_META && PRJ_META, 'не удалось прочитать --hn-bg из активных слоёв home-v19/articles/projects');
+/* Статьи и проекты перешли на единый источник токенов tokens.json → assets/home-v19.css,
+   поэтому theme-color для них берётся из той же пары светлая/тёмная, что и у главной. */
+const ART_META = HOME_META;
+const PRJ_META = HOME_META;
+assert(HOME_META, 'не удалось прочитать --hn-bg из ядра home-v19.css (tokens.json)');
 
 const problems = [];
 let checked = 0;

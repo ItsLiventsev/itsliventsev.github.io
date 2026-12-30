@@ -1,3 +1,5 @@
+@layer reset, tokens, base, pages, components, utilities;
+@layer base {
 /* ==========================================================================
    itsliventsev · projects.css — «Витрина проектов» (v24)
    Раздел проектов: витрина /projects.html, кейсы /projects/*.html,
@@ -13,51 +15,12 @@
 body.hn {
   color-scheme: light;
 
-  --hn-bg: #ffffff;
-  --hn-surface: #ffffff;
-  --hn-sunk: #f1f0eb;
-  --hn-ink: #161616;
-  --hn-ink-2: #3a3a3a;
-  --hn-muted: #626262;
-  --hn-line: #e7e5df;
-  --hn-line-2: #cfcdc5;
-  --hn-paper: #ffffff;
-  --hn-panel: #f2f1ec;
-  --hn-panel-2: #ffffff;
-  --hn-panel-line: #e2e0d9;
-
-  --hn-accent-ink: #ffffff;
-  --hn-clay: #a8421c;      --hn-clay-soft: #f7e3d7;
-  --hn-olive: #5a6a12;     --hn-olive-soft: #eef0d2;
-  --hn-steel: #2f5b74;     --hn-steel-soft: #e1ecf1;
-  --hn-plum: #8b3a62;      --hn-plum-soft: #f3e0ea;
-  --hn-ochre: #8a5a00;     --hn-ochre-soft: #f5e8c6;
-  --hn-violet: #55447a;    --hn-violet-soft: #eae5f1;
-  --hn-green: #2c7450;     --hn-green-soft: #e4efe7;
-
-  --hn-tone: #161616;
-  --hn-tone-soft: #ecece8;
-
   /* Собственная палитра кейса «Навигация»: ей он и окрашен */
-  --prj-sign-blue: #6b8ec8;
-  --prj-sign-ink: #4e5658;
-  --prj-sign-green: #4abea0;
-  --prj-on-swatch: #161616;
-  --prj-swatch-chip: #ffffff;
-
-  --hn-focus: #161616;
-  --hn-shadow-1: 0 1px 2px rgba(22, 22, 22, 0.04), 0 6px 22px rgba(22, 22, 22, 0.06);
-  --hn-shadow-2: 0 20px 44px -24px rgba(22, 22, 22, 0.26);
-  --hn-r-sm: 10px;
-  --hn-r-md: 16px;
-  --hn-r-lg: 20px;
-  --hn-r-xl: 24px;
-  --hn-r-2xl: 28px;
-  --hn-r-pill: 999px;
-
-  --hn-max: 1240px;
-  --hn-gutter: clamp(16px, 4vw, 40px);
-  --hn-section: clamp(24px, 2.8vw, 44px);
+  --prj-sign-blue: var(--hn-sign-blue);
+  --prj-sign-ink: var(--hn-sign-ink);
+  --prj-sign-green: var(--hn-sign-green);
+  --prj-on-swatch: var(--hn-swatch-ink);
+  --prj-swatch-chip: var(--hn-swatch-chip);
 
   /* Шрифты, кегли, отступы и движение — из единого источника assets/home-v19.css. */
 
@@ -75,39 +38,9 @@ body.hn {
 html[data-theme="dark"] body.hn {
   color-scheme: dark;
 
-  --hn-bg: #000000;
-  --hn-surface: #191919;
-  --hn-sunk: #141414;
-  --hn-ink: #f4f4f1;
-  --hn-ink-2: #d2d2cd;
-  --hn-muted: #a6a6a0;
-  --hn-line: #2c2c2c;
-  --hn-line-2: #474747;
+  --prj-on-swatch: var(--hn-stage-grad-b);
+  --prj-swatch-chip: var(--hn-swatch-chip);
 
-  --hn-paper: #000000;
-  --hn-panel: #1d1d1d;
-  --hn-panel-2: #222222;
-  --hn-panel-line: #333333;
-
-  --hn-accent-ink: #141414;
-
-  --hn-clay: #f0a17f;      --hn-clay-soft: #33231c;
-  --hn-olive: #cfd47a;     --hn-olive-soft: #2b2f1a;
-  --hn-steel: #96c2da;     --hn-steel-soft: #1d2c36;
-  --hn-plum: #eba1c0;      --hn-plum-soft: #34212d;
-  --hn-ochre: #e8c26a;     --hn-ochre-soft: #332e1b;
-  --hn-violet: #bfaee0;    --hn-violet-soft: #282338;
-  --hn-green: #8bd3ae;     --hn-green-soft: #1a3229;
-
-  --hn-tone: #f4f4f1;
-  --hn-tone-soft: #262623;
-
-  --prj-on-swatch: #161616;
-  --prj-swatch-chip: #f4f4f1;
-
-  --hn-focus: #f4f4f1;
-  --hn-shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.25);
-  --hn-shadow-2: 0 18px 44px -22px rgba(0, 0, 0, 0.7);
 }
 
 /* ——— Тоновые утилиты: цвет блока задаётся одним классом ——— */
@@ -307,11 +240,11 @@ html[data-theme="dark"] .prj-theme .prj-icon-moon { display: none; }
 /* ——— Сцена витрины: тёмный стеклянный «стол проектов» в 3D ——— */
 .prj-stage {
   position: relative; min-height: 360px; border-radius: var(--hn-r-2xl);
-  background: #141414; color: #f4f4f1; overflow: hidden;
-  border: 1px solid #2c2c2c; box-shadow: var(--hn-shadow-2);
+  background: var(--hn-stage-bg); color: var(--hn-stage-ink); overflow: hidden;
+  border: 1px solid var(--hn-stage-line); box-shadow: var(--hn-shadow-2);
   perspective: 1100px;
 }
-html[data-theme="dark"] .prj-stage { background: #0b0b0b; border-color: #2c2c2c; }
+html[data-theme="dark"] .prj-stage { background: var(--hn-stage-bg-deep); border-color: var(--hn-stage-line); }
 .prj-stage::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background:
@@ -323,9 +256,9 @@ html[data-theme="dark"] .prj-stage { background: #0b0b0b; border-color: #2c2c2c;
   display: inline-flex; align-items: center; gap: 8px;
   padding: 5px 11px; border-radius: var(--hn-r-pill);
   background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.16);
-  font-family: var(--hn-mono); font-size: 12px; letter-spacing: 0.04em; color: #d2d2cd;
+  font-family: var(--hn-mono); font-size: 12px; letter-spacing: 0.04em; color: var(--hn-stage-muted);
 }
-.prj-stage-label b { color: #f4f4f1; font-weight: 600; }
+.prj-stage-label b { color: var(--hn-stage-ink); font-weight: 600; }
 .prj-scene {
   position: absolute; inset: 0; display: grid; place-items: center;
   transform-style: preserve-3d;
@@ -336,8 +269,8 @@ html[data-theme="dark"] .prj-stage { background: #0b0b0b; border-color: #2c2c2c;
   position: relative; width: 380px; height: 380px;
   transform-style: preserve-3d;
   border-radius: 26px;
-  background: linear-gradient(145deg, #1f1f1f, #161616);
-  border: 1px solid #363636;
+  background: linear-gradient(145deg, var(--hn-stage-grad-a), var(--hn-stage-grad-b));
+  border: 1px solid var(--hn-stage-edge);
   box-shadow: 0 40px 60px -20px rgba(0, 0, 0, 0.7);
 }
 .prj-floor::before {
@@ -350,37 +283,37 @@ html[data-theme="dark"] .prj-stage { background: #0b0b0b; border-color: #2c2c2c;
 .prj-slab {
   position: absolute; border-radius: 16px; transform-style: preserve-3d;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  background: #222222;
+  background: var(--hn-stage-surface);
 }
 .prj-slab b {
   position: absolute; left: 12px; top: 10px; display: flex; align-items: center; gap: 8px;
-  font-family: var(--hn-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: #f4f4f1;
+  font-family: var(--hn-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: var(--hn-stage-ink);
 }
 .prj-slab b i { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
 .prj-slab svg {
   position: absolute; right: 10px; bottom: 8px; width: 86px; height: 58px;
   fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85;
 }
-.prj-slab--a { left: 26px; top: 30px; width: 170px; height: 150px; background: #2f2a26; border-color: rgba(207, 212, 122, 0.55); animation: hn-drift 7s var(--hn-ease) infinite; }
-.prj-slab--a b i, .prj-slab--a svg { color: #cfd47a; }
-.prj-slab--b { left: 216px; top: 76px; width: 140px; height: 178px; background: #2b2521; border-color: rgba(240, 161, 127, 0.55); animation: hn-drift 8s var(--hn-ease) -2s infinite; }
-.prj-slab--b b i, .prj-slab--b svg { color: #f0a17f; }
-.prj-slab--c { left: 96px; top: 208px; width: 196px; height: 132px; background: #1f2b33; border-color: rgba(150, 194, 218, 0.55); animation: hn-drift 9s var(--hn-ease) -4s infinite; }
-.prj-slab--c b i, .prj-slab--c svg { color: #96c2da; }
+.prj-slab--a { left: 26px; top: 30px; width: 170px; height: 150px; background: var(--hn-stage-slab-a); border-color: rgba(207, 212, 122, 0.55); animation: hn-drift 7s var(--hn-ease) infinite; }
+.prj-slab--a b i, .prj-slab--a svg { color: var(--hn-stage-olive); }
+.prj-slab--b { left: 216px; top: 76px; width: 140px; height: 178px; background: var(--hn-stage-slab-b-proj); border-color: rgba(240, 161, 127, 0.55); animation: hn-drift 8s var(--hn-ease) -2s infinite; }
+.prj-slab--b b i, .prj-slab--b svg { color: var(--hn-stage-clay); }
+.prj-slab--c { left: 96px; top: 208px; width: 196px; height: 132px; background: var(--hn-stage-slab-c-proj); border-color: rgba(150, 194, 218, 0.55); animation: hn-drift 9s var(--hn-ease) -4s infinite; }
+.prj-slab--c b i, .prj-slab--c svg { color: var(--hn-stage-steel); }
 .prj-scene-pin {
   position: absolute; width: 10px; height: 10px; border-radius: 50%;
-  background: #f0a17f; box-shadow: 0 0 0 5px rgba(240, 161, 127, 0.25);
+  background: var(--hn-stage-clay); box-shadow: 0 0 0 5px rgba(240, 161, 127, 0.25);
 }
-.prj-scene-pin--1 { left: 204px; top: 248px; background: #96c2da; box-shadow: 0 0 0 5px rgba(150, 194, 218, 0.25); }
-.prj-scene-pin--2 { left: 60px; top: 286px; background: #cfd47a; box-shadow: 0 0 0 5px rgba(207, 212, 122, 0.25); }
+.prj-scene-pin--1 { left: 204px; top: 248px; background: var(--hn-stage-steel); box-shadow: 0 0 0 5px rgba(150, 194, 218, 0.25); }
+.prj-scene-pin--2 { left: 60px; top: 286px; background: var(--hn-stage-olive); box-shadow: 0 0 0 5px rgba(207, 212, 122, 0.25); }
 .prj-stage-note {
   position: absolute; left: 18px; bottom: 16px; z-index: 2;
   display: inline-flex; align-items: center; gap: 8px;
   padding: 6px 12px; border-radius: var(--hn-r-pill);
   background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.14);
-  font-family: var(--hn-font); font-size: 12.5px; color: #d2d2cd;
+  font-family: var(--hn-font); font-size: 12.5px; color: var(--hn-stage-muted);
 }
-.prj-stage-note .prj-icon { width: 14px; height: 14px; color: #96c2da; }
+.prj-stage-note .prj-icon { width: 14px; height: 14px; color: var(--hn-stage-steel); }
 
 /* ——— Зацепка прокрутки — как на главной и в статьях ——— */
 .prj-scroll {
@@ -853,16 +786,6 @@ html[data-theme="dark"] .prj-stage { background: #0b0b0b; border-color: #2c2c2c;
   display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 14px;
   padding: 14px 16px; border-radius: 18px; background: var(--hn-tone-soft);
 }
-.prj-gloss .flat-btn {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 18px;
-  border-radius: 14px; border: 1px solid var(--hn-line-2); background: var(--hn-surface);
-  font-weight: 600; font-size: 14.5px; color: var(--hn-ink);
-  transition: border-color 0.15s var(--hn-ease), background-color 0.15s var(--hn-ease), color 0.15s var(--hn-ease);
-}
-.prj-gloss .flat-btn:hover { border-color: var(--hn-ink); background: var(--hn-bg); }
-.prj-gloss .flat-btn.primary { background: var(--hn-tone); border-color: transparent; color: var(--hn-accent-ink); }
-.prj-gloss .flat-btn.primary:hover { background: color-mix(in srgb, var(--hn-tone) 86%, var(--hn-ink)); }
-.prj-gloss .flat-btn.ghost { background: transparent; }
 .prj-gloss .glossary-drill-note { font-size: 13px; line-height: 1.45; color: var(--hn-ink-2); }
 
 .prj-gloss .gl-drill {
@@ -1020,10 +943,15 @@ html[data-theme="dark"] .prj-stage { background: #0b0b0b; border-color: #2c2c2c;
   body.hn *, body.hn *::before, body.hn *::after {
     transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important;
   }
-  .prj-slab { animation: none !important; }
+  .prj-slab { animation: none; }
   .prj-scroll-dots i, .prj-scroll-arrow { animation: none; }
   .prj-scroll-dots i { opacity: 0.6; }
   .prj-scene { transition: none; transform: rotateX(52deg) rotateZ(-38deg); }
 }
 
 body.hn.prj-page h1 { font-size: clamp(2rem, 1.35rem + 2.4vw, 3rem); line-height: 1.06; letter-spacing: -0.03em; }
+
+
+.gl-where { margin: 8px 0 0; font-size: 12.5px; color: var(--hn-muted); }
+.gl-where a { color: var(--hn-tone); text-decoration: underline; text-underline-offset: 2px; }
+}

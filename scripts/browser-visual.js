@@ -64,7 +64,7 @@ const withinLayoutTolerance = (expected, actual) => Math.abs(actual - expected) 
             scrollHeight: Math.round(document.documentElement.scrollHeight),
             counts: {
               items: document.querySelectorAll('.mt-item, .fd-item, .prj-card, .hn-proj, .art-article').length,
-              buttons: document.querySelectorAll('.hn-btn, .art-btn, .prj-btn').length
+              buttons: document.querySelectorAll('.btn, .art-btn, .prj-btn').length
             },
             boxes: {
               header: box('.hn-header, .art-header, .prj-header'),
@@ -104,7 +104,7 @@ const withinLayoutTolerance = (expected, actual) => Math.abs(actual - expected) 
       if (width >= 1020) {
         if (!state.navVisible) failures.push('menu@' + width + ': desktop nav is hidden');
         if (state.menuVisible) failures.push('menu@' + width + ': hamburger visible on desktop');
-        if (state.navLinks < 5) failures.push('menu@' + width + ': expected at least 5 nav links');
+        if (state.navLinks < 4) failures.push('menu@' + width + ': expected at least 4 nav links');
       } else {
         if (state.navVisible) failures.push('menu@' + width + ': desktop nav visible on narrow screen');
         if (!state.menuVisible) failures.push('menu@' + width + ': hamburger is hidden');

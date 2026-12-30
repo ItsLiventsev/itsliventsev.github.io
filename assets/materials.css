@@ -1,3 +1,5 @@
+@layer reset, tokens, base, pages, components, utilities;
+@layer base {
 /* ==========================================================================
    Материалы · страница articles.html. Токены и оболочка — из home-v19.css.
    Каталог PDF-инструкций по разделам программы: без декоративного шума,
@@ -68,7 +70,7 @@
 }
 .mt-select:focus-visible { outline: 2.5px solid var(--hn-focus, currentColor); outline-offset: 2px; }
 .mt-status { margin: 0; font-size: 13px; color: var(--hn-muted); }
-.mt-search:focus-within .hn-icon, .mt-clear:focus-visible, .mt-card:focus-visible, .mt-link:focus-visible, .hn-btn:focus-visible {
+.mt-search:focus-within .hn-icon, .mt-clear:focus-visible, .mt-card:focus-visible, .mt-link:focus-visible, .btn:focus-visible {
   outline: 2.5px solid var(--hn-focus, currentColor); outline-offset: 2px;
 }
 
@@ -131,7 +133,7 @@
 @media (max-width: 560px) {
   .mt-card { grid-template-columns: auto minmax(0, 1fr); }
   .mt-card-arrow { display: none; }
-  .mt-next-links .hn-btn { width: 100%; justify-content: center; }
+  .mt-next-links .btn { width: 100%; justify-content: center; }
 }
 
 
@@ -167,19 +169,15 @@
 /* Уважение к системной настройке «уменьшить движение» (WCAG 2.3.3). */
 @media (prefers-reduced-motion: reduce) {
   .mt-page *, .mt-page *::before, .mt-page *::after {
-    animation-duration: .001ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
   }
-  .mt-search, .mt-card, .mt-save, .mt-unified, .mt-work-link, .mt-history > summary, .mt-card-arrow, .mt-link {
-    transition-duration: .001ms !important;
-  }
-  .mt-card:hover, .mt-work-link:hover, .mt-save:active, .mt-unified:active { transform: none !important; }
-  .mt-card:hover .mt-card-arrow { transform: none !important; }
+  .mt-card:hover, .mt-work-link:hover, .mt-save:active, .mt-unified:active { transform: none; }
+  .mt-card:hover .mt-card-arrow { transform: none; }
 }
 
 /* Мелкие цели и подсказка Ctrl+K на тач-экранах */
 .mt-moved .mt-link { display: inline-flex; align-items: center; min-height: 44px; }
 @media (pointer: coarse) {
   .mt-unified-row .mt-unified-hint { display: none; }
+}
+
 }

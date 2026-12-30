@@ -1,3 +1,5 @@
+@layer reset, tokens, base, pages, components, utilities;
+@layer base {
 /* ==========================================================================
    itsliventsev · course.css — practice spaces (Сетевая лаборатория, Офисная лаборатория, Серверная лаборатория)
    The three learning universes run their own engines. This layer themes the
@@ -303,8 +305,7 @@
 button, input[type="submit"] { cursor: pointer; }
 
 button[data-ws-control],
-[data-ws-action],
-.flat-btn {
+[data-ws-action]{
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -323,26 +324,23 @@ button[data-ws-control],
 }
 
 button[data-ws-control]:hover,
-[data-ws-action]:hover,
-.flat-btn:hover { border-color: var(--u-ink-2); background: var(--u-surface-sunk); color: var(--u-ink); }
+[data-ws-action]:hover{ border-color: var(--u-ink-2); background: var(--u-surface-sunk); color: var(--u-ink); }
 
-[data-ws-action="primary"],
-.flat-btn.primary {
+[data-ws-action="primary"]{
   border-color: var(--u-ink);
   background: var(--u-ink);
   color: var(--u-inverse-ink);
 }
 
-[data-ws-action="primary"]:hover,
-.flat-btn.primary:hover { border-color: var(--u-accent); background: var(--u-accent); color: var(--u-accent-ink); }
+[data-ws-action="primary"]:hover{ border-color: var(--u-accent); background: var(--u-accent); color: var(--u-accent-ink); }
 
-.ghost, .flat-btn.ghost {
+.ghost{
   border-color: transparent;
   background: transparent;
   color: var(--u-muted);
 }
 
-.ghost:hover, .flat-btn.ghost:hover { background: var(--u-surface-sunk); color: var(--u-ink); }
+.ghost:hover{ background: var(--u-surface-sunk); color: var(--u-ink); }
 
 button:disabled, [aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
 
@@ -989,12 +987,11 @@ pre, .term-screen {
 /* Псевдонимы --u-* для всех стендовых hn-страниц (перенесено из course-app.css, 19.7.0) */
 
 
-
 body.hn {
   --u-paper: var(--hn-bg); --u-surface: var(--hn-surface); --u-surface-sunk: var(--hn-sunk);
   --u-ink: var(--hn-ink); --u-ink-2: var(--hn-ink-2); --u-muted: var(--hn-muted); --u-faint: var(--hn-muted);
   --u-line: var(--hn-line); --u-line-strong: var(--hn-line-2);
-  --u-accent: var(--hn-steel); --u-accent-hover: var(--hn-ink); --u-accent-ink: #fff;
+  --u-accent: var(--hn-steel); --u-accent-hover: var(--hn-ink); --u-accent-ink: var(--hn-accent-ink);
   --u-accent-soft: color-mix(in srgb, var(--hn-steel) 14%, transparent);
   --u-ok: var(--hn-green); --u-ok-soft: color-mix(in srgb, var(--hn-green) 14%, transparent);
   --u-info: var(--hn-steel); --u-info-soft: color-mix(in srgb, var(--hn-steel) 14%, transparent);
@@ -1013,4 +1010,74 @@ body.hn {
   --u-card-gap: 14px; --u-card-pad: 20px; --u-max: var(--hn-max); --u-masthead: 60px; --u-focus: var(--hn-focus);
   --u-dur-1: 120ms; --u-dur-2: 200ms; --u-dur-3: 320ms; --u-ease: var(--hn-ease);
   --u-ease-out: cubic-bezier(0.2, 0.7, 0.3, 1); --u-ease-spring: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Единый маппинг --u-* → --hn-* для всех стендов: базовый (course.css) + уточнения хаба и лабораторных. */
+body.hn.hub-page {
+  --u-paper: var(--hn-bg);
+  --u-surface: var(--hn-surface);
+  --u-sunk: var(--hn-sunk);
+  --u-ink: var(--hn-ink);
+  --u-ink-2: var(--hn-ink-2);
+  --u-muted: var(--hn-muted);
+  --u-faint: var(--hn-muted);
+  --u-line: var(--hn-line);
+  --u-line-2: var(--hn-line-2);
+  --u-accent: var(--hn-tone);
+  --u-accent-hover: var(--hn-ink);
+  --u-accent-ink: var(--hn-accent-ink);
+  --u-ok: var(--hn-green);
+  --u-ok-soft: var(--hn-green-soft);
+  --u-warn: var(--hn-ochre);
+  --u-warn-soft: var(--hn-ochre-soft);
+  --u-danger: var(--hn-clay);
+  --u-danger-soft: var(--hn-clay-soft);
+  --u-info: var(--hn-steel);
+  --u-info-soft: var(--hn-steel-soft);
+  --u-net: var(--hn-clay);
+  --u-net-soft: var(--hn-clay-soft);
+  --u-office: var(--hn-steel);
+  --u-office-soft: var(--hn-steel-soft);
+  --u-ops: var(--hn-plum);
+  --u-ops-soft: var(--hn-plum-soft);
+}
+
+body.hn.lab-page {
+  --u-paper: var(--hn-bg);
+  --u-surface: var(--hn-surface);
+  --u-surface-sunk: var(--hn-sunk);
+  --u-ink: var(--hn-ink);
+  --u-ink-2: var(--hn-ink-2);
+  --u-muted: var(--hn-muted);
+  --u-faint: var(--hn-muted);
+  --u-line: var(--hn-line);
+  --u-line-strong: var(--hn-line-2);
+  --u-accent: var(--hn-tone);
+  --u-accent-soft: var(--hn-tone-soft);
+  --u-accent-hover: var(--hn-ink);
+  --u-accent-ink: var(--hn-accent-ink);
+  --u-area: var(--hn-tone);
+  --u-area-soft: var(--hn-tone-soft);
+  --u-ok: var(--hn-green);
+  --u-ok-soft: var(--hn-green-soft);
+  --u-warn: var(--hn-ochre);
+  --u-warn-soft: var(--hn-ochre-soft);
+  --u-danger: var(--hn-clay);
+  --u-danger-soft: var(--hn-clay-soft);
+  --u-info: var(--hn-steel);
+  --u-info-soft: var(--hn-steel-soft);
+  --u-net: var(--hn-clay);
+  --u-net-soft: var(--hn-clay-soft);
+  --u-office: var(--hn-steel);
+  --u-office-soft: var(--hn-steel-soft);
+  --u-ops: var(--hn-plum);
+  --u-ops-soft: var(--hn-plum-soft);
+  --u-inverse: var(--hn-ink);
+  --u-inverse-ink: var(--hn-bg);
+  --u-inverse-muted: var(--hn-muted);
+  --u-focus: var(--hn-focus);
+  --u-shadow-1: var(--hn-shadow-1);
+  --u-shadow-2: var(--hn-shadow-2);
+}
+
 }

@@ -1,3 +1,5 @@
+@layer reset, tokens, base, pages, components, utilities;
+@layer base {
 /* ==========================================================================
    itsliventsev · faq-v19.css — страница справки на языке главной (v21)
    Наследует токены и компоненты home-v19.css: шапка, фон, кнопка, hn-faq.
@@ -165,7 +167,7 @@
   align-items: center;
   gap: 10px 12px;
 }
-.faq-more-actions .hn-btn .hn-icon { width: 18px; height: 18px; }
+.faq-more-actions .btn .hn-icon { width: 18px; height: 18px; }
 
 /* ——— Адаптив ——— */
 @media (max-width: 640px) {
@@ -175,7 +177,7 @@
   .hn-faq .faq-anchor { margin-top: 12px; }
   .faq-group + .faq-group { margin-top: 24px; }
   .faq-more-actions { width: 100%; flex-direction: column; align-items: stretch; }
-  .faq-more-actions .hn-btn { width: 100%; }
+  .faq-more-actions .btn { width: 100%; }
 }
 
 /* Заголовки разделов FAQ — полноценные h2, а не 12.5-пиксельные кикеры:
@@ -186,9 +188,5 @@
   font-weight: 700; letter-spacing: -0.01em; line-height: 1.2;
 }
 .faq-group-head .hn-eyebrow::before { background: var(--hn-tone); opacity: 1; }
-@media (prefers-reduced-motion: reduce) {
-  .faq-page *, .faq-page *::before, .faq-page *::after {
-    animation-duration: .001ms !important; animation-iteration-count: 1 !important;
-    transition-duration: .001ms !important; scroll-behavior: auto !important;
-  }
+
 }

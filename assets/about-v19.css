@@ -1,3 +1,5 @@
+@layer reset, tokens, base, pages, components, utilities;
+@layer base {
 /* ==========================================================================
    itsliventsev · about-v19.css — страницы «О себе» и «Архив» в языке главной
    Тёплая светлая основа, белые карточки, графит и точечные тона --hn-*.
@@ -157,13 +159,9 @@ body.archive-page .ar-toc ol { margin: 0; padding-left: 20px; display: grid; gap
 
 /* Уважение к системной настройке «уменьшить движение» (WCAG 2.3.3). */
 @media (prefers-reduced-motion: reduce) {
-  body.about-page *, body.archive-page *, body.archive-article-page *,
-  body.about-page *::before, body.archive-page *::before, body.archive-article-page *::before,
-  body.about-page *::after, body.archive-page *::after, body.archive-article-page *::after {
-    animation-duration: .001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .001ms !important;
-    scroll-behavior: auto !important;
-  }
-  body.about-page .ab-link:hover { transform: none !important; }
+  body.about-page .ab-link:hover { transform: none; }
+}
+
+/*ФАЗА5*/ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2.5px solid var(--hn-focus, currentColor); outline-offset: 2px; }
+
 }

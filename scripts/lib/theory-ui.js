@@ -147,7 +147,7 @@ function pageHero({ tone, crumbs, badge, title, lede, points = [], titleMark = '
 function quizItem(question, index) {
   const id = 'q-' + index;
   const options = question.options.map((option) =>
-    `<button class="hn-btn hn-btn--ghost hn-btn--sm ex-quiz-opt" type="button" data-ex-option="${escAttr(option)}">${esc(option)}</button>`
+    `<button class="btn btn--ghost btn--sm ex-quiz-opt" type="button" data-ex-option="${escAttr(option)}">${esc(option)}</button>`
   ).join('');
   return `<div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="${escAttr(question.answer)}" id="${id}">
   <p class="ex-quiz-q">${esc(question.q)}</p>
@@ -188,8 +188,8 @@ function reviewBlock() {
   <h3 class="ex-subhead">Вернуться к теме</h3>
   <p class="ex-review-lead">Интервальное повторение: вернитесь к теме через 1, 3, 7 или 14 дней.</p>
   <div class="ex-review-actions">
-    <button class="hn-btn hn-btn--ghost hn-btn--sm ex-review-btn" type="button" data-ex-review-step="again">Повторить через 1 день</button>
-    <button class="hn-btn hn-btn--ghost hn-btn--sm ex-review-btn" type="button" data-ex-review-step="good">Знаю — дальше</button>
+    <button class="btn btn--ghost btn--sm ex-review-btn" type="button" data-ex-review-step="again">Повторить через 1 день</button>
+    <button class="btn btn--ghost btn--sm ex-review-btn" type="button" data-ex-review-step="good">Знаю — дальше</button>
   </div>
   <p class="ex-review-status" data-ex-review-status aria-live="polite"></p>
 </div>`;

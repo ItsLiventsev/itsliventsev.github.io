@@ -96,8 +96,8 @@ function renderCatalog() {
     const links = p.links ? p.links.length : 0;
     card.appendChild(h('p', 'nl-card-meta', 'Устройств: ' + p.devices.length + ' · связей: ' + links + ' · изменён ' + new Date(p.updated || p.created || Date.now()).toLocaleDateString('ru-RU')));
     const acts = h('div', 'nl-card-actions');
-    const mk = (act, label, cls) => { const b = h('button', 'hn-btn hn-btn--sm ' + (cls || 'hn-btn--ghost'), label); b.type = 'button'; b.setAttribute('data-act', act); b.setAttribute('data-id', p.id); acts.appendChild(b); };
-    mk('open', 'Открыть проект', 'hn-btn--accent');
+    const mk = (act, label, cls) => { const b = h('button', 'btn btn--sm ' + (cls || 'btn--ghost'), label); b.type = 'button'; b.setAttribute('data-act', act); b.setAttribute('data-id', p.id); acts.appendChild(b); };
+    mk('open', 'Открыть проект', 'btn--primary');
     mk('export', 'Экспорт JSON');
     mk('duplicate', 'Дублировать');
     mk('rename', 'Переименовать');
@@ -187,7 +187,7 @@ function renderProps() {
   if (pendingPort) {
     const pend = h('p', 'nl-hint-line', 'Выберите на схеме устройство, к которому подключить порт ' + pendingPort.p + '.');
     box.appendChild(pend);
-    const cancel = h('button', 'hn-btn hn-btn--ghost hn-btn--sm', 'Отменить соединение'); cancel.type = 'button';
+    const cancel = h('button', 'btn btn--ghost btn--sm', 'Отменить соединение'); cancel.type = 'button';
     cancel.addEventListener('click', () => { pendingPort = null; renderWorkspace(); });
     box.appendChild(cancel);
   }
@@ -202,15 +202,15 @@ function renderProps() {
   box.appendChild(h('p', 'nl-dev-os', meta.label + ' · ' + meta.kind + ' · ' + meta.os));
 
   const actions = h('div', 'nl-row-actions');
-  const cBtn = h('button', 'hn-btn hn-btn--accent hn-btn--sm', 'Открыть консоль'); cBtn.type = 'button';
+  const cBtn = h('button', 'btn btn--primary btn--sm', 'Открыть консоль'); cBtn.type = 'button';
   cBtn.addEventListener('click', () => { termDevId = dev.id; setDock('console'); });
   actions.appendChild(cBtn);
   if (meta.hasFs) {
-    const fBtn = h('button', 'hn-btn hn-btn--ghost hn-btn--sm', 'Файлы устройства'); fBtn.type = 'button';
+    const fBtn = h('button', 'btn btn--ghost btn--sm', 'Файлы устройства'); fBtn.type = 'button';
     fBtn.addEventListener('click', () => { fileDevId = dev.id; setDock('files'); });
     actions.appendChild(fBtn);
   }
-  const dBtn = h('button', 'hn-btn hn-btn--ghost hn-btn--sm', 'Удалить устройство'); dBtn.type = 'button'; dBtn.id = 'nl-del-dev';
+  const dBtn = h('button', 'btn btn--ghost btn--sm', 'Удалить устройство'); dBtn.type = 'button'; dBtn.id = 'nl-del-dev';
   dBtn.addEventListener('click', () => deleteDevice(dev.id));
   actions.appendChild(dBtn);
   box.appendChild(actions);
@@ -294,7 +294,7 @@ function openModal(title, content, onClose) {
   const box = $('.nl-modal-box', modal); box.innerHTML = '';
   const head = h('div', 'nl-modal-head');
   head.appendChild(h('h2', '', title));
-  const x = h('button', 'hn-btn hn-btn--ghost hn-btn--sm', 'Закрыть'); x.type = 'button'; x.addEventListener('click', closeModal);
+  const x = h('button', 'btn btn--ghost btn--sm', 'Закрыть'); x.type = 'button'; x.addEventListener('click', closeModal);
   head.appendChild(x); box.appendChild(head);
   const body = h('div', 'nl-modal-body'); body.appendChild(content); box.appendChild(body);
   modal.hidden = false; modal._onClose = onClose || null;
@@ -417,7 +417,7 @@ function openEditor(dev, path) {
   const ta = h('textarea', 'nl-editor-area'); ta.value = dev.cfg.fs[path] || ''; ta.rows = 16; ta.spellcheck = false; ta.setAttribute('aria-label', 'Содержимое файла ' + path);
   wrap.appendChild(ta);
   const row = h('div', 'nl-row-actions');
-  const save = h('button', 'hn-btn hn-btn--accent hn-btn--sm', 'Сохранить файл'); save.type = 'button';
+  const save = h('button', 'btn btn--primary btn--sm', 'Сохранить файл'); save.type = 'button';
   save.addEventListener('click', () => {
     snapshot();
     E.fsWrite(dev, path, ta.value);
@@ -427,7 +427,7 @@ function openEditor(dev, path) {
     const arr = termOut[dev.id] || (termOut[dev.id] = []); arr.push('mcedit: ' + path + ' сохранён (' + ta.value.length + ' симв.)');
     renderWorkspace();
   });
-  const cancel = h('button', 'hn-btn hn-btn--ghost hn-btn--sm', 'Отмена'); cancel.type = 'button'; cancel.addEventListener('click', closeModal);
+  const cancel = h('button', 'btn btn--ghost btn--sm', 'Отмена'); cancel.type = 'button'; cancel.addEventListener('click', closeModal);
   row.appendChild(save); row.appendChild(cancel);
   wrap.appendChild(row);
   openModal('mcedit · ' + path, wrap);

@@ -14,6 +14,7 @@ const ROOT = path.resolve(__dirname, '..');
    переведены на Node, поэтому сборка не требует второго рантайма. */
 
 const steps = [
+  ['токены --hn-* из tokens.json', ['scripts/build-tokens.js', '--write']],
   ['стили моста', ['scripts/build-related-css.js']],
   ['стенды Офисная лаборатория', ['scripts/build-office.js']],
   /* Статический текст работ идёт ДО моста «теория ↔ практика»: мост ищет

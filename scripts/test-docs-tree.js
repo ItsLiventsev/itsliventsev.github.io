@@ -15,7 +15,7 @@ const htmlFiles = [];
     else if (item.name.endsWith('.html')) htmlFiles.push(path.relative(ROOT, full).replace(/\\/g, '/'));
   }
 })(ROOT);
-const special = htmlFiles.filter((file) => /(^|\/)(offline|yandex_[^/]+)\.html$/.test(file) || file === 'components.html');
+const special = htmlFiles.filter((file) => /(^|\/)(offline|yandex_[^/]+)\.html$/.test(file) || file === 'components.html' || file === 'styleguide.html');
 const redirects = htmlFiles.filter((file) => !special.includes(file) && /http-equiv="refresh"/i.test(fs.readFileSync(path.join(ROOT, file), 'utf8')));
 const content = htmlFiles.length - special.length - redirects.length;
 const sitemap = (read('sitemap.xml').match(/<loc>/g) || []).length;

@@ -54,13 +54,13 @@
     if (actions && !actions.querySelector('[data-lab-pass-cta]')) {
       var file = location.pathname.split('/').pop() || '';
       var a = document.createElement('a');
-      a.className = 'hn-btn hn-btn--accent hn-btn--lg';
+      a.className = 'btn btn--primary btn--lg';
       a.setAttribute('data-lab-pass-cta', '');
       a.href = 'index.html?return=' + encodeURIComponent(file);
       a.textContent = 'Получить пропуск и пройти с проверкой';
       actions.insertBefore(a, actions.firstChild);
-      var prev = actions.querySelector('.hn-btn--accent:not([data-lab-pass-cta])');
-      if (prev) { prev.classList.remove('hn-btn--accent'); prev.classList.add('hn-btn--ghost'); }
+      var prev = actions.querySelector('.btn--primary:not([data-lab-pass-cta])');
+      if (prev) { prev.classList.remove('btn--primary'); prev.classList.add('btn--ghost'); }
     }
   }
 
@@ -178,8 +178,8 @@
         '<div class="sla-meter"><span class="sla-num">SLA-окно: ' + esc(OPS.SLA_MIN[t.priority]) + ' мин</span><div class="xp-bar"><i id="ops-sla-bar" data-ws-value="0"></i></div><span class="sla-num" id="ops-sla-state">не взят</span></div>' +
         rollback +
         '<div class="ticket-actions">' +
-        '<button class="flat-btn" type="button" id="ops-ticket-ack">взять в работу</button>' +
-        '<button class="flat-btn ghost" type="button" id="ops-ticket-resolve" disabled>закрыть с решением</button></div>' +
+        '<button class="btn btn--secondary btn--sm" type="button" id="ops-ticket-ack">взять в работу</button>' +
+        '<button class="btn btn--ghost btn--sm" type="button" id="ops-ticket-resolve" disabled>закрыть с решением</button></div>' +
         '<p class="ops-msg" id="ops-ticket-msg" role="status"></p></div></section>';
     }
 
@@ -192,7 +192,7 @@
           return '<p><strong>' + String(i + 1) + '.</strong> ' + esc(s) + '</p>';
         }).join('') + '</div></div>' +
         '<textarea class="flat-input" id="ops-runbook-text" rows="5" placeholder="Ваш runbook: пронумерованные шаги, команды и проверки результата">' + esc(state.runbookText || '') + '</textarea>' +
-        '<button class="flat-btn ghost" type="button" id="ops-runbook-save">сохранить runbook в базу знаний</button>' +
+        '<button class="btn btn--ghost btn--sm" type="button" id="ops-runbook-save">сохранить runbook в базу знаний</button>' +
         '<p class="ops-msg" id="ops-runbook-msg" role="status"></p></div></section>';
     }
 
@@ -204,7 +204,7 @@
         '<div><label for="ops-rca-impact">что произошло и влияние (какие сервисы/пользователи затронуты)</label><textarea id="ops-rca-impact" class="flat-input" data-rca="impact" rows="2">' + esc((state.rcaFields || {}).impact || '') + '</textarea></div>' +
         '<div><label for="ops-rca-cause">корневая причина (root cause)</label><textarea id="ops-rca-cause" class="flat-input" data-rca="cause" rows="2">' + esc((state.rcaFields || {}).cause || '') + '</textarea></div>' +
         '<div><label for="ops-rca-actions">меры на будущее (конкретные действия и сроки)</label><textarea id="ops-rca-actions" class="flat-input" data-rca="actions" rows="2">' + esc((state.rcaFields || {}).actions || '') + '</textarea></div>' +
-        '</div><button class="flat-btn ghost" type="button" id="ops-rca-save">сохранить postmortem</button>' +
+        '</div><button class="btn btn--ghost btn--sm" type="button" id="ops-rca-save">сохранить postmortem</button>' +
         '<p class="ops-msg" id="ops-rca-msg" role="status"></p></div></section>';
     }
 
@@ -238,8 +238,8 @@
         }
         return '<div class="q-item"><p class="q-title"><span class="q-num">' + String(qi + 1).padStart(2, '0') + '</span> ' + esc(item.q) + '</p><div class="q-opts">' + opts + '</div>' + verdict + explain + '</div>';
       }).join('') +
-      '<div class="q-actions"><button class="flat-btn" type="button" id="ops-quiz-check"' + (state.quiz.done ? ' hidden' : '') + '>проверить ответы</button>' +
-      '<button class="flat-btn ghost" type="button" id="ops-quiz-reset"' + (state.quiz.done ? '' : ' hidden') + '>пройти заново</button>' +
+      '<div class="q-actions"><button class="btn btn--secondary btn--sm" type="button" id="ops-quiz-check"' + (state.quiz.done ? ' hidden' : '') + '>проверить ответы</button>' +
+      '<button class="btn btn--ghost btn--sm" type="button" id="ops-quiz-reset"' + (state.quiz.done ? '' : ' hidden') + '>пройти заново</button>' +
       '<span class="q-score" id="ops-quiz-score" role="status"></span></div>';
       box.querySelectorAll('input[type="radio"]').forEach(function (radio) {
         radio.addEventListener('change', function () {
@@ -349,7 +349,7 @@
     function finishHtml() {
       return '<section class="lab-panel" id="ops-finish"><div class="lp-body finish-body">' +
         '<p class="admin-hint">Сдача засчитается при отмеченном бэклоге и пройденном тесте. Итог попадёт в историю и повлияет на уровень, неткоины и репутацию экипажа.</p>' +
-        '<button class="flat-btn" id="ops-finish-btn" type="button">сдать лабораторную ↓</button>' +
+        '<button class="btn btn--secondary btn--sm" id="ops-finish-btn" type="button">сдать лабораторную ↓</button>' +
         '<p class="ops-msg" id="ops-finish-msg" role="status"></p></div></section>';
     }
     function computeScore(p) {

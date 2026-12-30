@@ -420,8 +420,54 @@
     targets.forEach(function (el) { observer.observe(el); });
   }
 
+  /* ─── Popover-термины: кнопка .term[data-term] раскрывает пояснение ─── */
+  function initTermPopovers() {
+    var terms = $$('.term[data-term]');
+    if (!terms.length) return;
+    var pops = [];
+    function closeAll(except) {
+      pops.forEach(function (pair) {
+        if (pair.button === except) return;
+        pair.pop.hidden = true;
+        pair.button.setAttribute('aria-expanded', 'false');
+      });
+    }
+    terms.forEach(function (button, index) {
+      var text = button.getAttribute('data-term-text') || button.getAttribute('data-term') || '';
+      if (!text) return;
+      var pop = document.createElement('span');
+      pop.className = 'term-pop';
+      pop.id = 'term-pop-' + index;
+      pop.hidden = true;
+      pop.setAttribute('role', 'note');
+      pop.textContent = text;
+      button.setAttribute('aria-expanded', 'false');
+      button.setAttribute('aria-controls', pop.id);
+      if (button.nextSibling) button.parentNode.insertBefore(pop, button.nextSibling);
+      else button.parentNode.appendChild(pop);
+      var pair = { button: button, pop: pop };
+      pops.push(pair);
+      button.addEventListener('click', function (event) {
+        event.preventDefault();
+        var willOpen = pop.hidden;
+        closeAll(button);
+        pop.hidden = !willOpen;
+        button.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      });
+    });
+    document.addEventListener('click', function (event) {
+      if (event.target.closest('.term') || event.target.closest('.term-pop')) return;
+      closeAll(null);
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape') return;
+      closeAll(null);
+    });
+  }
+
       initReading();
       initTocSpy();
+      initTermPopovers();
       initComplete(topicId, title);
       initQuiz();
       initGame(topicId, title);

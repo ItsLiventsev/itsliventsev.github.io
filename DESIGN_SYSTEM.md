@@ -23,7 +23,10 @@
 | Сетевая студия (3D-конструктор) | `assets/netlab.css` |
 | Мост «теория ↔ практика» | `assets/related.css` |
 | Уведомления и счётчики (toast, анимированное число) | `assets/ui-kit.css` |
+| Компоненты v2: кнопка, карточка, поле, диалог, шторка, тост (витрина) | `assets/ui-components.css`, `assets/ui-components.js` |
 | Лендинг itsformulyar (`/formulyar/`) | `assets/formulyar.css`, `assets/formulyar.js` |
+
+Порядок слоёв: `@layer reset, tokens, base, pages, components, utilities;` (объявлен в каждом CSS-файле перед слоем). Ядро и все исторические слои упакованы в `@layer base`, слой компонентов v2 (`assets/ui-components.css`) — в `@layer components`; порядок внутри `base` сохраняет каскад исходной загрузки.
 
 Старые общие слои `tokens.css`, `base.css`, `pages.css`, `home.css`, `cases.css`,
 `knowledge.css`, а также `shell.js`, `search.js`, `knowledge.js` удалены из
@@ -34,11 +37,16 @@
 - Каркас: `.hn-wrap`, `.hn-section`, `.hn-panel`.
 - Типографика: `.hn-eyebrow`, `.hn-h2`, `.hn-lede`, токены `--hn-fs-hero`,
   `--hn-fs-h2`, `--hn-fs-h3`, `--hn-fs-h4`, `--hn-fs-eyebrow`, `--hn-fs-caption`.
-- Действия: `.hn-btn`, `.hn-btn--accent`, `.hn-btn--ghost`, `.hn-btn--sm`,
-  `.hn-btn--lg`, `.hn-iconbtn`, `.hn-chip`, `.hn-badge`.
+- Действия: `.btn`, `.btn--primary`, `.btn--ghost`, `.btn--sm`,
+  `.btn--lg`, `.hn-iconbtn`, `.hn-chip`, `.hn-badge`.
+- Единая семья компонентов: `.btn` (`.btn--primary`, `.btn--secondary`, `.btn--ghost`,
+  `.btn--danger`, `.btn--sm`, `.btn--lg`, `.btn--block`), `.card`, `.field`, `.dialog`, `.drawer`,
+  `.toast`, `.tooltip`, `.icon-btn`, `.chip`, `.badge`, `.skeleton` — слой `assets/ui-components.css`, витрина `styleguide.html`.
 - Шапка и подвал: `.hn-header`, `.hn-footer`, `.hn-mobile`, `.hn-theme`,
   `.hn-menu-btn`.
 - Уведомления и счётчики: `.ui-toast`, `.ui-toast-close`, `.ui-count`.
+- Шаблон прозы и терминов: `.prose`, `.callout`, `.term`, `.term-pop` —
+  коллауты, popover-пояснения к терминам и «Проверь себя» на страницах теории.
 - Карточки и заметки: `.fd-card`, `.mt-card`, `.prj-card`, `.hub-card`,
   `.hn-step-icon`, `.hn-ex-art`, `.art-note`, `.a-note`, `.a-fold`.
 - Формы и списки: `.flat-input`, `.fd-chip`, `.prj-chip`, `.fd-details`,
@@ -68,6 +76,9 @@
 
 Глобальная палитра `assets/global-search.js` открывается по `Ctrl/⌘+K`,
 работает по собранному `assets/search-index.json` и использует `.site-search-panel`.
+Верхнее меню — четыре пункта: «Практика», «Теория», «Проекты», «Лента»; навигация «О платформе»
+собрана в dropdown `.hn-about-btn` рядом с логотипом, «Как учиться» живёт отдельной страницей
+`/stands/methodology.html` (есть в dropdown, подвале и мобильной шторке).
 Клавиатурные сценарии: `Escape` закрывает палитру и мобильное меню `.hn-mobile`;
 переключатель темы `.hn-theme` синхронизирует `localStorage` и системную тему.
 Скролл-зацепки `.hn-scroll` ведут к следующему блоку и не дублируют навигацию.

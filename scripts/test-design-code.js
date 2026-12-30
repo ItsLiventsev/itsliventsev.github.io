@@ -66,7 +66,7 @@ const doc = read(code.docs);
 assert(doc.includes('design-code.json') && doc.includes(code.canonicalCss), 'docs/design-code.md должен ссылаться на design-code.json и канонический CSS');
 assert(doc.includes('Golos Text') && doc.includes('Unbounded') && doc.includes('JetBrains Mono'), 'docs/design-code.md: перечислите три шрифта');
 assert(doc.includes('--hn-sp-') && doc.includes('44 px') && doc.includes('prefers-reduced-motion'), 'docs/design-code.md: не хватает правил отступов/целей/движения');
-for (const cls of ['.hn-btn', '.hn-chip', '.hn-badge', '.hn-panel', '.hn-iconbtn', '.fd-card', '.mt-card', '.prj-card', '.lab-static-tablewrap', '.site-search-panel']) {
+for (const cls of ['.btn', '.hn-chip', '.hn-badge', '.hn-panel', '.hn-iconbtn', '.fd-card', '.mt-card', '.prj-card', '.lab-static-tablewrap', '.site-search-panel']) {
   assert(doc.includes(cls), 'docs/design-code.md: опишите базовый элемент ' + cls);
 }
 assert(doc.includes('Что можно') && doc.includes('Что нельзя'), 'docs/design-code.md: добавьте рамки «что можно / что нельзя»');

@@ -92,7 +92,7 @@
     $('role-ribbon').innerHTML =
       '<span class="rr-label">роль этой смены</span><span class="rr-name" aria-live="polite">' + esc(role.name) + '</span>' +
       '<span class="rr-note">' + esc(role.note) + '. Роли ротируются — никто не закреплён за одной функцией навсегда.</span>' +
-      '<button class="flat-btn ghost" type="button" id="role-rotate">ротировать роль ↻</button>';
+      '<button class="btn btn--ghost btn--sm" type="button" id="role-rotate">ротировать роль ↻</button>';
     $('role-rotate').addEventListener('click', function () {
       OPS.rotateRole(); renderDashboard(p);
       $('role-rotate').focus({ preventScroll: true });

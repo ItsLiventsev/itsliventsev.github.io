@@ -137,10 +137,10 @@ ${groupsHtml}
           <div class="mt-next">
             <p class="mt-next-title">Куда дальше</p>
             <div class="mt-next-links">
-              <a class="hn-btn hn-btn--ghost hn-btn--sm" href="/feed.html">Лента <span aria-hidden="true">→</span></a>
-              <a class="hn-btn hn-btn--ghost hn-btn--sm" href="/stands/index.html">Практика и стенды <span aria-hidden="true">→</span></a>
-              <a class="hn-btn hn-btn--ghost hn-btn--sm" href="/stands/glossary.html">Словарь терминов</a>
-              <a class="hn-btn hn-btn--ghost hn-btn--sm" href="/faq.html">Частые вопросы</a>
+              <a class="btn btn--ghost btn--sm" href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+              <a class="btn btn--ghost btn--sm" href="/stands/index.html">Практика и стенды <span aria-hidden="true">→</span></a>
+              <a class="btn btn--ghost btn--sm" href="/stands/glossary.html">Словарь терминов</a>
+              <a class="btn btn--ghost btn--sm" href="/faq.html">Частые вопросы</a>
             </div>
           </div>
         </div>

@@ -104,8 +104,8 @@ function listHtml(dir, out = []) {
     assert.equal(css.status, 200, 'CSS под /preview/ должен отдаваться');
     assert((await css.text()).length > 1000);
 
-    const component = await fetch(origin + '/preview/components.html');
-    assert.equal(component.status, 200, 'components.html под /preview/ должен открываться');
+    const component = await fetch(origin + '/preview/styleguide.html');
+    assert.equal(component.status, 200, 'styleguide.html под /preview/ должен открываться');
     assert((await component.text()).includes('noindex'));
 
     const bare = await fetch(origin + '/assets/home-v19.css');

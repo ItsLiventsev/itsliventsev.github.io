@@ -55,13 +55,13 @@
     if (actions && !actions.querySelector('[data-lab-pass-cta]')) {
       var file = location.pathname.split('/').pop() || '';
       var a = document.createElement('a');
-      a.className = 'hn-btn hn-btn--accent hn-btn--lg';
+      a.className = 'btn btn--primary btn--lg';
       a.setAttribute('data-lab-pass-cta', '');
       a.href = 'setpolis.html?return=' + encodeURIComponent(file);
       a.textContent = 'Получить пропуск и пройти с проверкой';
       actions.insertBefore(a, actions.firstChild);
-      var prev = actions.querySelector('.hn-btn--accent:not([data-lab-pass-cta])');
-      if (prev) { prev.classList.remove('hn-btn--accent'); prev.classList.add('hn-btn--ghost'); }
+      var prev = actions.querySelector('.btn--primary:not([data-lab-pass-cta])');
+      if (prev) { prev.classList.remove('btn--primary'); prev.classList.add('btn--ghost'); }
     }
   }
 
@@ -248,8 +248,8 @@
         return '<div class="q-item"><p class="q-title"><span class="q-num">' + String(qi + 1).padStart(2, '0') + '</span> ' + esc(item.q) + '</p>' +
           '<div class="q-opts">' + opts + '</div>' + verdict + explain + '</div>';
       }).join('') +
-      '<div class="q-actions"><button class="flat-btn" type="button" id="lk-quiz-check"' + (state.quiz.done ? ' hidden' : '') + '>проверить ответы</button>' +
-      '<button class="flat-btn ghost" type="button" id="lk-quiz-reset"' + (state.quiz.done ? '' : ' hidden') + '>пройти заново</button>' +
+      '<div class="q-actions"><button class="btn btn--secondary btn--sm" type="button" id="lk-quiz-check"' + (state.quiz.done ? ' hidden' : '') + '>проверить ответы</button>' +
+      '<button class="btn btn--ghost btn--sm" type="button" id="lk-quiz-reset"' + (state.quiz.done ? '' : ' hidden') + '>пройти заново</button>' +
       '<span class="q-score" id="lk-quiz-score" role="status"></span></div>';
 
       box.querySelectorAll('input[type="radio"]').forEach(function (radio) {
@@ -308,20 +308,20 @@
       var prev = idx > 0 ? LAB_ORDER[idx - 1] : null;
       var next = idx >= 0 && idx < LAB_ORDER.length - 1 ? LAB_ORDER[idx + 1] : null;
       var out = '<nav class="lab-nav" aria-label="Соседние работы">';
-      if (prev) out += '<a class="flat-btn ghost" href="' + labHref(prev) + '">← Предыдущая работа</a>';
-      if (next) out += '<a class="flat-btn ghost" href="' + labHref(next) + '">Следующая работа →</a>';
-      out += '<a class="flat-btn ghost" href="setpolis.html#cab-quests">К роадмапу</a></nav>';
+      if (prev) out += '<a class="btn btn--ghost btn--sm" href="' + labHref(prev) + '">← Предыдущая работа</a>';
+      if (next) out += '<a class="btn btn--ghost btn--sm" href="' + labHref(next) + '">Следующая работа →</a>';
+      out += '<a class="btn btn--ghost btn--sm" href="setpolis.html#cab-quests">К роадмапу</a></nav>';
       return out;
     }
     function finishHtml() {
       var idx = LAB_ORDER.indexOf(cfg.id);
       var next = idx >= 0 && idx < LAB_ORDER.length - 1 ? LAB_ORDER[idx + 1] : null;
       var links = next
-        ? '<a class="flat-btn" href="' + labHref(next) + '">Следующая работа →</a> <a class="flat-btn ghost" href="setpolis.html#cab-quests">Вернуться к роадмапу</a>'
-        : '<a class="flat-btn" href="setpolis.html#cab-quests">Вернуться к роадмапу</a> <a class="flat-btn ghost" href="league.html">Посмотреть лигу</a>';
+        ? '<a class="btn btn--secondary btn--sm" href="' + labHref(next) + '">Следующая работа →</a> <a class="btn btn--ghost btn--sm" href="setpolis.html#cab-quests">Вернуться к роадмапу</a>'
+        : '<a class="btn btn--secondary btn--sm" href="setpolis.html#cab-quests">Вернуться к роадмапу</a> <a class="btn btn--ghost btn--sm" href="league.html">Посмотреть лигу</a>';
       return '<section class="lab-panel lab-finish" id="lk-finish"><div class="lp-body finish-body">' +
         '<p class="admin-hint">Сдача засчитается, когда отмечены все задачи и пройден тест. Результат уйдёт в вашу историю и повлияет на уровень, неткоины и матрицу навыков.</p>' +
-        '<button class="flat-btn" id="lk-finish-btn" type="button">сдать лабораторную ↓</button>' +
+        '<button class="btn btn--secondary btn--sm" id="lk-finish-btn" type="button">сдать лабораторную ↓</button>' +
         '<p class="lab-finish-msg" id="lk-finish-msg" role="status"></p>' +
         '<p class="lab-finish-next" id="lk-finish-next">' + links + '</p>' +
         '</div></section>';

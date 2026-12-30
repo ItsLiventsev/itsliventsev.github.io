@@ -185,6 +185,28 @@
 
     ['input', 'change'].forEach(function (event) { form.addEventListener(event, render); });
     render();
+    var copyBtn = form.querySelector('[data-ai-prompt-copy]');
+    var copyStatus = form.querySelector('[data-ai-copy-status]');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', function () {
+        var text = out.textContent || out.value || '';
+        var done = function () {
+          copyBtn.classList.add('is-copied');
+          copyBtn.textContent = 'Скопировано';
+          if (copyStatus) copyStatus.textContent = 'Промпт скопирован в буфер обмена';
+          if (window.MTToast) window.MTToast.show('Промпт скопирован', { type: 'ok' });
+          window.setTimeout(function () { copyBtn.classList.remove('is-copied'); copyBtn.textContent = 'Скопировать промпт'; }, 1800);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () {
+            if (copyStatus) copyStatus.textContent = 'Не удалось скопировать автоматически — выделите текст вручную.';
+          });
+        } else if (out.select) {
+          out.select();
+          try { document.execCommand('copy'); done(); } catch (error) { if (copyStatus) copyStatus.textContent = 'Скопируйте текст вручную.'; }
+        }
+      });
+    }
   }
 
   /* ---------- ЭТАП: инициализация ---------- */

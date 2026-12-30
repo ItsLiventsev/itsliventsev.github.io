@@ -95,8 +95,8 @@
         '<span class="rw-price mono">' + r.coins + ' ◈</span></div>' +
         '<p class="rw-note">' + esc(r.note) + '</p>' +
         (pending
-          ? '<button class="flat-btn ghost" type="button" disabled>ордер ждёт подтверждения</button>'
-          : '<button class="flat-btn" type="button" data-reward="' + id + '"' + (affordable ? '' : ' disabled') + '>' +
+          ? '<button class="btn btn--ghost btn--sm" type="button" disabled>ордер ждёт подтверждения</button>'
+          : '<button class="btn btn--secondary btn--sm" type="button" data-reward="' + id + '"' + (affordable ? '' : ' disabled') + '>' +
             (affordable ? 'запросить ордер' : 'не хватает ' + (r.coins - t.coins) + ' ◈') + '</button>') +
         '</div>';
     }).join('') + '</div>';
@@ -114,9 +114,9 @@
         : c.status === 'cancelled' ? 'отменён — монеты возвращены'
         : 'ждёт подтверждения преподавателя';
       var action = (c.status === 'rejected')
-        ? ' <button class="flat-btn ghost" type="button" data-refund="' + esc(c.id) + '">вернуть ' + r.coins + ' ◈</button>'
+        ? ' <button class="btn btn--ghost btn--sm" type="button" data-refund="' + esc(c.id) + '">вернуть ' + r.coins + ' ◈</button>'
         : (c.status === 'local')
-        ? ' <button class="flat-btn ghost" type="button" data-cancel="' + esc(c.id) + '">передумать, вернуть ' + r.coins + ' ◈</button>'
+        ? ' <button class="btn btn--ghost btn--sm" type="button" data-cancel="' + esc(c.id) + '">передумать, вернуть ' + r.coins + ' ◈</button>'
         : '';
       return '<li><span class="mono">№' + esc(c.id.slice(-4)) + '</span>' +
         '<strong>' + esc(r.title) + '</strong>' +

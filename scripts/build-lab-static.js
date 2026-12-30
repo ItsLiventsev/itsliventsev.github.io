@@ -202,7 +202,7 @@ function quiz(cfg, engine) {
       (list(item.options).length ? '<ul>' + list(item.options).map((option) =>
         '<li>' + rich(option) + '</li>').join('') + '</ul>' : '') +
       '</details>').join('');
-  const cta = '<p><a class="hn-btn hn-btn--accent" data-lab-pass-cta href="' + hubFor(engine) +
+  const cta = '<p><a class="btn btn--primary" data-lab-pass-cta href="' + hubFor(engine) +
     '?return=' + encodeURIComponent(cfg.id + '.html') + '">Получить пропуск и пройти с проверкой</a></p>';
   return questions + cta;
 }

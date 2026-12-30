@@ -1,9 +1,9 @@
-// Offline cache for the site. Keep cache names scoped to this application.
-const CACHE = 'itsliventsev-v96';
+﻿// Offline cache for the site. Keep cache names scoped to this application.
+const CACHE = 'itsliventsev-v110';
 const RUNTIME_CACHE = CACHE + '-runtime';
 const MATERIALS_CACHE = CACHE + '-materials';
 const MAX_RUNTIME_ENTRIES = 120;
-// Сеть может «зависнуть» без ошибки: через 4 с отдаём кэш или offline.html.
+// РЎРµС‚СЊ РјРѕР¶РµС‚ В«Р·Р°РІРёСЃРЅСѓС‚СЊВ» Р±РµР· РѕС€РёР±РєРё: С‡РµСЂРµР· 4 СЃ РѕС‚РґР°С‘Рј РєСЌС€ РёР»Рё offline.html.
 const NETWORK_TIMEOUT_MS = 4000;
 function fetchWithTimeout(request) {
   if (typeof AbortController !== 'function') return fetch(request);
@@ -11,9 +11,9 @@ function fetchWithTimeout(request) {
   const timer = setTimeout(() => controller.abort(), NETWORK_TIMEOUT_MS);
   return fetch(request, { signal: controller.signal }).finally(() => clearTimeout(timer));
 }
-// Минимальное ядро для офлайна: оболочка, тема до стилей, шрифты, иконки и
-// страница-заглушка. Остальные страницы и ассеты попадают в рантайм-кэш после
-// первого визита; ключевые разделы догружаются фоновой предзагрузкой ниже.
+// РњРёРЅРёРјР°Р»СЊРЅРѕРµ СЏРґСЂРѕ РґР»СЏ РѕС„Р»Р°Р№РЅР°: РѕР±РѕР»РѕС‡РєР°, С‚РµРјР° РґРѕ СЃС‚РёР»РµР№, С€СЂРёС„С‚С‹, РёРєРѕРЅРєРё Рё
+// СЃС‚СЂР°РЅРёС†Р°-Р·Р°РіР»СѓС€РєР°. РћСЃС‚Р°Р»СЊРЅС‹Рµ СЃС‚СЂР°РЅРёС†С‹ Рё Р°СЃСЃРµС‚С‹ РїРѕРїР°РґР°СЋС‚ РІ СЂР°РЅС‚Р°Р№Рј-РєСЌС€ РїРѕСЃР»Рµ
+// РїРµСЂРІРѕРіРѕ РІРёР·РёС‚Р°; РєР»СЋС‡РµРІС‹Рµ СЂР°Р·РґРµР»С‹ РґРѕРіСЂСѓР¶Р°СЋС‚СЃСЏ С„РѕРЅРѕРІРѕР№ РїСЂРµРґР·Р°РіСЂСѓР·РєРѕР№ РЅРёР¶Рµ.
 const PRECACHE = [
   '/', '/assets/offline.html',
   '/assets/theme-init.js',
@@ -24,16 +24,18 @@ const PRECACHE = [
   '/assets/icons.svg', '/assets/favicon.svg', '/favicon.ico', '/site.webmanifest',
   '/assets/icon-192.png', '/assets/icon-512.png', '/assets/apple-touch-icon.png'
 ];
-// После первого визита фоново подгружаем основные разделы и их слои, чтобы они
-// открывались офлайн: Лента, Материалы, хабы практики и теории, словарь и
-// лёгкий поисковый индекс (чанки полного текста не прекешируем — они попадают
-// в рантайм-кэш при первом поиске).
+// РџРѕСЃР»Рµ РїРµСЂРІРѕРіРѕ РІРёР·РёС‚Р° С„РѕРЅРѕРІРѕ РїРѕРґРіСЂСѓР¶Р°РµРј РѕСЃРЅРѕРІРЅС‹Рµ СЂР°Р·РґРµР»С‹ Рё РёС… СЃР»РѕРё, С‡С‚РѕР±С‹ РѕРЅРё
+// РѕС‚РєСЂС‹РІР°Р»РёСЃСЊ РѕС„Р»Р°Р№РЅ: Р›РµРЅС‚Р°, РњР°С‚РµСЂРёР°Р»С‹, С…Р°Р±С‹ РїСЂР°РєС‚РёРєРё Рё С‚РµРѕСЂРёРё, СЃР»РѕРІР°СЂСЊ Рё
+// Р»С‘РіРєРёР№ РїРѕРёСЃРєРѕРІС‹Р№ РёРЅРґРµРєСЃ (С‡Р°РЅРєРё РїРѕР»РЅРѕРіРѕ С‚РµРєСЃС‚Р° РЅРµ РїСЂРµРєРµС€РёСЂСѓРµРј вЂ” РѕРЅРё РїРѕРїР°РґР°СЋС‚
+// РІ СЂР°РЅС‚Р°Р№Рј-РєСЌС€ РїСЂРё РїРµСЂРІРѕРј РїРѕРёСЃРєРµ).
 const OFFLINE_PREFETCH = [
   '/feed.html', '/feed/page/2.html', '/assets/feed.css', '/assets/feed-page.js',
   '/articles.html', '/assets/materials.css', '/assets/materials.js',
   '/assets/ui-kit.css', '/assets/mt-toast.js',
+  '/assets/ui-components.css', '/assets/ui-components.js',
+  '/assets/progress.js', '/assets/lab-assistant.js',
   '/stands/index.html', '/stands/methodology.html', '/stands/glossary.html', '/explainers/index.html',
-  '/assets/course.css', '/assets/course-app.css', '/assets/course-hub.css', '/assets/course-hub-cab.css',
+  '/assets/course.css', '/assets/course-cabinet.css', '/assets/course-lab.css', '/assets/course-editor.css', '/assets/course-widgets.css', '/assets/course-hub.css', '/assets/course-hub-cab.css',
   '/assets/glossary.js', '/assets/explainers.css', '/assets/theory.js',
   '/assets/projects.css', '/assets/projects.js', '/assets/dom-kit.js', '/assets/stands.js',
   '/formulyar/index.html', '/assets/formulyar.css', '/assets/formulyar.js',
@@ -74,8 +76,8 @@ self.addEventListener('fetch', event => {
       const materials = await caches.open(MATERIALS_CACHE);
       let cached = await runtime.match(request) || await cache.match(request) || await materials.match(request);
       if (!cached && request.mode === 'navigate' && url.pathname === '/index.html') cached = await cache.match('/');
-      /* Каталог вида /formulyar/ без завершающего index.html: в прекеше и
-         предзагрузке страницы лежат явным файлом /formulyar/index.html. */
+      /* РљР°С‚Р°Р»РѕРі РІРёРґР° /formulyar/ Р±РµР· Р·Р°РІРµСЂС€Р°СЋС‰РµРіРѕ index.html: РІ РїСЂРµРєРµС€Рµ Рё
+         РїСЂРµРґР·Р°РіСЂСѓР·РєРµ СЃС‚СЂР°РЅРёС†С‹ Р»РµР¶Р°С‚ СЏРІРЅС‹Рј С„Р°Р№Р»РѕРј /formulyar/index.html. */
       if (!cached && request.mode === 'navigate' && url.pathname.endsWith('/')) {
         cached = await runtime.match(url.pathname + 'index.html') || await cache.match(url.pathname + 'index.html');
       }
@@ -146,3 +148,8 @@ self.addEventListener('message', event => {
   }
   if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
 });
+
+
+
+
+

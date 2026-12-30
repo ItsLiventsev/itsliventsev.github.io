@@ -41,9 +41,11 @@ function parse(css) {
 
     const open = css.indexOf('{', i);
     if (open < 0) break;
+    const semi = css.indexOf(';', i);
+    if (semi !== -1 && semi < open) { pending = ''; i = semi + 1; continue; }
     const selector = css.slice(i, open).trim();
 
-    if (selector.startsWith('@media') || selector.startsWith('@supports')) {
+    if (selector.startsWith('@media') || selector.startsWith('@supports') || selector.startsWith('@layer')) {
       const close = matchBrace(css, open);
       const inner = css.slice(open + 1, close);
       const { units: nested } = parse(inner);

@@ -1,0 +1,225 @@
+@layer reset, tokens, base, pages, components, utilities;
+@layer base {
+/* ==========================================================================
+   course-editor.css — редактор: код, команды, терминал, топология
+   Интерактив стендов: код-блоки, команды, терминал, схема топологии и анимация ovsFlash.
+   Выделено из assets/course-app.css (фаза 1, 2026-12-30).
+   ========================================================================== */
+
+@keyframes ovsFlash {
+  0%, 100% { background: transparent; }
+  50% { background: var(--u-area-soft); }
+}
+
+/* ——— Код, команды, редактор ——— */
+.lab-codeblock, .lab-solution pre, .lab-theory pre, .lab-editor {
+  margin: 0;
+  padding: var(--u-s4);
+  border: 1px solid var(--u-line);
+  border-radius: var(--u-r-sm);
+  background: var(--u-surface-sunk);
+  overflow-x: auto;
+}
+
+
+.lab-codeblock code, .lab-solution pre code, .lab-editor {
+  font-family: var(--u-font-mono);
+  font-size: var(--u-fs-xs);
+  line-height: 1.7;
+  color: var(--u-ink);
+  white-space: pre;
+}
+
+
+.lab-solution, .lab-theory { display: grid; gap: var(--u-s3); }
+
+
+.lab-solution summary, .lab-theory summary {
+  cursor: pointer;
+  font-size: var(--u-fs-sm);
+  font-weight: 550;
+  color: var(--u-ink);
+}
+
+
+.st-cmd-wrap { overflow-x: auto; border: 1px solid var(--u-line); border-radius: var(--u-r-sm); }
+
+
+.st-cmd-table { width: 100%; border-collapse: collapse; font-size: var(--u-fs-sm); }
+
+
+.st-cmd-table th, .st-cmd-table td {
+  padding: var(--u-s2) var(--u-s4);
+  text-align: start;
+  border-block-end: 1px solid var(--u-line);
+  vertical-align: top;
+}
+
+
+.st-cmd-table th {
+  font-family: var(--u-font-mono);
+  font-size: var(--u-fs-2xs);
+  font-weight: 500;
+  letter-spacing: var(--u-ls-mono);
+  color: var(--u-muted);
+  background: var(--u-surface-sunk);
+}
+
+
+.st-cmd-table tr:last-child td { border-block-end: 0; }
+
+
+.st-cmd-table td:first-child {
+  font-family: var(--u-font-mono);
+  font-size: var(--u-fs-xs);
+  color: var(--u-ink);
+  white-space: nowrap;
+}
+
+
+.st-table-scroll { overflow-x: auto; border-radius: var(--u-r-sm); }
+
+
+.st-port-table { width: 100%; border-collapse: collapse; font-size: var(--u-fs-xs); }
+
+
+.st-port-table th, .st-port-table td {
+  padding: 6px var(--u-s3);
+  border: 1px solid var(--u-line);
+  text-align: center;
+}
+
+
+.st-port-table th {
+  font-family: var(--u-font-mono);
+  font-size: var(--u-fs-2xs);
+  font-weight: 500;
+  color: var(--u-muted);
+  background: var(--u-surface-sunk);
+}
+
+
+.st-port-table td { font-family: var(--u-font-mono); color: var(--u-ink-2); }
+
+
+/* ——— Эмулятор терминала ——— */
+.lab-terminal, .lt-screen {
+  display: grid;
+  gap: 2px;
+  padding: var(--u-s4);
+  border: 1px solid var(--u-line-strong);
+  border-radius: var(--u-r-sm);
+  background: var(--hn-term-bg);
+  color: var(--hn-term-ink);
+  font-family: var(--u-font-mono);
+  font-size: var(--u-fs-xs);
+  line-height: 1.65;
+  overflow-x: auto;
+}
+
+
+.lt-line, .lt-input-row { display: flex; gap: var(--u-s2); align-items: baseline; white-space: pre-wrap; }
+
+
+.lt-prompt { color: var(--hn-term-prompt); flex: 0 0 auto; }
+
+
+.lt-input-row input, .lt-input-row [contenteditable] {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  outline: none;
+}
+
+
+.lab-terminal .lt-input-row { border-block-start: 1px solid var(--hn-term-line); padding-block-start: var(--u-s2); }
+
+
+.ls-num { color: var(--hn-term-muted); }
+
+
+.ls-state { color: var(--hn-term-warn); }
+
+
+.lc-title { color: var(--hn-term-ink); }
+
+
+.lc-mark { color: var(--hn-term-prompt); }
+
+
+.lc-hint { color: var(--hn-term-hint); }
+
+
+.cmd-row { display: grid; gap: var(--u-s3); }
+
+
+.cmd-duo { display: grid; gap: var(--u-s3); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+
+.cmd-col { display: grid; gap: var(--u-s3); align-content: start; }
+
+
+/* ——— Схема топологии ——— */
+.topo {
+  display: grid;
+  gap: var(--u-s3);
+  padding: var(--u-s4);
+  border: 1px solid var(--u-line);
+  border-radius: var(--u-r-md);
+  background: var(--u-surface-sunk);
+}
+
+
+.topo-row { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: var(--u-s3); }
+
+
+.topo-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; justify-items: center; }
+
+
+.topo-fan { display: grid; align-content: start; gap: var(--u-s2); justify-items: center; }
+
+
+.topo-plate {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  padding: var(--u-s2) var(--u-s3);
+  border: 1px solid var(--u-line-strong);
+  border-radius: var(--u-r-sm);
+  background: var(--u-surface);
+  font-family: var(--u-font-mono);
+  font-size: var(--u-fs-2xs);
+  color: var(--u-ink);
+  text-align: center;
+}
+
+
+.topo-link { width: 2px; height: 14px; background: var(--u-line-strong); margin-inline: auto; }
+
+
+.topo-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--u-s3);
+  font-family: var(--u-font-mono);
+  font-size: var(--u-fs-2xs);
+  color: var(--u-muted);
+}
+
+
+.ovs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--u-s2); }
+
+
+.ovs-mark { color: var(--u-ok); font-size: var(--u-fs-sm); }
+
+
+.ovs-na { color: var(--u-muted); }
+
+
+.ovs-status { font-family: var(--u-font-mono); font-size: var(--u-fs-2xs); color: var(--u-muted); }
+
+
+}

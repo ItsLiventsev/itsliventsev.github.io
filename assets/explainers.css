@@ -1,3 +1,5 @@
+@layer reset, tokens, base, pages, components, utilities;
+@layer base {
 /* ==========================================================================
    Теория (слой explainers, URL /explainers/). Дизайн-код v19.4:
    только --hn-* токены, шкала 4–40, один акцент на блок, цель ≥ 44 px.
@@ -312,7 +314,31 @@
 }
 @media (max-width: 520px) {
   .ex-toc-nav { grid-template-columns: minmax(0, 1fr); }
-  .ex-hero-actions .hn-btn { width: 100%; }
+  .ex-hero-actions .btn { width: 100%; }
   .ex-table { font-size: 13px; }
   .ex-table th, .ex-table td { padding: var(--hn-sp-2); }
+}
+
+/* ─── Шаблон .prose: коллауты и popover-термины ─── */
+.prose { max-width: min(100%, 72ch); min-width: 0; color: var(--hn-ink); font-size: 1rem; line-height: 1.66; overflow-wrap: anywhere; }
+.prose > * { margin: 0; min-width: 0; max-width: 100%; }
+.prose > * + * { margin-top: var(--hn-sp-4); }
+.prose p { color: var(--hn-ink); }
+.prose a { color: var(--ex-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.prose code { padding: 2px 6px; border-radius: 6px; background: var(--hn-sunk); color: var(--hn-ink); font-family: var(--hn-mono); font-size: .9em; }
+.prose .callout { display: grid; gap: 6px; padding: var(--hn-sp-4); border: 1px solid var(--hn-line); border-inline-start: 3px solid var(--ex-accent); border-radius: var(--hn-r-md); background: var(--hn-bg); }
+.prose .callout--warn { border-inline-start-color: var(--hn-clay); background: var(--hn-clay-soft); }
+.prose .callout--idea { border-inline-start-color: var(--hn-green); background: var(--hn-green-soft); }
+.prose .callout__title { margin: 0; font-weight: 700; font-size: 15px; }
+.term { display: inline; padding: 0 2px; border: 0; border-bottom: 1px dashed var(--ex-accent); border-radius: 0; background: transparent; color: inherit; font: inherit; cursor: help; }
+.term:hover, .term:focus-visible, .term[aria-expanded="true"] { color: var(--ex-accent); }
+.term-pop { display: block; margin-top: var(--hn-sp-2); padding: var(--hn-sp-3) var(--hn-sp-4); border: 1px solid var(--hn-line); border-radius: var(--hn-r-md); background: var(--hn-surface); color: var(--hn-ink-2); font-size: 14px; line-height: 1.5; box-shadow: var(--hn-shadow-1); }
+.term-pop[hidden] { display: none; }
+
+
+.ex-related { display: grid; gap: 8px; padding: 14px; border: 1px solid var(--hn-line); border-radius: var(--hn-r-md); background: var(--hn-surface); }
+.ex-related-title { margin: 0; font-size: 15px; font-weight: 700; }
+.ex-related-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.ex-related-list a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px; border: 1px solid var(--hn-line); border-radius: 999px; color: var(--hn-ink); font-size: 13px; font-weight: 600; text-decoration: none; }
+.ex-related-list a:hover { border-color: var(--hn-tone); }
 }

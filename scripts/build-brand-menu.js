@@ -7,7 +7,7 @@
    Запуск: node scripts/build-brand-menu.js [--check] */
 const fs = require('node:fs');
 const path = require('node:path');
-const { patchHeader } = require('./lib/brand-menu');
+const { patchHeader, patchFooter } = require('./lib/brand-menu');
 
 const ROOT = path.resolve(__dirname, '..');
 const SKIP = new Set(['.git', 'node_modules', '_site', '.gigatool', 'repo-site', 'site-audit', 'docs']);
@@ -29,7 +29,7 @@ for (const rel of walk()) {
   const file = path.join(ROOT, rel);
   const source = fs.readFileSync(file, 'utf8');
   if (!source.includes('class="hn-header"')) continue;
-  const next = patchHeader(source);
+  const next = patchFooter(patchHeader(source));
   if (next === source) continue;
   stale.push(rel);
   if (!CHECK) {

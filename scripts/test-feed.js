@@ -33,7 +33,8 @@ assert(document.querySelector('a[href="/articles.html"]'), 'из ленты до
 assert(document.querySelector('a[href="/feed/page/2.html"]'), 'статическая пагинация ведёт на feed/page/2.html');
 assert(document.querySelector('a[href="/feed/year/2026.html"]'), 'навигация по годам ведёт на feed/year/2026.html');
 assert(document.querySelector('a[href="/feed/lenta-kak-ustroena.html"]'), 'длинная запись имеет отдельную страницу');
-assert(document.querySelector('#lenta-obnovlenie details.fd-details'), 'короткая запись раскрывается прямо в ленте');
+const shortPage = document.querySelector('#lenta-obnovlenie') ? document : new JSDOM(read('feed/page/2.html')).window.document;
+assert(shortPage.querySelector('#lenta-obnovlenie details.fd-details'), 'короткая запись раскрывается прямо в ленте');
 
 if (pageCount > 1) {
   const page2Dom = new JSDOM(read('feed/page/2.html'));

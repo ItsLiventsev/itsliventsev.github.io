@@ -6,7 +6,7 @@ const BASE = process.env.BASE_URL || 'http://127.0.0.1:8000';
 const browserPath = process.env.BROWSER_BIN || undefined;
 const browserArgs = process.env.BROWSER_ARGS ? JSON.parse(process.env.BROWSER_ARGS) : ['--no-sandbox'];
 const pages = ['/', '/articles.html', '/feed.html', '/projects.html', '/projects/esports.html', '/articles/praktiko-orientirovannoe-obuchenie-i-trudoustroystvo-vypusknikov.html', '/faq.html', '/teachers.html', '/stands/glossary.html'];
-const selectors = ['.hn-btn', 'button.hn-chip', '.fd-chip', '.fd-tag', '.fd-rss', '.fd-year-link', '.fd-pager-link', '.fd-pager-num', '.fd-details-toggle', '.fd-card-link', '.prj-btn', '.prj-chip', '.art-btn', '.mt-save', '.mt-unified', '.mt-work-link', 'button.hn-iconbtn', '.prj-iconbtn'];
+const selectors = ['.btn', 'button.hn-chip', '.fd-chip', '.fd-tag', '.fd-rss', '.fd-year-link', '.fd-pager-link', '.fd-pager-num', '.fd-details-toggle', '.fd-card-link', '.prj-btn', '.prj-chip', '.art-btn', '.mt-save', '.mt-unified', '.mt-work-link', 'button.hn-iconbtn', '.prj-iconbtn'];
 
 (async () => {
   const browser = await chromium.launch({ executablePath: browserPath, args: browserArgs, headless: true });

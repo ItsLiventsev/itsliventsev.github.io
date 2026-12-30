@@ -29,8 +29,8 @@ function currentLinks(container) {
   return container ? Array.from(container.querySelectorAll('[aria-current]')) : [];
 }
 
-const PRIMARY = ['/stands/index.html', '/#how', '/explainers/index.html', '/projects.html', '/feed.html'];
-const EXTRA = ['/formulyar/', '/archive.html', '/faq.html', '/about.html'];
+const PRIMARY = ['/stands/index.html', '/explainers/index.html', '/projects.html', '/feed.html'];
+const EXTRA = ['/formulyar/', '/stands/methodology.html', '/archive.html', '/faq.html', '/about.html'];
 
 const STANDS_GLOBAL = new Set([
   'stands/glossary.html', 'stands/league.html', 'stands/teams.html', 'stands/rewards.html',
@@ -70,20 +70,20 @@ for (const file of pages) {
   assert(currentLinks(nav).length <= 1, file + ': в .hn-nav больше одного aria-current');
   assert(currentLinks(mobile).length <= 1, file + ': в .hn-mobile больше одного aria-current');
   const navHrefs = Array.from(nav.querySelectorAll('a')).map(a => a.getAttribute('href'));
-  const globalHeader = navHrefs.includes('/#how') && navHrefs.includes('/feed.html');
+  const globalHeader = navHrefs.includes('/feed.html');
   const headerBlock = doc.querySelector('.hn-header');
   assert.equal(headerBlock.querySelectorAll('a[href="/articles.html"]').length, 0,
     file + ': «Материалы» не должны жить в шапке или мобильном меню (только в подвале и Ленте)');
   if (globalHeader) {
-    assert.deepEqual(navHrefs, PRIMARY, file + ': ПК-меню должно содержать ровно пять разделов');
-    const primaryMobile = Array.from(mobile.children).filter(el => el.matches('a:not(.hn-btn)'));
+    assert.deepEqual(navHrefs, PRIMARY, file + ': ПК-меню должно содержать ровно четыре раздела');
+    const primaryMobile = Array.from(mobile.children).filter(el => el.matches('a:not(.btn)'));
     assert.deepEqual(primaryMobile.map(a => a.getAttribute('href')), PRIMARY,
       file + ': мобильное меню должно повторять ПК-меню один в один');
     const extraLinks = Array.from(mobile.querySelectorAll('.hn-mobile-extra a')).map(a => a.getAttribute('href'));
     assert.deepEqual(extraLinks, EXTRA, file + ': дополнительные разделы мобильного меню должны быть одинаковыми на всех страницах');
-    assert.equal(mobile.querySelectorAll('.hn-mobile-extra a').length, 4, file + ': в мобильном меню не хватает дополнительных разделов');
+    assert.equal(mobile.querySelectorAll('.hn-mobile-extra a').length, 5, file + ': в мобильном меню не хватает дополнительных разделов');
     assert.equal(mobile.querySelectorAll('.hn-mobile-extra a .hn-new').length, 1, file + ': у ссылки itsformulyar в мобильном меню нет плашки «новое»');
-    assert.equal(mobile.querySelectorAll('a.hn-btn').length, 1, file + ': в мобильном меню должна быть одна кнопка действия');
+    assert.equal(mobile.querySelectorAll('a.btn').length, 1, file + ': в мобильном меню должна быть одна кнопка действия');
     const expected = expectedActive(file);
     const allCurrent = [...Array.from(nav.querySelectorAll('[aria-current]')), ...Array.from(mobile.querySelectorAll('[aria-current]'))];
     if (expected) {
@@ -94,7 +94,7 @@ for (const file of pages) {
       assert.equal(allCurrent.length, 0, file + ': у этой страницы не должно быть активного пункта меню');
     }
   } else {
-    assert(mobile.querySelectorAll('.hn-mobile .hn-btn').length === 1, file + ': у контекстного меню стендов должна быть одна кнопка действия');
+    assert(mobile.querySelectorAll('.hn-mobile .btn').length === 1, file + ': у контекстного меню стендов должна быть одна кнопка действия');
     assert(mobile.querySelectorAll('.hn-mobile-extra a[href="/feed.html"]').length === 1, file + ': в мобильном меню стендов нет ссылки на Ленту');
     assert.equal(findNavLink(mobile, '/articles.html'), null, file + ': в мобильном меню стендов не должно быть «Материалов»');
     if (file.startsWith('stands/')) {

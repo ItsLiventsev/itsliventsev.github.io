@@ -92,6 +92,15 @@
       return;
     }
 
+    var ringEl = box.querySelector('[data-continue-progress]');
+    if (ringEl && window.MTProgress) {
+      var ps = window.MTProgress.summary();
+      var pct = ps.works ? Math.min(100, Math.round(ps.works / 15 * 100)) : 0;
+      ringEl.value = pct;
+      ringEl.setAttribute('aria-valuetext', pct + '% · работ: ' + ps.works + ' · XP: ' + ps.xp);
+      if (note) note.textContent = 'Прогресс ' + ps.schema + ': работ — ' + ps.works + ', XP — ' + ps.xp + ', записей — ' + ps.keys + '. Копия прогресса сохраняется в этом браузере.';
+    }
+
     if (exportBtn) {
       exportBtn.addEventListener('click', function () {
         var data = {};

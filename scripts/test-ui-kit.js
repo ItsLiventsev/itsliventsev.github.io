@@ -17,11 +17,11 @@ assert(materials.includes('/assets/mt-toast.js'), 'articles.html: не подк�
 assert(materials.includes('data-ui-toast-region') && materials.includes('class="ui-toast-region"'), 'articles.html: нет региона уведомлений');
 assert(read('assets/materials.js').includes('MTToast.show'), 'materials.js: сохранение офлайн не показывает toast');
 
-const components = read('components.html');
-assert(components.includes('/assets/ui-kit.css') && components.includes('/assets/mt-toast.js') && components.includes('/assets/mt-count.js'), 'components.html: не подключён ui-kit');
-assert(components.includes('data-ui-toast-demo') && components.includes('data-ui-count-demo'), 'components.html: нет демо-кнопок toast/счётчика');
+const components = read('styleguide.html');
+assert(components.includes('/assets/ui-kit.css') && components.includes('/assets/mt-toast.js') && components.includes('/assets/mt-count.js'), 'styleguide.html: не подключён ui-kit');
+assert(components.includes('data-ui-toast-demo') && components.includes('data-ui-count-demo'), 'styleguide.html: нет демо-кнопок toast/счётчика');
 
-const dom = new JSDOM(components, { runScripts: 'outside-only', url: 'https://example.test/components.html', pretendToBeVisual: true });
+const dom = new JSDOM(components, { runScripts: 'outside-only', url: 'https://example.test/styleguide.html', pretendToBeVisual: true });
 const w = dom.window;
 const { document } = w;
 let reduced = false;

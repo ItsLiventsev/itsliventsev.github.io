@@ -1,0 +1,156 @@
+@layer reset, tokens, base, pages, components, utilities;
+/* ==========================================================================
+
+   UI-COMPONENTS · единая семья компонентов v2: .btn, .card, .field, .dialog,
+   .drawer, .toast. Слой подключается на витрине components.html и там, где
+   используются эти классы. Только токены --hn-*, шкала 4–40, цели ≥ 44 px.
+   ========================================================================== */
+
+@layer components {
+
+/* ——— Карточка ——— */
+.card {
+  display: grid;
+  gap: 12px;
+  padding: var(--hn-sp-5);
+  border: 1px solid var(--hn-line);
+  border-radius: var(--hn-r-lg);
+  background: var(--hn-surface);
+  color: var(--hn-ink);
+}
+.card__head { display: grid; gap: 4px; }
+.card__title { margin: 0; font-size: 1.0625rem; font-weight: 700; line-height: 1.3; }
+.card__meta { margin: 0; color: var(--hn-muted); font-size: 12.5px; }
+.card__body { margin: 0; color: var(--hn-ink-2); font-size: 15px; line-height: 1.55; }
+.card__foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 4px; }
+.card--interactive { transition: transform 0.18s var(--hn-ease), border-color 0.18s var(--hn-ease), box-shadow 0.18s var(--hn-ease); }
+.card--interactive:hover { transform: translateY(-2px); border-color: var(--hn-tone); box-shadow: var(--hn-shadow-1); }
+
+/* ——— Поле формы ——— */
+.field { display: grid; gap: 6px; min-width: 0; }
+.field__label { font-size: 14px; font-weight: 600; color: var(--hn-ink); }
+.field__control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid var(--hn-control-line);
+  border-radius: var(--hn-r-sm);
+  background: var(--hn-surface);
+  transition: border-color 0.15s var(--hn-ease), box-shadow 0.15s var(--hn-ease);
+}
+.field__control:focus-within { border-color: var(--hn-ink); box-shadow: 0 0 0 3px var(--hn-tone-soft); }
+.field input, .field select, .field textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--hn-ink);
+  font: inherit;
+  font-size: 16px;
+}
+.field textarea { min-height: 96px; resize: vertical; padding: 10px 0; }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: none; }
+.field__control:focus-within { outline: 2.5px solid var(--hn-focus, currentColor); outline-offset: 2px; }
+.field__hint { margin: 0; color: var(--hn-muted); font-size: 12.5px; line-height: 1.4; }
+.field__error { margin: 0; color: var(--hn-clay); font-size: 12.5px; line-height: 1.4; }
+.field--invalid .field__control { border-color: var(--hn-clay); }
+.field--invalid .field__label { color: var(--hn-clay); }
+
+/* ——— Диалог (нативный <dialog>) ——— */
+.dialog {
+  width: min(560px, calc(100vw - 24px));
+  max-height: min(86dvh, 720px);
+  padding: 0;
+  border: 1px solid var(--hn-line);
+  border-radius: var(--hn-r-xl);
+  background: var(--hn-surface);
+  color: var(--hn-ink);
+  box-shadow: var(--hn-shadow-2);
+  overflow: auto;
+}
+.dialog::backdrop { background: color-mix(in srgb, var(--hn-ink) 45%, transparent); }
+.dialog__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 20px 10px; }
+.dialog__title { margin: 0; font-size: var(--hn-fs-h3); font-weight: 700; line-height: 1.15; }
+.dialog__close {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; flex: none;
+  border: 1px solid var(--hn-line); border-radius: var(--hn-r-sm);
+  background: var(--hn-surface); color: var(--hn-ink); font-size: 20px; cursor: pointer;
+}
+.dialog__close:hover { background: var(--hn-sunk); border-color: var(--hn-ink-2); }
+.dialog__body { padding: 0 20px 8px; color: var(--hn-ink-2); font-size: 15px; line-height: 1.55; }
+.dialog__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; padding: 12px 20px 20px; }
+
+/* ——— Шторка (нижний лист) ——— */
+.drawer {
+  width: min(560px, 100%);
+  max-height: 88dvh;
+  margin: auto 0 0;
+  padding: 0 0 env(safe-area-inset-bottom, 0);
+  border: 1px solid var(--hn-line);
+  border-bottom: 0;
+  border-radius: var(--hn-r-xl) var(--hn-r-xl) 0 0;
+  background: var(--hn-surface);
+  color: var(--hn-ink);
+  box-shadow: var(--hn-shadow-2);
+}
+.drawer::backdrop { background: color-mix(in srgb, var(--hn-ink) 45%, transparent); }
+.drawer__handle { display: block; width: 44px; height: 4px; margin: 10px auto 2px; border-radius: var(--hn-r-pill); background: var(--hn-line-2); }
+.drawer__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 20px 8px; }
+.drawer__title { margin: 0; font-size: 1.125rem; font-weight: 700; }
+.drawer__body { padding: 4px 20px 20px; color: var(--hn-ink-2); font-size: 15px; line-height: 1.55; }
+
+/* ——— Тост ——— */
+.toast-region {
+  position: fixed; inset-inline: 0; inset-block-end: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 95; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding-inline: 16px; pointer-events: none;
+}
+.toast {
+  display: flex; align-items: center; gap: 12px;
+  max-width: min(420px, 100%);
+  padding: 10px 12px 10px 14px;
+  border: 1px solid var(--hn-control-line);
+  border-radius: var(--hn-r-md);
+  background: var(--hn-surface); color: var(--hn-ink);
+  box-shadow: var(--hn-shadow-2);
+  font-size: 14px; line-height: 1.4;
+  pointer-events: auto;
+  opacity: 0; transform: translateY(8px);
+  transition: opacity 0.16s var(--hn-ease), transform 0.16s var(--hn-ease);
+}
+.toast.is-in { opacity: 1; transform: none; }
+.toast--success { border-color: var(--hn-green); }
+.toast--error { border-color: var(--hn-clay); }
+.toast__text { flex: 1 1 auto; }
+.toast__close {
+  flex: none; min-width: 44px; min-height: 44px; margin: -10px -8px -10px 0;
+  border: 0; border-radius: var(--hn-r-sm); background: transparent; color: var(--hn-muted);
+  font-size: 20px; line-height: 1; cursor: pointer;
+}
+.toast__close:hover { color: var(--hn-ink); background: var(--hn-sunk); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn .hn-icon, .card--interactive, .toast, .field__control { transition: none; }
+  .btn:hover, .btn:active, .card--interactive:hover { transform: none; }
+  .btn[aria-busy="true"]::after { animation: none; border-right-color: currentColor; opacity: 0.6; }
+}
+
+/* ——— Tooltip, icon-btn, chip, badge, skeleton ——— */
+.tooltip-wrap { position: relative; display: inline-flex; }
+.tooltip { position: absolute; left: 50%; bottom: calc(100% + 8px); z-index: 40; min-width: max-content; max-width: 240px; padding: 6px 10px; border-radius: 10px; background: var(--hn-ink); color: var(--hn-bg); font-size: 12.5px; line-height: 1.35; opacity: 0; visibility: hidden; transform: translate(-50%, 4px); transition: opacity 0.16s var(--hn-ease), transform 0.16s var(--hn-ease), visibility 0.16s; pointer-events: none; }
+.tooltip-wrap:hover .tooltip, .tooltip-wrap:focus-within .tooltip, .tooltip[data-open="true"] { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid var(--hn-control-line); border-radius: var(--hn-r-pill); background: var(--hn-surface); color: var(--hn-ink); cursor: pointer; }
+.icon-btn:hover { border-color: var(--hn-ink); background: var(--hn-bg); }
+.icon-btn:focus-visible { outline: 2.5px solid var(--hn-focus, currentColor); outline-offset: 2px; }
+.chip { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 12px; border: 1px solid var(--hn-line); border-radius: var(--hn-r-pill); background: var(--hn-surface); color: var(--hn-ink-2); font-size: 13px; }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: var(--hn-r-pill); background: var(--hn-sunk); color: var(--hn-ink); font-size: 12px; font-weight: 600; }
+.skeleton { display: block; width: 100%; height: 1em; min-height: 12px; border-radius: 8px; background: linear-gradient(90deg, var(--hn-sunk), var(--hn-line), var(--hn-sunk)); background-size: 200% 100%; animation: btn-skeleton 1.2s linear infinite; }
+@keyframes btn-skeleton { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }
+
+}

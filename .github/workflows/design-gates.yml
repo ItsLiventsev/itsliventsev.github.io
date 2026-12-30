@@ -1,0 +1,77 @@
+name: design-gates
+
+# Фаза 6: дизайн-гейты релиза. Запускаются на PR и вручную; блокируют мерж красным статусом.
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: design-gates-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: HTML validation
+        run: npx --yes html-validate@9 "**/*.html" --config .htmlvalidate.json
+      - name: Progress schema and release gates
+        run: |
+          node scripts/test-progress.js
+          node scripts/test-gates.js
+      - name: Budgets
+        run: |
+          node scripts/test-performance-budgets.js
+          node scripts/test-gzip-budgets.js
+      - name: Dembrandt drift gate
+        run: node scripts/dembrandt-drift.js
+  links:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Lychee link checker
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --accept 200,206,401,403,418,429 --exclude 'help.educom.ru|owa.mos.ru|sudir.mos.ru|uchebnik.mos.ru' './**/*.html'
+          fail: true
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - name: Install browser dependencies outside the repository
+        run: |
+          mkdir -p "$RUNNER_TEMP/site-tests"
+          cp package.json package-lock.json "$RUNNER_TEMP/site-tests/"
+          npm ci --prefix "$RUNNER_TEMP/site-tests" --no-audit --no-fund
+          "$RUNNER_TEMP/site-tests/node_modules/.bin/playwright" install --with-deps chromium
+          echo "NODE_PATH=$RUNNER_TEMP/site-tests/node_modules" >> "$GITHUB_ENV"
+      - name: Start local server
+        run: |
+          node scripts/serve.js 8000 --bind 127.0.0.1 > "$RUNNER_TEMP/site-server.log" 2>&1 &
+          for attempt in {1..30}; do curl -fsS http://127.0.0.1:8000/ > /dev/null && break; sleep 1; done
+      - name: Screenshots
+        run: node scripts/screenshots.js
+      - name: Axe WCAG 2.2 AA
+        run: node scripts/browser-a11y.js
+      - name: Lighthouse CI
+        run: npx --yes @lhci/cli@0.15.x autorun --config=./lighthouserc.json
+      - name: Upload screenshots
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: screenshots
+          path: screenshots/
+          if-no-files-found: warn

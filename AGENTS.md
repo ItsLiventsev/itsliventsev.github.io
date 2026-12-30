@@ -8,9 +8,9 @@
 
 ## 1. Что это за проект
 
-Статический сайт-портфолио и учебная платформа на GitHub Pages: **164 HTML-файла**
-(157 контентных страниц, 3 редиректа-заглушки, 2 служебных `yandex_*.html`, `assets/offline.html` и `components.html`),
-`sitemap.xml` — 137 URL (тонкие страницы тегов, рубрик и годов ленты закрыты `noindex, follow` и в карту не входят), поисковый индекс — 255 записей (страницы, материалы, словарь и 42 темы теории);
+Статический сайт-портфолио и учебная платформа на GitHub Pages: **167 HTML-файлов**
+(159 контентных страниц, 3 редиректа-заглушки, 2 служебных `yandex_*.html`, `assets/offline.html` и `styleguide.html`),
+`sitemap.xml` — 138 URL (тонкие страницы тегов, рубрик и годов ленты закрыты `noindex, follow` и в карту не входят), поисковый индекс — 257 записей (страницы, материалы, словарь и 42 темы теории);
 ноль рантайм-зависимостей, весь интерактив — ванильный JS, состояние — `localStorage`.
 Числа сверяет `scripts/test-docs-tree.js`; аудиты §4 и §6 — в `docs/design-audit.md` и
 `docs/performance-audit.md`. Весь инструментарий сборки и проверок — Node.js (Python не требуется).
@@ -24,7 +24,8 @@
 | Оболочка и тема | `assets/home-v19.js`, `assets/theme-init.js`, `assets/sw-register.js` | меню, тема до стилей, регистрация SW |
 | Движки направлений | `assets/{league,office-engine,ops-engine,stands,lab-kit,ops-kit,office-kit}.js` | 26 JS-файлов |
 | Словарь: фильтр и тренажёр | `assets/glossary.js` | один файл на страницу `stands/glossary.html` |
-| UI-kit: toast и счётчики | `assets/ui-kit.css`, `assets/mt-toast.js`, `assets/mt-count.js` | опциональный слой: `articles.html`, `components.html` |
+| UI-kit: toast и счётчики | `assets/ui-kit.css`, `assets/mt-toast.js`, `assets/mt-count.js` | опциональный слой: `articles.html`, `styleguide.html` |
+| Компоненты v2 и прогресс | `assets/ui-components.css`, `assets/ui-components.js`, `assets/progress.js`, `assets/lab-assistant.js` | витрина `styleguide.html`, кабинеты и лабораторные; прогресс `progress/2` |
 
 **Содержание**
 
@@ -227,7 +228,7 @@
 |---|---|---|
 | `node scripts/audit-html.js` | структура 160 страниц (все HTML, кроме `yandex_*.html`), один `h1`, битые ссылки, дубли `id` | 0 ошибок, 0 битых ссылок |
 | `node scripts/regression-static.js` | контракты: токены, инлайн-стили в HTML и JS, блюр, системная тема, кеш, поисковый индекс, мост «теория ↔ практика», каталоги на одном контракте, журнал изменений (инверсия, токены панели), один сценарий мобильной навигации | число проходящих — 4800+ |
-| `node scripts/build-search-index.js --check` | поисковый индекс совпадает с разметкой | 253 записи |
+| `node scripts/build-search-index.js --check` | поисковый индекс совпадает с разметкой | 257 записей |
 | `node scripts/build-related.js --check` | блоки «теория ↔ практика» совпадают с `topics.json` (сейчас пар нет — команда сообщает о пустом списке и в сборку не входит) | — |
 | `node scripts/runtime-smoke.js` | синтаксис и базовое поведение JS | `RUNTIME SMOKE OK` |
 | `node scripts/test-service-worker.js` | кеш, offline-шелл, изоляция; версия и старые кэши выводятся из `sw.js`, документы не смеют фиксировать номер | `OK (vNN)` |
@@ -280,8 +281,11 @@ CPU ×4; три парных запуска главной против базо
 
 ### 7.3 CI
 
-`.github/workflows/site-checks.yml`, job **`verify`** (~1.5 минуты): статические проверки → установка
+`.github/workflows/site-checks.yml`, job **`verify`** (~1.5 минуты): статические проверки (включая
+`test-progress`, `test-gates`, `dembrandt-drift` и gzip-бюджеты) → установка
 браузерных зависимостей → лента/поиск/полка/каталог/оффлайн → браузерные тесты на Chromium + axe.
+Дополнительный workflow `.github/workflows/design-gates.yml` запускает html-validate, lychee, Lighthouse CI,
+axe, Dembrandt drift gate, скриншоты и бюджетные скрипты на PR и вручную.
 Красный `verify` = PR не мержится и деплой не стартует: `pages.yml` вызывает `site-checks.yml` как job
 **`checks`** (`workflow_call`), а job `deploy` имеет `needs: checks`. Другие workflow: `activity.yml`
 (снимок истории), `post-index.yml` (индексы публикаций), `backup.yml` (еженедельный `git bundle` в

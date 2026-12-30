@@ -248,7 +248,7 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
           + ' :: scrollW=' + diag.scrollW + ' html' + diag.html + ' body' + diag.body + ' main' + diag.main
           + ' section' + diag.section + ' head' + diag.head + ' mast' + diag.mast + ' brand' + diag.brand);
       }
-      const smallTargets = await page.evaluate(() => [...document.querySelectorAll('button, .hn-btn, .hn-nav a, .hn-mobile a, .site-search-open')]
+      const smallTargets = await page.evaluate(() => [...document.querySelectorAll('button, .btn, .hn-nav a, .hn-mobile a, .site-search-open')]
         .filter(el => el.offsetParent && el.getBoundingClientRect().height < 27)
         .map(el => el.className || el.tagName));
       assert.deepEqual(smallTargets, [], 'слишком мелкие кнопки и навигационные цели на ' + path + ': ' + smallTargets.join(' | '));
@@ -301,7 +301,7 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
       await sameColor('.hn-hero', '--hn-bg', 'первый экран на светлом фоне --hn-bg');
       await sameColor('.hn-panel', '--hn-olive-soft', 'панель «как учиться» на мягкой оливковой --hn-olive-soft');
       await sameColor('.hn-footer', '--hn-paper', 'подвал на бумажной подложке --hn-paper');
-      await sameColor('.hn-btn--accent', '--hn-ink', 'главная кнопка в герое — графитовая --hn-ink');
+      await sameColor('.btn--primary', '--hn-ink', 'главная кнопка в герое — графитовая --hn-ink');
       await sameColor('.hn-space--net .hn-space-visual', '--hn-clay-soft', 'иллюстрация сети на мягкой терракоте');
       const heroLum = await livePage.evaluate(() => {
         const [r, g, b] = (getComputedStyle(document.querySelector('.hn-hero')).backgroundColor.match(/\d+/g) || []).slice(0, 3).map(Number);

@@ -40,7 +40,7 @@ const server = http.createServer((req, res) => {
     /* Главная v19 «Графит и лайм» в офлайне: свой слой и свой скрипт, без
        старой оболочки. Прекеш service worker несёт оба файла. */
     await page.waitForSelector('.hn-hero');
-    assert.equal(await page.locator('.hn-btn--accent').count() > 0, true, 'первый экран v19 на месте');
+    assert.equal(await page.locator('.btn--primary').count() > 0, true, 'первый экран v19 на месте');
     await page.locator('[data-hn-filter="all"]').waitFor({ state: 'visible' });
     const cards = await page.locator('[data-hn-project]').count();
     assert(cards >= 5, 'витрина проектов v19 отрисована офлайн');

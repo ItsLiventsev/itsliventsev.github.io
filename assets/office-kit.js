@@ -55,13 +55,13 @@
     if (actions && !actions.querySelector('[data-lab-pass-cta]')) {
       var file = location.pathname.split('/').pop() || '';
       var a = document.createElement('a');
-      a.className = 'hn-btn hn-btn--accent hn-btn--lg';
+      a.className = 'btn btn--primary btn--lg';
       a.setAttribute('data-lab-pass-cta', '');
       a.href = 'index.html?return=' + encodeURIComponent(file);
       a.textContent = 'Получить пропуск и пройти с проверкой';
       actions.insertBefore(a, actions.firstChild);
-      var prev = actions.querySelector('.hn-btn--accent:not([data-lab-pass-cta])');
-      if (prev) { prev.classList.remove('hn-btn--accent'); prev.classList.add('hn-btn--ghost'); }
+      var prev = actions.querySelector('.btn--primary:not([data-lab-pass-cta])');
+      if (prev) { prev.classList.remove('btn--primary'); prev.classList.add('btn--ghost'); }
     }
   }
 
@@ -189,8 +189,8 @@
         }
         return '<div class="q-item"><p class="q-title"><span class="q-num">' + String(qi + 1).padStart(2, '0') + '</span> ' + esc(item.q) + '</p><div class="q-opts">' + opts + '</div>' + verdict + explain + '</div>';
       }).join('') +
-      '<div class="q-actions"><button class="flat-btn" type="button" id="office-quiz-check"' + (state.quiz.done ? ' hidden' : '') + '>проверить ответы</button>' +
-      '<button class="flat-btn ghost" type="button" id="office-quiz-reset"' + (state.quiz.done ? '' : ' hidden') + '>пройти заново</button>' +
+      '<div class="q-actions"><button class="btn btn--secondary btn--sm" type="button" id="office-quiz-check"' + (state.quiz.done ? ' hidden' : '') + '>проверить ответы</button>' +
+      '<button class="btn btn--ghost btn--sm" type="button" id="office-quiz-reset"' + (state.quiz.done ? '' : ' hidden') + '>пройти заново</button>' +
       '<span class="q-score" id="office-quiz-score" role="status"></span></div>';
       box.querySelectorAll('input[type="radio"]').forEach(function (radio) {
         radio.addEventListener('change', function () {
@@ -226,7 +226,7 @@
     function finishHtml() {
       return '<section class="lab-panel" id="office-finish"><div class="lp-body finish-body">' +
         '<p class="admin-hint">Сдача засчитается при отмеченном бэклоге и пройденном тесте. Итог попадёт в историю бюро и повлияет на уровень и неткоины.</p>' +
-        '<button class="flat-btn" id="office-finish-btn" type="button">сдать работу ↓</button>' +
+        '<button class="btn btn--secondary btn--sm" id="office-finish-btn" type="button">сдать работу ↓</button>' +
         '<p class="ops-msg" id="office-finish-msg" role="status"></p></div></section>';
     }
     function computeScore(p) {

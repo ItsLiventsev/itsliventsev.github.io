@@ -46,7 +46,7 @@ function pagerHtml(topic, direction, prev, next) {
   <a class="ex-pager-home" href="/explainers/${direction.key}/index.html"><span class="ex-pager-num">тема ${pos} из ${direction.topics.length}</span><span class="ex-pager-t">${esc(direction.name)}</span></a>
   ${nextHtml}
 </nav>
-<p class="ex-practice-cta"><a class="hn-btn hn-btn--ghost hn-btn--sm" href="${escAttr(topic.practice || direction.practice)}">Практика по теме <span aria-hidden="true">→</span></a></p>`;
+<p class="ex-practice-cta"><a class="btn btn--ghost btn--sm" href="${escAttr(topic.practice || direction.practice)}">Практика по теме <span aria-hidden="true">→</span></a></p>`;
 }
 function topicPage(topic, direction, prev, next) {
   const phaseText = phaseTitle(topic.dir, topic.phase);
@@ -104,11 +104,17 @@ function topicPage(topic, direction, prev, next) {
         <p class="ex-toc-progress"><span data-ex-progress-label>0%</span> прочитано</p>
         <nav class="ex-toc-nav" aria-label="Разделы темы">${tocHtml}</nav>
         <a class="ex-toc-top" href="#top">Наверх <span aria-hidden="true">↑</span></a>
-        <button class="hn-btn hn-btn--ghost hn-btn--sm ex-read-btn" type="button" data-ex-complete aria-pressed="false">Отметить изученной</button>
+        <button class="btn btn--ghost btn--sm ex-read-btn" type="button" data-ex-complete aria-pressed="false">Отметить изученной</button>
       </aside>
       <a class="ex-toc-float" href="#ex-toc">Содержание</a>
       <div class="ex-theory-main">
 ${body.join('\n')}
+<nav class="ex-related" aria-label="Связанные работы">
+  <h2 class="ex-related-title">Связанные работы</h2>
+  <ul class="ex-related-list">
+    ${(topic.relatedWorks || []).map((w) => `<li><a href="${escAttr(w.href)}">${esc(w.title)} <span aria-hidden="true">→</span></a></li>`).join('\n    ')}
+  </ul>
+</nav>
 ${pagerHtml(topic, direction, prev, next)}
       </div>
     </div>
@@ -163,7 +169,7 @@ function directionPage(direction, topics) {
       `≈ ${totalReading} мин чтения`,
       `${totalSources} ${plural(totalSources, 'источник', 'источника', 'источников')}`
     ],
-    actionsHtml: `<div class="ex-hero-actions"><a class="hn-btn hn-btn--accent hn-btn--sm" href="${escAttr(direction.practice)}">${esc(direction.practiceLabel)} <span aria-hidden="true">→</span></a><a class="hn-btn hn-btn--ghost hn-btn--sm" href="/explainers/index.html">Все направления</a></div>`
+    actionsHtml: `<div class="ex-hero-actions"><a class="btn btn--primary btn--sm" href="${escAttr(direction.practice)}">${esc(direction.practiceLabel)} <span aria-hidden="true">→</span></a><a class="btn btn--ghost btn--sm" href="/explainers/index.html">Все направления</a></div>`
   });
   const content = `<main id="content" data-ex-hub="${escAttr(direction.key)}">
   ${hero}
@@ -174,7 +180,7 @@ function directionPage(direction, topics) {
           <p class="ex-eyebrow">направление</p>
           <h2 class="ex-h2" id="topics-title">Темы направления</h2>
         </div>
-        <a class="hn-btn hn-btn--ghost hn-btn--sm" href="/explainers/index.html">К теории <span aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost btn--sm" href="/explainers/index.html">К теории <span aria-hidden="true">→</span></a>
       </div>
       <div class="ex-toolbar" data-ex-filter>
         <div class="ex-field">
@@ -237,7 +243,7 @@ function hubPage(topics) {
       `${totalSources} ${plural(totalSources, 'источник', 'источника', 'источников')}`,
       `≈ ${totalReading} мин чтения`
     ],
-    actionsHtml: '<div class="ex-hero-actions"><a class="hn-btn hn-btn--accent hn-btn--sm" href="/explainers/seti/index.html">Начать с сетей <span aria-hidden="true">→</span></a><a class="hn-btn hn-btn--ghost hn-btn--sm" href="/stands/index.html">Перейти к практике</a></div>'
+    actionsHtml: '<div class="ex-hero-actions"><a class="btn btn--primary btn--sm" href="/explainers/seti/index.html">Начать с сетей <span aria-hidden="true">→</span></a><a class="btn btn--ghost btn--sm" href="/stands/index.html">Перейти к практике</a></div>'
   });
   const content = `<main id="content" data-ex-hub="main">
   ${hero}
@@ -248,7 +254,7 @@ function hubPage(topics) {
           <p class="ex-eyebrow">3 пространства и ИИ-лаборатория</p>
           <h2 class="ex-h2" id="directions-title">С чего начать</h2>
         </div>
-        <a class="hn-btn hn-btn--ghost hn-btn--sm" href="/stands/index.html">Вся практика <span aria-hidden="true">→</span></a>
+        <a class="btn btn--ghost btn--sm" href="/stands/index.html">Вся практика <span aria-hidden="true">→</span></a>
       </div>
       <div class="ex-hub-grid">${directionCards}</div>
     </div>

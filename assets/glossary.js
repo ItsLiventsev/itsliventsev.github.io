@@ -222,7 +222,7 @@
         : 'через ' + Math.max(1, Math.ceil(left / 86400000)) + ' дн. · промахов: ' + (entry.misses || 1);
       var done = document.createElement('button');
       done.type = 'button';
-      done.className = 'flat-btn ghost gl-shelf-done';
+      done.className = 'btn btn--ghost btn--sm gl-shelf-done';
       done.setAttribute('data-shelf-done', entry.term);
       done.textContent = 'вспомнил';
       item.appendChild(term);
@@ -477,10 +477,36 @@
     });
   }
 
+  function initWhere() {
+    var map = [
+      ['Сетевая лаборатория', '/stands/setpolis.html', 'Сетевая лаборатория'],
+      ['Офисная лаборатория', '/stands/office/index.html', 'Офисная лаборатория'],
+      ['Серверная лаборатория', '/stands/ops/index.html', 'Серверная лаборатория'],
+      ['ИИ-лаборатория', '/stands/ai/index.html', 'ИИ-лаборатория']
+    ];
+    Array.prototype.forEach.call(doc.querySelectorAll('.glossary-item'), function (item) {
+      if (item.querySelector('.gl-where')) return;
+      var tag = item.querySelector('.gl-term-tag');
+      var label = tag ? tag.textContent.trim() : '';
+      var hit = map.filter(function (m) { return m[0] === label; })[0] || ['', '/stands/index.html', 'Практика'];
+      var p = doc.createElement('p');
+      p.className = 'gl-where';
+      var span = doc.createElement('span');
+      span.textContent = 'Где встречается: ';
+      var a = doc.createElement('a');
+      a.href = hit[1];
+      a.textContent = hit[2];
+      p.appendChild(span); p.appendChild(a);
+      var dd = item.querySelector('dd');
+      if (dd) dd.appendChild(p); else item.appendChild(p);
+    });
+  }
+
   function boot() {
     initFilter();
     initDrill();
     initShelf();
+    initWhere();
   }
 
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot);

@@ -20,7 +20,7 @@ const V19_START = '<!-- КРИТИЧЕСКИЕ СТИЛИ:START -->';
 const V19_END = '<!-- КРИТИЧЕСКИЕ СТИЛИ:END -->';
 /* Классы первого экрана главной v21: шапка, герой, квиз-тизер, кнопки и зацепка
    прокрутки. Остальные правила слоя home-v19.css грузятся отложенно. */
-const V19_SELECTOR = /\.(?:hn-(?:header(?:-inner|-actions)?|brand(?:-dot)?|nav|iconbtn|menu-btn|theme|icon(?:-sun|-moon)?|hero(?:-(?:inner|grid|copy|title|mark|lede|actions|points))?|badge|quiz(?:-(?:kicker|title|lede|options|opt|result(?:-[a-z]+)?|noscript))?|btn(?:--[a-z-]+)?|scroll(?:-(?:dots|arrow))?|wrap|skip))\b/;
+const V19_SELECTOR = /\.(?:btn(?:--[a-z-]+)?|hn-(?:header(?:-inner|-actions)?|brand(?:-dot|-wrap|-logo)?|about-btn|nav|iconbtn|menu-btn|theme|icon(?:-sun|-moon)?|hero(?:-(?:inner|grid|copy|title|mark|lede|actions|points))?|badge|quiz(?:-(?:kicker|title|lede|options|opt|result(?:-[a-z]+)?|noscript))?|btn(?:--[a-z-]+)?|scroll(?:-(?:dots|arrow))?|wrap|skip))\b/;
 
 function v19CriticalCss() {
   const units = parse(read('assets/home-v19.css')).units;
@@ -41,7 +41,7 @@ function v19CriticalCss() {
     return V19_SELECTOR.test(s);
   });
   if (!selected.some(({ selector }) => /\.hn-hero\b/.test(selector))) throw new Error('home-v19.css: не найдены правила героя');
-  const css = selected.map(({ selector, body, wrappers }) =>
+  const css = '@layer reset, tokens, base, pages, components, utilities;\n' + selected.map(({ selector, body, wrappers }) =>
     wrappers.map((wrapper) => wrapper + ' {\n').join('') + selector + ' {' + body + '}\n' + ' }\n'.repeat(wrappers.length)
   ).join('\n');
   if (/<\/style/i.test(css)) throw new Error('небезопасный текст внутри критического CSS главной v19');

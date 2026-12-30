@@ -9,7 +9,7 @@ const source = readRepo('assets/related.css').trim();
 const START = '/* RELATED CSS:START — generated from assets/related.css */';
 const END = '/* RELATED CSS:END */';
 const check = process.argv.includes('--check');
-const files = ['assets/course-app.css'];
+const files = ['assets/course-widgets.css'];
 let changed = 0;
 for (const file of files) {
   const full = path.join(root, file);

@@ -5,13 +5,13 @@
 
 const PRIMARY_NAV = [
   ['/stands/index.html', 'Практика'],
-  ['/#how', 'Как учиться'],
   ['/explainers/index.html', 'Теория'],
   ['/projects.html', 'Проекты'],
   ['/feed.html', 'Лента']
 ];
 
 const EXTRA_LINKS = [
+  ['/stands/methodology.html', 'Как учиться'],
   ['/archive.html', 'Архив'],
   ['/faq.html', 'Вопросы и ответы'],
   ['/about.html', 'О себе']
@@ -57,7 +57,7 @@ function headerHtml(active) {
 ${nav}
     </nav>
     <div class="hn-header-actions">
-      <a class="hn-btn hn-btn--accent hn-btn--sm hn-header-cta hn-tone--ink" href="/stands/index.html#universes">Начать учиться</a>
+      <a class="btn btn--primary btn--sm hn-header-cta hn-tone--ink" href="/stands/index.html#universes">Начать учиться</a>
       <button class="hn-iconbtn hn-theme" type="button" data-hn-theme aria-pressed="false" aria-label="Включить тёмную тему">
         <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
         <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
@@ -73,7 +73,7 @@ ${mobile}
       ${MOBILE_LINK}
 ${extra}
     </div>
-    <a class="hn-btn hn-btn--accent hn-mobile-cta" href="/stands/index.html#universes">Начать учиться</a>
+    <a class="btn btn--primary hn-mobile-cta" href="/stands/index.html#universes">Начать учиться</a>
   </nav>
 </header>`;
 }
@@ -91,6 +91,7 @@ function footerHtml(options = {}) {
         <p class="hn-footer-caption">учёба</p>
         <ul>
           <li><a href="/stands/index.html">Практика</a></li>
+                    <li><a href="/stands/methodology.html">Как учиться</a></li>
           <li><a href="/explainers/index.html">Теория</a></li>
           <li><a href="/stands/glossary.html">Словарь</a></li>
         </ul>

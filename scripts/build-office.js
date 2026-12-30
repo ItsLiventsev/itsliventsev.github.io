@@ -419,7 +419,10 @@ function shell(cfg, n) {
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/course.css">
-<link rel="stylesheet" href="/assets/course-app.css">
+<link rel="stylesheet" href="/assets/course-cabinet.css">
+<link rel="stylesheet" href="/assets/course-lab.css">
+<link rel="stylesheet" href="/assets/course-editor.css">
+<link rel="stylesheet" href="/assets/course-widgets.css">
 <link rel="stylesheet" href="/assets/home-v19.css">
 <link rel="stylesheet" href="/assets/global-search.css">
   <!-- SEO:AUTO:START -->
@@ -451,8 +454,8 @@ ${require('./lib/shell-hn').headerHtml({ href: '/stands/index.html', value: 'tru
             <li><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg><span>начисление: <strong>${cfg.coins} неткоинов</strong></span></li>
           </ul>
           <div class="hn-hero-actions">
-            <a class="hn-btn hn-btn--accent hn-btn--lg" href="#lab-start">читать работу <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-down"></use></svg></a>
-            <a class="hn-btn hn-btn--ghost hn-btn--lg" href="index.html">К каталогу бюро</a>
+            <a class="btn btn--primary btn--lg" href="#lab-start">читать работу <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-down"></use></svg></a>
+            <a class="btn btn--ghost btn--lg" href="index.html">К каталогу бюро</a>
           </div>
         </div>
         <div class="lab-hero-aside">

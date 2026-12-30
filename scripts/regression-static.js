@@ -29,7 +29,7 @@ const verificationFiles = new Set([
   'yandex_74e6f2b7e422703c.html',
   'yandex_be1b9be51092fcd8.html'
 ]);
-const internalDevPages = new Set(['components.html']);
+const internalDevPages = new Set(['components.html', 'styleguide.html']);
 const contentPages = html.filter(file => file !== 'assets/offline.html' && !verificationFiles.has(file) && !internalDevPages.has(file));
 const stands = html.filter(file => file.startsWith('stands/'));
 
@@ -258,7 +258,7 @@ for (const legacy of ['assets/tokens.css', 'assets/base.css', 'assets/pages.css'
    представляет собой корректный CSS без потерянных селекторов и висячих скобок. */
 function cssStructure(source, label) {
   /* Комментарии выбрасываем: в них живут и «{», и примеры разметки. */
-  const clean = source.replace(/\/\*[\s\S]*?\*\//g, '');
+  const clean = source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^@layer[^;{\n]*;\s*$/gm, '');
   let depth = 0;
   let line = 1;
   const stray = [];
@@ -351,7 +351,7 @@ for (const file of ['projects.html']) {
   ok(exists('feed/page/2.html') && exists('feed/lenta-kak-ustroena.html') && exists('feed/tag/seti.html') && exists('feed/year/2024.html') && exists('feed/rubric/notes.html'), 'лента: нет статических страниц пагинации, записей, рубрик, тегов или годов');
   ok(feedPage.includes('href="/feed/page/2.html"') && feedPage.includes('href="/feed/year/2026.html"') && feedPage.includes('href="/feed/tag/sayt.html"') && feedPage.includes('href="/feed/rubric/notes.html"'), 'feed.html: потеряны ссылки на пагинацию, годы, теги или рубрики');
   ok(feedPage.includes('/feed.xml') || feedPage.includes('application/rss+xml'), 'feed.html: нет ссылки на RSS');
-  ok(!read('assets/home-v19.css').includes('.hn-mobile a:not(.hn-btn) {') || read('assets/home-v19.css').includes('.hn-mobile-extra'), 'home-v19.css: мобильное меню без группы дополнительных разделов');
+  ok(!read('assets/home-v19.css').includes('.hn-mobile a:not(.btn) {') || read('assets/home-v19.css').includes('.hn-mobile-extra'), 'home-v19.css: мобильное меню без группы дополнительных разделов');
   const feedSource = read('articles.html');
   const articleSource = read('articles/praktiko-orientirovannoe-obuchenie-i-trudoustroystvo-vypusknikov.html');
   for (const cls of ['art-cover', 'art-abstract', 'art-toc', 'art-figure', 'art-idea', 'art-list', 'art-etap', 'art-note', 'art-progress']) {
@@ -361,7 +361,7 @@ for (const file of ['projects.html']) {
   ok(articleSource.includes('data-art-copy') && articleSource.includes('data-art-pct'), 'статья v23: нет кнопки «скопировать ссылку» или прогресса чтения');
   const arts = read('assets/articles.css');
   ok(/\.art-scene \{[\s\S]*?transform-style: preserve-3d/.test(arts) && /perspective: 1100px/.test(arts), 'articles.css: 3D-сцена без perspective/transform-style');
-  ok(/prefers-reduced-motion: reduce[\s\S]*?\.art-slab \{ animation: none !important; \}/.test(arts), 'articles.css: анимация сцены не отключается при reduced-motion');
+  ok(/prefers-reduced-motion: reduce[\s\S]*?\.art-slab \{ animation: none(?: !important)?; \}/.test(arts), 'articles.css: анимация сцены не отключается при reduced-motion');
   ok(!/style="/.test(articleSource) && !/style="/.test(feedSource), 'страницы статей v23: остались inline-стили');
 }
 ok((read('projects.html').match(/data-catalog-group/g) || []).length === 3, 'projects.html: три раздела должны сворачиваться при пустом фильтре');
@@ -384,7 +384,7 @@ ok((read('projects.html').match(/data-catalog-group/g) || []).length === 3, 'pro
   ok(landing.includes('class="prj-search"') && landing.includes('data-catalog-search'), 'projects.html: потерян поиск по каталогу');
   const prj = read('assets/projects.css');
   ok(/\.prj-scene \{[\s\S]*?transform-style: preserve-3d/.test(prj) && /perspective: 1100px/.test(prj), 'projects.css: 3D-сцена без perspective/transform-style');
-  ok(/prefers-reduced-motion: reduce[\s\S]*?\.prj-slab \{ animation: none !important; \}/.test(prj), 'projects.css: анимация сцены не отключается при reduced-motion');
+  ok(/prefers-reduced-motion: reduce[\s\S]*?\.prj-slab \{ animation: none(?: !important)?; \}/.test(prj), 'projects.css: анимация сцены не отключается при reduced-motion');
   ok(!/font-family: var\(--hn-mono\)[^;]*\.prj-eyebrow/.test(prj) && /\.prj-eyebrow \{[\s\S]*?font-family: var\(--hn-font\)/.test(prj), 'projects.css: кикеры должны быть на общем шрифте');
   const js = read('assets/projects.js');
   for (const hook of ['data-prj-theme', 'data-prj-menu-open', 'data-prj-stage', 'IntersectionObserver', 'itsliventsev-theme']) ok(js.includes(hook), 'projects.js: отсутствует ' + hook);
@@ -575,7 +575,7 @@ if (homeIsV19) {
     const outcomes = home.match(/class="hn-proj-outcome"/g) || [];
     ok(outcomes.length >= 2, 'главная v19: у проектов-кейсов нет строки результата');
   }
-  ok(home.includes('hn-btn--accent') && home.includes('stands/setpolis.html'), 'главная v19: нет основной кнопки в практику');
+  ok(home.includes('btn--primary') && home.includes('stands/setpolis.html'), 'главная v19: нет основной кнопки в практику');
   ok(home.includes('data-hn-quiz') && home.includes('data-quiz-key'), 'главная v19: нет подбора направления в герое');
   ok(home.includes('data-hn-filter') && home.includes('data-hn-project'), 'главная v19: нет фильтра проектов');
   ok(home.includes('class="hn-faq"'), 'главная v19: нет FAQ');
@@ -700,7 +700,7 @@ ok(sw.includes('/assets/home-v19.css') && sw.includes('/assets/offline.html') &&
   }
   const marked = contentPages.filter(file => read(file).includes('RELATED:START'));
   ok(marked.length === linkedNotes.size + linkedPractices.size, 'мост стоит не на всех страницах: ' + marked.length + ' из ' + (linkedNotes.size + linkedPractices.size));
-  ok(read('assets/course-app.css').includes('.rel-block'), 'стили моста должны находиться в course-app.css');
+  ok(read('assets/course-widgets.css').includes('.rel-block'), 'стили моста должны находиться в course-widgets.css');
 }
 
 /* ── поисковый индекс не должен расходиться с сайтом ──

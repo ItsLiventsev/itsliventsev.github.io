@@ -147,8 +147,8 @@
           '<p class="q-title"><span class="q-num">' + String(qi + 1).padStart(2, '0') + '</span>' + esc(item.q) + '</p>' +
           '<div class="q-opts">' + opts + '</div>' + verdict + explain + '</div>';
       }).join('') +
-      '<div class="q-actions"><button class="flat-btn" type="button" id="quiz-check"' + (state.done ? ' hidden' : '') + '>проверить ответы</button>' +
-      '<button class="flat-btn ghost" type="button" id="quiz-reset"' + (state.done ? '' : ' hidden') + '>пройти заново</button>' +
+      '<div class="q-actions"><button class="btn btn--secondary btn--sm" type="button" id="quiz-check"' + (state.done ? ' hidden' : '') + '>проверить ответы</button>' +
+      '<button class="btn btn--ghost btn--sm" type="button" id="quiz-reset"' + (state.done ? '' : ' hidden') + '>пройти заново</button>' +
       '<span class="q-score" id="quiz-score" role="status"></span></div>';
 
       box.querySelectorAll('input[type="radio"]').forEach(function (radio) {
@@ -465,7 +465,7 @@
           '<span class="rv-score-pill ' + ((Number(s.result && s.result.score) || 0) >= 85 ? 'is-ok' : '') + '">CI ' + (s.result && Number.isFinite(Number(s.result.score)) ? esc(Number(s.result.score)) + '%' : '—') + '</span></div>' +
           (reviewed
             ? '<p class="rv-empty">вы уже проверили эту работу</p>'
-            : '<button class="flat-btn ghost rv-open" type="button" data-sub="' + esc(s.id) + '">оценить работу</button>') +
+            : '<button class="btn btn--ghost btn--sm rv-open" type="button" data-sub="' + esc(s.id) + '">оценить работу</button>') +
           '<div class="rv-form-holder"></div></div>';
       }).join('');
 
@@ -484,8 +484,8 @@
             }).join('') + '</div>' +
             '<textarea class="flat-input rv-comment" placeholder="Доброжелательный конструктивный комментарий: что хорошо, что можно улучшить"></textarea>' +
             '<div class="flat-row">' +
-            '<button class="flat-btn rv-save" type="button">отправить оценку</button>' +
-            '<button class="flat-btn ghost rv-cancel" type="button">отмена</button></div></div>';
+            '<button class="btn btn--secondary btn--sm rv-save" type="button">отправить оценку</button>' +
+            '<button class="btn btn--ghost btn--sm rv-cancel" type="button">отмена</button></div></div>';
 
           holder.querySelectorAll('.rv-crit').forEach(function (crit) {
             crit.addEventListener('click', function (e) {
@@ -820,11 +820,11 @@
         var lastQuest = lastEvent ? QUESTS.filter(function (q) { return q.id === lastEvent.standId; })[0] : null;
         var continueCard = lastQuest ? '<div class="roadmap-overview quest-start"><div>' +
           '<p class="admin-hint"><strong>Продолжить:</strong> ' + esc(lastQuest.title) + ' — ' + esc(lastQuest.desc) + '</p>' +
-          '<p><a class="hn-btn hn-btn--accent hn-btn--sm" href="' + lastQuest.href + '">Продолжить работу →</a></p></div></div>' : '';
+          '<p><a class="btn btn--primary btn--sm" href="' + lastQuest.href + '">Продолжить работу →</a></p></div></div>' : '';
         var firstOpen = QUESTS.filter(function (q) { return !L.bestSubmission(profile.id, q.id); })[0];
         var startCard = firstOpen ? '<div class="roadmap-overview quest-start"><div>' +
           '<p class="admin-hint"><strong>Начните с этой работы:</strong> ' + esc(firstOpen.title) + ' — ' + esc(firstOpen.desc) + '</p>' +
-          '<p><a class="hn-btn hn-btn--accent hn-btn--sm" href="' + firstOpen.href + '">Открыть работу →</a></p></div></div>' : '';
+          '<p><a class="btn btn--primary btn--sm" href="' + firstOpen.href + '">Открыть работу →</a></p></div></div>' : '';
         var groups = '';
         Object.keys(PHASE_STORY).map(Number).sort().forEach(function (ph) {
           var story = PHASE_STORY[ph];
@@ -944,8 +944,8 @@
         (hasMascots() ? window.MASCOTS.speech(s.mascot, s.who, s.text, { size: 56 }) : '<p>' + s.text + '</p>') +
         '<p class="tour-progress">шаг ' + (step + 1) + ' из ' + TOUR_STEPS.length + '</p>' +
         '<div class="tour-actions">' +
-        '<button class="flat-btn ghost" id="tour-skip" type="button">пропустить</button>' +
-        '<button class="flat-btn" id="tour-next" type="button">' + (step === TOUR_STEPS.length - 1 ? 'начать квесты →' : 'дальше →') + '</button>' +
+        '<button class="btn btn--ghost btn--sm" id="tour-skip" type="button">пропустить</button>' +
+        '<button class="btn btn--secondary btn--sm" id="tour-next" type="button">' + (step === TOUR_STEPS.length - 1 ? 'начать квесты →' : 'дальше →') + '</button>' +
         '</div></div>';
       $('tour-skip').onclick = close;
       $('tour-next').onclick = function () { if (step === TOUR_STEPS.length - 1) close(); else { step++; render(); } };
@@ -1000,8 +1000,8 @@
         '<p>Стенды прогреты, журнал открыт. Правило преподавателя Кирилла Александровича простое: ' +
         'сначала понять, что должно произойти, — потом вводить команду. Ошиблись? Разберитесь и сделайте снова — это и есть практика.</p>' +
         '<div class="greet-actions">' +
-          '<a class="flat-btn" href="#cab-dashboard">к рабочим задачам →</a>' +
-          '<button class="flat-btn ghost greet-close" type="button">свернуть</button>' +
+          '<a class="btn btn--secondary btn--sm" href="#cab-dashboard">к рабочим задачам →</a>' +
+          '<button class="btn btn--ghost btn--sm greet-close" type="button">свернуть</button>' +
         '</div>' +
       '</div>';
     dashboard.insertBefore(card, dashboard.firstElementChild);

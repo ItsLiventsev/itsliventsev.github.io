@@ -173,7 +173,7 @@
     if (!profile || !profile.id) return;
     var actions = doc.querySelector('.hn-hero-actions');
     if (!actions) return;
-    var cta = actions.querySelector('a.hn-btn--accent');
+    var cta = actions.querySelector('a.btn--primary');
     if (!cta) return;
     var ledger = [];
     try { ledger = JSON.parse(localStorage.getItem('league-ledger') || '[]'); } catch (e) { ledger = []; }
