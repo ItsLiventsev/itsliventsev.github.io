@@ -57,20 +57,15 @@ async function collectPage(page, path) {
     const ignore = new Set(ignoreList);
 
     const rules = new Set();
-    const collectFrom = sheet => {
+    const collectFrom = container => {
       let list;
-      try { list = sheet.cssRules; } catch (error) { return; }
+      try { list = container.cssRules; } catch (error) { return; }
       if (!list) return;
       for (const rule of list) {
         if (rule.selectorText) {
           for (const m of rule.selectorText.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)) rules.add(m[1]);
-        } else if (rule.cssRules) {
-          for (const inner of rule.cssRules) {
-            if (inner.selectorText) {
-              for (const m of inner.selectorText.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)) rules.add(m[1]);
-            }
-          }
         }
+        if (rule.cssRules) collectFrom(rule);
       }
     };
     for (const sheet of document.styleSheets) collectFrom(sheet);
