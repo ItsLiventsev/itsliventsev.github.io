@@ -41,7 +41,7 @@ const overflowMsg = prefix => prefix + (lastOverflow ? ' — ' + lastOverflow : 
     await headerSearch.waitFor();
     assert(await noOverflow(page), overflowMsg('нет горизонтальной прокрутки на 390px'));
     assert((await page.locator('.hn-header').boundingBox()).height < 120, 'шапка компактна на мобильном');
-    assert.equal(await headerSearch.getAttribute('aria-keyshortcuts'), 'Control+K');
+    assert.equal(await headerSearch.getAttribute('aria-keyshortcuts'), 'Control+K Meta+K');
     /* На 390px подпись кнопки скрыта CSS, поэтому проверяем текст в разметке. */
     assert.match(await headerSearch.textContent(), /Поиск/);
 
