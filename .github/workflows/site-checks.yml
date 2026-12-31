@@ -97,10 +97,16 @@ jobs:
           node scripts/serve.js 8000 --bind 127.0.0.1 > "$RUNNER_TEMP/site-server.log" 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          server_ready=0
           for attempt in {1..30}; do
-            if curl -fsS http://127.0.0.1:8000/ > /dev/null; then break; fi
+            if curl -fsS http://127.0.0.1:8000/ > /dev/null 2>&1; then server_ready=1; break; fi
             sleep 1
           done
+          if [ "$server_ready" -ne 1 ]; then
+            echo "::error::Локальный сервер не запустился на 127.0.0.1:8000"
+            cat "$RUNNER_TEMP/site-server.log" 2>/dev/null || true
+            exit 1
+          fi
           for test in browser-critical browser-smoke browser-visual browser-design-audit browser-faq browser-reading; do
             if node "scripts/$test.js" > "$RUNNER_TEMP/$test.log" 2>&1; then
               cat "$RUNNER_TEMP/$test.log"
@@ -155,10 +161,16 @@ jobs:
             baseline_pid=$!
             export BASELINE_URL=http://127.0.0.1:8001
           fi
+          server_ready=0
           for attempt in {1..30}; do
-            if curl -fsS http://127.0.0.1:8000/ > /dev/null; then break; fi
+            if curl -fsS http://127.0.0.1:8000/ > /dev/null 2>&1; then server_ready=1; break; fi
             sleep 1
           done
+          if [ "$server_ready" -ne 1 ]; then
+            echo "::error::Локальный сервер не запустился на 127.0.0.1:8000"
+            cat "$RUNNER_TEMP/site-server.log" 2>/dev/null || true
+            exit 1
+          fi
           for test in browser-lcp browser-crossbrowser browser-layout-audit; do
             if node "scripts/$test.js" > "$RUNNER_TEMP/$test.log" 2>&1; then
               cat "$RUNNER_TEMP/$test.log"

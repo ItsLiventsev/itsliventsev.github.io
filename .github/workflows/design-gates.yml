@@ -61,7 +61,16 @@ jobs:
       - name: Start local server
         run: |
           node scripts/serve.js 8000 --bind 127.0.0.1 > "$RUNNER_TEMP/site-server.log" 2>&1 &
-          for attempt in {1..30}; do curl -fsS http://127.0.0.1:8000/ > /dev/null && break; sleep 1; done
+          server_ready=0
+          for attempt in {1..30}; do
+            if curl -fsS http://127.0.0.1:8000/ > /dev/null 2>&1; then server_ready=1; break; fi
+            sleep 1
+          done
+          if [ "$server_ready" -ne 1 ]; then
+            echo "::error::Локальный сервер не запустился на 127.0.0.1:8000"
+            cat "$RUNNER_TEMP/site-server.log" 2>/dev/null || true
+            exit 1
+          fi
       - name: Screenshots
         run: node scripts/screenshots.js
       - name: Axe WCAG 2.2 AA
