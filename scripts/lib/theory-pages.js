@@ -1,5 +1,5 @@
 'use strict';
-const { esc, escAttr, renderBlocks, truncate, completeSentences } = require('./theory-markdown');
+const { esc, escAttr, renderBlocks, truncate, completeSentences, stripTags } = require('./theory-markdown');
 const {
   DIRECTIONS, ORDER, AI_MODULES, DIR_ART, STEP_ICONS,
   shell, pageHero, quizItem, practiceBlock, topicCard
@@ -16,20 +16,32 @@ function phaseTitle(dir, phase) {
   if (dir === 'ai' && AI_MODULES[phase]) return `${phase} · ${AI_MODULES[phase]}`;
   return label;
 }
-function microcheck(question, index) {
-  return `<div class="ex-microcheck">
-  <p class="ex-eyebrow">микропроверка</p>
-  ${quizItem(question, index)}
-</div>`;
+function sectionRank(id) {
+  if (id === 'why') return 0;
+  if (id === 'definition') return 1;
+  if (id.startsWith('how')) return 2;
+  if (id.startsWith('formulas')) return 3;
+  if (id.startsWith('example')) return 4;
+  if (id.startsWith('mistakes')) return 5;
+  if (id.startsWith('history')) return 6;
+  if (id.startsWith('people')) return 7;
+  if (id.startsWith('sources')) return 9;
+  return 8;
+}
+function sectionTitle(section) {
+  if (section.id.startsWith('example')) return 'Пример с числами';
+  if (section.id.startsWith('formulas')) return 'Формулы и числа';
+  if (section.id.startsWith('people')) return 'Ключевые люди и стандарты';
+  return section.title;
 }
 function sectionPanel(section) {
   let modifier = '';
   if (section.id === 'why') modifier = ' ex-panel--goal';
-  else if (section.id === 'example') modifier = ' ex-panel--example';
-  else if (section.id === 'mistakes') modifier = ' ex-panel--warning';
-  else if (section.id === 'sources') modifier = ' ex-panel--sources';
+  else if (section.id.startsWith('example')) modifier = ' ex-panel--example';
+  else if (section.id.startsWith('mistakes')) modifier = ' ex-panel--warning';
+  else if (section.id.startsWith('sources')) modifier = ' ex-panel--sources';
   return `<section class="hn-panel ex-panel${modifier}" id="${escAttr(section.id)}" aria-labelledby="h-${escAttr(section.id)}">
-  <h2 class="ex-panel-title" id="h-${escAttr(section.id)}">${esc(section.title)}</h2>
+  <h2 class="ex-panel-title" id="h-${escAttr(section.id)}">${esc(sectionTitle(section))}</h2>
   <div class="ex-prose prose">${renderBlocks(section.raw.join('\n'))}</div>
 </section>`;
 }
@@ -48,10 +60,49 @@ function pagerHtml(topic, direction, prev, next) {
 </nav>
 <p class="ex-practice-cta"><a class="btn btn--ghost btn--sm" href="${escAttr(topic.practice || direction.practice)}">Практика по теме <span aria-hidden="true">→</span></a></p>`;
 }
+
+function plainDescription(lines) {
+  const raw = stripTags((lines || []).join('\n'));
+  return raw
+    .replace(/```[\s\S]*?```/g, ' ')
+    .split(/\n+/)
+    .map((line) => line.trim())
+    .filter((line) => line && !/^\|/.test(line) && !/^\s*(?:[-*+]|\d+\.)\s+/.test(line) && !/^#{1,6}\s/.test(line))
+    .join(' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/__([^_]+)__/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+function topicDescription(topic, direction) {
+  let text = completeSentences(topic.whyText, 158) || '';
+  if (text.length < 110) {
+    const sections = (topic.sections || [])
+      .filter((section) => section && !section.skipped && section.id !== 'why' && section.id !== 'check-table' && section.id !== 'sources')
+      .slice()
+      .sort((a, b) => sectionRank(a.id) - sectionRank(b.id));
+    for (const section of sections) {
+      const extra = plainDescription(section.raw);
+      if (!extra) continue;
+      const candidate = completeSentences((text + ' ' + extra).trim(), 158);
+      if (candidate.length > text.length && candidate.length <= 158) text = candidate;
+      if (text.length >= 110) break;
+    }
+    if (text.length < 110 && topic.title) {
+      const candidate = completeSentences((text + ' Тема «' + topic.title + '».').trim(), 158);
+      if (candidate.length > text.length) text = candidate;
+    }
+  }
+  return (text || direction.description || completeSentences(direction.lede, 158) || truncate(direction.lede, 155)).replace(/\s+/g, ' ').trim();
+}
+
 function topicPage(topic, direction, prev, next) {
   const phaseText = phaseTitle(topic.dir, topic.phase);
   const heroLede = completeSentences(topic.whyText, 280) || truncate(topic.whyText, 280) || direction.lede;
-  const description = completeSentences(topic.whyText, 158) || direction.description || completeSentences(direction.lede, 158) || truncate(direction.lede, 155);
+  const description = topicDescription(topic, direction);
   const points = [];
   points.push(`≈ ${topic.readingMin} мин чтения`);
   if (topic.duration) points.push(`в программе — ${topic.duration}`);
@@ -64,26 +115,19 @@ function topicPage(topic, direction, prev, next) {
     { label: topic.title }
   ];
   const quiz = topic.quiz;
-  let quizIndex = 0;
-  let howDone = false;
   const toc = [];
   const body = [];
-  for (const section of topic.sections) {
-    if (section.skipped || section.special) continue;
-    toc.push({ id: section.id, title: section.title });
+  const visibleSections = topic.sections
+    .map((section, index) => ({ section, index }))
+    .filter(({ section }) => !section.skipped && !section.special && section.id !== 'check-table')
+    .sort((a, b) => sectionRank(a.section.id) - sectionRank(b.section.id) || a.index - b.index)
+    .map(({ section }) => section);
+  for (const section of visibleSections) {
+    toc.push({ id: section.id, title: sectionTitle(section) });
     body.push(sectionPanel(section));
-    if (section.id === 'definition' && quizIndex < quiz.length) {
-      body.push(microcheck(quiz[quizIndex], quizIndex));
-      quizIndex += 1;
-    } else if (!howDone && section.id.startsWith('how') && quizIndex < quiz.length) {
-      body.push(microcheck(quiz[quizIndex], quizIndex));
-      quizIndex += 1;
-      howDone = true;
-    }
   }
-  const remainingQuiz = quiz.slice(quizIndex);
-  body.push(practiceBlock(topic, remainingQuiz));
-  toc.push({ id: 'practice', title: 'Практика и закрепление' });
+  body.push(practiceBlock(topic, quiz));
+  toc.push({ id: 'practice', title: 'Проверка и закрепление' });
   const tocHtml = toc.map((item) =>
     `<a class="ex-toc-link" href="#${escAttr(item.id)}">${esc(item.title)}</a>`
   ).join('');
@@ -223,8 +267,8 @@ function hubPage(topics) {
   }).join('\n');
   const steps = [
     ['why', 'Зачем', 'Сначала — зачем тема нужна и где она используется на практике.'],
-    ['how', 'Как работает', 'Определение, история, формулы и worked example с фактическими данными.'],
-    ['check', 'Проверь себя', 'Микропроверки после блоков, мини-игра на пары и объяснение своими словами.'],
+    ['how', 'Как работает', 'Определение, как работает, формулы, пример с числами и частые ошибки.'],
+    ['check', 'Проверь себя', 'Вопросы в конце темы, сопоставление понятий, объяснение своими словами и чек-лист.'],
     ['repeat', 'Вернись к теме', 'Отметь изученное и запланируй повтор через 1, 3 и 7 дней.']
   ].map(([key, title, text], index) => `<article class="hn-panel ex-panel ex-step-card">
   <span class="hn-step-icon ex-step-icon" aria-hidden="true">${STEP_ICONS[key]}</span>
@@ -238,7 +282,7 @@ function hubPage(topics) {
     badge: `теория · ${topics.length} ${plural(topics.length, 'тема', 'темы', 'тем')} · 3 пространства и ИИ-лаборатория`,
     title: 'Теория, которая ведёт к',
     titleMark: 'практике',
-    lede: `Три пространства и ИИ-лаборатория — ${topics.length} ${plural(topics.length, 'тема', 'темы', 'тем')}: Сетевая лаборатория, Офисная лаборатория, Серверная лаборатория и ИИ-лаборатория. В каждой теме — зачем, как работает, пример с числами, микропроверка и источники. Отмечайте изученное и возвращайтесь к темам через 1, 3 и 7 дней.`,
+    lede: `Три пространства и ИИ-лаборатория — ${topics.length} ${plural(topics.length, 'тема', 'темы', 'тем')}: Сетевая лаборатория, Офисная лаборатория, Серверная лаборатория и ИИ-лаборатория. В каждой теме — зачем, определение, как работает, формулы, пример с числами, частые ошибки, история, источники и одна проверка в конце. Отмечайте изученное и возвращайтесь к темам через 1, 3 и 7 дней.`,
     points: [
       `${topics.length} ${plural(topics.length, 'тема', 'темы', 'тем')} по трём пространствам и ИИ-лаборатории`,
       `${totalSources} ${plural(totalSources, 'источник', 'источника', 'источников')}`,
@@ -284,7 +328,7 @@ function hubPage(topics) {
 </main>`;
   return shell({
     title: 'Теория — концепты и объяснения · itsliventsev',
-    description: `Теория по трём пространствам и ИИ-лаборатории: ${topics.length} тем с примерами, микропроверками, мини-играми и источниками.`,
+    description: `Теория по трём пространствам и ИИ-лаборатории: ${topics.length} темы с примерами, разбором ошибок, проверкой и источниками — сети, офис, эксплуатация и ИИ.`,
     bodyClass: 'hn ex-page ex-hub-page ex-tone--steel',
     active: { href: '/explainers/index.html', value: 'page' },
     content

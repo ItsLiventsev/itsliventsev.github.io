@@ -19,7 +19,7 @@ const EXTRA_LINKS = [
 
 const DEFAULT_FOOTER_BOTTOM = '<span>© 2026 itsliventsev — мастер производственного обучения</span>';
 
-const { BRAND_MENU, MOBILE_LINK } = require('./brand-menu');
+const { BRAND_MENU, ABOUT_MENU, MOBILE_LINK } = require('./brand-menu');
 
 /* Страницы раздела практики с общей шапкой сайта: у них нет своей
    контекстной навигации по направлениям, поэтому активен раздел «Практика». */
@@ -57,6 +57,7 @@ function headerHtml(active) {
 ${nav}
     </nav>
     <div class="hn-header-actions">
+      ${ABOUT_MENU}
       <a class="btn btn--primary btn--sm hn-header-cta hn-tone--ink" href="/stands/index.html#universes">Начать учиться</a>
       <button class="hn-iconbtn hn-theme" type="button" data-hn-theme aria-pressed="false" aria-label="Включить тёмную тему">
         <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>

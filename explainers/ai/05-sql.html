@@ -9,12 +9,12 @@
 <meta name="color-scheme" content="light dark">
 <script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#000000");}}catch(e){}})();</script>
 <title>База знаний и SQL-практика — теория</title>
-<meta name="description" content="Чтобы ИИ-помощник отвечал по твоим данным, их нужно достать из базы, очистить и защитить.">
+<meta name="description" content="Чтобы ИИ-помощник отвечал по твоим данным, их нужно достать из базы, очистить и защитить. Тема «База знаний и SQL-практика».">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/home-v19.css?v=cbfb41d0">
-<link rel="stylesheet" href="/assets/explainers.css?v=6153f7bf">
+<link rel="stylesheet" href="/assets/home-v19.css?v=f76da146">
+<link rel="stylesheet" href="/assets/explainers.css?v=7030c81e">
 <link rel="stylesheet" href="/assets/global-search.css?v=50a8cf49">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/explainers/ai/05-sql.html">
@@ -25,7 +25,7 @@
   <meta property="og:site_name" content="itsliventsev">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="База знаний и SQL-практика — теория">
-  <meta property="og:description" content="Чтобы ИИ-помощник отвечал по твоим данным, их нужно достать из базы, очистить и защитить.">
+  <meta property="og:description" content="Чтобы ИИ-помощник отвечал по твоим данным, их нужно достать из базы, очистить и защитить. Тема «База знаний и SQL-практика».">
   <meta property="og:url" content="https://itsliventsev.github.io/explainers/ai/05-sql.html">
   <meta property="og:image" content="https://itsliventsev.github.io/assets/og.png">
   <meta property="og:image:type" content="image/png">
@@ -33,9 +33,9 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="База знаний и SQL-практика — теория">
-  <meta name="twitter:description" content="Чтобы ИИ-помощник отвечал по твоим данным, их нужно достать из базы, очистить и защитить.">
+  <meta name="twitter:description" content="Чтобы ИИ-помощник отвечал по твоим данным, их нужно достать из базы, очистить и защитить. Тема «База знаний и SQL-практика».">
   <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"База знаний и SQL-практика — теория","description":"Чтобы ИИ-помощник отвечал по твоим данным, их нужно достать из базы, очистить и защитить.","url":"https://itsliventsev.github.io/explainers/ai/05-sql.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://itsliventsev.github.io/explainers/ai/05-sql.html"},"inLanguage":"ru-RU","author":{"@type":"Person","name":"itsliventsev","url":"https://itsliventsev.github.io/","sameAs":["https://github.com/ItsLiventsev"]},"publisher":{"@type":"Person","name":"itsliventsev"},"image":"https://itsliventsev.github.io/assets/og.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"База знаний и SQL-практика — теория","description":"Чтобы ИИ-помощник отвечал по твоим данным, их нужно достать из базы, очистить и защитить. Тема «База знаний и SQL-практика».","url":"https://itsliventsev.github.io/explainers/ai/05-sql.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://itsliventsev.github.io/explainers/ai/05-sql.html"},"inLanguage":"ru-RU","author":{"@type":"Person","name":"itsliventsev","url":"https://itsliventsev.github.io/","sameAs":["https://github.com/ItsLiventsev"]},"publisher":{"@type":"Person","name":"itsliventsev"},"image":"https://itsliventsev.github.io/assets/og.png"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"explainers","item":"https://itsliventsev.github.io/explainers.html"},{"@type":"ListItem","position":3,"name":"База знаний и SQL-практика — теория","item":"https://itsliventsev.github.io/explainers/ai/05-sql.html"}]}</script>
   <!-- SEO:AUTO:END -->
 </head>
@@ -46,23 +46,7 @@
     <div class="hn-brand-wrap">
       <a class="hn-iconbtn hn-home" href="/" aria-label="Главная" title="Главная"><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#home"></use></svg></a>
       <a class="hn-brand" href="/" aria-label="itsliventsev — на главную"><span class="hn-brand-logo">itsliventsev</span></a>
-      <button type="button" class="site-search-open" data-site-search-open aria-keyshortcuts="Control+K" aria-expanded="false" title="Поиск по сайту (Ctrl+K)"><svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span class="site-search-open-label">Поиск</span><kbd class="site-search-open-kbd">⌘K</kbd></button>
-      <button class="btn btn--ghost btn--sm hn-about-btn" type="button" data-hn-brand-menu aria-expanded="false" aria-controls="hn-brand-panel" aria-haspopup="true">О платформе<svg class="hn-icon hn-brand-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg></button>
-      <div class="hn-brand-panel" id="hn-brand-panel" data-hn-brand-panel hidden>
-        <p class="hn-brand-panel-caption">о платформе</p>
-        <a class="hn-brand-card" href="/formulyar/">
-          <span class="hn-brand-card-logo"><i class="hn-brand-its">its</i><b>formulyar</b></span>
-          <span class="hn-brand-card-desc">Документы практики в одном HTML-файле — офлайн, без регистрации.</span>
-        </a>
-        <nav class="hn-brand-links" aria-label="О платформе">
-          <a href="/stands/methodology.html">Как учиться</a>
-          <a href="/about.html">О себе</a>
-          <a href="/teachers.html">Преподавателям</a>
-          <a href="/faq.html">Вопросы и ответы</a>
-          <a href="/archive.html">Архив</a>
-          <a href="/sitemap.html">Карта сайта</a>
-        </nav>
-      </div>
+      <button type="button" class="site-search-open" data-site-search-open aria-keyshortcuts="Control+K Meta+K" aria-expanded="false" title="Поиск по сайту (Ctrl+K)"><svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span class="site-search-open-label">Поиск</span><kbd class="site-search-open-kbd">Ctrl K</kbd></button>
     </div>
     <nav class="hn-nav" aria-label="Разделы сайта">
       <a href="/stands/index.html">Практика</a>
@@ -72,13 +56,31 @@
       <a href="/feed.html">Лента</a>
     </nav>
     <div class="hn-header-actions">
+      <div class="hn-about-wrap">
+      <button class="btn btn--ghost btn--sm hn-about-btn" type="button" data-hn-brand-menu aria-expanded="false" aria-controls="hn-brand-panel" aria-haspopup="true">О платформе<svg class="hn-icon hn-brand-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg></button>
+      <div class="hn-brand-panel" id="hn-brand-panel" data-hn-brand-panel hidden>
+      <p class="hn-brand-panel-caption">о платформе</p>
+      <a class="hn-brand-card" href="/formulyar/">
+      <span class="hn-brand-card-logo"><i class="hn-brand-its">its</i><b>formulyar</b></span>
+      <span class="hn-brand-card-desc">Документы практики в одном HTML-файле — офлайн, без регистрации.</span>
+      </a>
+      <nav class="hn-brand-links" aria-label="О платформе">
+      <a href="/stands/methodology.html">Как учиться</a>
+      <a href="/about.html">О себе</a>
+      <a href="/teachers.html">Преподавателям</a>
+      <a href="/faq.html">Вопросы и ответы</a>
+      <a href="/archive.html">Архив</a>
+      <a href="/sitemap.html">Карта сайта</a>
+      </nav>
+      </div>
+      </div>
       <a class="btn btn--primary btn--sm hn-header-cta hn-tone--ink" href="/stands/index.html#universes">Начать учиться</a>
       <button class="hn-iconbtn hn-theme" type="button" data-hn-theme aria-pressed="false" aria-label="Включить тёмную тему">
-        <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
-        <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
+      <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
+      <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
       </button>
       <button class="hn-iconbtn hn-menu-btn" type="button" data-hn-menu-open aria-expanded="false" aria-controls="hn-mobile" aria-label="Открыть меню">
-        <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg>
+      <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg>
       </button>
     </div>
   </div>
@@ -128,7 +130,7 @@
       <aside class="ex-toc" id="ex-toc" aria-label="Содержание темы">
         <p class="ex-eyebrow">содержание</p>
         <p class="ex-toc-progress"><span data-ex-progress-label>0%</span> прочитано</p>
-        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#people">Ключевые люди / технологии</a><a class="ex-toc-link" href="#how">Как работает</a><a class="ex-toc-link" href="#formulas">Формулы / числа</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#example">Worked example</a><a class="ex-toc-link" href="#sources">Источники</a><a class="ex-toc-link" href="#check-table">Проверочная таблица</a><a class="ex-toc-link" href="#practice">Практика и закрепление</a></nav>
+        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#how">Как работает</a><a class="ex-toc-link" href="#formulas">Формулы и числа</a><a class="ex-toc-link" href="#example">Пример с числами</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#people">Ключевые люди и стандарты</a><a class="ex-toc-link" href="#sources">Источники</a><a class="ex-toc-link" href="#practice">Проверка и закрепление</a></nav>
         <a class="ex-toc-top" href="#top">Наверх <span aria-hidden="true">↑</span></a>
         <button class="btn btn--ghost btn--sm ex-read-btn" type="button" data-ex-complete aria-pressed="false">Отметить изученной</button>
       </aside>
@@ -138,77 +140,67 @@
   <h2 class="ex-panel-title" id="h-why">Зачем</h2>
   <div class="ex-prose prose"><p>Чтобы ИИ-помощник отвечал по твоим данным, их нужно достать из базы, очистить и защитить. Пишем SQL-запросы, готовим датасет для обучения и учимся не пропускать чужие команды в запросы.</p></div>
 </section>
-<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
-  <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
-  <div class="ex-prose prose"><p>SQL появился в IBM System R в <span class="ex-mark">1970</span>-х: Дональд Чемберлен и Рэймонд Бойс в <span class="ex-mark">1974</span> году описали язык SEQUEL, позже переименованный в SQL. Стандарт ANSI вышел в <span class="ex-mark">1986</span> году, ISO — в <span class="ex-mark">1987</span>-м; современные редакции — SQL:<span class="ex-mark">2016</span>, SQL:<span class="ex-mark">2023</span>. SQL-инъекции получили публичную известность в <span class="ex-mark">1998</span> году: Rain Forest Puppy опубликовал материал в Phrack №54; OWASP включил их в Top 10 с первого выпуска (<span class="ex-mark">2003</span>). Основная защита — параметризованные запросы (prepared statements) — описана в SQL-92.</p></div>
-</section>
 <section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
   <h2 class="ex-panel-title" id="h-definition">Определение</h2>
   <div class="ex-prose prose"><p><strong>DDL</strong> — CREATE TABLE, ALTER TABLE, DROP TABLE; <strong>DML</strong> — INSERT, SELECT, UPDATE, DELETE. <strong>Индекс</strong> — структура (обычно B-tree), ускоряющая поиск по столбцу. <strong>Нормализация</strong> — 1НФ/2НФ/3НФ (см. трек 2.1). <strong>SQL-инъекция</strong> — OWASP: «уязвимость, в которой приложение строит SQL-запросы, используя невалидированный пользовательский ввод». <strong>Параметризация</strong> — запрос с привязанными параметрами (prepared statements), а не склейка строк.</p></div>
-</section>
-<div class="ex-microcheck">
-  <p class="ex-eyebrow">микропроверка</p>
-  <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="CREATE/ALTER vs INSERT/SELECT" id="q-0">
-  <p class="ex-quiz-q">Что означает «DDL / DML»?</p>
-  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="prepared statements: код ≠ данные">prepared statements: код ≠ данные</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="ввод меняет синтаксис запроса">ввод меняет синтаксис запроса</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="CREATE/ALTER vs INSERT/SELECT">CREATE/ALTER vs INSERT/SELECT</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="ускоряет поиск (B-tree)">ускоряет поиск (B-tree)</button></div>
-  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
-  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>CREATE/ALTER vs INSERT/SELECT</p></details>
-</div>
-</div>
-<section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
-  <h2 class="ex-panel-title" id="h-people">Ключевые люди / технологии</h2>
-  <div class="ex-prose prose"><ul class="ex-list"><li>Дональд Чемберлен, Рэймонд Бойс — SEQUEL/SQL (<span class="ex-mark">1974</span>)</li><li>ANSI X3.135-<span class="ex-mark">1986</span>, <span class="ex-mark">ISO/IEC 9075</span> — стандарты SQL</li><li>OWASP — Query Parameterization Cheat Sheet, Top 10</li></ul></div>
 </section>
 <section class="hn-panel ex-panel" id="how" aria-labelledby="h-how">
   <h2 class="ex-panel-title" id="h-how">Как работает</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li><strong>Создание таблиц</strong>: <code>CREATE TABLE students (id SERIAL PRIMARY KEY, fullname TEXT, email TEXT UNIQUE);</code></li><li><strong>Заполнение</strong>: <code>INSERT INTO students (fullname, email) VALUES ('Иванов Иван', 'ivanov@example.com');</code></li><li><strong>Выборка</strong>: <code>SELECT * FROM students WHERE email LIKE '%@example.com';</code></li><li><strong>Чистка</strong>: дубликаты — <code>GROUP BY ... HAVING COUNT(*) &gt; 1</code>; пропуски — <code>IS NULL</code>; форматы — <code>CAST</code>/<code>TO_DATE</code>.</li><li><strong>Защита</strong>: параметризация — <code>SELECT ... WHERE id = $1</code>; конкатенация строк с вводом запрещена.</li></ol>
 <p>Почему так: запрос проходит разбор, построение плана и выполнение; без индекса поиск идёт полным сканом, а пользовательская строка, склеенная с SQL, меняет синтаксис запроса — так рождается инъекция.</p></div>
 </section>
-<div class="ex-microcheck">
-  <p class="ex-eyebrow">микропроверка</p>
-  <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="ускоряет поиск (B-tree)" id="q-1">
-  <p class="ex-quiz-q">Как в этой теме раскрывается «Индекс»?</p>
-  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="ввод меняет синтаксис запроса">ввод меняет синтаксис запроса</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="CREATE/ALTER vs INSERT/SELECT">CREATE/ALTER vs INSERT/SELECT</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="поиск дубликатов">поиск дубликатов</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="ускоряет поиск (B-tree)">ускоряет поиск (B-tree)</button></div>
-  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
-  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>ускоряет поиск (B-tree)</p></details>
-</div>
-</div>
 <section class="hn-panel ex-panel" id="formulas" aria-labelledby="h-formulas">
-  <h2 class="ex-panel-title" id="h-formulas">Формулы / числа</h2>
+  <h2 class="ex-panel-title" id="h-formulas">Формулы и числа</h2>
   <div class="ex-prose prose"><ul class="ex-list"><li>Дубликаты: <code>SELECT email, COUNT(*) FROM students GROUP BY email HAVING COUNT(*) &gt; 1;</code></li><li>Пропуски: <code>SELECT email FROM students WHERE email IS NULL;</code></li><li>Уязвимый запрос: <code>SELECT * FROM users WHERE id = 'admin' OR '1'='1'</code></li><li>Защищённый: <code>SELECT * FROM users WHERE id = $1</code> (параметр передаётся отдельно)</li></ul></div>
 </section>
-<section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
-  <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
-  <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li>Конкатенация строк в запросе — SQL-инъекция</li><li>Нет индекса на foreign key — медленный поиск</li><li>DISTINCT без COUNT — не видно, сколько дубликатов</li><li><code>IS NULL</code> не ловит пустые строки <code>''</code> — нужен <code>OR email = ''</code></li><li>Выдача <code>SELECT *</code> в API — лишние поля утекают наружу</li></ol></div>
-</section>
 <section class="hn-panel ex-panel ex-panel--example" id="example" aria-labelledby="h-example">
-  <h2 class="ex-panel-title" id="h-example">Worked example</h2>
+  <h2 class="ex-panel-title" id="h-example">Пример с числами</h2>
   <div class="ex-prose prose"><p>Найти дубликаты email и пустые значения в <code>students</code>:</p>
 <pre class="ex-code" tabindex="0"><code>SELECT email, COUNT(*) FROM students GROUP BY email HAVING COUNT(*) &gt; 1;
 SELECT email FROM students WHERE email IS NULL OR email = '';</code></pre>
 <p>Из 120 строк найдено 8 дублей (6 пар) и 3 пустых email.</p></div>
 </section>
+<section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
+  <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
+  <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li>Конкатенация строк в запросе — SQL-инъекция</li><li>Нет индекса на foreign key — медленный поиск</li><li>DISTINCT без COUNT — не видно, сколько дубликатов</li><li><code>IS NULL</code> не ловит пустые строки <code>''</code> — нужен <code>OR email = ''</code></li><li>Выдача <code>SELECT *</code> в API — лишние поля утекают наружу</li></ol></div>
+</section>
+<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
+  <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
+  <div class="ex-prose prose"><p>SQL появился в IBM System R в <span class="ex-mark">1970</span>-х: Дональд Чемберлен и Рэймонд Бойс в <span class="ex-mark">1974</span> году описали язык SEQUEL, позже переименованный в SQL. Стандарт ANSI вышел в <span class="ex-mark">1986</span> году, ISO — в <span class="ex-mark">1987</span>-м; современные редакции — SQL:<span class="ex-mark">2016</span>, SQL:<span class="ex-mark">2023</span>. SQL-инъекции получили публичную известность в <span class="ex-mark">1998</span> году: Rain Forest Puppy опубликовал материал в Phrack №54; OWASP включил их в Top 10 с первого выпуска (<span class="ex-mark">2003</span>). Основная защита — параметризованные запросы (prepared statements) — описана в SQL-92.</p></div>
+</section>
+<section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
+  <h2 class="ex-panel-title" id="h-people">Ключевые люди и стандарты</h2>
+  <div class="ex-prose prose"><ul class="ex-list"><li>Дональд Чемберлен, Рэймонд Бойс — SEQUEL/SQL (<span class="ex-mark">1974</span>)</li><li>ANSI X3.135-<span class="ex-mark">1986</span>, <span class="ex-mark">ISO/IEC 9075</span> — стандарты SQL</li><li>OWASP — Query Parameterization Cheat Sheet, Top 10</li></ul></div>
+</section>
 <section class="hn-panel ex-panel ex-panel--sources" id="sources" aria-labelledby="h-sources">
   <h2 class="ex-panel-title" id="h-sources">Источники</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li><a href="https://ru.wikipedia.org/wiki/SQL" target="_blank" rel="noopener noreferrer">ru.wikipedia.org/wiki/SQL</a></li><li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html" target="_blank" rel="noopener noreferrer">OWASP — Query Parameterization Cheat Sheet</a></li><li><a href="https://en.wikipedia.org/wiki/SQL_injection" target="_blank" rel="noopener noreferrer">en.wikipedia.org/wiki/SQL_injection</a></li><li><a href="https://www.postgresql.org/docs/current/sql-createtable.html" target="_blank" rel="noopener noreferrer">PostgreSQL docs — CREATE TABLE</a></li><li><a href="https://en.wikipedia.org/wiki/ISO/IEC_9075" target="_blank" rel="noopener noreferrer"><span class="ex-mark">ISO/IEC 9075</span> — Wikipedia</a></li></ol></div>
 </section>
-<section class="hn-panel ex-panel" id="check-table" aria-labelledby="h-check-table">
-  <h2 class="ex-panel-title" id="h-check-table">Проверочная таблица</h2>
-  <div class="ex-prose prose"><div class="ex-table-wrap"><table class="ex-table"><thead><tr><th scope="col">Термин</th><th scope="col">Значение</th></tr></thead><tbody><tr><td>DDL / DML</td><td>CREATE/ALTER vs INSERT/SELECT</td></tr><tr><td>Индекс</td><td>ускоряет поиск (B-tree)</td></tr><tr><td>SQL-инъекция</td><td>ввод меняет синтаксис запроса</td></tr><tr><td>Параметризация</td><td>prepared statements: код ≠ данные</td></tr><tr><td>GROUP BY + HAVING</td><td>поиск дубликатов</td></tr></tbody></table></div></div>
-</section>
 <section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">
   <p class="ex-eyebrow">закрепление</p>
-  <h2 class="ex-panel-title" id="h-practice">Практика и закрепление</h2>
-  <p class="ex-practice-lead">Проверьте понимание, объясните тему своими словами и запланируйте возврат к ней.</p>
+  <h2 class="ex-panel-title" id="h-practice">Проверка и закрепление</h2>
+  <p class="ex-practice-lead">Ответьте на вопросы, сопоставьте понятия, объясните тему своими словами и отметьте, когда к ней вернуться.</p>
   <div class="ex-practice-block">
   <h3 class="ex-subhead">Проверьте себя</h3>
-  <div class="ex-quiz"><div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="ввод меняет синтаксис запроса" id="q-100">
+  <div class="ex-quiz"><div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="CREATE/ALTER vs INSERT/SELECT" id="q-100">
+  <p class="ex-quiz-q">Что означает «DDL / DML»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="prepared statements: код ≠ данные">prepared statements: код ≠ данные</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="ввод меняет синтаксис запроса">ввод меняет синтаксис запроса</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="CREATE/ALTER vs INSERT/SELECT">CREATE/ALTER vs INSERT/SELECT</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="ускоряет поиск (B-tree)">ускоряет поиск (B-tree)</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>CREATE/ALTER vs INSERT/SELECT</p></details>
+</div>
+<div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="ускоряет поиск (B-tree)" id="q-101">
+  <p class="ex-quiz-q">Как в этой теме раскрывается «Индекс»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="ввод меняет синтаксис запроса">ввод меняет синтаксис запроса</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="CREATE/ALTER vs INSERT/SELECT">CREATE/ALTER vs INSERT/SELECT</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="поиск дубликатов">поиск дубликатов</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="ускоряет поиск (B-tree)">ускоряет поиск (B-tree)</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>ускоряет поиск (B-tree)</p></details>
+</div>
+<div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="ввод меняет синтаксис запроса" id="q-102">
   <p class="ex-quiz-q">Что означает «SQL-инъекция»?</p>
   <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="ввод меняет синтаксис запроса">ввод меняет синтаксис запроса</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="поиск дубликатов">поиск дубликатов</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="prepared statements: код ≠ данные">prepared statements: код ≠ данные</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="CREATE/ALTER vs INSERT/SELECT">CREATE/ALTER vs INSERT/SELECT</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
   <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>ввод меняет синтаксис запроса</p></details>
 </div>
-<div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="prepared statements: код ≠ данные" id="q-101">
+<div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="prepared statements: код ≠ данные" id="q-103">
   <p class="ex-quiz-q">Что означает «Параметризация»?</p>
   <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="ввод меняет синтаксис запроса">ввод меняет синтаксис запроса</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="prepared statements: код ≠ данные">prepared statements: код ≠ данные</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="ускоряет поиск (B-tree)">ускоряет поиск (B-tree)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="поиск дубликатов">поиск дубликатов</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
@@ -216,7 +208,7 @@ SELECT email FROM students WHERE email IS NULL OR email = '';</code></pre>
 </div></div>
 </div>
 <div class="ex-practice-block">
-  <h3 class="ex-subhead">Мини-игра: сопоставьте пары</h3>
+  <h3 class="ex-subhead">Сопоставьте понятия</h3>
   <div class="ex-game" data-ex-game hidden>
     <p class="ex-game-hint">Выберите термин, затем подходящее значение.</p>
     <div class="ex-game-cols">
@@ -228,7 +220,7 @@ SELECT email FROM students WHERE email IS NULL OR email = '';</code></pre>
   <div data-ex-pairs hidden><span data-term="DDL / DML" data-value="CREATE/ALTER vs INSERT/SELECT"></span><span data-term="Индекс" data-value="ускоряет поиск (B-tree)"></span><span data-term="SQL-инъекция" data-value="ввод меняет синтаксис запроса"></span><span data-term="Параметризация" data-value="prepared statements: код ≠ данные"></span></div>
 </div>
 <div class="ex-practice-block ex-self">
-  <h3 class="ex-subhead">Объясни своими словами</h3>
+  <h3 class="ex-subhead">Объясните своими словами</h3>
   <label class="ex-label" for="ex-self-ai-05-sql">Коротко объясните тему «База знаний и SQL-практика» в 3 предложениях — без подсказок.</label>
   <textarea class="ex-textarea" id="ex-self-ai-05-sql" rows="4" data-ex-self placeholder="Своими словами: что это, как работает и где используется…"></textarea>
   <p class="ex-save" data-ex-self-status aria-live="polite"></p>
@@ -238,7 +230,7 @@ SELECT email FROM students WHERE email IS NULL OR email = '';</code></pre>
   <div class="ex-checklist" data-ex-checklist><label class="ex-check"><input type="checkbox" data-ex-check="0"><span>мини-квиз «какой запрос уязвим?»</span></label><label class="ex-check"><input type="checkbox" data-ex-check="1"><span>DDL</span></label><label class="ex-check"><input type="checkbox" data-ex-check="2"><span>DML</span></label><label class="ex-check"><input type="checkbox" data-ex-check="3"><span>индекс</span></label><label class="ex-check"><input type="checkbox" data-ex-check="4"><span>защита</span></label></div>
 </div>
 <div class="ex-practice-block ex-review" data-ex-review hidden>
-  <h3 class="ex-subhead">Вернуться к теме</h3>
+  <h3 class="ex-subhead">Когда вернуться к теме</h3>
   <p class="ex-review-lead">Интервальное повторение: вернитесь к теме через 1, 3, 7 или 14 дней.</p>
   <div class="ex-review-actions">
     <button class="btn btn--ghost btn--sm ex-review-btn" type="button" data-ex-review-step="again">Повторить через 1 день</button>
@@ -308,7 +300,7 @@ SELECT email FROM students WHERE email IS NULL OR email = '';</code></pre>
   </div>
 </footer>
 <script src="/assets/home-v19.js?v=0b4d8e41" defer></script>
-<script src="/assets/theory.js?v=1b625c19" defer></script>
+<script src="/assets/theory.js?v=1053d467" defer></script>
 <script src="/assets/sw-register.js?v=8d40356e" defer></script>
 <script src="/assets/global-search.js?v=7b49dc49" defer></script>
 </body>

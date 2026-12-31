@@ -48,7 +48,8 @@
   }
   dialog.appendChild(head);
   dialog.appendChild(body);
-  doc.body.appendChild(btn);
+  var heroAside = doc.querySelector('.lab-hero-aside');
+  (heroAside || doc.body).appendChild(btn);
   doc.body.appendChild(dialog);
   btn.addEventListener('click', function () { if (typeof dialog.showModal === 'function') dialog.showModal(); else dialog.setAttribute('open', ''); });
   close.addEventListener('click', function () { if (typeof dialog.close === 'function') dialog.close(); else dialog.removeAttribute('open'); });

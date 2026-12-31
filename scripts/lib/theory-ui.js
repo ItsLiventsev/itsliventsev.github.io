@@ -8,7 +8,7 @@ const DIRECTIONS = {
     label: 'Сеть изнутри',
     kicker: 'пространство · сеть изнутри',
     intro: 'Адресация, коммутация, маршрутизация, службы и документирование сети.',
-    lede: 'Восемь тем о сети изнутри: от 32 бит IPv4 и VLAN до маршрутизации, DHCP, DNS, SSH и проекта ЛВС. В каждой теме — определение, история, пример с числами, частые ошибки и источники.',
+    lede: 'Восемь тем о сети изнутри: от 32 бит IPv4 и VLAN до маршрутизации, DHCP, DNS, SSH и проекта ЛВС. В каждой теме — определение, как работает, пример с числами, частые ошибки, история и источники.',
     description: 'Восемь тем о сети изнутри: адресация и подсети, коммутация и VLAN, маршрутизация, DHCP, DNS, SSH и проект ЛВС.',
     practice: '/stands/setpolis.html', practiceLabel: 'Практика Сетевой лаборатории'
   },
@@ -162,7 +162,7 @@ function gameBlock(topic) {
     `<span data-term="${escAttr(pair.term)}" data-value="${escAttr(pair.value)}"></span>`
   ).join('');
   return `<div class="ex-practice-block">
-  <h3 class="ex-subhead">Мини-игра: сопоставьте пары</h3>
+  <h3 class="ex-subhead">Сопоставьте понятия</h3>
   <div class="ex-game" data-ex-game hidden>
     <p class="ex-game-hint">Выберите термин, затем подходящее значение.</p>
     <div class="ex-game-cols">
@@ -177,7 +177,7 @@ function gameBlock(topic) {
 function selfExplainBlock(topic) {
   const id = 'ex-self-' + topic.id;
   return `<div class="ex-practice-block ex-self">
-  <h3 class="ex-subhead">Объясни своими словами</h3>
+  <h3 class="ex-subhead">Объясните своими словами</h3>
   <label class="ex-label" for="${id}">Коротко объясните тему «${esc(topic.title)}» в 3 предложениях — без подсказок.</label>
   <textarea class="ex-textarea" id="${id}" rows="4" data-ex-self placeholder="Своими словами: что это, как работает и где используется…"></textarea>
   <p class="ex-save" data-ex-self-status aria-live="polite"></p>
@@ -185,7 +185,7 @@ function selfExplainBlock(topic) {
 }
 function reviewBlock() {
   return `<div class="ex-practice-block ex-review" data-ex-review hidden>
-  <h3 class="ex-subhead">Вернуться к теме</h3>
+  <h3 class="ex-subhead">Когда вернуться к теме</h3>
   <p class="ex-review-lead">Интервальное повторение: вернитесь к теме через 1, 3, 7 или 14 дней.</p>
   <div class="ex-review-actions">
     <button class="btn btn--ghost btn--sm ex-review-btn" type="button" data-ex-review-step="again">Повторить через 1 день</button>
@@ -204,18 +204,19 @@ function checklistBlock(topic) {
   <div class="ex-checklist" data-ex-checklist>${items}</div>
 </div>`;
 }
-function practiceBlock(topic, remainingQuiz) {
+function practiceBlock(topic, quiz) {
   const blocks = [];
-  if (remainingQuiz.length) {
+  if (quiz.length) {
     blocks.push(`<div class="ex-practice-block">
   <h3 class="ex-subhead">Проверьте себя</h3>
-  <div class="ex-quiz">${remainingQuiz.map((question, index) => quizItem(question, 100 + index)).join('\n')}</div>
+  <div class="ex-quiz">${quiz.map((question, index) => quizItem(question, 100 + index)).join('\n')}</div>
 </div>`);
   }
   const game = gameBlock(topic);
   if (game) blocks.push(game);
   blocks.push(selfExplainBlock(topic));
-  blocks.push(checklistBlock(topic));
+  const checklist = checklistBlock(topic);
+  if (checklist) blocks.push(checklist);
   blocks.push(reviewBlock());
   if (topic.ideasHtml) {
     blocks.push(`<details class="ex-details ex-ideas">
@@ -225,8 +226,8 @@ function practiceBlock(topic, remainingQuiz) {
   }
   return `<section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">
   <p class="ex-eyebrow">закрепление</p>
-  <h2 class="ex-panel-title" id="h-practice">Практика и закрепление</h2>
-  <p class="ex-practice-lead">Проверьте понимание, объясните тему своими словами и запланируйте возврат к ней.</p>
+  <h2 class="ex-panel-title" id="h-practice">Проверка и закрепление</h2>
+  <p class="ex-practice-lead">Ответьте на вопросы, сопоставьте понятия, объясните тему своими словами и отметьте, когда к ней вернуться.</p>
   ${blocks.join('\n')}
 </section>`;
 }

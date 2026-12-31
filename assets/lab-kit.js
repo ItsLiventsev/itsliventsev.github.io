@@ -58,7 +58,7 @@
       a.className = 'btn btn--primary btn--lg';
       a.setAttribute('data-lab-pass-cta', '');
       a.href = 'setpolis.html?return=' + encodeURIComponent(file);
-      a.textContent = 'Получить пропуск и пройти с проверкой';
+      a.textContent = 'Получить пропуск';
       actions.insertBefore(a, actions.firstChild);
       var prev = actions.querySelector('.btn--primary:not([data-lab-pass-cta])');
       if (prev) { prev.classList.remove('btn--primary'); prev.classList.add('btn--ghost'); }

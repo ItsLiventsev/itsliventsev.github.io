@@ -448,7 +448,7 @@ ${require('./lib/shell-hn').headerHtml({ href: '/stands/index.html', value: 'tru
     <div class="hn-wrap hn-hero-inner">
       <div class="lab-hero-grid">
         <div class="lab-hero-copy">
-          <p class="hn-badge"><i aria-hidden="true"></i>${String(n).padStart(2, '0')} · спринт ${cfg.sprint} · ${cfg.sprintTitle}</p>
+          <p class="hn-badge"><i aria-hidden="true"></i>${String(n).padStart(2, '0')} · уровень ${cfg.sprint} · ${cfg.sprintTitle}</p>
           <h1 class="hn-hero-title" id="page-title">${cfg.title}</h1>
           <p class="hn-hero-lede">${cfg.lead}</p>
           <ul class="hn-hero-points" aria-label="Коротко о работе">
@@ -466,7 +466,7 @@ ${require('./lib/shell-hn').headerHtml({ href: '/stands/index.html', value: 'tru
             <span class="fp-name" id="fp-name">Профиль не создан</span>
             <span class="fp-group" id="fp-group">текст открыт для чтения</span>
           </div>
-          <p class="lab-hero-note">Профиль и прогресс — в этом браузере. Текст открыт без входа; интерактив — после получения пропуска.</p>
+          <p class="lab-hero-note">Профиль и прогресс — в этом браузере. Текст открыт всем; интерактив — после получения пропуска.</p>
         </div>
       </div>
     </div>

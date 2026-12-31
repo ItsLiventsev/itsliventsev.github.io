@@ -9,12 +9,12 @@
 <meta name="color-scheme" content="light dark">
 <script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#000000");}}catch(e){}})();</script>
 <title>Документирование сети и проект ЛВС — теория</title>
-<meta name="description" content="Сеть, которую нельзя документально описать, нельзя поддерживать и обновлять.">
+<meta name="description" content="Сеть, которую нельзя документально описать, нельзя поддерживать и обновлять. Сеть 192. 168. 10. 0/24 → 4 подсети /26 (по 62 узла).">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/home-v19.css?v=cbfb41d0">
-<link rel="stylesheet" href="/assets/explainers.css?v=6153f7bf">
+<link rel="stylesheet" href="/assets/home-v19.css?v=f76da146">
+<link rel="stylesheet" href="/assets/explainers.css?v=7030c81e">
 <link rel="stylesheet" href="/assets/global-search.css?v=50a8cf49">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/explainers/seti/07-dokumentirovanie.html">
@@ -25,7 +25,7 @@
   <meta property="og:site_name" content="itsliventsev">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="Документирование сети и проект ЛВС — теория">
-  <meta property="og:description" content="Сеть, которую нельзя документально описать, нельзя поддерживать и обновлять.">
+  <meta property="og:description" content="Сеть, которую нельзя документально описать, нельзя поддерживать и обновлять. Сеть 192. 168. 10. 0/24 → 4 подсети /26 (по 62 узла).">
   <meta property="og:url" content="https://itsliventsev.github.io/explainers/seti/07-dokumentirovanie.html">
   <meta property="og:image" content="https://itsliventsev.github.io/assets/og.png">
   <meta property="og:image:type" content="image/png">
@@ -33,9 +33,9 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Документирование сети и проект ЛВС — теория">
-  <meta name="twitter:description" content="Сеть, которую нельзя документально описать, нельзя поддерживать и обновлять.">
+  <meta name="twitter:description" content="Сеть, которую нельзя документально описать, нельзя поддерживать и обновлять. Сеть 192. 168. 10. 0/24 → 4 подсети /26 (по 62 узла).">
   <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Документирование сети и проект ЛВС — теория","description":"Сеть, которую нельзя документально описать, нельзя поддерживать и обновлять.","url":"https://itsliventsev.github.io/explainers/seti/07-dokumentirovanie.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://itsliventsev.github.io/explainers/seti/07-dokumentirovanie.html"},"inLanguage":"ru-RU","author":{"@type":"Person","name":"itsliventsev","url":"https://itsliventsev.github.io/","sameAs":["https://github.com/ItsLiventsev"]},"publisher":{"@type":"Person","name":"itsliventsev"},"image":"https://itsliventsev.github.io/assets/og.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Документирование сети и проект ЛВС — теория","description":"Сеть, которую нельзя документально описать, нельзя поддерживать и обновлять. Сеть 192. 168. 10. 0/24 → 4 подсети /26 (по 62 узла).","url":"https://itsliventsev.github.io/explainers/seti/07-dokumentirovanie.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://itsliventsev.github.io/explainers/seti/07-dokumentirovanie.html"},"inLanguage":"ru-RU","author":{"@type":"Person","name":"itsliventsev","url":"https://itsliventsev.github.io/","sameAs":["https://github.com/ItsLiventsev"]},"publisher":{"@type":"Person","name":"itsliventsev"},"image":"https://itsliventsev.github.io/assets/og.png"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"explainers","item":"https://itsliventsev.github.io/explainers.html"},{"@type":"ListItem","position":3,"name":"Документирование сети и проект ЛВС — теория","item":"https://itsliventsev.github.io/explainers/seti/07-dokumentirovanie.html"}]}</script>
   <!-- SEO:AUTO:END -->
 </head>
@@ -46,23 +46,7 @@
     <div class="hn-brand-wrap">
       <a class="hn-iconbtn hn-home" href="/" aria-label="Главная" title="Главная"><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#home"></use></svg></a>
       <a class="hn-brand" href="/" aria-label="itsliventsev — на главную"><span class="hn-brand-logo">itsliventsev</span></a>
-      <button type="button" class="site-search-open" data-site-search-open aria-keyshortcuts="Control+K" aria-expanded="false" title="Поиск по сайту (Ctrl+K)"><svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span class="site-search-open-label">Поиск</span><kbd class="site-search-open-kbd">⌘K</kbd></button>
-      <button class="btn btn--ghost btn--sm hn-about-btn" type="button" data-hn-brand-menu aria-expanded="false" aria-controls="hn-brand-panel" aria-haspopup="true">О платформе<svg class="hn-icon hn-brand-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg></button>
-      <div class="hn-brand-panel" id="hn-brand-panel" data-hn-brand-panel hidden>
-        <p class="hn-brand-panel-caption">о платформе</p>
-        <a class="hn-brand-card" href="/formulyar/">
-          <span class="hn-brand-card-logo"><i class="hn-brand-its">its</i><b>formulyar</b></span>
-          <span class="hn-brand-card-desc">Документы практики в одном HTML-файле — офлайн, без регистрации.</span>
-        </a>
-        <nav class="hn-brand-links" aria-label="О платформе">
-          <a href="/stands/methodology.html">Как учиться</a>
-          <a href="/about.html">О себе</a>
-          <a href="/teachers.html">Преподавателям</a>
-          <a href="/faq.html">Вопросы и ответы</a>
-          <a href="/archive.html">Архив</a>
-          <a href="/sitemap.html">Карта сайта</a>
-        </nav>
-      </div>
+      <button type="button" class="site-search-open" data-site-search-open aria-keyshortcuts="Control+K Meta+K" aria-expanded="false" title="Поиск по сайту (Ctrl+K)"><svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span class="site-search-open-label">Поиск</span><kbd class="site-search-open-kbd">Ctrl K</kbd></button>
     </div>
     <nav class="hn-nav" aria-label="Разделы сайта">
       <a href="/stands/index.html">Практика</a>
@@ -72,13 +56,31 @@
       <a href="/feed.html">Лента</a>
     </nav>
     <div class="hn-header-actions">
+      <div class="hn-about-wrap">
+      <button class="btn btn--ghost btn--sm hn-about-btn" type="button" data-hn-brand-menu aria-expanded="false" aria-controls="hn-brand-panel" aria-haspopup="true">О платформе<svg class="hn-icon hn-brand-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg></button>
+      <div class="hn-brand-panel" id="hn-brand-panel" data-hn-brand-panel hidden>
+      <p class="hn-brand-panel-caption">о платформе</p>
+      <a class="hn-brand-card" href="/formulyar/">
+      <span class="hn-brand-card-logo"><i class="hn-brand-its">its</i><b>formulyar</b></span>
+      <span class="hn-brand-card-desc">Документы практики в одном HTML-файле — офлайн, без регистрации.</span>
+      </a>
+      <nav class="hn-brand-links" aria-label="О платформе">
+      <a href="/stands/methodology.html">Как учиться</a>
+      <a href="/about.html">О себе</a>
+      <a href="/teachers.html">Преподавателям</a>
+      <a href="/faq.html">Вопросы и ответы</a>
+      <a href="/archive.html">Архив</a>
+      <a href="/sitemap.html">Карта сайта</a>
+      </nav>
+      </div>
+      </div>
       <a class="btn btn--primary btn--sm hn-header-cta hn-tone--ink" href="/stands/index.html#universes">Начать учиться</a>
       <button class="hn-iconbtn hn-theme" type="button" data-hn-theme aria-pressed="false" aria-label="Включить тёмную тему">
-        <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
-        <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
+      <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
+      <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
       </button>
       <button class="hn-iconbtn hn-menu-btn" type="button" data-hn-menu-open aria-expanded="false" aria-controls="hn-mobile" aria-label="Открыть меню">
-        <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg>
+      <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg>
       </button>
     </div>
   </div>
@@ -128,7 +130,7 @@
       <aside class="ex-toc" id="ex-toc" aria-label="Содержание темы">
         <p class="ex-eyebrow">содержание</p>
         <p class="ex-toc-progress"><span data-ex-progress-label>0%</span> прочитано</p>
-        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#people">Ключевые люди / технологии</a><a class="ex-toc-link" href="#how">Как работает</a><a class="ex-toc-link" href="#formulas">Формулы / числа</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#example">Worked example</a><a class="ex-toc-link" href="#sources">Источники</a><a class="ex-toc-link" href="#check-table">Проверочная таблица</a><a class="ex-toc-link" href="#practice">Практика и закрепление</a></nav>
+        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#how">Как работает</a><a class="ex-toc-link" href="#formulas">Формулы и числа</a><a class="ex-toc-link" href="#example">Пример с числами</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#people">Ключевые люди и стандарты</a><a class="ex-toc-link" href="#sources">Источники</a><a class="ex-toc-link" href="#practice">Проверка и закрепление</a></nav>
         <a class="ex-toc-top" href="#top">Наверх <span aria-hidden="true">↑</span></a>
         <button class="btn btn--ghost btn--sm ex-read-btn" type="button" data-ex-complete aria-pressed="false">Отметить изученной</button>
       </aside>
@@ -138,29 +140,10 @@
   <h2 class="ex-panel-title" id="h-why">Зачем</h2>
   <div class="ex-prose prose"><p>Сеть, которую нельзя документально описать, нельзя поддерживать и обновлять.</p></div>
 </section>
-<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
-  <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
-  <div class="ex-prose prose"><p>Пока в организации было две-три машины, схема сети помещалась на салфетке. С ростом локальных сетей в <span class="ex-mark">1980</span>–<span class="ex-mark">1990</span>-е появились стандарты структурированных кабельных систем (СКС): TIA/EIA-568 (<span class="ex-mark">1995</span>) и <span class="ex-mark">ISO/IEC 11801</span> (<span class="ex-mark">1995</span>) задали категории кабелей, длину каналов 100 м и правила маркировки; ANSI/TIA-606 ввёл единые обозначения кабелей, портов и помещений.</p>
-<p>В практике эксплуатации сложился отдельный свод документов. В России состав проектной документации на автоматизированные системы исторически регулирует комплекс ГОСТ 34: ГОСТ 34.201-89 (виды и комплектность документов) и ГОСТ 34.602-89 (техническое задание). В <span class="ex-mark">2020</span> году обе нормы обновили — ГОСТ 34.201-<span class="ex-mark">2020</span> и ГОСТ 34.602-<span class="ex-mark">2020</span>, введены с 1 января <span class="ex-mark">2022</span> года; ГОСТ 7.32-<span class="ex-mark">2017</span> отвечает за оформление отчёта о научно-исследовательской работе. В мировой практике управление услугами и конфигурациями описал ITIL (первая редакция — <span class="ex-mark">1989</span>), а единицей учёта стала CMDB — база конфигурационных единиц.</p>
-<p>Современный этап — «документация как код» и специализированные системы: диаграммы в формате текста (Mermaid, появился в <span class="ex-mark">2014</span> году) и открытая IPAM/DCIM-платформа NetBox (создана инженерами DigitalOcean в <span class="ex-mark">2016</span> году, открыта в <span class="ex-mark">2016</span>-м, с <span class="ex-mark">2019</span>-го развивается сообществом). Это не отменило бумажные и ГОСТ-формы, но сделало актуальность документации проверяемой и версионируемой.</p></div>
-</section>
 <section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
   <h2 class="ex-panel-title" id="h-definition">Определение</h2>
   <div class="ex-prose prose"><p>Документирование сети — создание письменной схемы всей сети: физическая и логическая схемы, IP-план, зоны, зависимости, ротация. Это основа для будущего проекта ЛВС (комплексный проект).</p>
 <p>Раскроем границы: «документация сети» — это не только картинка. Минимальный комплект: IP-план (подсети, маски, VLAN, шлюзы, DNS/NTP/DHCP, резервы), физическая схема (устройства, кабели, патч-панели, номера портов, стойки), логическая схема (L2/L3-топология, транки, маршруты, NAT/ACL, зоны), службы и серверы, кабельный журнал, схема помещений, контакты владельцев и порядок изменений. Различают «как есть» (As-Is) и «как должно быть» (To-Be); проект ЛВС — это чаще To-Be с этапами перехода. Документ должен быть проверяемым: любой человек по нему поднимает узел, находит порт в щитке и понимает, куда идёт трафик.</p></div>
-</section>
-<div class="ex-microcheck">
-  <p class="ex-eyebrow">микропроверка</p>
-  <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="таблица подсетей, масок, VLAN, шлюзов и назначений" id="q-0">
-  <p class="ex-quiz-q">Что означает «IP-план»?</p>
-  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="виды и комплектность документов на АС (с 01.01.2022)">виды и комплектность документов на АС (с 01.01.2022)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="учёт IP-адресов и инфраструктуры (например, NetBox)">учёт IP-адресов и инфраструктуры (например, NetBox)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="база конфигурационных единиц (ITIL)">база конфигурационных единиц (ITIL)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="таблица подсетей, масок, VLAN, шлюзов и назначений">таблица подсетей, масок, VLAN, шлюзов и назначений</button></div>
-  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
-  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>таблица подсетей, масок, VLAN, шлюзов и назначений</p></details>
-</div>
-</div>
-<section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
-  <h2 class="ex-panel-title" id="h-people">Ключевые люди / технологии</h2>
-  <div class="ex-prose prose"><ul class="ex-list"><li>ГОСТ 34.201-<span class="ex-mark">2020</span> (взамен 34.201-89) — виды и комплектность документов при создании АС; действует с 01.01.<span class="ex-mark">2022</span></li><li>ГОСТ 34.602-<span class="ex-mark">2020</span> — техническое задание на автоматизированную систему (с 01.01.<span class="ex-mark">2022</span>)</li><li>ГОСТ 7.32-<span class="ex-mark">2017</span> — структура отчёта о научно-исследовательской работе (титул, реферат, введение, заключение, список источников)</li><li>TIA/EIA-568 (<span class="ex-mark">1995</span>) и <span class="ex-mark">ISO/IEC 11801</span> (<span class="ex-mark">1995</span>) — стандарты СКС; ANSI/TIA-606 — маркировка</li><li>ITIL (<span class="ex-mark">1989</span>, CCTA/UK) — управление ИТ-услугами, CMDB, change management</li><li>Lucidchart, draw.io, Mermaid (<span class="ex-mark">2014</span>) — инструменты схем; NetBox (<span class="ex-mark">2016</span>) — открытая IPAM/DCIM</li><li>ГОСТ Р 53246-<span class="ex-mark">2008</span> (СКС, заменён) — российская гармонизация <span class="ex-mark">ISO/IEC 11801</span></li></ul></div>
 </section>
 <section class="hn-panel ex-panel" id="how" aria-labelledby="h-how">
   <h2 class="ex-panel-title" id="h-how">Как работает</h2>
@@ -170,51 +153,60 @@
 <p class="ex-note"><strong>Почему документация «живёт» или умирает.</strong> Документ, который не обновляют при изменениях, через полгода опаснее отсутствия документа: по нему принимают неверные решения. Поэтому в каждом изменении (change) есть пункт «обновить документацию», а сама документация лежит в системе контроля версий или в IPAM/CMDB, где у каждого объекта один владелец. Минимум поддержки: дата последней сверки, автор изменения, версия схемы, список расхождений.</p>
 <p><strong>Пример структуры проекта ЛВС для 100 узлов.</strong> Паспорт объекта → ТЗ (по ГОСТ 34.602-<span class="ex-mark">2020</span>) → перечень оборудования → IP-план и таблица VLAN → кабельный журнал → физическая схема (стойка, розетки) → логическая схема (топология L2/L3) → схемы зон и доступа → план внедрения и ротации → чек-лист приёмки.</p></div>
 </section>
-<div class="ex-microcheck">
-  <p class="ex-eyebrow">микропроверка</p>
-  <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="документация «как есть» и «как должно быть»" id="q-1">
-  <p class="ex-quiz-q">Выберите верное определение: «As-Is / To-Be».</p>
-  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="документация «как есть» и «как должно быть»">документация «как есть» и «как должно быть»</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="база конфигурационных единиц (ITIL)">база конфигурационных единиц (ITIL)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="таблица подсетей, масок, VLAN, шлюзов и назначений">таблица подсетей, масок, VLAN, шлюзов и назначений</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="учёт линий: ID, откуда/куда, длина, категория">учёт линий: ID, откуда/куда, длина, категория</button></div>
-  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
-  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>документация «как есть» и «как должно быть»</p></details>
-</div>
-</div>
 <section class="hn-panel ex-panel" id="formulas" aria-labelledby="h-formulas">
-  <h2 class="ex-panel-title" id="h-formulas">Формулы / числа</h2>
+  <h2 class="ex-panel-title" id="h-formulas">Формулы и числа</h2>
   <div class="ex-prose prose"><ul class="ex-list"><li>Канал СКС: 100 м максимум = 90 м постоянная линия + 10 м патч-корды (TIA-568/<span class="ex-mark">ISO 11801</span>); витая пара — 4 пары, 8 жил</li><li>Ёмкость подсетей для плана: /24 — 254 узла, /25 — 126, /26 — 62, /27 — 30, /28 — 14, /30 — 2</li><li>Запас адресов: ≥ 30–50% на рост</li><li>Ротация/сверка: не реже раза в квартал и после каждого изменения (change)</li><li>Комплект документов по ГОСТ 34.201-<span class="ex-mark">2020</span>: виды и обозначения документов — задаются в ТЗ</li></ul></div>
 </section>
-<section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
-  <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
-  <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li>Документирование «на полуслове» — неполная схема</li><li>Не фиксировать VLAN/маску — клиент не сможет подключиться</li><li>Не зафиксировать владельца / поддержку — инциденты решает кто угодно</li><li>Схема «в голове автора»: нет единого файла, версии расходятся у копий</li><li>Патч-панель и порты не пронумерованы — месяц поиска нужного кабеля</li><li>Нет даты актуальности и журнала изменений — по документу невозможно работать</li></ol></div>
-</section>
 <section class="hn-panel ex-panel ex-panel--example" id="example" aria-labelledby="h-example">
-  <h2 class="ex-panel-title" id="h-example">Worked example</h2>
+  <h2 class="ex-panel-title" id="h-example">Пример с числами</h2>
   <div class="ex-prose prose"><p>Сеть 192.168.10.0/24 → 4 подсети /26 (по 62 узла). Документация: IP-план, VLAN (Access vs Trunk), 5 ключевых маршрутов, службы (DHCP, DNS, SSH), зоны (серверная, рабочая группа, выход в инет).</p>
 <p>IP-план: сеть → маска → узлы → VLAN → шлюз → назначение → DHCP-пул</p>
 <div class="ex-table-wrap"><table class="ex-table"><thead><tr><th scope="col">Сеть</th><th scope="col">Маска</th><th scope="col">Узлов</th><th scope="col">VLAN</th><th scope="col">Шлюз</th><th scope="col">Назначение</th><th scope="col">DHCP-пул</th></tr></thead><tbody><tr><td>192.168.10.0/26</td><td>255.255.255.192</td><td>62</td><td>10</td><td>192.168.10.1</td><td>рабочие места, этаж 1</td><td>.10–.60</td></tr><tr><td>192.168.10.64/26</td><td>255.255.255.192</td><td>62</td><td>20</td><td>192.168.10.65</td><td>рабочие места, этаж 2</td><td>.74–.124</td></tr><tr><td>192.168.10.128/26</td><td>255.255.255.192</td><td>62</td><td>30</td><td>192.168.10.129</td><td>серверная</td><td>статика .130–.150</td></tr><tr><td>192.168.10.192/26</td><td>255.255.255.192</td><td>62</td><td>40</td><td>192.168.10.193</td><td>гостевая/управление</td><td>.200–.250</td></tr></tbody></table></div>
 <p>Ключевые маршруты: default 0.0.0.0/0 → 192.168.10.254 (провайдер), 192.168.10.0/24 — connected, 10.20.0.0/24 → 192.168.10.254, 10.30.0.0/30 — линк, резервный маршрут с метрикой 100. Службы: DHCP .5, DNS .5/.53, NTP .6, SSH-доступ только из VLAN 40. Зоны: серверная (VLAN 30), офис (10, 20), гостевая (40), интернет-выход. Кабельный журнал: 48 линий, маркировка по TIA-606 (например, «1F-A-12» = этаж 1, стойка A, порт 12).</p></div>
 </section>
+<section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
+  <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
+  <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li>Документирование «на полуслове» — неполная схема</li><li>Не фиксировать VLAN/маску — клиент не сможет подключиться</li><li>Не зафиксировать владельца / поддержку — инциденты решает кто угодно</li><li>Схема «в голове автора»: нет единого файла, версии расходятся у копий</li><li>Патч-панель и порты не пронумерованы — месяц поиска нужного кабеля</li><li>Нет даты актуальности и журнала изменений — по документу невозможно работать</li></ol></div>
+</section>
+<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
+  <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
+  <div class="ex-prose prose"><p>Пока в организации было две-три машины, схема сети помещалась на салфетке. С ростом локальных сетей в <span class="ex-mark">1980</span>–<span class="ex-mark">1990</span>-е появились стандарты структурированных кабельных систем (СКС): TIA/EIA-568 (<span class="ex-mark">1995</span>) и <span class="ex-mark">ISO/IEC 11801</span> (<span class="ex-mark">1995</span>) задали категории кабелей, длину каналов 100 м и правила маркировки; ANSI/TIA-606 ввёл единые обозначения кабелей, портов и помещений.</p>
+<p>В практике эксплуатации сложился отдельный свод документов. В России состав проектной документации на автоматизированные системы исторически регулирует комплекс ГОСТ 34: ГОСТ 34.201-89 (виды и комплектность документов) и ГОСТ 34.602-89 (техническое задание). В <span class="ex-mark">2020</span> году обе нормы обновили — ГОСТ 34.201-<span class="ex-mark">2020</span> и ГОСТ 34.602-<span class="ex-mark">2020</span>, введены с 1 января <span class="ex-mark">2022</span> года; ГОСТ 7.32-<span class="ex-mark">2017</span> отвечает за оформление отчёта о научно-исследовательской работе. В мировой практике управление услугами и конфигурациями описал ITIL (первая редакция — <span class="ex-mark">1989</span>), а единицей учёта стала CMDB — база конфигурационных единиц.</p>
+<p>Современный этап — «документация как код» и специализированные системы: диаграммы в формате текста (Mermaid, появился в <span class="ex-mark">2014</span> году) и открытая IPAM/DCIM-платформа NetBox (создана инженерами DigitalOcean в <span class="ex-mark">2016</span> году, открыта в <span class="ex-mark">2016</span>-м, с <span class="ex-mark">2019</span>-го развивается сообществом). Это не отменило бумажные и ГОСТ-формы, но сделало актуальность документации проверяемой и версионируемой.</p></div>
+</section>
+<section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
+  <h2 class="ex-panel-title" id="h-people">Ключевые люди и стандарты</h2>
+  <div class="ex-prose prose"><ul class="ex-list"><li>ГОСТ 34.201-<span class="ex-mark">2020</span> (взамен 34.201-89) — виды и комплектность документов при создании АС; действует с 01.01.<span class="ex-mark">2022</span></li><li>ГОСТ 34.602-<span class="ex-mark">2020</span> — техническое задание на автоматизированную систему (с 01.01.<span class="ex-mark">2022</span>)</li><li>ГОСТ 7.32-<span class="ex-mark">2017</span> — структура отчёта о научно-исследовательской работе (титул, реферат, введение, заключение, список источников)</li><li>TIA/EIA-568 (<span class="ex-mark">1995</span>) и <span class="ex-mark">ISO/IEC 11801</span> (<span class="ex-mark">1995</span>) — стандарты СКС; ANSI/TIA-606 — маркировка</li><li>ITIL (<span class="ex-mark">1989</span>, CCTA/UK) — управление ИТ-услугами, CMDB, change management</li><li>Lucidchart, draw.io, Mermaid (<span class="ex-mark">2014</span>) — инструменты схем; NetBox (<span class="ex-mark">2016</span>) — открытая IPAM/DCIM</li><li>ГОСТ Р 53246-<span class="ex-mark">2008</span> (СКС, заменён) — российская гармонизация <span class="ex-mark">ISO/IEC 11801</span></li></ul></div>
+</section>
 <section class="hn-panel ex-panel ex-panel--sources" id="sources" aria-labelledby="h-sources">
   <h2 class="ex-panel-title" id="h-sources">Источники</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li><a href="https://www.kontur-extern.ru/info/normativ/document/9/436780-informatsionnye-tekhnologii-kompleks-standartov-na-avtomatizirovannye-sistemy-vidy" target="_blank" rel="noopener noreferrer">ГОСТ 34.201-<span class="ex-mark">2020</span> — Виды, комплектность и обозначение документов при создании АС</a></li><li><a href="https://www.kontur-extern.ru/info/normativ/document/9/442605-informatsionnye-tekhnologii-kompleks-standartov-na-avtomatizirovannye-sistemy" target="_blank" rel="noopener noreferrer">ГОСТ 34.602-<span class="ex-mark">2020</span> — Техническое задание на создание автоматизированной системы</a></li><li><a href="https://cs.msu.ru/sites/cmc/files/docs/2021-11gost_7.32-2017.pdf" target="_blank" rel="noopener noreferrer">ГОСТ 7.32-<span class="ex-mark">2017</span> — текст стандарта (PDF, МГУ)</a></li><li><a href="https://ru.wikipedia.org/wiki/Компьютерная_сеть" target="_blank" rel="noopener noreferrer">Wikipedia — Компьютерная сеть</a></li><li><a href="https://en.wikipedia.org/wiki/ANSI/TIA-568" target="_blank" rel="noopener noreferrer">ANSI/TIA-568 — стандарт СКС (Wikipedia)</a></li><li><a href="https://en.wikipedia.org/wiki/ITIL" target="_blank" rel="noopener noreferrer">AXELOS — ITIL</a></li><li><a href="https://github.com/netbox-community/netbox" target="_blank" rel="noopener noreferrer">NetBox — открытая IPAM/DCIM (GitHub)</a></li><li><a href="https://mermaid.js.org/" target="_blank" rel="noopener noreferrer">Mermaid — диаграммы из текста</a></li></ol></div>
 </section>
-<section class="hn-panel ex-panel" id="check-table" aria-labelledby="h-check-table">
-  <h2 class="ex-panel-title" id="h-check-table">Проверочная таблица</h2>
-  <div class="ex-prose prose"><div class="ex-table-wrap"><table class="ex-table"><thead><tr><th scope="col">Термин</th><th scope="col">Значение</th></tr></thead><tbody><tr><td>IP-план</td><td>таблица подсетей, масок, VLAN, шлюзов и назначений</td></tr><tr><td>As-Is / To-Be</td><td>документация «как есть» и «как должно быть»</td></tr><tr><td>кабельный журнал</td><td>учёт линий: ID, откуда/куда, длина, категория</td></tr><tr><td>ГОСТ 34.201-<span class="ex-mark">2020</span></td><td>виды и комплектность документов на АС (с 01.01.<span class="ex-mark">2022</span>)</td></tr><tr><td>CMDB</td><td>база конфигурационных единиц (ITIL)</td></tr><tr><td>IPAM / DCIM</td><td>учёт IP-адресов и инфраструктуры (например, NetBox)</td></tr></tbody></table></div></div>
-</section>
 <section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">
   <p class="ex-eyebrow">закрепление</p>
-  <h2 class="ex-panel-title" id="h-practice">Практика и закрепление</h2>
-  <p class="ex-practice-lead">Проверьте понимание, объясните тему своими словами и запланируйте возврат к ней.</p>
+  <h2 class="ex-panel-title" id="h-practice">Проверка и закрепление</h2>
+  <p class="ex-practice-lead">Ответьте на вопросы, сопоставьте понятия, объясните тему своими словами и отметьте, когда к ней вернуться.</p>
   <div class="ex-practice-block">
   <h3 class="ex-subhead">Проверьте себя</h3>
-  <div class="ex-quiz"><div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="учёт линий: ID, откуда/куда, длина, категория" id="q-100">
+  <div class="ex-quiz"><div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="таблица подсетей, масок, VLAN, шлюзов и назначений" id="q-100">
+  <p class="ex-quiz-q">Что означает «IP-план»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="виды и комплектность документов на АС (с 01.01.2022)">виды и комплектность документов на АС (с 01.01.2022)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="учёт IP-адресов и инфраструктуры (например, NetBox)">учёт IP-адресов и инфраструктуры (например, NetBox)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="база конфигурационных единиц (ITIL)">база конфигурационных единиц (ITIL)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="таблица подсетей, масок, VLAN, шлюзов и назначений">таблица подсетей, масок, VLAN, шлюзов и назначений</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>таблица подсетей, масок, VLAN, шлюзов и назначений</p></details>
+</div>
+<div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="документация «как есть» и «как должно быть»" id="q-101">
+  <p class="ex-quiz-q">Выберите верное определение: «As-Is / To-Be».</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="документация «как есть» и «как должно быть»">документация «как есть» и «как должно быть»</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="база конфигурационных единиц (ITIL)">база конфигурационных единиц (ITIL)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="таблица подсетей, масок, VLAN, шлюзов и назначений">таблица подсетей, масок, VLAN, шлюзов и назначений</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="учёт линий: ID, откуда/куда, длина, категория">учёт линий: ID, откуда/куда, длина, категория</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>документация «как есть» и «как должно быть»</p></details>
+</div>
+<div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="учёт линий: ID, откуда/куда, длина, категория" id="q-102">
   <p class="ex-quiz-q">Что означает «кабельный журнал»?</p>
   <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="таблица подсетей, масок, VLAN, шлюзов и назначений">таблица подсетей, масок, VLAN, шлюзов и назначений</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="учёт IP-адресов и инфраструктуры (например, NetBox)">учёт IP-адресов и инфраструктуры (например, NetBox)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="учёт линий: ID, откуда/куда, длина, категория">учёт линий: ID, откуда/куда, длина, категория</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="виды и комплектность документов на АС (с 01.01.2022)">виды и комплектность документов на АС (с 01.01.2022)</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
   <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>учёт линий: ID, откуда/куда, длина, категория</p></details>
 </div>
-<div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="виды и комплектность документов на АС (с 01.01.2022)" id="q-101">
+<div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="виды и комплектность документов на АС (с 01.01.2022)" id="q-103">
   <p class="ex-quiz-q">Выберите верное определение: «ГОСТ 34.201-2020».</p>
   <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="виды и комплектность документов на АС (с 01.01.2022)">виды и комплектность документов на АС (с 01.01.2022)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="учёт линий: ID, откуда/куда, длина, категория">учёт линий: ID, откуда/куда, длина, категория</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="учёт IP-адресов и инфраструктуры (например, NetBox)">учёт IP-адресов и инфраструктуры (например, NetBox)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="документация «как есть» и «как должно быть»">документация «как есть» и «как должно быть»</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
@@ -222,7 +214,7 @@
 </div></div>
 </div>
 <div class="ex-practice-block">
-  <h3 class="ex-subhead">Мини-игра: сопоставьте пары</h3>
+  <h3 class="ex-subhead">Сопоставьте понятия</h3>
   <div class="ex-game" data-ex-game hidden>
     <p class="ex-game-hint">Выберите термин, затем подходящее значение.</p>
     <div class="ex-game-cols">
@@ -234,7 +226,7 @@
   <div data-ex-pairs hidden><span data-term="IP-план" data-value="таблица подсетей, масок, VLAN, шлюзов и назначений"></span><span data-term="As-Is / To-Be" data-value="документация «как есть» и «как должно быть»"></span><span data-term="кабельный журнал" data-value="учёт линий: ID, откуда/куда, длина, категория"></span><span data-term="ГОСТ 34.201-2020" data-value="виды и комплектность документов на АС (с 01.01.2022)"></span></div>
 </div>
 <div class="ex-practice-block ex-self">
-  <h3 class="ex-subhead">Объясни своими словами</h3>
+  <h3 class="ex-subhead">Объясните своими словами</h3>
   <label class="ex-label" for="ex-self-seti-07-dokumentirovanie">Коротко объясните тему «Документирование сети и проект ЛВС» в 3 предложениях — без подсказок.</label>
   <textarea class="ex-textarea" id="ex-self-seti-07-dokumentirovanie" rows="4" data-ex-self placeholder="Своими словами: что это, как работает и где используется…"></textarea>
   <p class="ex-save" data-ex-self-status aria-live="polite"></p>
@@ -244,7 +236,7 @@
   <div class="ex-checklist" data-ex-checklist><label class="ex-check"><input type="checkbox" data-ex-check="0"><span>IP-план</span></label><label class="ex-check"><input type="checkbox" data-ex-check="1"><span>схема</span></label><label class="ex-check"><input type="checkbox" data-ex-check="2"><span>VLAN</span></label><label class="ex-check"><input type="checkbox" data-ex-check="3"><span>ротация</span></label></div>
 </div>
 <div class="ex-practice-block ex-review" data-ex-review hidden>
-  <h3 class="ex-subhead">Вернуться к теме</h3>
+  <h3 class="ex-subhead">Когда вернуться к теме</h3>
   <p class="ex-review-lead">Интервальное повторение: вернитесь к теме через 1, 3, 7 или 14 дней.</p>
   <div class="ex-review-actions">
     <button class="btn btn--ghost btn--sm ex-review-btn" type="button" data-ex-review-step="again">Повторить через 1 день</button>
@@ -315,7 +307,7 @@
   </div>
 </footer>
 <script src="/assets/home-v19.js?v=0b4d8e41" defer></script>
-<script src="/assets/theory.js?v=1b625c19" defer></script>
+<script src="/assets/theory.js?v=1053d467" defer></script>
 <script src="/assets/sw-register.js?v=8d40356e" defer></script>
 <script src="/assets/global-search.js?v=7b49dc49" defer></script>
 </body>

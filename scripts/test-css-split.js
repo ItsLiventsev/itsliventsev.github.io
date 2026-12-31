@@ -11,6 +11,8 @@ const code = require('../design-code.json');
 const core = code.canonicalCss;
 const pageLayers = Object.values(code.pageLayers);
 const ACTIVE = new Set(pageLayers);
+const BUNDLES = code.bundles || {};
+const BUNDLE_KEYS = new Set(Object.keys(BUNDLES));
 const OPTIONAL = pageLayers.filter((file) => file !== core && file !== code.pageLayers.search);
 const { parse, classesOf, routes, classUsers } = require('./lib/css-split');
 
@@ -40,8 +42,18 @@ let skipped = 0;
 for (const file of routes(ROOT)) {
   const html = read(file);
   if (/http-equiv="refresh"/i.test(html) || /(^|\/)yandex_[^/]+\.html$/.test(file)) continue;
-  const linkedSheets = new Set([...html.matchAll(/assets\/([\w.-]+\.css)/g)].map((m) => 'assets/' + m[1]));
-  for (const sheet of linkedSheets) if (!ACTIVE.has(sheet)) problems.push(file + ': подключает слой вне design-code.json — ' + sheet);
+  const rawSheets = new Set([...html.matchAll(/assets\/([\w.-]+\.css)/g)].map((m) => 'assets/' + m[1]));
+  const linkedSheets = new Set(rawSheets);
+  for (const [bundle, members] of Object.entries(BUNDLES)) {
+    if (!rawSheets.has(bundle)) continue;
+    if (!fs.existsSync(path.join(ROOT, bundle))) problems.push(file + ': нет файла бандла ' + bundle);
+    for (const member of members) {
+      if (!ACTIVE.has(member)) problems.push(file + ': бандл ' + bundle + ' содержит слой вне design-code.json — ' + member);
+      if (rawSheets.has(member)) problems.push(file + ': подключает ' + member + ' отдельно от бандла ' + bundle);
+      linkedSheets.add(member);
+    }
+  }
+  for (const sheet of rawSheets) if (!ACTIVE.has(sheet) && !BUNDLE_KEYS.has(sheet)) problems.push(file + ': подключает слой вне design-code.json — ' + sheet);
   if (!linkedSheets.has(core)) problems.push(file + ': не подключает ядро ' + core);
   if (html.includes('/' + code.pageLayers.search) && !html.includes('/assets/global-search.js')) problems.push(file + ': global-search.css без global-search.js');
 

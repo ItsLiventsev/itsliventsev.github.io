@@ -51,7 +51,7 @@ function render(universe) {
     '<h2 id="' + universe.rootId + '-title">' + esc(universe.title) + '</h2>' +
     '<span class="stand-catalog-meta">' + universe.quests.length + ' работ · по фазам</span></summary>' +
     '<div class="stand-catalog-groups">' + sections + '</div>' +
-    '<p class="stand-catalog-note">Каждая работа открывается без входа в кабинет — прогресс и сдача включатся после получения пропуска.</p>' +
+    '<p class="stand-catalog-note">Каждая работа открыта для чтения — прогресс и сдача включатся после получения пропуска.</p>' +
     '</details>' +
     '</nav>';
 }

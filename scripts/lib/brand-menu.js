@@ -60,16 +60,50 @@ ${links}
       </div>`;
 }
 function searchButton() {
-  return `<button type="button" class="site-search-open" data-site-search-open aria-keyshortcuts="Control+K" aria-expanded="false" title="Поиск по сайту (Ctrl+K)"><svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span class="site-search-open-label">Поиск</span><kbd class="site-search-open-kbd">⌘K</kbd></button>`;
+  return `<button type="button" class="site-search-open" data-site-search-open aria-keyshortcuts="Control+K Meta+K" aria-expanded="false" title="Поиск по сайту (Ctrl+K)"><svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span class="site-search-open-label">Поиск</span><kbd class="site-search-open-kbd">Ctrl K</kbd></button>`;
 }
-function brandBlock(current) {
+function aboutButton() {
+  return `<button class="btn btn--ghost btn--sm hn-about-btn" type="button" data-hn-brand-menu aria-expanded="false" aria-controls="hn-brand-panel" aria-haspopup="true">О платформе<svg class="hn-icon hn-brand-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg></button>`;
+}
+function aboutBlock(current) {
+  return `<div class="hn-about-wrap">
+        ${aboutButton()}
+${aboutPanel(current)}
+      </div>`;
+}
+function brandBlock() {
   return `<div class="hn-brand-wrap">
       <a class="hn-iconbtn hn-home" href="/" aria-label="Главная" title="Главная"><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#home"></use></svg></a>
       <a class="hn-brand" href="/" aria-label="itsliventsev — на главную"><span class="hn-brand-logo">itsliventsev</span></a>
       ${searchButton()}
-      <button class="btn btn--ghost btn--sm hn-about-btn" type="button" data-hn-brand-menu aria-expanded="false" aria-controls="hn-brand-panel" aria-haspopup="true">О платформе<svg class="hn-icon hn-brand-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg></button>
-${aboutPanel(current)}
     </div>`;
+}
+function standardizeActions(html, current) {
+  const actionsStart = html.indexOf('<div class="hn-header-actions">');
+  if (actionsStart === -1) return html;
+  const actionsEnd = findDivEnd(html, actionsStart);
+  if (actionsEnd === -1) return html;
+  const openEnd = html.indexOf('>', actionsStart) + 1;
+  let inner = html.slice(openEnd, actionsEnd - '</div>'.length);
+  const aboutStart = inner.indexOf('<div class="hn-about-wrap"');
+  if (aboutStart >= 0) {
+    const aboutEnd = findDivEnd(inner, aboutStart);
+    if (aboutEnd > aboutStart) inner = inner.slice(0, aboutStart) + inner.slice(aboutEnd);
+  }
+  const take = (re) => {
+    const m = inner.match(re);
+    if (!m) return '';
+    inner = inner.slice(0, m.index) + inner.slice(m.index + m[0].length);
+    return m[0];
+  };
+  const cta = take(/<a\b[^>]*hn-header-cta[^>]*>[\s\S]*?<\/a>/i);
+  const theme = take(/<button\b[^>]*hn-theme[^>]*>[\s\S]*?<\/button>/i);
+  const menu = take(/<button\b[^>]*hn-menu-btn[^>]*>[\s\S]*?<\/button>/i);
+  const rest = inner.replace(/\s+/g, ' ').trim();
+  const indentBlock = (block) => block.split('\n').map((line) => '      ' + line.trim()).join('\n');
+  const parts = [indentBlock(aboutBlock(current)), cta && indentBlock(cta), theme && indentBlock(theme), menu && indentBlock(menu)].filter(Boolean);
+  const tail = rest ? '\n      ' + rest : '';
+  return html.slice(0, openEnd) + '\n' + parts.join('\n') + tail + '\n    ' + html.slice(actionsEnd - '</div>'.length);
 }
 function renderNav(current) {
   const links = NAV.primary.map((item) => `      <a href="${item.href}"${currentAttr(current, item.href)}>${esc(item.label)}</a>`).join('\n');
@@ -109,10 +143,11 @@ function patchHeader(html) {
     if (brandEnd > brandStart) {
       const lineStart = patched.lastIndexOf('\n', brandStart) + 1;
       const indent = patched.slice(lineStart, brandStart);
-      const block = brandBlock(current).split('\n').map((line, i) => (i === 0 ? indent + line : line)).join('\n');
+      const block = brandBlock().split('\n').map((line, i) => (i === 0 ? indent + line : line)).join('\n');
       patched = patched.slice(0, lineStart) + block + patched.slice(brandEnd);
     }
   }
+  patched = standardizeActions(patched, current);
   patched = patched.replace(/<nav class="hn-nav"[^>]*>[\s\S]*?<\/nav>/, renderNav(current));
   patched = patched.replace(/<nav class="hn-mobile"[\s\S]*?<\/nav>/, (block) => {
     const openTag = (block.match(/^<nav[^>]*>/) || ['<nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>'])[0];
@@ -130,6 +165,7 @@ function patchFooter(html) {
 }
 /* Совместимость для генераторов (shell-hn.js): после генерации build-brand-menu всё равно
    пересобирает шапку из site-nav.json, но разметка не должна содержать undefined. */
-const BRAND_MENU = brandBlock(new Map());
+const BRAND_MENU = brandBlock();
+const ABOUT_MENU = aboutBlock(new Map());
 const MOBILE_LINK = (NAV.mobileExtra || []).map((l) => `<a href="${l.href}">${esc(l.label)}</a>`).join('\n');
-module.exports = { NAV, BRAND_LINK, BRAND_MENU, MOBILE_LINK, PRIMARY_NAV, MOBILE_EXTRA, patchHeader, patchFooter };
+module.exports = { NAV, BRAND_LINK, BRAND_MENU, ABOUT_MENU, MOBILE_LINK, PRIMARY_NAV, MOBILE_EXTRA, patchHeader, patchFooter };

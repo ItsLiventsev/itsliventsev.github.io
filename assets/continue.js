@@ -35,7 +35,7 @@
   }
   function showTarget(target) {
     if (!target) return;
-    if (where) where.textContent = target.title || 'Продолжить';
+    if (where) where.textContent = target.title || 'в каталоге практики';
     if (link) link.setAttribute('href', targetHref(target) || 'stands/index.html');
     box.hidden = false;
     var headerCta = doc.querySelector('.hn-header-cta');

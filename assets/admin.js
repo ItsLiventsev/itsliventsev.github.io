@@ -209,8 +209,8 @@
       return '<div class="admin-postrow">'
         + '<span class="mono-note mono-note--ink">' + esc(entry.id || '(без id)') + ' · ' + esc(entry.date || '') + ' · ' + esc(status) + ' · ' + esc(title) + '</span>'
         + '<span class="admin-actions">'
-        + '<button class="btn btn-sm" type="button" data-feed-edit="' + index + '" aria-pressed="' + (index === feedSelected ? 'true' : 'false') + '">' + (index === feedSelected ? 'выбрано' : 'открыть') + '</button>'
-        + '<button class="btn btn-sm admin-del" type="button" data-feed-del="' + index + '">удалить</button>'
+        + '<button class="btn btn--sm" type="button" data-feed-edit="' + index + '" aria-pressed="' + (index === feedSelected ? 'true' : 'false') + '">' + (index === feedSelected ? 'выбрано' : 'открыть') + '</button>'
+        + '<button class="btn btn--sm admin-del" type="button" data-feed-del="' + index + '">удалить</button>'
         + '</span></div>';
     }).join('');
     renderFeedArchive();
@@ -243,7 +243,7 @@
           const title = entry.title || '(без заголовка)';
           const status = entry.status === 'draft' ? 'черновик' : (entry.status === 'published' ? 'опубликовано' : (entry.status || '—'));
           const date = entry.date || '—';
-          return '<li class="admin-postrow"><button class="btn btn-sm" type="button" data-feed-edit="' + index + '">' + esc(title) + '</button> <span class="mono-note">' + esc(date) + ' · ' + esc(status) + '</span></li>';
+          return '<li class="admin-postrow"><button class="btn btn--sm" type="button" data-feed-edit="' + index + '">' + esc(title) + '</button> <span class="mono-note">' + esc(date) + ' · ' + esc(status) + '</span></li>';
         }).join('');
         const rubricLabel = FEED_RUBRICS[rubric] || rubric;
         return '<p class="admin-grouplabel">' + esc(rubricLabel) + ' · ' + items.length + '</p><ul class="admin-archive-list">' + rows + '</ul>';

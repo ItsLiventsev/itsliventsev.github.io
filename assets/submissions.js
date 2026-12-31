@@ -176,8 +176,8 @@
           '<br><span class="sub-meta-note">взаимная оценка ' + peer + ' · эксперт ' + expert + '</span></td>' +
         '<td class="mono-note">' + fmtDate(s.submittedAt) + '</td>' +
         '<td class="sub-actions">' +
-          '<button class="btn btn-sm" type="button" data-open="' + esc(s.id) + '">открыть</button> ' +
-          '<button class="btn btn-sm btn-ghost" type="button" data-del="' + esc(s.id) + '">удалить</button>' +
+          '<button class="btn btn--sm" type="button" data-open="' + esc(s.id) + '">открыть</button> ' +
+          '<button class="btn btn--sm btn-ghost" type="button" data-del="' + esc(s.id) + '">удалить</button>' +
         '</td></tr>';
     }).join('');
   }
@@ -242,7 +242,7 @@
           '</select></label>';
       }).join('') + '</div>' +
       '<textarea id="expert-comment" class="admin-input expert-comment" rows="3" placeholder="Экспертное заключение: сильные стороны и точки роста"></textarea>' +
-      '<button class="btn btn-primary expert-save" id="expert-save" type="button">сохранить экспертную оценку</button></div>';
+      '<button class="btn btn--primary expert-save" id="expert-save" type="button">сохранить экспертную оценку</button></div>';
   }
 
   function bindExpertForm(s) {
@@ -430,8 +430,8 @@
         : c.status === 'cancelled' ? 'отменён студентом'
         : 'ждёт подтверждения';
       var actions = c.status === 'local'
-        ? '<button class="btn btn-sm" type="button" data-clm-ok="' + esc(c.id) + '">выдать</button> ' +
-          '<button class="btn btn-sm btn-ghost" type="button" data-clm-no="' + esc(c.id) + '">отклонить</button>'
+        ? '<button class="btn btn--sm" type="button" data-clm-ok="' + esc(c.id) + '">выдать</button> ' +
+          '<button class="btn btn--sm btn-ghost" type="button" data-clm-no="' + esc(c.id) + '">отклонить</button>'
         : '<span class="mono-note">решение принято</span>';
       return '<tr>' +
         '<td><strong>' + esc(c.handle || '—') + '</strong></td>' +
@@ -445,7 +445,7 @@
   /* ----------------------------- Ордера Серверной лаборатории (ops-бандлы) ----------------------------- */
   var OPS_REWARD_TITLES = {
     'ticket-pick': 'первый выбор заявки', 'mentor-hint': 'подсказка наставника',
-    'deadline-plus': '+1 день на задачу спринта', 'point-wipe': 'не ставить точку',
+    'deadline-plus': '+1 день на задачу проекта', 'point-wipe': 'не ставить точку',
     'standby-skip': 'выход из дежурства', 'rescue': 'спасательная круглая',
     'grade-plus': '+1 балл к четвертной'
   };
@@ -467,8 +467,8 @@
         : c.status === 'cancelled' ? 'отменён студентом'
         : 'ждёт подтверждения';
       var actions = c.status === 'local'
-        ? '<button class="btn btn-sm" type="button" data-oclm-ok="' + esc(c.id) + '">выдать</button> ' +
-          '<button class="btn btn-sm btn-ghost" type="button" data-oclm-no="' + esc(c.id) + '">отклонить</button>'
+        ? '<button class="btn btn--sm" type="button" data-oclm-ok="' + esc(c.id) + '">выдать</button> ' +
+          '<button class="btn btn--sm btn-ghost" type="button" data-oclm-no="' + esc(c.id) + '">отклонить</button>'
         : '<span class="mono-note">решение принято</span>';
       var title = (catalog[c.rewardId] || OPS_REWARD_TITLES[c.rewardId] || {}).title || c.rewardId;
       return '<tr>' +
@@ -483,7 +483,7 @@
   /* ----------------------------- Ордера Офисной лаборатории (office-бандлы) ----------------------------- */
   var OFFICE_REWARD_TITLES = {
     'template-kit': 'шаблон-помощник', 'mentor-hint': 'подсказка наставника',
-    'deadline-plus': '+1 день на работу спринта', 'point-wipe': 'не ставить точку',
+    'deadline-plus': '+1 день на работу проекта', 'point-wipe': 'не ставить точку',
     'fast-review': 'проверка вне очереди', 'rescue': 'спасательная круглая',
     'grade-plus': '+1 балл к четвертной'
   };
@@ -505,8 +505,8 @@
         : c.status === 'cancelled' ? 'отменён студентом'
         : 'ждёт подтверждения';
       var actions = c.status === 'local'
-        ? '<button class="btn btn-sm" type="button" data-fclm-ok="' + esc(c.id) + '">выдать</button> ' +
-          '<button class="btn btn-sm btn-ghost" type="button" data-fclm-no="' + esc(c.id) + '">отклонить</button>'
+        ? '<button class="btn btn--sm" type="button" data-fclm-ok="' + esc(c.id) + '">выдать</button> ' +
+          '<button class="btn btn--sm btn-ghost" type="button" data-fclm-no="' + esc(c.id) + '">отклонить</button>'
         : '<span class="mono-note">решение принято</span>';
       var title = (catalog[c.rewardId] || OFFICE_REWARD_TITLES[c.rewardId] || {}).title || c.rewardId;
       return '<tr>' +

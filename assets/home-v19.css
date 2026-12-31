@@ -263,9 +263,9 @@ body.hn section[id], body.hn [id="contact"] { scroll-margin-top: 84px; }
 /* ——— Кнопки: единая семья .btn ——— */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 48px; padding: 12px 22px; border-radius: var(--hn-r-md);
+  flex: 0 0 auto; min-height: 48px; padding: 12px 22px; border-radius: var(--hn-r-md);
   border: 1px solid transparent; font: inherit; font-size: 1rem; font-weight: 600;
-  line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer;
+  line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; white-space: nowrap;
   transition: transform var(--hn-motion-hover) var(--hn-ease), background-color var(--hn-motion-hover) var(--hn-ease),
     border-color var(--hn-motion-hover) var(--hn-ease), color var(--hn-motion-hover) var(--hn-ease), box-shadow var(--hn-motion-hover) var(--hn-ease);
 }
@@ -309,15 +309,13 @@ body.hn section[id], body.hn [id="contact"] { scroll-margin-top: 84px; }
 /* data-scrolled ставится home-v19.js — шапка приобретает лёгкую тень */
 .hn-header[data-scrolled] { box-shadow: var(--hn-shadow-1); }
 .hn-header-inner {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center; gap: clamp(10px, 1.6vw, 24px); min-height: 64px;
 }
-.hn-header-actions { justify-self: end; margin-left: 0; gap: clamp(6px, 0.8vw, 10px); }
+.hn-about-wrap { position: relative; display: inline-flex; align-items: center; flex: none; }
+.hn-header-actions .hn-brand-panel { left: auto; right: 0; }
 .hn-brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-family: var(--hn-display); font-weight: 600; font-size: 15px; letter-spacing: -0.02em; color: var(--hn-ink); white-space: nowrap; transition: opacity var(--hn-motion-hover) var(--hn-ease); }
 .hn-brand:hover { opacity: 0.72; }
-.hn-home .hn-icon { transition: transform var(--hn-motion-hover) var(--hn-ease); }
-.hn-home:hover .hn-icon { transform: translateY(-2px); }
-.hn-home:active .hn-icon { transform: scale(0.88); }
 .hn-brand-wrap .site-search-open { transition: color var(--hn-motion-hover) var(--hn-ease), background-color var(--hn-motion-hover) var(--hn-ease), border-color var(--hn-motion-hover) var(--hn-ease), transform var(--hn-motion-hover) var(--hn-ease); }
 .hn-brand-wrap .site-search-open .site-search-icon { transition: transform var(--hn-motion-dialog) var(--hn-ease); }
 .hn-brand-wrap .site-search-open:hover .site-search-icon { transform: scale(1.1) rotate(-6deg); }
@@ -339,7 +337,7 @@ body.hn section[id], body.hn [id="contact"] { scroll-margin-top: 84px; }
 .hn-mobile > a:not(.btn) { transition: background-color var(--hn-motion-hover) var(--hn-ease), border-color var(--hn-motion-hover) var(--hn-ease), transform var(--hn-motion-hover) var(--hn-ease); }
 .hn-mobile > a:not(.btn):active { transform: scale(0.98); }
 .hn-mobile a[aria-current="page"], .hn-mobile a[aria-current="true"] { color: var(--hn-ink); font-weight: 600; }
-.hn-header-actions { margin-left: auto; display: flex; align-items: center; gap: 6px; }
+.hn-header-actions { justify-self: end; display: flex; align-items: center; gap: 6px; }
 .hn-iconbtn {
   display: inline-flex; align-items: center; justify-content: center;
   width: 44px; height: 44px; border-radius: 12px; color: var(--hn-ink-2);
@@ -932,7 +930,8 @@ button.hn-chip[aria-pressed="true"] { background: var(--hn-ink); border-color: v
   .hn-mobile .btn { width: 100%; }
 .hn-brand-logo { display: inline-flex; align-items: flex-start; font-family: var(--hn-display); font-size: 18px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap; color: var(--hn-ink); }
 .hn-mobile-cta { display: none; }
-@media (max-width: 1020px) { .hn-mobile-cta { display: inline-flex; } .hn-about-btn { display: none; } }
+@media (max-width: 1020px) { .hn-mobile-cta { display: inline-flex; } .hn-about-wrap { display: none; } }
+@media (max-width: 380px) { .hn-brand-wrap .hn-home { display: none; } .hn-header-inner { gap: 6px; } }
 .hn-mobile .hn-mobile-cta { width: 100%; margin-top: 4px; }
   .hn-header-cta { display: none; }
   .hn-faq summary { padding: 14px 14px; font-size: 1rem; }
@@ -970,7 +969,7 @@ body.hn h1.hn-h2 { font-size: clamp(1.9rem, 1.35rem + 2vw, 2.75rem); line-height
 .hn-header-all { display: inline-flex; align-items: center; min-height: 34px; padding: 0 10px; border-radius: 10px; font-size: 13px; font-weight: 500; color: var(--hn-muted); text-decoration: none; white-space: nowrap; transition: color var(--hn-motion-popover) var(--hn-ease), background-color var(--hn-motion-popover) var(--hn-ease); }
 .hn-header-all:hover { color: var(--hn-ink); background: var(--hn-sunk); }
 .hn-header-all:focus-visible { outline: 2.5px solid var(--hn-focus); outline-offset: 2px; }
-@media (max-width: 1240px) { .hn-header-all { display: none; } }
+@media (max-width: 1240px) { .hn-header-all { display: none; } .hn-header .hn-header-cta, body.hn.admin-page .hn-header .hn-header-cta { display: none; } }
 .hn-subnav { border-bottom: 1px solid var(--hn-line); }
 .hn-subnav-inner { display: flex; align-items: center; gap: 2px; padding-block: 4px; overflow-x: auto; scrollbar-width: none; }
 .hn-subnav-inner::-webkit-scrollbar { display: none; }
@@ -986,10 +985,10 @@ body.hn h1.hn-h2 { font-size: clamp(1.9rem, 1.35rem + 2vw, 2.75rem); line-height
 main > .hn-crumbs, body > .hn-crumbs { width: min(100% - var(--hn-gutter) * 2, var(--hn-max)); margin-inline: auto; }
 
 .hn-badge, .hn-new { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px 3px 8px; border-radius: var(--hn-r-pill); font-family: var(--hn-font); font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; line-height: 1.3; white-space: nowrap; border: 1px solid transparent; max-width: 100%; }
-.hn-badge { overflow: hidden; text-overflow: ellipsis; }
+.hn-badge { white-space: normal; overflow: visible; }
 .hn-badge::before, .hn-new::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
 .hn-badge i { display: none; }
-.hn-badge--new, .hn-new { background: var(--hn-clay); color: var(--hn-accent-ink); zoom: 0.68; }
+.hn-badge--new, .hn-new { background: var(--hn-clay); color: var(--hn-accent-ink); }
 .hn-badge--beta { background: var(--hn-violet-soft); color: var(--hn-violet); }
 .hn-badge--alpha { background: var(--hn-ochre-soft); color: var(--hn-ochre); }
 .hn-badge--neutral { background: var(--hn-sunk); color: var(--hn-muted); }
@@ -1117,7 +1116,8 @@ main > .hn-crumbs, body > .hn-crumbs { width: min(100% - var(--hn-gutter) * 2, v
   button.chip:active, a.chip:active { transform: translateY(1px); }
   button.chip[aria-pressed="true"], .chip--filter[aria-pressed="true"] { background: var(--hn-ink); border-color: var(--hn-ink); color: var(--hn-bg); }
   button.chip:focus-visible, a.chip:focus-visible { outline: 2.5px solid var(--hn-focus, currentColor); outline-offset: 2px; }
-  .quiz-option { display: flex; align-items: flex-start; gap: 10px; width: 100%; min-height: 44px; padding: 12px 14px; border: 1px solid var(--hn-control-line); border-radius: var(--hn-r-sm); background: var(--hn-surface); color: var(--hn-ink); font: inherit; font-size: 15px; line-height: 1.45; text-align: left; cursor: pointer; transition: border-color var(--hn-motion-hover) var(--hn-ease), background-color var(--hn-motion-hover) var(--hn-ease), transform var(--hn-motion-hover) var(--hn-ease); }
+  .quiz-option { display: flex; align-items: flex-start; gap: 10px; width: 100%; min-height: 44px; padding: 12px 14px; border: 1px solid var(--hn-control-line); border-radius: var(--hn-r-sm); background: var(--hn-surface); color: var(--hn-ink); font: inherit; font-size: 15px; line-height: 1.45; text-align: left; cursor: pointer; white-space: normal; transition: border-color var(--hn-motion-hover) var(--hn-ease), background-color var(--hn-motion-hover) var(--hn-ease), transform var(--hn-motion-hover) var(--hn-ease); }
+  .btn.quiz-option, .btn.ex-quiz-opt { white-space: normal; }
   .quiz-option:hover { border-color: var(--hn-ink); background: var(--hn-bg); }
   .quiz-option:active { transform: translateY(1px); }
   .quiz-option:focus-visible { outline: 2.5px solid var(--hn-focus, currentColor); outline-offset: 2px; }

@@ -98,7 +98,12 @@ for (const file of contentPages) {
 const isExplainersV19 = file.startsWith('explainers/') && source.includes('/assets/home-v19.css') && source.includes('/assets/explainers.css');
 const isFaqV19 = file === 'faq.html' && source.includes('/assets/home-v19.css') && source.includes('/assets/faq-v19.css');
 const isRedirectPage = ['blog.html', 'explainers.html'].includes(file) && /http-equiv="refresh"/i.test(source);
-const isStandV19 = ['stands/rewards.html', 'stands/teams.html', 'stands/league.html', 'stands/office/rewards.html', 'stands/ops/rewards.html', 'stands/ops/crew-ops.html'].includes(file) && source.includes('/assets/home-v19.css') && source.includes('/assets/course.css');
+const bundleLayers = JSON.parse(read('design-code.json')).bundles || {};
+function hasLayer(source, layer) {
+  if (source.includes('/' + layer)) return true;
+  return Object.entries(bundleLayers).some(([bundle, members]) => source.includes('/' + bundle) && members.includes(layer));
+}
+const isStandV19 = ['stands/rewards.html', 'stands/teams.html', 'stands/league.html', 'stands/office/rewards.html', 'stands/ops/rewards.html', 'stands/ops/crew-ops.html'].includes(file) && source.includes('/assets/home-v19.css') && hasLayer(source, 'assets/course.css');
 const isServiceV19 = ['404.html', 'assets/offline.html', 'sitemap.html', 'privacy.html', 'terms.html', 'licenses.html', 'projects/glossary.html', 'components.html'].includes(file) && source.includes('/assets/home-v19.css');
 const isArchiveV19 = file.startsWith('archive/') && source.includes('/assets/home-v19.css') && source.includes('/assets/about-v19.css');
 const isAdminV19 = file === 'admin.html' && source.includes('/assets/home-v19.css') && source.includes('/assets/admin-v19.css');
@@ -116,7 +121,7 @@ const isFormulyar = file === 'formulyar/index.html' && source.includes('/assets/
     ok(source.includes('/assets/home-v19.js'), 'index.html: не подключён скрипт главной home-v19.js');
   } else if (isHubV27) {
     ok(source.includes('/assets/home-v19.css'), file + ': не подключён слой главной home-v19.css');
-    ok(source.includes('/assets/course.css'), file + ': учебная страница без course.css');
+    ok(hasLayer(source, 'assets/course.css'), file + ': учебная страница без course.css');
     ok(source.includes('data-hn-theme') && source.includes('data-hn-menu-open'), file + ': у хаба нет переключателя темы или меню');
   } else if (isArtV23) {
     ok(source.includes('/assets/articles.css'), file + ': не подключён слой статей articles.css');
@@ -133,7 +138,7 @@ ok(!source.includes('/assets/tokens.css') && !source.includes('/assets/base.css'
 ok(/<main id="content"[ >]/.test(source), file + ': main без id="content"');
 } else if (isStandV19) {
 ok(source.includes('/assets/home-v19.css'), file + ': не подключён слой главной home-v19.css');
-ok(source.includes('/assets/course.css'), file + ': не подключён слой практики course.css');
+ok(hasLayer(source, 'assets/course.css'), file + ': не подключён слой практики course.css');
 ok(source.includes('class="hn-header') && source.includes('class="hn-footer'), file + ': нет шапки или подвала главной');
 ok(source.includes('data-hn-theme') && source.includes('data-hn-menu-open'), file + ': нет переключателя темы или меню');
 ok(!source.includes('/assets/tokens.css') && !source.includes('/assets/base.css') && !source.includes('/assets/pages.css'), file + ': самостоятельная страница тянет чужие общие слои');
@@ -230,7 +235,7 @@ ok(/http-equiv="refresh"/i.test(source) && ((file === 'blog.html' && source.incl
     ok(/\balt="/.test(tag) && /\bwidth="\d+"/.test(tag) && /\bheight="\d+"/.test(tag) && /(\bloading="lazy"|\bfetchpriority="high")/.test(tag), file + ': изображению нужны alt, размеры и lazy loading или fetchpriority=high для LCP');
   }
   if (file.startsWith('stands/') && !isPrjV24) {
-    ok(source.includes('/assets/course.css'), file + ': учебная страница без course.css');
+    ok(hasLayer(source, 'assets/course.css'), file + ': учебная страница без course.css');
     if (file !== 'stands/index.html' && file !== 'stands/methodology.html' && !file.startsWith('stands/ai/')) ok(/data-ws-|class="(?:st-|ops-|office-|lab-|league-)/.test(source), file + ': учебная страница без хуков course.css');
   }
   /* data-accent — мёртвый атрибут: ни один селектор и ни один скрипт его не

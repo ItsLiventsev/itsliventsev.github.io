@@ -9,12 +9,12 @@
 <meta name="color-scheme" content="light dark">
 <script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#000000");}}catch(e){}})();</script>
 <title>Адресация и подсети — теория</title>
-<meta name="description" content="Навык расчёта подсетей и масок — без него не настраивается ни один интерфейс и ни одна сеть.">
+<meta name="description" content="Навык расчёта подсетей и масок — без него не настраивается ни один интерфейс и ни одна сеть. IPv4-адрес — 32 бита, записанные четырьмя октетами (0. 0. 0.">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/home-v19.css?v=cbfb41d0">
-<link rel="stylesheet" href="/assets/explainers.css?v=6153f7bf">
+<link rel="stylesheet" href="/assets/home-v19.css?v=f76da146">
+<link rel="stylesheet" href="/assets/explainers.css?v=7030c81e">
 <link rel="stylesheet" href="/assets/global-search.css?v=50a8cf49">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/explainers/seti/01-adressirovanie.html">
@@ -25,7 +25,7 @@
   <meta property="og:site_name" content="itsliventsev">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="Адресация и подсети — теория">
-  <meta property="og:description" content="Навык расчёта подсетей и масок — без него не настраивается ни один интерфейс и ни одна сеть.">
+  <meta property="og:description" content="Навык расчёта подсетей и масок — без него не настраивается ни один интерфейс и ни одна сеть. IPv4-адрес — 32 бита, записанные четырьмя октетами (0. 0. 0.">
   <meta property="og:url" content="https://itsliventsev.github.io/explainers/seti/01-adressirovanie.html">
   <meta property="og:image" content="https://itsliventsev.github.io/assets/og.png">
   <meta property="og:image:type" content="image/png">
@@ -33,9 +33,9 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Адресация и подсети — теория">
-  <meta name="twitter:description" content="Навык расчёта подсетей и масок — без него не настраивается ни один интерфейс и ни одна сеть.">
+  <meta name="twitter:description" content="Навык расчёта подсетей и масок — без него не настраивается ни один интерфейс и ни одна сеть. IPv4-адрес — 32 бита, записанные четырьмя октетами (0. 0. 0.">
   <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Адресация и подсети — теория","description":"Навык расчёта подсетей и масок — без него не настраивается ни один интерфейс и ни одна сеть.","url":"https://itsliventsev.github.io/explainers/seti/01-adressirovanie.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://itsliventsev.github.io/explainers/seti/01-adressirovanie.html"},"inLanguage":"ru-RU","author":{"@type":"Person","name":"itsliventsev","url":"https://itsliventsev.github.io/","sameAs":["https://github.com/ItsLiventsev"]},"publisher":{"@type":"Person","name":"itsliventsev"},"image":"https://itsliventsev.github.io/assets/og.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Адресация и подсети — теория","description":"Навык расчёта подсетей и масок — без него не настраивается ни один интерфейс и ни одна сеть. IPv4-адрес — 32 бита, записанные четырьмя октетами (0. 0. 0.","url":"https://itsliventsev.github.io/explainers/seti/01-adressirovanie.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://itsliventsev.github.io/explainers/seti/01-adressirovanie.html"},"inLanguage":"ru-RU","author":{"@type":"Person","name":"itsliventsev","url":"https://itsliventsev.github.io/","sameAs":["https://github.com/ItsLiventsev"]},"publisher":{"@type":"Person","name":"itsliventsev"},"image":"https://itsliventsev.github.io/assets/og.png"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"explainers","item":"https://itsliventsev.github.io/explainers.html"},{"@type":"ListItem","position":3,"name":"Адресация и подсети — теория","item":"https://itsliventsev.github.io/explainers/seti/01-adressirovanie.html"}]}</script>
   <!-- SEO:AUTO:END -->
 </head>
@@ -46,23 +46,7 @@
     <div class="hn-brand-wrap">
       <a class="hn-iconbtn hn-home" href="/" aria-label="Главная" title="Главная"><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#home"></use></svg></a>
       <a class="hn-brand" href="/" aria-label="itsliventsev — на главную"><span class="hn-brand-logo">itsliventsev</span></a>
-      <button type="button" class="site-search-open" data-site-search-open aria-keyshortcuts="Control+K" aria-expanded="false" title="Поиск по сайту (Ctrl+K)"><svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span class="site-search-open-label">Поиск</span><kbd class="site-search-open-kbd">⌘K</kbd></button>
-      <button class="btn btn--ghost btn--sm hn-about-btn" type="button" data-hn-brand-menu aria-expanded="false" aria-controls="hn-brand-panel" aria-haspopup="true">О платформе<svg class="hn-icon hn-brand-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg></button>
-      <div class="hn-brand-panel" id="hn-brand-panel" data-hn-brand-panel hidden>
-        <p class="hn-brand-panel-caption">о платформе</p>
-        <a class="hn-brand-card" href="/formulyar/">
-          <span class="hn-brand-card-logo"><i class="hn-brand-its">its</i><b>formulyar</b></span>
-          <span class="hn-brand-card-desc">Документы практики в одном HTML-файле — офлайн, без регистрации.</span>
-        </a>
-        <nav class="hn-brand-links" aria-label="О платформе">
-          <a href="/stands/methodology.html">Как учиться</a>
-          <a href="/about.html">О себе</a>
-          <a href="/teachers.html">Преподавателям</a>
-          <a href="/faq.html">Вопросы и ответы</a>
-          <a href="/archive.html">Архив</a>
-          <a href="/sitemap.html">Карта сайта</a>
-        </nav>
-      </div>
+      <button type="button" class="site-search-open" data-site-search-open aria-keyshortcuts="Control+K Meta+K" aria-expanded="false" title="Поиск по сайту (Ctrl+K)"><svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span class="site-search-open-label">Поиск</span><kbd class="site-search-open-kbd">Ctrl K</kbd></button>
     </div>
     <nav class="hn-nav" aria-label="Разделы сайта">
       <a href="/stands/index.html">Практика</a>
@@ -72,13 +56,31 @@
       <a href="/feed.html">Лента</a>
     </nav>
     <div class="hn-header-actions">
+      <div class="hn-about-wrap">
+      <button class="btn btn--ghost btn--sm hn-about-btn" type="button" data-hn-brand-menu aria-expanded="false" aria-controls="hn-brand-panel" aria-haspopup="true">О платформе<svg class="hn-icon hn-brand-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg></button>
+      <div class="hn-brand-panel" id="hn-brand-panel" data-hn-brand-panel hidden>
+      <p class="hn-brand-panel-caption">о платформе</p>
+      <a class="hn-brand-card" href="/formulyar/">
+      <span class="hn-brand-card-logo"><i class="hn-brand-its">its</i><b>formulyar</b></span>
+      <span class="hn-brand-card-desc">Документы практики в одном HTML-файле — офлайн, без регистрации.</span>
+      </a>
+      <nav class="hn-brand-links" aria-label="О платформе">
+      <a href="/stands/methodology.html">Как учиться</a>
+      <a href="/about.html">О себе</a>
+      <a href="/teachers.html">Преподавателям</a>
+      <a href="/faq.html">Вопросы и ответы</a>
+      <a href="/archive.html">Архив</a>
+      <a href="/sitemap.html">Карта сайта</a>
+      </nav>
+      </div>
+      </div>
       <a class="btn btn--primary btn--sm hn-header-cta hn-tone--ink" href="/stands/index.html#universes">Начать учиться</a>
       <button class="hn-iconbtn hn-theme" type="button" data-hn-theme aria-pressed="false" aria-label="Включить тёмную тему">
-        <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
-        <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
+      <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
+      <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
       </button>
       <button class="hn-iconbtn hn-menu-btn" type="button" data-hn-menu-open aria-expanded="false" aria-controls="hn-mobile" aria-label="Открыть меню">
-        <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg>
+      <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg>
       </button>
     </div>
   </div>
@@ -128,7 +130,7 @@
       <aside class="ex-toc" id="ex-toc" aria-label="Содержание темы">
         <p class="ex-eyebrow">содержание</p>
         <p class="ex-toc-progress"><span data-ex-progress-label>0%</span> прочитано</p>
-        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#people">Ключевые люди / технологии</a><a class="ex-toc-link" href="#how">Как работает (шаг за шагом)</a><a class="ex-toc-link" href="#formulas">Формулы / числа</a><a class="ex-toc-link" href="#example">Worked example</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#sources">Источники</a><a class="ex-toc-link" href="#check-table">Проверочная таблица</a><a class="ex-toc-link" href="#practice">Практика и закрепление</a></nav>
+        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#how">Как работает (шаг за шагом)</a><a class="ex-toc-link" href="#formulas">Формулы и числа</a><a class="ex-toc-link" href="#example">Пример с числами</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#people">Ключевые люди и стандарты</a><a class="ex-toc-link" href="#sources">Источники</a><a class="ex-toc-link" href="#practice">Проверка и закрепление</a></nav>
         <a class="ex-toc-top" href="#top">Наверх <span aria-hidden="true">↑</span></a>
         <button class="btn btn--ghost btn--sm ex-read-btn" type="button" data-ex-complete aria-pressed="false">Отметить изученной</button>
       </aside>
@@ -138,29 +140,11 @@
   <h2 class="ex-panel-title" id="h-why">Зачем</h2>
   <div class="ex-prose prose"><p>Навык расчёта подсетей и масок — без него не настраивается ни один интерфейс и ни одна сеть.</p></div>
 </section>
-<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
-  <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
-  <div class="ex-prose prose"><p>IPv4 появился в документах ARPANET в начале <span class="ex-mark">1980</span>-х: Вип Каан (Vint Cerf) и Боб Кан (Bob Kahn) описали TCP/IP в статье <span class="ex-mark">1974</span> года, а <span class="ex-mark">RFC 791</span> (сентябрь <span class="ex-mark">1981</span>) закрепил 32-битный адрес и деление на классы A/B/C (<span class="ex-mark">RFC 790</span>, <span class="ex-mark">RFC 990</span>). Классовая модель оказалась расточительной: организации среднего размера не помещались в класс C (254 адреса), но получали класс B (65 534 адреса), и адресное пространство быстро «размазывалось».</p>
-<p>В <span class="ex-mark">1985</span> году <span class="ex-mark">RFC 950</span> ввёл маску подсети (subnet mask) — адрес стал трёхуровневым: сеть → подсеть → узел. В <span class="ex-mark">1993</span>-м на смену классам пришла бесклассовая маршрутизация CIDR (Classless Inter-Domain Routing): <span class="ex-mark">RFC 1519</span>, позже пересмотренный в <span class="ex-mark">RFC 4632</span> (август <span class="ex-mark">2006</span>). Теперь длину префикса задавали числом бит (/24), а не классом, что позволило экономить пространство и агрегировать маршруты. <span class="ex-mark">RFC 1878</span> (<span class="ex-mark">1995</span>) описал VLSM — маски переменной длины внутри одной сети, а <span class="ex-mark">RFC 3021</span> (<span class="ex-mark">2000</span>) разрешил /31 для двухточечных линков. Полное исчерпание пула IPv4 IANA зафиксировала 3 февраля <span class="ex-mark">2011</span> года; смягчали проблему NAT (<span class="ex-mark">RFC 1631</span>, <span class="ex-mark">1994</span>) и IPv6.</p></div>
-</section>
 <section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
   <h2 class="ex-panel-title" id="h-definition">Определение</h2>
   <div class="ex-prose prose"><p>IPv4-адрес — 32 бита, записанные четырьмя октетами (0.0.0.0 — 255.255.255.255, ~4.3 млрд адресов). Маска делит адрес на сетевую и хостовую части. Запись /24 = 24 единичных бита маски = 255.255.255.0. Число узлов подсети = 2^h − 2, где h — нулевые биты маски (минус сетевой и широковещательный адреса).</p>
 <p>Маска — непрерывная последовательность единичных битов слева; «дырки» в маске (например, 255.0.255.0) запрещены, поэтому в обиходе маску задают префиксом /n, n = 0…32. Адрес с нулевой хостовой частью — адрес сети (network), с единичной — широковещательный (broadcast); первый и последний узел диапазона обычно занимают шлюз (gateway) и резерв.</p>
 <p>Границы применимости: это unicast-адресация IPv4. Специальные диапазоны: 127.0.0.0/8 — loopback; 169.254.0.0/16 — link-local (<span class="ex-mark">RFC 3927</span>); частные сети <span class="ex-mark">RFC 1918</span> — 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16; 100.64.0.0/10 — адреса операторского NAT (CGNAT, <span class="ex-mark">RFC 6598</span>); 224.0.0.0/4 — multicast; 240.0.0.0/4 — зарезервировано. Исключения из «минус два»: /31 (<span class="ex-mark">RFC 3021</span>) — два узла на point-to-point, /32 — один адрес (loopback или host route).</p></div>
-</section>
-<div class="ex-microcheck">
-  <p class="ex-eyebrow">микропроверка</p>
-  <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="255.255.255.0, 254 узла" id="q-0">
-  <p class="ex-quiz-q">Какой смысл у термина «/24»?</p>
-  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="255.255.255.0, 254 узла">255.255.255.0, 254 узла</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="маски переменной длины, планирование от крупных сетей к мелким">маски переменной длины, планирование от крупных сетей к мелким</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="255.255.255.192, 62 узла">255.255.255.192, 62 узла</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="255.255.255.128, 126 узлов">255.255.255.128, 126 узлов</button></div>
-  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
-  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>255.255.255.0, 254 узла</p></details>
-</div>
-</div>
-<section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
-  <h2 class="ex-panel-title" id="h-people">Ключевые люди / технологии</h2>
-  <div class="ex-prose prose"><ul class="ex-list"><li>Vint Cerf, Bob Kahn — TCP/IP (<span class="ex-mark">1974</span>), <span class="ex-mark">RFC 791</span> (IP), <span class="ex-mark">RFC 793</span> (TCP)</li><li>CIDR (<span class="ex-mark">RFC 4632</span>, <span class="ex-mark">2011</span>) — без традиционных классов A/B/C; уточнение: <span class="ex-mark">RFC 4632</span> вышел в августе <span class="ex-mark">2006</span> года и заменил <span class="ex-mark">RFC 1519</span> (<span class="ex-mark">1993</span>); авторы — В. Фуллер (Vince Fuller) и Т. Ли (Tony Li)</li><li>VLSM — <span class="ex-mark">RFC 1878</span> (<span class="ex-mark">1995</span>): маски переменной длины</li><li>/31 для point-to-point — <span class="ex-mark">RFC 3021</span> (<span class="ex-mark">2000</span>)</li><li>Частная адресация — <span class="ex-mark">RFC 1918</span> (<span class="ex-mark">1996</span>)</li></ul></div>
 </section>
 <section class="hn-panel ex-panel" id="how" aria-labelledby="h-how">
   <h2 class="ex-panel-title" id="h-how">Как работает (шаг за шагом)</h2>
@@ -170,55 +154,63 @@
 <p class="ex-note"><strong>Метод «магического числа».</strong> Размер блока = 256 − последний октет маски. Для /26: 256 − 192 = 64 → сети идут с шагом 64: .0, .64, .128, .192.</p>
 <p class="ex-note"><strong>Зачем агрегация.</strong> Четыре подсети 192.168.10.0/24 … 192.168.13.0/24 сворачиваются в один анонс 192.168.12.0/22 (маска 255.255.252.0, 1024 адреса). Это сокращает таблицу маршрутов; при выборе пути действует правило самой длинной маски (longest prefix match): /30 побеждает /22.</p></div>
 </section>
-<div class="ex-microcheck">
-  <p class="ex-eyebrow">микропроверка</p>
-  <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="255.255.255.192, 62 узла" id="q-1">
-  <p class="ex-quiz-q">Как в этой теме раскрывается «/26»?</p>
-  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="255.255.255.0, 254 узла">255.255.255.0, 254 узла</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="255.255.255.254, 2 узла (point-to-point, RFC 3021)">255.255.255.254, 2 узла (point-to-point, RFC 3021)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="255.255.255.128, 126 узлов">255.255.255.128, 126 узлов</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="255.255.255.192, 62 узла">255.255.255.192, 62 узла</button></div>
-  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
-  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>255.255.255.192, 62 узла</p></details>
-</div>
-</div>
 <section class="hn-panel ex-panel" id="formulas" aria-labelledby="h-formulas">
-  <h2 class="ex-panel-title" id="h-formulas">Формулы / числа</h2>
+  <h2 class="ex-panel-title" id="h-formulas">Формулы и числа</h2>
   <div class="ex-prose prose"><pre class="ex-code" tabindex="0"><code>Всего адресов в подсети = 2^h
 Узлов = 2^h − 2 (network и broadcast вычитаются)
-Подсетей из /n = 2^(n - m), где m — новая маска
+Число подсетей при новой маске /m = 2^(m - n), где m &gt; n
 Network = (addr AND mask)
 Broadcast = Network | (~mask)</code></pre>
 <div class="ex-table-wrap"><table class="ex-table"><thead><tr><th scope="col">Префикс</th><th scope="col">Маска</th><th scope="col">Адресов</th><th scope="col">Узлов</th></tr></thead><tbody><tr><td>/24</td><td>255.255.255.0</td><td>256</td><td>254</td></tr><tr><td>/25</td><td>255.255.255.128</td><td>128</td><td>126</td></tr><tr><td>/26</td><td>255.255.255.192</td><td>64</td><td>62</td></tr><tr><td>/27</td><td>255.255.255.224</td><td>32</td><td>30</td></tr><tr><td>/28</td><td>255.255.255.240</td><td>16</td><td>14</td></tr><tr><td>/29</td><td>255.255.255.248</td><td>8</td><td>6</td></tr><tr><td>/30</td><td>255.255.255.252</td><td>4</td><td>2</td></tr><tr><td>/31</td><td>255.255.255.254</td><td>2</td><td>2 (point-to-point)</td></tr></tbody></table></div></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--example" id="example" aria-labelledby="h-example">
-  <h2 class="ex-panel-title" id="h-example">Worked example</h2>
+  <h2 class="ex-panel-title" id="h-example">Пример с числами</h2>
   <div class="ex-prose prose"><p>192.168.10.0/24 → разбиваем на 4 подсети /26:</p>
 <ul class="ex-list"><li>/26 = 64 адреса, 62 узла (2^6−2=62)</li><li>192.168.10.0/26 — узлы .1–.62</li><li>192.168.10.64/26 — узлы .65–.126</li><li>192.168.10.128/26 — узлы .129–.190</li><li>192.168.10.192/26 — узлы .193–.254</li></ul>
-<p>Дополнительный кейс: офис на 100 рабочих мест — берём /25 (126 узлов, 192.168.10.0/25), серверная на 20 машин — /27 (30 узлов, 192.168.10.128/27), линк к провайдеру — /30 (2 адреса, 10.10.10.0/30). Суммарно в /24: 128 + 32 + 4 = 164 адреса из 256, остаток — под рост и резерв.</p></div>
+<p>Дополнительный кейс: офис на 100 рабочих мест — берём /25 (126 узлов, 192.168.10.0/25), серверная на 20 машин — /27 (30 узлов, 192.168.10.128/27), линк к провайдеру — /30 (2 адреса, 192.168.10.160/30). Суммарно в /24: 128 + 32 + 4 = 164 адреса из 256, остаток — под рост и резерв.</p></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
   <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li>Забыть вычесть network и broadcast адреса — &quot;ошибка на 2&quot;</li><li>Неверный VLSM-порядок — сначала «большие» сети, иначе «потеря» адресов</li><li>Считать broadcast как узел (часто путают с первой/последней)</li><li>Использовать калькулятор первым → калькулятор заменяет понимание, не контролирует</li><li>Задать адрес сети, не кратный размеру блока (например, /26 с .50) — такая подсеть некорректна, реальный network будет .0 или .64</li><li>Перекрыть две подсети или выдать шлюз вне диапазона (например, .254 для /26 с сетью .192 — уже broadcast)</li></ol></div>
 </section>
+<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
+  <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
+  <div class="ex-prose prose"><p>IPv4 появился в документах ARPANET в начале <span class="ex-mark">1980</span>-х: Винт Серф (Vint Cerf) и Боб Кан (Bob Kahn) описали TCP/IP в статье <span class="ex-mark">1974</span> года, а <span class="ex-mark">RFC 791</span> (сентябрь <span class="ex-mark">1981</span>) закрепил 32-битный адрес и деление на классы A/B/C (<span class="ex-mark">RFC 790</span>, <span class="ex-mark">RFC 990</span>). Классовая модель оказалась расточительной: организации среднего размера не помещались в класс C (254 адреса), но получали класс B (65 534 адреса), и адресное пространство быстро «размазывалось».</p>
+<p>В <span class="ex-mark">1985</span> году <span class="ex-mark">RFC 950</span> ввёл маску подсети (subnet mask) — адрес стал трёхуровневым: сеть → подсеть → узел. В <span class="ex-mark">1993</span>-м на смену классам пришла бесклассовая маршрутизация CIDR (Classless Inter-Domain Routing): <span class="ex-mark">RFC 1519</span>, позже пересмотренный в <span class="ex-mark">RFC 4632</span> (август <span class="ex-mark">2006</span>). Теперь длину префикса задавали числом бит (/24), а не классом, что позволило экономить пространство и агрегировать маршруты. <span class="ex-mark">RFC 1878</span> (<span class="ex-mark">1995</span>) описал VLSM — маски переменной длины внутри одной сети, а <span class="ex-mark">RFC 3021</span> (<span class="ex-mark">2000</span>) разрешил /31 для двухточечных линков. Полное исчерпание пула IPv4 IANA зафиксировала 3 февраля <span class="ex-mark">2011</span> года; смягчали проблему NAT (<span class="ex-mark">RFC 1631</span>, <span class="ex-mark">1994</span>) и IPv6.</p></div>
+</section>
+<section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
+  <h2 class="ex-panel-title" id="h-people">Ключевые люди и стандарты</h2>
+  <div class="ex-prose prose"><ul class="ex-list"><li>Vint Cerf, Bob Kahn — TCP/IP (<span class="ex-mark">1974</span>); Jon Postel — <span class="ex-mark">RFC 791</span> (IP) и <span class="ex-mark">RFC 793</span> (TCP), <span class="ex-mark">1981</span></li><li>CIDR (<span class="ex-mark">RFC 4632</span>, август <span class="ex-mark">2006</span>) — без традиционных классов A/B/C; <span class="ex-mark">RFC 4632</span> заменил <span class="ex-mark">RFC 1519</span> (<span class="ex-mark">1993</span>); авторы — В. Фуллер (Vince Fuller) и Т. Ли (Tony Li)</li><li>VLSM — <span class="ex-mark">RFC 1878</span> (<span class="ex-mark">1995</span>): маски переменной длины</li><li>/31 для point-to-point — <span class="ex-mark">RFC 3021</span> (<span class="ex-mark">2000</span>)</li><li>Частная адресация — <span class="ex-mark">RFC 1918</span> (<span class="ex-mark">1996</span>)</li></ul></div>
+</section>
 <section class="hn-panel ex-panel ex-panel--sources" id="sources" aria-labelledby="h-sources">
   <h2 class="ex-panel-title" id="h-sources">Источники</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li><a href="https://www.rfc-editor.org/rfc/rfc791" target="_blank" rel="noopener noreferrer"><span class="ex-mark">RFC 791</span> — Internet Protocol</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc950" target="_blank" rel="noopener noreferrer"><span class="ex-mark">RFC 950</span> — Internet Standard Subnetting Procedure</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc4632" target="_blank" rel="noopener noreferrer"><span class="ex-mark">RFC 4632</span> (CIDR)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc1878" target="_blank" rel="noopener noreferrer"><span class="ex-mark">RFC 1878</span> — Variable Length Subnet Table For IPv4</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc3021" target="_blank" rel="noopener noreferrer"><span class="ex-mark">RFC 3021</span> — Using 31-Bit Prefixes on IPv4 Point-to-Point Links</a></li><li><a href="https://www.iana.org/assignments/ipv4-address-space/ipv4-address-space.xhtml" target="_blank" rel="noopener noreferrer">IANA — IPv4 Address Space Registry</a></li><li><a href="https://ru.wikipedia.org/wiki/Подсеть" target="_blank" rel="noopener noreferrer">ru.wikipedia.org/wiki/Подсеть</a></li><li><a href="https://ru.wikipedia.org/wiki/IPv4" target="_blank" rel="noopener noreferrer">ru.wikipedia.org/wiki/IPv4</a></li></ol></div>
 </section>
-<section class="hn-panel ex-panel" id="check-table" aria-labelledby="h-check-table">
-  <h2 class="ex-panel-title" id="h-check-table">Проверочная таблица</h2>
-  <div class="ex-prose prose"><div class="ex-table-wrap"><table class="ex-table"><thead><tr><th scope="col">Термин</th><th scope="col">Значение</th></tr></thead><tbody><tr><td>/24</td><td>255.255.255.0, 254 узла</td></tr><tr><td>/26</td><td>255.255.255.192, 62 узла</td></tr><tr><td>/30</td><td>255.255.255.252, 2 узла (link)</td></tr><tr><td>/31</td><td>255.255.255.254, 2 узла (point-to-point, <span class="ex-mark">RFC 3021</span>)</td></tr><tr><td>/25</td><td>255.255.255.128, 126 узлов</td></tr><tr><td>VLSM</td><td>маски переменной длины, планирование от крупных сетей к мелким</td></tr></tbody></table></div></div>
-</section>
 <section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">
   <p class="ex-eyebrow">закрепление</p>
-  <h2 class="ex-panel-title" id="h-practice">Практика и закрепление</h2>
-  <p class="ex-practice-lead">Проверьте понимание, объясните тему своими словами и запланируйте возврат к ней.</p>
+  <h2 class="ex-panel-title" id="h-practice">Проверка и закрепление</h2>
+  <p class="ex-practice-lead">Ответьте на вопросы, сопоставьте понятия, объясните тему своими словами и отметьте, когда к ней вернуться.</p>
   <div class="ex-practice-block">
   <h3 class="ex-subhead">Проверьте себя</h3>
-  <div class="ex-quiz"><div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="255.255.255.252, 2 узла (link)" id="q-100">
+  <div class="ex-quiz"><div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="255.255.255.0, 254 узла" id="q-100">
+  <p class="ex-quiz-q">Какой смысл у термина «/24»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="255.255.255.0, 254 узла">255.255.255.0, 254 узла</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="маски переменной длины, планирование от крупных сетей к мелким">маски переменной длины, планирование от крупных сетей к мелким</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="255.255.255.192, 62 узла">255.255.255.192, 62 узла</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="255.255.255.128, 126 узлов">255.255.255.128, 126 узлов</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>255.255.255.0, 254 узла</p></details>
+</div>
+<div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="255.255.255.192, 62 узла" id="q-101">
+  <p class="ex-quiz-q">Как в этой теме раскрывается «/26»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="255.255.255.0, 254 узла">255.255.255.0, 254 узла</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="255.255.255.254, 2 узла (point-to-point, RFC 3021)">255.255.255.254, 2 узла (point-to-point, RFC 3021)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="255.255.255.128, 126 узлов">255.255.255.128, 126 узлов</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="255.255.255.192, 62 узла">255.255.255.192, 62 узла</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>255.255.255.192, 62 узла</p></details>
+</div>
+<div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="255.255.255.252, 2 узла (link)" id="q-102">
   <p class="ex-quiz-q">Выберите верное определение: «/30».</p>
   <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="255.255.255.128, 126 узлов">255.255.255.128, 126 узлов</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="маски переменной длины, планирование от крупных сетей к мелким">маски переменной длины, планирование от крупных сетей к мелким</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="255.255.255.252, 2 узла (link)">255.255.255.252, 2 узла (link)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="255.255.255.254, 2 узла (point-to-point, RFC 3021)">255.255.255.254, 2 узла (point-to-point, RFC 3021)</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
   <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>255.255.255.252, 2 узла (link)</p></details>
 </div>
-<div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="255.255.255.254, 2 узла (point-to-point, RFC 3021)" id="q-101">
+<div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="255.255.255.254, 2 узла (point-to-point, RFC 3021)" id="q-103">
   <p class="ex-quiz-q">Как в этой теме раскрывается «/31»?</p>
   <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="255.255.255.252, 2 узла (link)">255.255.255.252, 2 узла (link)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="255.255.255.254, 2 узла (point-to-point, RFC 3021)">255.255.255.254, 2 узла (point-to-point, RFC 3021)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="255.255.255.0, 254 узла">255.255.255.0, 254 узла</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="255.255.255.192, 62 узла">255.255.255.192, 62 узла</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
@@ -226,7 +218,7 @@ Broadcast = Network | (~mask)</code></pre>
 </div></div>
 </div>
 <div class="ex-practice-block">
-  <h3 class="ex-subhead">Мини-игра: сопоставьте пары</h3>
+  <h3 class="ex-subhead">Сопоставьте понятия</h3>
   <div class="ex-game" data-ex-game hidden>
     <p class="ex-game-hint">Выберите термин, затем подходящее значение.</p>
     <div class="ex-game-cols">
@@ -238,7 +230,7 @@ Broadcast = Network | (~mask)</code></pre>
   <div data-ex-pairs hidden><span data-term="/24" data-value="255.255.255.0, 254 узла"></span><span data-term="/26" data-value="255.255.255.192, 62 узла"></span><span data-term="/30" data-value="255.255.255.252, 2 узла (link)"></span><span data-term="/31" data-value="255.255.255.254, 2 узла (point-to-point, RFC 3021)"></span></div>
 </div>
 <div class="ex-practice-block ex-self">
-  <h3 class="ex-subhead">Объясни своими словами</h3>
+  <h3 class="ex-subhead">Объясните своими словами</h3>
   <label class="ex-label" for="ex-self-seti-01-adressirovanie">Коротко объясните тему «Адресация и подсети» в 3 предложениях — без подсказок.</label>
   <textarea class="ex-textarea" id="ex-self-seti-01-adressirovanie" rows="4" data-ex-self placeholder="Своими словами: что это, как работает и где используется…"></textarea>
   <p class="ex-save" data-ex-self-status aria-live="polite"></p>
@@ -248,7 +240,7 @@ Broadcast = Network | (~mask)</code></pre>
   <div class="ex-checklist" data-ex-checklist><label class="ex-check"><input type="checkbox" data-ex-check="0"><span>маска</span></label><label class="ex-check"><input type="checkbox" data-ex-check="1"><span>network</span></label><label class="ex-check"><input type="checkbox" data-ex-check="2"><span>broadcast</span></label><label class="ex-check"><input type="checkbox" data-ex-check="3"><span>узлы</span></label><label class="ex-check"><input type="checkbox" data-ex-check="4"><span>калькулятор сверил</span></label></div>
 </div>
 <div class="ex-practice-block ex-review" data-ex-review hidden>
-  <h3 class="ex-subhead">Вернуться к теме</h3>
+  <h3 class="ex-subhead">Когда вернуться к теме</h3>
   <p class="ex-review-lead">Интервальное повторение: вернитесь к теме через 1, 3, 7 или 14 дней.</p>
   <div class="ex-review-actions">
     <button class="btn btn--ghost btn--sm ex-review-btn" type="button" data-ex-review-step="again">Повторить через 1 день</button>
@@ -320,7 +312,7 @@ Broadcast = Network | (~mask)</code></pre>
   </div>
 </footer>
 <script src="/assets/home-v19.js?v=0b4d8e41" defer></script>
-<script src="/assets/theory.js?v=1b625c19" defer></script>
+<script src="/assets/theory.js?v=1053d467" defer></script>
 <script src="/assets/sw-register.js?v=8d40356e" defer></script>
 <script src="/assets/global-search.js?v=7b49dc49" defer></script>
 </body>

@@ -46,7 +46,7 @@
   - Service worker v93: в прекеш добавлены `theme-init.js` и иконки, в фоновую предзагрузку — хабы практики/теории/словаря, `course.css`, `course-app.css`, `glossary.js`, `explainers.css`, `theory.js`, `projects.css`, `dom-kit.js`, `stands.js`, лёгкий индекс и манифест; флаг предзагрузки версионирован.
   - SEO: темы теории получили `og:type=article` и JSON-LD `Article` (витрины направлений — `website`/`CollectionPage`).
   - `docs/redesign-2027/` и `scripts/redesign-inventory.js` удалены — актуальный контракт один: `design-code.json` и `DESIGN_SYSTEM.md`; `privacy.html` сверена с кодом.
-  - Микропроверки: формулировки чередуются по хэшу «тема + термин», дубли получают контекст темы — 168 уникальных из 168.
+  - Проверки: формулировки чередуются по хэшу «тема + термин», дубли получают контекст темы — 168 уникальных из 168.
   - CI: `actions/cache` закреплён по SHA (`0057852b…`, v4.3.0).
 
 ## 19.4.0 — 2026-12-26

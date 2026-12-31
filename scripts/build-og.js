@@ -184,7 +184,7 @@ const variants = [
       path: '/stands/',
       facts: [
         { value: '15', label: 'работ' },
-        { value: '5', label: 'спринтов' },
+        { value: '4', label: 'фазы' },
         { value: '2D', label: 'симуляторы и автопроверка' },
       ],
     },
@@ -200,7 +200,7 @@ const variants = [
       path: '/stands/ops/',
       facts: [
         { value: '16', label: 'работ' },
-        { value: '5', label: 'спринтов' },
+        { value: '4', label: 'фазы' },
         { value: 'SLA', label: 'дежурства и разбор' },
       ],
     },
@@ -216,7 +216,7 @@ const variants = [
       path: '/stands/office/',
       facts: [
         { value: '10', label: 'работ' },
-        { value: '5', label: 'спринтов' },
+        { value: '4', label: 'фазы' },
         { value: '4', label: 'редактора пакета' },
       ],
     },

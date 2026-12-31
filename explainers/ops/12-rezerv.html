@@ -9,12 +9,12 @@
 <meta name="color-scheme" content="light dark">
 <script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#000000");}}catch(e){}})();</script>
 <title>Резервное копирование — теория</title>
-<meta name="description" content="Не потерять данные; любой сбой восстанавливается за RTO.">
+<meta name="description" content="Не потерять данные; любой сбой восстанавливается за RTO. Правило 3-2-1: 3 копии (рабочий + 2 резервных), 2 разных носителя, 1 копия offsite.">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/home-v19.css?v=cbfb41d0">
-<link rel="stylesheet" href="/assets/explainers.css?v=6153f7bf">
+<link rel="stylesheet" href="/assets/home-v19.css?v=f76da146">
+<link rel="stylesheet" href="/assets/explainers.css?v=7030c81e">
 <link rel="stylesheet" href="/assets/global-search.css?v=50a8cf49">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/explainers/ops/12-rezerv.html">
@@ -25,7 +25,7 @@
   <meta property="og:site_name" content="itsliventsev">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="Резервное копирование — теория">
-  <meta property="og:description" content="Не потерять данные; любой сбой восстанавливается за RTO.">
+  <meta property="og:description" content="Не потерять данные; любой сбой восстанавливается за RTO. Правило 3-2-1: 3 копии (рабочий + 2 резервных), 2 разных носителя, 1 копия offsite.">
   <meta property="og:url" content="https://itsliventsev.github.io/explainers/ops/12-rezerv.html">
   <meta property="og:image" content="https://itsliventsev.github.io/assets/og.png">
   <meta property="og:image:type" content="image/png">
@@ -33,9 +33,9 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Резервное копирование — теория">
-  <meta name="twitter:description" content="Не потерять данные; любой сбой восстанавливается за RTO.">
+  <meta name="twitter:description" content="Не потерять данные; любой сбой восстанавливается за RTO. Правило 3-2-1: 3 копии (рабочий + 2 резервных), 2 разных носителя, 1 копия offsite.">
   <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Резервное копирование — теория","description":"Не потерять данные; любой сбой восстанавливается за RTO.","url":"https://itsliventsev.github.io/explainers/ops/12-rezerv.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://itsliventsev.github.io/explainers/ops/12-rezerv.html"},"inLanguage":"ru-RU","author":{"@type":"Person","name":"itsliventsev","url":"https://itsliventsev.github.io/","sameAs":["https://github.com/ItsLiventsev"]},"publisher":{"@type":"Person","name":"itsliventsev"},"image":"https://itsliventsev.github.io/assets/og.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Резервное копирование — теория","description":"Не потерять данные; любой сбой восстанавливается за RTO. Правило 3-2-1: 3 копии (рабочий + 2 резервных), 2 разных носителя, 1 копия offsite.","url":"https://itsliventsev.github.io/explainers/ops/12-rezerv.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://itsliventsev.github.io/explainers/ops/12-rezerv.html"},"inLanguage":"ru-RU","author":{"@type":"Person","name":"itsliventsev","url":"https://itsliventsev.github.io/","sameAs":["https://github.com/ItsLiventsev"]},"publisher":{"@type":"Person","name":"itsliventsev"},"image":"https://itsliventsev.github.io/assets/og.png"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"explainers","item":"https://itsliventsev.github.io/explainers.html"},{"@type":"ListItem","position":3,"name":"Резервное копирование — теория","item":"https://itsliventsev.github.io/explainers/ops/12-rezerv.html"}]}</script>
   <!-- SEO:AUTO:END -->
 </head>
@@ -46,23 +46,7 @@
     <div class="hn-brand-wrap">
       <a class="hn-iconbtn hn-home" href="/" aria-label="Главная" title="Главная"><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#home"></use></svg></a>
       <a class="hn-brand" href="/" aria-label="itsliventsev — на главную"><span class="hn-brand-logo">itsliventsev</span></a>
-      <button type="button" class="site-search-open" data-site-search-open aria-keyshortcuts="Control+K" aria-expanded="false" title="Поиск по сайту (Ctrl+K)"><svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span class="site-search-open-label">Поиск</span><kbd class="site-search-open-kbd">⌘K</kbd></button>
-      <button class="btn btn--ghost btn--sm hn-about-btn" type="button" data-hn-brand-menu aria-expanded="false" aria-controls="hn-brand-panel" aria-haspopup="true">О платформе<svg class="hn-icon hn-brand-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg></button>
-      <div class="hn-brand-panel" id="hn-brand-panel" data-hn-brand-panel hidden>
-        <p class="hn-brand-panel-caption">о платформе</p>
-        <a class="hn-brand-card" href="/formulyar/">
-          <span class="hn-brand-card-logo"><i class="hn-brand-its">its</i><b>formulyar</b></span>
-          <span class="hn-brand-card-desc">Документы практики в одном HTML-файле — офлайн, без регистрации.</span>
-        </a>
-        <nav class="hn-brand-links" aria-label="О платформе">
-          <a href="/stands/methodology.html">Как учиться</a>
-          <a href="/about.html">О себе</a>
-          <a href="/teachers.html">Преподавателям</a>
-          <a href="/faq.html">Вопросы и ответы</a>
-          <a href="/archive.html">Архив</a>
-          <a href="/sitemap.html">Карта сайта</a>
-        </nav>
-      </div>
+      <button type="button" class="site-search-open" data-site-search-open aria-keyshortcuts="Control+K Meta+K" aria-expanded="false" title="Поиск по сайту (Ctrl+K)"><svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span class="site-search-open-label">Поиск</span><kbd class="site-search-open-kbd">Ctrl K</kbd></button>
     </div>
     <nav class="hn-nav" aria-label="Разделы сайта">
       <a href="/stands/index.html">Практика</a>
@@ -72,13 +56,31 @@
       <a href="/feed.html">Лента</a>
     </nav>
     <div class="hn-header-actions">
+      <div class="hn-about-wrap">
+      <button class="btn btn--ghost btn--sm hn-about-btn" type="button" data-hn-brand-menu aria-expanded="false" aria-controls="hn-brand-panel" aria-haspopup="true">О платформе<svg class="hn-icon hn-brand-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg></button>
+      <div class="hn-brand-panel" id="hn-brand-panel" data-hn-brand-panel hidden>
+      <p class="hn-brand-panel-caption">о платформе</p>
+      <a class="hn-brand-card" href="/formulyar/">
+      <span class="hn-brand-card-logo"><i class="hn-brand-its">its</i><b>formulyar</b></span>
+      <span class="hn-brand-card-desc">Документы практики в одном HTML-файле — офлайн, без регистрации.</span>
+      </a>
+      <nav class="hn-brand-links" aria-label="О платформе">
+      <a href="/stands/methodology.html">Как учиться</a>
+      <a href="/about.html">О себе</a>
+      <a href="/teachers.html">Преподавателям</a>
+      <a href="/faq.html">Вопросы и ответы</a>
+      <a href="/archive.html">Архив</a>
+      <a href="/sitemap.html">Карта сайта</a>
+      </nav>
+      </div>
+      </div>
       <a class="btn btn--primary btn--sm hn-header-cta hn-tone--ink" href="/stands/index.html#universes">Начать учиться</a>
       <button class="hn-iconbtn hn-theme" type="button" data-hn-theme aria-pressed="false" aria-label="Включить тёмную тему">
-        <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
-        <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
+      <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
+      <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
       </button>
       <button class="hn-iconbtn hn-menu-btn" type="button" data-hn-menu-open aria-expanded="false" aria-controls="hn-mobile" aria-label="Открыть меню">
-        <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg>
+      <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg>
       </button>
     </div>
   </div>
@@ -128,7 +130,7 @@
       <aside class="ex-toc" id="ex-toc" aria-label="Содержание темы">
         <p class="ex-eyebrow">содержание</p>
         <p class="ex-toc-progress"><span data-ex-progress-label>0%</span> прочитано</p>
-        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#people">Ключевые люди / стандарты</a><a class="ex-toc-link" href="#how">Как работает</a><a class="ex-toc-link" href="#formulas">Формулы / числа</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#example">Worked example</a><a class="ex-toc-link" href="#sources">Источники</a><a class="ex-toc-link" href="#check-table">Проверочная таблица</a><a class="ex-toc-link" href="#practice">Практика и закрепление</a></nav>
+        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#how">Как работает</a><a class="ex-toc-link" href="#formulas">Формулы и числа</a><a class="ex-toc-link" href="#example">Пример с числами</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#people">Ключевые люди и стандарты</a><a class="ex-toc-link" href="#sources">Источники</a><a class="ex-toc-link" href="#practice">Проверка и закрепление</a></nav>
         <a class="ex-toc-top" href="#top">Наверх <span aria-hidden="true">↑</span></a>
         <button class="btn btn--ghost btn--sm ex-read-btn" type="button" data-ex-complete aria-pressed="false">Отметить изученной</button>
       </aside>
@@ -138,6 +140,30 @@
   <h2 class="ex-panel-title" id="h-why">Зачем</h2>
   <div class="ex-prose prose"><p>Не потерять данные; любой сбой восстанавливается за RTO.</p></div>
 </section>
+<section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
+  <h2 class="ex-panel-title" id="h-definition">Определение</h2>
+  <div class="ex-prose prose"><p>Правило 3-2-1: 3 копии (рабочий + 2 резервных), 2 разных носителя, 1 копия offsite. Правило 3-2-1-1-0 (новое): + 1 копия immutable, + 0 ошибок при восстановлении. RPO (Recovery Point Objective) — допустимая потеря данных во времени; RTO (Recovery Time Objective) — допустимое время восстановления.</p>
+<p>Разберём типы копий. <strong>Full (полная)</strong> — все данные целиком; <strong>Incremental (инкрементальная)</strong> — только изменившиеся с прошлого бэкапа файлы (быстро, но восстановление требует цепочки); <strong>Differential (дифференциальная)</strong> — всё, что изменилось с последней полной (восстановление из двух копий). <strong>Синтетическая полная (synthetic full)</strong> — собирается из инкрементов без повторного чтения источника. <strong>Снимок (snapshot)</strong> — мгновенная копия состояния тома на уровне хранилища: может быть crash-consistent (как при внезапном выключении) или application-consistent (с принудительной записью буферов приложения, например через VSS в Windows). Снимок — не замена резервной копии: он зависит от исходного тома.</p>
+<p><strong>Immutable (неизменяемая копия)</strong> — хранилище запрещает изменение и удаление в течение заданного срока (object lock, WORM); даже администратор с правами не сотрёт её до истечения срока. <strong>Air gap</strong> (воздушный зазор) — физическое отключение носителя от сети, классическая защита от ransomware. <strong>RPO</strong> отвечает на вопрос «сколько данных мы можем потерять» (сколько времени между копиями), <strong>RTO</strong> — «как быстро вернёмся в строй». Это разные числа: копия может быть каждые 15 минут (RPO 15 мин), но восстановление занимать 4 часа (RTO 4 ч).</p></div>
+</section>
+<section class="hn-panel ex-panel" id="how" aria-labelledby="h-how">
+  <h2 class="ex-panel-title" id="h-how">Как работает</h2>
+  <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li><strong>Определить критичность данных (P1/P2/P3)</strong>: что потерять нельзя (база данных, файлы пользователей), что восстановимо (кэши), что можно пересоздать.</li><li><strong>RPO: 24 часа — критично, 7 дней — важные, 30 дней — второстепенные</strong>.</li><li><strong>RTO: 4 часа — критично, 24 часа — важные, 72 часа — второстепенные</strong>.</li><li><strong>Метод: full (раз в неделю) + incremental (раз в день)</strong>. Пример расписания: полная — в воскресенье 02:00, инкремент — ежедневно 02:30. Почему ночью: минимальная нагрузка на сеть и диски; окно 02:00–06:00 (4 часа).</li><li><strong>Хранение: локально + offsite (Cloud или offsite Storage)</strong>; проверка: копия на другом носителе и в другом месте (другая стойка/город/облако).</li><li><strong>Immutable: snapshot, write-once; тест восстановления ежемесячно</strong>. Настройка: на объектном хранилище — object lock / retention; на ленте — WORM-картридж; на диске — отдельный «холодный» сервер без сетевого доступа.</li><li><strong>Шифрование</strong>: копии шифруются (AES-256) до отправки, ключи хранятся отдельно; при ransomware зашифрованные копии тоже не читаются без ключа, но данные не потеряны.</li><li><strong>Проверка целостности</strong>: контрольные суммы, <code>borg check</code>, <code>restic check --read-data-subset 10%</code>; <strong>проверка восстановления</strong>: раз в месяц разворачивают копию во временную среду, замеряют фактическое время (RTO) и фиксируют ошибки (цель — 0). Результат проверки — запись в CMDB и отчёт.</li></ol>
+<p>Поясняющий пример: 500 ГБ данных. При скорости 100 МБ/с полная копия идёт 5000 с ≈ 83 мин; если между копиями меняется 20 ГБ (4%), инкремент занимает ~3,5 мин при той же скорости. Бэкап в окно 02:00–06:00 укладывается с большим запасом.</p></div>
+</section>
+<section class="hn-panel ex-panel" id="formulas" aria-labelledby="h-formulas">
+  <h2 class="ex-panel-title" id="h-formulas">Формулы и числа</h2>
+  <div class="ex-prose prose"><ul class="ex-list"><li>500 ГБ на 100 МБ/с = 500 000 МБ / 100 = 5000 с ≈ 83 мин</li><li>3-2-1-1-0: 3 копии × 2 носителя + 1 offsite + 1 immutable + 0 ошибок восстановления</li><li>RPO 24 ч, RTO 4 ч (для критичных данных); окно бэкапа 02:00–06:00 (4 ч)</li><li>Дедупликация: коэффициент 3:1 → 500 ГБ превращаются в ~170 ГБ на хранилище (ориентир)</li><li>Срок хранения: 30 дней ежедневных копий + 12 еженедельных + 3–5 годовых (GFS-ротация, схема «дед-отец-сын»)</li></ul></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--example" id="example" aria-labelledby="h-example">
+  <h2 class="ex-panel-title" id="h-example">Пример с числами</h2>
+  <div class="ex-prose prose"><p>500 ГБ бизнес-данных. Full бэкап: 83 мин. Incremental: 15 мин. RPO 24ч, RTO 4ч (критично). Immutable snapshot 30 дней. Ежемесячно — тест восстановления (2 часа, 0 ошибок). Результат: восстановление проверено в 3 сценариях.</p></div>
+</section>
+<section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
+  <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
+  <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li>Нет offsite копии</li><li>Нет immutable — ransomware гарантированно перезаписывает</li><li>Нет теста восстановления</li><li>RPO/RTO не зафиксированы</li><li>Только full (нет incremental)</li></ol>
+<p>Дополнение: 6. резервная копия на том же массиве, что и рабочие данные (пожар/сбой RAID забирает обе); 7. копии из-под «живой» БД без согласования (битые дампы) — нужны application-consistent снимки или <code>pg_dump</code>/<code>mysqldump</code>; 8. ключи шифрования рядом с копиями.</p></div>
+</section>
 <section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
   <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
   <div class="ex-prose prose"><p>Резервное копирование старо как само хранение данных: ещё в <span class="ex-mark">1950</span>–<span class="ex-mark">1960</span>-х годах операции переносили на магнитную ленту. Долгое время правило было простым — «сделать копию», но в <span class="ex-mark">1990</span>-х с распространением персональных компьютеров и цифровой фотографии появилась практика хранить копии в разных местах. Правило <strong>3-2-1</strong> (три копии, два разных носителя, одна — вне площадки) приписывают фотографу Питеру Крогу (Peter Krogh), описавшему его в <span class="ex-mark">2009</span> году в книге «The DAM Book»; позже оно стало отраслевой нормой для дата-центров и облаков.</p>
@@ -145,73 +171,39 @@
 <p>Проблема, которую решает резервное копирование в Серверной лаборатории: не «сделать копию», а гарантировать восстановление за оговорённое время. Резервная копия без проверенного восстановления — это не защита, а надежда.</p>
 <p>Резервное копирование родилось вместе с магнитными лентами в <span class="ex-mark">1950</span>-х. Правило «3-2-1» — три копии, два носителя, одна вне площадки — приписывают Питеру Крогу (книга The DAM Book, <span class="ex-mark">2009</span>). Расширение 3-2-1-1-0 добавляет одну неизменяемую (immutable) копию и ноль ошибок при восстановлении. Термины RPO (допустимая потеря данных) и RTO (допустимое время восстановления) пришли из планирования непрерывности бизнеса.</p></div>
 </section>
-<section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
-  <h2 class="ex-panel-title" id="h-definition">Определение</h2>
-  <div class="ex-prose prose"><p>Правило 3-2-1: 3 копии (рабочий + 2 резервных), 2 разных носителя, 1 копия offsite. Правило 3-2-1-1-0 (новое): + 1 копия immutable, + 0 ошибок при восстановлении. RPO (Recovery Point Objective) — допустимая потеря данных во времени; RTO (Recovery Time Objective) — допустимое время восстановления.</p>
-<p>Разберём типы копий. <strong>Full (полная)</strong> — все данные целиком; <strong>Incremental (инкрементальная)</strong> — только изменившиеся с прошлого бэкапа файлы (быстро, но восстановление требует цепочки); <strong>Differential (дифференциальная)</strong> — всё, что изменилось с последней полной (восстановление из двух копий). <strong>Синтетическая полная (synthetic full)</strong> — собирается из инкрементов без повторного чтения источника. <strong>Снимок (snapshot)</strong> — мгновенная копия состояния тома на уровне хранилища: может быть crash-consistent (как при внезапном выключении) или application-consistent (с принудительной записью буферов приложения, например через VSS в Windows). Снимок — не замена резервной копии: он зависит от исходного тома.</p>
-<p><strong>Immutable (неизменяемая копия)</strong> — хранилище запрещает изменение и удаление в течение заданного срока (object lock, WORM); даже администратор с правами не сотрёт её до истечения срока. <strong>Air gap</strong> (воздушный зазор) — физическое отключение носителя от сети, классическая защита от ransomware. <strong>RPO</strong> отвечает на вопрос «сколько данных мы можем потерять» (сколько времени между копиями), <strong>RTO</strong> — «как быстро вернёмся в строй». Это разные числа: копия может быть каждые 15 минут (RPO 15 мин), но восстановление занимать 4 часа (RTO 4 ч).</p></div>
-</section>
-<div class="ex-microcheck">
-  <p class="ex-eyebrow">микропроверка</p>
-  <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="копии/носители/offsite — 3 / 2 / 1" id="q-0">
-  <p class="ex-quiz-q">Что означает «3-2-1»?</p>
-  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="допустимое время восстановления — 4 ч (критично)">допустимое время восстановления — 4 ч (критично)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="допустимая потеря данных — 24 ч (критично)">допустимая потеря данных — 24 ч (критично)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="копии/носители/offsite — 3 / 2 / 1">копии/носители/offsite — 3 / 2 / 1</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="+ immutable + проверка — 1 / 0">+ immutable + проверка — 1 / 0</button></div>
-  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
-  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>копии/носители/offsite — 3 / 2 / 1</p></details>
-</div>
-</div>
 <section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
-  <h2 class="ex-panel-title" id="h-people">Ключевые люди / стандарты</h2>
+  <h2 class="ex-panel-title" id="h-people">Ключевые люди и стандарты</h2>
   <div class="ex-prose prose"><ul class="ex-list"><li>Питер Крог (Peter Krogh) — правило 3-2-1 (<span class="ex-mark">2009</span>, «The DAM Book»); Veeam — популяризация 3-2-1-1-0; Microsoft Azure Backup — официальная рекомендация 3-2-1-1-0.</li><li>ITIL (с конца <span class="ex-mark">1980</span>-х) — дисциплина непрерывности сервисов, RPO/RTO в контексте DR-планирования; NIST SP 800-34 — руководство по планированию непрерывности (Contingency Planning Guide).</li><li>Технологии: rsync (<span class="ex-mark">1996</span>, Эндрю Триджелл), tar/cpio, BorgBackup (<span class="ex-mark">2010</span>), restic (<span class="ex-mark">2014</span>), Bacula (<span class="ex-mark">2000</span>), Veeam, ZFS/Btrfs snapshots.</li></ul></div>
-</section>
-<section class="hn-panel ex-panel" id="how" aria-labelledby="h-how">
-  <h2 class="ex-panel-title" id="h-how">Как работает</h2>
-  <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li><strong>Определить критичность данных (P1/P2/P3)</strong>: что потерять нельзя (база данных, файлы пользователей), что восстановимо (кэши), что можно пересоздать.</li><li><strong>RPO: 24 часа — критично, 7 дней — важные, 30 дней — второстепенные</strong>.</li><li><strong>RTO: 4 часа — критично, 24 часа — важные, 72 часа — второстепенные</strong>.</li><li><strong>Метод: full (раз в неделю) + incremental (раз в день)</strong>. Пример расписания: полная — в воскресенье 02:00, инкремент — ежедневно 02:30. Почему ночью: минимальная нагрузка на сеть и диски; окно 02:00–06:00 (4 часа).</li><li><strong>Хранение: локально + offsite (Cloud или offsite Storage)</strong>; проверка: копия на другом носителе и в другом месте (другая стойка/город/облако).</li><li><strong>Immutable: snapshot, write-once; тест восстановления ежемесячно</strong>. Настройка: на объектном хранилище — object lock / retention; на ленте — WORM-картридж; на диске — отдельный «холодный» сервер без сетевого доступа.</li><li><strong>Шифрование</strong>: копии шифруются (AES-256) до отправки, ключи хранятся отдельно; при ransomware зашифрованные копии тоже не читаются без ключа, но данные не потеряны.</li><li><strong>Проверка целостности</strong>: контрольные суммы, <code>borg check</code>, <code>restic check --read-data-subset 10%</code>; <strong>проверка восстановления</strong>: раз в месяц разворачивают копию во временную среду, замеряют фактическое время (RTO) и фиксируют ошибки (цель — 0). Результат проверки — запись в CMDB и отчёт.</li></ol>
-<p>Поясняющий пример: 500 ГБ данных. При скорости 100 МБ/с полная копия идёт 5000 с ≈ 83 мин; если между копиями меняется 20 ГБ (4%), инкремент занимает ~3,5 мин при той же скорости. Бэкап в окно 02:00–06:00 укладывается с большим запасом.</p></div>
-</section>
-<div class="ex-microcheck">
-  <p class="ex-eyebrow">микропроверка</p>
-  <div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="+ immutable + проверка — 1 / 0" id="q-1">
-  <p class="ex-quiz-q">Какой смысл у термина «3-2-1-1-0»?</p>
-  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="копии/носители/offsite — 3 / 2 / 1">копии/носители/offsite — 3 / 2 / 1</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="допустимая потеря данных — 24 ч (критично)">допустимая потеря данных — 24 ч (критично)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="полная / инкрементальная — неделя / день">полная / инкрементальная — неделя / день</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="+ immutable + проверка — 1 / 0">+ immutable + проверка — 1 / 0</button></div>
-  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
-  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>+ immutable + проверка — 1 / 0</p></details>
-</div>
-</div>
-<section class="hn-panel ex-panel" id="formulas" aria-labelledby="h-formulas">
-  <h2 class="ex-panel-title" id="h-formulas">Формулы / числа</h2>
-  <div class="ex-prose prose"><ul class="ex-list"><li>500 ГБ на 100 МБ/с = 500 000 МБ / 100 = 5000 с ≈ 83 мин</li><li>3-2-1-1-0: 3 копии × 2 носителя + 1 offsite + 1 immutable + 0 ошибок восстановления</li><li>RPO 24 ч, RTO 4 ч (для критичных данных); окно бэкапа 02:00–06:00 (4 ч)</li><li>Дедупликация: коэффициент 3:1 → 500 ГБ превращаются в ~170 ГБ на хранилище (ориентир)</li><li>Срок хранения: 30 дней ежедневных копий + 12 еженедельных + 3–5 годовых (GFS-ротация, схема «дед-отец-сын»)</li></ul></div>
-</section>
-<section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
-  <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
-  <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li>Нет offsite копии</li><li>Нет immutable — ransomware гарантированно перезаписывает</li><li>Нет теста восстановления</li><li>RPO/RTO не зафиксированы</li><li>Только full (нет incremental)</li></ol>
-<p>Дополнение: 6. резервная копия на том же массиве, что и рабочие данные (пожар/сбой RAID забирает обе); 7. копии из-под «живой» БД без согласования (битые дампы) — нужны application-consistent снимки или <code>pg_dump</code>/<code>mysqldump</code>; 8. ключи шифрования рядом с копиями.</p></div>
-</section>
-<section class="hn-panel ex-panel ex-panel--example" id="example" aria-labelledby="h-example">
-  <h2 class="ex-panel-title" id="h-example">Worked example</h2>
-  <div class="ex-prose prose"><p>500 ГБ бизнес-данных. Full бэкап: 83 мин. Incremental: 15 мин. RPO 24ч, RTO 4ч (критично). Immutable snapshot 30 дней. Ежемесячно — тест восстановления (2 часа, 0 ошибок). Результат: восстановление проверено в 3 сценариях.</p></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--sources" id="sources" aria-labelledby="h-sources">
   <h2 class="ex-panel-title" id="h-sources">Источники</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li><a href="https://yandex.cloud/ru/docs/glossary/backup-3-2-1" target="_blank" rel="noopener noreferrer">yandex.cloud — 3-2-1</a></li><li><a href="https://habr.com/ru/companies/cloud4y/articles/1031604" target="_blank" rel="noopener noreferrer">habr.com — 3-2-1-1-0 (immutable + проверка)</a></li><li><a href="https://cyberprotect.ru/blog/backup-policy" target="_blank" rel="noopener noreferrer">cyberprotect.ru — RPO/RTO, критерии</a></li><li><a href="https://learn.microsoft.com/ru-ru/azure/backup/azure-backup-3-2-1-1-0-strategy" target="_blank" rel="noopener noreferrer">learn.microsoft.com — Azure 3-2-1-1-0</a></li><li><a href="https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final" target="_blank" rel="noopener noreferrer">NIST SP 800-34 Rev. 1 — Contingency Planning Guide</a></li><li><a href="https://en.wikipedia.org/wiki/Backup_rotation_scheme" target="_blank" rel="noopener noreferrer">Википедия — Backup rotation scheme</a></li><li><a href="https://borgbackup.readthedocs.io/en/stable/" target="_blank" rel="noopener noreferrer">BorgBackup — документация</a></li><li><a href="https://restic.readthedocs.io/en/stable/" target="_blank" rel="noopener noreferrer">restic — документация</a></li></ol></div>
 </section>
-<section class="hn-panel ex-panel" id="check-table" aria-labelledby="h-check-table">
-  <h2 class="ex-panel-title" id="h-check-table">Проверочная таблица</h2>
-  <div class="ex-prose prose"><div class="ex-table-wrap"><table class="ex-table"><thead><tr><th scope="col">Термин</th><th scope="col">Значение</th><th scope="col">Ориентир</th></tr></thead><tbody><tr><td>3-2-1</td><td>копии/носители/offsite</td><td>3 / 2 / 1</td></tr><tr><td>3-2-1-1-0</td><td>+ immutable + проверка</td><td>1 / 0</td></tr><tr><td>RPO</td><td>допустимая потеря данных</td><td>24 ч (критично)</td></tr><tr><td>RTO</td><td>допустимое время восстановления</td><td>4 ч (критично)</td></tr><tr><td>Full/Incremental</td><td>полная / инкрементальная</td><td>неделя / день</td></tr></tbody></table></div></div>
-</section>
 <section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">
   <p class="ex-eyebrow">закрепление</p>
-  <h2 class="ex-panel-title" id="h-practice">Практика и закрепление</h2>
-  <p class="ex-practice-lead">Проверьте понимание, объясните тему своими словами и запланируйте возврат к ней.</p>
+  <h2 class="ex-panel-title" id="h-practice">Проверка и закрепление</h2>
+  <p class="ex-practice-lead">Ответьте на вопросы, сопоставьте понятия, объясните тему своими словами и отметьте, когда к ней вернуться.</p>
   <div class="ex-practice-block">
   <h3 class="ex-subhead">Проверьте себя</h3>
-  <div class="ex-quiz"><div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="допустимая потеря данных — 24 ч (критично)" id="q-100">
+  <div class="ex-quiz"><div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="копии/носители/offsite — 3 / 2 / 1" id="q-100">
+  <p class="ex-quiz-q">Что означает «3-2-1»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="допустимое время восстановления — 4 ч (критично)">допустимое время восстановления — 4 ч (критично)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="допустимая потеря данных — 24 ч (критично)">допустимая потеря данных — 24 ч (критично)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="копии/носители/offsite — 3 / 2 / 1">копии/носители/offsite — 3 / 2 / 1</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="+ immutable + проверка — 1 / 0">+ immutable + проверка — 1 / 0</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>копии/носители/offsite — 3 / 2 / 1</p></details>
+</div>
+<div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="+ immutable + проверка — 1 / 0" id="q-101">
+  <p class="ex-quiz-q">Какой смысл у термина «3-2-1-1-0»?</p>
+  <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="копии/носители/offsite — 3 / 2 / 1">копии/носители/offsite — 3 / 2 / 1</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="допустимая потеря данных — 24 ч (критично)">допустимая потеря данных — 24 ч (критично)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="полная / инкрементальная — неделя / день">полная / инкрементальная — неделя / день</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="+ immutable + проверка — 1 / 0">+ immutable + проверка — 1 / 0</button></div>
+  <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
+  <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>+ immutable + проверка — 1 / 0</p></details>
+</div>
+<div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="допустимая потеря данных — 24 ч (критично)" id="q-102">
   <p class="ex-quiz-q">Какой смысл у термина «RPO»?</p>
   <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="допустимая потеря данных — 24 ч (критично)">допустимая потеря данных — 24 ч (критично)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="полная / инкрементальная — неделя / день">полная / инкрементальная — неделя / день</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="копии/носители/offsite — 3 / 2 / 1">копии/носители/offsite — 3 / 2 / 1</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="допустимое время восстановления — 4 ч (критично)">допустимое время восстановления — 4 ч (критично)</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
   <details class="ex-qa ex-quiz-fallback"><summary>Показать ответ</summary><p>допустимая потеря данных — 24 ч (критично)</p></details>
 </div>
-<div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="допустимое время восстановления — 4 ч (критично)" id="q-101">
+<div class="ex-quiz-item" data-ex-quiz-item data-ex-answer="допустимое время восстановления — 4 ч (критично)" id="q-103">
   <p class="ex-quiz-q">Какой смысл у термина «RTO»?</p>
   <div class="ex-quiz-options" data-ex-options hidden role="group" aria-label="Варианты ответа"><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="+ immutable + проверка — 1 / 0">+ immutable + проверка — 1 / 0</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="допустимое время восстановления — 4 ч (критично)">допустимое время восстановления — 4 ч (критично)</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="полная / инкрементальная — неделя / день">полная / инкрементальная — неделя / день</button><button class="btn btn--ghost btn--sm quiz-option ex-quiz-opt" type="button" data-ex-option="допустимая потеря данных — 24 ч (критично)">допустимая потеря данных — 24 ч (критично)</button></div>
   <p class="ex-quiz-feedback" data-ex-feedback aria-live="polite"></p>
@@ -219,7 +211,7 @@
 </div></div>
 </div>
 <div class="ex-practice-block">
-  <h3 class="ex-subhead">Мини-игра: сопоставьте пары</h3>
+  <h3 class="ex-subhead">Сопоставьте понятия</h3>
   <div class="ex-game" data-ex-game hidden>
     <p class="ex-game-hint">Выберите термин, затем подходящее значение.</p>
     <div class="ex-game-cols">
@@ -231,7 +223,7 @@
   <div data-ex-pairs hidden><span data-term="3-2-1" data-value="копии/носители/offsite — 3 / 2 / 1"></span><span data-term="3-2-1-1-0" data-value="+ immutable + проверка — 1 / 0"></span><span data-term="RPO" data-value="допустимая потеря данных — 24 ч (критично)"></span><span data-term="RTO" data-value="допустимое время восстановления — 4 ч (критично)"></span></div>
 </div>
 <div class="ex-practice-block ex-self">
-  <h3 class="ex-subhead">Объясни своими словами</h3>
+  <h3 class="ex-subhead">Объясните своими словами</h3>
   <label class="ex-label" for="ex-self-ops-12-rezerv">Коротко объясните тему «Резервное копирование» в 3 предложениях — без подсказок.</label>
   <textarea class="ex-textarea" id="ex-self-ops-12-rezerv" rows="4" data-ex-self placeholder="Своими словами: что это, как работает и где используется…"></textarea>
   <p class="ex-save" data-ex-self-status aria-live="polite"></p>
@@ -241,7 +233,7 @@
   <div class="ex-checklist" data-ex-checklist><label class="ex-check"><input type="checkbox" data-ex-check="0"><span>чек-лист бэкапа: 3 копии</span></label><label class="ex-check"><input type="checkbox" data-ex-check="1"><span>2 носителя</span></label><label class="ex-check"><input type="checkbox" data-ex-check="2"><span>1 offsite</span></label><label class="ex-check"><input type="checkbox" data-ex-check="3"><span>1 immutable</span></label><label class="ex-check"><input type="checkbox" data-ex-check="4"><span>тест восстановления за месяц</span></label><label class="ex-check"><input type="checkbox" data-ex-check="5"><span>шифрование</span></label></div>
 </div>
 <div class="ex-practice-block ex-review" data-ex-review hidden>
-  <h3 class="ex-subhead">Вернуться к теме</h3>
+  <h3 class="ex-subhead">Когда вернуться к теме</h3>
   <p class="ex-review-lead">Интервальное повторение: вернитесь к теме через 1, 3, 7 или 14 дней.</p>
   <div class="ex-review-actions">
     <button class="btn btn--ghost btn--sm ex-review-btn" type="button" data-ex-review-step="again">Повторить через 1 день</button>
@@ -313,7 +305,7 @@
   </div>
 </footer>
 <script src="/assets/home-v19.js?v=0b4d8e41" defer></script>
-<script src="/assets/theory.js?v=1b625c19" defer></script>
+<script src="/assets/theory.js?v=1053d467" defer></script>
 <script src="/assets/sw-register.js?v=8d40356e" defer></script>
 <script src="/assets/global-search.js?v=7b49dc49" defer></script>
 </body>

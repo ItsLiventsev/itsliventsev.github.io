@@ -203,7 +203,7 @@ function quiz(cfg, engine) {
         '<li>' + rich(option) + '</li>').join('') + '</ul>' : '') +
       '</details>').join('');
   const cta = '<p><a class="btn btn--primary" data-lab-pass-cta href="' + hubFor(engine) +
-    '?return=' + encodeURIComponent(cfg.id + '.html') + '">Получить пропуск и пройти с проверкой</a></p>';
+    '?return=' + encodeURIComponent(cfg.id + '.html') + '">Получить пропуск</a></p>';
   return questions + cta;
 }
 
@@ -219,7 +219,7 @@ function readOnlyNote(cfg, engine) {
   const label = engine === 'ops' ? 'консоль сервисного центра'
     : engine === 'office' ? 'кабинет бюро' : 'кабинет Сетевой лаборатории';
   return '\n<p class="lab-static-note" data-lab-readonly-note hidden><strong>Режим чтения.</strong> ' +
-    'Текст открыт без входа; прогресс, тесты и сдача — после входа: ' +
+    'Текст открыт всем; прогресс, тесты и сдача — после получения пропуска: ' +
     '<a href="' + hub + '?return=' + encodeURIComponent(cfg.id + '.html') + '">' + label + '</a>.</p>';
 }
 

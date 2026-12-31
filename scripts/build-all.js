@@ -32,6 +32,7 @@ const steps = [
   ['метаданные страниц: data-section/data-page-id', ['scripts/build-page-meta.js']],
   ['оболочка: 5 разделов и поиск в разметке', ['scripts/build-brand-menu.js']],
   ['Библиотека: вкладки Материалы · Архив · Лента', ['scripts/build-library-tabs.js']],
+  ['бандлы CSS/JS лабораторных', ['scripts/build-bundles.js']],
   ['критические стили главной', ['scripts/build-critical-css.js']],
   ['версии статики в разметке', ['scripts/build-asset-tokens.js', '--write']],
   ['поисковый индекс', ['scripts/build-search-index.js']]
