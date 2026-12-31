@@ -44,6 +44,13 @@
   `.toast`, `.tooltip`, `.icon-btn`, `.chip`, `.badge`, `.skeleton`, `.tabs` (панель вкладок с `role="tablist"`/`aria-selected`),
   `.segmented` (сегментный переключатель), `.quiz-option` (вариант ответа), `.stat` (показатель),
   `.progress` (полоса прогресса), `.disclosure` (раскрывающийся блок) — слой `assets/ui-components.css`, витрина `styleguide.html`.
+- Примитивы в духе coss ui (ванильный порт без React и Tailwind, паттерны из `github.com/cosscom/ui`, MIT):
+  `.kbd` и `.kbd-group` (подсказки клавиш, в том числе внутри кнопки), `.spinner` (индикатор загрузки,
+  `role="status"`), загрузка кнопки по `aria-busy="true"` — текст скрывается, спиннер по центру, ширина не прыгает;
+  статусные плашки `.badge--ok`, `.badge--warn`, `.badge--bad`, `.badge--info`, `.badge--outline`;
+  оповещения `.alert` (`.alert--info`, `.alert--ok`, `.alert--warn`, `.alert--bad`), `.alert__title`,
+  `.alert__desc`; пустое состояние `.empty` (`.empty__icon`, `.empty__title`, `.empty__desc`,
+  `.empty__actions`) — всё в `assets/ui-components.css`, витрина `styleguide.html`.
 - Шапка и подвал: `.hn-header`, `.hn-footer`, `.hn-mobile`, `.hn-theme`,
   `.hn-menu-btn`.
 - Уведомления и счётчики: `.ui-toast`, `.ui-toast-close`, `.ui-count`.

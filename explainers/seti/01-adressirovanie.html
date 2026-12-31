@@ -14,7 +14,7 @@
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/home-v19.css?v=f76da146">
-<link rel="stylesheet" href="/assets/explainers.css?v=7030c81e">
+<link rel="stylesheet" href="/assets/explainers.css?v=2970ee34">
 <link rel="stylesheet" href="/assets/global-search.css?v=50a8cf49">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/explainers/seti/01-adressirovanie.html">
@@ -116,13 +116,18 @@
     <noscript><nav class="hn-noscript-nav" aria-label="Разделы сайта без JavaScript"><a href="/stands/index.html">Практика</a> · <a href="/explainers/index.html">Теория</a> · <a href="/articles.html">Материалы</a> · <a href="/projects.html">Проекты</a> · <a href="/feed.html">Лента</a> · <a href="/sitemap.html">Карта сайта</a></nav></noscript></header>
 <main id="content" data-ex-topic="seti-01-adressirovanie" data-ex-title="Адресация и подсети">
   <div class="ex-readbar" aria-hidden="true"><i data-ex-progress></i></div>
-  <section class="ex-hero ex-tone--steel hn-band--surface" id="top" aria-labelledby="ex-title">
+  <section class="ex-hero ex-hero--media ex-tone--steel hn-band--surface" id="top" aria-labelledby="ex-title">
   <div class="hn-wrap">
-    <nav class="hn-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/seti/index.html">Сетевая лаборатория</a><span aria-hidden="true">/</span><span aria-current="page">Адресация и подсети</span></nav>
-    <p class="hn-badge"><i aria-hidden="true"></i>теория · Сетевая лаборатория · 01 Понять</p>
-    <h1 class="ex-title" id="ex-title">Адресация и подсети — теория</h1>
-    <p class="ex-lede">Навык расчёта подсетей и масок — без него не настраивается ни один интерфейс и ни одна сеть.</p>
-    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>≈ 6 мин чтения</li><li>в программе — 4 ч</li><li>8 источников</li><li>проверено: декабрь 2026</li></ul>
+    <div class="ex-hero-grid">
+      <div class="ex-hero-copy"><nav class="hn-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/seti/index.html">Сетевая лаборатория</a><span aria-hidden="true">/</span><span aria-current="page">Адресация и подсети</span></nav>
+    <p class="hn-badge"><i aria-hidden="true"></i>теория · Сетевая лаборатория</p>
+    <h1 class="ex-title" id="ex-title">Адресация и подсети</h1>
+    <p class="ex-lede">IPv4-адрес — 32 бита, записанные четырьмя октетами (0. 0. 0. 0 — 255. 255. 255. 255, ~4. 3 млрд адресов).  Маска делит адрес на сетевую и хостовую части.  Запись /24 = 24 единичных бита маски = 255. 255. 255. 0.</p></div>
+      <div class="ex-hero-aside"><figure class="ex-figure ex-hero-figure">
+  <img src="/assets/theory/vint-cerf.jpg" alt="Портрет: Vint Cerf" width="480" height="640" loading="lazy" decoding="async">
+  <figcaption>Винт Серф — один из авторов TCP/IP и архитектор адресации Интернета. <span class="ex-figure-credit">Фото: <a href="https://commons.wikimedia.org/wiki/File%3ADr_Vint_Cerf_ForMemRS_(cropped).jpg" target="_blank" rel="noopener noreferrer">Duncan.Hull</a>, CC BY-SA 4.0, Wikimedia Commons</span></figcaption>
+</figure></div>
+    </div>
   </div>
 </section>
   <section class="ex-section" aria-label="Материал темы">
@@ -130,24 +135,37 @@
       <aside class="ex-toc" id="ex-toc" aria-label="Содержание темы">
         <p class="ex-eyebrow">содержание</p>
         <p class="ex-toc-progress"><span data-ex-progress-label>0%</span> прочитано</p>
-        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#how">Как работает (шаг за шагом)</a><a class="ex-toc-link" href="#formulas">Формулы и числа</a><a class="ex-toc-link" href="#example">Пример с числами</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#people">Ключевые люди и стандарты</a><a class="ex-toc-link" href="#sources">Источники</a><a class="ex-toc-link" href="#practice">Проверка и закрепление</a></nav>
+        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем это нужно</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#how">Как это работает</a><a class="ex-toc-link" href="#formulas">Формулы и числа</a><a class="ex-toc-link" href="#example">Разобранный пример</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#people">Ключевые люди и стандарты</a><a class="ex-toc-link" href="#terms">Ключевые термины</a><a class="ex-toc-link" href="#sources">Источники и литература</a><a class="ex-toc-link" href="#practice">Проверка и закрепление</a></nav>
         <a class="ex-toc-top" href="#top">Наверх <span aria-hidden="true">↑</span></a>
         <button class="btn btn--ghost btn--sm ex-read-btn" type="button" data-ex-complete aria-pressed="false">Отметить изученной</button>
       </aside>
       <a class="ex-toc-float" href="#ex-toc">Содержание</a>
       <div class="ex-theory-main">
+<aside class="hn-panel ex-panel ex-infobox" aria-label="Карточка темы">
+  <p class="ex-eyebrow">карточка темы</p>
+  <dl class="ex-factlist"><div class="ex-fact"><dt>Раздел</dt><dd><a href="/explainers/seti/index.html">Сетевая лаборатория</a></dd></div><div class="ex-fact"><dt>Этап</dt><dd>фаза 01 · Понять</dd></div><div class="ex-fact"><dt>Чтение</dt><dd>≈ 6 мин · в программе 4 ч</dd></div><div class="ex-fact"><dt>Объём</dt><dd>1 021 слов</dd></div><div class="ex-fact"><dt>Источники</dt><dd>8</dd></div><div class="ex-fact"><dt>Проверено</dt><dd>декабрь 2026</dd></div><div class="ex-fact"><dt>Терминов</dt><dd><a href="#terms">6</a></dd></div></dl>
+</aside>
 <section class="hn-panel ex-panel ex-panel--goal" id="why" aria-labelledby="h-why">
-  <h2 class="ex-panel-title" id="h-why">Зачем</h2>
+  <h2 class="ex-panel-title" id="h-why"><span class="ex-panel-num" aria-hidden="true">01</span>Зачем это нужно</h2>
   <div class="ex-prose prose"><p>Навык расчёта подсетей и масок — без него не настраивается ни один интерфейс и ни одна сеть.</p></div>
 </section>
-<section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
-  <h2 class="ex-panel-title" id="h-definition">Определение</h2>
+<section class="hn-panel ex-panel ex-panel--definition" id="definition" aria-labelledby="h-definition">
+  <h2 class="ex-panel-title" id="h-definition"><span class="ex-panel-num" aria-hidden="true">02</span>Определение</h2>
   <div class="ex-prose prose"><p>IPv4-адрес — 32 бита, записанные четырьмя октетами (0.0.0.0 — 255.255.255.255, ~4.3 млрд адресов). Маска делит адрес на сетевую и хостовую части. Запись /24 = 24 единичных бита маски = 255.255.255.0. Число узлов подсети = 2^h − 2, где h — нулевые биты маски (минус сетевой и широковещательный адреса).</p>
 <p>Маска — непрерывная последовательность единичных битов слева; «дырки» в маске (например, 255.0.255.0) запрещены, поэтому в обиходе маску задают префиксом /n, n = 0…32. Адрес с нулевой хостовой частью — адрес сети (network), с единичной — широковещательный (broadcast); первый и последний узел диапазона обычно занимают шлюз (gateway) и резерв.</p>
 <p>Границы применимости: это unicast-адресация IPv4. Специальные диапазоны: 127.0.0.0/8 — loopback; 169.254.0.0/16 — link-local (<span class="ex-mark">RFC 3927</span>); частные сети <span class="ex-mark">RFC 1918</span> — 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16; 100.64.0.0/10 — адреса операторского NAT (CGNAT, <span class="ex-mark">RFC 6598</span>); 224.0.0.0/4 — multicast; 240.0.0.0/4 — зарезервировано. Исключения из «минус два»: /31 (<span class="ex-mark">RFC 3021</span>) — два узла на point-to-point, /32 — один адрес (loopback или host route).</p></div>
 </section>
+<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
+  <h2 class="ex-panel-title" id="h-history"><span class="ex-panel-num" aria-hidden="true">03</span>История и контекст</h2>
+  <div class="ex-prose prose"><p>IPv4 появился в документах ARPANET в начале <span class="ex-mark">1980</span>-х: Винт Серф (Vint Cerf) и Боб Кан (Bob Kahn) описали TCP/IP в статье <span class="ex-mark">1974</span> года, а <span class="ex-mark">RFC 791</span> (сентябрь <span class="ex-mark">1981</span>) закрепил 32-битный адрес и деление на классы A/B/C (<span class="ex-mark">RFC 790</span>, <span class="ex-mark">RFC 990</span>). Классовая модель оказалась расточительной: организации среднего размера не помещались в класс C (254 адреса), но получали класс B (65 534 адреса), и адресное пространство быстро «размазывалось».</p>
+<p>В <span class="ex-mark">1985</span> году <span class="ex-mark">RFC 950</span> ввёл маску подсети (subnet mask) — адрес стал трёхуровневым: сеть → подсеть → узел. В <span class="ex-mark">1993</span>-м на смену классам пришла бесклассовая маршрутизация CIDR (Classless Inter-Domain Routing): <span class="ex-mark">RFC 1519</span>, позже пересмотренный в <span class="ex-mark">RFC 4632</span> (август <span class="ex-mark">2006</span>). Теперь длину префикса задавали числом бит (/24), а не классом, что позволило экономить пространство и агрегировать маршруты. <span class="ex-mark">RFC 1878</span> (<span class="ex-mark">1995</span>) описал VLSM — маски переменной длины внутри одной сети, а <span class="ex-mark">RFC 3021</span> (<span class="ex-mark">2000</span>) разрешил /31 для двухточечных линков. Полное исчерпание пула IPv4 IANA зафиксировала 3 февраля <span class="ex-mark">2011</span> года; смягчали проблему NAT (<span class="ex-mark">RFC 1631</span>, <span class="ex-mark">1994</span>) и IPv6.</p></div>
+  <div class="ex-timeline-wrap">
+  <h3 class="ex-subhead ex-inline-head">Хронология</h3>
+  <ol class="ex-timeline"><li><span class="ex-timeline-year">1980</span><span class="ex-timeline-text">IPv4 появился в документах ARPANET в начале 1980 -х: Винт Серф (Vint Cerf) и Боб Кан (Bob Kahn) описали TCP/IP в статье 1974 года, а RFC…</span></li><li><span class="ex-timeline-year">1985</span><span class="ex-timeline-text">В 1985 году RFC 950 ввёл маску подсети (subnet mask) — адрес стал трёхуровневым: сеть → подсеть → узел.</span></li><li><span class="ex-timeline-year">1993</span><span class="ex-timeline-text">В 1993 -м на смену классам пришла бесклассовая маршрутизация CIDR (Classless Inter-Domain Routing): RFC 1519, позже пересмотренный в RFC…</span></li><li><span class="ex-timeline-year">1878</span><span class="ex-timeline-text">RFC 1878 (1995) описал VLSM — маски переменной длины внутри одной сети, а RFC 3021 (2000) разрешил /31 для двухточечных линков.</span></li><li><span class="ex-timeline-year">2011</span><span class="ex-timeline-text">Полное исчерпание пула IPv4 IANA зафиксировала 3 февраля 2011 года; смягчали проблему NAT (RFC 1631, 1994) и IPv6.</span></li></ol>
+</div>
+</section>
 <section class="hn-panel ex-panel" id="how" aria-labelledby="h-how">
-  <h2 class="ex-panel-title" id="h-how">Как работает (шаг за шагом)</h2>
+  <h2 class="ex-panel-title" id="h-how"><span class="ex-panel-num" aria-hidden="true">04</span>Как это работает</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li>Маска определяет число сети/хоста: /24 → 255.255.255.0 → 24 бита сети, 8 бит хостов</li><li>Число узлов: 2^h − 2 (где h — нулевые биты маски)</li><li>VLSM («от большего к меньшему») — сначала выделяем самые крупные сети</li><li>Network = addr AND mask; Broadcast = Network | ~mask</li><li>Проверка — сначала ручной расчёт, затем IP-калькулятор</li></ol>
 <p class="ex-note"><strong>Почему так.</strong> Сетевую часть вычисляют побитовым И (AND) адреса и маски: на месте единиц маски остаются биты адреса, на месте нулей — нули. Широковещательный адрес — побитовое ИЛИ с инверсией маски (все хостовые биты = 1). Пример: 172.16.37.200/26 → маска 255.255.255.192, 172.16.37.200 AND 255.255.255.192 = 172.16.37.192 (сеть), broadcast 172.16.37.255, узлы .193–.254, всего 62.</p>
 <p class="ex-note"><strong>Почему VLSM — от большего к меньшему.</strong> Каждая подсеть начинается с адреса, кратного размеру своего блока. Если сначала взять мелкий блок /28 (16 адресов), он займёт начало диапазона и «расколет» остаток так, что крупный /26 (64 адреса) уже не влезет без дыры. Поэтому блоки сортируют по убыванию размера.</p>
@@ -155,37 +173,44 @@
 <p class="ex-note"><strong>Зачем агрегация.</strong> Четыре подсети 192.168.10.0/24 … 192.168.13.0/24 сворачиваются в один анонс 192.168.12.0/22 (маска 255.255.252.0, 1024 адреса). Это сокращает таблицу маршрутов; при выборе пути действует правило самой длинной маски (longest prefix match): /30 побеждает /22.</p></div>
 </section>
 <section class="hn-panel ex-panel" id="formulas" aria-labelledby="h-formulas">
-  <h2 class="ex-panel-title" id="h-formulas">Формулы и числа</h2>
+  <h2 class="ex-panel-title" id="h-formulas"><span class="ex-panel-num" aria-hidden="true">05</span>Формулы и числа</h2>
   <div class="ex-prose prose"><pre class="ex-code" tabindex="0"><code>Всего адресов в подсети = 2^h
 Узлов = 2^h − 2 (network и broadcast вычитаются)
 Число подсетей при новой маске /m = 2^(m - n), где m &gt; n
 Network = (addr AND mask)
 Broadcast = Network | (~mask)</code></pre>
 <div class="ex-table-wrap"><table class="ex-table"><thead><tr><th scope="col">Префикс</th><th scope="col">Маска</th><th scope="col">Адресов</th><th scope="col">Узлов</th></tr></thead><tbody><tr><td>/24</td><td>255.255.255.0</td><td>256</td><td>254</td></tr><tr><td>/25</td><td>255.255.255.128</td><td>128</td><td>126</td></tr><tr><td>/26</td><td>255.255.255.192</td><td>64</td><td>62</td></tr><tr><td>/27</td><td>255.255.255.224</td><td>32</td><td>30</td></tr><tr><td>/28</td><td>255.255.255.240</td><td>16</td><td>14</td></tr><tr><td>/29</td><td>255.255.255.248</td><td>8</td><td>6</td></tr><tr><td>/30</td><td>255.255.255.252</td><td>4</td><td>2</td></tr><tr><td>/31</td><td>255.255.255.254</td><td>2</td><td>2 (point-to-point)</td></tr></tbody></table></div></div>
+  <figure class="ex-figure ex-chart">
+  <svg class="ex-chart-svg" viewBox="0 0 640 256" width="640" height="256" role="img" aria-label="Адресов в подсети по префиксу. Всего адресов в подсети = 2^h, узлов = 2^h − 2 (network и broadcast вычитаются)." focusable="false"><title>Адресов в подсети по префиксу</title><g class="ex-chart-row"><text class="ex-chart-label" x="160" y="32" text-anchor="end">/24</text><rect class="ex-chart-track" x="170" y="18" width="380" height="18" rx="4"/><rect class="ex-chart-bar" x="170" y="18" width="380" height="18" rx="4"/><text class="ex-chart-value" x="558" y="32">256 адресов</text></g><g class="ex-chart-row"><text class="ex-chart-label" x="160" y="66" text-anchor="end">/25</text><rect class="ex-chart-track" x="170" y="52" width="380" height="18" rx="4"/><rect class="ex-chart-bar" x="170" y="52" width="190" height="18" rx="4"/><text class="ex-chart-value" x="368" y="66">128 адресов</text></g><g class="ex-chart-row"><text class="ex-chart-label" x="160" y="100" text-anchor="end">/26</text><rect class="ex-chart-track" x="170" y="86" width="380" height="18" rx="4"/><rect class="ex-chart-bar" x="170" y="86" width="95" height="18" rx="4"/><text class="ex-chart-value" x="273" y="100">64 адресов</text></g><g class="ex-chart-row"><text class="ex-chart-label" x="160" y="134" text-anchor="end">/27</text><rect class="ex-chart-track" x="170" y="120" width="380" height="18" rx="4"/><rect class="ex-chart-bar" x="170" y="120" width="48" height="18" rx="4"/><text class="ex-chart-value" x="226" y="134">32 адресов</text></g><g class="ex-chart-row"><text class="ex-chart-label" x="160" y="168" text-anchor="end">/28</text><rect class="ex-chart-track" x="170" y="154" width="380" height="18" rx="4"/><rect class="ex-chart-bar" x="170" y="154" width="24" height="18" rx="4"/><text class="ex-chart-value" x="202" y="168">16 адресов</text></g><g class="ex-chart-row"><text class="ex-chart-label" x="160" y="202" text-anchor="end">/29</text><rect class="ex-chart-track" x="170" y="188" width="380" height="18" rx="4"/><rect class="ex-chart-bar" x="170" y="188" width="12" height="18" rx="4"/><text class="ex-chart-value" x="190" y="202">8 адресов</text></g><g class="ex-chart-row"><text class="ex-chart-label" x="160" y="236" text-anchor="end">/30</text><rect class="ex-chart-track" x="170" y="222" width="380" height="18" rx="4"/><rect class="ex-chart-bar" x="170" y="222" width="6" height="18" rx="4"/><text class="ex-chart-value" x="184" y="236">4 адресов</text></g></svg>
+  <figcaption><strong class="ex-chart-title">Адресов в подсети по префиксу</strong> — Всего адресов в подсети = 2^h, узлов = 2^h − 2 (network и broadcast вычитаются).</figcaption>
+</figure>
 </section>
 <section class="hn-panel ex-panel ex-panel--example" id="example" aria-labelledby="h-example">
-  <h2 class="ex-panel-title" id="h-example">Пример с числами</h2>
+  <h2 class="ex-panel-title" id="h-example"><span class="ex-panel-num" aria-hidden="true">06</span>Разобранный пример</h2>
   <div class="ex-prose prose"><p>192.168.10.0/24 → разбиваем на 4 подсети /26:</p>
 <ul class="ex-list"><li>/26 = 64 адреса, 62 узла (2^6−2=62)</li><li>192.168.10.0/26 — узлы .1–.62</li><li>192.168.10.64/26 — узлы .65–.126</li><li>192.168.10.128/26 — узлы .129–.190</li><li>192.168.10.192/26 — узлы .193–.254</li></ul>
 <p>Дополнительный кейс: офис на 100 рабочих мест — берём /25 (126 узлов, 192.168.10.0/25), серверная на 20 машин — /27 (30 узлов, 192.168.10.128/27), линк к провайдеру — /30 (2 адреса, 192.168.10.160/30). Суммарно в /24: 128 + 32 + 4 = 164 адреса из 256, остаток — под рост и резерв.</p></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
-  <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
+  <h2 class="ex-panel-title" id="h-mistakes"><span class="ex-panel-num" aria-hidden="true">07</span>Частые ошибки</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li>Забыть вычесть network и broadcast адреса — &quot;ошибка на 2&quot;</li><li>Неверный VLSM-порядок — сначала «большие» сети, иначе «потеря» адресов</li><li>Считать broadcast как узел (часто путают с первой/последней)</li><li>Использовать калькулятор первым → калькулятор заменяет понимание, не контролирует</li><li>Задать адрес сети, не кратный размеру блока (например, /26 с .50) — такая подсеть некорректна, реальный network будет .0 или .64</li><li>Перекрыть две подсети или выдать шлюз вне диапазона (например, .254 для /26 с сетью .192 — уже broadcast)</li></ol></div>
 </section>
-<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
-  <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
-  <div class="ex-prose prose"><p>IPv4 появился в документах ARPANET в начале <span class="ex-mark">1980</span>-х: Винт Серф (Vint Cerf) и Боб Кан (Bob Kahn) описали TCP/IP в статье <span class="ex-mark">1974</span> года, а <span class="ex-mark">RFC 791</span> (сентябрь <span class="ex-mark">1981</span>) закрепил 32-битный адрес и деление на классы A/B/C (<span class="ex-mark">RFC 790</span>, <span class="ex-mark">RFC 990</span>). Классовая модель оказалась расточительной: организации среднего размера не помещались в класс C (254 адреса), но получали класс B (65 534 адреса), и адресное пространство быстро «размазывалось».</p>
-<p>В <span class="ex-mark">1985</span> году <span class="ex-mark">RFC 950</span> ввёл маску подсети (subnet mask) — адрес стал трёхуровневым: сеть → подсеть → узел. В <span class="ex-mark">1993</span>-м на смену классам пришла бесклассовая маршрутизация CIDR (Classless Inter-Domain Routing): <span class="ex-mark">RFC 1519</span>, позже пересмотренный в <span class="ex-mark">RFC 4632</span> (август <span class="ex-mark">2006</span>). Теперь длину префикса задавали числом бит (/24), а не классом, что позволило экономить пространство и агрегировать маршруты. <span class="ex-mark">RFC 1878</span> (<span class="ex-mark">1995</span>) описал VLSM — маски переменной длины внутри одной сети, а <span class="ex-mark">RFC 3021</span> (<span class="ex-mark">2000</span>) разрешил /31 для двухточечных линков. Полное исчерпание пула IPv4 IANA зафиксировала 3 февраля <span class="ex-mark">2011</span> года; смягчали проблему NAT (<span class="ex-mark">RFC 1631</span>, <span class="ex-mark">1994</span>) и IPv6.</p></div>
-</section>
 <section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
-  <h2 class="ex-panel-title" id="h-people">Ключевые люди и стандарты</h2>
+  <h2 class="ex-panel-title" id="h-people"><span class="ex-panel-num" aria-hidden="true">08</span>Ключевые люди и стандарты</h2>
   <div class="ex-prose prose"><ul class="ex-list"><li>Vint Cerf, Bob Kahn — TCP/IP (<span class="ex-mark">1974</span>); Jon Postel — <span class="ex-mark">RFC 791</span> (IP) и <span class="ex-mark">RFC 793</span> (TCP), <span class="ex-mark">1981</span></li><li>CIDR (<span class="ex-mark">RFC 4632</span>, август <span class="ex-mark">2006</span>) — без традиционных классов A/B/C; <span class="ex-mark">RFC 4632</span> заменил <span class="ex-mark">RFC 1519</span> (<span class="ex-mark">1993</span>); авторы — В. Фуллер (Vince Fuller) и Т. Ли (Tony Li)</li><li>VLSM — <span class="ex-mark">RFC 1878</span> (<span class="ex-mark">1995</span>): маски переменной длины</li><li>/31 для point-to-point — <span class="ex-mark">RFC 3021</span> (<span class="ex-mark">2000</span>)</li><li>Частная адресация — <span class="ex-mark">RFC 1918</span> (<span class="ex-mark">1996</span>)</li></ul></div>
 </section>
+<section class="hn-panel ex-panel ex-terms" id="terms" aria-labelledby="h-terms">
+  <h2 class="ex-panel-title" id="h-terms">Ключевые термины</h2>
+  <dl class="ex-terms-list"><div class="ex-term"><dt>/24</dt><dd>255.255.255.0, 254 узла</dd></div><div class="ex-term"><dt>/26</dt><dd>255.255.255.192, 62 узла</dd></div><div class="ex-term"><dt>/30</dt><dd>255.255.255.252, 2 узла (link)</dd></div><div class="ex-term"><dt>/31</dt><dd>255.255.255.254, 2 узла (point-to-point, RFC 3021)</dd></div><div class="ex-term"><dt>/25</dt><dd>255.255.255.128, 126 узлов</dd></div><div class="ex-term"><dt>VLSM</dt><dd>маски переменной длины, планирование от крупных сетей к мелким</dd></div></dl>
+</section>
 <section class="hn-panel ex-panel ex-panel--sources" id="sources" aria-labelledby="h-sources">
-  <h2 class="ex-panel-title" id="h-sources">Источники</h2>
+  <h2 class="ex-panel-title" id="h-sources"><span class="ex-panel-num" aria-hidden="true">09</span>Источники и литература</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li><a href="https://www.rfc-editor.org/rfc/rfc791" target="_blank" rel="noopener noreferrer"><span class="ex-mark">RFC 791</span> — Internet Protocol</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc950" target="_blank" rel="noopener noreferrer"><span class="ex-mark">RFC 950</span> — Internet Standard Subnetting Procedure</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc4632" target="_blank" rel="noopener noreferrer"><span class="ex-mark">RFC 4632</span> (CIDR)</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc1878" target="_blank" rel="noopener noreferrer"><span class="ex-mark">RFC 1878</span> — Variable Length Subnet Table For IPv4</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc3021" target="_blank" rel="noopener noreferrer"><span class="ex-mark">RFC 3021</span> — Using 31-Bit Prefixes on IPv4 Point-to-Point Links</a></li><li><a href="https://www.iana.org/assignments/ipv4-address-space/ipv4-address-space.xhtml" target="_blank" rel="noopener noreferrer">IANA — IPv4 Address Space Registry</a></li><li><a href="https://ru.wikipedia.org/wiki/Подсеть" target="_blank" rel="noopener noreferrer">ru.wikipedia.org/wiki/Подсеть</a></li><li><a href="https://ru.wikipedia.org/wiki/IPv4" target="_blank" rel="noopener noreferrer">ru.wikipedia.org/wiki/IPv4</a></li></ol></div>
 </section>
+<nav class="ex-seealso" aria-label="См. также">
+  <h2 class="ex-seealso-title">См. также</h2>
+  <ul class="ex-seealso-list"><li><a href="/explainers/seti/02-kommutatsiya.html"><span class="ex-seealso-num">02</span>Коммутация и VLAN</a></li><li><a href="/explainers/seti/03-marshrutizasiya.html"><span class="ex-seealso-num">03</span>Маршрутизация</a></li><li><a href="/explainers/seti/08-kabely.html"><span class="ex-seealso-num">08</span>Кабели, обжим и кабельный расчёт</a></li></ul>
+</nav>
 <section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">
   <p class="ex-eyebrow">закрепление</p>
   <h2 class="ex-panel-title" id="h-practice">Проверка и закрепление</h2>

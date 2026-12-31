@@ -1,9 +1,6 @@
 @layer reset, tokens, base, pages, components, utilities;
 @layer base {
-/* ==========================================================================
-   Теория (слой explainers, URL /explainers/). Дизайн-код v19.4:
-   только --hn-* токены, шкала 4–40, один акцент на блок, цель ≥ 44 px.
-   ========================================================================== */
+
 
 .ex-page {
   --ex-accent: var(--hn-steel);
@@ -29,13 +26,13 @@
   outline-offset: 2px;
 }
 
-/* ─── Герой ─── */
+
 .ex-hero {
   padding-block: var(--hn-sp-6) var(--hn-sp-5);
   border-bottom: 1px solid var(--hn-line);
   background: var(--hn-bg);
 }
-/* Унифицированные пути — стили живут в assets/home-v19.css (.hn-crumbs) */
+
 .ex-title {
   margin: var(--hn-sp-4) 0 0; max-width: 26ch;
   font-family: var(--hn-font); font-size: var(--hn-fs-hero); font-weight: 700;
@@ -59,7 +56,7 @@
 .ex-hub-points li::before { content: "✓"; color: var(--ex-accent); font-weight: 700; }
 .ex-hero-actions { display: flex; flex-wrap: wrap; gap: var(--hn-sp-3); margin-top: var(--hn-sp-5); }
 
-/* ─── Секции и заголовки ─── */
+
 .ex-section { padding-block: var(--hn-sp-7) var(--hn-sp-8); }
 .ex-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--hn-sp-3) var(--hn-sp-6); margin-bottom: var(--hn-sp-5); }
 .ex-head > div { max-width: 72ch; min-width: 0; }
@@ -71,7 +68,7 @@
 .ex-eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ex-accent); flex: none; }
 .ex-h2 { margin: var(--hn-sp-2) 0 0; font-family: var(--hn-font); font-size: var(--hn-fs-h2); font-weight: 700; line-height: 1.07; letter-spacing: -0.03em; text-wrap: balance; }
 
-/* ─── Главный хаб: направления и шаги ─── */
+
 .ex-hub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--hn-sp-4); }
 .ex-dir-card {
   position: relative; display: flex; flex-direction: column; gap: var(--hn-sp-3);
@@ -113,7 +110,7 @@
 .ex-due-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--ex-accent); font-weight: 600; }
 .ex-due-meta { color: var(--hn-muted); font-family: var(--hn-mono); font-size: var(--hn-fs-caption); }
 
-/* ─── Страница направления: фильтр и карточки тем ─── */
+
 .ex-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: var(--hn-sp-3) var(--hn-sp-5); margin-bottom: var(--hn-sp-6); padding: var(--hn-sp-4); border: 1px solid var(--hn-line); border-radius: var(--hn-r-lg); background: var(--hn-surface); }
 .ex-field { display: grid; gap: var(--hn-sp-2); min-width: 0; }
 .ex-label { color: var(--hn-ink-2); font-size: 13.5px; font-weight: 600; }
@@ -142,7 +139,7 @@
 .ex-topic-title { font-family: var(--hn-font); font-size: 1.22rem; font-weight: 700; line-height: 1.18; letter-spacing: -0.02em; }
 .ex-topic-desc { color: var(--hn-ink-2); font-size: 14px; line-height: 1.5; }
 
-/* ─── Страница темы: сетка, TOC, панели ─── */
+
 .ex-readbar { position: fixed; inset-inline: 0; top: 0; z-index: 70; height: 3px; pointer-events: none; }
 .ex-readbar i { display: block; height: 100%; background: var(--ex-accent); transform-origin: left center; transform: scaleX(var(--ex-progress, 0)); transition: transform var(--hn-motion-press) linear; }
 .ex-theory-layout { display: grid; grid-template-columns: minmax(0, 240px) minmax(0, 1fr); align-items: start; gap: var(--hn-sp-7); }
@@ -182,7 +179,7 @@
 .ex-practice-block { display: grid; gap: var(--hn-sp-3); }
 .ex-subhead { margin: var(--hn-sp-2) 0 0; font-family: var(--hn-font); font-size: var(--hn-fs-h4); font-weight: 700; line-height: 1.3; }
 
-/* ─── Проза ─── */
+
 .ex-prose { max-width: min(100%, 72ch); min-width: 0; color: var(--hn-ink); font-size: 1rem; line-height: 1.66; overflow-wrap: anywhere; }
 .ex-prose > * { margin: 0; min-width: 0; max-width: 100%; }
 .ex-prose > * + * { margin-top: var(--hn-sp-4); }
@@ -210,7 +207,7 @@
 .ex-table tbody tr:last-child td { border-bottom: 0; }
 .ex-table tbody td:first-child { font-weight: 600; }
 
-/* ─── Квизы и проверка ─── */
+
 .ex-quiz { display: grid; gap: var(--hn-sp-3); }
 .ex-quiz-item { display: grid; gap: var(--hn-sp-3); padding: var(--hn-sp-4); border: 1px solid var(--hn-line); border-radius: var(--hn-r-md); background: var(--hn-bg); }
 .ex-quiz-q { margin: 0; font-weight: 600; line-height: 1.45; }
@@ -229,7 +226,7 @@
 .ex-qa p { margin: 0; padding: 0 var(--hn-sp-4) var(--hn-sp-4); color: var(--hn-ink-2); font-size: 14px; line-height: 1.55; }
 .ex-quiz-fallback { background: var(--hn-bg); }
 
-/* ─── Мини-игра, самопроверка, повторение, чек-лист ─── */
+
 .ex-game { display: grid; gap: var(--hn-sp-3); padding: var(--hn-sp-4); border: 1px solid var(--hn-line); border-radius: var(--hn-r-md); background: var(--hn-bg); }
 .ex-game-hint, .ex-game-status { margin: 0; color: var(--hn-muted); font-size: 14px; line-height: 1.5; }
 .ex-game-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--hn-sp-3); }
@@ -261,7 +258,7 @@
 .ex-details summary::-webkit-details-marker { display: none; }
 .ex-details .ex-prose { margin-top: var(--hn-sp-3); }
 
-/* ─── Пейджер и связи ─── */
+
 .ex-pager { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--hn-sp-3); align-items: stretch; padding-top: var(--hn-sp-4); border-top: 1px solid var(--hn-line); }
 .ex-pager-link, .ex-pager-home { display: grid; align-content: center; gap: 2px; min-height: 44px; padding: var(--hn-sp-2) 0; color: var(--hn-ink); text-decoration: none; }
 .ex-pager-home { justify-items: center; padding: var(--hn-sp-2) var(--hn-sp-3); border-radius: var(--hn-r-md); }
@@ -272,14 +269,7 @@
 .ex-pager-empty { visibility: hidden; }
 .ex-practice-cta { margin: 0; }
 
-/* ─── Врезка в практику (ex-embed) ─── */
-.ex-embed { display: grid; gap: var(--hn-sp-1); margin: var(--hn-sp-5) 0; padding: var(--hn-sp-4) var(--hn-sp-5); border: 1px solid var(--hn-line); border-inline-start: 3px solid var(--hn-steel); border-radius: var(--hn-r-md); background: var(--hn-surface); }
-.ex-embed-kicker { color: var(--hn-muted); font-family: var(--hn-mono); font-size: var(--hn-fs-caption); letter-spacing: .08em; text-transform: uppercase; }
-.ex-embed-link { color: var(--hn-ink); font-size: 1rem; font-weight: 650; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.ex-embed-link:hover { color: var(--hn-steel); }
-.ex-embed-note { color: var(--hn-muted); font-size: 13px; }
 
-/* ─── Анимации только без reduced-motion ─── */
 @media (prefers-reduced-motion: no-preference) {
   .ex-dir-card:hover, .ex-topic-card:hover { transform: translateY(-2px); }
   .ex-dir-card, .ex-topic-card { transition: transform var(--hn-motion-popover) var(--hn-ease), border-color var(--hn-motion-popover) var(--hn-ease), box-shadow var(--hn-motion-popover) var(--hn-ease); }
@@ -288,7 +278,7 @@
   .ex-page *, .ex-page *::before, .ex-page *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
 
-/* ─── Адаптив ─── */
+
 @media (max-width: 1100px) {
   .ex-steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ex-theory-layout { grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: var(--hn-sp-6); }
@@ -318,7 +308,7 @@
   .ex-table th, .ex-table td { padding: var(--hn-sp-2); }
 }
 
-/* ─── Шаблон .prose: коллауты и popover-термины ─── */
+
 
 .prose > * { margin: 0; min-width: 0; max-width: 100%; }
 .prose > * + * { margin-top: var(--hn-sp-4); }
@@ -341,3 +331,4 @@
 .ex-related-list a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 12px; border: 1px solid var(--hn-line); border-radius: 999px; color: var(--hn-ink); font-size: 13px; font-weight: 600; text-decoration: none; }
 .ex-related-list a:hover { border-color: var(--hn-tone); }
 }
+.ex-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,290px);align-items:start;gap:var(--hn-sp-6)}.ex-figure{display:grid;gap:var(--hn-sp-2);max-width:100%;margin:0;padding:var(--hn-sp-3);border:1px solid var(--hn-line);border-radius:var(--hn-r-md);background:var(--hn-bg)}.ex-figure img{display:block;width:100%;height:auto;border-radius:var(--hn-r-sm)}.ex-hero-figure img{width:auto;max-width:100%;max-height:360px;margin:0 auto}.ex-figure figcaption{color:var(--hn-ink-2);font-size:13px;line-height:1.5}.ex-figure-credit{display:block;color:var(--hn-muted);font-family:var(--hn-mono);font-size:12px}.ex-figure-credit a{color:var(--ex-accent)}.ex-figure-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--hn-sp-4)}.ex-chart{margin:0;padding:var(--hn-sp-4)}.ex-chart-svg{display:block;width:100%;height:auto}.ex-chart-label{fill:var(--hn-ink-2);font-family:var(--hn-font);font-size:13px}.ex-chart-track{fill:var(--hn-sunk)}.ex-chart-bar{fill:var(--ex-accent)}.ex-chart-value{fill:var(--hn-ink);font-family:var(--hn-mono);font-size:13px;font-weight:700}.ex-video video{display:block;width:100%;height:auto;border-radius:var(--hn-r-sm);background:var(--hn-ink)}.ex-timeline-wrap,.ex-seealso,.ex-infobox{display:grid;gap:var(--hn-sp-2)}.ex-timeline{display:grid;margin:0;padding:0;list-style:none}.ex-timeline li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:var(--hn-sp-3);padding:var(--hn-sp-2) 0;border-top:1px solid var(--hn-line)}.ex-timeline-year{color:var(--ex-accent);font-family:var(--hn-mono);font-size:13px;font-weight:700}.ex-timeline-text{color:var(--hn-ink-2);font-size:14px;line-height:1.5}.ex-factlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:var(--hn-sp-3);margin:0}.ex-fact dt{color:var(--hn-muted);font-family:var(--hn-mono);font-size:var(--hn-fs-caption);text-transform:uppercase}.ex-fact dd{margin:2px 0 0;font-size:14px}.ex-fact dd a{color:var(--ex-accent)}.ex-terms-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 var(--hn-sp-5);margin:0}.ex-term{padding:var(--hn-sp-2) 0;border-top:1px solid var(--hn-line)}.ex-term dt{font-size:15px;font-weight:700}.ex-term dd{margin:4px 0 0;color:var(--hn-ink-2);font-size:14px;line-height:1.5}.ex-seealso{padding:var(--hn-sp-4);border:1px dashed var(--hn-line-2);border-radius:var(--hn-r-md);background:var(--hn-sunk)}.ex-seealso-title{margin:0;font-size:var(--hn-fs-h4);font-weight:700}.ex-seealso-list{display:flex;flex-wrap:wrap;gap:var(--hn-sp-2) var(--hn-sp-4);margin:0;padding:0;list-style:none}.ex-seealso-list a{display:inline-flex;align-items:center;gap:var(--hn-sp-2);min-height:44px;color:var(--hn-ink);font-size:14px;text-decoration:none}.ex-seealso-num,.ex-topic-mark,.ex-index-num,.ex-phase-num{color:var(--ex-accent);font-family:var(--hn-mono);font-size:12px;font-weight:700}.ex-phase-num{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:0 8px;border:1px solid var(--hn-line);border-radius:var(--hn-r-sm);background:var(--ex-soft)}.ex-panel-num{margin-right:.5em;color:var(--ex-accent);font-family:var(--hn-mono);font-size:.68em}.ex-topic-marks{display:inline-flex;gap:4px;margin-left:auto}.ex-topic-mark{padding:1px 7px;border:1px solid var(--hn-line);border-radius:999px;background:var(--ex-soft)}.ex-people-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:var(--hn-sp-4);margin:0;padding:0;list-style:none}.ex-person{display:flex;gap:var(--hn-sp-3);padding:var(--hn-sp-4);border:1px solid var(--hn-line);border-radius:var(--hn-r-lg);background:var(--hn-surface);color:var(--hn-ink);text-decoration:none}.ex-person img{flex:none;width:64px;height:64px;object-fit:cover;border:1px solid var(--hn-line);border-radius:50%}.ex-person-body{display:grid;gap:2px}.ex-person-name{font-size:15px;font-weight:700}.ex-person-note{color:var(--hn-ink-2);font-size:13px;line-height:1.45}.ex-person-credit{color:var(--hn-muted);font-family:var(--hn-mono);font-size:12px}.ex-index{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--hn-sp-5)}.ex-index-col{padding:var(--hn-sp-4);border:1px solid var(--hn-line);border-radius:var(--hn-r-lg);background:var(--hn-surface)}.ex-index-title{margin:0 0 var(--hn-sp-3);font-size:16px}.ex-index-title a{color:var(--hn-ink);text-decoration:none}.ex-index-list{margin:0;padding:0;list-style:none}.ex-index-list a{display:flex;gap:var(--hn-sp-2);min-height:44px;padding:6px 0;color:var(--hn-ink-2);font-size:14px;text-decoration:none}.ex-index-num{flex:none;width:22px}@media(max-width:1100px){.ex-index{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:900px){.ex-hero-grid{grid-template-columns:minmax(0,1fr)}.ex-hero-aside{max-width:320px}}@media(max-width:720px){.ex-index{grid-template-columns:minmax(0,1fr)}.ex-timeline li{grid-template-columns:minmax(0,1fr)}}

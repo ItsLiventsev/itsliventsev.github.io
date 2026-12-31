@@ -125,10 +125,57 @@
 }
 .toast__close:hover { color: var(--hn-ink); background: var(--hn-sunk); }
 
+/* ——— Загрузка в духе coss ui: текст прозрачен, спиннер по центру, ширина кнопки не меняется ——— */
+.btn[aria-busy="true"] { position: relative; color: transparent; }
+.btn[aria-busy="true"]::after {
+  position: absolute; inset: 0; margin: auto; width: 16px; height: 16px;
+  border: 2px solid var(--hn-ink); border-right-color: transparent;
+}
+.btn--primary[aria-busy="true"]::after, .btn--danger[aria-busy="true"]::after { border-color: var(--hn-accent-ink); border-right-color: transparent; }
+.btn .kbd-group { margin-left: 4px; }
+
+/* ——— Kbd · KbdGroup · Spinner (порт Kbd / KbdGroup / Spinner из coss ui) ——— */
+.kbd-group { display: inline-flex; align-items: center; gap: 4px; }
+.kbd {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-width: 24px; height: 24px; padding: 0 4px;
+  border: 1px solid var(--hn-line-2); border-radius: var(--hn-r-sm);
+  background: var(--hn-sunk); color: var(--hn-ink-2);
+  font-family: var(--hn-mono); font-size: 11px; font-weight: 600; line-height: 1;
+}
+.spinner {
+  display: inline-block; width: 16px; height: 16px; flex: none;
+  border: 2px solid var(--hn-line-2); border-right-color: var(--hn-ink); border-radius: 50%;
+  animation: btn-spin var(--hn-motion-count) linear infinite;
+}
+
+/* ——— Badge: статусные варианты (порт вариантов Badge из coss ui) ——— */
+.badge--ok { background: var(--hn-green-soft); color: var(--hn-green); }
+.badge--warn { background: var(--hn-ochre-soft); color: var(--hn-ochre); }
+.badge--bad { background: var(--hn-clay-soft); color: var(--hn-clay); }
+.badge--info { background: var(--hn-steel-soft); color: var(--hn-steel); }
+.badge--outline { background: transparent; border: 1px solid var(--hn-control-line); color: var(--hn-ink); }
+
+/* ——— Alert (порт Alert / AlertTitle / AlertDescription из coss ui) ——— */
+.alert { display: grid; gap: 4px; padding: 12px 16px; border: 1px solid var(--hn-line); border-radius: var(--hn-r-md); background: var(--hn-surface); color: var(--hn-ink); font-size: 14px; line-height: 1.5; }
+.alert--info { border-color: var(--hn-steel); background: var(--hn-steel-soft); }
+.alert--ok { border-color: var(--hn-green); background: var(--hn-green-soft); }
+.alert--warn { border-color: var(--hn-ochre); background: var(--hn-ochre-soft); }
+.alert--bad { border-color: var(--hn-clay); background: var(--hn-clay-soft); }
+.alert__title { margin: 0; font-size: 14px; font-weight: 700; }
+.alert__desc { margin: 0; color: var(--hn-muted); }
+
+/* ——— Empty (порт Empty / EmptyMedia / EmptyTitle / EmptyDescription / EmptyContent из coss ui) ——— */
+.empty { display: grid; justify-items: center; gap: 8px; padding: 32px 24px; border: 1px dashed var(--hn-line-2); border-radius: var(--hn-r-lg); background: var(--hn-surface); text-align: center; }
+.empty__icon { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--hn-line); border-radius: var(--hn-r-md); background: var(--hn-sunk); color: var(--hn-ink); }
+.empty__title { margin: 0; font-size: 16px; font-weight: 700; }
+.empty__desc { margin: 0; max-width: 46ch; color: var(--hn-muted); font-size: 14px; line-height: 1.5; }
+.empty__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 4px; }
+
 @media (prefers-reduced-motion: reduce) {
   .btn, .btn .hn-icon, .card--interactive, .toast, .field__control { transition: none; }
   .btn:hover, .btn:active, .card--interactive:hover { transform: none; }
-  .btn[aria-busy="true"]::after { animation: none; border-right-color: currentColor; opacity: 0.6; }
+  .btn[aria-busy="true"]::after, .spinner { animation: none; border-right-color: currentColor; opacity: 0.6; }
 }
 
 /* ——— Tooltip, icon-btn, chip, badge, skeleton ——— */

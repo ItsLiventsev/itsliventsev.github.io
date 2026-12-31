@@ -14,7 +14,7 @@
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/home-v19.css?v=f76da146">
-<link rel="stylesheet" href="/assets/explainers.css?v=7030c81e">
+<link rel="stylesheet" href="/assets/explainers.css?v=2970ee34">
 <link rel="stylesheet" href="/assets/global-search.css?v=50a8cf49">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/explainers/ai/07-integration.html">
@@ -116,13 +116,18 @@
     <noscript><nav class="hn-noscript-nav" aria-label="Разделы сайта без JavaScript"><a href="/stands/index.html">Практика</a> · <a href="/explainers/index.html">Теория</a> · <a href="/articles.html">Материалы</a> · <a href="/projects.html">Проекты</a> · <a href="/feed.html">Лента</a> · <a href="/sitemap.html">Карта сайта</a></nav></noscript></header>
 <main id="content" data-ex-topic="ai-07-integration" data-ex-title="Интеграция модели в продукт">
   <div class="ex-readbar" aria-hidden="true"><i data-ex-progress></i></div>
-  <section class="ex-hero ex-tone--olive hn-band--surface" id="top" aria-labelledby="ex-title">
+  <section class="ex-hero ex-hero--media ex-tone--olive hn-band--surface" id="top" aria-labelledby="ex-title">
   <div class="hn-wrap">
-    <nav class="hn-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/ai/index.html">ИИ-лаборатория</a><span aria-hidden="true">/</span><span aria-current="page">Интеграция модели в продукт</span></nav>
-    <p class="hn-badge"><i aria-hidden="true"></i>теория · ИИ-лаборатория · ПМ.03 · Модели</p>
-    <h1 class="ex-title" id="ex-title">Интеграция модели в продукт — теория</h1>
-    <p class="ex-lede">В лаборатории модель отвечает за секунду и никогда не падает. В продукте она сталкивается с сетью, нагрузкой и деньгами за каждый запрос. Учимся описывать API-контракт, защищать сервис от сбоев и понимать его стоимость.</p>
-    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>≈ 3 мин чтения</li><li>в программе — 2–3 ч на прохождение</li><li>5 источников</li><li>проверено: декабрь 2026</li></ul>
+    <div class="ex-hero-grid">
+      <div class="ex-hero-copy"><nav class="hn-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/ai/index.html">ИИ-лаборатория</a><span aria-hidden="true">/</span><span aria-current="page">Интеграция модели в продукт</span></nav>
+    <p class="hn-badge"><i aria-hidden="true"></i>теория · ИИ-лаборатория</p>
+    <h1 class="ex-title" id="ex-title">Интеграция модели в продукт</h1>
+    <p class="ex-lede">JSON-контракт — описание запроса, ответа и ошибок: {query, model, max_tokens} → {answer, usage: {input_tokens, output_tokens}, latency_ms}, ошибка — {error: {code, message}}.  Таймаут — предел ожидания ответа (30–60 с).</p></div>
+      <div class="ex-hero-aside"><figure class="ex-figure ex-hero-figure">
+  <img src="/assets/theory/roy-fielding.jpg" alt="Портрет: Roy Fielding" width="480" height="317" loading="lazy" decoding="async">
+  <figcaption>Рой Филдинг — автор REST (2000) и ограничений архитектуры HTTP. <span class="ex-figure-credit">Фото: <a href="https://commons.wikimedia.org/wiki/File%3ARoy_Fielding_(cropped).jpg" target="_blank" rel="noopener noreferrer">Phil Whitehouse</a>, CC BY 2.0, Wikimedia Commons</span></figcaption>
+</figure></div>
+    </div>
   </div>
 </section>
   <section class="ex-section" aria-label="Материал темы">
@@ -130,49 +135,65 @@
       <aside class="ex-toc" id="ex-toc" aria-label="Содержание темы">
         <p class="ex-eyebrow">содержание</p>
         <p class="ex-toc-progress"><span data-ex-progress-label>0%</span> прочитано</p>
-        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#how">Как работает</a><a class="ex-toc-link" href="#formulas">Формулы и числа</a><a class="ex-toc-link" href="#example">Пример с числами</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#people">Ключевые люди и стандарты</a><a class="ex-toc-link" href="#sources">Источники</a><a class="ex-toc-link" href="#practice">Проверка и закрепление</a></nav>
+        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем это нужно</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#how">Как это работает</a><a class="ex-toc-link" href="#formulas">Формулы и числа</a><a class="ex-toc-link" href="#example">Разобранный пример</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#people">Ключевые люди и стандарты</a><a class="ex-toc-link" href="#terms">Ключевые термины</a><a class="ex-toc-link" href="#sources">Источники и литература</a><a class="ex-toc-link" href="#practice">Проверка и закрепление</a></nav>
         <a class="ex-toc-top" href="#top">Наверх <span aria-hidden="true">↑</span></a>
         <button class="btn btn--ghost btn--sm ex-read-btn" type="button" data-ex-complete aria-pressed="false">Отметить изученной</button>
       </aside>
       <a class="ex-toc-float" href="#ex-toc">Содержание</a>
       <div class="ex-theory-main">
+<aside class="hn-panel ex-panel ex-infobox" aria-label="Карточка темы">
+  <p class="ex-eyebrow">карточка темы</p>
+  <dl class="ex-factlist"><div class="ex-fact"><dt>Раздел</dt><dd><a href="/explainers/ai/index.html">ИИ-лаборатория</a></dd></div><div class="ex-fact"><dt>Этап</dt><dd>ПМ.03 · Модели</dd></div><div class="ex-fact"><dt>Чтение</dt><dd>≈ 3 мин · в программе 2–3 ч на прохождение</dd></div><div class="ex-fact"><dt>Объём</dt><dd>472 слов</dd></div><div class="ex-fact"><dt>Источники</dt><dd>5</dd></div><div class="ex-fact"><dt>Проверено</dt><dd>декабрь 2026</dd></div><div class="ex-fact"><dt>Терминов</dt><dd><a href="#terms">6</a></dd></div></dl>
+</aside>
 <section class="hn-panel ex-panel ex-panel--goal" id="why" aria-labelledby="h-why">
-  <h2 class="ex-panel-title" id="h-why">Зачем</h2>
+  <h2 class="ex-panel-title" id="h-why"><span class="ex-panel-num" aria-hidden="true">01</span>Зачем это нужно</h2>
   <div class="ex-prose prose"><p>В лаборатории модель отвечает за секунду и никогда не падает. В продукте она сталкивается с сетью, нагрузкой и деньгами за каждый запрос. Учимся описывать API-контракт, защищать сервис от сбоев и понимать его стоимость.</p></div>
 </section>
-<section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
-  <h2 class="ex-panel-title" id="h-definition">Определение</h2>
+<section class="hn-panel ex-panel ex-panel--definition" id="definition" aria-labelledby="h-definition">
+  <h2 class="ex-panel-title" id="h-definition"><span class="ex-panel-num" aria-hidden="true">02</span>Определение</h2>
   <div class="ex-prose prose"><p><strong>JSON-контракт</strong> — описание запроса, ответа и ошибок: <code>{query, model, max_tokens}</code> → <code>{answer, usage: {input_tokens, output_tokens}, latency_ms}</code>, ошибка — <code>{error: {code, message}}</code>. <strong>Таймаут</strong> — предел ожидания ответа (30–60 с). <strong>Повторы (retry)</strong> — повтор запроса с экспоненциальной задержкой (1 → 2 → 4 с). <strong>Circuit breaker</strong> — после N сбоев «предохранитель» размыкается и сервис отвечает fallback. <strong>Fallback</strong> — запасной ответ (кэш, заглушка). <strong>Логирование</strong> — запись query, модели, задержки, статуса и ошибок; PII и ключи писать нельзя.</p></div>
 </section>
+<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
+  <h2 class="ex-panel-title" id="h-history"><span class="ex-panel-num" aria-hidden="true">03</span>История и контекст</h2>
+  <div class="ex-prose prose"><p>Термин REST описал Рой Филдинг в диссертации <span class="ex-mark">2000</span> года; идеи идемпотентности и повторов восходят к распределённым системам <span class="ex-mark">1980</span>-х. Паттерн «предохранитель» (circuit breaker) подробно описал Майкл Нигард в книге «Release It!» (<span class="ex-mark">2007</span>), а экспоненциальный backoff применяют сетевые протоколы (например, Ethernet). Спецификация OpenAPI 3.1 (<span class="ex-mark">2021</span>) описывает контракт API в JSON/YAML; коды ошибок HTTP закреплены в <span class="ex-mark">RFC 9110</span> (<span class="ex-mark">2022</span>).</p></div>
+  <div class="ex-timeline-wrap">
+  <h3 class="ex-subhead ex-inline-head">Хронология</h3>
+  <ol class="ex-timeline"><li><span class="ex-timeline-year">2000</span><span class="ex-timeline-text">Термин REST описал Рой Филдинг в диссертации 2000 года; идеи идемпотентности и повторов восходят к распределённым системам 1980 -х.</span></li><li><span class="ex-timeline-year">2007</span><span class="ex-timeline-text">Паттерн «предохранитель» (circuit breaker) подробно описал Майкл Нигард в книге «Release It!» (2007), а экспоненциальный backoff применяют…</span></li><li><span class="ex-timeline-year">2021</span><span class="ex-timeline-text">Спецификация OpenAPI 3.1 (2021) описывает контракт API в JSON/YAML; коды ошибок HTTP закреплены в RFC 9110 (2022).</span></li></ol>
+</div>
+</section>
 <section class="hn-panel ex-panel" id="how" aria-labelledby="h-how">
-  <h2 class="ex-panel-title" id="h-how">Как работает</h2>
+  <h2 class="ex-panel-title" id="h-how"><span class="ex-panel-num" aria-hidden="true">04</span>Как это работает</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li>Описать JSON-контракт: поля запроса, поля ответа, поля ошибки.</li><li>Задать таймаут: запрос не дольше 30–60 с.</li><li>Настроить повторы: 3 попытки, задержки 1 → 2 → 4 с.</li><li>Добавить fallback: кэш или заранее заданный ответ при сбое.</li><li>Включить circuit breaker: после N сбоев — разомкнуто, затем пробный запрос.</li><li>Логировать: query, model, latency, status, errors (без PII и ключей).</li><li>Посчитать стоимость: токены × тариф.</li></ol>
 <p>Почему так: без таймаута запрос «зависает» навсегда, повторы без задержки усиливают сбой, а логирование без фильтра PII превращает журнал в утечку.</p></div>
 </section>
 <section class="hn-panel ex-panel" id="formulas" aria-labelledby="h-formulas">
-  <h2 class="ex-panel-title" id="h-formulas">Формулы и числа</h2>
+  <h2 class="ex-panel-title" id="h-formulas"><span class="ex-panel-num" aria-hidden="true">05</span>Формулы и числа</h2>
   <div class="ex-prose prose"><ul class="ex-list"><li>Стоимость ≈ input_tokens × тариф_input + output_tokens × тариф_output</li><li>10 000 запросов × 100 токенов × $0.001 = $1.00</li><li>Backoff: 1 с → 2 с → 4 с (3 попытки)</li></ul></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--example" id="example" aria-labelledby="h-example">
-  <h2 class="ex-panel-title" id="h-example">Пример с числами</h2>
+  <h2 class="ex-panel-title" id="h-example"><span class="ex-panel-num" aria-hidden="true">06</span>Разобранный пример</h2>
   <div class="ex-prose prose"><p>Сервис ИИ-помощника, 1000 запросов в день, 100 токенов × $0.001: стоимость $0.10/день; latency 800 мс, p99 = 3 с; кэш закрывает 10% запросов → экономия ~10% стоимости.</p></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
-  <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
+  <h2 class="ex-panel-title" id="h-mistakes"><span class="ex-panel-num" aria-hidden="true">07</span>Частые ошибки</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li>Нет таймаута — запрос висит навсегда</li><li>Повторы без backoff — усиливают сбой (self-inflicted outage)</li><li>Логировать PII и ключи — риск утечки</li><li>Нет fallback — каждая ошибка модели видна пользователю</li><li>Не считать стоимость — непонятно, куда уходят деньги</li></ol></div>
 </section>
-<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
-  <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
-  <div class="ex-prose prose"><p>Термин REST описал Рой Филдинг в диссертации <span class="ex-mark">2000</span> года; идеи идемпотентности и повторов восходят к распределённым системам <span class="ex-mark">1980</span>-х. Паттерн «предохранитель» (circuit breaker) подробно описал Майкл Нигард в книге «Release It!» (<span class="ex-mark">2007</span>), а экспоненциальный backoff применяют сетевые протоколы (например, Ethernet). Спецификация OpenAPI 3.1 (<span class="ex-mark">2021</span>) описывает контракт API в JSON/YAML; коды ошибок HTTP закреплены в <span class="ex-mark">RFC 9110</span> (<span class="ex-mark">2022</span>).</p></div>
-</section>
 <section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
-  <h2 class="ex-panel-title" id="h-people">Ключевые люди и стандарты</h2>
+  <h2 class="ex-panel-title" id="h-people"><span class="ex-panel-num" aria-hidden="true">08</span>Ключевые люди и стандарты</h2>
   <div class="ex-prose prose"><ul class="ex-list"><li>Рой Филдинг — REST (<span class="ex-mark">2000</span>); Майкл Нигард — «Release It!», circuit breaker (<span class="ex-mark">2007</span>)</li><li>OpenAPI 3.1 (<span class="ex-mark">2021</span>); <span class="ex-mark">RFC 9110</span> — семантика HTTP (<span class="ex-mark">2022</span>)</li><li>Stripe / AWS — практики retry и backoff</li></ul></div>
 </section>
+<section class="hn-panel ex-panel ex-terms" id="terms" aria-labelledby="h-terms">
+  <h2 class="ex-panel-title" id="h-terms">Ключевые термины</h2>
+  <dl class="ex-terms-list"><div class="ex-term"><dt>JSON-контракт</dt><dd>вход, выход, ошибки API</dd></div><div class="ex-term"><dt>Таймаут</dt><dd>предел ожидания ответа (30–60 с)</dd></div><div class="ex-term"><dt>Retry + backoff</dt><dd>повторы 1 → 2 → 4 с</dd></div><div class="ex-term"><dt>Circuit breaker</dt><dd>размыкание после N сбоев</dd></div><div class="ex-term"><dt>Fallback</dt><dd>кэш/заглушка при сбое</dd></div><div class="ex-term"><dt>Стоимость</dt><dd>токены × тариф</dd></div></dl>
+</section>
 <section class="hn-panel ex-panel ex-panel--sources" id="sources" aria-labelledby="h-sources">
-  <h2 class="ex-panel-title" id="h-sources">Источники</h2>
+  <h2 class="ex-panel-title" id="h-sources"><span class="ex-panel-num" aria-hidden="true">09</span>Источники и литература</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li><a href="https://spec.openapis.org/oas/v3.1.0.html" target="_blank" rel="noopener noreferrer">OpenAPI Specification 3.1</a></li><li><a href="https://learn.microsoft.com/ru-ru/azure/architecture/patterns/asynchronous-request-reply" target="_blank" rel="noopener noreferrer">Microsoft Learn — REST API</a></li><li><a href="https://docs.stripe.com/api/errors" target="_blank" rel="noopener noreferrer">Stripe — error handling</a></li><li><a href="https://martinfowler.com/bliki/CircuitBreaker.html" target="_blank" rel="noopener noreferrer">Martin Fowler — CircuitBreaker</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc9110" target="_blank" rel="noopener noreferrer"><span class="ex-mark">RFC 9110</span> — HTTP Semantics</a></li></ol></div>
 </section>
+<nav class="ex-seealso" aria-label="См. также">
+  <h2 class="ex-seealso-title">См. также</h2>
+  <ul class="ex-seealso-list"><li><a href="/explainers/ai/06-train.html"><span class="ex-seealso-num">06</span>Обучение и оценка модели</a></li><li><a href="/explainers/ai/08-prompts.html"><span class="ex-seealso-num">08</span>Промпты и визуализация</a></li><li><a href="/explainers/ai/05-sql.html"><span class="ex-seealso-num">05</span>База знаний и SQL-практика</a></li></ul>
+</nav>
 <section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">
   <p class="ex-eyebrow">закрепление</p>
   <h2 class="ex-panel-title" id="h-practice">Проверка и закрепление</h2>

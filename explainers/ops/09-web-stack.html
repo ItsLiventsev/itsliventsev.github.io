@@ -14,7 +14,7 @@
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/home-v19.css?v=f76da146">
-<link rel="stylesheet" href="/assets/explainers.css?v=7030c81e">
+<link rel="stylesheet" href="/assets/explainers.css?v=2970ee34">
 <link rel="stylesheet" href="/assets/global-search.css?v=50a8cf49">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/explainers/ops/09-web-stack.html">
@@ -116,13 +116,18 @@
     <noscript><nav class="hn-noscript-nav" aria-label="Разделы сайта без JavaScript"><a href="/stands/index.html">Практика</a> · <a href="/explainers/index.html">Теория</a> · <a href="/articles.html">Материалы</a> · <a href="/projects.html">Проекты</a> · <a href="/feed.html">Лента</a> · <a href="/sitemap.html">Карта сайта</a></nav></noscript></header>
 <main id="content" data-ex-topic="ops-09-web-stack" data-ex-title="Веб-стек, Docker и reverse proxy">
   <div class="ex-readbar" aria-hidden="true"><i data-ex-progress></i></div>
-  <section class="ex-hero ex-tone--plum hn-band--surface" id="top" aria-labelledby="ex-title">
+  <section class="ex-hero ex-hero--media ex-tone--plum hn-band--surface" id="top" aria-labelledby="ex-title">
   <div class="hn-wrap">
-    <nav class="hn-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/ops/index.html">Серверная лаборатория</a><span aria-hidden="true">/</span><span aria-current="page">Веб-стек, Docker и reverse proxy</span></nav>
-    <p class="hn-badge"><i aria-hidden="true"></i>теория · Серверная лаборатория · 02 Сделать</p>
-    <h1 class="ex-title" id="ex-title">Веб-стек, Docker и reverse proxy — теория</h1>
-    <p class="ex-lede">Упаковать приложение в контейнер и выставить его в интернет через reverse proxy (nginx).</p>
-    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>≈ 7 мин чтения</li><li>в программе — 3 ч</li><li>9 источников</li><li>проверено: декабрь 2026</li></ul>
+    <div class="ex-hero-grid">
+      <div class="ex-hero-copy"><nav class="hn-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/ops/index.html">Серверная лаборатория</a><span aria-hidden="true">/</span><span aria-current="page">Веб-стек, Docker и reverse proxy</span></nav>
+    <p class="hn-badge"><i aria-hidden="true"></i>теория · Серверная лаборатория</p>
+    <h1 class="ex-title" id="ex-title">Веб-стек, Docker и reverse proxy</h1>
+    <p class="ex-lede">Docker — runtime контейнеров; image (лекало) → container (запуск); port mapping host:container (8080:80); volumes; compose — оркестрация нескольких контейнеров.</p></div>
+      <div class="ex-hero-aside"><figure class="ex-figure ex-hero-figure">
+  <img src="/assets/theory/tim-berners-lee.jpg" alt="Портрет: Tim Berners-Lee" width="480" height="360" loading="lazy" decoding="async">
+  <figcaption>Тим Бернерс-Ли — создатель Всемирной паутины, HTTP и HTML. <span class="ex-figure-credit">Фото: <a href="https://commons.wikimedia.org/wiki/File%3ATim_Berners-Lee_at_the_2025_Web_Summit_(Cropped).jpg" target="_blank" rel="noopener noreferrer">Summit</a>, CC BY 4.0, Wikimedia Commons</span></figcaption>
+</figure></div>
+    </div>
   </div>
 </section>
   <section class="ex-section" aria-label="Материал темы">
@@ -130,25 +135,39 @@
       <aside class="ex-toc" id="ex-toc" aria-label="Содержание темы">
         <p class="ex-eyebrow">содержание</p>
         <p class="ex-toc-progress"><span data-ex-progress-label>0%</span> прочитано</p>
-        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#how">Как работает</a><a class="ex-toc-link" href="#formulas">Формулы и числа</a><a class="ex-toc-link" href="#example">Пример с числами</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#people">Ключевые люди и стандарты</a><a class="ex-toc-link" href="#sources">Источники</a><a class="ex-toc-link" href="#practice">Проверка и закрепление</a></nav>
+        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем это нужно</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#how">Как это работает</a><a class="ex-toc-link" href="#formulas">Формулы и числа</a><a class="ex-toc-link" href="#example">Разобранный пример</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#people">Ключевые люди и стандарты</a><a class="ex-toc-link" href="#terms">Ключевые термины</a><a class="ex-toc-link" href="#sources">Источники и литература</a><a class="ex-toc-link" href="#practice">Проверка и закрепление</a></nav>
         <a class="ex-toc-top" href="#top">Наверх <span aria-hidden="true">↑</span></a>
         <button class="btn btn--ghost btn--sm ex-read-btn" type="button" data-ex-complete aria-pressed="false">Отметить изученной</button>
       </aside>
       <a class="ex-toc-float" href="#ex-toc">Содержание</a>
       <div class="ex-theory-main">
+<aside class="hn-panel ex-panel ex-infobox" aria-label="Карточка темы">
+  <p class="ex-eyebrow">карточка темы</p>
+  <dl class="ex-factlist"><div class="ex-fact"><dt>Раздел</dt><dd><a href="/explainers/ops/index.html">Серверная лаборатория</a></dd></div><div class="ex-fact"><dt>Этап</dt><dd>фаза 02 · Сделать</dd></div><div class="ex-fact"><dt>Чтение</dt><dd>≈ 7 мин · в программе 3 ч</dd></div><div class="ex-fact"><dt>Объём</dt><dd>1 174 слов</dd></div><div class="ex-fact"><dt>Источники</dt><dd>9</dd></div><div class="ex-fact"><dt>Проверено</dt><dd>декабрь 2026</dd></div><div class="ex-fact"><dt>Терминов</dt><dd><a href="#terms">5</a></dd></div></dl>
+</aside>
 <section class="hn-panel ex-panel ex-panel--goal" id="why" aria-labelledby="h-why">
-  <h2 class="ex-panel-title" id="h-why">Зачем</h2>
+  <h2 class="ex-panel-title" id="h-why"><span class="ex-panel-num" aria-hidden="true">01</span>Зачем это нужно</h2>
   <div class="ex-prose prose"><p>Упаковать приложение в контейнер и выставить его в интернет через reverse proxy (nginx).</p></div>
 </section>
-<section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
-  <h2 class="ex-panel-title" id="h-definition">Определение</h2>
+<section class="hn-panel ex-panel ex-panel--definition" id="definition" aria-labelledby="h-definition">
+  <h2 class="ex-panel-title" id="h-definition"><span class="ex-panel-num" aria-hidden="true">02</span>Определение</h2>
   <div class="ex-prose prose"><p>Docker — runtime контейнеров; image (лекало) → container (запуск); port mapping host:container (8080:80); volumes; compose — оркестрация нескольких контейнеров. Reverse proxy — nginx перед backend; настройки: <code>upstream</code>, <code>location /</code>, SSL. HTTPS — через Let's Encrypt (certbot в nginx).</p>
 <p>Разберём термины до механики. <strong>Контейнер</strong> — это изолированный процесс Linux, которому ядро через <strong>namespaces</strong> даёт собственное представление о сети, процессах, файловой системе, а через <strong>cgroups</strong> — лимиты CPU/RAM. <strong>Образ (image)</strong> — неизменяемый набор слоёв (layers) поверх минимальной базы (например, <code>nginx:alpine</code> — nginx на Alpine Linux, ~25–50 МБ); слои кэшируются, поэтому пересборка меняет только изменившийся слой. <strong>Dockerfile</strong> описывает сборку образа; <strong>registry</strong> (Docker Hub) хранит образы.</p>
 <p><strong>Порт-маппинг</strong> <code>8080:80</code> означает: слушать порт 8080 на хосте и передавать соединения на порт 80 внутри контейнера. Внутри контейнера приложение должно слушать <code>0.0.0.0</code>, а не <code>127.0.0.1</code>, иначе снаружи его не видно; при этом публиковать порт лучше только на <code>127.0.0.1:8080:80</code> — тогда доступ идёт лишь через nginx на той же машине. <strong>Volume (том)</strong> — хранилище, живущее вне контейнера: без него данные внутри контейнера исчезают при пересоздании. <strong>Docker Compose</strong> — YAML-файл с сервисами, сетями и томами; сервисы видят друг друга по имени сервиса (встроенный DNS Docker).</p>
 <p><strong>Reverse proxy (обратный прокси)</strong> — сервер, который принимает HTTP(S) от клиентов и перенаправляет их во внутренние приложения; в отличие от «прямого» прокси, он защищает не клиента, а сервер. nginx умеет терминацию TLS (расшифровывает HTTPS на границе), сжатие, буферизацию, балансировку между несколькими <code>upstream</code>-серверами. <strong>Let's Encrypt</strong> (запущен в <span class="ex-mark">2015</span> году как некоммерческий центр сертификации) выдаёт бесплатные сертификаты по протоколу ACME; утилита <strong>certbot</strong> получает и автоматически обновляет их (сертификаты живут 90 дней).</p></div>
 </section>
+<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
+  <h2 class="ex-panel-title" id="h-history"><span class="ex-panel-num" aria-hidden="true">03</span>История и контекст</h2>
+  <div class="ex-prose prose"><p>Две технологии, которые встречаются в этой работе, появились из разных проблем. <strong>nginx</strong> написал Игорь Сысоев в <span class="ex-mark">2002</span>–<span class="ex-mark">2004</span> годах, когда работал системным администратором: классический Apache в то время выделял отдельный процесс или поток на соединение и плохо справлялся с тысячами одновременных клиентов (эту проблему называют C10K). nginx построен вокруг событийной модели (event-driven), которая держит десятки тысяч соединений в небольшом объёме памяти; первая публичная версия вышла в <span class="ex-mark">2004</span> году, ветка 1.0 — в <span class="ex-mark">2011</span>-м. Сегодня nginx — не только веб-сервер, но и самый распространённый reverse proxy (обратный прокси).</p>
+<p><strong>Docker</strong> появился в <span class="ex-mark">2013</span> году: Соломон Хайкс (Solomon Hykes) показал его на конференции PyCon в марте <span class="ex-mark">2013</span>-го, а компания dotCloud вскоре переименовалась в Docker. Идея контейнеров не нова — chroot появился ещё в <span class="ex-mark">1979</span> году, FreeBSD jails в <span class="ex-mark">2000</span>-м, cgroups и namespaces в Linux — в <span class="ex-mark">2006</span>–<span class="ex-mark">2008</span> годах (cgroups разработаны инженерами Google). Docker сделал контейнеры массовыми за счёт простого образа (image), слоёв и реестра (Docker Hub). В <span class="ex-mark">2014</span> году вышла версия 1.0, а инструмент Fig (позже Docker Compose) позволил описывать несколько контейнеров одним файлом и поднимать их одной командой.</p>
+<p>Проблему связка решает такую: приложение со всеми зависимостями собирается в образ и одинаково запускается на ноутбуке и на сервере; наружу смотрит только nginx, который принимает HTTPS и проксирует запросы к приложению по внутренней сети. Это даёт единый вход для шифрования, ограничения методов, балансировки и простого обновления сертификатов.</p></div>
+  <div class="ex-timeline-wrap">
+  <h3 class="ex-subhead ex-inline-head">Хронология</h3>
+  <ol class="ex-timeline"><li><span class="ex-timeline-year">2002</span><span class="ex-timeline-text">Две технологии, которые встречаются в этой работе, появились из разных проблем. nginx написал Игорь Сысоев в 2002 – 2004 годах, когда…</span></li><li><span class="ex-timeline-year">2013</span><span class="ex-timeline-text">Docker появился в 2013 году: Соломон Хайкс (Solomon Hykes) показал его на конференции PyCon в марте 2013 -го, а компания dotCloud вскоре…</span></li><li><span class="ex-timeline-year">1979</span><span class="ex-timeline-text">Идея контейнеров не нова — chroot появился ещё в 1979 году, FreeBSD jails в 2000 -м, cgroups и namespaces в Linux — в 2006 – 2008 годах…</span></li><li><span class="ex-timeline-year">2014</span><span class="ex-timeline-text">В 2014 году вышла версия 1.0, а инструмент Fig (позже Docker Compose) позволил описывать несколько контейнеров одним файлом и поднимать их…</span></li></ol>
+</div>
+</section>
 <section class="hn-panel ex-panel" id="how" aria-labelledby="h-how">
-  <h2 class="ex-panel-title" id="h-how">Как работает</h2>
+  <h2 class="ex-panel-title" id="h-how"><span class="ex-panel-num" aria-hidden="true">04</span>Как это работает</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li><strong>Установить Docker</strong>: <code>apt install docker.io docker-compose</code> (или официальный пакет с docs.docker.com). Проверка: <code>docker version</code>, <code>docker info</code>, <code>systemctl status docker</code>.</li><li><strong>Проверочный запуск</strong>: <code>docker run -d --name web -p 8080:80 nginx</code> → <code>curl http://localhost:8080</code> → страница «Welcome to nginx!». <code>docker ps</code> (запущенные), <code>docker logs web</code>, <code>docker rm -f web</code> (удалить). <code>-d</code> — в фоне, <code>--name</code> — имя, <code>-p</code> — порт.</li><li><strong>docker-compose.yml</strong>:</li></ol>
 <pre class="ex-code" tabindex="0"><code>services:
   nginx:
@@ -172,32 +191,34 @@ server {
 <p>Поясняющий пример: если <code>curl http://localhost:8080</code> из шага 2 работает, а <code>curl http://localhost</code> — «Connection refused», значит nginx не запущен на хосте или не применился конфиг; <code>nginx -t</code> покажет ошибку синтаксиса с номером строки. А если 502 Bad Gateway — nginx работает, но <code>proxy_pass</code> не может достучаться до <code>app:8080</code>: проверяются имя сервиса в compose, <code>expose</code> и что контейнер app жив (<code>docker compose ps</code>).</p></div>
 </section>
 <section class="hn-panel ex-panel" id="formulas" aria-labelledby="h-formulas">
-  <h2 class="ex-panel-title" id="h-formulas">Формулы и числа</h2>
+  <h2 class="ex-panel-title" id="h-formulas"><span class="ex-panel-num" aria-hidden="true">05</span>Формулы и числа</h2>
   <div class="ex-prose prose"><ul class="ex-list"><li>Mapping <code>8080:80</code> — запись: хост:контейнер</li><li><code>nginx -t</code> — проверка конфига</li><li>Сертификат Let's Encrypt: срок 90 дней, продление за 30 дней до истечения (таймер certbot — 2 раза в сутки)</li><li>Образ <code>nginx:alpine</code> ~25–50 МБ против ~190 МБ <code>nginx:latest</code> на Debian — экономия на трафике и диске</li><li><code>proxy_read_timeout</code> по умолчанию 60 с — долгие запросы нужно увеличивать явно</li></ul></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--example" id="example" aria-labelledby="h-example">
-  <h2 class="ex-panel-title" id="h-example">Пример с числами</h2>
+  <h2 class="ex-panel-title" id="h-example"><span class="ex-panel-num" aria-hidden="true">06</span>Разобранный пример</h2>
   <div class="ex-prose prose"><p>2 контейнера: <code>nginx</code> (reverse proxy) и <code>app</code> (Node.js). <code>docker-compose up -d</code>. Nginx слушает 80/443, <code>app</code> не открыт. Health check: <code>curl https://example.com/health</code> → 200.</p></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
-  <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
+  <h2 class="ex-panel-title" id="h-mistakes"><span class="ex-panel-num" aria-hidden="true">07</span>Частые ошибки</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li>Открыт 80/443 напрямую до app — без nginx</li><li>Не привязали nginx к «безопасной» IP (127.0.0.1:8080)</li><li>Не настроили restart policy (<code>--restart always</code>)</li><li>Не привязали volume — контейнеры не переживают restart</li><li>SSL без reverse proxy</li></ol>
 <p>Дополнение: 6. забыть <code>nginx -t</code> перед reload — синтаксическая ошибка роняет конфиг; 7. <code>proxy_pass</code> с завершающим <code>/</code> меняет путь (тонкость: <code>location /api/ { proxy_pass http://app:8080/; }</code> срезает <code>/api/</code>), поэтому путь проверяют.</p></div>
 </section>
-<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
-  <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
-  <div class="ex-prose prose"><p>Две технологии, которые встречаются в этой работе, появились из разных проблем. <strong>nginx</strong> написал Игорь Сысоев в <span class="ex-mark">2002</span>–<span class="ex-mark">2004</span> годах, когда работал системным администратором: классический Apache в то время выделял отдельный процесс или поток на соединение и плохо справлялся с тысячами одновременных клиентов (эту проблему называют C10K). nginx построен вокруг событийной модели (event-driven), которая держит десятки тысяч соединений в небольшом объёме памяти; первая публичная версия вышла в <span class="ex-mark">2004</span> году, ветка 1.0 — в <span class="ex-mark">2011</span>-м. Сегодня nginx — не только веб-сервер, но и самый распространённый reverse proxy (обратный прокси).</p>
-<p><strong>Docker</strong> появился в <span class="ex-mark">2013</span> году: Соломон Хайкс (Solomon Hykes) показал его на конференции PyCon в марте <span class="ex-mark">2013</span>-го, а компания dotCloud вскоре переименовалась в Docker. Идея контейнеров не нова — chroot появился ещё в <span class="ex-mark">1979</span> году, FreeBSD jails в <span class="ex-mark">2000</span>-м, cgroups и namespaces в Linux — в <span class="ex-mark">2006</span>–<span class="ex-mark">2008</span> годах (cgroups разработаны инженерами Google). Docker сделал контейнеры массовыми за счёт простого образа (image), слоёв и реестра (Docker Hub). В <span class="ex-mark">2014</span> году вышла версия 1.0, а инструмент Fig (позже Docker Compose) позволил описывать несколько контейнеров одним файлом и поднимать их одной командой.</p>
-<p>Проблему связка решает такую: приложение со всеми зависимостями собирается в образ и одинаково запускается на ноутбуке и на сервере; наружу смотрит только nginx, который принимает HTTPS и проксирует запросы к приложению по внутренней сети. Это даёт единый вход для шифрования, ограничения методов, балансировки и простого обновления сертификатов.</p></div>
-</section>
 <section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
-  <h2 class="ex-panel-title" id="h-people">Ключевые люди и стандарты</h2>
+  <h2 class="ex-panel-title" id="h-people"><span class="ex-panel-num" aria-hidden="true">08</span>Ключевые люди и стандарты</h2>
   <div class="ex-prose prose"><ul class="ex-list"><li>Игорь Сысоев — автор nginx (<span class="ex-mark">2002</span>–<span class="ex-mark">2004</span>, первая публичная версия <span class="ex-mark">2004</span>; nginx 1.0 — <span class="ex-mark">2011</span>); nginx Software / NGINX Inc. (основана в <span class="ex-mark">2011</span>, с <span class="ex-mark">2019</span> входит в F5).</li><li>Соломон Хайкс (Solomon Hykes) и команда dotCloud — Docker (<span class="ex-mark">2013</span>); открытый исходный код с марта <span class="ex-mark">2013</span>, Docker 1.0 в июне <span class="ex-mark">2014</span>; compose-идея — Fig (Orchard Labs, <span class="ex-mark">2014</span>).</li><li>Let's Encrypt (ISRG, <span class="ex-mark">2015</span>) и certbot (EFF) — ACME-сертификаты; протокол ACME — <span class="ex-mark">RFC 8555</span> (<span class="ex-mark">2019</span>).</li><li>Стандарты: HTTP/1.1 (<span class="ex-mark">RFC 7230</span>–7235, <span class="ex-mark">2014</span>; новая нумерация <span class="ex-mark">RFC 9110</span>–9114, <span class="ex-mark">2022</span>), HTTP/2 (<span class="ex-mark">RFC 7540</span>, <span class="ex-mark">2015</span>), TLS 1.3 (<span class="ex-mark">RFC 8446</span>, <span class="ex-mark">2018</span>), OCI image format (<span class="ex-mark">2017</span>).</li></ul></div>
 </section>
+<section class="hn-panel ex-panel ex-terms" id="terms" aria-labelledby="h-terms">
+  <h2 class="ex-panel-title" id="h-terms">Ключевые термины</h2>
+  <dl class="ex-terms-list"><div class="ex-term"><dt>image / container</dt><dd>лекало → запущенный экземпляр — docker images, docker ps</dd></div><div class="ex-term"><dt>port mapping</dt><dd>хост:контейнер — -p 127.0.0.1:8080:80</dd></div><div class="ex-term"><dt>volume</dt><dd>постоянное хранилище — docker volume ls</dd></div><div class="ex-term"><dt>reverse proxy</dt><dd>nginx перед app — proxy_pass, nginx -t</dd></div><div class="ex-term"><dt>TLS/ACME</dt><dd>сертификат HTTPS — certbot --nginx, renew --dry-run</dd></div></dl>
+</section>
 <section class="hn-panel ex-panel ex-panel--sources" id="sources" aria-labelledby="h-sources">
-  <h2 class="ex-panel-title" id="h-sources">Источники</h2>
+  <h2 class="ex-panel-title" id="h-sources"><span class="ex-panel-num" aria-hidden="true">09</span>Источники и литература</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li><a href="https://www.docker.com/blog/how-to-use-the-official-nginx-docker-image" target="_blank" rel="noopener noreferrer">docker.com — how to use the official nginx image</a></li><li><a href="https://dev.to/domysee/setting-up-a-reverse-proxy-with-nginx-and-docker-compose-29jg" target="_blank" rel="noopener noreferrer">dev.to — reverse proxy with nginx and docker-compose</a></li><li><a href="https://timeweb.cloud/tutorials/network-security/nginx-proxy-manager-nastroika-ispolzovanie" target="_blank" rel="noopener noreferrer">timeweb.cloud — Nginx Proxy Manager</a></li><li><a href="https://nubes.ru/blog/articles/nginx" target="_blank" rel="noopener noreferrer">nubes.ru — nginx/Docker/config</a></li><li><a href="https://docs.docker.com/get-started/docker-overview/" target="_blank" rel="noopener noreferrer">docs.docker.com — Docker overview</a></li><li><a href="https://nginx.org/ru/docs/" target="_blank" rel="noopener noreferrer">nginx.org — документация nginx (рус.)</a></li><li><a href="https://nginx.org/en/docs/http/ngx_http_proxy_module.html" target="_blank" rel="noopener noreferrer">nginx.org — ngx_http_proxy_module</a></li><li><a href="https://en.wikipedia.org/wiki/Docker_(software)" target="_blank" rel="noopener noreferrer">Википедия — Docker</a> и <a href="https://en.wikipedia.org/wiki/Nginx" target="_blank" rel="noopener noreferrer">Википедия — nginx</a></li></ol></div>
 </section>
+<nav class="ex-seealso" aria-label="См. также">
+  <h2 class="ex-seealso-title">См. также</h2>
+  <ul class="ex-seealso-list"><li><a href="/explainers/ops/08-nfs.html"><span class="ex-seealso-num">08</span>Файловые сервисы NFS и права</a></li><li><a href="/explainers/ops/10-ssh-rdp.html"><span class="ex-seealso-num">10</span>Удалённый доступ SSH и RDP</a></li><li><a href="/explainers/ops/07-dns-vremja.html"><span class="ex-seealso-num">07</span>DNS и синхронизация времени</a></li><li><a href="/explainers/ops/11-monitoring.html"><span class="ex-seealso-num">11</span>Мониторинг, алерты и логи</a></li></ul>
+</nav>
 <section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">
   <p class="ex-eyebrow">закрепление</p>
   <h2 class="ex-panel-title" id="h-practice">Проверка и закрепление</h2>

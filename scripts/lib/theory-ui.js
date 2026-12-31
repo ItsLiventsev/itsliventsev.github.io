@@ -126,7 +126,12 @@ ${footer()}
 </html>
 `;
 }
-function pageHero({ tone, crumbs, badge, title, lede, points = [], titleMark = '', actionsHtml = '' }) {
+function phaseParts(dir, phase) {
+  if (dir === 'ai') return { num: phase, name: AI_MODULES[phase] || phase };
+  const match = String(phase || '').match(/^(\d+)\s+(.+)$/);
+  return match ? { num: match[1], name: match[2] } : { num: '', name: String(phase || 'Темы') };
+}
+function pageHero({ tone, crumbs, badge, title, lede, points = [], titleMark = '', actionsHtml = '', asideHtml = '' }) {
   const crumbHtml = crumbs.map((item, index) => {
     const sep = index ? '<span aria-hidden="true">/</span>' : '';
     return sep + (item.href ? `<a href="${escAttr(item.href)}">${esc(item.label)}</a>` : `<span aria-current="page">${esc(item.label)}</span>`);
@@ -135,12 +140,23 @@ function pageHero({ tone, crumbs, badge, title, lede, points = [], titleMark = '
   const pointsBlock = pointsHtml ? `\n    ${pointsHtml}` : '';
   const actionsBlock = actionsHtml ? `\n    ${actionsHtml}` : '';
   const h1 = titleMark ? `${esc(title)} <span class="ex-title-mark">${esc(titleMark)}</span>` : esc(title);
-  return `<section class="ex-hero ex-tone--${tone} hn-band--surface" id="top" aria-labelledby="ex-title">
-  <div class="hn-wrap">
-    <nav class="hn-crumbs" aria-label="Хлебные крошки">${crumbHtml}</nav>
+  const copy = `<nav class="hn-crumbs" aria-label="Хлебные крошки">${crumbHtml}</nav>
     <p class="hn-badge"><i aria-hidden="true"></i>${esc(badge)}</p>
     <h1 class="ex-title" id="ex-title">${h1}</h1>
-    <p class="ex-lede">${esc(lede)}</p>${pointsBlock}${actionsBlock}
+    <p class="ex-lede">${esc(lede)}</p>${pointsBlock}${actionsBlock}`;
+  if (asideHtml) {
+    return `<section class="ex-hero ex-hero--media ex-tone--${tone} hn-band--surface" id="top" aria-labelledby="ex-title">
+  <div class="hn-wrap">
+    <div class="ex-hero-grid">
+      <div class="ex-hero-copy">${copy}</div>
+      <div class="ex-hero-aside">${asideHtml}</div>
+    </div>
+  </div>
+</section>`;
+  }
+  return `<section class="ex-hero ex-tone--${tone} hn-band--surface" id="top" aria-labelledby="ex-title">
+  <div class="hn-wrap">
+    ${copy}
   </div>
 </section>`;
 }
@@ -218,12 +234,6 @@ function practiceBlock(topic, quiz) {
   const checklist = checklistBlock(topic);
   if (checklist) blocks.push(checklist);
   blocks.push(reviewBlock());
-  if (topic.ideasHtml) {
-    blocks.push(`<details class="ex-details ex-ideas">
-  <summary>Дополнительные задания</summary>
-  <div class="ex-prose prose">${topic.ideasHtml}</div>
-</details>`);
-  }
   return `<section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">
   <p class="ex-eyebrow">закрепление</p>
   <h2 class="ex-panel-title" id="h-practice">Проверка и закрепление</h2>
@@ -233,9 +243,16 @@ function practiceBlock(topic, quiz) {
 }
 function topicCard(topic, index) {
   const direction = DIRECTIONS[topic.dir];
-  const phaseText = topic.dir === 'ai' ? `${topic.phase}${AI_MODULES[topic.phase] ? ' · ' + AI_MODULES[topic.phase] : ''}` : topic.phase;
+  const { num, name } = phaseParts(topic.dir, topic.phase);
+  const phaseText = num && !/^\d+$/.test(num) ? `${num} · ${name}` : name;
   const desc = truncate(topic.whyText, 150);
   const search = (topic.title + ' ' + desc + ' ' + topic.phase + ' ' + (AI_MODULES[topic.phase] || '')).toLowerCase();
+  const media = topic.media || {};
+  const marks = [];
+  if (media.portrait || (media.figures && media.figures.length)) marks.push('<span class="ex-topic-mark">фото</span>');
+  if (media.video) marks.push('<span class="ex-topic-mark">видео</span>');
+  if (media.chart) marks.push('<span class="ex-topic-mark">график</span>');
+  const marksHtml = marks.length ? `<span class="ex-topic-marks">${marks.join('')}</span>` : '';
   return `<a class="ex-topic-card ex-tone--${direction.tone}" href="/${escAttr(topic.path)}" data-ex-topic-card data-ex-topic="${escAttr(topic.id)}" data-ex-phase="${escAttr(topic.phase)}" data-ex-search="${escAttr(search)}">
   <span class="ex-topic-head">
     <span class="ex-topic-num" aria-hidden="true">${esc(topic.num)}</span>
@@ -244,7 +261,7 @@ function topicCard(topic, index) {
   </span>
   <strong class="ex-topic-title">${esc(topic.title)}</strong>
   <span class="ex-topic-desc">${esc(desc)}</span>
-  <span class="ex-topic-meta"><span>≈ ${topic.readingMin} мин чтения</span><span>${topic.sourceCount || 1} ист.</span></span>
+  <span class="ex-topic-meta"><span>≈ ${topic.readingMin} мин чтения</span><span>${topic.sourceCount || 1} ист.</span>${marksHtml}</span>
   <span class="ex-topic-more">Открыть тему <span aria-hidden="true">→</span></span>
 </a>`;
 }
@@ -252,5 +269,5 @@ function topicCard(topic, index) {
 module.exports = {
   DIRECTIONS, ORDER, PRACTICE, AI_MODULES, DIR_ART, STEP_ICONS,
   head, footer, shell, pageHero, quizItem, gameBlock, selfExplainBlock,
-  reviewBlock, checklistBlock, practiceBlock, topicCard
+  reviewBlock, checklistBlock, practiceBlock, topicCard, phaseParts
 };

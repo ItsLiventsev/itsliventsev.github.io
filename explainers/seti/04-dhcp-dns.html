@@ -9,12 +9,12 @@
 <meta name="color-scheme" content="light dark">
 <script>(function(){try{var s=localStorage.getItem("itsliventsev-theme"),t=s==="dark"||s==="light"?s:(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");if(t==="dark"){document.documentElement.setAttribute("data-theme","dark");var m=document.querySelector("meta[name=theme-color]");if(m)m.setAttribute("content","#000000");}}catch(e){}})();</script>
 <title>DHCP и DNS — теория</title>
-<meta name="description" content="Автоматическая выдача адресов и автоматическое разрешение имён — незаменимы в работе инженера. Офис 192. 168. 10. 0/24. DHCP-пул: . 10–. 62, шлюз . 1, DNS .">
+<meta name="description" content="Автоматическая выдача адресов и автоматическое разрешение имён — незаменимы в работе инженера. Сначала адреса выдавали вручную.">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/home-v19.css?v=f76da146">
-<link rel="stylesheet" href="/assets/explainers.css?v=7030c81e">
+<link rel="stylesheet" href="/assets/explainers.css?v=2970ee34">
 <link rel="stylesheet" href="/assets/global-search.css?v=50a8cf49">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/explainers/seti/04-dhcp-dns.html">
@@ -25,7 +25,7 @@
   <meta property="og:site_name" content="itsliventsev">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="DHCP и DNS — теория">
-  <meta property="og:description" content="Автоматическая выдача адресов и автоматическое разрешение имён — незаменимы в работе инженера. Офис 192. 168. 10. 0/24. DHCP-пул: . 10–. 62, шлюз . 1, DNS .">
+  <meta property="og:description" content="Автоматическая выдача адресов и автоматическое разрешение имён — незаменимы в работе инженера. Сначала адреса выдавали вручную.">
   <meta property="og:url" content="https://itsliventsev.github.io/explainers/seti/04-dhcp-dns.html">
   <meta property="og:image" content="https://itsliventsev.github.io/assets/og.png">
   <meta property="og:image:type" content="image/png">
@@ -33,9 +33,9 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="DHCP и DNS — теория">
-  <meta name="twitter:description" content="Автоматическая выдача адресов и автоматическое разрешение имён — незаменимы в работе инженера. Офис 192. 168. 10. 0/24. DHCP-пул: . 10–. 62, шлюз . 1, DNS .">
+  <meta name="twitter:description" content="Автоматическая выдача адресов и автоматическое разрешение имён — незаменимы в работе инженера. Сначала адреса выдавали вручную.">
   <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"DHCP и DNS — теория","description":"Автоматическая выдача адресов и автоматическое разрешение имён — незаменимы в работе инженера. Офис 192. 168. 10. 0/24. DHCP-пул: . 10–. 62, шлюз . 1, DNS .","url":"https://itsliventsev.github.io/explainers/seti/04-dhcp-dns.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://itsliventsev.github.io/explainers/seti/04-dhcp-dns.html"},"inLanguage":"ru-RU","author":{"@type":"Person","name":"itsliventsev","url":"https://itsliventsev.github.io/","sameAs":["https://github.com/ItsLiventsev"]},"publisher":{"@type":"Person","name":"itsliventsev"},"image":"https://itsliventsev.github.io/assets/og.png"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"DHCP и DNS — теория","description":"Автоматическая выдача адресов и автоматическое разрешение имён — незаменимы в работе инженера. Сначала адреса выдавали вручную.","url":"https://itsliventsev.github.io/explainers/seti/04-dhcp-dns.html","mainEntityOfPage":{"@type":"WebPage","@id":"https://itsliventsev.github.io/explainers/seti/04-dhcp-dns.html"},"inLanguage":"ru-RU","author":{"@type":"Person","name":"itsliventsev","url":"https://itsliventsev.github.io/","sameAs":["https://github.com/ItsLiventsev"]},"publisher":{"@type":"Person","name":"itsliventsev"},"image":"https://itsliventsev.github.io/assets/og.png"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"explainers","item":"https://itsliventsev.github.io/explainers.html"},{"@type":"ListItem","position":3,"name":"DHCP и DNS — теория","item":"https://itsliventsev.github.io/explainers/seti/04-dhcp-dns.html"}]}</script>
   <!-- SEO:AUTO:END -->
 </head>
@@ -116,13 +116,18 @@
     <noscript><nav class="hn-noscript-nav" aria-label="Разделы сайта без JavaScript"><a href="/stands/index.html">Практика</a> · <a href="/explainers/index.html">Теория</a> · <a href="/articles.html">Материалы</a> · <a href="/projects.html">Проекты</a> · <a href="/feed.html">Лента</a> · <a href="/sitemap.html">Карта сайта</a></nav></noscript></header>
 <main id="content" data-ex-topic="seti-04-dhcp-dns" data-ex-title="DHCP и DNS">
   <div class="ex-readbar" aria-hidden="true"><i data-ex-progress></i></div>
-  <section class="ex-hero ex-tone--steel hn-band--surface" id="top" aria-labelledby="ex-title">
+  <section class="ex-hero ex-hero--media ex-tone--steel hn-band--surface" id="top" aria-labelledby="ex-title">
   <div class="hn-wrap">
-    <nav class="hn-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/seti/index.html">Сетевая лаборатория</a><span aria-hidden="true">/</span><span aria-current="page">DHCP и DNS</span></nav>
-    <p class="hn-badge"><i aria-hidden="true"></i>теория · Сетевая лаборатория · 03 Проверить</p>
-    <h1 class="ex-title" id="ex-title">DHCP и DNS — теория</h1>
-    <p class="ex-lede">Автоматическая выдача адресов и автоматическое разрешение имён — незаменимы в работе инженера.</p>
-    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>≈ 9 мин чтения</li><li>в программе — 3 ч</li><li>8 источников</li><li>проверено: декабрь 2026</li></ul>
+    <div class="ex-hero-grid">
+      <div class="ex-hero-copy"><nav class="hn-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/seti/index.html">Сетевая лаборатория</a><span aria-hidden="true">/</span><span aria-current="page">DHCP и DNS</span></nav>
+    <p class="hn-badge"><i aria-hidden="true"></i>теория · Сетевая лаборатория</p>
+    <h1 class="ex-title" id="ex-title">DHCP и DNS</h1>
+    <p class="ex-lede">DHCP (Dynamic Host Configuration Protocol) — протокол автоматической передачи IP-настроек.  DNS (Domain Name System) — иерархическая система разрешения имён «имя → адрес».  DHCP.  Клиент слушает UDP 68, сервер — UDP 67.</p></div>
+      <div class="ex-hero-aside"><figure class="ex-figure ex-hero-figure">
+  <img src="/assets/theory/paul-mockapetris.jpg" alt="Портрет: Paul Mockapetris" width="480" height="360" loading="lazy" decoding="async">
+  <figcaption>Пол Мокапетрис — автор DNS (1983), RFC 1034 и RFC 1035. <span class="ex-figure-credit">Фото: <a href="https://commons.wikimedia.org/wiki/File%3APaul_Mockapetris.JPG" target="_blank" rel="noopener noreferrer">Jordiipa</a>, CC BY-SA 3.0, Wikimedia Commons</span></figcaption>
+</figure></div>
+    </div>
   </div>
 </section>
   <section class="ex-section" aria-label="Материал темы">
@@ -130,24 +135,38 @@
       <aside class="ex-toc" id="ex-toc" aria-label="Содержание темы">
         <p class="ex-eyebrow">содержание</p>
         <p class="ex-toc-progress"><span data-ex-progress-label>0%</span> прочитано</p>
-        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#how">Как работает</a><a class="ex-toc-link" href="#formulas">Формулы и числа</a><a class="ex-toc-link" href="#example">Пример с числами</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#people">Ключевые люди и стандарты</a><a class="ex-toc-link" href="#sources">Источники</a><a class="ex-toc-link" href="#practice">Проверка и закрепление</a></nav>
+        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем это нужно</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#how">Как это работает</a><a class="ex-toc-link" href="#formulas">Формулы и числа</a><a class="ex-toc-link" href="#example">Разобранный пример</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#people">Ключевые люди и стандарты</a><a class="ex-toc-link" href="#terms">Ключевые термины</a><a class="ex-toc-link" href="#sources">Источники и литература</a><a class="ex-toc-link" href="#practice">Проверка и закрепление</a></nav>
         <a class="ex-toc-top" href="#top">Наверх <span aria-hidden="true">↑</span></a>
         <button class="btn btn--ghost btn--sm ex-read-btn" type="button" data-ex-complete aria-pressed="false">Отметить изученной</button>
       </aside>
       <a class="ex-toc-float" href="#ex-toc">Содержание</a>
       <div class="ex-theory-main">
+<aside class="hn-panel ex-panel ex-infobox" aria-label="Карточка темы">
+  <p class="ex-eyebrow">карточка темы</p>
+  <dl class="ex-factlist"><div class="ex-fact"><dt>Раздел</dt><dd><a href="/explainers/seti/index.html">Сетевая лаборатория</a></dd></div><div class="ex-fact"><dt>Этап</dt><dd>фаза 03 · Проверить</dd></div><div class="ex-fact"><dt>Чтение</dt><dd>≈ 9 мин · в программе 3 ч</dd></div><div class="ex-fact"><dt>Объём</dt><dd>1 382 слов</dd></div><div class="ex-fact"><dt>Источники</dt><dd>8</dd></div><div class="ex-fact"><dt>Проверено</dt><dd>декабрь 2026</dd></div><div class="ex-fact"><dt>Терминов</dt><dd><a href="#terms">6</a></dd></div></dl>
+</aside>
 <section class="hn-panel ex-panel ex-panel--goal" id="why" aria-labelledby="h-why">
-  <h2 class="ex-panel-title" id="h-why">Зачем</h2>
+  <h2 class="ex-panel-title" id="h-why"><span class="ex-panel-num" aria-hidden="true">01</span>Зачем это нужно</h2>
   <div class="ex-prose prose"><p>Автоматическая выдача адресов и автоматическое разрешение имён — незаменимы в работе инженера.</p></div>
 </section>
-<section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
-  <h2 class="ex-panel-title" id="h-definition">Определение</h2>
+<section class="hn-panel ex-panel ex-panel--definition" id="definition" aria-labelledby="h-definition">
+  <h2 class="ex-panel-title" id="h-definition"><span class="ex-panel-num" aria-hidden="true">02</span>Определение</h2>
   <div class="ex-prose prose"><p>DHCP (Dynamic Host Configuration Protocol) — протокол автоматической передачи IP-настроек. DNS (Domain Name System) — иерархическая система разрешения имён «имя → адрес».</p>
 <p><strong>DHCP.</strong> Клиент слушает UDP 68, сервер — UDP 67. Сообщение имеет фиксированный заголовок: op (запрос/ответ), htype/hlen, xid (идентификатор транзакции), flags (бит broadcast), ciaddr (адрес клиента, если уже есть), yiaddr (предложенный адрес), siaddr (сервер), giaddr (адрес ретранслятора), chaddr (MAC клиента), sname/file, плюс поле опций с magic cookie 99.130.83.99. Минимальная длина сообщения — 300 байт. Сервер отдаёт не только IP, но и опции: маску (1), шлюз (3), DNS (6), домен (15), lease time (51), NTP (42). Границы применимости: DHCP раздаёт адреса внутри подсети сервера; для других VLAN нужен ретранслятор (DHCP relay), который подставляет giaddr и пересылает запрос unicast на сервер (обычно с опцией 82 для идентификации порта/VLAN).</p>
 <p><strong>DNS.</strong> Иерархия: корень «.» → TLD (ru, com) → домены второго уровня и ниже → авторитативные (authoritative) серверы зоны. Клиент (stub resolver в ОС) задаёт вопрос рекурсивному резолверу; тот, если ответа нет в кэше, идёт по цепочке от корня к TLD и к авторитативному серверу (итеративные запросы) и кэширует ответ на время TTL. Зона — часть дерева, за которую отвечает конкретный сервер; в файле зоны обязательно есть SOA (здесь serial, который увеличивают при изменении), NS, адреса. Типы записей: A (IPv4), AAAA (IPv6), CNAME (псевдоним), MX (почта), NS (сервер зоны), SOA (начало зоны), TXT (текст, SPF/DKIM), PTR (обратное преобразование для 0.0.10.192.in-addr.arpa). Порты 53/UDP и 53/TCP: UDP — обычные запросы, TCP — зонные передачи (AXFR) и ответы с флагом TC (truncated), плюс EDNS0 (<span class="ex-mark">RFC 6891</span>) для больших ответов.</p></div>
 </section>
+<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
+  <h2 class="ex-panel-title" id="h-history"><span class="ex-panel-num" aria-hidden="true">03</span>История и контекст</h2>
+  <div class="ex-prose prose"><p>Сначала адреса выдавали вручную. В <span class="ex-mark">1984</span> году RARP (<span class="ex-mark">RFC 903</span>) позволял узнать IP по MAC-адресу, но требовал отдельного сервера на каждый сегмент. В <span class="ex-mark">1985</span>-м Билл Крофт (Bill Croft) и Джон Гилмор (John Gilmore) описали BOOTP (<span class="ex-mark">RFC 951</span>): компактный протокол по UDP 67/68 с фиксированными полями, но таблица соответствий «MAC → IP» оставалась статической и не умела отдавать освободившиеся адреса другим.</p>
+<p>В октябре <span class="ex-mark">1993</span> года Ральф Дромс (Ralph Droms, Bucknell University) выпустил DHCP (<span class="ex-mark">RFC 1531</span>, затем <span class="ex-mark">RFC 1541</span>; действующая редакция — <span class="ex-mark">RFC 2131</span>, март <span class="ex-mark">1997</span>, опции — <span class="ex-mark">RFC 2132</span>). Главное новшество — аренда (lease): адрес выдаётся на время и возвращается в пул. Позже появились DHCPv6 (<span class="ex-mark">RFC 3315</span>, <span class="ex-mark">2003</span>; <span class="ex-mark">RFC 8415</span>, <span class="ex-mark">2018</span>) и агент ретрансляции (<span class="ex-mark">RFC 3046</span>, <span class="ex-mark">2001</span>), позволяющий один сервер на несколько VLAN.</p>
+<p>DNS родился из файла HOSTS.TXT, который в ARPANET вели вручную: к <span class="ex-mark">1983</span> году он разросся и требовал централизованного обновления. Пол Мокэпетрис (Paul Mockapetris, USC/ISI) придумал распределённую иерархию и кэширование; <span class="ex-mark">RFC 882</span>/883 (ноябрь <span class="ex-mark">1983</span>) описала протокол и данных, <span class="ex-mark">RFC 1034</span>/1035 (ноябрь <span class="ex-mark">1987</span>) — разделение на концепции и формат сообщений. В <span class="ex-mark">1984</span> году четверо студентов Калифорнийского университета в Беркли (Дуг Терри, Марк Пейнтер, Дэвид Риггл, Суннянь Чжоу) написали BIND — первую массовую реализацию DNS-сервера, которая стала де-факто стандартом. Корневых серверов сегодня 13 логических имён (a.root-servers.net … m.root-servers.net). В <span class="ex-mark">1998</span>-м управление именами перешло к ICANN; DNSSEC описан в <span class="ex-mark">RFC 4033</span>–4035 (<span class="ex-mark">2005</span>), DoT — <span class="ex-mark">RFC 7858</span> (<span class="ex-mark">2016</span>), DoH — <span class="ex-mark">RFC 8484</span> (<span class="ex-mark">2018</span>).</p></div>
+  <div class="ex-timeline-wrap">
+  <h3 class="ex-subhead ex-inline-head">Хронология</h3>
+  <ol class="ex-timeline"><li><span class="ex-timeline-year">1984</span><span class="ex-timeline-text">В 1984 году RARP (RFC 903) позволял узнать IP по MAC-адресу, но требовал отдельного сервера на каждый сегмент.</span></li><li><span class="ex-timeline-year">1985</span><span class="ex-timeline-text">В 1985 -м Билл Крофт (Bill Croft) и Джон Гилмор (John Gilmore) описали BOOTP (RFC 951): компактный протокол по UDP 67/68 с фиксированными…</span></li><li><span class="ex-timeline-year">1993</span><span class="ex-timeline-text">В октябре 1993 года Ральф Дромс (Ralph Droms, Bucknell University) выпустил DHCP (RFC 1531, затем RFC 1541; действующая редакция — RFC…</span></li><li><span class="ex-timeline-year">2003</span><span class="ex-timeline-text">Позже появились DHCPv6 (RFC 3315, 2003; RFC 8415, 2018) и агент ретрансляции (RFC 3046, 2001), позволяющий один сервер на несколько VLAN.</span></li><li><span class="ex-timeline-year">1983</span><span class="ex-timeline-text">DNS родился из файла HOSTS.TXT, который в ARPANET вели вручную: к 1983 году он разросся и требовал централизованного обновления.</span></li></ol>
+</div>
+</section>
 <section class="hn-panel ex-panel" id="how" aria-labelledby="h-how">
-  <h2 class="ex-panel-title" id="h-how">Как работает</h2>
+  <h2 class="ex-panel-title" id="h-how"><span class="ex-panel-num" aria-hidden="true">04</span>Как это работает</h2>
   <div class="ex-prose prose"><h3 class="ex-h3">DHCP — DORA</h3>
 <ol class="ex-list ex-list--num"><li>Discover — клиент рассылает broadcast («кто-нибудь, кто знает, где DHCP сервер?»)</li><li>Offer — сервер предлагает адрес + параметры (broadcast, т.к. IP не знает)</li><li>Request — клиент выбирает сервер, рассылает unicast-запрос</li><li>Acknowledge — сервер подтверждает, lease на указанное время</li></ol>
 <ul class="ex-list"><li>Lease time: клиент обновляет на 50% lease; на 87.5% — rebind (T2); на 100% — аренда освобождается</li></ul>
@@ -158,33 +177,35 @@
 <p><strong>Что реально происходит при <code>ping www.example.ru</code>.</strong> ОС спрашивает локальный стиб-резолвер (обычно 127.0.0.53 или адрес из DHCP), тот обращается к рекурсивному резолверу. Резолвер проверяет кэш; если пусто — отправляет запрос корневому серверу «кто отвечает за .ru?» и получает ссылку (referral) на серверы .ru, затем спрашивает у TLD про example.ru и получает NS авторитативных серверов, затем у авторитативного — запись A. Ответ кэшируется на TTL (например, 3600 с); отрицательный ответ («нет такого имени») тоже кэшируется (<span class="ex-mark">RFC 2308</span>, на срок из SOA). Зачем иерархия: ни один сервер не хранит весь список; зона делегируется вниз, а кэш сокращает задержку и нагрузку. Форвардер (forwarder) — резолвер, который пересылает неизвестные запросы вверх (например, к провайдеру или 8.8.8.8) и кэширует их; без корневых подсказок (root hints) или форвардера сервер не ответит на внешние имена. Ответ с кодом NXDOMAIN означает, что имени не существует; SERVFAIL — ошибка/недоступность вышестоящего сервера.</p></div>
 </section>
 <section class="hn-panel ex-panel" id="formulas" aria-labelledby="h-formulas">
-  <h2 class="ex-panel-title" id="h-formulas">Формулы и числа</h2>
+  <h2 class="ex-panel-title" id="h-formulas"><span class="ex-panel-num" aria-hidden="true">05</span>Формулы и числа</h2>
   <div class="ex-prose prose"><ul class="ex-list"><li>TTL в секундах: 300, 3600, 86400</li><li>DHCP lease 24 ч = 86 400 с; T1 = 50% = 43 200 с; T2 = 87,5% = 75 600 с</li><li>Порты DHCP: клиент 68/UDP, сервер 67/UDP; DNS: 53/UDP и 53/TCP</li><li>Размер обычного DNS-ответа без EDNS0 — до 512 байт; с EDNS0 (<span class="ex-mark">RFC 6891</span>) буфер больше</li><li>Зоны: <code>/etc/bind/zones.rfc</code> (BIND config) — историческая строка; типично <code>named.conf.local</code> + файлы зон в <code>/etc/bind/</code> (Debian/ALT) или <code>/var/named/</code> (RHEL)</li><li>13 корневых серверов DNS (имена a–m.root-servers.net)</li></ul></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--example" id="example" aria-labelledby="h-example">
-  <h2 class="ex-panel-title" id="h-example">Пример с числами</h2>
+  <h2 class="ex-panel-title" id="h-example"><span class="ex-panel-num" aria-hidden="true">06</span>Разобранный пример</h2>
   <div class="ex-prose prose"><p>Офис 192.168.10.0/24. DHCP-пул: .10–.62, шлюз .1, DNS .5, домен office.local, lease 24 ч (86400 с). ПК с MAC 00:1A:2B:3C:4D:5E:</p>
 <ol class="ex-list ex-list--num"><li>Discover (0.0.0.0 → 255.255.255.255:67) с xid=0x5f3a...;</li><li>Offer: yiaddr=192.168.10.10, опции 1=255.255.255.192, 3=192.168.10.1, 6=192.168.10.5, 51=86400;</li><li>Request (broadcast) с опцией 54 = IP сервера;</li><li>Ack — аренда активна до +86400 с, T1=+43200, T2=+75600.</li></ol>
 <p>типы записей DNS: A, AAAA, CNAME, MX, NS, SOA, TXT, PTR — что означает и пример</p></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
-  <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
+  <h2 class="ex-panel-title" id="h-mistakes"><span class="ex-panel-num" aria-hidden="true">07</span>Частые ошибки</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li>Забыть <code>ddns-update-style</code> — имена клиентов не обновляются (в ISC DHCP это обязательная директива для динамических зон)</li><li>Не настроить DNS forwarder — серверы не видят внешние имена</li><li>Не задать TTL — задержка при изменении</li><li>Забыть корневые уровни DNS — резолвер зависает</li><li>Два DHCP-сервера в одной подсети без разделения пулов — клиенты получают разные шлюзы</li><li>В DNS-зоне пропущена точка в конце FQDN (example.ru. — имя, example.ru — относительное)</li><li>Не создан обратный зон PTR — диагностика по логам неудобна</li></ol></div>
 </section>
-<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
-  <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
-  <div class="ex-prose prose"><p>Сначала адреса выдавали вручную. В <span class="ex-mark">1984</span> году RARP (<span class="ex-mark">RFC 903</span>) позволял узнать IP по MAC-адресу, но требовал отдельного сервера на каждый сегмент. В <span class="ex-mark">1985</span>-м Билл Крофт (Bill Croft) и Джон Гилмор (John Gilmore) описали BOOTP (<span class="ex-mark">RFC 951</span>): компактный протокол по UDP 67/68 с фиксированными полями, но таблица соответствий «MAC → IP» оставалась статической и не умела отдавать освободившиеся адреса другим.</p>
-<p>В октябре <span class="ex-mark">1993</span> года Ральф Дромс (Ralph Droms, Bucknell University) выпустил DHCP (<span class="ex-mark">RFC 1531</span>, затем <span class="ex-mark">RFC 1541</span>; действующая редакция — <span class="ex-mark">RFC 2131</span>, март <span class="ex-mark">1997</span>, опции — <span class="ex-mark">RFC 2132</span>). Главное новшество — аренда (lease): адрес выдаётся на время и возвращается в пул. Позже появились DHCPv6 (<span class="ex-mark">RFC 3315</span>, <span class="ex-mark">2003</span>; <span class="ex-mark">RFC 8415</span>, <span class="ex-mark">2018</span>) и агент ретрансляции (<span class="ex-mark">RFC 3046</span>, <span class="ex-mark">2001</span>), позволяющий один сервер на несколько VLAN.</p>
-<p>DNS родился из файла HOSTS.TXT, который в ARPANET вели вручную: к <span class="ex-mark">1983</span> году он разросся и требовал централизованного обновления. Пол Мокэпетрис (Paul Mockapetris, USC/ISI) придумал распределённую иерархию и кэширование; <span class="ex-mark">RFC 882</span>/883 (ноябрь <span class="ex-mark">1983</span>) описала протокол и данных, <span class="ex-mark">RFC 1034</span>/1035 (ноябрь <span class="ex-mark">1987</span>) — разделение на концепции и формат сообщений. В <span class="ex-mark">1984</span> году четверо студентов Калифорнийского университета в Беркли (Дуг Терри, Марк Пейнтер, Дэвид Риггл, Суннянь Чжоу) написали BIND — первую массовую реализацию DNS-сервера, которая стала де-факто стандартом. Корневых серверов сегодня 13 логических имён (a.root-servers.net … m.root-servers.net). В <span class="ex-mark">1998</span>-м управление именами перешло к ICANN; DNSSEC описан в <span class="ex-mark">RFC 4033</span>–4035 (<span class="ex-mark">2005</span>), DoT — <span class="ex-mark">RFC 7858</span> (<span class="ex-mark">2016</span>), DoH — <span class="ex-mark">RFC 8484</span> (<span class="ex-mark">2018</span>).</p></div>
-</section>
 <section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
-  <h2 class="ex-panel-title" id="h-people">Ключевые люди и стандарты</h2>
+  <h2 class="ex-panel-title" id="h-people"><span class="ex-panel-num" aria-hidden="true">08</span>Ключевые люди и стандарты</h2>
   <div class="ex-prose prose"><ul class="ex-list"><li>DHCP: Ральф Дромс (Ralph Droms) — <span class="ex-mark">RFC 2131</span> (<span class="ex-mark">1997</span>); предшественник BOOTP — Билл Крофт, Джон Гилмор (<span class="ex-mark">RFC 951</span>, <span class="ex-mark">1985</span>); DHCPv6 — <span class="ex-mark">RFC 3315</span> (<span class="ex-mark">2003</span>), <span class="ex-mark">RFC 8415</span> (<span class="ex-mark">2018</span>)</li><li>DNS: Пол Мокэпетрис (Paul Mockapetris) — <span class="ex-mark">RFC 882</span>/883 (<span class="ex-mark">1983</span>), <span class="ex-mark">RFC 1034</span>/1035 (<span class="ex-mark">1987</span>)</li><li>BIND — первый DNS-сервер Berkeley (<span class="ex-mark">1984</span>), 4 студента (Terry, Painter, Riggle, Zhou); сегодня разработка ISC</li><li>DHCP Relay — агенты для передачи запросов между сегментами; <span class="ex-mark">RFC 3046</span> (<span class="ex-mark">2001</span>)</li><li>DNSSEC (<span class="ex-mark">RFC 4033</span>–4035, <span class="ex-mark">2005</span>) — подпись зон; DoT/DoH — шифрование запросов (<span class="ex-mark">RFC 7858</span>/8484)</li><li>13 корневых имён DNS (a–m.root-servers.net), anycast-сеть</li></ul></div>
 </section>
+<section class="hn-panel ex-panel ex-terms" id="terms" aria-labelledby="h-terms">
+  <h2 class="ex-panel-title" id="h-terms">Ключевые термины</h2>
+  <dl class="ex-terms-list"><div class="ex-term"><dt>DORA</dt><dd>Discover → Offer → Request → Acknowledge</dd></div><div class="ex-term"><dt>T1 / T2</dt><dd>50% и 87,5% срока аренды (renew и rebind)</dd></div><div class="ex-term"><dt>Ретранслятор</dt><dd>DHCP relay, giaddr, опция 82, UDP 67</dd></div><div class="ex-term"><dt>TTL</dt><dd>время жизни записи в кэше DNS, секунды</dd></div><div class="ex-term"><dt>A / AAAA</dt><dd>IPv4 / IPv6 адрес в зоне DNS</dd></div><div class="ex-term"><dt>PTR</dt><dd>обратная запись «адрес → имя»</dd></div></dl>
+</section>
 <section class="hn-panel ex-panel ex-panel--sources" id="sources" aria-labelledby="h-sources">
-  <h2 class="ex-panel-title" id="h-sources">Источники</h2>
+  <h2 class="ex-panel-title" id="h-sources"><span class="ex-panel-num" aria-hidden="true">09</span>Источники и литература</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li><a href="https://www.rfc-editor.org/rfc/rfc2131" target="_blank" rel="noopener noreferrer"><span class="ex-mark">RFC 2131</span> — Dynamic Host Configuration Protocol</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc2132" target="_blank" rel="noopener noreferrer"><span class="ex-mark">RFC 2132</span> — DHCP Options and BOOTP Vendor Extensions</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc1034" target="_blank" rel="noopener noreferrer"><span class="ex-mark">RFC 1034</span> — Domain Names: Concepts and Facilities</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc1035" target="_blank" rel="noopener noreferrer"><span class="ex-mark">RFC 1035</span> — Domain Names: Implementation and Specification</a></li><li><a href="https://www.rfc-editor.org/rfc/rfc3046" target="_blank" rel="noopener noreferrer"><span class="ex-mark">RFC 3046</span> — DHCP Relay Agent Information Option</a></li><li><a href="https://www.isc.org/bind/" target="_blank" rel="noopener noreferrer">ISC — BIND 9</a></li><li><a href="https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-top" target="_blank" rel="noopener noreferrer">Microsoft Learn — DHCP Overview</a></li><li><a href="https://ru.wikipedia.org/wiki/DHCP" target="_blank" rel="noopener noreferrer">ru.wikipedia.org/wiki/DHCP</a></li></ol></div>
 </section>
+<nav class="ex-seealso" aria-label="См. также">
+  <h2 class="ex-seealso-title">См. также</h2>
+  <ul class="ex-seealso-list"><li><a href="/explainers/seti/03-marshrutizasiya.html"><span class="ex-seealso-num">03</span>Маршрутизация</a></li><li><a href="/explainers/seti/05-ssh-sudoers.html"><span class="ex-seealso-num">05</span>SSH, sudoers и AAA</a></li><li><a href="/explainers/seti/02-kommutatsiya.html"><span class="ex-seealso-num">02</span>Коммутация и VLAN</a></li><li><a href="/explainers/seti/06-nat-firewall.html"><span class="ex-seealso-num">06</span>NAT и межсетевой экран</a></li></ul>
+</nav>
 <section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">
   <p class="ex-eyebrow">закрепление</p>
   <h2 class="ex-panel-title" id="h-practice">Проверка и закрепление</h2>

@@ -14,7 +14,7 @@
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/home-v19.css?v=f76da146">
-<link rel="stylesheet" href="/assets/explainers.css?v=7030c81e">
+<link rel="stylesheet" href="/assets/explainers.css?v=2970ee34">
 <link rel="stylesheet" href="/assets/global-search.css?v=50a8cf49">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/explainers/ai/06-train.html">
@@ -116,13 +116,18 @@
     <noscript><nav class="hn-noscript-nav" aria-label="Разделы сайта без JavaScript"><a href="/stands/index.html">Практика</a> · <a href="/explainers/index.html">Теория</a> · <a href="/articles.html">Материалы</a> · <a href="/projects.html">Проекты</a> · <a href="/feed.html">Лента</a> · <a href="/sitemap.html">Карта сайта</a></nav></noscript></header>
 <main id="content" data-ex-topic="ai-06-train" data-ex-title="Обучение и оценка модели">
   <div class="ex-readbar" aria-hidden="true"><i data-ex-progress></i></div>
-  <section class="ex-hero ex-tone--olive hn-band--surface" id="top" aria-labelledby="ex-title">
+  <section class="ex-hero ex-hero--media ex-tone--olive hn-band--surface" id="top" aria-labelledby="ex-title">
   <div class="hn-wrap">
-    <nav class="hn-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/ai/index.html">ИИ-лаборатория</a><span aria-hidden="true">/</span><span aria-current="page">Обучение и оценка модели</span></nav>
-    <p class="hn-badge"><i aria-hidden="true"></i>теория · ИИ-лаборатория · ПМ.03 · Модели</p>
-    <h1 class="ex-title" id="ex-title">Обучение и оценка модели — теория</h1>
-    <p class="ex-lede">Обучить модель — полдела. Важно доказать, что она работает не только на учебных примерах. Учимся планировать эксперимент, выбирать метрику и порог, замечать переобучение и записывать протокол так, чтобы результат можно было повторить.</p>
-    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>≈ 3 мин чтения</li><li>в программе — 2–3 ч на прохождение</li><li>6 источников</li><li>проверено: декабрь 2026</li></ul>
+    <div class="ex-hero-grid">
+      <div class="ex-hero-copy"><nav class="hn-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/ai/index.html">ИИ-лаборатория</a><span aria-hidden="true">/</span><span aria-current="page">Обучение и оценка модели</span></nav>
+    <p class="hn-badge"><i aria-hidden="true"></i>теория · ИИ-лаборатория</p>
+    <h1 class="ex-title" id="ex-title">Обучение и оценка модели</h1>
+    <p class="ex-lede">Train/validation/test — три части данных: train (обучение), validation (подбор гиперпараметров), test (одна финальная оценка).</p></div>
+      <div class="ex-hero-aside"><figure class="ex-figure ex-hero-figure">
+  <img src="/assets/theory/geoffrey-hinton.jpg" alt="Портрет: Geoffrey Hinton" width="480" height="672" loading="lazy" decoding="async">
+  <figcaption>Джеффри Хинтон — один из авторов алгоритма обратного распространения (1986) и лауреат премии Тьюринга (2019). <span class="ex-figure-credit">Фото: <a href="https://commons.wikimedia.org/wiki/File%3AGeoffrey_Hinton_in_2026.jpg" target="_blank" rel="noopener noreferrer">Cmichel67</a>, CC BY-SA 4.0, Wikimedia Commons</span></figcaption>
+</figure></div>
+    </div>
   </div>
 </section>
   <section class="ex-section" aria-label="Материал темы">
@@ -130,53 +135,88 @@
       <aside class="ex-toc" id="ex-toc" aria-label="Содержание темы">
         <p class="ex-eyebrow">содержание</p>
         <p class="ex-toc-progress"><span data-ex-progress-label>0%</span> прочитано</p>
-        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#how">Как работает</a><a class="ex-toc-link" href="#formulas">Формулы и числа</a><a class="ex-toc-link" href="#example">Пример с числами</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#people">Ключевые люди и стандарты</a><a class="ex-toc-link" href="#sources">Источники</a><a class="ex-toc-link" href="#practice">Проверка и закрепление</a></nav>
+        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем это нужно</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#how">Как это работает</a><a class="ex-toc-link" href="#formulas">Формулы и числа</a><a class="ex-toc-link" href="#example">Разобранный пример</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#people">Ключевые люди и стандарты</a><a class="ex-toc-link" href="#terms">Ключевые термины</a><a class="ex-toc-link" href="#sources">Источники и литература</a><a class="ex-toc-link" href="#practice">Проверка и закрепление</a></nav>
         <a class="ex-toc-top" href="#top">Наверх <span aria-hidden="true">↑</span></a>
         <button class="btn btn--ghost btn--sm ex-read-btn" type="button" data-ex-complete aria-pressed="false">Отметить изученной</button>
       </aside>
       <a class="ex-toc-float" href="#ex-toc">Содержание</a>
       <div class="ex-theory-main">
+<aside class="hn-panel ex-panel ex-infobox" aria-label="Карточка темы">
+  <p class="ex-eyebrow">карточка темы</p>
+  <dl class="ex-factlist"><div class="ex-fact"><dt>Раздел</dt><dd><a href="/explainers/ai/index.html">ИИ-лаборатория</a></dd></div><div class="ex-fact"><dt>Этап</dt><dd>ПМ.03 · Модели</dd></div><div class="ex-fact"><dt>Чтение</dt><dd>≈ 3 мин · в программе 2–3 ч на прохождение</dd></div><div class="ex-fact"><dt>Объём</dt><dd>511 слов</dd></div><div class="ex-fact"><dt>Источники</dt><dd>6</dd></div><div class="ex-fact"><dt>Проверено</dt><dd>декабрь 2026</dd></div><div class="ex-fact"><dt>Терминов</dt><dd><a href="#terms">6</a></dd></div></dl>
+</aside>
 <section class="hn-panel ex-panel ex-panel--goal" id="why" aria-labelledby="h-why">
-  <h2 class="ex-panel-title" id="h-why">Зачем</h2>
+  <h2 class="ex-panel-title" id="h-why"><span class="ex-panel-num" aria-hidden="true">01</span>Зачем это нужно</h2>
   <div class="ex-prose prose"><p>Обучить модель — полдела. Важно доказать, что она работает не только на учебных примерах. Учимся планировать эксперимент, выбирать метрику и порог, замечать переобучение и записывать протокол так, чтобы результат можно было повторить.</p></div>
 </section>
-<section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
-  <h2 class="ex-panel-title" id="h-definition">Определение</h2>
+<section class="hn-panel ex-panel ex-panel--definition" id="definition" aria-labelledby="h-definition">
+  <h2 class="ex-panel-title" id="h-definition"><span class="ex-panel-num" aria-hidden="true">02</span>Определение</h2>
   <div class="ex-prose prose"><p><strong>Train/validation/test</strong> — три части данных: train (обучение), validation (подбор гиперпараметров), test (одна финальная оценка). <strong>Overfitting (переобучение)</strong> — модель хорошо объясняет train, но плохо работает на новых данных: запоминает шум, а не закономерности. <strong>Underfitting (недообучение)</strong> — плохо на train и на val/test. <strong>Метрики</strong> — accuracy, precision, recall, F1. <strong>Порог</strong> — значение, выше которого объект считается положительным. <strong>Протокол эксперимента</strong> — запись даты, данных, кода, конфига и результата.</p></div>
 </section>
+<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
+  <h2 class="ex-panel-title" id="h-history"><span class="ex-panel-num" aria-hidden="true">03</span>История и контекст</h2>
+  <div class="ex-prose prose"><p>Перцептрон появился в <span class="ex-mark">1958</span> году (Фрэнк Розенблатт), метод обратного распространения ошибки — в <span class="ex-mark">1986</span>-м (Румельхарт, Хинтон, Уильямс). В <span class="ex-mark">2012</span> году AlexNet (Крижевский, Суцкевер, Хинтон) выиграл ImageNet, и глубокое обучение стало мейнстримом; в <span class="ex-mark">2017</span>-м вышла статья «Attention Is All You Need» (Vaswani et al.) с архитектурой Transformer. Хинтон, Бенжио и Лекун получили премию Тьюринга в <span class="ex-mark">2019</span> году, а Хопфилд и Хинтон — Нобелевскую премию по физике <span class="ex-mark">2024</span> года. Термины train/validation/test и overfitting пришли из математической статистики. См. <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">arXiv:1706.03762</a> и <a href="https://www.nobelprize.org/prizes/physics/2024/" target="_blank" rel="noopener noreferrer">nobelprize.org</a>.</p></div>
+  <div class="ex-timeline-wrap">
+  <h3 class="ex-subhead ex-inline-head">Хронология</h3>
+  <ol class="ex-timeline"><li><span class="ex-timeline-year">1958</span><span class="ex-timeline-text">Перцептрон появился в 1958 году (Фрэнк Розенблатт), метод обратного распространения ошибки — в 1986 -м (Румельхарт, Хинтон, Уильямс).</span></li><li><span class="ex-timeline-year">2012</span><span class="ex-timeline-text">В 2012 году AlexNet (Крижевский, Суцкевер, Хинтон) выиграл ImageNet, и глубокое обучение стало мейнстримом; в 2017 -м вышла статья…</span></li><li><span class="ex-timeline-year">2019</span><span class="ex-timeline-text">Хинтон, Бенжио и Лекун получили премию Тьюринга в 2019 году, а Хопфилд и Хинтон — Нобелевскую премию по физике 2024 года.</span></li><li><span class="ex-timeline-year">1706</span><span class="ex-timeline-text">См. arXiv:1706.03762 и nobelprize.org.</span></li></ol>
+</div>
+  <figure class="ex-figure ex-video">
+  <video controls preload="metadata" width="1920" height="1080" poster="/assets/theory/turing-machine.jpg" playsinline>
+    <source src="/assets/theory/turing-machine.webm" type="video/webm">
+    <p>Ваш браузер не поддерживает встроенное видео. <a href="/assets/theory/turing-machine.webm" target="_blank" rel="noopener noreferrer">Открыть файл</a>.</p>
+  </video>
+  <figcaption>Машина Тьюринга — абстрактная модель вычислений (1936), основа теории алгоритмов и обучения машин. <span class="ex-figure-credit">Видео: <a href="https://commons.wikimedia.org/wiki/File%3AM%C3%A1quina_de_Turing.webm" target="_blank" rel="noopener noreferrer">Eduardosolorzanov</a>, CC BY-SA 3.0, Wikimedia Commons</span></figcaption>
+</figure>
+</section>
 <section class="hn-panel ex-panel" id="how" aria-labelledby="h-how">
-  <h2 class="ex-panel-title" id="h-how">Как работает</h2>
+  <h2 class="ex-panel-title" id="h-how"><span class="ex-panel-num" aria-hidden="true">04</span>Как это работает</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li>Загрузить данные → разделить train/val/test (70/15/15 или 80/10/10).</li><li>Предобработать: нормализация, кодирование категорий.</li><li>Обучить (гиперпараметры: learning rate, batch size, epochs).</li><li>Оценить на validation — подобрать гиперпараметры.</li><li>Финальная оценка на test — одна выборка, не для подбора.</li><li>Записать протокол: дата, автор, данные, модель, код, конфиг, результат, вывод.</li></ol></div>
 </section>
 <section class="hn-panel ex-panel" id="formulas" aria-labelledby="h-formulas">
-  <h2 class="ex-panel-title" id="h-formulas">Формулы и числа</h2>
+  <h2 class="ex-panel-title" id="h-formulas"><span class="ex-panel-num" aria-hidden="true">05</span>Формулы и числа</h2>
   <div class="ex-prose prose"><pre class="ex-code" tabindex="0"><code>Accuracy  = (TP + TN) / (TP + TN + FP + FN)
 Precision = TP / (TP + FP)
 Recall    = TP / (TP + FN)
 F1        = 2 · Precision · Recall / (Precision + Recall)</code></pre>
 <p>Пример: TP = 80, FP = 20, FN = 40, TN = 860.</p>
 <ul class="ex-list"><li>Accuracy = (80 + 860) / 1000 = 0.94</li><li>Precision = 80 / 100 = 0.80</li><li>Recall = 80 / 120 ≈ 0.667</li><li>F1 = 2 × 0.80 × 0.667 / 1.467 ≈ 0.727</li></ul></div>
+  <figure class="ex-figure ex-chart">
+  <svg class="ex-chart-svg" viewBox="0 0 640 154" width="640" height="154" role="img" aria-label="Метрики модели в примере. Из разобранного примера: TP = 80, FP = 20, FN = 40, TN = 860." focusable="false"><title>Метрики модели в примере</title><g class="ex-chart-row"><text class="ex-chart-label" x="160" y="32" text-anchor="end">Accuracy</text><rect class="ex-chart-track" x="170" y="18" width="380" height="18" rx="4"/><rect class="ex-chart-bar" x="170" y="18" width="380" height="18" rx="4"/><text class="ex-chart-value" x="558" y="32">0,94</text></g><g class="ex-chart-row"><text class="ex-chart-label" x="160" y="66" text-anchor="end">Precision</text><rect class="ex-chart-track" x="170" y="52" width="380" height="18" rx="4"/><rect class="ex-chart-bar" x="170" y="52" width="323" height="18" rx="4"/><text class="ex-chart-value" x="501" y="66">0,8</text></g><g class="ex-chart-row"><text class="ex-chart-label" x="160" y="100" text-anchor="end">Recall</text><rect class="ex-chart-track" x="170" y="86" width="380" height="18" rx="4"/><rect class="ex-chart-bar" x="170" y="86" width="270" height="18" rx="4"/><text class="ex-chart-value" x="448" y="100">0,67</text></g><g class="ex-chart-row"><text class="ex-chart-label" x="160" y="134" text-anchor="end">F1</text><rect class="ex-chart-track" x="170" y="120" width="380" height="18" rx="4"/><rect class="ex-chart-bar" x="170" y="120" width="294" height="18" rx="4"/><text class="ex-chart-value" x="472" y="134">0,73</text></g></svg>
+  <figcaption><strong class="ex-chart-title">Метрики модели в примере</strong> — Из разобранного примера: TP = 80, FP = 20, FN = 40, TN = 860.</figcaption>
+</figure>
 </section>
 <section class="hn-panel ex-panel ex-panel--example" id="example" aria-labelledby="h-example">
-  <h2 class="ex-panel-title" id="h-example">Пример с числами</h2>
+  <h2 class="ex-panel-title" id="h-example"><span class="ex-panel-num" aria-hidden="true">06</span>Разобранный пример</h2>
   <div class="ex-prose prose"><p>Классификация 2 классов (80/10/10): train = 8000, val = 1000, test = 1000. Accuracy = 0.92 на train, 0.88 на val, 0.71 на test → переобучение. Решение: добавить dropout/регуляризацию, переобучить, проверить снова.</p></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
-  <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
+  <h2 class="ex-panel-title" id="h-mistakes"><span class="ex-panel-num" aria-hidden="true">07</span>Частые ошибки</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li>Случайное разделение без фиксированного seed — результаты «скачут»</li><li>Настройка по test — нечестная оценка</li><li>Не смотреть на validation — переобучение обнаруживается поздно</li><li>Не воспроизводить протокол — никто не повторит результат</li><li>Accuracy при несбалансированных классах — обманчивая метрика</li></ol></div>
 </section>
-<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
-  <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
-  <div class="ex-prose prose"><p>Перцептрон появился в <span class="ex-mark">1958</span> году (Фрэнк Розенблатт), метод обратного распространения ошибки — в <span class="ex-mark">1986</span>-м (Румельхарт, Хинтон, Уильямс). В <span class="ex-mark">2012</span> году AlexNet (Крижевский, Суцкевер, Хинтон) выиграл ImageNet, и глубокое обучение стало мейнстримом; в <span class="ex-mark">2017</span>-м вышла статья «Attention Is All You Need» (Vaswani et al.) с архитектурой Transformer. Хинтон, Бенжио и Лекун получили премию Тьюринга в <span class="ex-mark">2019</span> году, а Хопфилд и Хинтон — Нобелевскую премию по физике <span class="ex-mark">2024</span> года. Термины train/validation/test и overfitting пришли из математической статистики. См. <a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">arXiv:1706.03762</a> и <a href="https://www.nobelprize.org/prizes/physics/2024/" target="_blank" rel="noopener noreferrer">nobelprize.org</a>.</p></div>
-</section>
 <section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
-  <h2 class="ex-panel-title" id="h-people">Ключевые люди и стандарты</h2>
+  <h2 class="ex-panel-title" id="h-people"><span class="ex-panel-num" aria-hidden="true">08</span>Ключевые люди и стандарты</h2>
   <div class="ex-prose prose"><ul class="ex-list"><li>Фрэнк Розенблатт — перцептрон (<span class="ex-mark">1958</span>); Румельхарт, Хинтон, Уильямс — backprop (<span class="ex-mark">1986</span>)</li><li>AlexNet: Крижевский, Суцкевер, Хинтон (<span class="ex-mark">2012</span>); Transformer: Vaswani et al. (<span class="ex-mark">2017</span>)</li><li>Премия Тьюринга <span class="ex-mark">2019</span>: Бенжио, Хинтон, Лекун; Нобелевская по физике <span class="ex-mark">2024</span>: Хопфилд, Хинтон</li><li>scikit-learn — метрики: <code>accuracy_score</code>, <code>precision_score</code>, <code>recall_score</code>, <code>f1_score</code></li></ul></div>
+  <div class="ex-figure-grid"><figure class="ex-figure">
+  <img src="/assets/theory/alan-turing.jpg" alt="Алан Тьюринг — основоположник теории вычислений; его имя носит премия Тьюринга." width="480" height="640" loading="lazy" decoding="async">
+  <figcaption>Алан Тьюринг — основоположник теории вычислений; его имя носит премия Тьюринга. <span class="ex-figure-credit">Фото: <a href="https://commons.wikimedia.org/wiki/File%3AAlan_turing_header.jpg" target="_blank" rel="noopener noreferrer">Elliott &amp;amp; Fry</a>, Public domain, Wikimedia Commons</span></figcaption>
+</figure>
+<figure class="ex-figure">
+  <img src="/assets/theory/frank-rosenblatt.jpg" alt="Фрэнк Розенблатт — создатель перцептрона (1958)." width="350" height="455" loading="lazy" decoding="async">
+  <figcaption>Фрэнк Розенблатт — создатель перцептрона (1958). <span class="ex-figure-credit">Фото: <a href="https://commons.wikimedia.org/wiki/File%3AFrank_Rosenblatt.jpg" target="_blank" rel="noopener noreferrer">AnonymousUnknown author</a>, CC BY-SA 4.0, Wikimedia Commons</span></figcaption>
+</figure></div>
+</section>
+<section class="hn-panel ex-panel ex-terms" id="terms" aria-labelledby="h-terms">
+  <h2 class="ex-panel-title" id="h-terms">Ключевые термины</h2>
+  <dl class="ex-terms-list"><div class="ex-term"><dt>train/val/test</dt><dd>обучение / подбор / финальная оценка</dd></div><div class="ex-term"><dt>Overfitting</dt><dd>хорошо на train, плохо на новых данных</dd></div><div class="ex-term"><dt>Accuracy</dt><dd>(TP+TN)/(TP+TN+FP+FN)</dd></div><div class="ex-term"><dt>Precision</dt><dd>TP/(TP+FP)</dd></div><div class="ex-term"><dt>Recall</dt><dd>TP/(TP+FN)</dd></div><div class="ex-term"><dt>F1</dt><dd>2·P·R/(P+R)</dd></div></dl>
 </section>
 <section class="hn-panel ex-panel ex-panel--sources" id="sources" aria-labelledby="h-sources">
-  <h2 class="ex-panel-title" id="h-sources">Источники</h2>
+  <h2 class="ex-panel-title" id="h-sources"><span class="ex-panel-num" aria-hidden="true">09</span>Источники и литература</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li><a href="https://ru.wikipedia.org/wiki/Переобучение" target="_blank" rel="noopener noreferrer">ru.wikipedia.org/wiki/Переобучение</a></li><li><a href="https://deepmachinelearning.ru/docs/Machine-learning/Overfitting-and-underfitting" target="_blank" rel="noopener noreferrer">deepmachinelearning.ru — Overfitting &amp; underfitting</a></li><li><a href="https://en.wikipedia.org/wiki/F-score" target="_blank" rel="noopener noreferrer">en.wikipedia.org/wiki/F-score</a></li><li><a href="https://scikit-learn.org/stable/modules/model_evaluation.html" target="_blank" rel="noopener noreferrer">scikit-learn — metrics</a></li><li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener noreferrer">Attention Is All You Need — arXiv:1706.03762</a></li><li><a href="https://www.nobelprize.org/prizes/physics/2024/" target="_blank" rel="noopener noreferrer">Nobel Prize in Physics <span class="ex-mark">2024</span></a></li></ol></div>
 </section>
+<nav class="ex-seealso" aria-label="См. также">
+  <h2 class="ex-seealso-title">См. также</h2>
+  <ul class="ex-seealso-list"><li><a href="/explainers/ai/05-sql.html"><span class="ex-seealso-num">05</span>База знаний и SQL-практика</a></li><li><a href="/explainers/ai/07-integration.html"><span class="ex-seealso-num">07</span>Интеграция модели в продукт</a></li><li><a href="/explainers/ai/04-baza-dannih.html"><span class="ex-seealso-num">04</span>База данных для учебного помощника</a></li><li><a href="/explainers/ai/08-prompts.html"><span class="ex-seealso-num">08</span>Промпты и визуализация</a></li></ul>
+</nav>
 <section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">
   <p class="ex-eyebrow">закрепление</p>
   <h2 class="ex-panel-title" id="h-practice">Проверка и закрепление</h2>

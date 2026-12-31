@@ -14,7 +14,7 @@
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/home-v19.css?v=f76da146">
-<link rel="stylesheet" href="/assets/explainers.css?v=7030c81e">
+<link rel="stylesheet" href="/assets/explainers.css?v=2970ee34">
 <link rel="stylesheet" href="/assets/global-search.css?v=50a8cf49">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/explainers/ops/13-auditd.html">
@@ -119,10 +119,9 @@
   <section class="ex-hero ex-tone--plum hn-band--surface" id="top" aria-labelledby="ex-title">
   <div class="hn-wrap">
     <nav class="hn-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/ops/index.html">Серверная лаборатория</a><span aria-hidden="true">/</span><span aria-current="page">Журналы, auditd и ротация</span></nav>
-    <p class="hn-badge"><i aria-hidden="true"></i>теория · Серверная лаборатория · 03 Проверить</p>
-    <h1 class="ex-title" id="ex-title">Журналы, auditd и ротация — теория</h1>
-    <p class="ex-lede">Фиксировать действия пользователей, защиту логов; доказуемость в инцидентах.</p>
-    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>≈ 7 мин чтения</li><li>в программе — 2 ч</li><li>8 источников</li><li>проверено: декабрь 2026</li></ul>
+    <p class="hn-badge"><i aria-hidden="true"></i>теория · Серверная лаборатория</p>
+    <h1 class="ex-title" id="ex-title">Журналы, auditd и ротация</h1>
+    <p class="ex-lede">auditd — системный аудитор Linux; правила -w (файл), -k (ключ), -p (permissions: wa — write+append).  logrotate — ротация логов: по дате/размеру со сжатием, удалением старых копий.  journald — централизованный сбор логов.</p>
   </div>
 </section>
   <section class="ex-section" aria-label="Материал темы">
@@ -130,18 +129,22 @@
       <aside class="ex-toc" id="ex-toc" aria-label="Содержание темы">
         <p class="ex-eyebrow">содержание</p>
         <p class="ex-toc-progress"><span data-ex-progress-label>0%</span> прочитано</p>
-        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#how">Как работает</a><a class="ex-toc-link" href="#formulas">Формулы и числа</a><a class="ex-toc-link" href="#example">Пример с числами</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#people">Ключевые люди и стандарты</a><a class="ex-toc-link" href="#sources">Источники</a><a class="ex-toc-link" href="#practice">Проверка и закрепление</a></nav>
+        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем это нужно</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#how">Как это работает</a><a class="ex-toc-link" href="#formulas">Формулы и числа</a><a class="ex-toc-link" href="#example">Разобранный пример</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#people">Ключевые люди и стандарты</a><a class="ex-toc-link" href="#terms">Ключевые термины</a><a class="ex-toc-link" href="#sources">Источники и литература</a><a class="ex-toc-link" href="#practice">Проверка и закрепление</a></nav>
         <a class="ex-toc-top" href="#top">Наверх <span aria-hidden="true">↑</span></a>
         <button class="btn btn--ghost btn--sm ex-read-btn" type="button" data-ex-complete aria-pressed="false">Отметить изученной</button>
       </aside>
       <a class="ex-toc-float" href="#ex-toc">Содержание</a>
       <div class="ex-theory-main">
+<aside class="hn-panel ex-panel ex-infobox" aria-label="Карточка темы">
+  <p class="ex-eyebrow">карточка темы</p>
+  <dl class="ex-factlist"><div class="ex-fact"><dt>Раздел</dt><dd><a href="/explainers/ops/index.html">Серверная лаборатория</a></dd></div><div class="ex-fact"><dt>Этап</dt><dd>фаза 03 · Проверить</dd></div><div class="ex-fact"><dt>Чтение</dt><dd>≈ 7 мин · в программе 2 ч</dd></div><div class="ex-fact"><dt>Объём</dt><dd>1 110 слов</dd></div><div class="ex-fact"><dt>Источники</dt><dd>8</dd></div><div class="ex-fact"><dt>Проверено</dt><dd>декабрь 2026</dd></div><div class="ex-fact"><dt>Терминов</dt><dd><a href="#terms">5</a></dd></div></dl>
+</aside>
 <section class="hn-panel ex-panel ex-panel--goal" id="why" aria-labelledby="h-why">
-  <h2 class="ex-panel-title" id="h-why">Зачем</h2>
+  <h2 class="ex-panel-title" id="h-why"><span class="ex-panel-num" aria-hidden="true">01</span>Зачем это нужно</h2>
   <div class="ex-prose prose"><p>Фиксировать действия пользователей, защиту логов; доказуемость в инцидентах.</p></div>
 </section>
-<section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
-  <h2 class="ex-panel-title" id="h-definition">Определение</h2>
+<section class="hn-panel ex-panel ex-panel--definition" id="definition" aria-labelledby="h-definition">
+  <h2 class="ex-panel-title" id="h-definition"><span class="ex-panel-num" aria-hidden="true">02</span>Определение</h2>
   <div class="ex-prose prose"><p>auditd — системный аудитор Linux; правила <code>-w</code> (файл), <code>-k</code> (ключ), <code>-p</code> (permissions: <code>wa</code> — write+append). logrotate — ротация логов: по дате/размеру со сжатием, удалением старых копий. journald — централизованный сбор логов.</p>
 <p>Разберём механику. <strong>auditd</strong> — демон, который принимает от ядра события аудита и пишет их в журнал. Правила аудита задаются в <code>/etc/audit/rules.d/*.rules</code> и применяются утилитой <code>augenrules</code> (или динамически через <code>auditctl</code>). У правила есть:</p>
 <ul class="ex-list"><li><code>-a always,exit</code> — действие (список «always» и фильтр «exit»: проверять при выходе из системного вызова);</li><li><code>-F arch=b64</code> — только 64-битные вызовы (важно, иначе правила «разъедутся» между 32- и 64-битными процессами);</li><li><code>-S open</code> / <code>-S execve</code> — какой системный вызов перехватывать;</li><li><code>-w /etc/passwd</code> — «сторож» на файл (эквивалент <code>-F path=...</code>);</li><li><code>-p wa</code> — маска прав: <code>w</code> — запись, <code>a</code> — изменение атрибутов (chmod/chown);</li><li><code>-k passwd_changes</code> — ключ для последующего поиска (<code>ausearch -k passwd_changes</code>).</li></ul>
@@ -149,8 +152,19 @@
 <p><strong>logrotate</strong> описывается в <code>/etc/logrotate.d/&lt;имя&gt;</code>: <code>daily/weekly/monthly</code> (период), <code>rotate N</code> (сколько старых хранить), <code>compress</code> (gzip), <code>delaycompress</code> (сжимать на следующем цикле, чтобы программа успела освободить файл), <code>missingok</code>, <code>notifempty</code>, <code>copytruncate</code> (копировать и обнулить вместо переименования — нужно программам, которые держат файл открытым), <code>postrotate</code>/<code>endscript</code> — команды после ротации (например, <code>systemctl reload nginx</code>). Состояние храниться в <code>/var/lib/logrotate/status</code>; проверка конфигурации — <code>logrotate -d</code>, принудительная ротация — <code>logrotate -f</code>.</p>
 <p><strong>journald</strong> — подсистема systemd, собирающая логи ядра, служб и stdout. Хранение настраивается в <code>/etc/systemd/journald.conf</code> (<code>Storage=persistent</code>, <code>SystemMaxUse=1G</code>), чтение — <code>journalctl -u ssh</code>, <code>journalctl --since &quot;1 hour ago&quot;</code>. При <code>Storage=persistent</code> журнал переживает перезагрузку в <code>/var/log/journal</code>.</p></div>
 </section>
+<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
+  <h2 class="ex-panel-title" id="h-history"><span class="ex-panel-num" aria-hidden="true">03</span>История и контекст</h2>
+  <div class="ex-prose prose"><p>Журналирование в Unix выросло из <strong>syslog</strong>: его написал Эрик Оллман (Eric Allman) в проекте Berkeley Software Distribution (BSD) в <span class="ex-mark">1980</span>-х годах, и он стал стандартом передачи сообщений о событиях системы. В <span class="ex-mark">2004</span> году Райнер Герхардс (Rainer Gerhards) создал <strong>rsyslog</strong> — расширение syslog с фильтрами, очередями и транспортом, которое заменило старый sysklogd в большинстве дистрибутивов Linux.</p>
+<p>Ядерный <strong>аудит Linux</strong> (audit subsystem) появился в <span class="ex-mark">2003</span>–<span class="ex-mark">2006</span> годах в рамках работ Red Hat по SELinux: требовалось фиксировать, кто и что делает с файлами, чтобы обеспечивать и проверять мандатный доступ. Пользовательскую часть — демон <strong>auditd</strong>, утилиты <code>auditctl</code>, <code>ausearch</code>, <code>aureport</code> — возглавил Стив Грабб (Steve Grubb) из Red Hat. Демон получает события от ядра через netlink-сокет и записывает их в <code>/var/log/audit/audit.log</code>. Правила задают, что именно перехватывать: изменения <code>/etc/passwd</code>, запуск процессов, обращения к файлам с правами аудита.</p>
+<p>Параллельно жила задача «логи растут». Утилита <strong>logrotate</strong> (Эрик Троан, Эрик <strong>Троан</strong> / Erik Troan, Red Hat, середина <span class="ex-mark">1990</span>-х) решает её просто: раз в неделю или по достижении размера сжимает старый файл, создаёт новый, удаляет самые старые копии. Стандарт PCI DSS и практики ИБ требуют хранить журналы от 3 месяцев до года, поэтому «один файл навсегда» — не вариант. С приходом systemd (<span class="ex-mark">2010</span>-е) появился <strong>journald</strong> — бинарные журналы, которые умеют читать <code>journalctl</code>; rsyslog и journald часто работают вместе.</p>
+<p>Проблема, которую решает связка auditd + logrotate + rsyslog: восстановить картину инцидента. «Кто удалил файл?», «кто менял пароль?», «когда был вход по SSH?» — ответы должны быть в неизменённых логах, а старые записи не должны теряться.</p></div>
+  <div class="ex-timeline-wrap">
+  <h3 class="ex-subhead ex-inline-head">Хронология</h3>
+  <ol class="ex-timeline"><li><span class="ex-timeline-year">1980</span><span class="ex-timeline-text">Журналирование в Unix выросло из syslog: его написал Эрик Оллман (Eric Allman) в проекте Berkeley Software Distribution (BSD) в 1980 -х…</span></li><li><span class="ex-timeline-year">2004</span><span class="ex-timeline-text">В 2004 году Райнер Герхардс (Rainer Gerhards) создал rsyslog — расширение syslog с фильтрами, очередями и транспортом, которое заменило…</span></li><li><span class="ex-timeline-year">2003</span><span class="ex-timeline-text">Ядерный аудит Linux (audit subsystem) появился в 2003 – 2006 годах в рамках работ Red Hat по SELinux: требовалось фиксировать, кто и что…</span></li><li><span class="ex-timeline-year">1990</span><span class="ex-timeline-text">Утилита logrotate (Эрик Троан, Эрик Троан / Erik Troan, Red Hat, середина 1990 -х) решает её просто: раз в неделю или по достижении…</span></li><li><span class="ex-timeline-year">2010</span><span class="ex-timeline-text">С приходом systemd (2010 -е) появился journald — бинарные журналы, которые умеют читать journalctl; rsyslog и journald часто работают…</span></li></ol>
+</div>
+</section>
 <section class="hn-panel ex-panel" id="how" aria-labelledby="h-how">
-  <h2 class="ex-panel-title" id="h-how">Как работает</h2>
+  <h2 class="ex-panel-title" id="h-how"><span class="ex-panel-num" aria-hidden="true">04</span>Как это работает</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li><strong>Установить auditd</strong>: <code>apt install auditd audispd-plugins</code>; служба <code>systemctl enable --now auditd</code>.</li><li><strong>Список правил</strong>: <code>auditctl -l</code> — покажет активные правила; <code>auditctl -s</code> — состояние (enabled, backlog, lost).</li><li><strong>Добавить правило</strong>: <code>auditctl -a always,exit -F arch=b64 -S open -k passwd_changes -w /etc/passwd</code>. Пояснение: «на каждом выходе из <code>open</code> для <code>/etc/passwd</code> (64-бит) писать событие с ключом <code>passwd_changes</code>». Постоянные правила кладут в <code>/etc/audit/rules.d/passwd.rules</code> и применяют <code>augenrules --load</code>. Проверка: <code>auditctl -l | grep passwd</code>, затем попытка изменить файл и <code>ausearch -k passwd_changes -i</code>.</li><li><strong>logrotate</strong>: <code>/etc/logrotate.d/myapp</code>:</li></ol>
 <pre class="ex-code" tabindex="0"><code>/var/log/myapp/*.log {
     weekly
@@ -165,33 +179,34 @@
 <p>Поясняющий пример: если <code>auditctl -l</code> пуст, а правила в файле есть — значит, не выполнен <code>augenrules --load</code> или <code>auditd</code> не перезапущен. Если <code>ausearch -k passwd_changes</code> не находит событий, проверьте <code>auid</code>: действие могло идти от непривилегированного пользователя через <code>sudo</code> — тогда событие будет с <code>auid=1000</code>, а не <code>auid=0</code>.</p></div>
 </section>
 <section class="hn-panel ex-panel" id="formulas" aria-labelledby="h-formulas">
-  <h2 class="ex-panel-title" id="h-formulas">Формулы и числа</h2>
+  <h2 class="ex-panel-title" id="h-formulas"><span class="ex-panel-num" aria-hidden="true">05</span>Формулы и числа</h2>
   <div class="ex-prose prose"><ul class="ex-list"><li><code>weekly</code> — раз в неделю; <code>rotate 4</code> — 4 старых файла; <code>compress</code> — сжатие</li><li>Port 514 (TCP/UDP) для rsyslog; 6514/TCP — syslog over TLS (<span class="ex-mark">RFC 5425</span>)</li><li>auditd.conf: <code>max_log_file = 8</code> (МБ), <code>num_logs = 5</code>, <code>max_log_file_action = ROTATE</code> — типовые значения (проверить в своей системе)</li><li><code>rotate 4</code> + <code>weekly</code> = ~1 месяц истории; для года нужно <code>rotate 52</code> или смена периода</li></ul></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--example" id="example" aria-labelledby="h-example">
-  <h2 class="ex-panel-title" id="h-example">Пример с числами</h2>
+  <h2 class="ex-panel-title" id="h-example"><span class="ex-panel-num" aria-hidden="true">06</span>Разобранный пример</h2>
   <div class="ex-prose prose"><p>Хосты 20. Правило <code>auditctl -a always,exit -F arch=b64 -S open -k passwd_changes -w /etc/passwd</code>. Журнал ротируется еженедельно, 4 файла, сжатие. Через 7 дней журнал <code>/var/log/audit.log</code> новая ротация 597 байт. 10 тестовых записей; rsyslog TLS порт 514 → коллектор.</p></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
-  <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
+  <h2 class="ex-panel-title" id="h-mistakes"><span class="ex-panel-num" aria-hidden="true">07</span>Частые ошибки</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li>Не проверил правила через <code>auditctl -l</code></li><li>Жёсткая ссылка на лог-файл без <code>-k</code></li><li>logrotate без <code>compress</code> — росло бесконечно</li><li>Logs не shipped — локализованы, быстро перезаписываются</li><li>Ignoring <code>max_log_file_action</code> → не ротация</li></ol>
 <p>Дополнение: 6. <code>copytruncate</code> без <code>delaycompress</code> и с программами, пишущими очень быстро, теряет строки; 7. забыть <code>-F arch=b64</code> — на x86_64 правила не ловят 64-битные вызовы; 8. журнал аудита не защищён правами (должен быть 640, владелец root) — его может прочитать любой.</p></div>
 </section>
-<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
-  <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
-  <div class="ex-prose prose"><p>Журналирование в Unix выросло из <strong>syslog</strong>: его написал Эрик Оллман (Eric Allman) в проекте Berkeley Software Distribution (BSD) в <span class="ex-mark">1980</span>-х годах, и он стал стандартом передачи сообщений о событиях системы. В <span class="ex-mark">2004</span> году Райнер Герхардс (Rainer Gerhards) создал <strong>rsyslog</strong> — расширение syslog с фильтрами, очередями и транспортом, которое заменило старый sysklogd в большинстве дистрибутивов Linux.</p>
-<p>Ядерный <strong>аудит Linux</strong> (audit subsystem) появился в <span class="ex-mark">2003</span>–<span class="ex-mark">2006</span> годах в рамках работ Red Hat по SELinux: требовалось фиксировать, кто и что делает с файлами, чтобы обеспечивать и проверять мандатный доступ. Пользовательскую часть — демон <strong>auditd</strong>, утилиты <code>auditctl</code>, <code>ausearch</code>, <code>aureport</code> — возглавил Стив Грабб (Steve Grubb) из Red Hat. Демон получает события от ядра через netlink-сокет и записывает их в <code>/var/log/audit/audit.log</code>. Правила задают, что именно перехватывать: изменения <code>/etc/passwd</code>, запуск процессов, обращения к файлам с правами аудита.</p>
-<p>Параллельно жила задача «логи растут». Утилита <strong>logrotate</strong> (Эрик Троан, Эрик <strong>Троан</strong> / Erik Troan, Red Hat, середина <span class="ex-mark">1990</span>-х) решает её просто: раз в неделю или по достижении размера сжимает старый файл, создаёт новый, удаляет самые старые копии. Стандарт PCI DSS и практики ИБ требуют хранить журналы от 3 месяцев до года, поэтому «один файл навсегда» — не вариант. С приходом systemd (<span class="ex-mark">2010</span>-е) появился <strong>journald</strong> — бинарные журналы, которые умеют читать <code>journalctl</code>; rsyslog и journald часто работают вместе.</p>
-<p>Проблема, которую решает связка auditd + logrotate + rsyslog: восстановить картину инцидента. «Кто удалил файл?», «кто менял пароль?», «когда был вход по SSH?» — ответы должны быть в неизменённых логах, а старые записи не должны теряться.</p></div>
-</section>
 <section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
-  <h2 class="ex-panel-title" id="h-people">Ключевые люди и стандарты</h2>
+  <h2 class="ex-panel-title" id="h-people"><span class="ex-panel-num" aria-hidden="true">08</span>Ключевые люди и стандарты</h2>
   <div class="ex-prose prose"><ul class="ex-list"><li>Эрик Оллман (Eric Allman) — syslog (BSD, <span class="ex-mark">1980</span>-е); Райнер Герхардс (Rainer Gerhards) — rsyslog (<span class="ex-mark">2004</span>).</li><li>Стив Грабб (Steve Grubb, Red Hat) — auditd и пользовательские утилиты аудита; Linux kernel audit (<span class="ex-mark">2003</span>–<span class="ex-mark">2006</span>, в связке с SELinux).</li><li>Эрик Троан (Erik Troan, Red Hat) — logrotate (<span class="ex-mark">1990</span>-е); Леннарт Петерлинг (Lennart Poettering) — systemd/journald (<span class="ex-mark">2010</span>-е).</li><li>Стандарты: <span class="ex-mark">RFC 5424</span> (syslog, <span class="ex-mark">2009</span>), <span class="ex-mark">RFC 5425</span> (syslog over TLS, <span class="ex-mark">2009</span>); PCI DSS (требования к хранению журналов).</li></ul></div>
 </section>
+<section class="hn-panel ex-panel ex-terms" id="terms" aria-labelledby="h-terms">
+  <h2 class="ex-panel-title" id="h-terms">Ключевые термины</h2>
+  <dl class="ex-terms-list"><div class="ex-term"><dt>auditd</dt><dd>демон аудита Linux — auditctl -s, /var/log/audit/audit.log</dd></div><div class="ex-term"><dt>аудит-правило</dt><dd>-w, -p, -k, -F arch — auditctl -l</dd></div><div class="ex-term"><dt>logrotate</dt><dd>ротация и сжатие логов — logrotate -d, /var/lib/logrotate/status</dd></div><div class="ex-term"><dt>journald</dt><dd>журналы systemd — journalctl -u ssh</dd></div><div class="ex-term"><dt>rsyslog TLS</dt><dd>централизованная отправка — порт 6514/TCP</dd></div></dl>
+</section>
 <section class="hn-panel ex-panel ex-panel--sources" id="sources" aria-labelledby="h-sources">
-  <h2 class="ex-panel-title" id="h-sources">Источники</h2>
+  <h2 class="ex-panel-title" id="h-sources"><span class="ex-panel-num" aria-hidden="true">09</span>Источники и литература</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li><a href="https://habr.com/ru/companies/pt/articles/925894" target="_blank" rel="noopener noreferrer">habr.com — auditd настройка</a></li><li><a href="https://kb.kuma-community.ru/books/podkliucenie-istocnikov/page/nastroika-auditd-na-unix-sistemax" target="_blank" rel="noopener noreferrer">kb.kuma-community.ru — auditd</a></li><li><a href="https://wiki.astralinux.ru/pages/viewpage.action?pageId=18874537" target="_blank" rel="noopener noreferrer">wiki.astralinux.ru — logrotate</a></li><li><a href="https://admin-wiki.ru/article/nastrojka-tsentralizovannogo-sbora-logov-audita-rsyslog--auditd-s-tls--prakticheskoe-rukovodstvo" target="_blank" rel="noopener noreferrer">admin-wiki.ru — централизованный сбор логов (rsyslog + auditd TLS)</a></li><li><a href="https://man7.org/linux/man-pages/man5/auditd.conf.5.html" target="_blank" rel="noopener noreferrer">man auditd.conf(5)</a></li><li><a href="https://man7.org/linux/man-pages/man8/auditctl.8.html" target="_blank" rel="noopener noreferrer">man auditctl(8)</a></li><li><a href="https://man7.org/linux/man-pages/man8/logrotate.8.html" target="_blank" rel="noopener noreferrer">man logrotate(8)</a></li><li><a href="https://man7.org/linux/man-pages/man7/audit.rules.7.html" target="_blank" rel="noopener noreferrer">man audit.rules(7)</a></li></ol></div>
 </section>
+<nav class="ex-seealso" aria-label="См. также">
+  <h2 class="ex-seealso-title">См. также</h2>
+  <ul class="ex-seealso-list"><li><a href="/explainers/ops/12-rezerv.html"><span class="ex-seealso-num">12</span>Резервное копирование</a></li><li><a href="/explainers/ops/14-diagnostika.html"><span class="ex-seealso-num">14</span>Диагностика сети · парный инцидент</a></li><li><a href="/explainers/ops/11-monitoring.html"><span class="ex-seealso-num">11</span>Мониторинг, алерты и логи</a></li><li><a href="/explainers/ops/15-zmashhenija.html"><span class="ex-seealso-num">15</span>Безопасность и управление изменениями</a></li></ul>
+</nav>
 <section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">
   <p class="ex-eyebrow">закрепление</p>
   <h2 class="ex-panel-title" id="h-practice">Проверка и закрепление</h2>

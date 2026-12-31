@@ -14,7 +14,7 @@
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/home-v19.css?v=f76da146">
-<link rel="stylesheet" href="/assets/explainers.css?v=7030c81e">
+<link rel="stylesheet" href="/assets/explainers.css?v=2970ee34">
 <link rel="stylesheet" href="/assets/global-search.css?v=50a8cf49">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/explainers/ops/05-windows-ad.html">
@@ -119,10 +119,9 @@
   <section class="ex-hero ex-tone--plum hn-band--surface" id="top" aria-labelledby="ex-title">
   <div class="hn-wrap">
     <nav class="hn-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/ops/index.html">Серверная лаборатория</a><span aria-hidden="true">/</span><span aria-current="page">Windows AD · подразделения и политики</span></nav>
-    <p class="hn-badge"><i aria-hidden="true"></i>теория · Серверная лаборатория · 02 Сделать</p>
-    <h1 class="ex-title" id="ex-title">Windows AD · подразделения и политики — теория</h1>
-    <p class="ex-lede">Управлять тысячами объектов и политиками через логические контейнеры (ОУ), а не вручную.</p>
-    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>≈ 7 мин чтения</li><li>в программе — 3 ч</li><li>8 источников</li><li>проверено: декабрь 2026</li></ul>
+    <p class="hn-badge"><i aria-hidden="true"></i>теория · Серверная лаборатория</p>
+    <h1 class="ex-title" id="ex-title">Windows AD · подразделения и политики</h1>
+    <p class="ex-lede">Подразделение (OU — Organizational Unit) — логический контейнер внутри домена/леса.  В ОУ инкапсулируются объекты и привязываются политики.</p>
   </div>
 </section>
   <section class="ex-section" aria-label="Материал темы">
@@ -130,53 +129,69 @@
       <aside class="ex-toc" id="ex-toc" aria-label="Содержание темы">
         <p class="ex-eyebrow">содержание</p>
         <p class="ex-toc-progress"><span data-ex-progress-label>0%</span> прочитано</p>
-        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#how">Как работает</a><a class="ex-toc-link" href="#formulas">Формулы и числа</a><a class="ex-toc-link" href="#example">Пример с числами</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#people">Ключевые люди и стандарты</a><a class="ex-toc-link" href="#sources">Источники</a><a class="ex-toc-link" href="#practice">Проверка и закрепление</a></nav>
+        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем это нужно</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#how">Как это работает</a><a class="ex-toc-link" href="#formulas">Формулы и числа</a><a class="ex-toc-link" href="#example">Разобранный пример</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#people">Ключевые люди и стандарты</a><a class="ex-toc-link" href="#terms">Ключевые термины</a><a class="ex-toc-link" href="#sources">Источники и литература</a><a class="ex-toc-link" href="#practice">Проверка и закрепление</a></nav>
         <a class="ex-toc-top" href="#top">Наверх <span aria-hidden="true">↑</span></a>
         <button class="btn btn--ghost btn--sm ex-read-btn" type="button" data-ex-complete aria-pressed="false">Отметить изученной</button>
       </aside>
       <a class="ex-toc-float" href="#ex-toc">Содержание</a>
       <div class="ex-theory-main">
+<aside class="hn-panel ex-panel ex-infobox" aria-label="Карточка темы">
+  <p class="ex-eyebrow">карточка темы</p>
+  <dl class="ex-factlist"><div class="ex-fact"><dt>Раздел</dt><dd><a href="/explainers/ops/index.html">Серверная лаборатория</a></dd></div><div class="ex-fact"><dt>Этап</dt><dd>фаза 02 · Сделать</dd></div><div class="ex-fact"><dt>Чтение</dt><dd>≈ 7 мин · в программе 3 ч</dd></div><div class="ex-fact"><dt>Объём</dt><dd>1 042 слов</dd></div><div class="ex-fact"><dt>Источники</dt><dd>8</dd></div><div class="ex-fact"><dt>Проверено</dt><dd>декабрь 2026</dd></div><div class="ex-fact"><dt>Терминов</dt><dd><a href="#terms">5</a></dd></div></dl>
+</aside>
 <section class="hn-panel ex-panel ex-panel--goal" id="why" aria-labelledby="h-why">
-  <h2 class="ex-panel-title" id="h-why">Зачем</h2>
+  <h2 class="ex-panel-title" id="h-why"><span class="ex-panel-num" aria-hidden="true">01</span>Зачем это нужно</h2>
   <div class="ex-prose prose"><p>Управлять тысячами объектов и политиками через логические контейнеры (ОУ), а не вручную.</p></div>
 </section>
-<section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
-  <h2 class="ex-panel-title" id="h-definition">Определение</h2>
+<section class="hn-panel ex-panel ex-panel--definition" id="definition" aria-labelledby="h-definition">
+  <h2 class="ex-panel-title" id="h-definition"><span class="ex-panel-num" aria-hidden="true">02</span>Определение</h2>
   <div class="ex-prose prose"><p>Подразделение (OU — Organizational Unit) — логический контейнер внутри домена/леса. В ОУ инкапсулируются объекты и привязываются политики. Групповая политика (GPO — Group Policy Object) — набор параметров (Computer Config / User Config), привязанный к ОУ/домену/сайту; наследие «политики сверху вниз». Контейнеры <code>CN=Users</code> и <code>CN=Computers</code> по умолчанию нельзя защитить политикой — для политик нужны ОУ. GPMC — официальная консоль управления (<code>gpmc.msc</code>).</p>
 <p>Поясним устройство. AD — это иерархия: <strong>лес (forest)</strong> содержит один или несколько <strong>доменов</strong>, домен содержит <strong>OU</strong>, OU — объекты (пользователи, группы, компьютеры, принтеры). Имена объектов записываются в LDAP-формате: <code>CN=WS-07,OU=Buhgalteria,OU=Workstations,DC=corp,DC=contoso,DC=local</code> (CN — Common Name, DC — Domain Component). <strong>Схема (schema)</strong> определяет, какие атрибуты бывают у объектов; её изменение — редкая и необратимая операция. <strong>Глобальный каталог (Global Catalog, GC)</strong> — частичная копия всего леса для быстрого поиска.</p>
 <p>GPO состоит из двух частей: <strong>GPC</strong> (Group Policy Container) — объект в каталоге AD с метаданными и ссылками, и <strong>GPT</strong> (Group Policy Template) — папка с файлами в общем ресурсе <code>SYSVOL</code>, который реплицируется на все DC. Когда компьютер загружается или пользователь входит, клиент получает список применимых GPO от контроллера и применяет их в порядке <strong>LSDOU</strong>: Local → Site → Domain → OU (от локальной политики к самому близкому OU). Побеждает последняя настройка; <strong>наследование (inheritance)</strong> можно заблокировать (Block Inheritance) или, наоборот, принудительно включить (Enforced). Дополнительно работают <strong>фильтр безопасности</strong> (GPO применяется только к указанным группам) и <strong>WMI-фильтр</strong> (по условию, например, только к ноутбукам).</p></div>
 </section>
+<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
+  <h2 class="ex-panel-title" id="h-history"><span class="ex-panel-num" aria-hidden="true">03</span>История и контекст</h2>
+  <div class="ex-prose prose"><p>До Active Directory в Windows были «домены NT»: плоское пространство имён, один основной контроллер (PDC) и резервные (BDC), а база учётных записей (SAM) синхронизировалась по собственному протоколу. Для небольших сетей этого хватало, но масштабирование и делегирование прав давались тяжело: объекты жили в одной плоской таблице, а общих политик на сотни машин не было.</p>
+<p>Active Directory появилась в <strong>Windows <span class="ex-mark">2000</span> Server</strong> (<span class="ex-mark">2000</span> год): Microsoft выбрала открытые стандарты — LDAP для каталога, Kerberos v5 для проверки подлинности, DNS для поиска контроллеров. Иерархия «лес → домен → подразделение (OU)» позволила делегировать администрирование и применять настройки ко всем компьютерам и пользователям сразу. Вместе с AD в Windows <span class="ex-mark">2000</span> появились <strong>групповые политики (GPO)</strong>: параметры реестра, безопасности, сценариев входа и установки ПО, которые клиент получает с контроллера. В Windows Server <span class="ex-mark">2003</span>/<span class="ex-mark">2008</span> рубрика расширилась: доменные функциональные уровни, RODC (<span class="ex-mark">2008</span>), корзина AD (<span class="ex-mark">2008</span> R2), «тонкие» политики паролей (<span class="ex-mark">2008</span>), а в <span class="ex-mark">2006</span> году вышла консоль <strong>GPMC</strong> (Group Policy Management Console), вошедшая в поставку с Windows Vista и Server <span class="ex-mark">2008</span>.</p>
+<p>Проблема, которую AD/GPO решают в Серверной лаборатории: не настраивать 100 компьютеров руками. Задал политику один раз на OU — и через ~1,5 часа она на всех машинах. Это же и главный риск: неверная политика на верхнем уровне мгновенно расходится по всему домену, поэтому тестировать и документировать привязки нужно до раскатки.</p></div>
+  <div class="ex-timeline-wrap">
+  <h3 class="ex-subhead ex-inline-head">Хронология</h3>
+  <ol class="ex-timeline"><li><span class="ex-timeline-year">2000</span><span class="ex-timeline-text">Active Directory появилась в Windows 2000 Server (2000 год): Microsoft выбрала открытые стандарты — LDAP для каталога, Kerberos v5 для…</span></li><li><span class="ex-timeline-year">2003</span><span class="ex-timeline-text">В Windows Server 2003 / 2008 рубрика расширилась: доменные функциональные уровни, RODC (2008), корзина AD (2008 R2), «тонкие» политики…</span></li></ol>
+</div>
+</section>
 <section class="hn-panel ex-panel" id="how" aria-labelledby="h-how">
-  <h2 class="ex-panel-title" id="h-how">Как работает</h2>
+  <h2 class="ex-panel-title" id="h-how"><span class="ex-panel-num" aria-hidden="true">04</span>Как это работает</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li><strong>Создать ОУ</strong> на нужном уровне (например, <code>OU=Workstations</code>, <code>OU=Buhgalteria</code>). Почему не в <code>CN=Users</code>: дефолтные контейнеры — не OU, к ним нельзя привязать GPO. Команда PowerShell: <code>New-ADOrganizationalUnit -Name &quot;Workstations&quot; -Path &quot;DC=corp,DC=contoso,DC=local&quot;</code>, вложенный — <code>-Path &quot;...OU=Workstations,...&quot;</code>.</li><li><strong>Создать GPO «WS-Base»</strong> → привязать к ОУ: <code>New-GPO -Name &quot;WS-Base&quot;</code>; <code>New-GPLink -Name &quot;WS-Base&quot; -Target &quot;OU=Workstations,DC=corp,DC=contoso,DC=local&quot;</code>.</li><li><strong>Конфиг компьютера</strong>: настройки безопасности, ограничение установок, обновления. Computer Configuration применяется при загрузке (и фоново), User Configuration — при входе пользователя; разделение важно, потому что политики компьютера не зависят от того, кто вошёл.</li><li><strong>Проверить применение</strong>: <code>gpresult /r</code> или <code>gpupdate /force</code>. <code>gpresult /r</code> показывает, какие GPO применены к текущему пользователю/компьютеру, а <code>gpresult /h report.html</code> строит полный HTML-отчёт с победившими параметрами. <code>gpupdate /force</code> перечитывает политики немедленно (в обычном режиме клиент обновляет их каждые 90 минут со случайной задержкой 0–30 минут; DC — каждые 5 минут).</li><li><strong>Проверить наследование</strong> (GPMC: «Inherited» vs «Applied»): если GPO не видно в отчёте, ищите Block Inheritance на OU или Enforced на верхнем уровне; порядок LSDOU определяет, какая политика победит при конфликте.</li><li><strong>Записать в документацию</strong>: кому GPO применяется + негативный сценарий (блокировка наследования). Это пригодится при разборе инцидента и при изменении (Работа 15).</li><li><strong>FSMO-роли</strong>: <code>netdom query fsmo</code> выводит владельцев пяти ролей — Schema Master и Domain Naming Master (на лес), PDC Emulator, RID Master и Infrastructure Master (на домен). При выводе контроллера из строя роли передаются заранее (например, <code>Move-ADDirectoryServerOperationMasterRole</code>).</li></ol>
 <p>Поясняющий пример: если <code>gpresult</code> на WS-02 показывает «WS-Base — Denied (Filtering: Security)», значит компьютер не входит в группу, на которую нацелен фильтр безопасности, либо GPO отключена на самом OU. Проверять нужно именно фильтрацию, а не перезагрузку.</p></div>
 </section>
 <section class="hn-panel ex-panel" id="formulas" aria-labelledby="h-formulas">
-  <h2 class="ex-panel-title" id="h-formulas">Формулы и числа</h2>
+  <h2 class="ex-panel-title" id="h-formulas"><span class="ex-panel-num" aria-hidden="true">05</span>Формулы и числа</h2>
   <div class="ex-prose prose"><ul class="ex-list"><li>FSMO-роли (5 шт.): 2 уровня леса (Schema Master, Domain Naming Master) + 3 уровня домена (PDC Emulator, RID Master, Infrastructure Master)</li><li>Проверка применение — <code>gpresult</code> exit code 0 = ok</li><li>Обновление политик: клиенты — каждые 90 мин (±0–30 мин), контроллеры домена — каждые 5 мин</li><li>Глубина дерева OU: практичный предел 4–6 уровней (глубже — сложнее делегирование и отчёты)</li></ul></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--example" id="example" aria-labelledby="h-example">
-  <h2 class="ex-panel-title" id="h-example">Пример с числами</h2>
+  <h2 class="ex-panel-title" id="h-example"><span class="ex-panel-num" aria-hidden="true">06</span>Разобранный пример</h2>
   <div class="ex-prose prose"><p>Домен <code>corp.contoso.local</code>. Создана <code>OU=Workstations/Buhgalteria</code>. Привязана GPO «WS-Base» (ограничение по установке программ + автоматические обновления). <code>gpresult</code> в WS-07 → «Applied». Через WS-02 → «Not Applied» (политика не наследовалась из <code>OU=Groups</code>). Результат: политика работает у 32 машин.</p></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
-  <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
+  <h2 class="ex-panel-title" id="h-mistakes"><span class="ex-panel-num" aria-hidden="true">07</span>Частые ошибки</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li>Привязка GPO к дефолтным контейнерам Users/Computers — не сработает</li><li>Слишком гранулярные GPO (десятки политик на ОУ)</li><li>Не проверили «Inherited» vs «Enforced» — политика «отменяется»</li><li>Без <code>gpupdate /force</code> — ожидание применения молча</li><li>Не зафиксировали FSMO-роли при изменении домена</li></ol></div>
 </section>
-<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
-  <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
-  <div class="ex-prose prose"><p>До Active Directory в Windows были «домены NT»: плоское пространство имён, один основной контроллер (PDC) и резервные (BDC), а база учётных записей (SAM) синхронизировалась по собственному протоколу. Для небольших сетей этого хватало, но масштабирование и делегирование прав давались тяжело: объекты жили в одной плоской таблице, а общих политик на сотни машин не было.</p>
-<p>Active Directory появилась в <strong>Windows <span class="ex-mark">2000</span> Server</strong> (<span class="ex-mark">2000</span> год): Microsoft выбрала открытые стандарты — LDAP для каталога, Kerberos v5 для проверки подлинности, DNS для поиска контроллеров. Иерархия «лес → домен → подразделение (OU)» позволила делегировать администрирование и применять настройки ко всем компьютерам и пользователям сразу. Вместе с AD в Windows <span class="ex-mark">2000</span> появились <strong>групповые политики (GPO)</strong>: параметры реестра, безопасности, сценариев входа и установки ПО, которые клиент получает с контроллера. В Windows Server <span class="ex-mark">2003</span>/<span class="ex-mark">2008</span> рубрика расширилась: доменные функциональные уровни, RODC (<span class="ex-mark">2008</span>), корзина AD (<span class="ex-mark">2008</span> R2), «тонкие» политики паролей (<span class="ex-mark">2008</span>), а в <span class="ex-mark">2006</span> году вышла консоль <strong>GPMC</strong> (Group Policy Management Console), вошедшая в поставку с Windows Vista и Server <span class="ex-mark">2008</span>.</p>
-<p>Проблема, которую AD/GPO решают в Серверной лаборатории: не настраивать 100 компьютеров руками. Задал политику один раз на OU — и через ~1,5 часа она на всех машинах. Это же и главный риск: неверная политика на верхнем уровне мгновенно расходится по всему домену, поэтому тестировать и документировать привязки нужно до раскатки.</p></div>
-</section>
 <section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
-  <h2 class="ex-panel-title" id="h-people">Ключевые люди и стандарты</h2>
+  <h2 class="ex-panel-title" id="h-people"><span class="ex-panel-num" aria-hidden="true">08</span>Ключевые люди и стандарты</h2>
   <div class="ex-prose prose"><ul class="ex-list"><li>Microsoft — разработчик Active Directory (Windows <span class="ex-mark">2000</span> Server, <span class="ex-mark">2000</span>) и GPMC (<span class="ex-mark">2006</span>, вошла в Windows Vista / Server <span class="ex-mark">2008</span>).</li><li>Active Directory Domain Services — служба каталога на базе LDAP (<span class="ex-mark">RFC 4511</span>) и Kerberos v5 (<span class="ex-mark">RFC 4120</span>); DNS — локатор контроллеров (SRV-записи).</li><li>FSMO-роли введены с AD в Windows <span class="ex-mark">2000</span>: 2 на лес и 3 на домен; команда <code>netdom query fsmo</code> — штатная проверка.</li><li>Групповые политики: <code>gpupdate</code>, <code>gpresult</code>, <code>GPMC (gpmc.msc)</code>; PowerShell-модуль GroupPolicy (командлеты <code>New-GPO</code>, <code>New-GPLink</code>, <code>Get-GPO</code>).</li></ul></div>
 </section>
+<section class="hn-panel ex-panel ex-terms" id="terms" aria-labelledby="h-terms">
+  <h2 class="ex-panel-title" id="h-terms">Ключевые термины</h2>
+  <dl class="ex-terms-list"><div class="ex-term"><dt>OU</dt><dd>подразделение в домене — New-ADOrganizationalUnit</dd></div><div class="ex-term"><dt>GPO</dt><dd>объект групповой политики — Get-GPO -All, gpresult /r</dd></div><div class="ex-term"><dt>LSDOU</dt><dd>порядок применения политик — отчёты GPMC</dd></div><div class="ex-term"><dt>FSMO</dt><dd>5 ролей владения операциями — netdom query fsmo</dd></div><div class="ex-term"><dt>Block/Enforced</dt><dd>блокировка наследования / принудительное применение — GPMC</dd></div></dl>
+</section>
 <section class="hn-panel ex-panel ex-panel--sources" id="sources" aria-labelledby="h-sources">
-  <h2 class="ex-panel-title" id="h-sources">Источники</h2>
+  <h2 class="ex-panel-title" id="h-sources"><span class="ex-panel-num" aria-hidden="true">09</span>Источники и литература</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li><a href="https://itfresh.ru/articles/active-directory-administration-guide-2026.html" target="_blank" rel="noopener noreferrer">itfresh.ru — Active Directory administration guide <span class="ex-mark">2026</span></a></li><li><a href="https://winitpro.ru/index.php/2022/11/15/gpmc-upravlenie-gruppovymi-politikami-active-directory" target="_blank" rel="noopener noreferrer">winitpro.ru — GPMC</a></li><li><a href="https://winitpro.ru/index.php/2012/03/06/peredacha-rolej-fsmo" target="_blank" rel="noopener noreferrer">winitpro.ru — передача FSMO-ролей</a></li><li><a href="https://sysadminhub.ru/produkty-microsoft/windows-server/check-fsmo-roles" target="_blank" rel="noopener noreferrer">sysadminhub.ru — проверка FSMO</a></li><li><a href="https://learn.microsoft.com/ru-ru/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview" target="_blank" rel="noopener noreferrer">Microsoft Learn — Active Directory Domain Services overview</a></li><li><a href="https://learn.microsoft.com/ru-ru/windows-server/identity/ad-ds/manage/understand-fsmo-roles" target="_blank" rel="noopener noreferrer">Microsoft Learn — Understanding FSMO roles</a></li><li><a href="https://learn.microsoft.com/ru-ru/windows-server/administration/windows-commands/gpresult" target="_blank" rel="noopener noreferrer">Microsoft Learn — gpresult</a></li><li><a href="https://en.wikipedia.org/wiki/Active_Directory" target="_blank" rel="noopener noreferrer">Википедия — Active Directory</a></li></ol></div>
 </section>
+<nav class="ex-seealso" aria-label="См. также">
+  <h2 class="ex-seealso-title">См. также</h2>
+  <ul class="ex-seealso-list"><li><a href="/explainers/ops/04-samba-dc.html"><span class="ex-seealso-num">04</span>Samba DC · домен и учётные записи</a></li><li><a href="/explainers/ops/06-domain-join.html"><span class="ex-seealso-num">06</span>Ввод рабочих станций в домен</a></li><li><a href="/explainers/ops/03-inventarizatsiya.html"><span class="ex-seealso-num">03</span>Инвентаризация и сервисный каталог</a></li><li><a href="/explainers/ops/07-dns-vremja.html"><span class="ex-seealso-num">07</span>DNS и синхронизация времени</a></li></ul>
+</nav>
 <section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">
   <p class="ex-eyebrow">закрепление</p>
   <h2 class="ex-panel-title" id="h-practice">Проверка и закрепление</h2>

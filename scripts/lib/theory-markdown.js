@@ -327,6 +327,30 @@ function sectionBaseId(title) {
   if (lower.startsWith('источники')) return 'sources';
   return '';
 }
+function cleanPlain(text) {
+  return String(text || '')
+    .replace(/\s+([,.;:!?)\]])/g, '$1')
+    .replace(/([(\[])\s+/g, '$1')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+function extractTimeline(section) {
+  if (!section) return [];
+  const text = cleanPlain(stripTags(renderBlocks(section.raw.join('\n'))));
+  const sentences = text.split(/(?<=[.!?])\s+(?=[А-ЯA-ZЁ«(])/);
+  const out = [];
+  const seen = new Set();
+  for (const sentence of sentences) {
+    const match = sentence.match(/\b(1[5-9]\d{2}|20\d{2})\b/);
+    if (!match) continue;
+    const year = match[1];
+    if (seen.has(year)) continue;
+    seen.add(year);
+    out.push({ year, text: truncate(cleanPlain(sentence), 140) });
+    if (out.length === 5) break;
+  }
+  return out;
+}
 function parseTopicFile(file, src) {
   const match = file.match(/^(seti|ofis|ops|ai)-(\d+)-([a-z0-9-]+)\.md$/i);
   if (!match) throw new Error('Неожиданное имя файла темы: ' + file);
@@ -339,7 +363,11 @@ function parseTopicFile(file, src) {
   const phase = phaseRaw.replace(/^фаза\s+/i, '');
   const duration = metaParts.filter((part) => /\d\s*ч/.test(part) && !/по программе/.test(part)).pop() || '';
   const why = parsed.sections.find((section) => /^Зачем/i.test(section.title));
-  const whyText = why ? stripTags(renderBlocks(why.raw)) : '';
+  const whyText = why ? cleanPlain(stripTags(renderBlocks(why.raw))) : '';
+  const definition = parsed.sections.find((section) => /^Определение/i.test(section.title));
+  const definitionText = definition ? cleanPlain(stripTags(renderBlocks(definition.raw))) : '';
+  const history = parsed.sections.find((section) => /^История/i.test(section.title));
+  const timeline = extractTimeline(history);
   const checkTable = parsed.sections.find((section) => /^Проверочная таблица/i.test(section.title));
   const pairs = checkTable ? parsePairs(checkTable.raw) : [];
   const markers = extractMarkers(src);
@@ -369,6 +397,9 @@ function parseTopicFile(file, src) {
     phase,
     duration,
     whyText,
+    definitionText,
+    timeline,
+    totalWords,
     readingMin: Math.max(3, Math.round(totalWords / 160)),
     pairs,
     quiz: buildQuiz(pairs, file),

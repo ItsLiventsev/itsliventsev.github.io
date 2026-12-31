@@ -89,6 +89,21 @@
 
 `design-code.json` версии 2.0.0 перечисляет эти классы; `styleguide.html` содержит матрицу состояний. До завершения миграции старые классы (`ex-quiz-opt`, `fd-chip`, `prj-chip`, `mt-save` и др.) остаются legacy-алиасами по карте `docs/design-evidence/class-map.md`.
 
+### 5.2. Примитивы в духе coss ui (ванильный порт)
+
+Паттерны взяты из открытого репозитория `github.com/cosscom/ui` (React + Base UI + Tailwind, MIT) и перенесены в `assets/ui-components.css` без новых зависимостей и без Tailwind — только токены `--hn-*`:
+
+| Компонент | Классы | Состояния и правила |
+|---|---|---|
+| Подсказки клавиш | `.kbd`, `.kbd-group` | статичные метки, допустимы внутри `.btn`; моноширинный 11 px, цель — не интерактивная |
+| Индикатор загрузки | `.spinner` | `role="status"` и `aria-label`, вращение отключается `prefers-reduced-motion` |
+| Загрузка кнопки | `.btn[aria-busy="true"]` | текст прозрачен, спиннер по центру, ширина кнопки не меняется; 44 px |
+| Статусные плашки | `.badge--ok`, `.badge--warn`, `.badge--bad`, `.badge--info`, `.badge--outline` | цвет пары tone/soft из палитры, контраст ≥ 4.5:1 |
+| Оповещения | `.alert`, `.alert--info`, `.alert--ok`, `.alert--warn`, `.alert--bad`, `.alert__title`, `.alert__desc` | заголовок и пояснение, фон — soft-пара тона |
+| Пустое состояние | `.empty`, `.empty__icon`, `.empty__title`, `.empty__desc`, `.empty__actions` | иконка 44×44, кнопки — `.btn` |
+
+Как и в coss ui, варианты — модификаторами, состояния — через `aria-*`; витрина — `styleguide.html`.
+
 ## 6. Что можно
 
 - Использовать токены, шкалы и базовые классы из `design-code.json` без изменений.

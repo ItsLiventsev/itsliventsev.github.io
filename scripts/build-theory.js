@@ -49,6 +49,9 @@ function finalise(rel, html) {
 function loadTopics() {
   const files = fs.readdirSync(SOURCE_DIR).filter((file) => /^(seti|ofis|ops|ai)-\d+-[a-z0-9-]+\.md$/i.test(file));
   const topics = files.map((file) => parseTopicFile(file, fs.readFileSync(path.join(SOURCE_DIR, file), 'utf8')));
+  const mediaFile = path.join(SOURCE_DIR, 'media.json');
+  const media = fs.existsSync(mediaFile) ? JSON.parse(fs.readFileSync(mediaFile, 'utf8')) : { photos: {}, topics: {} };
+  for (const topic of topics) topic.media = (media.topics && media.topics[topic.id]) || {};
   topics.sort((a, b) => {
     const dir = ORDER.indexOf(a.dir) - ORDER.indexOf(b.dir);
     if (dir) return dir;
@@ -85,7 +88,9 @@ function loadTopics() {
       seenQuiz.set(item.q, topic.id);
     }
   }
-  return topics;
+  media.topics = media.topics || {};
+  media.photos = media.photos || {};
+  return { topics, media };
 }
 
 function stripSeo(html) {
@@ -100,24 +105,26 @@ function stripSeo(html) {
   return out.slice(0, begin) + start + end + out.slice(to + end.length);
 }
 
-function buildFiles(topics) {
+function buildFiles(topics, media) {
   const files = new Map();
-  files.set('explainers/index.html', hubPage(topics));
+  files.set('explainers/index.html', hubPage(topics, media));
   for (const key of ORDER) {
     const direction = DIRECTIONS[key];
     const list = topics.filter((topic) => topic.dir === key);
     direction.topics = list;
     files.set(`explainers/${key}/index.html`, directionPage(direction, list));
     list.forEach((topic, index) => {
-      files.set(topic.path, topicPage(topic, direction, list[index - 1] || null, list[index + 1] || null));
+      files.set(topic.path, topicPage(topic, direction, list[index - 1] || null, list[index + 1] || null, media));
     });
   }
   files.set('explainers.html', redirectPage());
   return files;
 }
 
-const topics = loadTopics();
-const files = buildFiles(topics);
+const loaded = loadTopics();
+const topics = loaded.topics;
+const media = loaded.media;
+const files = buildFiles(topics, media);
 let problems = [];
 let written = 0;
 for (const [rel, source] of files) {

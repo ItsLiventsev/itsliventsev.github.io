@@ -14,7 +14,7 @@
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/home-v19.css?v=f76da146">
-<link rel="stylesheet" href="/assets/explainers.css?v=7030c81e">
+<link rel="stylesheet" href="/assets/explainers.css?v=2970ee34">
 <link rel="stylesheet" href="/assets/global-search.css?v=50a8cf49">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/explainers/seti/02-kommutatsiya.html">
@@ -116,13 +116,18 @@
     <noscript><nav class="hn-noscript-nav" aria-label="Разделы сайта без JavaScript"><a href="/stands/index.html">Практика</a> · <a href="/explainers/index.html">Теория</a> · <a href="/articles.html">Материалы</a> · <a href="/projects.html">Проекты</a> · <a href="/feed.html">Лента</a> · <a href="/sitemap.html">Карта сайта</a></nav></noscript></header>
 <main id="content" data-ex-topic="seti-02-kommutatsiya" data-ex-title="Коммутация и VLAN">
   <div class="ex-readbar" aria-hidden="true"><i data-ex-progress></i></div>
-  <section class="ex-hero ex-tone--steel hn-band--surface" id="top" aria-labelledby="ex-title">
+  <section class="ex-hero ex-hero--media ex-tone--steel hn-band--surface" id="top" aria-labelledby="ex-title">
   <div class="hn-wrap">
-    <nav class="hn-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/seti/index.html">Сетевая лаборатория</a><span aria-hidden="true">/</span><span aria-current="page">Коммутация и VLAN</span></nav>
-    <p class="hn-badge"><i aria-hidden="true"></i>теория · Сетевая лаборатория · 02 Сделать</p>
-    <h1 class="ex-title" id="ex-title">Коммутация и VLAN — теория</h1>
-    <p class="ex-lede">VLAN позволяет логически разделить один физический сегмент на несколько изолированных сетей, управлять трафиком и безопасностью.</p>
-    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>≈ 8 мин чтения</li><li>в программе — 3 ч</li><li>8 источников</li><li>проверено: декабрь 2026</li></ul>
+    <div class="ex-hero-grid">
+      <div class="ex-hero-copy"><nav class="hn-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/seti/index.html">Сетевая лаборатория</a><span aria-hidden="true">/</span><span aria-current="page">Коммутация и VLAN</span></nav>
+    <p class="hn-badge"><i aria-hidden="true"></i>теория · Сетевая лаборатория</p>
+    <h1 class="ex-title" id="ex-title">Коммутация и VLAN</h1>
+    <p class="ex-lede">VLAN = виртуальная локальная сеть.  Трафик с нетегированным портом нормально не уходит на другие VLAN; тег 802. 1Q — 4-байтовое поле между Source MAC и EtherType, помещающее 12-битный VID.</p></div>
+      <div class="ex-hero-aside"><figure class="ex-figure ex-hero-figure">
+  <img src="/assets/theory/radia-perlman.jpg" alt="Портрет: Radia Perlman" width="480" height="720" loading="lazy" decoding="async">
+  <figcaption>Радия Перлман — автор алгоритма остовного дерева (STP), «мать Интернета». <span class="ex-figure-credit">Фото: <a href="https://commons.wikimedia.org/wiki/File%3ARadia_Perlman_2009.jpg" target="_blank" rel="noopener noreferrer">Scientist-100 at English Wikipedia</a>, Public domain, Wikimedia Commons</span></figcaption>
+</figure></div>
+    </div>
   </div>
 </section>
   <section class="ex-section" aria-label="Материал темы">
@@ -130,64 +135,84 @@
       <aside class="ex-toc" id="ex-toc" aria-label="Содержание темы">
         <p class="ex-eyebrow">содержание</p>
         <p class="ex-toc-progress"><span data-ex-progress-label>0%</span> прочитано</p>
-        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#how">Как работает 802.1Q</a><a class="ex-toc-link" href="#formulas">Формулы и числа</a><a class="ex-toc-link" href="#example">Пример с числами</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#people">Ключевые люди и стандарты</a><a class="ex-toc-link" href="#section-6">STP (Spanning Tree Protocol)</a><a class="ex-toc-link" href="#section-7">EtherChannel</a><a class="ex-toc-link" href="#sources">Источники</a><a class="ex-toc-link" href="#practice">Проверка и закрепление</a></nav>
+        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем это нужно</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#how">Как это работает</a><a class="ex-toc-link" href="#formulas">Формулы и числа</a><a class="ex-toc-link" href="#example">Разобранный пример</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#people">Ключевые люди и стандарты</a><a class="ex-toc-link" href="#terms">Ключевые термины</a><a class="ex-toc-link" href="#section-6">STP (Spanning Tree Protocol)</a><a class="ex-toc-link" href="#section-7">EtherChannel</a><a class="ex-toc-link" href="#sources">Источники и литература</a><a class="ex-toc-link" href="#practice">Проверка и закрепление</a></nav>
         <a class="ex-toc-top" href="#top">Наверх <span aria-hidden="true">↑</span></a>
         <button class="btn btn--ghost btn--sm ex-read-btn" type="button" data-ex-complete aria-pressed="false">Отметить изученной</button>
       </aside>
       <a class="ex-toc-float" href="#ex-toc">Содержание</a>
       <div class="ex-theory-main">
+<aside class="hn-panel ex-panel ex-infobox" aria-label="Карточка темы">
+  <p class="ex-eyebrow">карточка темы</p>
+  <dl class="ex-factlist"><div class="ex-fact"><dt>Раздел</dt><dd><a href="/explainers/seti/index.html">Сетевая лаборатория</a></dd></div><div class="ex-fact"><dt>Этап</dt><dd>фаза 02 · Сделать</dd></div><div class="ex-fact"><dt>Чтение</dt><dd>≈ 8 мин · в программе 3 ч</dd></div><div class="ex-fact"><dt>Объём</dt><dd>1 283 слов</dd></div><div class="ex-fact"><dt>Источники</dt><dd>8</dd></div><div class="ex-fact"><dt>Проверено</dt><dd>декабрь 2026</dd></div><div class="ex-fact"><dt>Терминов</dt><dd><a href="#terms">6</a></dd></div></dl>
+</aside>
 <section class="hn-panel ex-panel ex-panel--goal" id="why" aria-labelledby="h-why">
-  <h2 class="ex-panel-title" id="h-why">Зачем</h2>
+  <h2 class="ex-panel-title" id="h-why"><span class="ex-panel-num" aria-hidden="true">01</span>Зачем это нужно</h2>
   <div class="ex-prose prose"><p>VLAN позволяет логически разделить один физический сегмент на несколько изолированных сетей, управлять трафиком и безопасностью.</p></div>
 </section>
-<section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
-  <h2 class="ex-panel-title" id="h-definition">Определение</h2>
+<section class="hn-panel ex-panel ex-panel--definition" id="definition" aria-labelledby="h-definition">
+  <h2 class="ex-panel-title" id="h-definition"><span class="ex-panel-num" aria-hidden="true">02</span>Определение</h2>
   <div class="ex-prose prose"><p>VLAN = виртуальная локальная сеть. Трафик с нетегированным портом нормально не уходит на другие VLAN; тег <span class="ex-mark">802.1Q</span> — 4-байтовое поле между Source MAC и EtherType, помещающее 12-битный VID.</p>
 <p>Коммутация (switching) — пересылка кадров на канальном уровне (L2) по таблице MAC-адресов: коммутатор запоминает «MAC → порт → VLAN» и пересылает кадр только в нужный порт (unicast), во все порты VLAN (broadcast/unknown unicast) или в порты этого VLAN на транке (flooding). Запись «стареет» за 300 секунд (по умолчанию у Cisco). VLAN — это отдельный широковещательный домен: широковещательные кадры ARP/DHCP одной VLAN не попадают в другую.</p>
 <p>Границы применимости: <span class="ex-mark">802.1Q</span> применяется на Ethernet-портах; один линк может нести множество VLAN (trunk). Порт access принадлежит одной VLAN, кадры на нём нетегированы. Транк принимает и тегированные кадры, и нетегированные — последние попадают в native VLAN (native VLAN по умолчанию — VLAN 1). Тег добавляет 4 байта, максимальный кадр растёт с 1518 до 1522 байт.</p></div>
 </section>
+<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
+  <h2 class="ex-panel-title" id="h-history"><span class="ex-panel-num" aria-hidden="true">03</span>История и контекст</h2>
+  <div class="ex-prose prose"><p>Ethernet придумали Роберт Меткалф (Robert Metcalfe) и Дэвид Боггс (David Boggs) в Xerox PARC в <span class="ex-mark">1973</span> году; в <span class="ex-mark">1980</span>-м появился стандарт DIX (10 Мбит/с), в <span class="ex-mark">1983</span>-м — <span class="ex-mark">IEEE 802.3</span>. Первые сети строились на хабах и общем коаксиале: все устройства в одном домене коллизий, до 1024 узлов. Мосты и коммутаторы (прозрачная коммутация по <span class="ex-mark">IEEE 802.1D</span>, <span class="ex-mark">1990</span>) выучивали MAC-адреса и делили среду на порты, но оставался общий широковещательный домен.</p>
+<p>Когда в здании понадобилось разнести бухгалтерию, серверную и гостевую сеть без прокладки отдельного кабеля на каждую, появились виртуальные сети. Ранние решения были вендорскими (Cisco ISL, 3Com); в <span class="ex-mark">1998</span> году IEEE утвердил <span class="ex-mark">802.1Q</span> — открытый 4-байтовый тег и 12-битный идентификатор VLAN. Позже стандарт вобрал RSTP/MSTP (изначально <span class="ex-mark">802.1w</span>/<span class="ex-mark">802.1s</span> <span class="ex-mark">2001</span>–<span class="ex-mark">2002</span>) и стал общим знаменателем корпоративных сетей. Механизм предотвращения петель STP предложила Радия Перлман (Radia Perlman) в Digital Equipment Corporation в <span class="ex-mark">1985</span> году; стандарт <span class="ex-mark">802.1D</span> вышел в <span class="ex-mark">1990</span>-м. Агрегация каналов стандартизирована в IEEE 802.3ad (<span class="ex-mark">2000</span>) на базе LACP, позже — 802.1AX.</p></div>
+  <div class="ex-timeline-wrap">
+  <h3 class="ex-subhead ex-inline-head">Хронология</h3>
+  <ol class="ex-timeline"><li><span class="ex-timeline-year">1973</span><span class="ex-timeline-text">Ethernet придумали Роберт Меткалф (Robert Metcalfe) и Дэвид Боггс (David Boggs) в Xerox PARC в 1973 году; в 1980 -м появился стандарт DIX…</span></li><li><span class="ex-timeline-year">1990</span><span class="ex-timeline-text">Мосты и коммутаторы (прозрачная коммутация по IEEE 802.1D, 1990) выучивали MAC-адреса и делили среду на порты, но оставался общий…</span></li><li><span class="ex-timeline-year">1998</span><span class="ex-timeline-text">Ранние решения были вендорскими (Cisco ISL, 3Com); в 1998 году IEEE утвердил 802.1Q — открытый 4-байтовый тег и 12-битный идентификатор…</span></li><li><span class="ex-timeline-year">2001</span><span class="ex-timeline-text">Позже стандарт вобрал RSTP/MSTP (изначально 802.1w / 802.1s 2001 – 2002) и стал общим знаменателем корпоративных сетей.</span></li><li><span class="ex-timeline-year">1985</span><span class="ex-timeline-text">Механизм предотвращения петель STP предложила Радия Перлман (Radia Perlman) в Digital Equipment Corporation в 1985 году; стандарт 802.1D…</span></li></ol>
+</div>
+</section>
 <section class="hn-panel ex-panel" id="how" aria-labelledby="h-how">
-  <h2 class="ex-panel-title" id="h-how">Как работает 802.1Q</h2>
+  <h2 class="ex-panel-title" id="h-how"><span class="ex-panel-num" aria-hidden="true">04</span>Как это работает</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li>Access порт: один VLAN на порту, кадры нетегированы</li><li>Trunk порт: множество VLAN на одном линке, кадры тегированы</li><li>Native VLAN: кадры идут НЕтегированными по трунку — по умолчанию VLAN 1</li><li>Тэг = TPID (2 байта, 0x8100) + TCI (2 байта): PCP 3 бита + DEI 1 бит + VID 12 бит</li><li>Тег вставляется между Source MAC и EtherType</li></ol>
 <p class="ex-note"><strong>Почему так.</strong> При приёме кадра на access-порт коммутатор «раскрашивает» его внутренним идентификатором VLAN, а при отправке в транк решает: если VLAN = native, тег не добавляется, иначе вставляются 4 байта. При приёме с транка тегированный кадр получает VID из TCI; нетегированный — попадает в native VLAN. Если native VLAN на двух концах разная, транзитный кадр «переедет» в чужую сеть — это и есть утечка VLAN (VLAN leaking).</p>
 <p>Поля тега: TPID = 0x8100 (EtherType-признак тега); PCP (Priority Code Point) — 3 бита качества обслуживания (0–7, голос = 5/6); DEI (Drop Eligible Indicator, раньше CFI) — 1 бит «можно отбросить при перегрузке»; VID — 12 бит, значения 0 и 4095 зарезервированы, рабочий диапазон 1–4094 (VLAN 1002–1005 исторически оставлены за FDDI/Token Ring на оборудовании Cisco). Пример: приоритет 0, DEI 0, VID 10 → TCI = 0x000A, тег = 0x8100 0x000A.</p></div>
 </section>
 <section class="hn-panel ex-panel" id="formulas" aria-labelledby="h-formulas">
-  <h2 class="ex-panel-title" id="h-formulas">Формулы и числа</h2>
+  <h2 class="ex-panel-title" id="h-formulas"><span class="ex-panel-num" aria-hidden="true">05</span>Формулы и числа</h2>
   <div class="ex-prose prose"><ul class="ex-list"><li>12-бит VID: 0–4095; VLAN 1 и VLAN 1002–1005 — зарезервированы (уточнение: 0 и 4095 зарезервированы стандартом; 1 — default VLAN; 1002–1005 — legacy-диапазон Cisco). Рабочих VLAN: 1–4094</li><li>Размер тега <span class="ex-mark">802.1Q</span> = 4 байта; поле VID = 12 бит (2^12 = 4096 значений); PCP = 3 бита; DEI = 1 бит</li><li>Кадр без тега до 1518 байт → с тегом до 1522 байт (1518 + 4)</li><li>/24: 254 узла; /26: 62 узла</li><li>Таймеры STP <span class="ex-mark">802.1D</span>: Hello 2 с, Max Age 20 с, Forward Delay 15 с; приоритет 32768 c шагом 4096</li><li>MAC-таблица хранит записи ~300 с</li></ul></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--example" id="example" aria-labelledby="h-example">
-  <h2 class="ex-panel-title" id="h-example">Пример с числами</h2>
+  <h2 class="ex-panel-title" id="h-example"><span class="ex-panel-num" aria-hidden="true">06</span>Разобранный пример</h2>
   <div class="ex-prose prose"><p>В офисе VLAN 10 (бухгалтерия, 192.168.10.0/26) и VLAN 20 (серверная, 192.168.10.64/26). ПК в VLAN 10 отправляет ARP-запрос «кто такой 192.168.10.65?» — кадр уходит только в порты VLAN 10, в порты VLAN 20 не попадает; ответить должен маршрутизатор через шлюз. Кадр с ПК до коммутатора доступа: DA 6 + SA 6 + EtherType 0x0806 + ARP 28 + FCS 4 = 46 байт полезной нагрузки + служебные. По транку к другому коммутатору уходит уже 64 байта: добавлен тег 0x8100 0x000A (VID 10). На дальнем коммутаторе тег снимается, и кадр попадает в access-порт VLAN 10. Если на одном конце trunk native VLAN 10, а на другом 20, нетегированный кадр с native-порта попадёт в VLAN другого конца — нарушение изоляции.</p>
 <p>access vs trunk vs hybrid: теги, число VLAN, native VLAN, типичное применение</p></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
-  <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
+  <h2 class="ex-panel-title" id="h-mistakes"><span class="ex-panel-num" aria-hidden="true">07</span>Частые ошибки</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li>Забыть тег между двумя VLANs на одном линке — трафик утечёт</li><li>Сбросить STP при добавлении порта → цикл</li><li>Не задать Native VLAN в обе стороны trunk'а — кадры &quot;съедутся&quot;</li><li>Объединить не те же скорости в EtherChannel — не работает</li><li>Отличия access/trunk на концах (один порт access, другой trunk) — один из VLAN не пройдёт</li><li>VLAN 1 как рабочая сеть: её трафик часто нетегирован и доступен с любого коммутатора, лучше убрать с транков</li></ol></div>
 </section>
-<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
-  <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
-  <div class="ex-prose prose"><p>Ethernet придумали Роберт Меткалф (Robert Metcalfe) и Дэвид Боггс (David Boggs) в Xerox PARC в <span class="ex-mark">1973</span> году; в <span class="ex-mark">1980</span>-м появился стандарт DIX (10 Мбит/с), в <span class="ex-mark">1983</span>-м — <span class="ex-mark">IEEE 802.3</span>. Первые сети строились на хабах и общем коаксиале: все устройства в одном домене коллизий, до 1024 узлов. Мосты и коммутаторы (прозрачная коммутация по <span class="ex-mark">IEEE 802.1D</span>, <span class="ex-mark">1990</span>) выучивали MAC-адреса и делили среду на порты, но оставался общий широковещательный домен.</p>
-<p>Когда в здании понадобилось разнести бухгалтерию, серверную и гостевую сеть без прокладки отдельного кабеля на каждую, появились виртуальные сети. Ранние решения были вендорскими (Cisco ISL, 3Com); в <span class="ex-mark">1998</span> году IEEE утвердил <span class="ex-mark">802.1Q</span> — открытый 4-байтовый тег и 12-битный идентификатор VLAN. Позже стандарт вобрал RSTP/MSTP (изначально <span class="ex-mark">802.1w</span>/<span class="ex-mark">802.1s</span> <span class="ex-mark">2001</span>–<span class="ex-mark">2002</span>) и стал общим знаменателем корпоративных сетей. Механизм предотвращения петель STP предложила Радия Перлман (Radia Perlman) в Digital Equipment Corporation в <span class="ex-mark">1985</span> году; стандарт <span class="ex-mark">802.1D</span> вышел в <span class="ex-mark">1990</span>-м. Агрегация каналов стандартизирована в IEEE 802.3ad (<span class="ex-mark">2000</span>) на базе LACP, позже — 802.1AX.</p></div>
-</section>
 <section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
-  <h2 class="ex-panel-title" id="h-people">Ключевые люди и стандарты</h2>
+  <h2 class="ex-panel-title" id="h-people"><span class="ex-panel-num" aria-hidden="true">08</span>Ключевые люди и стандарты</h2>
   <div class="ex-prose prose"><ul class="ex-list"><li>Ethernet (Robert Metcalfe, David Boggs — Xerox PARC, <span class="ex-mark">1973</span>); <span class="ex-mark">IEEE 802.3</span> — <span class="ex-mark">1983</span>; 10BASE-T (витая пара) — <span class="ex-mark">1990</span></li><li><span class="ex-mark">IEEE 802.1D</span> (<span class="ex-mark">1990</span>) — STP; Radia Perlman (DEC, <span class="ex-mark">1985</span>) — алгоритм spanning tree</li><li><span class="ex-mark">IEEE 802.1Q</span> (<span class="ex-mark">1998</span>): 4-байтовый тег, VID 12 бит; <span class="ex-mark">802.1Q</span>-<span class="ex-mark">2018</span> — действующая на сегодня консолидированная редакция</li><li><span class="ex-mark">IEEE 802.1w</span> (<span class="ex-mark">2001</span>) — RSTP, <span class="ex-mark">802.1s</span> (<span class="ex-mark">2002</span>) — MSTP (быстрая и многодеревная сходимость)</li><li>IEEE 802.3ad (<span class="ex-mark">2000</span>) / 802.1AX — LACP; PAgP — проприетарный протокол Cisco</li><li>IEEE 802.1ad (<span class="ex-mark">2005</span>) — Q-in-Q, двойной тег для провайдерских сетей</li></ul></div>
+  <div class="ex-figure-grid"><figure class="ex-figure">
+  <img src="/assets/theory/paul-baran.jpg" alt="Пол Баран — один из пионеров пакетной коммутации (RAND, 1960-е)." width="175" height="237" loading="lazy" decoding="async">
+  <figcaption>Пол Баран — один из пионеров пакетной коммутации (RAND, 1960-е). <span class="ex-figure-credit">Фото: <a href="https://commons.wikimedia.org/wiki/File%3APaul_Baran.jpg" target="_blank" rel="noopener noreferrer">Andreu Veà, WiWiW.org</a>, CC BY-SA 3.0, Wikimedia Commons</span></figcaption>
+</figure></div>
+</section>
+<section class="hn-panel ex-panel ex-terms" id="terms" aria-labelledby="h-terms">
+  <h2 class="ex-panel-title" id="h-terms">Ключевые термины</h2>
+  <dl class="ex-terms-list"><div class="ex-term"><dt>802.1Q</dt><dd>стандарт тегирования VLAN, тег 4 байта</dd></div><div class="ex-term"><dt>TPID</dt><dd>0x8100 — идентификатор тега в кадре</dd></div><div class="ex-term"><dt>Native VLAN</dt><dd>VLAN нетегированных кадров на транке (по умолчанию 1)</dd></div><div class="ex-term"><dt>VID</dt><dd>12-битный идентификатор, рабочий диапазон 1–4094</dd></div><div class="ex-term"><dt>STP</dt><dd>протокол дерева (802.1D), блокирует петли; RSTP — 802.1w</dd></div><div class="ex-term"><dt>LACP</dt><dd>стандарт объединения линков (802.3ad/802.1AX)</dd></div></dl>
 </section>
 <section class="hn-panel ex-panel" id="section-6" aria-labelledby="h-section-6">
-  <h2 class="ex-panel-title" id="h-section-6">STP (Spanning Tree Protocol)</h2>
+  <h2 class="ex-panel-title" id="h-section-6"><span class="ex-panel-num" aria-hidden="true">09</span>STP (Spanning Tree Protocol)</h2>
   <div class="ex-prose prose"><ul class="ex-list"><li>root bridge — корневой коммутатор, выбранный по приоритету и MAC</li><li>BPDU — «heartbeat» от root</li><li>В каждой VLAN: designated port (к root), root port, blocking port</li></ul>
 <p>Как выбирается дерево: Bridge ID = приоритет (по умолчанию 32768, кратный 4096) + MAC; побеждает меньший. Корень шлёт BPDU (конфигурационные) каждые 2 секунды; сосед, получивший «лучший» BPDU, блокирует лишний порт. Таймеры <span class="ex-mark">802.1D</span>: Hello 2 с, Max Age 20 с, Forward Delay 15 с — отсюда сходимость 30–50 с. Состояния портов: Blocking → Listening → Learning → Forwarding (и Disabled). RSTP (<span class="ex-mark">802.1w</span>) сократил состояния до Discarding/Learning/Forwarding и сходится за доли секунды, используя запросы и согласования между соседями. На access-портах с одними хостами включают PortFast (сразу Forwarding) и BPDU Guard (защита от подключения коммутатора). Зачем это нужно: топология с резервным линком образует петлю, и кадр начинает размножаться бесконечно; STP математически «выключает» часть линков, оставляя дерево без петель.</p></div>
 </section>
 <section class="hn-panel ex-panel" id="section-7" aria-labelledby="h-section-7">
-  <h2 class="ex-panel-title" id="h-section-7">EtherChannel</h2>
+  <h2 class="ex-panel-title" id="h-section-7"><span class="ex-panel-num" aria-hidden="true">10</span>EtherChannel</h2>
   <div class="ex-prose prose"><ul class="ex-list"><li>PAgP / LACP — объединение нескольких физических портов в один логический канал</li><li>Повышение пропускной способности + резервирование</li></ul>
 <p>Почему это работает: 4 линка по 1 Гбит/с дают до 4 Гбит/с, а при обрыве одного канала трафик перераспределяется по оставшимся. LACP (стандарт, 802.3ad/802.1AX) работает в режимах active (сам ищет партнёра) / passive (отвечает); PAgP — desirable/auto; статический режим — просто <code>channel-group N mode on</code> без переговоров. Ограничения: все порты должны иметь одинаковые скорость, дуплекс, trunks/native VLAN и совместимую настройку на обоих концах; несогласованные режимы (с одной стороны on, с другой active) дают «зависший» канал. Балансировка по умолчанию — по хэшу MAC/IP/портов источника и назначения (метод зависит от платформы), поэтому один поток редко занимает больше одного линка.</p></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--sources" id="sources" aria-labelledby="h-sources">
-  <h2 class="ex-panel-title" id="h-sources">Источники</h2>
+  <h2 class="ex-panel-title" id="h-sources"><span class="ex-panel-num" aria-hidden="true">11</span>Источники и литература</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li><a href="https://en.wikipedia.org/wiki/IEEE_802.1Q" target="_blank" rel="noopener noreferrer"><span class="ex-mark">IEEE 802.1Q</span> — Bridges and Bridged Networks (Википедия)</a></li><li><a href="https://standards.ieee.org/standard/802_1D-2004.html" target="_blank" rel="noopener noreferrer"><span class="ex-mark">IEEE 802.1D</span>-<span class="ex-mark">2004</span> — MAC Bridges</a></li><li><a href="https://standards.ieee.org/standard/802_3ad-2000.html" target="_blank" rel="noopener noreferrer">IEEE 802.3ad-<span class="ex-mark">2000</span> — Link Aggregation</a></li><li><a href="https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/5234-5.html" target="_blank" rel="noopener noreferrer">Cisco — Understanding and Troubleshooting Spanning Tree Protocol</a></li><li><a href="https://www.cisco.com/c/en/us/support/docs/lan-switching/etherchannel/12023-4.html" target="_blank" rel="noopener noreferrer">Cisco — EtherChannel Technology FAQ</a></li><li><a href="https://ru.wikipedia.org/wiki/VLAN" target="_blank" rel="noopener noreferrer">ru.wikipedia.org/wiki/VLAN</a></li><li><a href="https://en.wikipedia.org/wiki/IEEE_802.1Q" target="_blank" rel="noopener noreferrer">en.wikipedia.org/wiki/IEEE_802.1Q</a></li><li><a href="https://arny.ru/education/new-ccna/native-vlan" target="_blank" rel="noopener noreferrer">ARNY.ru — Native VLAN</a></li></ol></div>
 </section>
+<nav class="ex-seealso" aria-label="См. также">
+  <h2 class="ex-seealso-title">См. также</h2>
+  <ul class="ex-seealso-list"><li><a href="/explainers/seti/01-adressirovanie.html"><span class="ex-seealso-num">01</span>Адресация и подсети</a></li><li><a href="/explainers/seti/03-marshrutizasiya.html"><span class="ex-seealso-num">03</span>Маршрутизация</a></li><li><a href="/explainers/seti/04-dhcp-dns.html"><span class="ex-seealso-num">04</span>DHCP и DNS</a></li></ul>
+</nav>
 <section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">
   <p class="ex-eyebrow">закрепление</p>
   <h2 class="ex-panel-title" id="h-practice">Проверка и закрепление</h2>

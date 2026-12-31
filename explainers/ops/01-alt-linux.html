@@ -14,7 +14,7 @@
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/home-v19.css?v=f76da146">
-<link rel="stylesheet" href="/assets/explainers.css?v=7030c81e">
+<link rel="stylesheet" href="/assets/explainers.css?v=2970ee34">
 <link rel="stylesheet" href="/assets/global-search.css?v=50a8cf49">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/explainers/ops/01-alt-linux.html">
@@ -116,13 +116,18 @@
     <noscript><nav class="hn-noscript-nav" aria-label="Разделы сайта без JavaScript"><a href="/stands/index.html">Практика</a> · <a href="/explainers/index.html">Теория</a> · <a href="/articles.html">Материалы</a> · <a href="/projects.html">Проекты</a> · <a href="/feed.html">Лента</a> · <a href="/sitemap.html">Карта сайта</a></nav></noscript></header>
 <main id="content" data-ex-topic="ops-01-alt-linux" data-ex-title="Установка и база ALT Server">
   <div class="ex-readbar" aria-hidden="true"><i data-ex-progress></i></div>
-  <section class="ex-hero ex-tone--plum hn-band--surface" id="top" aria-labelledby="ex-title">
+  <section class="ex-hero ex-hero--media ex-tone--plum hn-band--surface" id="top" aria-labelledby="ex-title">
   <div class="hn-wrap">
-    <nav class="hn-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/ops/index.html">Серверная лаборатория</a><span aria-hidden="true">/</span><span aria-current="page">Установка и база ALT Server</span></nav>
-    <p class="hn-badge"><i aria-hidden="true"></i>теория · Серверная лаборатория · 01 Понять</p>
-    <h1 class="ex-title" id="ex-title">Установка и база ALT Server — теория</h1>
-    <p class="ex-lede">Понять, как поставить сервер на отечественной ОС (ALT Server) и привести его в рабочее состояние. Без этого — фундамент для всей Серверной лаборатории.</p>
-    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>≈ 6 мин чтения</li><li>в программе — 2 ч</li><li>6 источников</li><li>проверено: декабрь 2026</li></ul>
+    <div class="ex-hero-grid">
+      <div class="ex-hero-copy"><nav class="hn-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/ops/index.html">Серверная лаборатория</a><span aria-hidden="true">/</span><span aria-current="page">Установка и база ALT Server</span></nav>
+    <p class="hn-badge"><i aria-hidden="true"></i>теория · Серверная лаборатория</p>
+    <h1 class="ex-title" id="ex-title">Установка и база ALT Server</h1>
+    <p class="ex-lede">ALT Server — серверный дистрибутив на базе Linux (ООО «Базальт СПО», исторически — «Альт Линукс»).  Семейство: 8. 0 → 9. x → 10. x → 11. x; актуальный стабильный — 11. x (образ alt-server-11. 1. 1-x86_64. iso, ARM64-вариант).</p></div>
+      <div class="ex-hero-aside"><figure class="ex-figure ex-hero-figure">
+  <img src="/assets/theory/linus-torvalds.jpg" alt="Портрет: Linus Torvalds" width="480" height="668" loading="lazy" decoding="async">
+  <figcaption>Линус Торвальдс — создатель ядра Linux, на котором основаны дистрибутивы ALT Linux. <span class="ex-figure-credit">Фото: <a href="https://commons.wikimedia.org/wiki/File%3ALinuxCon_Europe_Linus_Torvalds_03_(cropped).jpg" target="_blank" rel="noopener noreferrer">Krd (photo)Von Sprat (crop/extraction)</a>, CC BY-SA 4.0, Wikimedia Commons</span></figcaption>
+</figure></div>
+    </div>
   </div>
 </section>
   <section class="ex-section" aria-label="Материал темы">
@@ -130,53 +135,69 @@
       <aside class="ex-toc" id="ex-toc" aria-label="Содержание темы">
         <p class="ex-eyebrow">содержание</p>
         <p class="ex-toc-progress"><span data-ex-progress-label>0%</span> прочитано</p>
-        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#how">Как работает (шаг за шагом)</a><a class="ex-toc-link" href="#formulas">Формулы и числа</a><a class="ex-toc-link" href="#example">Пример с числами</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#people">Ключевые люди и стандарты</a><a class="ex-toc-link" href="#sources">Источники</a><a class="ex-toc-link" href="#practice">Проверка и закрепление</a></nav>
+        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем это нужно</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#how">Как это работает</a><a class="ex-toc-link" href="#formulas">Формулы и числа</a><a class="ex-toc-link" href="#example">Разобранный пример</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#people">Ключевые люди и стандарты</a><a class="ex-toc-link" href="#terms">Ключевые термины</a><a class="ex-toc-link" href="#sources">Источники и литература</a><a class="ex-toc-link" href="#practice">Проверка и закрепление</a></nav>
         <a class="ex-toc-top" href="#top">Наверх <span aria-hidden="true">↑</span></a>
         <button class="btn btn--ghost btn--sm ex-read-btn" type="button" data-ex-complete aria-pressed="false">Отметить изученной</button>
       </aside>
       <a class="ex-toc-float" href="#ex-toc">Содержание</a>
       <div class="ex-theory-main">
+<aside class="hn-panel ex-panel ex-infobox" aria-label="Карточка темы">
+  <p class="ex-eyebrow">карточка темы</p>
+  <dl class="ex-factlist"><div class="ex-fact"><dt>Раздел</dt><dd><a href="/explainers/ops/index.html">Серверная лаборатория</a></dd></div><div class="ex-fact"><dt>Этап</dt><dd>фаза 01 · Понять</dd></div><div class="ex-fact"><dt>Чтение</dt><dd>≈ 6 мин · в программе 2 ч</dd></div><div class="ex-fact"><dt>Объём</dt><dd>961 слов</dd></div><div class="ex-fact"><dt>Источники</dt><dd>6</dd></div><div class="ex-fact"><dt>Проверено</dt><dd>декабрь 2026</dd></div><div class="ex-fact"><dt>Терминов</dt><dd><a href="#terms">5</a></dd></div></dl>
+</aside>
 <section class="hn-panel ex-panel ex-panel--goal" id="why" aria-labelledby="h-why">
-  <h2 class="ex-panel-title" id="h-why">Зачем</h2>
+  <h2 class="ex-panel-title" id="h-why"><span class="ex-panel-num" aria-hidden="true">01</span>Зачем это нужно</h2>
   <div class="ex-prose prose"><p>Понять, как поставить сервер на отечественной ОС (ALT Server) и привести его в рабочее состояние. Без этого — фундамент для всей Серверной лаборатории.</p></div>
 </section>
-<section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
-  <h2 class="ex-panel-title" id="h-definition">Определение</h2>
+<section class="hn-panel ex-panel ex-panel--definition" id="definition" aria-labelledby="h-definition">
+  <h2 class="ex-panel-title" id="h-definition"><span class="ex-panel-num" aria-hidden="true">02</span>Определение</h2>
   <div class="ex-prose prose"><p>ALT Server — серверный дистрибутив на базе Linux (ООО «Базальт СПО», исторически — «Альт Линукс»). Семейство: 8.0 → 9.x → 10.x → 11.x; актуальный стабильный — 11.x (образ <code>alt-server-11.1.1-x86_64.iso</code>, ARM64-вариант). Установщик графический (даже без GUI), поддерживает RAID-контроллеры, LVM, ручную разметку, сетевой метод установки.</p>
 <p>Важно различать три сущности: <strong>платформа</strong> (p10, p11 — единая кодовая база и репозиторий Sisyphus, на которой собираются все продукты), <strong>дистрибутив</strong> (конкретная сборка «Альт Сервер 11.1» с набором пакетов и сроком поддержки) и <strong>редакция</strong> (Сервер, Рабочая станция, Виртуализация). Дистрибутив ставится из ISO-образа; после установки система обновляется из репозитория через APT. Границы применимости: ALT Server — для серверных задач (файловые сервисы, домен, веб, мониторинг), а не для рабочих мест пользователей (там — «Альт Рабочая станция»).</p>
 <p>Ключевая особенность для администратора: в ALT применяется APT с RPM-пакетами, поэтому привычные команды такие же, как в Debian (<code>apt-get update</code>, <code>apt-get install</code>, <code>apt-get dist-upgrade</code>), а имена пакетов и метапакеты (<code>task-samba-dc</code>, <code>task-server-webserver</code>) — свои. Метапакет <code>task-*</code> ставит сразу группу ролей и удобен для быстрого развёртывания типового сервера.</p></div>
 </section>
+<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
+  <h2 class="ex-panel-title" id="h-history"><span class="ex-panel-num" aria-hidden="true">03</span>История и контекст</h2>
+  <div class="ex-prose prose"><p>ALT Linux вырос из практической задачи — сделать Linux-систему, пригодную для повседневной работы в России: с русской локализацией, понятной установкой и поддержкой отечественных требований. В <span class="ex-mark">2001</span> году команда энтузиастов (ALT Linux Team) выпустила первый дистрибутив на базе Mandrake Linux; позже проект перешёл на собственную сборочную инфраструктуру и собственный репозиторий пакетов Sisyphus. Для управления пакетами используется APT (Advanced Package Tool) поверх формата RPM — непривычное, но рабочее сочетание: команды <code>apt-get</code> знакомы по Debian/Ubuntu, а пакеты имеют расширение <code>.rpm</code>.</p>
+<p>В <span class="ex-mark">2004</span> году сообщество выросло в компанию «Альт Линукс» (с <span class="ex-mark">2008</span> года линейки развивает «Базальт СПО»), и дистрибутив стал корпоративным продуктом: появились платформы p8, p9, p10 (<span class="ex-mark">2021</span>), p11 (<span class="ex-mark">2024</span>), сертифицированные сборки и редакции «Альт Сервер», «Альт Рабочая станция», «Альт Образование», «Альт Виртуализация». В мае <span class="ex-mark">2025</span> года вышел «Альт Сервер 11.0» на одиннадцатой платформе (ядро Linux 6.12 LTS), а в <span class="ex-mark">2026</span> году — 11.1 (по данным ALT Linux Wiki).</p>
+<p>Проблема, которую решает ALT Server в Серверной лаборатории: серверная ОС, которую можно легально и предсказуемо сопровождать в российском контуре (реестр российского ПО, отечественная поддержка, совместимость с x86_64 и AArch64), не теряя привычных инструментов Linux — systemd, SSH, LVM, Docker.</p></div>
+  <div class="ex-timeline-wrap">
+  <h3 class="ex-subhead ex-inline-head">Хронология</h3>
+  <ol class="ex-timeline"><li><span class="ex-timeline-year">2001</span><span class="ex-timeline-text">В 2001 году команда энтузиастов (ALT Linux Team) выпустила первый дистрибутив на базе Mandrake Linux; позже проект перешёл на собственную…</span></li><li><span class="ex-timeline-year">2004</span><span class="ex-timeline-text">В 2004 году сообщество выросло в компанию «Альт Линукс» (с 2008 года линейки развивает «Базальт СПО»), и дистрибутив стал корпоративным…</span></li><li><span class="ex-timeline-year">2025</span><span class="ex-timeline-text">В мае 2025 года вышел «Альт Сервер 11.0» на одиннадцатой платформе (ядро Linux 6.12 LTS), а в 2026 году — 11.1 (по данным ALT Linux Wiki).</span></li></ol>
+</div>
+</section>
 <section class="hn-panel ex-panel" id="how" aria-labelledby="h-how">
-  <h2 class="ex-panel-title" id="h-how">Как работает (шаг за шагом)</h2>
+  <h2 class="ex-panel-title" id="h-how"><span class="ex-panel-num" aria-hidden="true">04</span>Как это работает</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li><strong>Скачать ISO</strong> с getalt.org → <strong>проверить хэш</strong> (SHA-256, а не только MD5) → записать на DVD/USB (в BIOS/UEFI выбрать режим записи ISO, а не «копирование файла»).</li><li><strong>Загрузиться с носителя</strong> → язык → лицензионное соглашение. Установщик графический, поэтому работает и на машине без установленной графики — это просто графическая оболочка инсталлятора, а не рабочий стол.</li><li><strong>Выбор диска и разметка</strong>: ~20–40 ГБ на систему; LVM для корня <code>/</code>. Почему так: LVM (Logical Volume Manager) позволяет позже расширить корень добавлением диска без переустановки, а отдельный <code>/boot/efi</code> (FAT32, 512 МБ) нужен для UEFI-загрузки. Типовая схема: EFI 512 МБ + swap (1–2× RAM, но не больше 8 ГБ) + <code>/</code> на остальное.</li><li><strong>Настройка сети</strong>: статический IP предпочтительнее для сервера. Почему: сервер не должен менять адрес при перезагрузке, иначе ломаются DNS-записи, монтирования и доступ по SSH. В ALT сетью управляет NetworkManager (<code>nmcli</code>), а не <code>/etc/network/interfaces</code>.</li><li><strong>Установка пакетов</strong> → загрузчик (GRUB) → учётные записи: root + admin-пользователь с sudo. Пароль root не должен совпадать с паролем admin; для повседневной работы используется admin + <code>sudo</code>, а root остаётся для аварийного доступа.</li><li><strong>Первая загрузка</strong> → обновление системы: <code>apt-get update</code> → <code>apt-get dist-upgrade</code> → проверка версии. <code>dist-upgrade</code> (в отличие от <code>upgrade</code>) умеет менять зависимости и ставить новые пакеты при обновлении, поэтому для первой синхронизации с репозиторием берут именно его.</li><li><strong>Фиксация в досье</strong>: версия (<code>cat /etc/altlinux-release</code>), IP, имя хоста (<code>hostnamectl</code>), кто ставил, дата. Это будущий CI в CMDB (см. Работу 03).</li></ol>
 <p>Поясняющий пример: если после установки <code>hostnamectl</code> показывает случайное имя <code>alt-pc</code>, то имя хоста надо задать явно (<code>hostnamectl set-hostname srv-alt-01</code>), а запись <code>127.0.1.1 srv-alt-01</code> проверить в <code>/etc/hosts</code> — иначе Kerberos и почтовые сервисы пожалуются на несовпадение имени.</p></div>
 </section>
 <section class="hn-panel ex-panel" id="formulas" aria-labelledby="h-formulas">
-  <h2 class="ex-panel-title" id="h-formulas">Формулы и числа</h2>
+  <h2 class="ex-panel-title" id="h-formulas"><span class="ex-panel-num" aria-hidden="true">05</span>Формулы и числа</h2>
   <div class="ex-prose prose"><ul class="ex-list"><li>Ориентир: установка 15–30 мин на виртуальной машине 2 vCPU / 4 ГБ</li><li>Мин. системные требования: ~1 ГБ RAM (рекомендуется 8 ГБ), диск ~20–40 ГБ, сеть 1 Гбит</li><li>Разметка-ориентир: <code>/boot/efi</code> 512 МБ, swap 2–8 ГБ, <code>/</code> — всё остальное в LVM</li></ul></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--example" id="example" aria-labelledby="h-example">
-  <h2 class="ex-panel-title" id="h-example">Пример с числами</h2>
+  <h2 class="ex-panel-title" id="h-example"><span class="ex-panel-num" aria-hidden="true">06</span>Разобранный пример</h2>
   <div class="ex-prose prose"><p>Виртуальная машина 2 vCPU / 4 ГБ / 40 ГБ диска. Установка за ~22 мин. После первой загрузки: статический IP, <code>apt update &amp;&amp; apt dist-upgrade</code>, создан <code>admin</code> с <code>sudo</code>, root отключён по SSH. Результат: сервер доступен по SSH, версия зафиксирована в досье как «ALT Server 11.1.1».</p></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
-  <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
+  <h2 class="ex-panel-title" id="h-mistakes"><span class="ex-panel-num" aria-hidden="true">07</span>Частые ошибки</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li>Не проверена целостность ISO (MD5/SHA)</li><li>Статический IP не задан → сервер уходит «по DHCP», ломается легитимность DNS</li><li>Глобальная установка «на всё» — все пакеты без отбора</li><li>Не настроен root-доступ или не создан sudo-пользователь</li><li>Пропущены первоначальные обновления</li></ol></div>
 </section>
-<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
-  <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
-  <div class="ex-prose prose"><p>ALT Linux вырос из практической задачи — сделать Linux-систему, пригодную для повседневной работы в России: с русской локализацией, понятной установкой и поддержкой отечественных требований. В <span class="ex-mark">2001</span> году команда энтузиастов (ALT Linux Team) выпустила первый дистрибутив на базе Mandrake Linux; позже проект перешёл на собственную сборочную инфраструктуру и собственный репозиторий пакетов Sisyphus. Для управления пакетами используется APT (Advanced Package Tool) поверх формата RPM — непривычное, но рабочее сочетание: команды <code>apt-get</code> знакомы по Debian/Ubuntu, а пакеты имеют расширение <code>.rpm</code>.</p>
-<p>В <span class="ex-mark">2004</span> году сообщество выросло в компанию «Альт Линукс» (с <span class="ex-mark">2008</span> года линейки развивает «Базальт СПО»), и дистрибутив стал корпоративным продуктом: появились платформы p8, p9, p10 (<span class="ex-mark">2021</span>), p11 (<span class="ex-mark">2024</span>), сертифицированные сборки и редакции «Альт Сервер», «Альт Рабочая станция», «Альт Образование», «Альт Виртуализация». В мае <span class="ex-mark">2025</span> года вышел «Альт Сервер 11.0» на одиннадцатой платформе (ядро Linux 6.12 LTS), а в <span class="ex-mark">2026</span> году — 11.1 (по данным ALT Linux Wiki).</p>
-<p>Проблема, которую решает ALT Server в Серверной лаборатории: серверная ОС, которую можно легально и предсказуемо сопровождать в российском контуре (реестр российского ПО, отечественная поддержка, совместимость с x86_64 и AArch64), не теряя привычных инструментов Linux — systemd, SSH, LVM, Docker.</p></div>
-</section>
 <section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
-  <h2 class="ex-panel-title" id="h-people">Ключевые люди и стандарты</h2>
+  <h2 class="ex-panel-title" id="h-people"><span class="ex-panel-num" aria-hidden="true">08</span>Ключевые люди и стандарты</h2>
   <div class="ex-prose prose"><ul class="ex-list"><li>ALT Linux Team — сообщество разработчиков, с <span class="ex-mark">2001</span> года; репозиторий Sisyphus, сборка платформ.</li><li>ООО «Альт Линукс» (с <span class="ex-mark">2004</span>) → «Базальт СПО» (с <span class="ex-mark">2008</span>) — компания-разработчик корпоративных продуктов «Альт»; Алексей Новодворский — один из основателей и руководитель «Базальт СПО» (по открытым публикациям компании).</li><li>Документация: docs.altlinux.org — руководства по установке и администрированию, ALT Linux Wiki (altlinux.org) — заметки по релизам и пакетам.</li></ul></div>
 </section>
+<section class="hn-panel ex-panel ex-terms" id="terms" aria-labelledby="h-terms">
+  <h2 class="ex-panel-title" id="h-terms">Ключевые термины</h2>
+  <dl class="ex-terms-list"><div class="ex-term"><dt>Целостность</dt><dd>хэш ISO сверяется со страницей источника</dd></div><div class="ex-term"><dt>Сеть</dt><dd>статический IP (не DHCP)</dd></div><div class="ex-term"><dt>Доступ</dt><dd>SSH, sudo-пользователь, root отключён по SSH</dd></div><div class="ex-term"><dt>Релиз</dt><dd>cat /etc/altlinux-release совпадает с досье</dd></div><div class="ex-term"><dt>Обновления</dt><dd>apt-get update &amp;&amp; apt-get dist-upgrade без ошибок</dd></div></dl>
+</section>
 <section class="hn-panel ex-panel ex-panel--sources" id="sources" aria-labelledby="h-sources">
-  <h2 class="ex-panel-title" id="h-sources">Источники</h2>
+  <h2 class="ex-panel-title" id="h-sources"><span class="ex-panel-num" aria-hidden="true">09</span>Источники и литература</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li><a href="https://getalt.org/ru/alt-server" target="_blank" rel="noopener noreferrer">getalt.org/ru/alt-server</a> — загрузка образа, актуальный релиз</li><li><a href="https://docs.altlinux.org/ru-RU/alt-server/11.0/html/alt-server/install-distro.html" target="_blank" rel="noopener noreferrer">docs.altlinux.org — руководство по установке</a></li><li><a href="https://interface31.ru/post/ustanovka-i-pervonachalnaya-nastroyka-alt-server-10-v-minimalnoy-konfiguracii" target="_blank" rel="noopener noreferrer">interface31.ru — минимальная настройка ALT Server</a></li><li><a href="https://www.altlinux.org/%D0%90%D0%BB%D1%8C%D1%82_%D0%A1%D0%B5%D1%80%D0%B2%D0%B5%D1%80_11" target="_blank" rel="noopener noreferrer">ALT Linux Wiki — Альт Сервер 11</a> — даты выпуска и сроки поддержки</li><li><a href="https://ru.wikipedia.org/wiki/ALT_Linux_(%D0%B4%D0%B8%D1%81%D1%82%D1%80%D0%B8%D0%B1%D1%83%D1%82%D0%B8%D0%B2_Linux)" target="_blank" rel="noopener noreferrer">Википедия — ALT Linux</a> — история и версии</li><li><a href="https://www.cnews.ru/news/line/2025-06-09_bazalt_spo_vypustila" target="_blank" rel="noopener noreferrer">CNews — «Базальт СПО» выпустила «Альт Сервер 11.0»</a> — дата анонса, редакции и архитектуры</li></ol></div>
 </section>
+<nav class="ex-seealso" aria-label="См. также">
+  <h2 class="ex-seealso-title">См. также</h2>
+  <ul class="ex-seealso-list"><li><a href="/explainers/ops/02-windows-server.html"><span class="ex-seealso-num">02</span>Установка Windows Server</a></li><li><a href="/explainers/ops/03-inventarizatsiya.html"><span class="ex-seealso-num">03</span>Инвентаризация и сервисный каталог</a></li></ul>
+</nav>
 <section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">
   <p class="ex-eyebrow">закрепление</p>
   <h2 class="ex-panel-title" id="h-practice">Проверка и закрепление</h2>

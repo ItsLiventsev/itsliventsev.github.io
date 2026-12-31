@@ -2,7 +2,7 @@
 const { esc, escAttr, renderBlocks, truncate, completeSentences, stripTags } = require('./theory-markdown');
 const {
   DIRECTIONS, ORDER, AI_MODULES, DIR_ART, STEP_ICONS,
-  shell, pageHero, quizItem, practiceBlock, topicCard
+  shell, pageHero, quizItem, practiceBlock, topicCard, phaseParts
 } = require('./theory-ui');
 
 function plural(n, one, few, many) {
@@ -11,40 +11,156 @@ function plural(n, one, few, many) {
   if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few;
   return many;
 }
-function phaseTitle(dir, phase) {
-  const label = phase || 'Темы';
-  if (dir === 'ai' && AI_MODULES[phase]) return `${phase} · ${AI_MODULES[phase]}`;
-  return label;
+function phaseLabel(dir, phase) {
+  const { num, name } = phaseParts(dir, phase);
+  if (!num) return name;
+  if (/^\d+$/.test(num)) return `фаза ${num} · ${name}`;
+  return `${num} · ${name}`;
 }
 function sectionRank(id) {
   if (id === 'why') return 0;
   if (id === 'definition') return 1;
-  if (id.startsWith('how')) return 2;
-  if (id.startsWith('formulas')) return 3;
-  if (id.startsWith('example')) return 4;
-  if (id.startsWith('mistakes')) return 5;
-  if (id.startsWith('history')) return 6;
+  if (id.startsWith('history')) return 2;
+  if (id.startsWith('how')) return 3;
+  if (id.startsWith('formulas')) return 4;
+  if (id.startsWith('example')) return 5;
+  if (id.startsWith('mistakes')) return 6;
   if (id.startsWith('people')) return 7;
   if (id.startsWith('sources')) return 9;
   return 8;
 }
 function sectionTitle(section) {
-  if (section.id.startsWith('example')) return 'Пример с числами';
+  if (section.id === 'why') return 'Зачем это нужно';
+  if (section.id === 'definition') return 'Определение';
+  if (section.id.startsWith('history')) return 'История и контекст';
+  if (section.id.startsWith('how')) return 'Как это работает';
+  if (section.id.startsWith('example')) return 'Разобранный пример';
   if (section.id.startsWith('formulas')) return 'Формулы и числа';
+  if (section.id.startsWith('mistakes')) return 'Частые ошибки';
   if (section.id.startsWith('people')) return 'Ключевые люди и стандарты';
+  if (section.id.startsWith('sources')) return 'Источники и литература';
   return section.title;
 }
-function sectionPanel(section) {
+function sectionPanel(section, extraHtml, number) {
   let modifier = '';
   if (section.id === 'why') modifier = ' ex-panel--goal';
+  else if (section.id === 'definition') modifier = ' ex-panel--definition';
   else if (section.id.startsWith('example')) modifier = ' ex-panel--example';
   else if (section.id.startsWith('mistakes')) modifier = ' ex-panel--warning';
   else if (section.id.startsWith('sources')) modifier = ' ex-panel--sources';
+  const numHtml = number ? `<span class="ex-panel-num" aria-hidden="true">${String(number).padStart(2, '0')}</span>` : '';
   return `<section class="hn-panel ex-panel${modifier}" id="${escAttr(section.id)}" aria-labelledby="h-${escAttr(section.id)}">
-  <h2 class="ex-panel-title" id="h-${escAttr(section.id)}">${esc(sectionTitle(section))}</h2>
-  <div class="ex-prose prose">${renderBlocks(section.raw.join('\n'))}</div>
+  <h2 class="ex-panel-title" id="h-${escAttr(section.id)}">${numHtml}${esc(sectionTitle(section))}</h2>
+  <div class="ex-prose prose">${renderBlocks(section.raw.join('\n'))}</div>${extraHtml ? `\n  ${extraHtml}` : ''}
 </section>`;
 }
+
+/* ─── медиа: фото, графики, видео ─── */
+function creditHtml(photo, kind) {
+  const author = photo && photo.author ? esc(photo.author) : 'автор не указан';
+  const authorHtml = photo && photo.page
+    ? `<a href="${escAttr(photo.page)}" target="_blank" rel="noopener noreferrer">${author}</a>`
+    : author;
+  const license = photo && photo.license ? esc(photo.license) : '';
+  return `${kind || 'Фото'}: ${authorHtml}${license ? ', ' + license : ''}, Wikimedia Commons`;
+}
+function imgHtml(photo, alt) {
+  if (!photo) return '';
+  return `<img src="${escAttr(photo.file)}" alt="${escAttr(alt)}" width="${Number(photo.width) || 480}" height="${Number(photo.height) || 480}" loading="lazy" decoding="async">`;
+}
+function figureHtml(photo, caption, opts) {
+  if (!photo) return '';
+  const extra = opts && opts.extraClass ? ' ' + opts.extraClass : '';
+  const captionHtml = caption ? `\n  <figcaption>${esc(caption)} <span class="ex-figure-credit">${creditHtml(photo, 'Фото')}</span></figcaption>` : `\n  <figcaption><span class="ex-figure-credit">${creditHtml(photo, 'Фото')}</span></figcaption>`;
+  return `<figure class="ex-figure${extra}">
+  ${imgHtml(photo, caption || photo.title || 'Иллюстрация')}${captionHtml}
+</figure>`;
+}
+function formatNum(value) {
+  const num = Number(value) || 0;
+  const digits = Math.abs(num % 1) > 0.0001 ? String(Math.round(num * 100) / 100).replace('.', ',') : String(Math.round(num));
+  return digits.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+}
+function chartHtml(chart) {
+  if (!chart || !Array.isArray(chart.bars) || !chart.bars.length) return '';
+  const width = 640, labelW = 170, barW = 380, top = 12, rowH = 34;
+  const height = top + chart.bars.length * rowH + 6;
+  const max = Math.max.apply(null, chart.bars.map((bar) => Number(bar[1]) || 0)) || 1;
+  const unit = chart.unit ? ' ' + chart.unit : '';
+  const rows = chart.bars.map((bar, index) => {
+    const value = Number(bar[1]) || 0;
+    const y = top + index * rowH;
+    const w = Math.max(2, Math.round((value / max) * barW));
+    const valueText = formatNum(value) + (chart.unit === '%' || chart.unit === 'МГц' || chart.unit === 'адресов' ? unit : unit);
+    return `<g class="ex-chart-row"><text class="ex-chart-label" x="${labelW - 10}" y="${y + 20}" text-anchor="end">${esc(bar[0])}</text><rect class="ex-chart-track" x="${labelW}" y="${y + 6}" width="${barW}" height="18" rx="4"/><rect class="ex-chart-bar" x="${labelW}" y="${y + 6}" width="${w}" height="18" rx="4"/><text class="ex-chart-value" x="${labelW + w + 8}" y="${y + 20}">${esc(valueText)}</text></g>`;
+  }).join('');
+  return `<figure class="ex-figure ex-chart">
+  <svg class="ex-chart-svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" role="img" aria-label="${escAttr(chart.title + '. ' + (chart.caption || ''))}" focusable="false"><title>${esc(chart.title)}</title>${rows}</svg>
+  <figcaption><strong class="ex-chart-title">${esc(chart.title)}</strong>${chart.caption ? ' — ' + esc(chart.caption) : ''}</figcaption>
+</figure>`;
+}
+function videoHtml(video) {
+  if (!video || !video.file) return '';
+  const author = video.page
+    ? `<a href="${escAttr(video.page)}" target="_blank" rel="noopener noreferrer">${esc(video.author || 'автор')}</a>`
+    : esc(video.author || 'автор');
+  return `<figure class="ex-figure ex-video">
+  <video controls preload="metadata" width="${Number(video.width) || 1280}" height="${Number(video.height) || 720}" poster="${escAttr(video.poster || '')}" playsinline>
+    <source src="${escAttr(video.file)}" type="video/webm">
+    <p>Ваш браузер не поддерживает встроенное видео. <a href="${escAttr(video.file)}" target="_blank" rel="noopener noreferrer">Открыть файл</a>.</p>
+  </video>
+  <figcaption>${esc(video.caption || '')} <span class="ex-figure-credit">Видео: ${author}${video.license ? ', ' + esc(video.license) : ''}, Wikimedia Commons</span></figcaption>
+</figure>`;
+}
+function timelineHtml(topic) {
+  if (!topic.timeline || topic.timeline.length < 2) return '';
+  const items = topic.timeline.map((item) => `<li><span class="ex-timeline-year">${esc(item.year)}</span><span class="ex-timeline-text">${esc(item.text)}</span></li>`).join('');
+  return `<div class="ex-timeline-wrap">
+  <h3 class="ex-subhead ex-inline-head">Хронология</h3>
+  <ol class="ex-timeline">${items}</ol>
+</div>`;
+}
+function termsPanel(topic) {
+  if (!topic.pairs || !topic.pairs.length) return '';
+  const items = topic.pairs.map((pair) => `<div class="ex-term"><dt>${esc(pair.term)}</dt><dd>${esc(pair.value)}</dd></div>`).join('');
+  return `<section class="hn-panel ex-panel ex-terms" id="terms" aria-labelledby="h-terms">
+  <h2 class="ex-panel-title" id="h-terms">Ключевые термины</h2>
+  <dl class="ex-terms-list">${items}</dl>
+</section>`;
+}
+function infoboxHtml(topic, direction) {
+  const facts = [];
+  facts.push(`<div class="ex-fact"><dt>Раздел</dt><dd><a href="/explainers/${escAttr(direction.key)}/index.html">${esc(direction.name)}</a></dd></div>`);
+  facts.push(`<div class="ex-fact"><dt>Этап</dt><dd>${esc(phaseLabel(topic.dir, topic.phase))}</dd></div>`);
+  facts.push(`<div class="ex-fact"><dt>Чтение</dt><dd>≈ ${topic.readingMin} мин${topic.duration ? ' · в программе ' + esc(topic.duration) : ''}</dd></div>`);
+  if (topic.totalWords) facts.push(`<div class="ex-fact"><dt>Объём</dt><dd>${formatNum(topic.totalWords)} слов</dd></div>`);
+  facts.push(`<div class="ex-fact"><dt>Источники</dt><dd>${topic.sourceCount || 1}</dd></div>`);
+  facts.push('<div class="ex-fact"><dt>Проверено</dt><dd>декабрь 2026</dd></div>');
+  if (topic.pairs && topic.pairs.length) {
+    facts.push(`<div class="ex-fact"><dt>Терминов</dt><dd><a href="#terms">${topic.pairs.length}</a></dd></div>`);
+  }
+  return `<aside class="hn-panel ex-panel ex-infobox" aria-label="Карточка темы">
+  <p class="ex-eyebrow">карточка темы</p>
+  <dl class="ex-factlist">${facts.join('')}</dl>
+</aside>`;
+}
+function seeAlsoHtml(topic, direction) {
+  const siblings = (direction.topics || []).filter((item) => item.id !== topic.id);
+  const near = siblings
+    .map((item) => ({ item, dist: Math.abs(Number(item.num) - Number(topic.num)) || Math.abs((Number(item.num) || 0) - (Number(topic.num) || 0)) }))
+    .filter(({ item }) => item.phase === topic.phase || Math.abs(Number(item.num) - Number(topic.num)) <= 2)
+    .sort((a, b) => Math.abs(Number(a.item.num) - Number(topic.num)) - Math.abs(Number(b.item.num) - Number(topic.num)))
+    .map(({ item }) => item)
+    .filter((item, index, list) => list.indexOf(item) === index)
+    .slice(0, 4);
+  if (!near.length) return '';
+  const items = near.map((item) => `<li><a href="/${escAttr(item.path)}"><span class="ex-seealso-num">${esc(item.num)}</span>${esc(item.title)}</a></li>`).join('');
+  return `<nav class="ex-seealso" aria-label="См. также">
+  <h2 class="ex-seealso-title">См. также</h2>
+  <ul class="ex-seealso-list">${items}</ul>
+</nav>`;
+}
+
 function pagerHtml(topic, direction, prev, next) {
   const pos = direction.topics.findIndex((item) => item.id === topic.id) + 1;
   const prevHtml = prev
@@ -99,15 +215,21 @@ function topicDescription(topic, direction) {
   return (text || direction.description || completeSentences(direction.lede, 158) || truncate(direction.lede, 155)).replace(/\s+/g, ' ').trim();
 }
 
-function topicPage(topic, direction, prev, next) {
-  const phaseText = phaseTitle(topic.dir, topic.phase);
-  const heroLede = completeSentences(topic.whyText, 280) || truncate(topic.whyText, 280) || direction.lede;
+function topicPage(topic, direction, prev, next, media) {
+  const photos = (media && media.photos) || {};
+  const tmedia = (media && media.topics && media.topics[topic.id]) || {};
+  const phaseText = phaseLabel(topic.dir, topic.phase);
+  const heroLede = completeSentences(topic.definitionText, 230) || truncate(topic.definitionText, 230) || completeSentences(topic.whyText, 240) || direction.lede;
   const description = topicDescription(topic, direction);
-  const points = [];
-  points.push(`≈ ${topic.readingMin} мин чтения`);
-  if (topic.duration) points.push(`в программе — ${topic.duration}`);
-  points.push(`${topic.sourceCount || 1} ${plural(topic.sourceCount || 1, 'источник', 'источника', 'источников')}`);
-  points.push('проверено: декабрь 2026');
+
+  const portraitPhoto = tmedia.portrait ? photos[tmedia.portrait] : null;
+  const asideHtml = portraitPhoto
+    ? `<figure class="ex-figure ex-hero-figure">
+  ${imgHtml(portraitPhoto, `Портрет: ${portraitPhoto.title || tmedia.portraitCaption || topic.title}`)}
+  <figcaption>${esc(tmedia.portraitCaption || portraitPhoto.title || '')} <span class="ex-figure-credit">${creditHtml(portraitPhoto, 'Фото')}</span></figcaption>
+</figure>`
+    : '';
+
   const crumbs = [
     { label: 'Главная', href: '/' },
     { label: 'Теория', href: '/explainers/index.html' },
@@ -122,22 +244,65 @@ function topicPage(topic, direction, prev, next) {
     .filter(({ section }) => !section.skipped && !section.special && section.id !== 'check-table')
     .sort((a, b) => sectionRank(a.section.id) - sectionRank(b.section.id) || a.index - b.index)
     .map(({ section }) => section);
+
+  body.push(infoboxHtml(topic, direction));
+
+  let number = 0;
+  let termsAdded = false;
+  const sourceTitles = new Set();
   for (const section of visibleSections) {
-    toc.push({ id: section.id, title: sectionTitle(section) });
-    body.push(sectionPanel(section));
+    number += 1;
+    const title = sectionTitle(section);
+    if (section.id === 'history' || section.id.startsWith('history')) {
+      const extras = [timelineHtml(topic), videoHtml(tmedia.video)].filter(Boolean).join('\n  ');
+      toc.push({ id: section.id, title });
+      body.push(sectionPanel(section, extras, number));
+      continue;
+    }
+    if (section.id.startsWith('people')) {
+      const figs = (tmedia.figures || []).map(([slug, caption]) => {
+        const photo = photos[slug];
+        return photo ? figureHtml(photo, caption) : '';
+      }).filter(Boolean);
+      const extras = figs.length ? `<div class="ex-figure-grid">${figs.join('\n')}</div>` : '';
+      toc.push({ id: section.id, title });
+      body.push(sectionPanel(section, extras, number));
+      if (!termsAdded && topic.pairs && topic.pairs.length) {
+        body.push(termsPanel(topic));
+        toc.push({ id: 'terms', title: 'Ключевые термины' });
+        termsAdded = true;
+      }
+      continue;
+    }
+    if (section.id.startsWith('formulas')) {
+      const extras = chartHtml(tmedia.chart);
+      toc.push({ id: section.id, title });
+      body.push(sectionPanel(section, extras, number));
+      continue;
+    }
+    toc.push({ id: section.id, title });
+    sourceTitles.add(section.id);
+    body.push(sectionPanel(section, '', number));
   }
+  if (!termsAdded && topic.pairs && topic.pairs.length) {
+    body.push(termsPanel(topic));
+    toc.push({ id: 'terms', title: 'Ключевые термины' });
+  }
+  const seeAlso = seeAlsoHtml(topic, direction);
+  if (seeAlso) body.push(seeAlso);
   body.push(practiceBlock(topic, quiz));
   toc.push({ id: 'practice', title: 'Проверка и закрепление' });
+
   const tocHtml = toc.map((item) =>
     `<a class="ex-toc-link" href="#${escAttr(item.id)}">${esc(item.title)}</a>`
   ).join('');
   const hero = pageHero({
     tone: direction.tone,
     crumbs,
-    badge: `теория · ${direction.name} · ${phaseText}`,
-    title: `${topic.title} — теория`,
+    badge: `теория · ${direction.name}`,
+    title: topic.title,
     lede: heroLede,
-    points
+    asideHtml
   });
   const content = `<main id="content" data-ex-topic="${escAttr(topic.id)}" data-ex-title="${escAttr(topic.title)}">
   <div class="ex-readbar" aria-hidden="true"><i data-ex-progress></i></div>
@@ -173,9 +338,11 @@ ${pagerHtml(topic, direction, prev, next)}
     content
   });
 }
+
 function directionPage(direction, topics) {
   const totalReading = topics.reduce((sum, topic) => sum + topic.readingMin, 0);
   const totalSources = topics.reduce((sum, topic) => sum + (topic.sourceCount || 1), 0);
+  const mediaTopics = topics.filter((topic) => topic.media && (topic.media.portrait || topic.media.chart || topic.media.video || (topic.media.figures && topic.media.figures.length))).length;
   const crumbs = [
     { label: 'Главная', href: '/' },
     { label: 'Теория', href: '/explainers/index.html' },
@@ -188,32 +355,36 @@ function directionPage(direction, topics) {
     if (!byPhase.has(key)) { byPhase.set(key, []); phases.push(key); }
     byPhase.get(key).push(topic);
   }
+  const chipLabel = (phase) => {
+    const { num, name } = phaseParts(direction.key, phase);
+    if (!num) return name;
+    return /^\d+$/.test(num) ? `${num} ${name}` : `${num} · ${name}`;
+  };
   const chips = [
     '<button class="hn-chip" type="button" data-ex-filter-chip="all" aria-pressed="true">Все</button>',
-    ...phases.map((phase) => `<button class="hn-chip" type="button" data-ex-filter-chip="${escAttr(phase)}" aria-pressed="false">${esc(phaseTitle(direction.key, phase))}</button>`)
+    ...phases.map((phase) => `<button class="hn-chip" type="button" data-ex-filter-chip="${escAttr(phase)}" aria-pressed="false">${esc(chipLabel(phase))}</button>`)
   ].join('');
   const groups = phases.map((phase, index) => {
     const groupTopics = byPhase.get(phase);
+    const { num, name } = phaseParts(direction.key, phase);
     return `<section class="ex-phase" data-ex-phase-group data-ex-phase="${escAttr(phase)}" aria-labelledby="phase-${direction.key}-${index}">
   <div class="ex-phase-head">
-    <p class="ex-eyebrow">${esc(phaseTitle(direction.key, phase))}</p>
-    <h2 class="ex-phase-title" id="phase-${direction.key}-${index}">${esc(phaseTitle(direction.key, phase))}</h2>
+    <span class="ex-phase-num" aria-hidden="true">${esc(num)}</span>
+    <h2 class="ex-phase-title" id="phase-${direction.key}-${index}">${esc(name || phase)}</h2>
     <span class="ex-phase-count">${groupTopics.length} ${plural(groupTopics.length, 'тема', 'темы', 'тем')}</span>
   </div>
   <div class="ex-topic-grid">${groupTopics.map((topic) => topicCard(topic)).join('\n')}</div>
 </section>`;
   }).join('\n');
+  const points = [`≈ ${totalReading} мин чтения`, `${totalSources} ${plural(totalSources, 'источник', 'источника', 'источников')}`];
+  if (mediaTopics) points.push(`${mediaTopics} ${plural(mediaTopics, 'тема', 'темы', 'тем')} с фото, графиками и видео`);
   const hero = pageHero({
     tone: direction.tone,
     crumbs,
-    badge: `теория · ${direction.name} · ${topics.length} ${plural(topics.length, 'тема', 'темы', 'тем')}`,
+    badge: `теория · ${topics.length} ${plural(topics.length, 'тема', 'темы', 'тем')}`,
     title: `${direction.name}: ${direction.label}`,
     lede: direction.lede,
-    points: [
-      `${topics.length} ${plural(topics.length, 'тема', 'темы', 'тем')}`,
-      `≈ ${totalReading} мин чтения`,
-      `${totalSources} ${plural(totalSources, 'источник', 'источника', 'источников')}`
-    ],
+    points,
     actionsHtml: `<div class="ex-hero-actions"><a class="btn btn--primary btn--sm" href="${escAttr(direction.practice)}">${esc(direction.practiceLabel)} <span aria-hidden="true">→</span></a><a class="btn btn--ghost btn--sm" href="/explainers/index.html">Все направления</a></div>`
   });
   const content = `<main id="content" data-ex-hub="${escAttr(direction.key)}">
@@ -248,9 +419,35 @@ function directionPage(direction, topics) {
     content
   });
 }
-function hubPage(topics) {
+
+function hubPeople(topics, photos) {
+  const seen = new Set();
+  const cards = [];
+  for (const topic of topics) {
+    const tmedia = topic.media || {};
+    const entries = [];
+    if (tmedia.portrait) entries.push([tmedia.portrait, tmedia.portraitCaption || '']);
+    for (const [slug, caption] of tmedia.figures || []) entries.push([slug, caption || '']);
+    for (const [slug, caption] of entries) {
+      if (!photos[slug] || seen.has(slug)) continue;
+      seen.add(slug);
+      const photo = photos[slug];
+      const name = String(caption || photo.title || slug).split(' — ')[0];
+      cards.push(`<li class="ex-person-item"><a class="ex-person" href="/${escAttr(topic.path)}">
+  ${imgHtml(photo, `Портрет: ${name}`)}
+  <span class="ex-person-body"><strong class="ex-person-name">${esc(name)}</strong><span class="ex-person-note">${esc(truncate(caption, 92))}</span><span class="ex-person-credit">${creditHtml(photo, 'Фото')}</span></span>
+</a></li>`);
+      if (cards.length === 8) return cards.join('\n');
+    }
+  }
+  return cards.join('\n');
+}
+
+function hubPage(topics, media) {
+  const photos = (media && media.photos) || {};
   const totalReading = topics.reduce((sum, topic) => sum + topic.readingMin, 0);
   const totalSources = topics.reduce((sum, topic) => sum + (topic.sourceCount || 1), 0);
+  const mediaTopics = topics.filter((topic) => topic.media && (topic.media.portrait || topic.media.chart || topic.media.video || (topic.media.figures && topic.media.figures.length))).length;
   const directionCards = ORDER.map((key, index) => {
     const direction = DIRECTIONS[key];
     const list = topics.filter((topic) => topic.dir === key);
@@ -266,26 +463,49 @@ function hubPage(topics) {
 </a>`;
   }).join('\n');
   const steps = [
-    ['why', 'Зачем', 'Сначала — зачем тема нужна и где она используется на практике.'],
-    ['how', 'Как работает', 'Определение, как работает, формулы, пример с числами и частые ошибки.'],
-    ['check', 'Проверь себя', 'Вопросы в конце темы, сопоставление понятий, объяснение своими словами и чек-лист.'],
-    ['repeat', 'Вернись к теме', 'Отметь изученное и запланируй повтор через 1, 3 и 7 дней.']
+    ['why', 'Вопрос и определение', 'Зачем тема нужна на практике, точное определение и карточка темы с ключевыми параметрами.'],
+    ['how', 'История, механизм и данные', 'Хронология, как это работает, формулы, графики, фото, видео и разобранный пример с числами.'],
+    ['check', 'Проверка и закрепление', 'Вопросы, сопоставление понятий, объяснение своими словами, чек-лист и словарь терминов.'],
+    ['repeat', 'Повторение', 'Отметьте изученное и вернитесь к теме через 1, 3, 7 и 14 дней.']
   ].map(([key, title, text], index) => `<article class="hn-panel ex-panel ex-step-card">
   <span class="hn-step-icon ex-step-icon" aria-hidden="true">${STEP_ICONS[key]}</span>
   <p class="ex-eyebrow">шаг ${String(index + 1).padStart(2, '0')}</p>
   <h3 class="ex-step-title">${esc(title)}</h3>
   <p class="ex-step-text">${esc(text)}</p>
 </article>`).join('\n');
+  const people = hubPeople(topics, photos);
+  const peopleSection = people ? `<section class="ex-section" aria-labelledby="people-title">
+    <div class="hn-wrap">
+      <div class="ex-head">
+        <div>
+          <p class="ex-eyebrow">люди и первоисточники</p>
+          <h2 class="ex-h2" id="people-title">Кто стоит за технологиями</h2>
+        </div>
+      </div>
+      <ul class="ex-people-grid">
+${people}
+      </ul>
+    </div>
+  </section>` : '';
+  const indexGroups = ORDER.map((key) => {
+    const direction = DIRECTIONS[key];
+    const list = topics.filter((topic) => topic.dir === key);
+    const items = list.map((topic) => `<li><a href="/${escAttr(topic.path)}"><span class="ex-index-num">${esc(topic.num)}</span>${esc(topic.title)}</a></li>`).join('');
+    return `<div class="ex-index-col ex-tone--${direction.tone}">
+  <h3 class="ex-index-title"><a href="/explainers/${key}/index.html">${esc(direction.name)}</a></h3>
+  <ol class="ex-index-list">${items}</ol>
+</div>`;
+  }).join('\n');
   const hero = pageHero({
     tone: 'steel',
     crumbs: [{ label: 'Главная', href: '/' }, { label: 'Теория' }],
     badge: `теория · ${topics.length} ${plural(topics.length, 'тема', 'темы', 'тем')} · 3 пространства и ИИ-лаборатория`,
     title: 'Теория, которая ведёт к',
     titleMark: 'практике',
-    lede: `Три пространства и ИИ-лаборатория — ${topics.length} ${plural(topics.length, 'тема', 'темы', 'тем')}: Сетевая лаборатория, Офисная лаборатория, Серверная лаборатория и ИИ-лаборатория. В каждой теме — зачем, определение, как работает, формулы, пример с числами, частые ошибки, история, источники и одна проверка в конце. Отмечайте изученное и возвращайтесь к темам через 1, 3 и 7 дней.`,
+    lede: `Три пространства и ИИ-лаборатория — ${topics.length} ${plural(topics.length, 'тема', 'темы', 'тем')}: Сетевая лаборатория, Офисная лаборатория, Серверная лаборатория и ИИ-лаборатория. В каждой теме — карточка с параметрами, определение, история, как работает, формулы, графики, фото и видео, разобранный пример, частые ошибки, источники, словарь терминов и проверка в конце. Отмечайте изученное и возвращайтесь к темам через 1, 3 и 7 дней.`,
     points: [
-      `${topics.length} ${plural(topics.length, 'тема', 'темы', 'тем')} по трём пространствам и ИИ-лаборатории`,
       `${totalSources} ${plural(totalSources, 'источник', 'источника', 'источников')}`,
+      `${mediaTopics} ${plural(mediaTopics, 'тема', 'темы', 'тем')} с фото, графиками и видео`,
       `≈ ${totalReading} мин чтения`
     ],
     actionsHtml: '<div class="ex-hero-actions"><a class="btn btn--primary btn--sm" href="/explainers/seti/index.html">Начать с сетей <span aria-hidden="true">→</span></a><a class="btn btn--ghost btn--sm" href="/stands/index.html">Перейти к практике</a></div>'
@@ -309,10 +529,24 @@ function hubPage(topics) {
       <div class="ex-head">
         <div>
           <p class="ex-eyebrow">как устроена теория</p>
-          <h2 class="ex-h2" id="how-title">От мотивации — к проверке</h2>
+          <h2 class="ex-h2" id="how-title">От вопроса — к проверке</h2>
         </div>
       </div>
       <div class="ex-steps-grid">${steps}</div>
+    </div>
+  </section>
+${peopleSection}
+  <section class="ex-section" aria-labelledby="index-title">
+    <div class="hn-wrap">
+      <div class="ex-head">
+        <div>
+          <p class="ex-eyebrow">указатель</p>
+          <h2 class="ex-h2" id="index-title">Все темы по разделам</h2>
+        </div>
+      </div>
+      <nav class="ex-index" aria-label="Указатель тем по направлениям">
+${indexGroups}
+      </nav>
     </div>
   </section>
   <section class="ex-section" aria-labelledby="review-title">
@@ -328,7 +562,7 @@ function hubPage(topics) {
 </main>`;
   return shell({
     title: 'Теория — концепты и объяснения · itsliventsev',
-    description: `Теория по трём пространствам и ИИ-лаборатории: ${topics.length} темы с примерами, разбором ошибок, проверкой и источниками — сети, офис, эксплуатация и ИИ.`,
+    description: `Теория по трём пространствам и ИИ-лаборатории: ${topics.length} темы с фото, графиками, видео, примерами, проверкой и источниками — сети, офис, эксплуатация и ИИ.`,
     bodyClass: 'hn ex-page ex-hub-page ex-tone--steel',
     active: { href: '/explainers/index.html', value: 'page' },
     content

@@ -14,7 +14,7 @@
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/home-v19.css?v=f76da146">
-<link rel="stylesheet" href="/assets/explainers.css?v=7030c81e">
+<link rel="stylesheet" href="/assets/explainers.css?v=2970ee34">
 <link rel="stylesheet" href="/assets/global-search.css?v=50a8cf49">
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/explainers/ops/16-launch.html">
@@ -119,10 +119,9 @@
   <section class="ex-hero ex-tone--plum hn-band--surface" id="top" aria-labelledby="ex-title">
   <div class="hn-wrap">
     <nav class="hn-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/explainers/index.html">Теория</a><span aria-hidden="true">/</span><a href="/explainers/ops/index.html">Серверная лаборатория</a><span aria-hidden="true">/</span><span aria-current="page">Запуск сервиса под ключ</span></nav>
-    <p class="hn-badge"><i aria-hidden="true"></i>теория · Серверная лаборатория · 04 Разобрать</p>
-    <h1 class="ex-title" id="ex-title">Запуск сервиса под ключ — теория</h1>
-    <p class="ex-lede">Запуск сервиса как «сделано» — приёмка, которая даёт потребителю готовый, проверенный сервис.</p>
-    <ul class="ex-hub-points" aria-label="Коротко о разделе"><li>≈ 7 мин чтения</li><li>в программе — 3 ч</li><li>8 источников</li><li>проверено: декабрь 2026</li></ul>
+    <p class="hn-badge"><i aria-hidden="true"></i>теория · Серверная лаборатория</p>
+    <h1 class="ex-title" id="ex-title">Запуск сервиса под ключ</h1>
+    <p class="ex-lede">Запуск под ключ — полная поставка сервиса «как есть клиенту»: инфраструктура + сервис + SLA + документация + обучение + handover + план отката.</p>
   </div>
 </section>
   <section class="ex-section" aria-label="Материал темы">
@@ -130,54 +129,70 @@
       <aside class="ex-toc" id="ex-toc" aria-label="Содержание темы">
         <p class="ex-eyebrow">содержание</p>
         <p class="ex-toc-progress"><span data-ex-progress-label>0%</span> прочитано</p>
-        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#how">Как работает</a><a class="ex-toc-link" href="#formulas">Формулы и числа</a><a class="ex-toc-link" href="#example">Пример с числами</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#people">Ключевые люди и стандарты</a><a class="ex-toc-link" href="#sources">Источники</a><a class="ex-toc-link" href="#practice">Проверка и закрепление</a></nav>
+        <nav class="ex-toc-nav" aria-label="Разделы темы"><a class="ex-toc-link" href="#why">Зачем это нужно</a><a class="ex-toc-link" href="#definition">Определение</a><a class="ex-toc-link" href="#history">История и контекст</a><a class="ex-toc-link" href="#how">Как это работает</a><a class="ex-toc-link" href="#formulas">Формулы и числа</a><a class="ex-toc-link" href="#example">Разобранный пример</a><a class="ex-toc-link" href="#mistakes">Частые ошибки</a><a class="ex-toc-link" href="#people">Ключевые люди и стандарты</a><a class="ex-toc-link" href="#terms">Ключевые термины</a><a class="ex-toc-link" href="#sources">Источники и литература</a><a class="ex-toc-link" href="#practice">Проверка и закрепление</a></nav>
         <a class="ex-toc-top" href="#top">Наверх <span aria-hidden="true">↑</span></a>
         <button class="btn btn--ghost btn--sm ex-read-btn" type="button" data-ex-complete aria-pressed="false">Отметить изученной</button>
       </aside>
       <a class="ex-toc-float" href="#ex-toc">Содержание</a>
       <div class="ex-theory-main">
+<aside class="hn-panel ex-panel ex-infobox" aria-label="Карточка темы">
+  <p class="ex-eyebrow">карточка темы</p>
+  <dl class="ex-factlist"><div class="ex-fact"><dt>Раздел</dt><dd><a href="/explainers/ops/index.html">Серверная лаборатория</a></dd></div><div class="ex-fact"><dt>Этап</dt><dd>фаза 04 · Разобрать</dd></div><div class="ex-fact"><dt>Чтение</dt><dd>≈ 7 мин · в программе 3 ч</dd></div><div class="ex-fact"><dt>Объём</dt><dd>1 104 слов</dd></div><div class="ex-fact"><dt>Источники</dt><dd>8</dd></div><div class="ex-fact"><dt>Проверено</dt><dd>декабрь 2026</dd></div><div class="ex-fact"><dt>Терминов</dt><dd><a href="#terms">5</a></dd></div></dl>
+</aside>
 <section class="hn-panel ex-panel ex-panel--goal" id="why" aria-labelledby="h-why">
-  <h2 class="ex-panel-title" id="h-why">Зачем</h2>
+  <h2 class="ex-panel-title" id="h-why"><span class="ex-panel-num" aria-hidden="true">01</span>Зачем это нужно</h2>
   <div class="ex-prose prose"><p>Запуск сервиса как «сделано» — приёмка, которая даёт потребителю готовый, проверенный сервис.</p></div>
 </section>
-<section class="hn-panel ex-panel" id="definition" aria-labelledby="h-definition">
-  <h2 class="ex-panel-title" id="h-definition">Определение</h2>
+<section class="hn-panel ex-panel ex-panel--definition" id="definition" aria-labelledby="h-definition">
+  <h2 class="ex-panel-title" id="h-definition"><span class="ex-panel-num" aria-hidden="true">02</span>Определение</h2>
   <div class="ex-prose prose"><p>Запуск под ключ — полная поставка сервиса «как есть клиенту»: инфраструктура + сервис + SLA + документация + обучение + handover + план отката. SLA (Service Level Agreement) — соглашение об уровне сервиса; метрики SLA — uptime (99.9% = 43 мин 50 с/месяц), response time, availability, support hours. Criteria of acceptance — функциональные, инфраструктурные, документированные. Post-launch review — постзапусковой анализ.</p>
 <p>Разберём ключевые термины и границы. <strong>Сервис</strong> — это не сервер и не приложение, а результат, который получает потребитель: «внутренний портал», «файловый доступ», «почта». <strong>Каталог услуг</strong> перечисляет сервисы и их владельцев. В <strong>SLA</strong> фиксируются: доступность (uptime), время реакции на обращение (response time), время восстановления (RTO), часы поддержки (support hours), порядок эскалации. Рядом живут <strong>OLA (Operational Level Agreement)</strong> — договорённости между внутренними командами (например, сеть обязуется дать порт за 2 часа) и <strong>UC (Underpinning Contract)</strong> — договор с внешним поставщиком. Для мониторинга этого используют <strong>SLI</strong> (измеряемый показатель) и <strong>SLO</strong> (внутренняя цель); SLA — внешнее обещание с последствиями.</p>
 <p><strong>Критерии приёмки (acceptance criteria)</strong> — проверяемый список условий: функциональные (сценарии пользователя работают), инфраструктурные (резервирование, бэкап, мониторинг), документационные (runbook, схема, контакты). <strong>Runbook</strong> — пошаговая инструкция эксплуатации: как проверить, как перезапустить, что делать при типовых ошибках, кого звать. <strong>Handover</strong> — формальная передача: акт приёмки с подписями, обучение, контакты, план отката. <strong>Post-launch review</strong> — разбор через 1–2 недели после запуска: сколько инцидентов, как сработали SLA/мониторинг, что улучшить. <strong>Гарантийный период</strong> — время после сдачи, когда команда сопровождения ещё может оперативно обратиться к проектной команде.</p></div>
 </section>
+<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
+  <h2 class="ex-panel-title" id="h-history"><span class="ex-panel-num" aria-hidden="true">03</span>История и контекст</h2>
+  <div class="ex-prose prose"><p>Понятие уровня обслуживания появилось в телекоммуникациях и ИТ-аутсорсинге в конце <span class="ex-mark">1980</span>-х: заказчику нужно было не «железо», а измеримое обещание — доступность, время реакции, окно поддержки. Примерно тогда же в ITIL (конец <span class="ex-mark">1980</span>-х, CCTA) появилось управление уровнем сервиса (Service Level Management): согласовать требования с потребителем, зафиксировать их в SLA, измерять и регулярно пересматривать. В ITIL 4 (<span class="ex-mark">2019</span>) эту роль выполняет практика «управление уровнем сервиса», а вместе с ней — управление каталогом услуг и приёмка сервисов.</p>
+<p>Практика «запуска под ключ» (сервис как готовый продукт) выросла из двух традиций. Первая — эксплуатационная: ещё на мейнфреймах в <span class="ex-mark">1960</span>-е годы операции выполнялись по <strong>runbook</strong> — подробным инструкциям, чтобы смена могла повторить шаги без автора. Вторая — проектная и процессная: передача результата заказчику (handover) с актом приёмки, критериями и обучением. В IT-индустрии это оформилось в «приёмку сервиса» (service acceptance), где кроме технической работы есть документация, план отката, обучение пользователей и пост-запусковой разбор (post-launch review).</p>
+<p>Проблема, которую решает «запуск под ключ» в Серверной лаборатории: сервис считается сделанным не тогда, когда «админ говорит, что работает», а когда потребитель может им пользоваться, знает, как получить помощь, а команда готова его поддерживать и знает, что делать при сбое. Это разница между «работает у меня на ноутбуке» и «работает как услуга».</p></div>
+  <div class="ex-timeline-wrap">
+  <h3 class="ex-subhead ex-inline-head">Хронология</h3>
+  <ol class="ex-timeline"><li><span class="ex-timeline-year">1980</span><span class="ex-timeline-text">Понятие уровня обслуживания появилось в телекоммуникациях и ИТ-аутсорсинге в конце 1980 -х: заказчику нужно было не «железо», а измеримое…</span></li><li><span class="ex-timeline-year">2019</span><span class="ex-timeline-text">В ITIL 4 (2019) эту роль выполняет практика «управление уровнем сервиса», а вместе с ней — управление каталогом услуг и приёмка сервисов.</span></li><li><span class="ex-timeline-year">1960</span><span class="ex-timeline-text">Первая — эксплуатационная: ещё на мейнфреймах в 1960 -е годы операции выполнялись по runbook — подробным инструкциям, чтобы смена могла…</span></li></ol>
+</div>
+</section>
 <section class="hn-panel ex-panel" id="how" aria-labelledby="h-how">
-  <h2 class="ex-panel-title" id="h-how">Как работает</h2>
+  <h2 class="ex-panel-title" id="h-how"><span class="ex-panel-num" aria-hidden="true">04</span>Как это работает</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li><strong>Бриф заказчика → план запуска → 6 фаз: бриф → инфраструктура → сервис → тесты → документация → handover</strong>. Для каждой фазы — критерий выхода (definition of done), иначе легко застрять в «почти готово».</li><li><strong>Функциональные тесты — проверка сценариев пользователя</strong>: smoke (система поднялась), функциональные (все пользовательские сценарии, включая негативные — неверный пароль, нехватка прав), нагрузочные (пиковая нагрузка), проверка восстановления (бэкап → откат), отказоустойчивость (выключили узел). Целевой ориентир — ≥95% покрытия функциональных тестов, для критичных сервисов — 100%.</li><li><strong>Документация — чеклист, runbook, SLA</strong>: схема сервиса (из CMDB), инструкция по проверке (<code>curl /health</code>, метрики), типовые операции (рестарт, обновление, бэкап), аварийные сценарии (кто звонит, что делает), контакты и матрица эскалации.</li><li><strong>Обучение конечного пользователя — demo</strong>: демонстрация, короткая инструкция (1–2 страницы), ответы на вопросы; обучение считается завершённым, когда пользователь сам выполняет ключевой сценарий. Для внутренних служб поддержки — обучение первому уровню (как диагностировать и когда эскалировать).</li><li><strong>Handover — акт приёмки, подписи, план отката</strong>: фиксация состава сервиса, SLA, ответственных, даты конца гарантийного периода, номера договоров (OLA/UC), порядка эскалации.</li><li><strong>Post-launch review — 14 дней после сдачи, анализ инцидентов</strong>: метрики (фактический uptime, время реакции, число обращений), обратная связь пользователей, список улучшений; решение — принять, принять с замечаниями или откатить.</li><li><strong>Мониторинг и бэкап включены до сдачи</strong>: сервис без алертов и резервных копий нельзя считать запущенным (см. Работы 11 и 12).</li></ol>
 <p>Поясняющий пример: сервис «База данных внутренних WG». Инфраструктура готова (сервер, диск, бэкап). Функциональные тесты: 10 из 10. При приёмке выясняется, что мониторинг не шлёт алерты на заполнение диска — это «инфраструктурный» критерий, без него акт не подписывается. Такой формальный, но полезный отказ от приёмки — главная ценность процесса.</p></div>
 </section>
 <section class="hn-panel ex-panel" id="formulas" aria-labelledby="h-formulas">
-  <h2 class="ex-panel-title" id="h-formulas">Формулы и числа</h2>
+  <h2 class="ex-panel-title" id="h-formulas"><span class="ex-panel-num" aria-hidden="true">05</span>Формулы и числа</h2>
   <div class="ex-prose prose"><ul class="ex-list"><li>SLA uptime 99.9% = 43 мин 50 с/месяц = 8 ч 45 мин 57 с/год</li><li>Фактор приёмки ≥95% покрытия функциональных тестов</li><li>Пост-запусковой период (hypercare): 14 дней; PIR/уроки — в течение 5 рабочих дней</li><li>Время реакции: P1 — 15–30 мин, P2 — 2 ч, P3 — 1 рабочий день (ориентир; фиксируется в SLA)</li><li>Простой 99.99% = 4 мин 23 с/месяц, 52 мин 36 с/год</li></ul></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--example" id="example" aria-labelledby="h-example">
-  <h2 class="ex-panel-title" id="h-example">Пример с числами</h2>
+  <h2 class="ex-panel-title" id="h-example"><span class="ex-panel-num" aria-hidden="true">06</span>Разобранный пример</h2>
   <div class="ex-prose prose"><p>Сервис «База данных внутренних WG». План запуска в 6 фаз, 2 недели. Функционал: 10 тестов из 10 (100%). SLA 99.9% зафиксировано в 30-дневном окне. Документация: 12 страниц runbook + SLA. Handover-акт подписан клиентом. Обучение: 8 сотрудников, 4×2 ч. Post-launch: 2 инцидента (зафиксированы), 0 в критичных. Результат: сервис принят, handover выполнен.</p></div>
 </section>
 <section class="hn-panel ex-panel ex-panel--warning" id="mistakes" aria-labelledby="h-mistakes">
-  <h2 class="ex-panel-title" id="h-mistakes">Частые ошибки</h2>
+  <h2 class="ex-panel-title" id="h-mistakes"><span class="ex-panel-num" aria-hidden="true">07</span>Частые ошибки</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li>Сдача без проверки — «если работает»</li><li>Нет документации — новый пользователь не знает, как запустить</li><li>Нет плана отката — поломка в первый же день</li><li>Нет обучения — замена потом занимает ~2 дня</li><li>SLA без мониторинга — невозможно доказать выполнение</li></ol>
 <p>Дополнение: 6. приёмка без теста восстановления из бэкапа (бэкап есть, а восстановить не проверили); 7. SLA включает дни, когда нет поддержки — тогда «доступность» нечестная; 8. нет владельца сервиса — не у кого спросить и некому позвонить.</p></div>
 </section>
-<section class="hn-panel ex-panel" id="history" aria-labelledby="h-history">
-  <h2 class="ex-panel-title" id="h-history">История и контекст</h2>
-  <div class="ex-prose prose"><p>Понятие уровня обслуживания появилось в телекоммуникациях и ИТ-аутсорсинге в конце <span class="ex-mark">1980</span>-х: заказчику нужно было не «железо», а измеримое обещание — доступность, время реакции, окно поддержки. Примерно тогда же в ITIL (конец <span class="ex-mark">1980</span>-х, CCTA) появилось управление уровнем сервиса (Service Level Management): согласовать требования с потребителем, зафиксировать их в SLA, измерять и регулярно пересматривать. В ITIL 4 (<span class="ex-mark">2019</span>) эту роль выполняет практика «управление уровнем сервиса», а вместе с ней — управление каталогом услуг и приёмка сервисов.</p>
-<p>Практика «запуска под ключ» (сервис как готовый продукт) выросла из двух традиций. Первая — эксплуатационная: ещё на мейнфреймах в <span class="ex-mark">1960</span>-е годы операции выполнялись по <strong>runbook</strong> — подробным инструкциям, чтобы смена могла повторить шаги без автора. Вторая — проектная и процессная: передача результата заказчику (handover) с актом приёмки, критериями и обучением. В IT-индустрии это оформилось в «приёмку сервиса» (service acceptance), где кроме технической работы есть документация, план отката, обучение пользователей и пост-запусковой разбор (post-launch review).</p>
-<p>Проблема, которую решает «запуск под ключ» в Серверной лаборатории: сервис считается сделанным не тогда, когда «админ говорит, что работает», а когда потребитель может им пользоваться, знает, как получить помощь, а команда готова его поддерживать и знает, что делать при сбое. Это разница между «работает у меня на ноутбуке» и «работает как услуга».</p></div>
-</section>
 <section class="hn-panel ex-panel" id="people" aria-labelledby="h-people">
-  <h2 class="ex-panel-title" id="h-people">Ключевые люди и стандарты</h2>
+  <h2 class="ex-panel-title" id="h-people"><span class="ex-panel-num" aria-hidden="true">08</span>Ключевые люди и стандарты</h2>
   <div class="ex-prose prose"><ul class="ex-list"><li>CCTA / ITIL (конец <span class="ex-mark">1980</span>-х; ITIL v3 — <span class="ex-mark">2007</span>; ITIL 4 — <span class="ex-mark">2019</span>) — управление уровнем сервиса и приёмка сервисов; <span class="ex-mark">ISO/IEC 20000-1:2018</span> — стандарт управления ИТ-услугами.</li><li>Axelos (с <span class="ex-mark">2021</span> года — PeopleCert) — издатель ITIL; практические руководства по SLA/SLO.</li><li>ITU-T E.800 (<span class="ex-mark">1984</span> и последующие редакции) — терминология надёжности и доступности услуг; Google SRE (<span class="ex-mark">2016</span>) — SLI/SLO и «бюджет ошибок».</li><li>Runbook как практика эксплуатации — мейнфреймы <span class="ex-mark">1960</span>-х; облачные и DevOps-команды сделали runbook частью сервисной документации (SRE, Atlassian).</li></ul></div>
 </section>
+<section class="hn-panel ex-panel ex-terms" id="terms" aria-labelledby="h-terms">
+  <h2 class="ex-panel-title" id="h-terms">Ключевые термины</h2>
+  <dl class="ex-terms-list"><div class="ex-term"><dt>SLA</dt><dd>соглашение об уровне сервиса — 99.9% uptime, часы поддержки</dd></div><div class="ex-term"><dt>SLI/SLO</dt><dd>показатель / внутренняя цель — дашборд мониторинга</dd></div><div class="ex-term"><dt>Runbook</dt><dd>инструкция эксплуатации — есть у сопровождения</dd></div><div class="ex-term"><dt>Handover</dt><dd>передача сервиса — подписанный акт</dd></div><div class="ex-term"><dt>Post-launch review</dt><dd>разбор после запуска — через 14 дней, отчёт</dd></div></dl>
+</section>
 <section class="hn-panel ex-panel ex-panel--sources" id="sources" aria-labelledby="h-sources">
-  <h2 class="ex-panel-title" id="h-sources">Источники</h2>
+  <h2 class="ex-panel-title" id="h-sources"><span class="ex-panel-num" aria-hidden="true">09</span>Источники и литература</h2>
   <div class="ex-prose prose"><ol class="ex-list ex-list--num"><li><a href="https://mwi.me/marketing-guides/sla-podderzhka" target="_blank" rel="noopener noreferrer">mwi.me — SLA поддержка</a></li><li><a href="https://surf.ru/sla-podderzhka" target="_blank" rel="noopener noreferrer">surf.ru — SLA</a></li><li><a href="https://shootnick.ru/uptime" target="_blank" rel="noopener noreferrer">shootnick.ru/uptime — uptime math</a></li><li><a href="https://jecheck.io/templates/quality-control" target="_blank" rel="noopener noreferrer">jecheck.io — чеклисты приёмки</a></li><li><a href="https://en.wikipedia.org/wiki/ITIL" target="_blank" rel="noopener noreferrer">Википедия — ITIL</a></li><li><a href="https://en.wikipedia.org/wiki/Service-level_agreement" target="_blank" rel="noopener noreferrer">Википедия — Service-level agreement</a></li><li><a href="https://sre.google/workbook/implementing-slos/" target="_blank" rel="noopener noreferrer">Google SRE Workbook — Implementing SLOs</a></li><li><a href="https://en.wikipedia.org/wiki/ITIL" target="_blank" rel="noopener noreferrer">Википедия — ITIL</a></li></ol></div>
 </section>
+<nav class="ex-seealso" aria-label="См. также">
+  <h2 class="ex-seealso-title">См. также</h2>
+  <ul class="ex-seealso-list"><li><a href="/explainers/ops/15-zmashhenija.html"><span class="ex-seealso-num">15</span>Безопасность и управление изменениями</a></li><li><a href="/explainers/ops/14-diagnostika.html"><span class="ex-seealso-num">14</span>Диагностика сети · парный инцидент</a></li></ul>
+</nav>
 <section class="hn-panel ex-panel ex-practice" id="practice" aria-labelledby="h-practice">
   <p class="ex-eyebrow">закрепление</p>
   <h2 class="ex-panel-title" id="h-practice">Проверка и закрепление</h2>

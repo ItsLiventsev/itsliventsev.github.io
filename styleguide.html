@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="/assets/home-v19.css?v=f76da146">
 <link rel="stylesheet" href="/assets/global-search.css?v=50a8cf49">
 <link rel="stylesheet" href="/assets/ui-kit.css?v=af3ddd99">
-<link rel="stylesheet" href="/assets/ui-components.css?v=c7e62589">
+<link rel="stylesheet" href="/assets/ui-components.css?v=ca8ad11c">
 <link rel="canonical" href="https://itsliventsev.github.io/styleguide.html">
 </head>
 <body class="hn component-catalog" data-section="dev" data-page-id="styleguide">
@@ -275,6 +275,40 @@
           <button class="btn btn--ghost" type="button" data-toast-demo data-toast-text="Пример уведомления">Показать тост</button>
         </div>
         <div class="toast-region" data-toast-region role="region" aria-label="Уведомления" aria-live="polite"></div>
+      </div>
+
+      <div class="hn-panel" role="group" aria-label="Примитивы coss ui: kbd, spinner, статусы, alert, empty">
+        <p class="section-label">.kbd · .kbd-group · .spinner · загрузка кнопки</p>
+        <div class="hn-chips">
+          <kbd class="kbd">K</kbd>
+          <span class="kbd-group"><kbd class="kbd">Ctrl</kbd><kbd class="kbd">K</kbd></span>
+          <button class="btn btn--secondary" type="button">Поиск <span class="kbd-group"><kbd class="kbd">Ctrl</kbd><kbd class="kbd">K</kbd></span></button>
+          <span class="spinner" role="status" aria-label="Загрузка"></span>
+          <button class="btn btn--secondary" type="button" aria-busy="true">Сохранение…</button>
+          <button class="btn btn--primary" type="button" aria-busy="true">Отправка…</button>
+        </div>
+        <p class="hn-lede">Клавиши и спиннер перенесены из coss ui без React: состояния <code>aria-busy</code> и <code>role="status"</code>, цель кнопки — 44 px.</p>
+        <p class="section-label">.badge — статусные варианты</p>
+        <div class="hn-chips">
+          <span class="badge">обычный</span>
+          <span class="badge badge--ok">готово</span>
+          <span class="badge badge--warn">внимание</span>
+          <span class="badge badge--bad">ошибка</span>
+          <span class="badge badge--info">справка</span>
+          <span class="badge badge--outline">контур</span>
+        </div>
+        <p class="section-label">.alert — оповещения</p>
+        <div class="alert alert--info"><p class="alert__title">Справка</p><p class="alert__desc">Заголовок и пояснение собраны в одном блоке.</p></div>
+        <div class="alert alert--ok"><p class="alert__title">Готово</p><p class="alert__desc">Проверка прошла без ошибок.</p></div>
+        <div class="alert alert--warn"><p class="alert__title">Внимание</p><p class="alert__desc">Проверьте параметры перед запуском.</p></div>
+        <div class="alert alert--bad"><p class="alert__title">Ошибка</p><p class="alert__desc">Адрес недоступен — исправьте и повторите.</p></div>
+        <p class="section-label">.empty — пустое состояние</p>
+        <div class="empty">
+          <span class="empty__icon" aria-hidden="true"><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg></span>
+          <p class="empty__title">Ничего не найдено</p>
+          <p class="empty__desc">Измените запрос или сбросьте фильтр — поиск идёт по всем разделам.</p>
+          <div class="empty__actions"><button class="btn btn--secondary btn--sm" type="button">Сбросить фильтр</button></div>
+        </div>
       </div>
     </div>
   </section>
