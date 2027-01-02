@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://itsliventsev.github.io; font-src 'self'; connect-src 'self' https://api.github.com https://github.com https://raw.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffffff">
+<meta name="color-scheme" content="light dark">
+<script src="/assets/theme-init.js?v=63352282"></script>
+<title>itsnotes — заметки, доски и рисунки от руки офлайн</title>
+<meta name="description" content="Заметки, доски и рисунки от руки в одном офлайн-приложении. Открытые .md-файлы, база данных, канвас. Работает без интернета и регистрации.">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/home-v19.css?v=33642bd1">
+<link rel="stylesheet" href="/assets/global-search.css?v=50a8cf49">
+  <style>
+:root{
+  color-scheme:light;
+  --bg:#ffffff;
+  --sunk:#f2f5f6;
+  --ink:#161616;
+  --ink-2:#3a3a3a;
+  --muted:#5d6468;
+  --line:#e2e7e9;
+  --line-2:#c9d2d6;
+  --accent:#2f5b74;
+  --accent-soft:#e1ecf1;
+  --font:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  --max:1120px;
+  --radius:14px;
+  --radius-sm:10px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+:where(h1,h2,h3,p,ul,ol,figure,dl,dt,dd){margin:0}
+:where(ul,ol){padding:0;list-style:none}
+:where(img,svg){display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
+::selection{background:var(--ink);color:#fff}
+code{font-family:var(--mono);font-size:.9em;background:var(--sunk);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
+.wrap{width:min(calc(100% - 32px),var(--max));margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;z-index:10;display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:10px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;text-decoration:none}
+.skip:focus{left:16px;top:12px}
+.brand{font-size:14px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.brand sup{font-size:.62em;margin-right:1px;vertical-align:super}
+.kicker{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 10px;border-radius:8px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:600;letter-spacing:.02em;line-height:1.25}
+.kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.hero{padding:clamp(44px,7vw,88px) 0 clamp(38px,5vw,64px)}
+.hero .brand{margin-bottom:28px}
+.hero h1{margin-top:16px;max-width:980px;font-size:clamp(2rem,1.25rem + 2.8vw,3.55rem);line-height:1.06;letter-spacing:-.035em;font-weight:700;text-wrap:balance}
+.lede{margin-top:16px;max-width:68ch;color:var(--muted);font-size:clamp(1.02rem,.98rem + .35vw,1.18rem);line-height:1.55}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 22px;border:1px solid transparent;border-radius:var(--radius-sm);font:inherit;font-size:1rem;font-weight:600;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer;transition:background-color .16s ease,color .16s ease,border-color .16s ease}
+.btn--primary{background:var(--accent);color:#fff}
+.btn--primary:hover{background:var(--ink)}
+.btn--secondary{background:#fff;border-color:var(--line-2);color:var(--ink)}
+.btn--secondary:hover{border-color:var(--ink);background:var(--sunk)}
+.microproof{font-size:.9rem;color:var(--muted)}
+.section{padding:clamp(44px,7vw,84px) 0;border-top:1px solid var(--line)}
+.section--sunk{background:var(--sunk)}
+.head{max-width:780px;margin-bottom:clamp(24px,4vw,40px)}
+h2{margin-top:14px;font-size:clamp(1.65rem,1.25rem + 1.7vw,2.5rem);line-height:1.08;letter-spacing:-.03em;font-weight:700;text-wrap:balance}
+.head .lede{margin-top:12px}
+h3{font-size:1.15rem;line-height:1.3;letter-spacing:-.01em;font-weight:700}
+.compare{display:grid;gap:16px}
+.panel{border:1px solid var(--line-2);border-radius:var(--radius);padding:clamp(20px,3vw,28px);background:#fff}
+.panel--accent{border-color:var(--accent)}
+.tag{display:inline-block;margin-bottom:12px;padding:4px 9px;border:1px solid var(--line-2);border-radius:6px;color:var(--muted);font-size:.78rem;font-weight:600;letter-spacing:.02em;line-height:1.3}
+.tag--accent{border-color:var(--accent);background:var(--accent);color:#fff}
+.list{display:grid;gap:9px;margin-top:14px;color:var(--ink-2);font-size:.98rem}
+.list li{position:relative;padding-left:22px}
+.list li::before{position:absolute;left:0;top:0;font-family:var(--mono);font-weight:600}
+.list--minus li::before{content:"—";color:var(--muted)}
+.list--check li::before{content:"✓";color:var(--accent)}
+.how-grid{display:grid;gap:28px}
+.steps{display:grid}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:18px 0;border-top:1px solid var(--line)}
+.step:first-child{border-top:0;padding-top:0}
+.step__num{padding-top:3px;font-family:var(--mono);font-size:.8rem;font-weight:600;letter-spacing:.04em;color:var(--accent)}
+.step h3{margin-bottom:4px}
+.step p{color:var(--muted);font-size:.97rem}
+.ui{margin:0;overflow:hidden;border:1px solid var(--line-2);border-radius:var(--radius);background:#fff}
+.ui__bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--sunk);font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.ui__dots{letter-spacing:.16em}
+.ui__body{display:grid;gap:14px;padding:18px}
+.ui__page{display:grid;gap:7px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.ui__crumb{font-family:var(--mono);font-size:.7rem;color:var(--muted)}
+.ui__page b{font-size:.95rem}
+.ui__line{display:block;height:6px;border-radius:3px;background:var(--line)}
+.ui__line--short{width:62%}
+.ui__menu{display:grid;gap:0;border:1px solid var(--line-2);border-radius:10px;overflow:hidden}
+.ui__menu-title{padding:7px 10px;background:var(--sunk);font-size:.7rem;font-weight:600;color:var(--muted)}
+.ui__menu span{padding:7px 10px;border-top:1px solid var(--line);font-family:var(--mono);font-size:.76rem;color:var(--ink-2)}
+.ui__menu span:first-of-type{background:var(--accent-soft);color:var(--ink);font-weight:600}
+.ui figcaption{padding:10px 14px;border-top:1px solid var(--line);font-size:.8rem;line-height:1.45;color:var(--muted)}
+.invariant{margin-top:22px;padding:14px 16px;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;background:var(--accent-soft);color:var(--ink-2);font-size:.95rem}
+.benefits{display:grid;gap:28px 24px}
+.benefit{padding-top:14px;border-top:2px solid var(--accent)}
+.benefit h3{margin-bottom:6px}
+.benefit p{color:var(--muted);font-size:.96rem}
+.stats{display:grid;gap:16px}
+.stat{padding:20px;border:1px solid var(--line-2);border-radius:var(--radius);background:#fff}
+.stat strong{display:block;font-size:clamp(2.2rem,1.6rem + 2vw,3.2rem);line-height:1;letter-spacing:-.04em;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:8px;font-size:.92rem;line-height:1.4;color:var(--muted)}
+.proof-note{max-width:76ch;margin-top:20px;color:var(--ink-2);font-size:.95rem}
+.faq{display:grid;max-width:860px;border-top:1px solid var(--line-2)}
+.faq details{border-bottom:1px solid var(--line-2)}
+.faq summary{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:18px 0;font-size:1.02rem;font-weight:600;line-height:1.4;list-style:none;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;font-family:var(--mono);font-size:1.15rem;line-height:1.2;color:var(--accent)}
+.faq details[open] summary::after{content:"−"}
+.answer{max-width:76ch;padding:0 32px 20px 0;color:var(--muted);font-size:.97rem;line-height:1.6}
+.final{padding:clamp(56px,8vw,104px) 0;border-top:1px solid var(--line);background:var(--accent-soft)}
+.final-inner{max-width:760px}
+.final p{max-width:62ch;margin-top:12px;color:var(--ink-2);font-size:1.05rem}
+.final .btn{margin-top:24px}
+.final small{display:block;margin-top:12px;font-size:.86rem;color:var(--muted)}
+.foot{padding:24px 0;border-top:1px solid var(--line)}
+.foot-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font-size:.85rem;color:var(--muted)}
+.foot a{text-decoration:underline;text-underline-offset:3px}
+@media (min-width:720px){
+  .wrap{width:min(calc(100% - 80px),var(--max))}
+  .compare{grid-template-columns:1fr 1fr}
+  .benefits{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
+  .ui__body{grid-template-columns:1fr 1fr;align-items:start}
+  .ui__page{border-bottom:0;padding-bottom:0;padding-right:14px;border-right:1px solid var(--line)}
+}
+@media (min-width:900px){
+  .how-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:start}
+}
+@media (min-width:980px){
+  .benefits{grid-template-columns:repeat(3,1fr)}
+  .stats{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:480px){
+  .hero .btn--primary,.final .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+</style>
+  <!-- SEO:AUTO:START -->
+  <link rel="canonical" href="https://itsliventsev.github.io/notes/index.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
+  <link rel="apple-touch-icon" href="https://itsliventsev.github.io/assets/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="itsliventsev">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="itsnotes — заметки, доски и рисунки от руки офлайн">
+  <meta property="og:description" content="Заметки, доски и рисунки от руки в одном офлайн-приложении. Открытые .md-файлы, база данных, канвас. Работает без интернета и регистрации.">
+  <meta property="og:url" content="https://itsliventsev.github.io/notes/index.html">
+  <meta property="og:image" content="https://itsliventsev.github.io/assets/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="itsnotes — заметки, доски и рисунки от руки офлайн">
+  <meta name="twitter:description" content="Заметки, доски и рисунки от руки в одном офлайн-приложении. Открытые .md-файлы, база данных, канвас. Работает без интернета и регистрации.">
+  <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"itsnotes — заметки, доски и рисунки от руки офлайн","description":"Заметки, доски и рисунки от руки в одном офлайн-приложении. Открытые .md-файлы, база данных, канвас. Работает без интернета и регистрации.","url":"https://itsliventsev.github.io/notes/index.html","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"itsliventsev","url":"https://itsliventsev.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"notes","item":"https://itsliventsev.github.io/notes.html"},{"@type":"ListItem","position":3,"name":"itsnotes — заметки, доски и рисунки от руки офлайн","item":"https://itsliventsev.github.io/notes/index.html"}]}</script>
+  <!-- SEO:AUTO:END -->
+</head>
+<body class="hn" data-section="about" data-page-id="notes">
+<a class="hn-skip" href="#content">перейти к содержанию</a>
+
+<header class="hn-header" data-hn-header>
+  <div class="hn-wrap hn-header-inner">
+        <div class="hn-brand-wrap">
+      <a class="hn-iconbtn hn-home" href="/" aria-label="Главная" title="Главная"><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#home"></use></svg></a>
+      <a class="hn-brand" href="/" aria-label="itsliventsev — на главную"><span class="hn-brand-logo">itsliventsev</span></a>
+      <button type="button" class="site-search-open" data-site-search-open aria-keyshortcuts="Control+K Meta+K" aria-expanded="false" title="Поиск по сайту (Ctrl+K)"><svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span class="site-search-open-label">Поиск</span><kbd class="site-search-open-kbd">Ctrl K</kbd></button>
+    </div>
+    <nav class="hn-nav" aria-label="Разделы сайта">
+      <a href="/stands/index.html">Практика</a>
+      <a href="/explainers/index.html">Теория</a>
+      <a href="/articles.html">Материалы</a>
+      <a href="/projects.html">Проекты</a>
+      <a href="/feed.html">Лента</a>
+    </nav>
+    <div class="hn-header-actions">
+      <div class="hn-about-wrap">
+      <button class="btn btn--ghost btn--sm" type="button" data-hn-brand-menu aria-expanded="false" aria-controls="hn-brand-panel" aria-haspopup="true">О платформе<svg class="hn-icon hn-brand-caret" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron-down"></use></svg></button>
+      <div class="hn-brand-panel" id="hn-brand-panel" data-hn-brand-panel hidden>
+      <p class="hn-brand-panel-caption">о платформе</p>
+      <a class="hn-brand-card" href="/formulyar/">
+      <span class="hn-brand-card-logo"><i class="hn-brand-its">its</i><b>formulyar</b></span>
+      <span class="hn-brand-card-desc">Документы практики в одном HTML-файле — офлайн, без регистрации.</span>
+      </a>
+      <a class="hn-brand-card hn-brand-card--notes" href="/notes/">
+      <span class="hn-brand-card-logo"><i class="hn-brand-its">its</i><b>notes</b></span>
+      <span class="hn-brand-card-desc">Заметки, доски и рисунки от руки — офлайн, в открытых .md-файлах.</span>
+      </a>
+      <nav class="hn-brand-links" aria-label="О платформе">
+      <a href="/stands/methodology.html">Как учиться</a>
+      <a href="/about.html">О себе</a>
+      <a href="/teachers.html">Преподавателям</a>
+      <a href="/faq.html">Вопросы и ответы</a>
+      <a href="/archive.html">Архив</a>
+      <a href="/sitemap.html">Карта сайта</a>
+      </nav>
+      </div>
+      </div>
+      <a class="btn btn--primary btn--sm hn-header-cta hn-tone--ink" href="https://itsliventsev.github.io/edu_practice/">Открыть приложение</a>
+      <button class="hn-iconbtn hn-theme" type="button" data-hn-theme aria-pressed="false" aria-label="Включить тёмную тему">
+      <svg class="hn-icon hn-icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#moon"></use></svg>
+      <svg class="hn-icon hn-icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>
+      </button>
+      <button class="hn-iconbtn hn-menu-btn" type="button" data-hn-menu-open aria-expanded="false" aria-controls="hn-mobile" aria-label="Открыть меню">
+      <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#menu"></use></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="hn-mobile" id="hn-mobile" data-hn-mobile aria-label="Разделы сайта" hidden>
+    <button type="button" class="site-search-open hn-mobile-search" data-site-search-open><svg class="site-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg><span class="site-search-open-label">Поиск по сайту</span></button>
+    <div class="hn-mobile-group" role="group" aria-label="Учиться">
+      <p class="hn-mobile-group-title">Учиться</p>
+      <a href="/stands/index.html">Практика <span aria-hidden="true">→</span></a>
+      <a href="/explainers/index.html">Теория <span aria-hidden="true">→</span></a>
+      <a href="/stands/glossary.html">Словарь <span aria-hidden="true">→</span></a>
+      <a href="/stands/methodology.html">Как учиться <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hn-mobile-group" role="group" aria-label="Библиотека">
+      <p class="hn-mobile-group-title">Библиотека</p>
+      <a href="/articles.html">Материалы <span aria-hidden="true">→</span></a>
+      <a href="/archive.html">Архив <span aria-hidden="true">→</span></a>
+      <a href="/feed.html">Лента <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hn-mobile-group" role="group" aria-label="Ещё">
+      <p class="hn-mobile-group-title">Ещё</p>
+      <a href="/projects.html">Проекты <span aria-hidden="true">→</span></a>
+      <a href="/teachers.html">Преподавателям <span aria-hidden="true">→</span></a>
+      <a href="/about.html">О себе <span aria-hidden="true">→</span></a>
+      <a href="/faq.html">Вопросы и ответы <span aria-hidden="true">→</span></a>
+      <a href="/sitemap.html">Карта сайта <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
+      <a href="/formulyar/">itsformulyar</a>
+      <a href="/notes/">itsnotes</a>
+    </div>
+    <a class="btn btn--primary hn-mobile-cta" href="/stands/index.html#universes">Начать учиться</a>
+  </nav>
+
+    <noscript><nav class="hn-noscript-nav" aria-label="Разделы сайта без JavaScript"><a href="/stands/index.html">Практика</a> · <a href="/explainers/index.html">Теория</a> · <a href="/articles.html">Материалы</a> · <a href="/projects.html">Проекты</a> · <a href="/feed.html">Лента</a> · <a href="/sitemap.html">Карта сайта</a></nav></noscript></header>
+
+<main id="content">
+
+<section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="brand"><sup>its</sup>notes</p>
+      <p class="kicker">Заметки · доски · база данных</p>
+      <h1 id="hero-title">Заметки, доски и рисунки от руки — в одном офлайн-приложении</h1>
+      <p class="lede">Данные — открытые <code>.md</code>-файлы. Работает без интернета и регистрации.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="https://github.com/ItsLiventsev/workspace/releases/download/v0.1.0/itsnotes.html">Скачать HTML</a>
+        <span class="microproof">34 пункта /-меню · 3 слоя канваса · 2529 тестов · 0 серверов</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sunk" id="problem" aria-labelledby="problem-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">01 · зачем это нужно</p>
+        <h2 id="problem-title">Заметки, доски, таблицы и рисунки — в одном месте</h2>
+        <p class="lede">Обычно заметки живут в одном приложении, доска — в другом, таблица — в третьем, а рисунок от руки — в четвёртом. itsnotes собирает всё в одном окне и хранит данные в открытых файлах.</p>
+      </div>
+      <div class="compare">
+        <article class="panel">
+          <p class="tag">вручную</p>
+          <h3>Всё в разных приложениях</h3>
+          <ul class="list list--minus">
+            <li>Заметки — в одном приложении, доски — в другом, таблицы — в третьем, рисунок — в четвёртом.</li>
+            <li>Текст лежит в закрытом формате: без интернета к нему не добраться.</li>
+            <li>Рисунок от руки нельзя положить в заметку рядом с текстом и таблицей.</li>
+            <li>Синхронизация зависит от чужого облака и его условий.</li>
+          </ul>
+        </article>
+        <article class="panel panel--accent">
+          <p class="tag tag--accent">с itsnotes</p>
+          <h3>Одно приложение и открытые файлы</h3>
+          <ul class="list list--check">
+            <li>Заметки, база данных, канвас, карточки и ИИ-помощник — в одном окне.</li>
+            <li>Каждая страница — обычный <code>.md</code> с frontmatter; скетчи — JSON, вложения — в <code>assets/</code>.</li>
+            <li>Работает офлайн: без серверов, аккаунтов и внешних CDN.</li>
+            <li>Синхронизация — папка на диске или WebDAV; при конфликте приложение спросит и сохранит конфликт-копию.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">02 · как работает</p>
+        <h2 id="how-title">Четыре шага — от заметки до синхронизации</h2>
+        <p class="lede">Заметки → доски → база → синхронизация. Всё в одном HTML-файле: открывается в браузере, Electron и Android. Без серверов и регистрации.</p>
+      </div>
+      <div class="how-grid">
+        <ol class="steps">
+          <li class="step">
+            <span class="step__num" aria-hidden="true">01</span>
+            <div>
+              <h3>Пишите</h3>
+              <p>Блочный редактор: заголовки, списки, задачи, таблицы, код, формулы LaTeX, Mermaid, вложенные документы, теги и комментарии. <code>/</code>-меню — 34 пункта.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">02</span>
+            <div>
+              <h3>Рисуйте</h3>
+              <p>Перо, маркер, фигуры, стикеры и текст. Три слоя, фон-сетка, выделение рамкой и экспорт PNG/SVG. Отдельные страницы-доски на весь экран.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">03</span>
+            <div>
+              <h3>Связывайте</h3>
+              <p>База данных с представлениями таблица, доска, список, галерея, календарь и диаграмма. Связи relation, lookup, formula и формы.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">04</span>
+            <div>
+              <h3>Синхронизируйте</h3>
+              <p>Папка-vault на диске в Electron или WebDAV (например, Яндекс.Диск). Pull/push с <code>If-Match</code>; при конфликте — вопрос и конфликт-копия.</p>
+            </div>
+          </li>
+        </ol>
+
+        <figure class="ui">
+          <div class="ui__bar"><span>itsnotes</span><span class="ui__dots" aria-hidden="true">• • •</span></div>
+          <div class="ui__body" role="img" aria-label="Фрагмент интерфейса itsnotes: открытая страница заметки «План на неделю» и меню вставки блоков, где выбрана таблица">
+            <div class="ui__page">
+              <span class="ui__crumb">Проекты / План</span>
+              <b>План на неделю</b>
+              <span class="ui__line"></span>
+              <span class="ui__line ui__line--short"></span>
+            </div>
+            <div class="ui__menu">
+              <p class="ui__menu-title">Вставить блок</p>
+              <span>Таблица</span>
+              <span>Код</span>
+              <span>LaTeX</span>
+              <span>Mermaid</span>
+              <span>Канвас</span>
+              <span>База данных</span>
+            </div>
+          </div>
+          <figcaption>Фрагмент интерфейса: блочный редактор и <code>/</code>-меню на 34 пункта.</figcaption>
+        </figure>
+      </div>
+      <p class="invariant"><strong>Ключевой инвариант:</strong> один HTML-файл, <code>.md</code> — источник истины, 0 серверов, без регистрации и внешних CDN.</p>
+    </div>
+  </section>
+
+  <section class="section" id="benefits" aria-labelledby="benefits-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">03 · что внутри</p>
+        <h2 id="benefits-title">Шесть возможностей, ради которых не нужно переключаться</h2>
+        <p class="lede">Остальное — в FAQ и README: лендинг не заменяет документацию.</p>
+      </div>
+      <div class="benefits">
+        <article class="benefit">
+          <h3>Блочный редактор на 34 пункта</h3>
+          <p><code>/</code>-меню открывает заголовки, таблицы, код, LaTeX, Mermaid, вложенные документы, теги и комментарии — всё в одном потоке.</p>
+        </article>
+        <article class="benefit">
+          <h3>База данных с шестью представлениями</h3>
+          <p>Таблица, доска, список, галерея, календарь и диаграмма. Связи relation, lookup, formula и формы — без отдельного сервиса.</p>
+        </article>
+        <article class="benefit">
+          <h3>Канвас и отдельные доски</h3>
+          <p>Перо, маркер, фигуры, стикеры и три слоя. Экспорт PNG/SVG и страницы-доски на весь экран.</p>
+        </article>
+        <article class="benefit">
+          <h3>ИИ-помощник с принятием правок</h3>
+          <p><code>propose_edit</code> показывает предложенную правку, её можно принять или отменить. Подключение — OpenAI, OpenRouter, Ollama или свой endpoint.</p>
+        </article>
+        <article class="benefit">
+          <h3>Карточки SM-2</h3>
+          <p>Интервальное повторение встроено: добавляйте вопросы и ответы, оценивайте «Не помню / Трудно / Хорошо / Легко».</p>
+        </article>
+        <article class="benefit">
+          <h3>Плагины и открытые данные</h3>
+          <p>Манифест, права и расширяемость. Каждая страница — <code>.md</code> с frontmatter, скетчи — JSON, вложения — в <code>assets/</code>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sunk" id="proof" aria-labelledby="proof-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">04 · доказательства</p>
+        <h2 id="proof-title">Цифры вместо обещаний</h2>
+        <p class="lede">Продукт уже собран и проверен; вот что за этим стоит.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>34</strong><span>пункта в <code>/</code>-меню: блоки, таблицы, код, LaTeX, Mermaid, канвас и другие</span></div>
+        <div class="stat"><strong>3</strong><span>слоя канваса: видимость, прозрачность, блокировка</span></div>
+        <div class="stat"><strong>2529</strong><span>тестов в 114 файлах</span></div>
+        <div class="stat"><strong>0</strong><span>серверов, регистраций и внешних CDN</span></div>
+      </div>
+      <p class="proof-note">Один HTML-файл — около 1,78 МБ. Работает в браузере офлайн, в Electron на Windows и на Android. Страницы хранятся как <code>.md</code>, скетчи — как JSON, вложения — в <code>assets/</code>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">05 · частые вопросы</p>
+        <h2 id="faq-title">Коротко о главном</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Где хранятся мои заметки?</summary>
+          <p class="answer">В браузере данные лежат в IndexedDB (с переносом из localStorage и fallback на localStorage). В Electron — папка-vault на диске. Источник истины — <code>.md</code>-файлы; весь vault можно экспортировать в ZIP.</p>
+        </details>
+        <details>
+          <summary>Как работает синхронизация?</summary>
+          <p class="answer">Через папку на диске (Electron) или WebDAV, например Яндекс.Диск. Приложение делает pull/push с <code>If-Match</code>; при конфликте задаёт вопрос и сохраняет конфликт-копию. Это не облако приложения.</p>
+        </details>
+        <details>
+          <summary>Нужны ли регистрация, сервер и интернет?</summary>
+          <p class="answer">Нет. Приложение офлайн-first: без серверов, аккаунтов и внешних CDN. Один HTML-файл открывается в браузере; для синхронизации нужна только выбранная вами папка или WebDAV.</p>
+        </details>
+        <details>
+          <summary>Что умеет ИИ-помощник?</summary>
+          <p class="answer">Подключается по желанию к OpenAI, OpenRouter, Ollama или своему OpenAI-совместимому endpoint. Помогает в редакторе и панели, а правки <code>propose_edit</code> показываются до применения — их можно принять или отменить.</p>
+        </details>
+        <details>
+          <summary>На каких платформах работает?</summary>
+          <p class="answer">Браузер (офлайн), Electron (Windows) и Capacitor Android — всё из одной сборки. В релизе v0.1.0 есть <code>itsnotes.html</code>, PWA-архив, переносной Electron win-x64 и debug APK.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" id="start" aria-labelledby="start-title">
+    <div class="wrap">
+      <div class="final-inner">
+        <p class="kicker">06 · начать</p>
+        <h2 id="start-title">Один файл — и всё под рукой</h2>
+        <p>Скачайте сборку для своей платформы или откройте <code>itsnotes.html</code> в браузере. Без регистрации и серверов.</p>
+        <a class="btn btn--primary" href="https://github.com/ItsLiventsev/workspace/releases/tag/v0.1.0">Забрать сборку v0.1.0</a>
+        <small>В релизе: HTML для браузера, PWA-архив, Electron для Windows и Android APK.</small>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="hn-footer">
+  <div class="hn-wrap">
+    <div class="hn-footer-grid">
+      <div class="hn-footer-brand">
+        <a class="hn-brand" href="/">itsliventsev</a>
+        <p>Учебная платформа и портфолио: практика, теория, заметки и проекты в одном месте.</p>
+      </div>
+      <nav aria-label="Учёба">
+        <p class="hn-footer-caption">учёба</p>
+        <ul>
+          <li><a href="/stands/index.html">Практика</a></li>
+          <li><a href="/explainers/index.html">Теория</a></li>
+          <li><a href="/stands/glossary.html">Словарь</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Контент">
+        <p class="hn-footer-caption">контент</p>
+        <ul>
+          <li><a href="/formulyar/">itsformulyar</a></li>
+          <li><a href="/feed.html">Лента</a></li>
+          <li><a href="/articles.html">Материалы</a></li>
+          <li><a href="/archive.html">Архив</a></li>
+          <li><a href="/projects.html">Проекты</a></li>
+          <li><a href="/about.html">О себе</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Служебные страницы">
+        <p class="hn-footer-caption">служебное</p>
+        <ul>
+          <li><a href="/faq.html">Вопросы и ответы</a></li>
+          <li><a href="/sitemap.html">Карта сайта</a></li>
+          <li><a href="/terms.html">Условия</a></li>
+          <li><a href="/licenses.html">Лицензии</a></li>
+          <li><a href="/privacy.html">Политика ПДн</a></li>
+          <li><a href="/teachers.html">Преподавателям</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="hn-footer-bottom">
+      <span>© 2026 itsliventsev — мастер производственного обучения</span>
+      <time data-footer-updated></time>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/home-v19.js?v=0b4d8e41"></script>
+<script src="/assets/global-search.js?v=7b49dc49" defer></script>
+<script src="/assets/sw-register.js?v=8d40356e"></script>
+</body>
+</html>

@@ -46,10 +46,11 @@ const knowledgePages = contentPages.filter(file => (file === 'blog/topics.html'
   || /^blog\/topics\/[a-z-]+\.html$/.test(file) || /^blog\/[a-z0-9-]+\.html$/.test(file))
   && file !== 'blog/materials.html');
 const feedSubpages = contentPages.filter(file => file.startsWith('feed/'));
-/* +1 — лендинг itsformulyar (/formulyar/): отдельная контентная страница на слое formulyar.css.
+/* +1 — лендинг itsformulyar (/formulyar/): отдельная контентная страница.
+   +1 — лендинг itsnotes (/notes/): отдельная контентная страница.
    +1 — страница teachers.html (/teachers.html): отдельная контентная страница для преподавателя. */
-ok(contentPages.length === 140 + feedSubpages.length + knowledgePages.length + materialPages.length,
-  'ожидалось ' + (140 + feedSubpages.length + knowledgePages.length + materialPages.length)
+ok(contentPages.length === 141 + feedSubpages.length + knowledgePages.length + materialPages.length,
+  'ожидалось ' + (141 + feedSubpages.length + knowledgePages.length + materialPages.length)
   + ' контентных HTML-страниц, получено ' + contentPages.length);
 ok(stands.length === 63, 'ожидалось 63 учебных маршрута, получено ' + stands.length);
 ok(exists('assets/offline.html'), 'нет автономной страницы для офлайн-перехода');
@@ -107,9 +108,9 @@ const isStandV19 = ['stands/rewards.html', 'stands/teams.html', 'stands/league.h
 const isServiceV19 = ['404.html', 'assets/offline.html', 'sitemap.html', 'privacy.html', 'terms.html', 'licenses.html', 'projects/glossary.html', 'components.html'].includes(file) && source.includes('/assets/home-v19.css');
 const isArchiveV19 = file.startsWith('archive/') && source.includes('/assets/home-v19.css') && source.includes('/assets/about-v19.css');
 const isAdminV19 = file === 'admin.html' && source.includes('/assets/home-v19.css') && source.includes('/assets/admin-v19.css');
-/* Лендинг приложения itsformulyar (/formulyar/) живёт на языке главной:
-   home-v19.css + formulyar.css, шапка hn-header и скрипт formulyar.js. */
-const isFormulyar = file === 'formulyar/index.html' && source.includes('/assets/home-v19.css') && source.includes('/assets/formulyar.css');
+/* Лендинги приложений itsformulyar (/formulyar/) и itsnotes (/notes/) живут
+   на языке главной: home-v19.css, шапка и подвал hn-header/hn-footer. */
+const isFormulyar = ['formulyar/index.html', 'notes/index.html'].includes(file) && source.includes('/assets/home-v19.css');
   /* «О себе» и «Архив» переехали на язык главной: home-v19.css + about-v19.css, своя шапка hn-header без shell.js. */
   const isAboutV19 = ['about.html', 'archive.html', 'teachers.html'].includes(file) && source.includes('/assets/home-v19.css');
   /* Хабы учебных направлений v27 живут на языке главной: home-v19.css + course.css, своя шапка hn-header без shell.js. */
@@ -187,9 +188,7 @@ ok(/http-equiv="refresh"/i.test(source) && ((file === 'blog.html' && source.incl
     ok(!source.includes('/assets/tokens.css') && !source.includes('/assets/base.css') && !source.includes('/assets/pages.css'), file + ': самостоятельная страница тянет чужие общие слои');
     ok(source.includes('<main id="content">'), file + ': main без id="content"');
   } else if (isFormulyar) {
-    ok(source.includes('/assets/home-v19.css') && source.includes('/assets/formulyar.css'), file + ': не подключены слои главной и лендинга');
-    ok(exists('assets/formulyar.css') && exists('assets/formulyar.js'), 'нет слоя или скрипта лендинга formulyar');
-    ok(source.includes('/assets/formulyar.js'), file + ': не подключён скрипт лендинга formulyar.js');
+    ok(source.includes('/assets/home-v19.css'), file + ': не подключён слой главной home-v19.css');
     ok(source.includes('class="hn-header') && source.includes('class="hn-footer'), file + ': нет шапки или подвала главной');
     ok(source.includes('data-hn-theme') && source.includes('data-hn-menu-open'), file + ': нет переключателя темы или меню');
     ok(!source.includes('/assets/tokens.css') && !source.includes('/assets/base.css') && !source.includes('/assets/pages.css'), file + ': самостоятельная страница тянет чужие общие слои');

@@ -8,15 +8,147 @@
 <meta name="theme-color" content="#ffffff">
 <meta name="color-scheme" content="light dark">
 <script src="/assets/theme-init.js?v=63352282"></script>
-<title>itsformulyar — документы практики в одном HTML</title>
-<meta name="description" content="itsformulyar собирает задание, дневник, аттестационный лист, характеристику и табель практики в DOCX и XLSX из одной анкеты. Один HTML-файл, офлайн.">
+<title>itsformulyar — документы учебной практики в одном HTML-файле</title>
+<meta name="description" content="itsformulyar собирает задание, дневник, аттестационный лист, характеристику и табель из одной анкеты. Один HTML-файл, офлайн.">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="preload" href="/assets/fonts/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/unbounded-cyrillic-wght.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/home-v19.css?v=f76da146">
+<link rel="stylesheet" href="/assets/home-v19.css?v=33642bd1">
 <link rel="stylesheet" href="/assets/global-search.css?v=50a8cf49">
-<link rel="stylesheet" href="/assets/formulyar.css?v=4f9bb22f">
+  <style>
+:root{
+  color-scheme:light;
+  --bg:#ffffff;
+  --sunk:#f5f3ee;
+  --ink:#161616;
+  --ink-2:#3a3a3a;
+  --muted:#626262;
+  --line:#e7e5df;
+  --line-2:#cfcdc5;
+  --accent:#a8421c;
+  --accent-soft:#f7e3d7;
+  --font:"Golos Text",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  --max:1120px;
+  --radius:14px;
+  --radius-sm:10px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip}
+:where(h1,h2,h3,p,ul,ol,figure,dl,dt,dd){margin:0}
+:where(ul,ol){padding:0;list-style:none}
+:where(img,svg){display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px}
+::selection{background:var(--ink);color:#fff}
+.wrap{width:min(calc(100% - 32px),var(--max));margin-inline:auto}
+.skip{position:absolute;left:-9999px;top:0;z-index:10;display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border-radius:10px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;text-decoration:none}
+.skip:focus{left:16px;top:12px}
+.brand{font-size:14px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.brand sup{font-size:.62em;margin-right:1px;vertical-align:super}
+.kicker{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 10px;border-radius:8px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:600;letter-spacing:.02em;line-height:1.25}
+.kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.hero{padding:clamp(44px,7vw,88px) 0 clamp(38px,5vw,64px)}
+.hero .brand{margin-bottom:28px}
+.hero h1{margin-top:16px;max-width:920px;font-size:clamp(2.15rem,1.4rem + 3vw,3.9rem);line-height:1.04;letter-spacing:-.035em;font-weight:700;text-wrap:balance}
+.lede{margin-top:16px;max-width:66ch;color:var(--muted);font-size:clamp(1.02rem,.98rem + .35vw,1.18rem);line-height:1.55}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:12px 22px;border:1px solid transparent;border-radius:var(--radius-sm);font:inherit;font-size:1rem;font-weight:600;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer;transition:background-color .16s ease,color .16s ease,border-color .16s ease}
+.btn--primary{background:var(--accent);color:#fff}
+.btn--primary:hover{background:var(--ink)}
+.btn--secondary{background:#fff;border-color:var(--line-2);color:var(--ink)}
+.btn--secondary:hover{border-color:var(--ink);background:var(--sunk)}
+.microproof{font-size:.9rem;color:var(--muted)}
+.section{padding:clamp(44px,7vw,84px) 0;border-top:1px solid var(--line)}
+.section--sunk{background:var(--sunk)}
+.head{max-width:780px;margin-bottom:clamp(24px,4vw,40px)}
+h2{margin-top:14px;font-size:clamp(1.65rem,1.25rem + 1.7vw,2.5rem);line-height:1.08;letter-spacing:-.03em;font-weight:700;text-wrap:balance}
+.head .lede{margin-top:12px}
+h3{font-size:1.15rem;line-height:1.3;letter-spacing:-.01em;font-weight:700}
+.compare{display:grid;gap:16px}
+.panel{border:1px solid var(--line-2);border-radius:var(--radius);padding:clamp(20px,3vw,28px);background:#fff}
+.panel--accent{border-color:var(--accent)}
+.tag{display:inline-block;margin-bottom:12px;padding:4px 9px;border:1px solid var(--line-2);border-radius:6px;color:var(--muted);font-size:.78rem;font-weight:600;letter-spacing:.02em;line-height:1.3}
+.tag--accent{border-color:var(--accent);background:var(--accent);color:#fff}
+.list{display:grid;gap:9px;margin-top:14px;color:var(--ink-2);font-size:.98rem}
+.list li{position:relative;padding-left:22px}
+.list li::before{position:absolute;left:0;top:0;font-family:var(--mono);font-weight:600}
+.list--minus li::before{content:"—";color:var(--muted)}
+.list--check li::before{content:"✓";color:var(--accent)}
+.how-grid{display:grid;gap:28px}
+.steps{display:grid}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:18px 0;border-top:1px solid var(--line)}
+.step:first-child{border-top:0;padding-top:0}
+.step__num{padding-top:3px;font-family:var(--mono);font-size:.8rem;font-weight:600;letter-spacing:.04em;color:var(--accent)}
+.step h3{margin-bottom:4px}
+.step p{color:var(--muted);font-size:.97rem}
+.ui{margin:0;overflow:hidden;border:1px solid var(--line-2);border-radius:var(--radius);background:#fff}
+.ui__bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--sunk);font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.ui__dots{letter-spacing:.16em}
+.ui__body{padding:18px}
+.ui__label{margin-bottom:10px;font-size:.78rem;font-weight:600;color:var(--muted)}
+.ui__cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ui__card{display:grid;gap:4px;padding:12px;border:1px solid var(--line-2);border-radius:10px;font-size:.78rem;line-height:1.35;color:var(--muted)}
+.ui__card--on{border-color:var(--accent);background:var(--accent-soft);color:var(--ink-2)}
+.ui__badge{font-size:.86rem;font-weight:700;color:var(--ink)}
+.ui__row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+.ui__row:first-of-type{margin-top:14px}
+.ui__row b{font-weight:600;color:var(--ink);text-align:right}
+.ui figcaption{padding:10px 14px;border-top:1px solid var(--line);font-size:.8rem;line-height:1.45;color:var(--muted)}
+.invariant{margin-top:22px;padding:14px 16px;border-left:3px solid var(--accent);border-radius:0 10px 10px 0;background:var(--accent-soft);color:var(--ink-2);font-size:.95rem}
+.roles{display:grid;gap:16px;margin-top:32px}
+.role{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:22px;border:1px solid var(--line-2);border-radius:var(--radius);background:#fff}
+.role .tag{margin-bottom:0}
+.role p{color:var(--muted);font-size:.96rem}
+.role .btn{margin-top:6px}
+.benefits{display:grid;gap:28px 24px}
+.benefit{padding-top:14px;border-top:2px solid var(--accent)}
+.benefit h3{margin-bottom:6px}
+.benefit p{color:var(--muted);font-size:.96rem}
+.stats{display:grid;gap:16px}
+.stat{padding:20px;border:1px solid var(--line-2);border-radius:var(--radius);background:#fff}
+.stat strong{display:block;font-size:clamp(2.2rem,1.6rem + 2vw,3.2rem);line-height:1;letter-spacing:-.04em;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:8px;font-size:.92rem;line-height:1.4;color:var(--muted)}
+.proof-note{max-width:74ch;margin-top:20px;color:var(--ink-2);font-size:.95rem}
+.faq{display:grid;max-width:840px;border-top:1px solid var(--line-2)}
+.faq details{border-bottom:1px solid var(--line-2)}
+.faq summary{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:18px 0;font-size:1.02rem;font-weight:600;line-height:1.4;list-style:none;cursor:pointer}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;font-family:var(--mono);font-size:1.15rem;line-height:1.2;color:var(--accent)}
+.faq details[open] summary::after{content:"−"}
+.answer{max-width:74ch;padding:0 32px 20px 0;color:var(--muted);font-size:.97rem;line-height:1.6}
+.final{padding:clamp(56px,8vw,104px) 0;border-top:1px solid var(--line);background:var(--accent-soft)}
+.final-inner{max-width:760px}
+.final p{max-width:62ch;margin-top:12px;color:var(--ink-2);font-size:1.05rem}
+.final .btn{margin-top:24px}
+.final small{display:block;margin-top:12px;font-size:.86rem;color:var(--muted)}
+.foot{padding:24px 0;border-top:1px solid var(--line)}
+.foot-inner{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 20px;font-size:.85rem;color:var(--muted)}
+.foot a{text-decoration:underline;text-underline-offset:3px}
+@media (min-width:720px){
+  .wrap{width:min(calc(100% - 80px),var(--max))}
+  .compare,.roles{grid-template-columns:1fr 1fr}
+  .benefits{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
+}
+@media (min-width:900px){
+  .how-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:start}
+}
+@media (min-width:980px){
+  .benefits{grid-template-columns:repeat(3,1fr)}
+  .stats{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:480px){
+  .hero .btn--primary,.final .btn{width:100%}
+  .ui__cards{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+</style>
   <!-- SEO:AUTO:START -->
   <link rel="canonical" href="https://itsliventsev.github.io/formulyar/index.html">
   <link rel="icon" type="image/png" sizes="192x192" href="https://itsliventsev.github.io/assets/icon-192.png">
@@ -25,22 +157,22 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="itsliventsev">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="itsformulyar — документы практики в одном HTML">
-  <meta property="og:description" content="itsformulyar собирает задание, дневник, аттестационный лист, характеристику и табель практики в DOCX и XLSX из одной анкеты. Один HTML-файл, офлайн.">
+  <meta property="og:title" content="itsformulyar — документы учебной практики в одном HTML-файле">
+  <meta property="og:description" content="itsformulyar собирает задание, дневник, аттестационный лист, характеристику и табель из одной анкеты. Один HTML-файл, офлайн.">
   <meta property="og:url" content="https://itsliventsev.github.io/formulyar/index.html">
   <meta property="og:image" content="https://itsliventsev.github.io/assets/og.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="itsformulyar — документы практики в одном HTML">
-  <meta name="twitter:description" content="itsformulyar собирает задание, дневник, аттестационный лист, характеристику и табель практики в DOCX и XLSX из одной анкеты. Один HTML-файл, офлайн.">
+  <meta name="twitter:title" content="itsformulyar — документы учебной практики в одном HTML-файле">
+  <meta name="twitter:description" content="itsformulyar собирает задание, дневник, аттестационный лист, характеристику и табель из одной анкеты. Один HTML-файл, офлайн.">
   <meta name="twitter:image" content="https://itsliventsev.github.io/assets/og.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"itsformulyar — документы практики в одном HTML","description":"itsformulyar собирает задание, дневник, аттестационный лист, характеристику и табель практики в DOCX и XLSX из одной анкеты. Один HTML-файл, офлайн.","url":"https://itsliventsev.github.io/formulyar/index.html","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"itsliventsev","url":"https://itsliventsev.github.io/"}}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"formulyar","item":"https://itsliventsev.github.io/formulyar.html"},{"@type":"ListItem","position":3,"name":"itsformulyar — документы практики в одном HTML","item":"https://itsliventsev.github.io/formulyar/index.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"itsformulyar — документы учебной практики в одном HTML-файле","description":"itsformulyar собирает задание, дневник, аттестационный лист, характеристику и табель из одной анкеты. Один HTML-файл, офлайн.","url":"https://itsliventsev.github.io/formulyar/index.html","inLanguage":"ru-RU","isPartOf":{"@type":"WebSite","name":"itsliventsev","url":"https://itsliventsev.github.io/"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"главная","item":"https://itsliventsev.github.io/"},{"@type":"ListItem","position":2,"name":"formulyar","item":"https://itsliventsev.github.io/formulyar.html"},{"@type":"ListItem","position":3,"name":"itsformulyar — документы учебной практики в одном HTML-файле","item":"https://itsliventsev.github.io/formulyar/index.html"}]}</script>
   <!-- SEO:AUTO:END -->
 </head>
-<body class="hn fm-page" data-section="about" data-page-id="formulyar">
+<body class="hn" data-section="about" data-page-id="formulyar">
 <a class="hn-skip" href="#content">перейти к содержанию</a>
 
 <header class="hn-header" data-hn-header>
@@ -65,6 +197,10 @@
       <a class="hn-brand-card" href="/formulyar/">
       <span class="hn-brand-card-logo"><i class="hn-brand-its">its</i><b>formulyar</b></span>
       <span class="hn-brand-card-desc">Документы практики в одном HTML-файле — офлайн, без регистрации.</span>
+      </a>
+      <a class="hn-brand-card hn-brand-card--notes" href="/notes/">
+      <span class="hn-brand-card-logo"><i class="hn-brand-its">its</i><b>notes</b></span>
+      <span class="hn-brand-card-desc">Заметки, доски и рисунки от руки — офлайн, в открытых .md-файлах.</span>
       </a>
       <nav class="hn-brand-links" aria-label="О платформе">
       <a href="/stands/methodology.html">Как учиться</a>
@@ -111,6 +247,7 @@
     </div>
     <div class="hn-mobile-extra" role="group" aria-label="Дополнительные разделы">
       <a href="/formulyar/">itsformulyar</a>
+      <a href="/notes/">itsnotes</a>
     </div>
     <a class="btn btn--primary hn-mobile-cta" href="/stands/index.html#universes">Начать учиться</a>
   </nav>
@@ -118,546 +255,216 @@
     <noscript><nav class="hn-noscript-nav" aria-label="Разделы сайта без JavaScript"><a href="/stands/index.html">Практика</a> · <a href="/explainers/index.html">Теория</a> · <a href="/articles.html">Материалы</a> · <a href="/projects.html">Проекты</a> · <a href="/feed.html">Лента</a> · <a href="/sitemap.html">Карта сайта</a></nav></noscript></header>
 
 <main id="content">
-  <nav class="hn-crumbs" aria-label="Хлебные крошки"><a href="/">Главная</a><span aria-hidden="true">/</span><a href="/projects.html">Проекты</a><span aria-hidden="true">/</span><span aria-current="page">itsformulyar</span></nav>
 
-
-  <section class="hn-section fm-hero hn-tone--clay" id="top" aria-labelledby="fm-title">
-    <div class="hn-wrap">
-      <div class="fm-hero-grid">
-        <div class="fm-hero-copy">
-          <p class="hn-badge"><i aria-hidden="true"></i>новое · приложение для практики</p>
-          <p class="fm-brand" aria-label="itsformulyar"><span class="fm-brand-its" aria-hidden="true">its</span><span class="fm-brand-word">formulyar</span></p>
-          <h1 class="hn-hero-title" id="fm-title">Документы практики собираются <span class="hn-hero-mark">сами</span></h1>
-          <p class="hn-hero-lede">Введите данные один раз — <strong>индивидуальное задание, дневник, аттестационный лист, характеристика и табель</strong> будут готовы в DOCX и XLSX. Один HTML-файл: работает в браузере и офлайн, без установки и регистрации.</p>
-          <div class="hn-hero-actions">
-            <a class="btn btn--primary btn--lg" href="https://itsliventsev.github.io/edu_practice/">Открыть приложение <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-right"></use></svg></a>
-            <a class="btn btn--ghost btn--lg" href="#how">Как это работает</a>
-          </div>
-          <ul class="hn-hero-points" aria-label="Коротко о приложении">
-            <li><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg>5 документов из одной анкеты</li>
-            <li><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg>работает офлайн</li>
-            <li><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg>один студент или вся группа</li>
-          </ul>
-        </div>
-        <div class="fm-hero-shot">
-          <figure class="fm-shot">
-            <div class="fm-shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>itsliventsev.github.io/edu_practice</span></div>
-            <img src="/assets/formulyar/01-role-picker.jpg" width="1440" height="900" alt="Стартовый экран itsformulyar: выбор роли «Студент» или «Преподаватель» и частые вопросы" fetchpriority="high" decoding="async">
-            <figcaption>Стартовый экран приложения: роль выбирается в один клик и меняется в шапке в любой момент.</figcaption>
-          </figure>
-        </div>
-      </div>
-
-      <div class="fm-stats" aria-label="Приложение в цифрах">
-        <div class="fm-stat"><b data-fm-count="5">5</b><span>документов из одной анкеты</span></div>
-        <div class="fm-stat"><b data-fm-count="1">1</b><span>HTML-файл — вся программа</span></div>
-        <div class="fm-stat"><b data-fm-count="2">2</b><span>роли: студент и преподаватель</span></div>
-        <div class="fm-stat"><b data-fm-count="0">0</b><span>собственных серверов, аккаунтов и аналитики</span></div>
+<section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <p class="brand"><sup>its</sup>formulyar</p>
+      <p class="kicker">Документы учебной практики</p>
+      <h1 id="hero-title">Документы практики собираются сами</h1>
+      <p class="lede">Введите данные один раз — индивидуальное задание, дневник, аттестационный лист, характеристика и табель будут готовы в DOCX и XLSX. Один HTML-файл: работает в браузере и офлайн, без установки и регистрации.</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="https://itsliventsev.github.io/edu_practice/">Открыть приложение</a>
+        <span class="microproof">5 документов из одной анкеты · 1 HTML-файл · 0 серверов</span>
       </div>
     </div>
   </section>
 
-  <nav class="fm-toc" aria-label="На странице">
-    <div class="hn-wrap fm-toc-inner">
-      <span class="fm-toc-label">На странице</span>
-      <a href="#how">Как это работает</a>
-      <a href="#docs">Что получится</a>
-      <a href="#setup">Посчитать пакет</a>
-      <a href="#start">Открыть приложение</a>
-    </div>
-  </nav>
-  <section class="hn-section hn-tone--clay" id="why" aria-labelledby="fm-why-title">
-    <div class="hn-wrap">
-      <div class="hn-head">
-        <div>
-          <p class="hn-eyebrow">01 · зачем это нужно</p>
-          <h2 class="hn-h2" id="fm-why-title">Одна анкета вместо <span class="hn-mark">пяти бланков</span></h2>
-          <p class="hn-lede">Оформление практики — это одни и те же данные, переписанные в задание, дневник, аттестационный лист, характеристику и табель. itsformulyar собирает их из одного места и следит, чтобы даты, часы и оценки не разошлись.</p>
-        </div>
+  <section class="section section--sunk" id="problem" aria-labelledby="problem-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">01 · зачем это нужно</p>
+        <h2 id="problem-title">Одна анкета вместо пяти бланков</h2>
+        <p class="lede">Оформление практики — это одни и те же данные, переписанные в задание, дневник, аттестационный лист, характеристику и табель. itsformulyar собирает их из одного места и следит, чтобы даты, часы и оценки не разошлись.</p>
       </div>
-
-      <div class="fm-compare">
-        <article class="fm-compare-card fm-compare-card--old">
-          <p class="fm-label">вручную</p>
+      <div class="compare">
+        <article class="panel">
+          <p class="tag">вручную</p>
           <h3>Пять файлов и постоянная сверка</h3>
-          <ul class="fm-list fm-list--old">
-            <li><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg><span>ФИО, группа, даты и руководитель переносятся в каждый документ заново.</span></li>
-            <li><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg><span>Календарный план и дневник приходится расписывать по рабочим дням руками.</span></li>
-            <li><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg><span>Табель считает итог, а характеристика — число выходов; при правке всё расходится.</span></li>
-            <li><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#close"></use></svg><span>Для потока — переименовать и разложить по папкам десятки документов.</span></li>
+          <ul class="list list--minus">
+            <li>ФИО, группа, даты и руководитель переносятся в каждый документ заново.</li>
+            <li>Календарный план и дневник приходится расписывать по рабочим дням руками.</li>
+            <li>Табель считает итог, а характеристика — число выходов; при правке всё расходится.</li>
+            <li>Для потока — переименовать и разложить по папкам десятки документов.</li>
           </ul>
         </article>
-        <article class="fm-compare-card fm-compare-card--new">
-          <p class="fm-label">с itsformulyar</p>
+        <article class="panel panel--accent">
+          <p class="tag tag--accent">с itsformulyar</p>
           <h3>Данные вводятся один раз — документы собираются сами</h3>
-          <ul class="fm-list">
-            <li><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg><span>Задание, дневник, аттестационный лист, характеристика (DOCX) и табель (XLSX) — из одной анкеты.</span></li>
-            <li><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg><span>Календарный план раскладывается по рабочим дням (пн–пт, праздники РФ) и правится вручную.</span></li>
-            <li><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg><span>Табель и характеристика синхронизированы: «Выходов на практику» берётся из табеля.</span></li>
-            <li><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#check"></use></svg><span>Пакет одного студента или всего потока — одним ZIP-архивом.</span></li>
+          <ul class="list list--check">
+            <li>Задание, дневник, аттестационный лист, характеристика (DOCX) и табель (XLSX) — из одной анкеты.</li>
+            <li>Календарный план раскладывается по рабочим дням (пн–пт, праздники РФ) и правится вручную.</li>
+            <li>Табель и характеристика синхронизированы: «Выходов на практику» берётся из табеля.</li>
+            <li>Пакет одного студента или всего потока — одним ZIP-архивом.</li>
           </ul>
         </article>
       </div>
+    </div>
+  </section>
 
-      <aside class="fm-phone-row hn-tone--green" aria-labelledby="fm-phone-title">
-        <figure class="fm-phone">
-          <img src="/assets/formulyar/05-mobile-start.jpg" width="390" height="844" alt="Мобильный вид itsformulyar: стартовый экран с выбором роли «Студент»" loading="lazy" decoding="async">
+  <section class="section" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">02 · как работает</p>
+        <h2 id="how-title">Четыре шага — от роли до пакета</h2>
+        <p class="lede">Всё происходит в браузере: данные и документы не покидают устройство. Ключевой инвариант — один HTML-файл, 0 серверов и 0 регистраций; интернет не нужен.</p>
+      </div>
+      <div class="how-grid">
+        <ol class="steps">
+          <li class="step">
+            <span class="step__num" aria-hidden="true">01</span>
+            <div>
+              <h3>Выберите роль</h3>
+              <p>«Студент» — документы на себя, «Преподаватель» — поток группы. Роль переключается в шапке и не ограничивает возможности.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">02</span>
+            <div>
+              <h3>Заполните анкету</h3>
+              <p>Вид практики, группа, курс, специальность, профессиональный модуль, период, часы и руководитель. Список студентов — вручную или из Excel/CSV.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">03</span>
+            <div>
+              <h3>Отметьте табель</h3>
+              <p>Дни месяца: X, V, +, −, Н, БЛ или Э. Итог считается автоматически. Оценки ПК и ОК проставляются одной кнопкой, средний балл подсказывает оценку для характеристики.</p>
+            </div>
+          </li>
+          <li class="step">
+            <span class="step__num" aria-hidden="true">04</span>
+            <div>
+              <h3>Скачайте пакет</h3>
+              <p>Предпросмотр «как на листе», печать/PDF и скачивание DOCX/XLSX. Кнопка «Собрать и скачать пакет» отдаёт ZIP со всеми файлами.</p>
+            </div>
+          </li>
+        </ol>
+
+        <figure class="ui">
+          <div class="ui__bar"><span>edu_practice</span><span class="ui__dots" aria-hidden="true">• • •</span></div>
+          <div class="ui__body" role="img" aria-label="Фрагмент интерфейса itsformulyar: выбор роли «Студент» или «Преподаватель», учебная практика на 72 часа, группа ПР-21">
+            <p class="ui__label">Выберите роль</p>
+            <div class="ui__cards">
+              <div class="ui__card ui__card--on"><span class="ui__badge">Студент</span><span>Документы на себя</span></div>
+              <div class="ui__card"><span class="ui__badge">Преподаватель</span><span>Поток группы</span></div>
+            </div>
+            <div class="ui__row"><span>Практика</span><b>Учебная · 72 ч</b></div>
+            <div class="ui__row"><span>Группа</span><b>ПР-21</b></div>
+            <div class="ui__row"><span>Документы</span><b>5 из одной анкеты</b></div>
+          </div>
+          <figcaption>Фрагмент интерфейса: роль выбирается в один клик и меняется в шапке в любой момент.</figcaption>
         </figure>
-        <div>
-          <p class="hn-eyebrow">на телефоне</p>
-          <h3 id="fm-phone-title">Тот же файл удобно открыть с телефона</h3>
-          <p>Меню-шторка, разделы одной строкой и кнопки «Скачать пакет» и «Табель» внизу экрана. Предпросмотр документов и табель открываются на весь экран.</p>
-        </div>
-      </aside>
+      </div>
 
-      <div class="fm-roles">
-        <article class="fm-role hn-tone--green">
-          <span class="fm-role-tag"><i aria-hidden="true"></i>для себя</span>
+      <div class="roles" aria-label="Начать по роли">
+        <article class="role">
+          <p class="tag">для себя</p>
           <h3>Студент</h3>
-          <p>Заполняете анкету на себя — получаете пакет документов: задание, дневник с инструктажем, аттестационный лист, характеристику и табель.</p>
-          <a class="fm-role-go" href="https://itsliventsev.github.io/edu_practice/?role=student">Начать как студент <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-right"></use></svg></a>
+          <p>Заполните анкету на себя — получите пакет документов: задание, дневник с инструктажем, аттестационный лист, характеристику и табель.</p>
+          <a class="btn btn--secondary" href="https://itsliventsev.github.io/edu_practice/?role=student">Начать как студент</a>
         </article>
-        <article class="fm-role hn-tone--steel">
-          <span class="fm-role-tag"><i aria-hidden="true"></i>для потока</span>
+        <article class="role">
+          <p class="tag">для потока</p>
           <h3>Преподаватель</h3>
           <p>Общие данные группы и список студентов — задания, оценки и характеристика на каждого, табель по организациям, весь пакет одним архивом.</p>
-          <a class="fm-role-go" href="https://itsliventsev.github.io/edu_practice/?role=teacher">Начать как преподаватель <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-right"></use></svg></a>
+          <a class="btn btn--secondary" href="https://itsliventsev.github.io/edu_practice/?role=teacher">Начать как преподаватель</a>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="hn-section hn-tone--steel" id="how" aria-labelledby="fm-how-title">
-    <div class="hn-wrap">
-      <div class="hn-head">
-        <div>
-          <p class="hn-eyebrow">02 · как работает</p>
-          <h2 class="hn-h2" id="fm-how-title">Четыре шага — от роли <span class="hn-mark">до пакета</span></h2>
-          <p class="hn-lede">Переключайте шаги и смотрите реальные экраны приложения. Всё происходит в браузере: данные и документы не покидают устройство.</p>
-        </div>
+  <section class="section" id="benefits" aria-labelledby="benefits-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">03 · что внутри</p>
+        <h2 id="benefits-title">Что помогает не переделывать работу</h2>
+        <p class="lede">Шесть вещей, из-за которых документы практики занимают меньше времени.</p>
       </div>
-
-      <div class="fm-steps" data-fm-steps>
-        <div class="fm-step-tabs" role="tablist" aria-label="Шаги работы в приложении">
-          <button class="fm-step-tab" type="button" role="tab" id="fm-step-1" aria-controls="fm-panel-1" aria-selected="true" data-fm-step="1"><b>01</b>Выберите роль</button>
-          <button class="fm-step-tab" type="button" role="tab" id="fm-step-2" aria-controls="fm-panel-2" aria-selected="false" tabindex="-1" data-fm-step="2"><b>02</b>Заполните поток</button>
-          <button class="fm-step-tab" type="button" role="tab" id="fm-step-3" aria-controls="fm-panel-3" aria-selected="false" tabindex="-1" data-fm-step="3"><b>03</b>Отметьте табель</button>
-          <button class="fm-step-tab" type="button" role="tab" id="fm-step-4" aria-controls="fm-panel-4" aria-selected="false" tabindex="-1" data-fm-step="4"><b>04</b>Скачайте пакет</button>
-        </div>
-
-        <article class="fm-step-panel" id="fm-panel-1" role="tabpanel" aria-labelledby="fm-step-1" data-fm-panel="1">
-          <figure class="fm-shot">
-            <div class="fm-shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>edu_practice — выбор роли</span></div>
-            <img src="/assets/formulyar/01-role-picker.jpg" width="1440" height="900" alt="Экран выбора роли: карточки «Студент» и «Преподаватель»" loading="lazy" decoding="async">
-          </figure>
-          <div class="fm-step-copy">
-            <h3>Роль и файл проекта</h3>
-            <p>На старте выберите «Студент» или «Преподаватель». Один файл — одна практика или один поток: роль меняется в шапке и не ограничивает возможности.</p>
-            <p class="fm-step-tip">Библиотека файлов в духе заметочника: закреплённые, недавние, поиск по Ctrl+K, переименование, дублирование и экспорт проекта в JSON.</p>
-            <div class="fm-step-nav">
-              <button class="fm-step-arrow" type="button" data-fm-step-prev aria-label="Предыдущий шаг"><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-left"></use></svg></button>
-              <button class="fm-step-arrow" type="button" data-fm-step-next aria-label="Следующий шаг"><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-right"></use></svg></button>
-              <span class="fm-step-count" data-fm-step-count>Шаг 1 из 4</span>
-            </div>
-          </div>
+      <div class="benefits">
+        <article class="benefit">
+          <h3>Одна анкета — пять документов</h3>
+          <p>Индивидуальное задание, дневник, аттестационный лист, характеристика (DOCX) и табель (XLSX) собираются из одних данных.</p>
         </article>
-
-        <article class="fm-step-panel" id="fm-panel-2" role="tabpanel" aria-labelledby="fm-step-2" data-fm-panel="2" hidden>
-          <figure class="fm-shot">
-            <div class="fm-shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>edu_practice — поток группы</span></div>
-            <img src="/assets/formulyar/02-teacher-project.jpg" width="1440" height="900" alt="Экран преподавателя: анкета потока, список студентов и панель пакета документов" loading="lazy" decoding="async">
-          </figure>
-          <div class="fm-step-copy">
-            <h3>Анкета и список студентов</h3>
-            <p>Укажите вид практики, группу, курс, специальность, профессиональный модуль, период, часы и руководителя. Студентов добавьте вручную или вставьте список из Excel/CSV — строка «ФИО; организация; адрес; руководитель; должность».</p>
-            <p class="fm-step-tip">Тема, краткое содержание и календарный план задания правятся на месте; дневник собирается из задания одной кнопкой.</p>
-            <div class="fm-step-nav">
-              <button class="fm-step-arrow" type="button" data-fm-step-prev aria-label="Предыдущий шаг"><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-left"></use></svg></button>
-              <button class="fm-step-arrow" type="button" data-fm-step-next aria-label="Следующий шаг"><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-right"></use></svg></button>
-              <span class="fm-step-count" data-fm-step-count>Шаг 2 из 4</span>
-            </div>
-          </div>
+        <article class="benefit">
+          <h3>План по рабочим дням</h3>
+          <p>Будни пн–пт и праздники РФ. Календарный план правится вручную, дневник собирается из задания одной кнопкой.</p>
         </article>
-
-        <article class="fm-step-panel" id="fm-panel-3" role="tabpanel" aria-labelledby="fm-step-3" data-fm-panel="3" hidden>
-          <figure class="fm-shot">
-            <div class="fm-shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>edu_practice — табель практики</span></div>
-            <img src="/assets/formulyar/04-tabyel.jpg" width="1440" height="900" alt="Раздел «Табель»: отметки по дням месяца, выходные и праздники, итог по отработанным дням" loading="lazy" decoding="async">
-          </figure>
-          <div class="fm-step-copy">
-            <h3>Табель, оценки и характеристика</h3>
-            <p>Отмечайте дни месяца: X, V, + — отработано; − или Н — пропуск; БЛ — больничный; Э — электронное обучение. Итог считается автоматически, а ручные отметки попадают в XLSX.</p>
-            <p class="fm-step-tip">Оценки ПК и ОК проставляются одной кнопкой, средний балл подсказывает оценку для характеристики, а при расхождении выходов приложение предлагает пересчитать документ по табелю.</p>
-            <div class="fm-step-nav">
-              <button class="fm-step-arrow" type="button" data-fm-step-prev aria-label="Предыдущий шаг"><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-left"></use></svg></button>
-              <button class="fm-step-arrow" type="button" data-fm-step-next aria-label="Следующий шаг"><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-right"></use></svg></button>
-              <span class="fm-step-count" data-fm-step-count>Шаг 3 из 4</span>
-            </div>
-          </div>
+        <article class="benefit">
+          <h3>Табель и характеристика согласованы</h3>
+          <p>«Выходов на практику» подставляется из табеля, а оценка в характеристике — по среднему баллу.</p>
         </article>
-
-        <article class="fm-step-panel" id="fm-panel-4" role="tabpanel" aria-labelledby="fm-step-4" data-fm-panel="4" hidden>
-          <figure class="fm-shot">
-            <div class="fm-shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>edu_practice — предпросмотр документа</span></div>
-            <img src="/assets/formulyar/03-documents.jpg" width="1440" height="900" alt="Предпросмотр индивидуального задания «как на листе» с кнопками «Печать» и «Скачать DOCX»" loading="lazy" decoding="async">
-          </figure>
-          <div class="fm-step-copy">
-            <h3>Предпросмотр и скачивание</h3>
-            <p>Каждый документ открывается «как на листе» ещё до скачивания — оттуда же его можно скачать или отправить на печать и в PDF. Кнопка «Собрать и скачать пакет» отдаёт ZIP со всеми файлами.</p>
-            <p class="fm-step-tip">Перед скачиванием приложение проверяет обязательные поля и показывает «К первому полю» или «Скачать всё равно».</p>
-            <div class="fm-step-nav">
-              <button class="fm-step-arrow" type="button" data-fm-step-prev aria-label="Предыдущий шаг"><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-left"></use></svg></button>
-              <button class="fm-step-arrow" type="button" data-fm-step-next aria-label="Следующий шаг"><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-right"></use></svg></button>
-              <span class="fm-step-count" data-fm-step-count>Шаг 4 из 4</span>
-            </div>
-          </div>
+        <article class="benefit">
+          <h3>Поток целиком одним архивом</h3>
+          <p>Список студентов — вручную или из Excel/CSV. Документы раскладываются по папкам студентов и групп, табели — в отдельную папку.</p>
+        </article>
+        <article class="benefit">
+          <h3>Предпросмотр «как на листе»</h3>
+          <p>Печать, PDF и скачивание DOCX/XLSX доступны из окна предпросмотра ещё до скачивания.</p>
+        </article>
+        <article class="benefit">
+          <h3>Данные остаются в браузере</h3>
+          <p>Библиотека хранится в localStorage. Резервная копия — один JSON, перенос на другой компьютер — импортом файла.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="hn-section hn-tone--olive" id="docs" aria-labelledby="fm-docs-title">
-    <div class="hn-wrap">
-      <div class="hn-head">
-        <div>
-          <p class="hn-eyebrow">03 · что получится</p>
-          <h2 class="hn-h2" id="fm-docs-title">Пять документов и <span class="hn-mark">один архив</span></h2>
-          <p class="hn-lede">Бланки собраны по программе практики: Times New Roman 12 pt, A4, таблицы с повторяющимся заголовком и ровной вёрсткой при любой длине текста. Перед сдачей сверьте форму с методичкой вашего колледжа.</p>
-        </div>
+  <section class="section section--sunk" id="proof" aria-labelledby="proof-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">04 · доказательства</p>
+        <h2 id="proof-title">Цифры вместо обещаний</h2>
+        <p class="lede">Всё, что нужно для пакета документов, уже внутри одного файла.</p>
       </div>
-
-      <div class="fm-docs">
-        <article class="fm-doc">
-          <span class="fm-doc-icon" aria-hidden="true"><svg class="hn-icon" viewBox="0 0 24 24" focusable="false"><use href="/assets/icons.svg#document"></use></svg></span>
-          <h3>Индивидуальное задание</h3>
-          <div class="fm-doc-meta"><span class="fm-format">DOCX</span><span class="fm-format">Приложение 3</span></div>
-          <p>Шапка, поля 1–11, тема, краткое содержание, календарный план и подписи.</p>
-          <span class="fm-doc-file">01_Индивидуальное_задание.docx</span>
-        </article>
-        <article class="fm-doc">
-          <span class="fm-doc-icon" aria-hidden="true"><svg class="hn-icon" viewBox="0 0 24 24" focusable="false"><use href="/assets/icons.svg#notes"></use></svg></span>
-          <h3>Дневник практики</h3>
-          <div class="fm-doc-meta"><span class="fm-format">DOCX</span><span class="fm-format">Приложение 4</span></div>
-          <p>Записи по дням из задания и личная карточка инструктажа со склонением ФИО.</p>
-          <span class="fm-doc-file">02_Дневник_практики.docx</span>
-        </article>
-        <article class="fm-doc">
-          <span class="fm-doc-icon" aria-hidden="true"><svg class="hn-icon" viewBox="0 0 24 24" focusable="false"><use href="/assets/icons.svg#award"></use></svg></span>
-          <h3>Аттестационный лист</h3>
-          <div class="fm-doc-meta"><span class="fm-format">DOCX</span><span class="fm-format">Приложение 5</span></div>
-          <p>Оценки ПК и ОК («5 (отл.)», «4 (хор.)» и др.) и средний балл.</p>
-          <span class="fm-doc-file">03_Аттестационный_лист.docx</span>
-        </article>
-        <article class="fm-doc">
-          <span class="fm-doc-icon" aria-hidden="true"><svg class="hn-icon" viewBox="0 0 24 24" focusable="false"><use href="/assets/icons.svg#star"></use></svg></span>
-          <h3>Характеристика</h3>
-          <div class="fm-doc-meta"><span class="fm-format">DOCX</span><span class="fm-format">Приложение 6</span></div>
-          <p>Текст характеристики, особые показатели и оценка по среднему баллу листа.</p>
-          <span class="fm-doc-file">04_Характеристика.docx</span>
-        </article>
-        <article class="fm-doc">
-          <span class="fm-doc-icon" aria-hidden="true"><svg class="hn-icon" viewBox="0 0 24 24" focusable="false"><use href="/assets/icons.svg#doc-check"></use></svg></span>
-          <h3>Табель практики</h3>
-          <div class="fm-doc-meta"><span class="fm-format">XLSX</span><span class="fm-format">Приложение 7</span></div>
-          <p>Отметки по дням, итог по отработанным дням, организации и месяцы.</p>
-          <span class="fm-doc-file">05_Табель_практики.xlsx</span>
-        </article>
-        <article class="fm-doc fm-doc--package">
-          <span class="fm-doc-icon" aria-hidden="true"><svg class="hn-icon" viewBox="0 0 24 24" focusable="false"><use href="/assets/icons.svg#archive"></use></svg></span>
-          <h3>Пакет одним архивом</h3>
-          <div class="fm-doc-meta"><span class="fm-format">ZIP</span></div>
-          <p>Для потока документы раскладываются по папкам студентов и групп, табели — в отдельную папку.</p>
-          <span class="fm-doc-file">formulyar-paket.zip</span>
-        </article>
+      <div class="stats">
+        <div class="stat"><strong>5</strong><span>документов из одной анкеты: задание, дневник, аттестационный лист, характеристика, табель</span></div>
+        <div class="stat"><strong>1</strong><span>HTML-файл — вся программа. Без установки и внешних CDN</span></div>
+        <div class="stat"><strong>2</strong><span>роли: студент и преподаватель</span></div>
+        <div class="stat"><strong>0</strong><span>серверов, аккаунтов и аналитики</span></div>
       </div>
-
-      <aside class="fm-sample" aria-labelledby="fm-sample-title">
-        <div class="fm-sample-copy">
-          <p class="fm-label">обезличенный образец</p>
-          <h3 id="fm-sample-title">Посмотрите готовые документы до заполнения</h3>
-          <p>Данные вымышленные: студент «Иванов И. И.», группа ПР-21, учебная практика 72 часа. Файлы собраны тем же ядром, что и в приложении, и открываются в Word / Excel.</p>
-        </div>
-        <ul class="fm-sample-list">
-          <li><a href="/assets/formulyar/samples/obrazec-01-individualnoe-zadanie.docx" download>Индивидуальное задание <span>DOCX · 12 КБ</span></a></li>
-          <li><a href="/assets/formulyar/samples/obrazec-02-dnevnik-praktiki.docx" download>Дневник практики <span>DOCX · 12 КБ</span></a></li>
-          <li><a href="/assets/formulyar/samples/obrazec-03-attestacionnyy-list.docx" download>Аттестационный лист <span>DOCX · 13 КБ</span></a></li>
-          <li><a href="/assets/formulyar/samples/obrazec-04-harakteristika.docx" download>Характеристика <span>DOCX · 11 КБ</span></a></li>
-          <li><a href="/assets/formulyar/samples/obrazec-05-tabel-praktiki.xlsx" download>Табель практики <span>XLSX · 4 КБ</span></a></li>
-        </ul>
-      </aside>
+      <p class="proof-note">Пакет одного студента или всего потока — один ZIP-архив. Формат DOCX/XLSX: A4, Times New Roman 12 pt, таблицы с повторяющимся заголовком. Данные хранятся в браузере (localStorage) и никуда не отправляются.</p>
     </div>
   </section>
 
-  <section class="hn-section hn-tone--clay" id="setup" aria-labelledby="fm-setup-title">
-    <div class="hn-wrap">
-      <div class="hn-head">
-        <div>
-          <p class="hn-eyebrow">04 · настройте под себя</p>
-          <h2 class="hn-h2" id="fm-setup-title">Посчитайте свой <span class="hn-mark">пакет</span></h2>
-          <p class="hn-lede">Выберите роль и число студентов — калькулятор покажет, сколько документов получится. Это демонстрация состава пакета, а не отправка данных.</p>
-        </div>
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="head">
+        <p class="kicker">05 · частые вопросы</p>
+        <h2 id="faq-title">Коротко о главном</h2>
       </div>
-
-      <div class="fm-config" data-fm-config>
-        <div class="fm-config-controls">
-          <div class="fm-field">
-            <span class="fm-field-label" id="fm-role-label">Роль</span>
-            <div class="fm-seg" role="group" aria-labelledby="fm-role-label">
-              <button class="fm-seg-btn" type="button" data-fm-role="student" aria-pressed="true">Студент</button>
-              <button class="fm-seg-btn" type="button" data-fm-role="teacher" aria-pressed="false">Преподаватель</button>
-            </div>
-          </div>
-          <div class="fm-field">
-            <label class="fm-field-label" for="fm-students">Сколько студентов в потоке <output for="fm-students" data-fm-students-out>студентов: 1</output></label>
-            <input class="fm-range" id="fm-students" type="range" min="1" max="30" value="1" step="1" data-fm-students>
-          </div>
-          <div class="fm-field">
-            <label class="fm-check"><input type="checkbox" checked data-fm-zip> Собрать всё одним ZIP-архивом</label>
-          </div>
-        </div>
-
-        <div class="fm-config-result">
-          <p class="fm-label">в пакете</p>
-          <p class="fm-result-num"><b data-fm-total>6</b><span>файлов — документы и архив</span></p>
-          <div class="fm-result-list">
-            <div class="fm-result-row" data-fm-row="assignment"><span>Индивидуальные задания · DOCX</span><b data-value="1">1</b></div>
-            <div class="fm-result-row" data-fm-row="diary"><span>Дневники практики · DOCX</span><b data-value="1">1</b></div>
-            <div class="fm-result-row" data-fm-row="attestation"><span>Аттестационные листы · DOCX</span><b data-value="1">1</b></div>
-            <div class="fm-result-row" data-fm-row="characteristic"><span>Характеристики · DOCX</span><b data-value="1">1</b></div>
-            <div class="fm-result-row" data-fm-row="tabyel"><span>Табели практики · XLSX</span><b data-value="1">1</b></div>
-            <div class="fm-result-row" data-fm-row="archive"><span>ZIP-архив</span><b data-value="1">1</b></div>
-          </div>
-          <p class="fm-result-note" data-fm-result-note role="status" aria-live="polite" aria-atomic="true">Анкета на одного студента: пять документов из одних данных. Всё собирается в браузере — файлы не покидают устройство.</p>
-        </div>
-      </div>
-
-      <figure class="fm-shot fm-settings">
-        <div class="fm-shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>edu_practice — настройки</span></div>
-        <img src="/assets/formulyar/06-settings.jpg" width="1440" height="900" alt="Окно «Настройки»: тема, файлы и резервная копия, справочник компетенций, история версий и версия приложения" loading="lazy" decoding="async">
-        <figcaption>Всё настраиваемое — в одном окне: тема, резервная копия и импорт JSON, справочник компетенций, автоснапшоты и версия приложения.</figcaption>
-      </figure>
-
-      <div class="fm-setup-list">
-        <article class="fm-setup">
-          <h3><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#sun"></use></svg>Светлая и тёмная темы</h3>
-          <p>Тема переключается в шапке приложения и следует за системной; выбор запоминается в браузере.</p>
-        </article>
-        <article class="fm-setup">
-          <h3><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#refresh"></use></svg>Шаблоны практики</h3>
-          <p>Сохраните тему, план, особые показатели и организацию — применяйте их в новых файлах, экспортируйте и импортируйте JSON.</p>
-        </article>
-        <article class="fm-setup">
-          <h3><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#nodes"></use></svg>Справочник компетенций</h3>
-          <p>Наборы ПК и ОК редактируются в JSON: для 09.02.06 / ПМ.01 заполнен полностью, остальные добавляются по мере надобности.</p>
-        </article>
-        <article class="fm-setup">
-          <h3><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#shield"></use></svg>Резервная копия</h3>
-          <p>«Настройки → Скачать копию» — один JSON со всеми файлами. На другом компьютере — «Импорт файла».</p>
-        </article>
-        <article class="fm-setup">
-          <h3><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#upload"></use></svg>Импорт списка группы</h3>
-          <p>Вставка из Excel/CSV или файл XLSX: ФИО, организация, адрес, руководитель и должность. Нумерация и двоеточия отбрасываются.</p>
-        </article>
-        <article class="fm-setup">
-          <h3><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#clock"></use></svg>Отмена и версии</h3>
-          <p>Ctrl+Z и Ctrl+Y, а также до восьми автоснапшотов последних версий файла в «Настройках» с кнопкой «Восстановить».</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="hn-section hn-tone--steel" id="features" aria-labelledby="fm-feat-title">
-    <div class="hn-wrap">
-      <div class="hn-head">
-        <div>
-          <p class="hn-eyebrow">05 · мелочи, которые экономят время</p>
-          <h2 class="hn-h2" id="fm-feat-title">Продумано до <span class="hn-mark">подписей и праздников</span></h2>
-          <p class="hn-lede">Всё, что обычно всплывает в последний день практики, уже учтено: рабочие дни, склонение ФИО, похожие фамилии, сводка по потоку и печать.</p>
-        </div>
-      </div>
-
-      <div class="fm-features">
-        <article class="fm-feat fm-feat--wide">
-          <h3><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#refresh"></use></svg>Календарный план по рабочим дням</h3>
-          <p>Распределение по будням периода (пн–пт, праздники РФ) с ручной правкой. Дневник собирается из задания автоматически.</p>
-        </article>
-        <article class="fm-feat fm-feat--wide">
-          <h3><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#search"></use></svg>Предпросмотр «как на листе»</h3>
-          <p>Задание, дневник, аттестационный лист, характеристика и табель открываются в окне до скачивания — с печатью и PDF.</p>
-        </article>
-        <article class="fm-feat">
-          <h3><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#doc-check"></use></svg>Синхронизация документов</h3>
-          <p>«Выходов на практику» — из табеля, оценка в характеристике — по среднему баллу.</p>
-        </article>
-        <article class="fm-feat">
-          <h3><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#cap"></use></svg>Склонение ФИО</h3>
-          <p>Родительный падеж и род подставляются в карточку инструктажа и текст характеристики.</p>
-        </article>
-        <article class="fm-feat">
-          <h3><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#bolt"></use></svg>Массовые оценки</h3>
-          <p>«Проставить всем» в аттестационном листе, дневнике и сводке по потоку.</p>
-        </article>
-        <article class="fm-feat">
-          <h3><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#notes"></use></svg>Сводка по потоку</h3>
-          <p>Готовность, документы и оценки в одной таблице: CSV, печать и массовые оценки.</p>
-        </article>
-        <article class="fm-feat">
-          <h3><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#shield"></use></svg>Защита от потерь</h3>
-          <p>Предупреждение о второй вкладке, проверка ошибок перед скачиванием, автоснапшоты.</p>
-        </article>
-      </div>
-
-      <div class="fm-cli">
-        <div class="fm-cli-head">
-          <div>
-            <h3>CLI для пакетной сборки</h3>
-            <p>То же ядро, что и в браузере: можно собирать документы из проекта <code>flow.json</code> без интерфейса.</p>
-          </div>
-          <button class="fm-copy" type="button" data-fm-copy="#fm-cli-code"><svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#document"></use></svg>Скопировать</button>
-        </div>
-        <pre><code id="fm-cli-code">node tools/cli.mjs gen --project flow.json --out out --all</code></pre>
-      </div>
-    </div>
-  </section>
-
-  <section class="hn-section hn-tone--olive" id="roadmap" aria-labelledby="fm-road-title">
-    <div class="hn-wrap">
-      <div class="hn-head">
-        <div>
-          <p class="hn-eyebrow">06 · что будет дальше</p>
-          <h2 class="hn-h2" id="fm-road-title">Версии и <span class="hn-mark">планы</span></h2>
-          <p class="hn-lede">Приложение уже работает, а развитие идёт по бэклогу из репозитория. Вот что сделано и что в очереди.</p>
-        </div>
-      </div>
-
-      <div class="fm-road">
-        <article class="fm-phase">
-          <div class="fm-phase-head"><span class="fm-phase-ver">v0.1</span><span class="fm-phase-date">27.12.2026 · вышло</span></div>
-          <h3>Первый выпуск</h3>
-          <ul>
-            <li>Один HTML-файл: офлайн, без сервера и регистрации.</li>
-            <li>Роли «Студент» и «Преподаватель», библиотека файлов.</li>
-            <li>Пять документов, ZIP-пакеты, CLI, адаптивная вёрстка.</li>
-          </ul>
-        </article>
-        <article class="fm-phase fm-phase--now">
-          <div class="fm-phase-head"><span class="fm-phase-ver">v0.2</span><span class="fm-phase-date">27.12.2026 · сейчас</span></div>
-          <h3>Поток и контроль качества</h3>
-          <ul>
-            <li>Синхронизация табеля и характеристики, оценка по среднему баллу.</li>
-            <li>Массовые отметки, печать и PDF из предпросмотра.</li>
-            <li>Импорт XLSX, шаблоны практики, справочник компетенций, сводка по потоку.</li>
-            <li>Undo/Redo, автоснапшоты, защита от двух вкладок.</li>
-          </ul>
-        </article>
-        <article class="fm-phase">
-          <div class="fm-phase-head"><span class="fm-phase-ver">v0.3+</span><span class="fm-phase-date">планы</span></div>
-          <h3>В очереди</h3>
-          <ul>
-            <li>Справочник ПК и ОК для других специальностей и модулей.</li>
-            <li>Шаблоны задания для нескольких модулей, горячие клавиши.</li>
-            <li>Доступность: клавиатура, фокус-ловушки, контраст.</li>
-            <li>Идеи: EN-локализация, обмен файлом проекта, тема «как у колледжа», плагин для 1С/деканата.</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="hn-section hn-tone--green" id="license" aria-labelledby="fm-license-title">
-    <div class="hn-wrap">
-      <div class="hn-head">
-        <div>
-          <p class="hn-eyebrow">07 · лицензия и данные</p>
-          <h2 class="hn-h2" id="fm-license-title">Открытый код, <span class="hn-mark">ваши данные</span></h2>
-          <p class="hn-lede">Приложение можно использовать, изменять и распространять по лицензии MIT. Данные хранятся только в вашем браузере.</p>
-        </div>
-      </div>
-
-      <div class="fm-legal">
-        <article class="fm-legal-card">
-          <span class="fm-mit">MIT License</span>
-          <h3>Код открыт</h3>
-          <p>Исходники на TypeScript и Preact собираются в один HTML без CDN и внешних шрифтов. Идеи оболочки и формат файла — по мотивам offidia (MIT), дизайн-токены — в стилистике itsliventsev.github.io.</p>
-          <div class="fm-legal-links">
-            <a href="https://github.com/ItsLiventsev/edu_practice">Репозиторий на GitHub →</a>
-            <a href="https://github.com/ItsLiventsev/edu_practice/blob/main/LICENSE">Текст лицензии →</a>
-          </div>
-        </article>
-        <article class="fm-legal-card">
-          <h3>Данные остаются у вас</h3>
-          <p>Библиотека хранится в localStorage браузера и сохраняется автоматически. Нет серверов, аккаунтов, аналитики и рекламы: DOCX, XLSX, ZIP и JSON собираются на устройстве.</p>
-          <div class="fm-legal-links">
-            <a href="https://github.com/ItsLiventsev/edu_practice/blob/main/PRIVACY.md">Политика конфиденциальности →</a>
-            <a href="https://github.com/ItsLiventsev/edu_practice/blob/main/TERMS.md">Условия использования →</a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="hn-section hn-tone--clay" id="faq" aria-labelledby="fm-faq-title">
-    <div class="hn-wrap">
-      <div class="hn-head">
-        <div>
-          <p class="hn-eyebrow">08 · частые вопросы</p>
-          <h2 class="hn-h2" id="fm-faq-title">Коротко о <span class="hn-mark">главном</span></h2>
-          <p class="hn-lede">Те же ответы ждут внутри приложения — на стартовом экране и в окне «Помощь и FAQ».</p>
-        </div>
-      </div>
-
-      <div class="hn-faq">
+      <div class="faq">
         <details>
-          <summary>Что такое itsformulyar и как он работает?<span class="hn-faq-plus" aria-hidden="true"></span></summary>
-          <div class="hn-faq-body">Это один HTML-файл: открываете его в браузере и заполняете анкету. Документы собираются прямо на вашем устройстве — без сервера, установки и регистрации. Для работы интернет не нужен.</div>
+          <summary>Что такое itsformulyar и как он работает?</summary>
+          <p class="answer">Это один HTML-файл: открываете его в браузере и заполняете анкету. Документы собираются прямо на вашем устройстве — без сервера, установки и регистрации. Для работы интернет не нужен.</p>
         </details>
         <details>
-          <summary>Какие документы получатся?<span class="hn-faq-plus" aria-hidden="true"></span></summary>
-          <div class="hn-faq-body">Индивидуальное задание, дневник практики с карточкой инструктажа, аттестационный лист и характеристика (DOCX), а также табель (XLSX). Можно скачать весь пакет одним ZIP или каждый документ отдельно.</div>
+          <summary>Какие документы получатся?</summary>
+          <p class="answer">Индивидуальное задание, дневник практики с карточкой инструктажа, аттестационный лист и характеристика (DOCX), а также табель (XLSX). Можно скачать весь пакет одним ZIP или каждый документ отдельно.</p>
         </details>
         <details>
-          <summary>Можно ли вести практику за всю группу?<span class="hn-faq-plus" aria-hidden="true"></span></summary>
-          <div class="hn-faq-body">Да. Роль «Преподаватель» ведёт поток: общие данные группы, список студентов, оценки и характеристика на каждого, табель по организациям и один архив на всех. Роль можно переключить в шапке.</div>
+          <summary>Можно ли вести практику за всю группу?</summary>
+          <p class="answer">Да. Роль «Преподаватель» ведёт поток: общие данные группы, список студентов, оценки и характеристика на каждого, табель по организациям и один архив на всех. Роль можно переключить в шапке.</p>
         </details>
         <details>
-          <summary>Где хранятся данные и как перенести их на другой компьютер?<span class="hn-faq-plus" aria-hidden="true"></span></summary>
-          <div class="hn-faq-body">Только в этом браузере (localStorage). Ничего не отправляется на сервер. В «Настройках» нажмите «Скачать копию» — получится один JSON со всеми файлами; на другом компьютере используйте «Импорт файла».</div>
+          <summary>Где хранятся данные и как перенести их на другой компьютер?</summary>
+          <p class="answer">Только в этом браузере (localStorage). Ничего не отправляется на сервер. В «Настройках» нажмите «Скачать копию» — получится один JSON со всеми файлами; на другом компьютере используйте «Импорт файла».</p>
         </details>
         <details>
-          <summary>Можно ли редактировать табель и печатать документы?<span class="hn-faq-plus" aria-hidden="true"></span></summary>
-          <div class="hn-faq-body">Да. В разделе «Табель» отметьте дни символами X, V, +, −, Н, БЛ или Э — итог посчитается сам. В окне предпросмотра документа или табеля нажмите «Печать»: браузер сохранит лист в PDF без интерфейса.</div>
-        </details>
-        <details>
-          <summary>Нужно ли проверять готовые документы?<span class="hn-faq-plus" aria-hidden="true"></span></summary>
-          <div class="hn-faq-body">Да. Бланки собраны по программе практики; в разделе «Что получится» есть обезличенный образец каждого документа. Перед сдачей сверьте форму с методичкой колледжа, проверьте данные и подписи у руководителя практики. Приложение — помощник в оформлении, а не официальный сервис образовательной организации.</div>
+          <summary>Нужно ли проверять готовые документы?</summary>
+          <p class="answer">Да. Бланки собраны по программе практики; перед сдачей сверьте форму с методичкой колледжа, проверьте данные и подписи у руководителя практики. Приложение — помощник в оформлении, а не официальный сервис образовательной организации.</p>
         </details>
       </div>
     </div>
   </section>
 
-  <section class="hn-section hn-tone--clay" id="start" aria-labelledby="fm-cta-title">
-    <div class="hn-wrap">
-      <div class="fm-prep">
-        <h3>Что подготовить за 2 минуты</h3>
-        <ul class="fm-prep-list">
-          <li>ФИО студента и номер группы</li>
-          <li>Профессия, код и год набора</li>
-          <li>Место практики и руководитель</li>
-          <li>Период практики и объём часов</li>
-          <li>Календарный план или темы заданий</li>
-          <li>Табель посещаемости — можно отметить в приложении</li>
-        </ul>
-      </div>
-      <div class="hn-cta fm-cta">
-        <div>
-          <h2 id="fm-cta-title">Попробуйте без установки</h2>
-          <p>Откройте приложение в браузере: выберите роль, заполните анкету и скачайте готовый пакет документов.</p>
-        </div>
-        <div class="fm-cta-actions">
-          <a class="btn btn--primary btn--lg" href="https://itsliventsev.github.io/edu_practice/">Открыть itsformulyar <svg class="hn-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#arrow-right"></use></svg></a>
-          <a class="btn btn--ghost btn--lg" href="https://raw.githubusercontent.com/ItsLiventsev/edu_practice/main/formulyar.html" download>Скачать один HTML</a>
-          <a class="btn btn--ghost btn--lg" href="https://github.com/ItsLiventsev/edu_practice">Исходный код</a>
-        </div>
+  <section class="final" id="start" aria-labelledby="start-title">
+    <div class="wrap">
+      <div class="final-inner">
+        <p class="kicker">06 · начать</p>
+        <h2 id="start-title">Скачайте один HTML — и работайте офлайн</h2>
+        <p>Выберите роль, заполните анкету и скачайте пакет. Установка, регистрация и интернет не нужны.</p>
+        <a class="btn btn--primary" href="https://raw.githubusercontent.com/ItsLiventsev/edu_practice/main/formulyar.html">Скачать один HTML</a>
+        <small>Файл открывается двойным щелчком в Chrome, Edge, Firefox или Safari.</small>
       </div>
     </div>
   </section>
@@ -709,10 +516,8 @@
   </div>
 </footer>
 
-<div class="fm-toast" role="status" aria-live="polite" data-fm-toast></div>
 <script src="/assets/home-v19.js?v=0b4d8e41"></script>
 <script src="/assets/global-search.js?v=7b49dc49" defer></script>
-<script src="/assets/formulyar.js?v=c345f40b"></script>
 <script src="/assets/sw-register.js?v=8d40356e"></script>
 </body>
 </html>

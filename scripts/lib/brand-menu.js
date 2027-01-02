@@ -47,13 +47,18 @@ function findDivEnd(html, start) {
 }
 function aboutPanel(current) {
   const links = NAV.about.children.map((l) => `          <a href="${l.href}"${currentAttr(current, l.href)}>${esc(l.label)}</a>`).join('\n');
-  const tool = NAV.tools;
+  const tools = Array.isArray(NAV.tools) ? NAV.tools : [NAV.tools];
+  const cards = tools.map((tool) => {
+    const cls = tool.id === 'itsnotes' ? 'hn-brand-card hn-brand-card--notes' : 'hn-brand-card';
+    const word = tool.word || String(tool.label || '').replace(/^its/, '');
+    return `        <a class="${cls}" href="${tool.href}">
+          <span class="hn-brand-card-logo"><i class="hn-brand-its">its</i><b>${esc(word)}</b></span>
+          <span class="hn-brand-card-desc">${esc(tool.description)}</span>
+        </a>`;
+  }).join('\n');
   return `      <div class="hn-brand-panel" id="hn-brand-panel" data-hn-brand-panel hidden>
         <p class="hn-brand-panel-caption">о платформе</p>
-        <a class="hn-brand-card" href="${tool.href}">
-          <span class="hn-brand-card-logo"><i class="hn-brand-its">its</i><b>formulyar</b></span>
-          <span class="hn-brand-card-desc">${esc(tool.description)}</span>
-        </a>
+${cards}
         <nav class="hn-brand-links" aria-label="О платформе">
 ${links}
         </nav>
